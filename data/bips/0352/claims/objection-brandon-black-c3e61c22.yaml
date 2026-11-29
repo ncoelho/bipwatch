@@ -1,0 +1,24 @@
+id: objection-brandon-black-c3e61c22
+bip: 352
+kind: objection
+status: addressed
+area: writing
+statement: Require hardened BIP32 derivation for the scan key, which may be
+  shared with a third-party scanner, and not only for the spend key.
+subject:
+  name: Brandon Black
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1458#discussion_r1417867031
+  type: github
+  title: "BIP 352: Silent Payments"
+  date: 2023-12-06
+  retrieved: 2026-11-29
+  quote: It's actually more important that the scan key (which might be given to a
+    3rd party scanning service or online computer) use hardened derivation.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-11-29
+  reviewed_by: null

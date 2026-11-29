@@ -1,0 +1,25 @@
+id: objection-sebastian-falbesoner-4626374a
+bip: 352
+kind: objection
+status: open
+area: engineering
+statement: Fix the reference implementation's labeled spend key derivation so it
+  matches the BIP, which derives B_m by hashing the private scan key b_scan with
+  the label.
+subject:
+  name: Sebastian Falbesoner
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1458#discussion_r1432030187
+  type: github
+  title: "BIP 352: Silent Payments"
+  date: 2023-12-19
+  retrieved: 2026-11-29
+  quote: This seems to not match the description in the BIP, where also the
+    private scan key b_scan and hashing is involved to derive B_m?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-11-29
+  reviewed_by: null

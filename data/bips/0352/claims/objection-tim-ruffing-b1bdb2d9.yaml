@@ -1,0 +1,26 @@
+id: objection-tim-ruffing-b1bdb2d9
+bip: 352
+kind: objection
+status: addressed
+area: design
+statement: Prevent a sender from forcing output collisions across different
+  input hashes by choosing a private key a' = a·outpoint_hash/outpoint_hash';
+  this was resolved by committing to the summed input public key A in the input
+  hash.
+subject:
+  name: Tim Ruffing
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1458#discussion_r1355190651
+  type: github
+  title: "BIP 352: Silent Payments"
+  date: 2023-10-11
+  retrieved: 2026-11-29
+  quote: At least, that seems to contradict the idea that even malicious senders
+    shouldn't be able to create collisions (without creating double spends).
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-11-29
+  reviewed_by: null
