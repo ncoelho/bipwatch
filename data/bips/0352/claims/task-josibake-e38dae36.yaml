@@ -1,0 +1,26 @@
+id: task-josibake-e38dae36
+bip: 352
+kind: task
+status: addressed
+area: design
+statement: Drop P2PK from the inputs used for shared secret derivation and allow
+  only compressed public keys, removing support for uncompressed and hybrid
+  keys.
+subject:
+  name: josibake
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1458#discussion_r1445962480
+  type: github
+  title: "BIP 352: Silent Payments"
+  date: 2024-01-09
+  retrieved: 2026-11-30
+  quote: I think we actually should drop P2PK. Doing so would allow us to get rid
+    of hybrid keys and uncompressed public keys altogether by having our script
+    templates only allow for compressed public keys.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-11-30
+  reviewed_by: null
