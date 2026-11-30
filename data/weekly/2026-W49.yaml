@@ -1,0 +1,27 @@
+# Lead story for 2026-W49 (2026-11-23 to 2026-11-30), drafted by npm run weekly-digest
+# from the busiest thread about a tracked BIP. Merging the pull request approves it.
+week: 2026-W49
+bip: 54
+kind: implementation
+headline: Bitcoin Core pull request implementing BIP 54 Consensus Cleanup
+  without mainnet activation draws the week's busiest review
+lead: BIP 54 bundles fixes for the timewarp attack, worst-case block validation
+  time, Merkle tree weaknesses and duplicate transactions; its spec has been
+  Complete since 2026-05-22 and Bitcoin Inquisition already ships it. The
+  Bitcoin Core change leaves activation out, and the spec still has no
+  deployment section or signaling parameters.
+link:
+  label: Read the pull request
+  url: https://github.com/bitcoin/bitcoin/pull/35793
+tiles:
+  - implementation:impl-bitcoin-core
+  - pr_age:https://github.com/bitcoin/bitcoin/pull/35793
+  - road_gap
+  - implementation:impl-bitcoin-inquisition
+sources:
+  - impl-bitcoin-core
+  - impl-bitcoin-inquisition
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-11-30
+  reviewed_by: null
