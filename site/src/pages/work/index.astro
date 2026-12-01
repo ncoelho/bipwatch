@@ -260,13 +260,13 @@ const firstTier = TIERS.find((t) => items.some((i) => i.tier === t)) ?? 'attenti
   .role[aria-pressed='true'] .rc { background: var(--info); color: #06101F; font-weight: 600; }
   .rhint { font-size: 12.5px; color: var(--faint); }
   .role[aria-pressed='true'] .rhint { color: var(--info-ink); }
-  .panel { margin-top: 20px; background: var(--panel); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 16px; }
+  .panel { margin-top: 20px; background: var(--panel); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 24px; scroll-margin-top: 16px; }
   .panel h2 { font-size: 17px; }
   .sub { font-weight: 400; color: var(--faint); font-size: 14px; }
   .lh { display: flex; justify-content: space-between; align-items: center; gap: 10px 16px; flex-wrap: wrap; }
   .clear { min-height: 32px; padding: 4px 12px; border-radius: 999px; border: 0; font-size: 13px; background: var(--info-ground); color: var(--info-ink); }
-  .controls { display: flex; justify-content: space-between; gap: 10px 12px; flex-wrap: wrap; align-items: center; }
-  .left { display: flex; gap: 10px 12px; flex-wrap: wrap; align-items: center; min-width: 0; }
+  .controls { display: flex; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; align-items: center; }
+  .left { display: flex; gap: 12px 20px; flex-wrap: wrap; align-items: center; min-width: 0; }
   .bipsel { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--faint); max-width: 100%; }
   .selwrap { position: relative; display: inline-flex; align-items: center; max-width: 100%; }
   /* Narrow, with long BIP titles cut off, so the kind filters and sort stay on one row. */
@@ -274,13 +274,13 @@ const firstTier = TIERS.find((t) => items.some((i) => i.tier === t)) ?? 'attenti
   select.on { background: var(--info-ground); color: var(--info-ink); font-weight: 600; }
   select option { background: var(--card); color: var(--fg); }
   .chev { position: absolute; right: 12px; pointer-events: none; color: var(--muted); }
-  .kinds { display: flex; gap: 6px; flex-wrap: nowrap; align-items: center; }
+  .kinds { display: flex; gap: 8px; flex-wrap: nowrap; align-items: center; }
   .kpill { white-space: nowrap; }
   .kpill { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 4px 12px; border-radius: 999px; border: 0; font-size: 13px; background: var(--card); color: var(--fg-2); }
   .kpill[aria-pressed='true'] { background: var(--fg); color: #000; font-weight: 600; }
   /* Priority groups (lib/triage.ts). */
-  .tiers-wrap { display: flex; flex-direction: column; gap: 8px; }
-  .tiers { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tiers-wrap { display: flex; flex-direction: column; gap: 12px; }
+  .tiers { display: flex; flex-wrap: wrap; gap: 8px; }
   .tbtn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 12px; background: var(--card); color: var(--fg-2); font: inherit; font-size: 14px; cursor: pointer; }
   .tbtn:hover { color: var(--fg); }
   .tn { font-size: 12px; color: var(--faint); }
