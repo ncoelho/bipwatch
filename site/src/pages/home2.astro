@@ -2,7 +2,7 @@
 // /home2: an experimental homepage, next to the real one (pages/index.astro),
 // not linked from the nav and left out of search. Same data; different order:
 // the lead story with its highlights, needs and open work inside it, then "What's moving"
-// (latest drafts, most discussed, changed in the BIP repo), then "Needs
+// (latest drafts, most discussed, changed in the BIP repo; six each), then "Needs
 // attention" as its own section, then all activity, 10 at a time.
 import { NEED_DIMENSIONS, canonicalName, isoWeek, loadAll, loadPeople, loadPrStates, loadWeek, loadWeekly } from '@bipwatch/data';
 import Base from '../layouts/Base.astro';
@@ -65,6 +65,8 @@ if (week) {
   repoRows.sort((x, y) => y.date.localeCompare(x.date) || y.number - x.number);
 }
 const STATUS_CHIP: Record<string, string> = { Deployed: 'good', Complete: 'good', Final: 'good', Active: 'good', Closed: '', Withdrawn: '', Rejected: '' };
+// "What's moving" shows this many items in each column, so the three line up.
+const MOVING = 6;
 // All activity shows this many at first, and this many more per click.
 const FEED_PAGE = 10;
 const FEED = [
@@ -145,11 +147,11 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
           <div class="eyebrow">Across all BIPs</div>
           <h2>What’s moving</h2>
         </div>
-        <div class="moving" data-moving>
+        <div class="moving">
           <section class="col" aria-labelledby="h-drafts">
             <div class="ch"><h2 id="h-drafts">Latest BIP drafts</h2><a href="https://github.com/bitcoin/bips/pulls?q=is%3Apr+is%3Aopen+label%3A%22New+BIP%22">{week.open_drafts} open drafts</a></div>
             <div class="cl">
-            {drafts.map((d) => (
+            {drafts.slice(0, MOVING).map((d) => (
               <a class="item" href={d.url} rel="noopener">
                 <span class="ih"><span class="it">{d.title}</span>{d.closed && <span class="pill">closed</span>}</span>
                 <span class="iw">{d.where} · {dated(d.date)}</span>
@@ -162,7 +164,7 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
           <section class="col" aria-labelledby="h-hot">
             <div class="ch"><h2 id="h-hot">Most discussed</h2><span class="faint">posts in 7 days</span></div>
             <div class="cl">
-            {week.hot.map((h) => (
+            {week.hot.slice(0, MOVING).map((h) => (
               <a class="hot" href={h.url} rel="noopener">
                 <span class="hl"><span class="it">{h.title}</span><span class:list={['hm', { nobip: !h.bips.length }]}>{h.bips.length ? h.bips.slice(0, 3).map((n) => `BIP ${n}`).join(', ') : 'No BIP linked'} · {h.source}</span></span>
                 <span class="bar" aria-hidden="true"><span class:list={[{ nobip: !h.bips.length }]} style={`width:${((h.posts / maxHot) * 100).toFixed(0)}%`}></span></span>
@@ -183,7 +185,7 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
               </p>
             )}
             <ul class="merged cl" aria-label="Merged and status changes this week">
-              {repoRows.map((m) => (
+              {repoRows.slice(0, MOVING).map((m) => (
                 <li>
                   <a href={m.url} rel="noopener">
                     <span class="mrow">
@@ -248,55 +250,6 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
 </Base>
 
 <script>
-  // What's moving: every column as tall as the second-tallest one; a taller
-  // column scrolls inside instead of stretching the section. Only while the
-  // columns sit side by side; stacked on a phone they keep their own height.
-  const moving = document.querySelector<HTMLElement>('[data-moving]');
-  if (moving) {
-    const cols = [...moving.querySelectorAll<HTMLElement>(':scope > .col')];
-    const fit = () => {
-      for (const c of cols) {
-        c.classList.remove('capped');
-        c.style.height = '';
-      }
-      const sideBySide = cols.length > 1 && cols.every((c) => c.offsetTop === cols[0].offsetTop);
-      for (const c of cols) {
-        const body = c.querySelector<HTMLElement>('.cl')!;
-        body.classList.remove('scrolls', 'end');
-        body.removeAttribute('tabindex');
-        body.removeAttribute('role');
-        body.removeAttribute('aria-label');
-      }
-      if (!sideBySide) return;
-      const cap = cols.map((c) => c.offsetHeight).sort((a, b) => b - a)[1];
-      for (const c of cols) {
-        c.classList.add('capped');
-        c.style.height = `${cap}px`;
-        const body = c.querySelector<HTMLElement>('.cl')!;
-        if (body.scrollHeight > body.clientHeight + 1) {
-          // Keyboard users can scroll it too.
-          body.classList.add('scrolls');
-          body.tabIndex = 0;
-          body.setAttribute('role', 'region');
-          body.setAttribute('aria-label', `${c.querySelector('h2')?.textContent ?? ''}, scrollable list`);
-        }
-      }
-    };
-    for (const c of cols) {
-      const body = c.querySelector<HTMLElement>('.cl')!;
-      body.addEventListener('scroll', () => body.classList.toggle('end', body.scrollTop + body.clientHeight >= body.scrollHeight - 2), { passive: true });
-    }
-    // Refit when the width changes (fit itself only changes the height).
-    let frame = 0;
-    let width = -1;
-    new ResizeObserver(([e]) => {
-      if (e.contentRect.width === width) return;
-      width = e.contentRect.width;
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(fit);
-    }).observe(moving);
-  }
-
   const tabs = document.querySelector<HTMLElement>('[data-feed]');
   if (tabs) {
     const links = [...tabs.querySelectorAll<HTMLAnchorElement>('[data-key]')];
@@ -391,16 +344,11 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
   .none { font-size: 13.5px; color: var(--faint); }
   .section-head { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--line); }
   .section-head h2 { margin-top: 6px; font-size: 34px; letter-spacing: -0.02em; line-height: 1.12; }
-  .moving { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 24px; align-items: start; }
+  .moving { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 24px; align-items: stretch; }
   .col { background: var(--panel); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
   .ch a { font-size: 13px; }
-  /* Column bodies; when the columns sit side by side the script caps them at
-     the second-tallest column and the taller ones scroll inside. */
+  /* Column bodies: six items each, shown in full. */
   .cl { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
-  .col.capped .cl { flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-right: 2px; }
-  .scrolls { mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent); }
-  .scrolls.end { mask-image: none; }
-  .cl:focus-visible { outline: 2px solid var(--info); outline-offset: 2px; border-radius: 12px; }
   .item { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 12px; background: var(--card); text-decoration: none; color: var(--fg); }
   .ih { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
   .it { font-size: 14px; font-weight: 600; line-height: 1.35; }
