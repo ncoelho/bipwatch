@@ -71,7 +71,7 @@ const yn = (v: boolean | undefined) => (v === undefined ? '–' : v ? 'Yes' : 'N
   .sec-head { display: flex; flex-direction: column; gap: 4px; }
   .sec-head h2 { font-size: 22px; }
   .sec-head p { font-size: 14px; }
-  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+  .table-wrap { overflow-x: auto; border-radius: 10px; background: var(--panel); border: 1px solid var(--panel-border); }
   table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 14px; }
   th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
   th { font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); background: var(--band); }

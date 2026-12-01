@@ -11,6 +11,8 @@
   --line-strong: #303036;
   /* Hover fill for rows and buttons on a panel. */
   --hover: #28282D;
+  /* Edge of the panel-level containers (lead story, columns, list panels). */
+  --panel-border: #ffffff10;
   --fg: #F2F2F3;
   --fg-2: #D4D4D8;
   --muted: #A1A1AA;
