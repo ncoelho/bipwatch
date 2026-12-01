@@ -31,6 +31,9 @@ const NAV = [
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400;500;600&display=swap" />
     <link rel="alternate" type="application/json" href="/api/bips.json" title="BipWatch open data" />
+    <!-- Before first paint: pages style their scripted state under html.js, so
+         the first frame already looks like the page after its script runs. -->
+    <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
     <header class="top" data-pagefind-ignore="all">
@@ -76,7 +79,8 @@ const NAV = [
 </html>
 
 <style>
-  .top { padding-top: env(safe-area-inset-top, 0px); }
+  /* The header stays put while the page under it cross-fades. */
+  .top { padding-top: env(safe-area-inset-top, 0px); view-transition-name: site-header; }
   .bar { display: flex; align-items: center; gap: 12px 28px; flex-wrap: wrap; padding-block: 16px; }
   .mark { display: flex; align-items: center; gap: 9px; color: var(--fg); text-decoration: none; font-weight: 650; font-size: 17px; letter-spacing: -0.01em; }
   nav ul { list-style: none; margin: 0; padding: 4px; display: flex; gap: 2px; flex-wrap: wrap; font-size: 14px; background: var(--panel); border-radius: 12px; }
@@ -84,7 +88,8 @@ const NAV = [
   nav a:hover { color: var(--fg); }
   nav a[aria-current='page'] { background: var(--fg); color: #000; font-weight: 600; }
   main { padding-block: 28px 64px; }
-  .search { margin-left: auto; flex: 0 1 320px; min-width: 180px; position: relative; z-index: 5;
+  /* Room for the search box before Pagefind draws it, so the header does not grow. */
+  .search { margin-left: auto; flex: 0 1 320px; min-width: 180px; min-height: 52px; position: relative; z-index: 5;
     --pagefind-ui-scale: 0.8; --pagefind-ui-primary: var(--link); --pagefind-ui-text: var(--fg);
     --pagefind-ui-background: var(--panel); --pagefind-ui-border: var(--line-strong); --pagefind-ui-tag: var(--card);
     --pagefind-ui-border-width: 1px; --pagefind-ui-border-radius: 12px; --pagefind-ui-font: var(--sans); }

@@ -237,8 +237,8 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
           })}
         </div>
         <ol class="feed" id="feed">
-          {week.feed.map((e) => (
-            <li data-type={e.type}>
+          {week.feed.map((e, k) => (
+            <li data-type={e.type} data-later={k >= FEED_PAGE ? '' : undefined}>
               <span class="fd mono">{short(e.date)}</span>
               <span class:list={['ft', e.type]}>{TYPE_WORD[e.type]}</span>
               <span class="fb">{e.bips.slice(0, 2).map((n) => <a href={bipChip(n).href}>{bipChip(n).label}</a>)}</span>
@@ -260,6 +260,7 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
     // 10 at a time: "Show more" adds the next 10 of the selected tab.
     const PAGE = Number(tabs.dataset.page ?? 10);
     const more = document.querySelector<HTMLButtonElement>('[data-more]')!;
+    for (const r of rows) r.removeAttribute('data-later');
     let key = 'all';
     let limit = PAGE;
     const paint = () => {
@@ -369,6 +370,7 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
   .feedtabs a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 10px; color: var(--muted); text-decoration: none; font-size: 14.5px; }
   .feedtabs a[aria-selected='true'] { background: var(--card); color: var(--fg); font-weight: 600; }
   .feedtabs .mono { font-size: 12px; color: var(--faint); }
+  :global(html.js) .feed li[data-later] { display: none; }
   .feed { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; }
   .feed li { display: grid; grid-template-columns: 64px 104px 120px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 10px 4px; border-top: 1px solid var(--line); font-size: 14px; scroll-margin-top: 16px; }
   .fd { font-size: 12.5px; color: var(--faint); }

@@ -239,4 +239,6 @@ export function initWorkExplorer() {
     });
 
   render();
+  // The script now decides what shows; the first-frame rule can go.
+  document.documentElement.classList.remove('work-default');
 }

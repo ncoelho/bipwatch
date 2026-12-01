@@ -37,7 +37,12 @@
 *, *::before, *::after { box-sizing: border-box; }
 /* The hidden attribute wins over any display a component sets (tab panels, filtered rows). */
 [hidden] { display: none !important; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
+/* Page to page, a short cross-fade instead of a hard cut (browsers without
+   cross-document view transitions just navigate). */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 160ms; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
 body {
   margin: 0;
   background: var(--bg);

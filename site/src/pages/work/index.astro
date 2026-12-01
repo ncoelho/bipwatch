@@ -42,9 +42,13 @@ const KINDS = [
 ] as const;
 // Priority groups: the list opens on the first group that has items.
 const firstTier = TIERS.find((t) => items.some((i) => i.tier === t)) ?? 'attention';
+// The view the page opens on (the first priority group, no other filter),
+// counted server-side so nothing changes when the script takes over.
+const firstLeads = listRows.filter((r) => r.lead.tier === firstTier).map((r) => r.lead);
 ---
 <Base title="What needs doing · BipWatch" current="work" description="Every open task, open question and objection across the BIPs BipWatch tracks, by type of work, BIP and piece. Each links to where it was raised.">
   <div class="shell page" data-work>
+    <script is:inline>if (!location.search) document.documentElement.classList.add('work-default');</script>
     <header class="top">
       <div class="tt">
         <div class="eyebrow">What needs doing · {stats.tracked} tracked BIPs</div>
@@ -70,11 +74,11 @@ const firstTier = TIERS.find((t) => items.some((i) => i.tier === t)) ?? 'attenti
       <h2 id="h-skills">What can you help with?</h2>
       <div class="roles" role="group" aria-label="Type of work">
         <a href="?#list" class="role" data-area-tile="">
-          <span class="rh"><span class="rl">Everything</span><span class="rc mono hot" data-count>{items.length}</span></span>
+          <span class="rh"><span class="rl">Everything</span><span class="rc mono hot" data-count>{firstLeads.length}</span></span>
           <span class="rhint">All types of work</span>
         </a>
         {areas.map((a) => {
-          const n = items.filter((i) => i.area === a).length;
+          const n = firstLeads.filter((i) => i.area === a).length;
           return (
             <a href={`?area=${aKey(a)}#list`} class="role" data-area-tile={aKey(a)}>
               <span class="rh"><span class="rl">{areaLabel(a)}</span><span class:list={['rc', 'mono', { hot: n > 0 }]} data-count>{n}</span></span>
@@ -87,7 +91,7 @@ const firstTier = TIERS.find((t) => items.some((i) => i.tier === t)) ?? 'attenti
 
     <section class="panel" id="list" aria-labelledby="h-list">
       <div class="lh">
-        <h2 id="h-list"><span data-list-title>Open work</span> <span class="sub">· <span data-list-count>{items.length}</span> open</span></h2>
+        <h2 id="h-list"><span data-list-title>Open work</span> <span class="sub">· <span data-list-count>{firstLeads.length}</span> open</span></h2>
         <button type="button" class="clear" data-clear hidden>Show all ✕</button>
       </div>
       <div class="tiers-wrap">
@@ -105,8 +109,8 @@ const firstTier = TIERS.find((t) => items.some((i) => i.tier === t)) ?? 'attenti
             <span>BIP</span>
             <span class="selwrap">
               <select data-bip-select>
-                <option value="">All BIPs · {items.length} open</option>
-                {bipsWithOpen.map((b) => <option value={String(b)}>BIP {b} · {titleOf.get(b)} · {items.filter((i) => i.bip === b).length} open</option>)}
+                <option value="">All BIPs · {firstLeads.length} open</option>
+                {bipsWithOpen.map((b) => <option value={String(b)}>BIP {b} · {titleOf.get(b)} · {firstLeads.filter((i) => i.bip === b).length} open</option>)}
               </select>
               <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
             </span>
@@ -115,7 +119,7 @@ const firstTier = TIERS.find((t) => items.some((i) => i.tier === t)) ?? 'attenti
             {KINDS.map((k) => (
               <button type="button" class="kpill" data-kind-pill={k.key} aria-pressed={k.key === '' ? 'true' : 'false'}>
                 {k.key && <KindIcon kind={k.key} size="sm" />}
-                {k.label} <span class="mono kn" data-count>{k.key ? items.filter((i) => i.kind === k.key).length : items.length}</span>
+                {k.label} <span class="mono kn" data-count>{k.key ? firstLeads.filter((i) => i.kind === k.key).length : firstLeads.length}</span>
               </button>
             ))}
           </div>
@@ -135,7 +139,7 @@ const firstTier = TIERS.find((t) => items.some((i) => i.tier === t)) ?? 'attenti
               const raised = raisedLabel(r);
               const title = r.topic?.title ?? i.statement;
               return (
-              <li id={`w-${i.id}`} data-row data-id={i.id} data-members={r.others.map((o) => o.id).join(' ') || undefined} data-bip={i.bip} data-area={aKey(i.area)} data-piece={i.pieceKey} data-piece-name={i.piece} data-kind={i.kind} data-tier={i.tier} data-date={i.date ?? ''}>
+              <li id={`w-${i.id}`} data-row data-off={i.tier !== firstTier ? '' : undefined} data-id={i.id} data-members={r.others.map((o) => o.id).join(' ') || undefined} data-bip={i.bip} data-area={aKey(i.area)} data-piece={i.pieceKey} data-piece-name={i.piece} data-kind={i.kind} data-tier={i.tier} data-date={i.date ?? ''}>
                 <button type="button" class="rowbtn" data-select aria-pressed="false">
                   <KindIcon kind={i.kind} />
                   <span class="rt">
@@ -197,7 +201,7 @@ const firstTier = TIERS.find((t) => items.some((i) => i.tier === t)) ?? 'attenti
           </ol>
           <div class="nothing" data-nothing hidden>Nothing open matches these filters. <button type="button" class="linkbtn" data-clear-inline>Show everything</button></div>
         </div>
-        <div class="side" role="region" aria-label="Selected item" aria-live="polite" data-panel hidden></div>
+        <div class="side" role="region" aria-label="Selected item" aria-live="polite" data-panel></div>
       </div>
     </section>
 
@@ -309,7 +313,9 @@ const firstTier = TIERS.find((t) => items.some((i) => i.tier === t)) ?? 'attenti
   .split { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
   .listcol { flex: 3 1 460px; min-width: 0; }
   .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-  :global(html.js-work) .list { max-height: 720px; overflow-y: auto; }
+  :global(html.js) .list { max-height: 720px; overflow-y: auto; }
+  /* Opening with no query, only the first group shows, before the script runs too. */
+  :global(html.work-default) [data-row][data-off] { display: none; }
   .list li { scroll-margin-top: 16px; }
   .rowbtn { display: flex; gap: 12px; align-items: flex-start; width: 100%; min-height: 44px; text-align: left; padding: 12px 14px; border-radius: 12px; border: 0; background: var(--inset); color: var(--fg-2); transition: background-color 0.12s; }
   .rowbtn:hover { background: #1E1E23; }
@@ -323,8 +329,10 @@ const firstTier = TIERS.find((t) => items.some((i) => i.tier === t)) ?? 'attenti
   .st { font-size: 14px; line-height: 1.4; font-weight: 600; color: var(--fg); }
   .meta { font-size: 12px; color: var(--faint); }
   .detail { margin: 2px 0 12px 26px; padding: 16px 18px; border-radius: 14px; background: var(--card); display: flex; flex-direction: column; gap: 12px; }
-  :global(html.js-work) .list .detail { display: none; }
-  .side { flex: 2 1 300px; min-width: 0; position: sticky; top: 16px; }
+  :global(html.js) .list .detail { display: none; }
+  /* The selected item's panel: kept in place from the first frame, empty until filled. */
+  .side { display: none; flex: 2 1 300px; min-width: 0; min-height: 320px; position: sticky; top: 16px; }
+  :global(html.js) .side { display: block; }
   .side :global(.detail) { margin: 0; }
   .dbip { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
   .dbip .mono { color: var(--fg-2); }
