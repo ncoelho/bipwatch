@@ -1,0 +1,24 @@
+---
+// Cloudflare Pages serves dist/404.html, with status 404, for any path
+// that has no file. Kept out of the search index.
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found · BipWatch" description="This page does not exist on BipWatch.">
+  <div class="shell nf" data-pagefind-ignore="all">
+    <span class="eyebrow">404</span>
+    <h1>There is no page here</h1>
+    <p class="muted">The link may be mistyped, or the page may have moved. BIP pages live at <code>/bip/&lt;number&gt;/</code>, for BIPs BipWatch has data on.</p>
+    <ul>
+      <li><a href="/">This week in BIPs</a></li>
+      <li><a href="/proposals/">All proposals</a></li>
+      <li><a href="/work/">What needs doing</a></li>
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .nf { padding-block: 64px 96px; max-width: 640px; }
+  .nf h1 { margin: 8px 0 12px; }
+  .nf ul { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .nf code { font-family: 'Geist Mono', ui-monospace, monospace; font-size: .9em; }
+</style>
