@@ -82,13 +82,16 @@ const NAV = [
   .bar { display: flex; align-items: center; gap: 12px 28px; flex-wrap: wrap; padding-block: 16px; }
   .mark { display: flex; align-items: center; color: var(--fg); text-decoration: none; }
   .mark :global(svg) { display: block; height: 30px; width: auto; }
+  /* The words BIP and WATCH are grey and turn white on hover, with the nav's fade; the owl stays white. */
+  .mark :global(.word) { fill: var(--muted); transition: fill 160ms ease; }
+  .mark:hover :global(.word), .mark:focus-visible :global(.word) { fill: var(--fg); }
   nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; flex-wrap: wrap; font-size: 14px; }
   /* One weight in every state, so a label never changes width; the hover
      background fades in and out. */
   nav a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 9px; color: var(--muted); font-weight: 500; text-decoration: none; transition: background-color 160ms ease, color 160ms ease; }
   nav a:hover { background: var(--line-strong); color: var(--fg); }
   nav a[aria-current='page'] { background: var(--fg); color: #000; }
-  @media (prefers-reduced-motion: reduce) { nav a { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { nav a, .mark :global(.word) { transition: none; } }
   main { padding-block: 28px 64px; }
   /* Room for the search box before Pagefind draws it, so the header does not grow. */
   .search { margin-left: auto; flex: 0 1 320px; min-width: 180px; min-height: 52px; position: relative; z-index: 5;
