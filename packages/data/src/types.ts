@@ -292,6 +292,9 @@ export interface WeekData {
   drafts: { title: string; url: string; date: string; where: string; closed: boolean }[];
   /** The 6 newest drafts whenever proposed (older exports lack it). */
   latest_drafts?: { title: string; url: string; date: string; where: string; closed: boolean }[];
+  /** The 12 latest merged pull requests and status changes whenever they happened (older exports lack them). */
+  latest_merged?: WeekData['merged'];
+  latest_status_changes?: WeekData['status_changes'];
   open_drafts: number;
   discussion: { posts: number; threads: number };
   waiting: { open: number; median_days: number };

@@ -2,7 +2,8 @@
 // /home2: an experimental homepage, next to the real one (pages/index.astro),
 // not linked from the nav and left out of search. Same data; different order:
 // the lead story with its highlights, needs and open work inside it, then "What's moving"
-// (latest drafts, most discussed, changed in the BIP repo; six each), then "Needs
+// (latest drafts, most discussed, the latest changes in the BIP repo; six
+// each, the drafts and repo changes whatever the week), then "Needs
 // attention" as its own section, then all activity, 10 at a time.
 import { NEED_DIMENSIONS, canonicalName, isoWeek, loadAll, loadPeople, loadPrStates, loadWeek, loadWeekly } from '@bipwatch/data';
 import Base from '../layouts/Base.astro';
@@ -52,14 +53,17 @@ const mainLabel = (labels: string[]) => labels.find((l) => l in LABEL_CHIP) ?? l
 type RepoRow = { number: number; date: string; bips: number[]; url: string; title: string; labels: string[]; status?: string };
 const repoRows: RepoRow[] = [];
 if (week) {
+  // The latest changes whatever the week; an older export only has this week's.
+  const mergedList = week.latest_merged ?? week.merged;
+  const statusList = week.latest_status_changes ?? week.status_changes;
   const taken = new Set<number>();
   const apart = (a: string, b: string) => Math.abs(Date.parse(a) - Date.parse(b)) / 86_400_000;
-  for (const m of week.merged) {
-    const k = week.status_changes.findIndex((c, i) => !taken.has(i) && m.bips.includes(c.bip) && apart(c.date, m.date) <= 1);
+  for (const m of mergedList) {
+    const k = statusList.findIndex((c, i) => !taken.has(i) && m.bips.includes(c.bip) && apart(c.date, m.date) <= 1);
     if (k >= 0) taken.add(k);
-    repoRows.push({ ...m, ...(k >= 0 ? { status: week.status_changes[k].status } : {}) });
+    repoRows.push({ ...m, ...(k >= 0 ? { status: statusList[k].status } : {}) });
   }
-  week.status_changes.forEach((c, i) => {
+  statusList.forEach((c, i) => {
     if (!taken.has(i)) repoRows.push({ number: 0, date: c.date, bips: [c.bip], url: `https://github.com/bitcoin/bips/commit/${c.sha}`, title: `BIP ${c.bip} moved to ${c.status}`, labels: [], status: c.status });
   });
   repoRows.sort((x, y) => y.date.localeCompare(x.date) || y.number - x.number);
@@ -176,15 +180,8 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
           </section>
 
           <section class="col" aria-labelledby="h-repo">
-            <div class="ch"><h2 id="h-repo">Changed in the BIP repo</h2><span class="faint">{week.merged.length} merged</span></div>
-            {week.status_changes.length === 0 && (
-              <p class="status">
-                {week.last_status_change
-                  ? <>No status changes this week. The last was <strong>BIP {week.last_status_change.bip}</strong> moving to {week.last_status_change.status} on {short(week.last_status_change.date)}.</>
-                  : 'No status changes this week.'}
-              </p>
-            )}
-            <ul class="merged cl" aria-label="Merged and status changes this week">
+            <div class="ch"><h2 id="h-repo">Changed in the BIP repo</h2><a href="https://github.com/bitcoin/bips/pulls?q=is%3Apr+is%3Amerged">All merged</a></div>
+            <ul class="merged cl" aria-label="Latest merges and status changes">
               {repoRows.slice(0, MOVING).map((m) => (
                 <li>
                   <a href={m.url} rel="noopener">
@@ -195,13 +192,13 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
                       ) : (
                         mainLabel(m.labels) && <span class:list={['pill', LABEL_CHIP[mainLabel(m.labels)]]}>{mainLabel(m.labels)}</span>
                       )}
-                      <span class="md faint">{short(m.date)}</span>
+                      <span class="md faint">{dated(m.date)}</span>
                     </span>
                     <span class="mt">{m.title}</span>
                   </a>
                 </li>
               ))}
-              {repoRows.length === 0 && <li class="none">Nothing merged this week.</li>}
+              {repoRows.length === 0 && <li class="none">Nothing merged yet.</li>}
             </ul>
           </section>
         </div>
@@ -333,8 +330,6 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
   .ch { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
   .col h2 { font-size: 17px; }
   .faint { color: var(--faint); font-size: 13px; }
-  .status { background: var(--inset); border-radius: 12px; padding: 12px 14px; font-size: 13.5px; color: var(--muted); }
-  .status strong { color: var(--fg); }
   .merged { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
   .merged a { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 12px; background: var(--card); text-decoration: none; color: var(--fg); }
   .mrow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }

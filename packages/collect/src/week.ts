@@ -13,6 +13,8 @@ const BIP_FILE = /bip-(\d{4})\.(?:mediawiki|md)/;
 const DRAFT_TITLE = /\b(BIP proposal|new BIP|BIP draft|draft BIP)\b/i;
 /** How many drafts the homepage lists, newest first, whatever the week. */
 const LATEST_DRAFTS = 6;
+/** How many recent merges and status changes the export keeps, whatever the week. */
+const LATEST_REPO = 12;
 const day = (d: Date | string) => new Date(d).toISOString().slice(0, 10);
 
 export async function weekData(db: pg.Pool, bipsDir: string, to = new Date()): Promise<WeekData> {
@@ -60,6 +62,13 @@ export async function weekData(db: pg.Pool, bipsDir: string, to = new Date()): P
     .filter(({ b }) => b.merged_at && b.merged_at >= since)
     .map(({ b }) => ({ number: b.number, title: b.title, url: b.url, date: day(b.merged_at!), labels: b.labels ?? [], bips: bipsOf(b) }))
     .sort((x, y) => x.date.localeCompare(y.date));
+  // The latest merges and status changes whatever the week, for a homepage
+  // column that a quiet week would otherwise leave nearly empty.
+  const latestMerged = prs
+    .filter(({ b }) => b.merged_at)
+    .sort((x, y) => y.b.merged_at!.localeCompare(x.b.merged_at!))
+    .slice(0, LATEST_REPO)
+    .map(({ b }) => ({ number: b.number, title: b.title, url: b.url, date: day(b.merged_at!), labels: b.labels ?? [], bips: bipsOf(b) }));
   const isNew = (b: { labels: string[] }) => (b.labels ?? []).includes('New BIP');
   const newPrs = prs.filter(({ b }) => isNew(b) && b.created_at >= since).map(({ b }) => b);
   const open = prs.filter(({ b }) => b.state === 'OPEN').map(({ b }) => b);
@@ -142,6 +151,8 @@ export async function weekData(db: pg.Pool, bipsDir: string, to = new Date()): P
     merged,
     drafts,
     latest_drafts: latestDrafts,
+    latest_merged: latestMerged,
+    latest_status_changes: real.slice(0, LATEST_REPO),
     open_drafts: prs.filter(({ b }) => isNew(b) && b.state === 'OPEN').length,
     discussion: { posts: threads.reduce((n, t) => n + t.posts, 0), threads: threads.length },
     waiting: { open: open.length, median_days: median },
