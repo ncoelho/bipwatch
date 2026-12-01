@@ -1,0 +1,24 @@
+id: task-sebastian-falbesoner-ce9ac20d
+bip: 352
+kind: task
+status: addressed
+area: testing
+statement: Consider adding a test vector for the BIP32 key derivation of scan
+  and spend keys (the authors decided it was out of scope and removed the unused
+  function).
+subject:
+  name: Sebastian Falbesoner
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1458#discussion_r1464111474
+  type: github
+  title: "BIP 352: Silent Payments"
+  date: 2024-01-23
+  retrieved: 2026-11-30
+  quote: It might be helpful to have a test vector for the key derivation?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-11-30
+  reviewed_by: null
