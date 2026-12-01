@@ -16,7 +16,6 @@ interface Props {
 const { title, description = 'An open layer of data, metadata and evidence on top of the Bitcoin BIP repository.', current } = Astro.props;
 const logo = logoSvg.replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
 const NAV = [
-  { key: 'week', label: 'This week', href: '/' },
   { key: 'proposals', label: 'Proposals', href: '/proposals/' },
   { key: 'work', label: 'What needs doing', href: '/work/' },
   { key: 'data', label: 'Open data', href: '/api/bips.json' },
@@ -41,7 +40,7 @@ const NAV = [
   <body>
     <header class="top" data-pagefind-ignore="all">
       <div class="shell bar">
-        <a class="mark" href="/" aria-label="BipWatch, home"><Fragment set:html={logo} /></a>
+        <a class="mark" href="/" aria-label="BipWatch, home" aria-current={current === 'week' ? 'page' : undefined}><Fragment set:html={logo} /></a>
         <nav aria-label="Main">
           <ul>
             {NAV.map((n) => (
@@ -85,9 +84,12 @@ const NAV = [
   .mark { display: flex; align-items: center; color: var(--fg); text-decoration: none; }
   .mark :global(svg) { display: block; height: 30px; width: auto; }
   nav ul { list-style: none; margin: 0; padding: 4px; display: flex; gap: 2px; flex-wrap: wrap; font-size: 14px; background: var(--panel); border-radius: 12px; }
-  nav a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 9px; color: var(--muted); text-decoration: none; }
-  nav a:hover { color: var(--fg); }
-  nav a[aria-current='page'] { background: var(--fg); color: #000; font-weight: 600; }
+  /* One weight in every state, so a label never changes width; the hover
+     background fades in and out. */
+  nav a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 9px; color: var(--muted); font-weight: 500; text-decoration: none; transition: background-color 160ms ease, color 160ms ease; }
+  nav a:hover { background: var(--line-strong); color: var(--fg); }
+  nav a[aria-current='page'] { background: var(--fg); color: #000; }
+  @media (prefers-reduced-motion: reduce) { nav a { transition: none; } }
   main { padding-block: 28px 64px; }
   /* Room for the search box before Pagefind draws it, so the header does not grow. */
   .search { margin-left: auto; flex: 0 1 320px; min-width: 180px; min-height: 52px; position: relative; z-index: 5;
