@@ -170,9 +170,14 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
             <div class="cl">
             {week.hot.slice(0, MOVING).map((h) => (
               <a class="hot" href={h.url} rel="noopener">
-                <span class="hl"><span class="it">{h.title}</span><span class:list={['hm', { nobip: !h.bips.length }]}>{h.bips.length ? h.bips.slice(0, 3).map((n) => `BIP ${n}`).join(', ') : 'No BIP linked'} · {h.source}</span></span>
-                <span class="bar" aria-hidden="true"><span class:list={[{ nobip: !h.bips.length }]} style={`width:${((h.posts / maxHot) * 100).toFixed(0)}%`}></span></span>
-                <span class="n mono">{h.posts}</span>
+                <span class="it">{h.title}</span>
+                <span class="hfoot">
+                  <span class:list={['hm', { nobip: !h.bips.length }]}>{h.bips.length ? h.bips.slice(0, 3).map((n) => `BIP ${n}`).join(', ') : 'No BIP linked'} · {h.source}</span>
+                  <span class="hc">
+                    <span class="bar" aria-hidden="true"><span class:list={[{ nobip: !h.bips.length }]} style={`width:${((h.posts / maxHot) * 100).toFixed(0)}%`}></span></span>
+                    <span class="n mono" aria-label={`${h.posts} posts`}>{h.posts}</span>
+                  </span>
+                </span>
               </a>
             ))}
             </div>
@@ -347,8 +352,10 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
   .ih { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
   .it { font-size: 14px; font-weight: 600; line-height: 1.35; }
   .iw { font-size: 13px; color: var(--muted); }
-  .hot { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: var(--card); text-decoration: none; color: var(--fg); min-height: 44px; }
-  .hl { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
+  /* Title on top at full width; who it is about, then the post count and its bar, below. */
+  .hot { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 12px; background: var(--card); text-decoration: none; color: var(--fg); min-height: 44px; }
+  .hfoot { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .hc { display: flex; align-items: center; gap: 8px; flex: none; }
   .hm { font-size: 12.5px; color: var(--faint); }
   .hm.nobip { color: var(--accent-ink); }
   .bar { display: block; flex: none; width: 56px; height: 6px; border-radius: 3px; background: var(--line-strong); }
