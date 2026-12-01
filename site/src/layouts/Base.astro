@@ -4,19 +4,20 @@
 // sources footer. Nav items appear once their page exists (New drafts is not
 // built yet).
 import '../styles/global.css';
+// The logo's paths use currentColor, so it takes the header's text colour.
+import logoSvg from '../assets/bipwatch-logo.svg?raw';
 
 interface Props {
   title: string;
   description?: string;
   /** Which nav item is the current page. */
-  current?: 'week' | 'proposals' | 'work' | 'data';
+  current?: 'week' | 'proposals' | 'work';
 }
 const { title, description = 'An open layer of data, metadata and evidence on top of the Bitcoin BIP repository.', current } = Astro.props;
+const logo = logoSvg.replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
 const NAV = [
-  { key: 'week', label: 'This week', href: '/' },
   { key: 'proposals', label: 'Proposals', href: '/proposals/' },
   { key: 'work', label: 'What needs doing', href: '/work/' },
-  { key: 'data', label: 'Open data', href: '/api/bips.json' },
 ] as const;
 ---
 <!doctype html>
@@ -38,10 +39,7 @@ const NAV = [
   <body>
     <header class="top" data-pagefind-ignore="all">
       <div class="shell bar">
-        <a class="mark" href="/">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--info)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-          BipWatch
-        </a>
+        <a class="mark" href="/" aria-label="BipWatch, home" aria-current={current === 'week' ? 'page' : undefined}><Fragment set:html={logo} /></a>
         <nav aria-label="Main">
           <ul>
             {NAV.map((n) => (
@@ -82,11 +80,18 @@ const NAV = [
   /* The header stays put while the page under it cross-fades. */
   .top { padding-top: env(safe-area-inset-top, 0px); view-transition-name: site-header; }
   .bar { display: flex; align-items: center; gap: 12px 28px; flex-wrap: wrap; padding-block: 16px; }
-  .mark { display: flex; align-items: center; gap: 9px; color: var(--fg); text-decoration: none; font-weight: 650; font-size: 17px; letter-spacing: -0.01em; }
-  nav ul { list-style: none; margin: 0; padding: 4px; display: flex; gap: 2px; flex-wrap: wrap; font-size: 14px; background: var(--panel); border-radius: 12px; }
-  nav a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 9px; color: var(--muted); text-decoration: none; }
-  nav a:hover { color: var(--fg); }
-  nav a[aria-current='page'] { background: var(--fg); color: #000; font-weight: 600; }
+  .mark { display: flex; align-items: center; color: var(--fg); text-decoration: none; }
+  .mark :global(svg) { display: block; height: 30px; width: auto; }
+  /* The words BIP and WATCH are grey and turn white on hover, with the nav's fade; the owl stays white. */
+  .mark :global(.word) { fill: var(--muted); transition: fill 160ms ease; }
+  .mark:hover :global(.word), .mark:focus-visible :global(.word) { fill: var(--fg); }
+  nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; flex-wrap: wrap; font-size: 14px; }
+  /* One weight in every state, so a label never changes width; the hover
+     background fades in and out. */
+  nav a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 9px; color: var(--muted); font-weight: 500; text-decoration: none; transition: background-color 160ms ease, color 160ms ease; }
+  nav a:hover { background: var(--line-strong); color: var(--fg); }
+  nav a[aria-current='page'] { background: var(--fg); color: #000; }
+  @media (prefers-reduced-motion: reduce) { nav a, .mark :global(.word) { transition: none; } }
   main { padding-block: 28px 64px; }
   /* Room for the search box before Pagefind draws it, so the header does not grow. */
   .search { margin-left: auto; flex: 0 1 320px; min-width: 180px; min-height: 52px; position: relative; z-index: 5;

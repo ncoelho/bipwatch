@@ -3,12 +3,16 @@
    Separate things by fill steps (--bg, --panel, --card), not borders. */
 :root {
   --bg: #000000;
-  --panel: #0F0F11;
-  --card: #18181B;
-  --inset: #141417;
-  --band: #141417;
-  --line: #1C1C20;
-  --line-strong: #26262B;
+  --panel: #161619;
+  --card: #202024;
+  --inset: #1C1C20;
+  --band: #1C1C20;
+  --line: #26262B;
+  --line-strong: #303036;
+  /* Hover fill for rows and buttons on a panel. */
+  --hover: #28282D;
+  /* Edge of the panel-level containers (lead story, columns, list panels). */
+  --panel-border: #ffffff10;
   --fg: #F2F2F3;
   --fg-2: #D4D4D8;
   --muted: #A1A1AA;
