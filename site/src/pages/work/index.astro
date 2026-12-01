@@ -318,7 +318,7 @@ const firstLeads = listRows.filter((r) => r.lead.tier === firstTier).map((r) => 
   :global(html.work-default) [data-row][data-off] { display: none; }
   .list li { scroll-margin-top: 16px; }
   .rowbtn { display: flex; gap: 12px; align-items: flex-start; width: 100%; min-height: 44px; text-align: left; padding: 12px 14px; border-radius: 12px; border: 0; background: var(--inset); color: var(--fg-2); transition: background-color 0.12s; }
-  .rowbtn:hover { background: #1E1E23; }
+  .rowbtn:hover { background: var(--hover); }
   li.sel > .rowbtn { background: var(--card); color: var(--fg); box-shadow: inset 0 0 0 1px var(--info); }
   .rt { display: flex; flex-direction: column; gap: 8px; min-width: 0; flex: 1 1 auto; }
   .rmeta { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
