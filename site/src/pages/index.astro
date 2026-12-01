@@ -373,6 +373,10 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
   .hollow i { display: block; width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1px #5A5A63; }
   /* Title on top at full width; who it is about, then the post count and its bar, below. */
   .hot { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 12px; background: var(--card); text-decoration: none; color: var(--fg); min-height: 44px; }
+  /* What's moving rows: a lighter fill on hover, fading in and out like the nav. */
+  .moving .item, .moving .hot, .moving .merged a { transition: background-color 160ms ease; }
+  .moving .item:hover, .moving .hot:hover, .moving .merged a:hover,
+  .moving .item:focus-visible, .moving .hot:focus-visible, .moving .merged a:focus-visible { background: var(--hover); }
   .hfoot { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
   .hc { display: flex; align-items: center; gap: 8px; flex: none; }
   .hm { font-size: 12.5px; color: var(--faint); }
