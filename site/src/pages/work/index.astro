@@ -265,15 +265,17 @@ const firstTier = TIERS.find((t) => items.some((i) => i.tier === t)) ?? 'attenti
   .sub { font-weight: 400; color: var(--faint); font-size: 14px; }
   .lh { display: flex; justify-content: space-between; align-items: center; gap: 10px 16px; flex-wrap: wrap; }
   .clear { min-height: 32px; padding: 4px 12px; border-radius: 999px; border: 0; font-size: 13px; background: var(--info-ground); color: var(--info-ink); }
-  .controls { display: flex; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; align-items: center; }
-  .left { display: flex; gap: 10px 16px; flex-wrap: wrap; align-items: center; min-width: 0; }
+  .controls { display: flex; justify-content: space-between; gap: 10px 12px; flex-wrap: wrap; align-items: center; }
+  .left { display: flex; gap: 10px 12px; flex-wrap: wrap; align-items: center; min-width: 0; }
   .bipsel { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--faint); max-width: 100%; }
   .selwrap { position: relative; display: inline-flex; align-items: center; max-width: 100%; }
-  select { appearance: none; -webkit-appearance: none; height: 40px; padding: 0 36px 0 14px; border-radius: 10px; border: 0; font: inherit; font-size: 14px; min-width: 280px; max-width: 100%; cursor: pointer; background: var(--card); color: var(--fg); }
+  /* Narrow, with long BIP titles cut off, so the kind filters and sort stay on one row. */
+  select { appearance: none; -webkit-appearance: none; height: 36px; padding: 0 32px 0 12px; border-radius: 10px; border: 0; font: inherit; font-size: 13px; width: 170px; max-width: 100%; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; cursor: pointer; background: var(--card); color: var(--fg); }
   select.on { background: var(--info-ground); color: var(--info-ink); font-weight: 600; }
   select option { background: var(--card); color: var(--fg); }
   .chev { position: absolute; right: 12px; pointer-events: none; color: var(--muted); }
-  .kinds { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .kinds { display: flex; gap: 6px; flex-wrap: nowrap; align-items: center; }
+  .kpill { white-space: nowrap; }
   .kpill { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 4px 12px; border-radius: 999px; border: 0; font-size: 13px; background: var(--card); color: var(--fg-2); }
   .kpill[aria-pressed='true'] { background: var(--fg); color: #000; font-weight: 600; }
   /* Priority groups (lib/triage.ts). */
@@ -355,7 +357,8 @@ const firstTier = TIERS.find((t) => items.some((i) => i.tier === t)) ?? 'attenti
   .pbar span { display: block; height: 100%; border-radius: 4px; background: var(--accent); }
   .pn { font-size: 13px; text-align: right; color: var(--accent-ink); }
   @media (max-width: 640px) {
-    select { min-width: 0; width: 100%; }
+    select { width: 100%; }
+    .kinds { flex-wrap: wrap; }
     .bipsel, .selwrap { width: 100%; }
     .side { position: static; }
     .prow { grid-template-columns: 1fr 40px; }
