@@ -32,6 +32,26 @@ const workList = [...attention, ...rowsOf.filter((r) => r.lead.tier === 'importa
 
 const LABEL_CHIP: Record<string, string> = { 'Proposed BIP modification': 'info', 'BIP Update by Owner': 'info', 'New BIP': 'layer', Fixups: '', Process: '', 'Bug fix': 'accent' };
 const mainLabel = (labels: string[]) => labels.find((l) => l in LABEL_CHIP) ?? labels[0] ?? '';
+
+// "Changed in the BIP repo" as one list, newest first: every merged pull
+// request, carrying the status change it made (matched by BIP, within a day),
+// and a row of its own for a status change that came without one.
+type RepoRow = { number: number; date: string; bips: number[]; url: string; title: string; labels: string[]; status?: string };
+const repoRows: RepoRow[] = [];
+if (week) {
+  const taken = new Set<number>();
+  const apart = (a: string, b: string) => Math.abs(Date.parse(a) - Date.parse(b)) / 86_400_000;
+  for (const m of week.merged) {
+    const k = week.status_changes.findIndex((c, i) => !taken.has(i) && m.bips.includes(c.bip) && apart(c.date, m.date) <= 1);
+    if (k >= 0) taken.add(k);
+    repoRows.push({ ...m, ...(k >= 0 ? { status: week.status_changes[k].status } : {}) });
+  }
+  week.status_changes.forEach((c, i) => {
+    if (!taken.has(i)) repoRows.push({ number: 0, date: c.date, bips: [c.bip], url: `https://github.com/bitcoin/bips/commit/${c.sha}`, title: `BIP ${c.bip} moved to ${c.status}`, labels: [], status: c.status });
+  });
+  repoRows.sort((x, y) => y.date.localeCompare(x.date) || y.number - x.number);
+}
+const STATUS_CHIP: Record<string, string> = { Deployed: 'good', Complete: 'good', Final: 'good', Active: 'good', Closed: '', Withdrawn: '', Rejected: '' };
 const FEED = [
   { key: 'all', label: 'All' },
   { key: 'merged', label: 'Merged' },
@@ -82,24 +102,32 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
           )}
 
           <section class="repo" aria-labelledby="h-repo">
-            <div class="rh"><h2 id="h-repo">Changed in the BIP repo</h2><span class="faint">{week.commits} commits</span></div>
-            <div class="status">
-              {week.status_changes.length
-                ? week.status_changes.map((s) => <div><strong>BIP {s.bip}</strong> moved to {s.status} on {short(s.date)}.</div>)
-                : week.last_status_change
+            <div class="rh"><h2 id="h-repo">Changed in the BIP repo</h2><span class="faint">{week.merged.length} merged · {week.status_changes.length} status {week.status_changes.length === 1 ? 'change' : 'changes'}</span></div>
+            {week.status_changes.length === 0 && (
+              <p class="status">
+                {week.last_status_change
                   ? <>No status changes this week. The last was <strong>BIP {week.last_status_change.bip}</strong> moving to {week.last_status_change.status} on {short(week.last_status_change.date)}.</>
                   : 'No status changes this week.'}
-            </div>
-            <ul class="merged" data-scroll-list aria-label="Pull requests merged this week">
-              {[...week.merged].sort((x, y) => y.date.localeCompare(x.date) || y.number - x.number).map((m) => (
+              </p>
+            )}
+            <ul class="merged" data-scroll-list aria-label="Merged and status changes this week">
+              {repoRows.map((m) => (
                 <li>
                   <a href={m.url} rel="noopener">
-                    <span class="mrow"><span class="mono mb">{m.bips.length ? m.bips.map((n) => `BIP ${n}`).join(', ') : 'process'}</span>{mainLabel(m.labels) && <span class:list={['pill', LABEL_CHIP[mainLabel(m.labels)]]}>{mainLabel(m.labels)}</span>}<span class="md faint">{short(m.date)}</span></span>
+                    <span class="mrow">
+                      <span class="mono mb">{m.bips.length ? m.bips.map((n) => `BIP ${n}`).join(', ') : 'process'}</span>
+                      {m.status ? (
+                        <span class:list={['pill', STATUS_CHIP[m.status] ?? 'info']}>Status → {m.status}</span>
+                      ) : (
+                        mainLabel(m.labels) && <span class:list={['pill', LABEL_CHIP[mainLabel(m.labels)]]}>{mainLabel(m.labels)}</span>
+                      )}
+                      <span class="md faint">{short(m.date)}</span>
+                    </span>
                     <span class="mt">{m.title}</span>
                   </a>
                 </li>
               ))}
-              {week.merged.length === 0 && <li class="none">Nothing merged this week.</li>}
+              {repoRows.length === 0 && <li class="none">Nothing merged this week.</li>}
             </ul>
           </section>
         </div>
