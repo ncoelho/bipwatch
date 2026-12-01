@@ -11,14 +11,13 @@ interface Props {
   title: string;
   description?: string;
   /** Which nav item is the current page. */
-  current?: 'week' | 'proposals' | 'work' | 'data';
+  current?: 'week' | 'proposals' | 'work';
 }
 const { title, description = 'An open layer of data, metadata and evidence on top of the Bitcoin BIP repository.', current } = Astro.props;
 const logo = logoSvg.replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
 const NAV = [
   { key: 'proposals', label: 'Proposals', href: '/proposals/' },
   { key: 'work', label: 'What needs doing', href: '/work/' },
-  { key: 'data', label: 'Open data', href: '/api/bips.json' },
 ] as const;
 ---
 <!doctype html>
