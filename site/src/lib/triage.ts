@@ -46,6 +46,9 @@ const NOT_YET_GOOD = 4;
 export const FRESH_DAYS = 90;
 export const OLD_DAYS = 730;
 
+/** Reasons without the item's age, for list rows that already show when it was raised. */
+export const withoutAge = (reasons: string[]) => reasons.filter((r) => !/^Raised [\d.]+ (days?|weeks?|months?|years?) ago$/.test(r));
+
 export interface Triage {
   tier: Tier;
   reasons: string[];
