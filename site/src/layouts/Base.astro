@@ -47,7 +47,12 @@ const NAV = [
             ))}
           </ul>
         </nav>
-        <div class="search" id="search" role="search" aria-label="Search BIPs and discussions"></div>
+        <div class="search" role="search" data-search>
+          <svg class="glass" width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM2 9a7 7 0 1 1 12.45 4.39l3.08 3.08a.75.75 0 1 1-1.06 1.06l-3.08-3.08A7 7 0 0 1 2 9Z" clip-rule="evenodd" /></svg>
+          <input type="search" placeholder="Search BIPs and discussions" aria-label="Search BIPs and discussions" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" />
+          <kbd class="key" aria-hidden="true">/</kbd>
+          <div class="results" id="search-results" role="listbox" aria-label="Search results" data-results hidden></div>
+        </div>
       </div>
     </header>
     <main><slot /></main>
@@ -55,23 +60,9 @@ const NAV = [
       <span>Built from bitcoin/bips, its pull requests, Delving Bitcoin and the bitcoin-dev list. Every item links to its source. Data is CC0.</span>
       <span class="links"><a href="/api/bips.json">Open data</a><a href="https://github.com/ncoelho/bipwatch">How we curate</a></span>
     </footer>
-    <script is:inline>
-      // Pagefind indexes the built site (npm run build); in dev there is no
-      // index and the box stays empty.
-      (function () {
-        var box = document.getElementById('search');
-        if (!box) return;
-        var css = document.createElement('link');
-        css.rel = 'stylesheet';
-        css.href = '/pagefind/pagefind-ui.css';
-        var s = document.createElement('script');
-        s.src = '/pagefind/pagefind-ui.js';
-        s.onload = function () {
-          document.head.appendChild(css);
-          new window.PagefindUI({ element: '#search', showSubResults: true, showImages: false, translations: { placeholder: 'Search BIPs and discussions' } });
-        };
-        document.head.appendChild(s);
-      })();
+    <script>
+      import { initSearch } from '../lib/search.ts';
+      initSearch();
     </script>
   </body>
 </html>
@@ -93,12 +84,35 @@ const NAV = [
   nav a[aria-current='page'] { background: var(--fg); color: #000; }
   @media (prefers-reduced-motion: reduce) { nav a, .mark :global(.word) { transition: none; } }
   main { padding-block: 28px 64px; }
-  /* Room for the search box before Pagefind draws it, so the header does not grow. */
-  .search { margin-left: auto; flex: 0 1 320px; min-width: 180px; min-height: 52px; position: relative; z-index: 5;
-    --pagefind-ui-scale: 0.8; --pagefind-ui-primary: var(--link); --pagefind-ui-text: var(--fg);
-    --pagefind-ui-background: var(--panel); --pagefind-ui-border: var(--line-strong); --pagefind-ui-tag: var(--card);
-    --pagefind-ui-border-width: 1px; --pagefind-ui-border-radius: 12px; --pagefind-ui-font: var(--sans); }
-  .search :global(.pagefind-ui__drawer) { position: absolute; right: 0; width: min(560px, calc(100vw - 40px)); max-height: 70vh; overflow-y: auto; background: var(--panel); border-radius: 14px; padding: 0 16px; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6); }
+  /* Search (lib/search.ts): the input is in the HTML, so it is there on the
+     first frame; Pagefind loads on first use and the results drop down. */
+  .search { margin-left: auto; flex: 0 1 320px; min-width: 180px; position: relative; z-index: 5; }
+  .search input {
+    width: 100%; height: 42px; padding: 0 36px 0 38px; border-radius: 12px;
+    border: 1px solid var(--line-strong); background: var(--panel); color: var(--fg);
+    font: inherit; font-size: 14px; outline: none; transition: border-color 160ms ease;
+  }
+  .search input::placeholder { color: var(--faint); }
+  .search input:focus { border-color: var(--info); }
+  .search input::-webkit-search-cancel-button { display: none; }
+  .glass { position: absolute; left: 13px; top: 13px; color: var(--faint); pointer-events: none; }
+  .key { position: absolute; right: 10px; top: 10px; min-width: 22px; height: 22px; display: grid; place-items: center; border-radius: 6px; font: 12px var(--mono, monospace); color: var(--faint); box-shadow: inset 0 0 0 1px var(--line-strong); pointer-events: none; }
+  .search:focus-within .key { display: none; }
+  .results {
+    position: absolute; right: 0; top: calc(100% + 8px); width: min(560px, calc(100vw - 40px)); max-height: 70vh; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 4px; padding: 8px; border-radius: 14px;
+    background: var(--panel); border: 1px solid var(--panel-border); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+  }
+  .results[hidden] { display: none; }
+  .results :global(.hit) { display: flex; flex-direction: column; }
+  .results :global(a) { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border-radius: 10px; color: var(--fg); text-decoration: none; }
+  .results :global(a.sub) { margin-left: 16px; padding-block: 6px; }
+  .results :global(a:hover), .results :global(a[aria-selected='true']) { background: var(--hover); }
+  .results :global(.t) { font-size: 14px; font-weight: 600; line-height: 1.35; }
+  .results :global(a.sub .t) { font-size: 13px; font-weight: 500; color: var(--fg-2); }
+  .results :global(.ex) { font-size: 13px; line-height: 1.45; color: var(--muted); }
+  .results :global(mark) { background: none; color: var(--accent-ink); font-weight: 600; }
+  .results :global(.note) { margin: 0; padding: 10px 12px; font-size: 13px; color: var(--muted); }
   .foot {
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 20px;
     border-top: 1px solid var(--line); padding-block: 20px calc(28px + env(safe-area-inset-bottom, 0px));
