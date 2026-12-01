@@ -11,6 +11,7 @@
 // button in work-explorer.ts.
 import { canonicalName, loadAll, loadPeople } from '@bipwatch/data';
 import Base from '../../layouts/Base.astro';
+import KindIcon from '../../components/KindIcon.astro';
 import { TIERS, TIER_HINT, TIER_LABEL, withoutAge } from '../../lib/triage.ts';
 import { raisedLabel } from '../../lib/topics.ts';
 import {
@@ -30,7 +31,6 @@ const titleOf = new Map(all.map((b) => [b.bip.number, b.bip.title]));
 const built = today.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 const short = (d?: string) => (d ? new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : 'in the spec');
 const aKey = (a: Area) => a || 'none';
-const kindMark = (k: string) => (k === 'objection' ? 'sq' : k === 'open-question' ? 'dia' : 'bar');
 const siblings = (key: string) => listRows.filter((r) => r.lead.pieceKey === key).length;
 // One row per request: items in a topic (topics.yaml) show once.
 const listRows = workRows(items, all);
@@ -114,7 +114,7 @@ const firstTier = TIERS.find((t) => items.some((i) => i.tier === t)) ?? 'attenti
           <div class="kinds" role="group" aria-label="Filter by kind">
             {KINDS.map((k) => (
               <button type="button" class="kpill" data-kind-pill={k.key} aria-pressed={k.key === '' ? 'true' : 'false'}>
-                {k.key && <span class:list={['mark', kindMark(k.key)]} aria-hidden="true"></span>}
+                {k.key && <KindIcon kind={k.key} size="sm" />}
                 {k.label} <span class="mono kn" data-count>{k.key ? items.filter((i) => i.kind === k.key).length : items.length}</span>
               </button>
             ))}
@@ -137,7 +137,7 @@ const firstTier = TIERS.find((t) => items.some((i) => i.tier === t)) ?? 'attenti
               return (
               <li id={`w-${i.id}`} data-row data-id={i.id} data-members={r.others.map((o) => o.id).join(' ') || undefined} data-bip={i.bip} data-area={aKey(i.area)} data-piece={i.pieceKey} data-piece-name={i.piece} data-kind={i.kind} data-tier={i.tier} data-date={i.date ?? ''}>
                 <button type="button" class="rowbtn" data-select aria-pressed="false">
-                  <span class:list={['mark', kindMark(i.kind)]} aria-hidden="true"></span>
+                  <KindIcon kind={i.kind} />
                   <span class="rt">
                     <span class="rmeta">
                       <span class="bchip mono">BIP {i.bip}</span>
@@ -304,10 +304,6 @@ const firstTier = TIERS.find((t) => items.some((i) => i.tier === t)) ?? 'attenti
   .sort { display: flex; gap: 4px; padding: 3px; border-radius: 999px; background: var(--card); }
   .sort button { min-height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font-size: 13px; }
   .sort button[aria-pressed='true'] { background: var(--fg); color: #000; font-weight: 600; }
-  .mark { flex: none; display: inline-block; background: var(--accent); }
-  .mark.sq { width: 10px; height: 10px; border-radius: 2px; }
-  .mark.dia { width: 9px; height: 9px; transform: rotate(45deg); }
-  .mark.bar { width: 14px; height: 5px; border-radius: 2px; }
   .split { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
   .listcol { flex: 3 1 460px; min-width: 0; }
   .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
@@ -315,8 +311,6 @@ const firstTier = TIERS.find((t) => items.some((i) => i.tier === t)) ?? 'attenti
   .list li { scroll-margin-top: 16px; }
   .rowbtn { display: flex; gap: 12px; align-items: flex-start; width: 100%; min-height: 44px; text-align: left; padding: 12px 14px; border-radius: 12px; border: 0; background: var(--inset); color: var(--fg-2); transition: background-color 0.12s; }
   .rowbtn:hover { background: #1E1E23; }
-  .rowbtn .mark { margin-top: 6px; }
-  .rowbtn .mark.bar { margin-top: 9px; }
   li.sel > .rowbtn { background: var(--card); color: var(--fg); box-shadow: inset 0 0 0 1px var(--info); }
   .rt { display: flex; flex-direction: column; gap: 8px; min-width: 0; flex: 1 1 auto; }
   .rmeta { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
