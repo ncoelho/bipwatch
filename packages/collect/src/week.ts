@@ -11,6 +11,8 @@ import { git } from './bips/git.ts';
 
 const BIP_FILE = /bip-(\d{4})\.(?:mediawiki|md)/;
 const DRAFT_TITLE = /\b(BIP proposal|new BIP|BIP draft|draft BIP)\b/i;
+/** How many drafts the homepage lists, newest first, whatever the week. */
+const LATEST_DRAFTS = 6;
 const day = (d: Date | string) => new Date(d).toISOString().slice(0, 10);
 
 export async function weekData(db: pg.Pool, bipsDir: string, to = new Date()): Promise<WeekData> {
@@ -80,21 +82,41 @@ export async function weekData(db: pg.Pool, bipsDir: string, to = new Date()): P
     [since],
   );
   const SOURCE = { delving: 'Delving Bitcoin', 'mailing-list': 'bitcoin-dev', github: 'GitHub' } as Record<string, string>;
-  const listDrafts = threads.filter((t) => t.source !== 'github' && t.first >= new Date(since) && DRAFT_TITLE.test(t.title ?? ''));
-  const draftList = [
-    ...newPrs.map((b) => ({ title: b.title.replace(/^(New BIP|BIP draft):\s*/i, ''), url: b.url, date: day(b.created_at), where: `bitcoin/bips #${b.number}`, closed: b.state !== 'OPEN' })),
-    ...listDrafts.map((t) => ({ title: (t.title ?? '').replace(/^\[?(BIP proposal|BIP draft)\]?:?\s*/i, ''), url: t.url, date: day(t.first), where: SOURCE[t.source], closed: false })),
-  ].sort((x, y) => x.date.localeCompare(y.date));
-  // One draft proposed in several places is one entry, oldest venue first.
-  const key = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().slice(0, 40);
-  const byTitle = new Map<string, (typeof draftList)[number]>();
-  for (const d of draftList) {
-    const k = key(d.title);
-    const seen = byTitle.get(k);
-    if (seen) seen.where = `${seen.where} · ${d.where}`;
-    else byTitle.set(k, { ...d });
-  }
-  const drafts = [...byTitle.values()].sort((x, y) => y.date.localeCompare(x.date));
+  // New BIPs proposed: "New BIP" pull requests and list or forum threads whose
+  // title proposes one. One draft proposed in several places is one entry,
+  // oldest venue first.
+  type DraftThread = { source: string; title: string | null; url: string; first: Date };
+  const draftsOf = (prList: typeof prs[number]['b'][], threadList: DraftThread[]) => {
+    const list = [
+      ...prList.map((b) => ({ title: b.title.replace(/^(New BIP|BIP drafts?|BIP proposals?):\s*/i, ''), url: b.url, date: day(b.created_at), where: `bitcoin/bips #${b.number}`, closed: b.state !== 'OPEN' })),
+      ...threadList.map((t) => ({ title: (t.title ?? '').replace(/^\[?(BIP proposals?|BIP drafts?)\]?:?\s*/i, ''), url: t.url, date: day(t.first), where: SOURCE[t.source], closed: false })),
+    ].sort((x, y) => x.date.localeCompare(y.date));
+    const key = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().slice(0, 40);
+    const byTitle = new Map<string, (typeof list)[number]>();
+    for (const d of list) {
+      const seen = byTitle.get(key(d.title));
+      if (seen) seen.where = `${seen.where} · ${d.where}`;
+      else byTitle.set(key(d.title), { ...d });
+    }
+    return [...byTitle.values()].sort((x, y) => y.date.localeCompare(x.date));
+  };
+  const drafts = draftsOf(
+    newPrs,
+    threads.filter((t) => t.source !== 'github' && t.first >= new Date(since) && DRAFT_TITLE.test(t.title ?? '')),
+  );
+  // The latest drafts whenever they were proposed, for a homepage column that
+  // a quiet week would otherwise leave nearly empty.
+  const { rows: draftThreads } = await db.query<DraftThread>(
+    `SELECT source, title, url, first FROM (
+       SELECT DISTINCT ON (source, thread_key) source, title, url, posted_at AS first
+         FROM documents
+        WHERE source IN ('delving', 'mailing-list') AND title IS NOT NULL AND url IS NOT NULL AND posted_at IS NOT NULL
+        ORDER BY source, thread_key, posted_at, id) x
+      WHERE title ~* $1
+      ORDER BY first DESC LIMIT 40`,
+    ['\\m(BIP proposal|new BIP|BIP draft|draft BIP)\\M'],
+  );
+  const latestDrafts = draftsOf(prs.filter(({ b }) => isNew(b)).map(({ b }) => b), draftThreads).slice(0, LATEST_DRAFTS);
   // A thread is about the BIPs its title names; else the ones its posts mention.
   const titleBips = (t: string) => [...new Set([...t.matchAll(/\bBIP[ -]?0*(\d{1,4})\b/gi)].map((m) => Number(m[1])))];
   const hot = threads
@@ -119,6 +141,7 @@ export async function weekData(db: pg.Pool, bipsDir: string, to = new Date()): P
     commits,
     merged,
     drafts,
+    latest_drafts: latestDrafts,
     open_drafts: prs.filter(({ b }) => isNew(b) && b.state === 'OPEN').length,
     discussion: { posts: threads.reduce((n, t) => n + t.posts, 0), threads: threads.length },
     waiting: { open: open.length, median_days: median },

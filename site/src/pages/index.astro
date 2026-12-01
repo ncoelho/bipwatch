@@ -20,6 +20,10 @@ const now = new Date();
 const story = loadWeekly(isoWeek(now)) ?? loadWeekly(isoWeek(new Date(now.getTime() - 7 * 86_400_000)));
 const sb = story ? byNumber.get(story.bip) : undefined;
 const tiles = story && sb ? story.tiles.map((k) => storyTile(k, sb, prs)).filter((t) => t !== null) : [];
+// The latest drafts whenever proposed; an older export only has this week's.
+const drafts = week?.latest_drafts ?? week?.drafts ?? [];
+// "23 Nov", or "23 Nov 2025" outside the current year.
+const dated = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', ...(d.slice(0, 4) === String(now.getUTCFullYear()) ? {} : { year: 'numeric' }), timeZone: 'UTC' });
 const short = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 const bipChip = (n: number) => (byNumber.has(n) ? { href: bipHref(n), label: `BIP ${n}` } : { href: `https://github.com/bitcoin/bips/blob/master/bip-${String(n).padStart(4, '0')}.md`, label: `BIP ${n}` });
 
@@ -138,16 +142,15 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
         </div>
         <div class="moving" data-moving>
           <section class="col" aria-labelledby="h-drafts">
-            <div class="ch"><h2 id="h-drafts">New BIP drafts</h2><a href="https://github.com/bitcoin/bips/pulls?q=is%3Apr+is%3Aopen+label%3A%22New+BIP%22">{week.open_drafts} open drafts</a></div>
+            <div class="ch"><h2 id="h-drafts">Latest BIP drafts</h2><a href="https://github.com/bitcoin/bips/pulls?q=is%3Apr+is%3Aopen+label%3A%22New+BIP%22">{week.open_drafts} open drafts</a></div>
             <div class="cl">
-            {week.drafts.map((d) => (
+            {drafts.map((d) => (
               <a class="item" href={d.url} rel="noopener">
                 <span class="ih"><span class="it">{d.title}</span>{d.closed && <span class="pill">closed</span>}</span>
-                <span class="iw">{d.where} · {short(d.date)}</span>
-                <span class="ev"><span class="hollow" aria-hidden="true"><i></i><i></i><i></i></span>No problem evidence recorded yet</span>
+                <span class="iw">{d.where} · {dated(d.date)}</span>
               </a>
             ))}
-            {week.drafts.length === 0 && <p class="none">No new drafts this week.</p>}
+            {drafts.length === 0 && <p class="none">No drafts recorded yet.</p>}
             </div>
           </section>
 
@@ -349,9 +352,6 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
   .ih { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
   .it { font-size: 14px; font-weight: 600; line-height: 1.35; }
   .iw { font-size: 13px; color: var(--muted); }
-  .ev { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--faint); }
-  .hollow { display: flex; gap: 3px; }
-  .hollow i { display: block; width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1px #5A5A63; }
   .hot { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: var(--card); text-decoration: none; color: var(--fg); min-height: 44px; }
   .hl { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
   .hm { font-size: 12.5px; color: var(--faint); }
