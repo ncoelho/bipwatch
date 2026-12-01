@@ -1,0 +1,26 @@
+id: task-josibake-60483fa7
+bip: 352
+kind: task
+status: open
+area: design
+part_of: BIP 329
+statement: Specify how silent payment labels are serialized and backed up,
+  either in a follow-up BIP or by extending an existing wallet metadata BIP such
+  as BIP 329.
+subject:
+  name: josibake
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1458#discussion_r1416816024
+  type: github
+  title: "BIP 352: Silent Payments"
+  date: 2023-12-06
+  retrieved: 2026-11-29
+  quote: I'd prefer we propose a follow-up BIP for silent payment labels, or
+    update any existing wallet metadata BIPs
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-11-29
+  reviewed_by: null
