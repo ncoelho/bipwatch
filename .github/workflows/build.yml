@@ -4,10 +4,10 @@ on:
   push:
     branches: [main]
   schedule:
-    # Nightly, picks up anything merged without a push trigger. When the site
-    # is deployed, consider every few hours so the Sources section stays
-    # current on the live site.
-    - cron: '17 3 * * *'
+    # Four times a day (03:17, 09:17, 15:17, 21:17 UTC): picks up anything
+    # merged without a push trigger and keeps the Sources section and the
+    # archive-backed exports current on the live site.
+    - cron: '17 3,9,15,21 * * *'
   workflow_dispatch:
 
 concurrency:
