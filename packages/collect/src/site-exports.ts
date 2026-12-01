@@ -24,7 +24,7 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { findDataDir, loadAll } from '@bipwatch/data';
 import { changelogEntries } from './bips/changelog.ts';
-import { bipsRepoDir, showFile } from './bips/git.ts';
+import { bipsRepoDir, git, showFile, updateBipsRepo } from './bips/git.ts';
 import { specHistory, type SpecChange } from './bips/history.ts';
 import { connect } from './db.ts';
 import { weekData } from './week.ts';
@@ -93,6 +93,15 @@ async function main() {
     if (!values.optional) throw new Error(why);
     console.log(`site-exports: ${why}, so no spec history.`);
   } else {
+    // Fetch first: everything below reads origin/master, and a clone left
+    // unfetched made the homepage report no status changes and 0 commits for
+    // a week with five. Offline, carry on with what the clone has, and say so.
+    try {
+      await updateBipsRepo(bipsDir);
+    } catch (e) {
+      const tip = (await git(bipsDir, 'log', '-1', '--format=%cs', 'origin/master').catch(() => '?')).trim();
+      console.log(`site-exports: could not fetch bitcoin/bips (${(e as Error).message.split('\n')[0]}); using the clone as of ${tip}.`);
+    }
     for (const { bip } of bundles) {
       const text = await showFile(bipsDir, 'origin/master', bip.spec.path);
       if (!text) continue;
