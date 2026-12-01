@@ -1,0 +1,26 @@
+id: stance-polespinasa-f66f39f5
+bip: 54
+kind: stance
+stance: ack
+scope: implementation
+change:
+  url: https://github.com/bitcoin/bitcoin/pull/35793
+  title: Implement BIP 54 (Consensus Cleanup) without mainnet activation
+statement: polespinasa approved the Bitcoin Core pull request implementing BIP
+  54 (Consensus Cleanup) without mainnet activation, leaving only minor nits.
+subject:
+  name: polespinasa
+  type: person
+applies_to_version: 1.0.0
+source:
+  url: https://github.com/bitcoin/bitcoin/pull/35793#pullrequestreview-6116954639
+  type: github
+  title: Implement BIP 54 (Consensus Cleanup) without mainnet activation
+  date: 2026-11-30
+  retrieved: 2026-12-01
+  quote: ACK 58b418f85582b559ad9ac718e42251e5bc5aab3a
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-01
+  reviewed_by: null
