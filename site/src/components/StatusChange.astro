@@ -1,0 +1,17 @@
+---
+// A status change: the old status, an arrow, the new one. Without the old
+// status (an older export), just the new one.
+import StatusPill from './StatusPill.astro';
+
+interface Props { from?: string; to: string }
+const { from, to } = Astro.props;
+---
+<span class="stchange" aria-label={from ? `Status changed from ${from} to ${to}` : `Status changed to ${to}`}>
+  {from && <><StatusPill status={from} /><span class="arr" aria-hidden="true">→</span></>}
+  <StatusPill status={to} />
+</span>
+
+<style>
+  .stchange { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .arr { color: var(--faint); font-size: 14px; }
+</style>

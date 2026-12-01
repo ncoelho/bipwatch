@@ -1,0 +1,12 @@
+---
+// A BIP's official status as a chip, one colour per lifecycle step
+// everywhere on the site (lib/view.ts lifecycleStep maps BIP 2 names onto
+// BIP 3's): Idea outlined, Draft violet, Complete soft blue, Deployed solid
+// blue, Closed dashed. The text stays the status as written.
+import { lifecycleStep } from '../lib/view.ts';
+
+interface Props { status: string; class?: string; /** Words before the status, e.g. "Official status:". */ prefix?: string }
+const { status, class: extra, prefix } = Astro.props;
+const step = lifecycleStep(status).toLowerCase();
+---
+<span class:list={['pill', `st-${step}`, extra]}>{prefix && `${prefix} `}{status}</span>

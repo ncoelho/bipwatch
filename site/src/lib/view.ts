@@ -334,10 +334,11 @@ export function storyTile(key: string, b: BipBundle, prs: { prs: Record<string, 
   return null;
 }
 
-/** "7–14 November" or "28 October – 4 November". */
+/** "7–14 Nov" or "28 Oct – 4 Nov". */
 export function weekRange(from: string, to: string): string {
   const f = new Date(`${from}T00:00:00Z`);
   const t = new Date(`${to}T00:00:00Z`);
-  const month = (d: Date) => d.toLocaleDateString('en-GB', { month: 'long', timeZone: 'UTC' });
+  // Fixed names: en-GB shortens September to "Sept".
+  const month = (d: Date) => ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getUTCMonth()];
   return f.getUTCMonth() === t.getUTCMonth() ? `${f.getUTCDate()}–${t.getUTCDate()} ${month(t)}` : `${f.getUTCDate()} ${month(f)} – ${t.getUTCDate()} ${month(t)}`;
 }
