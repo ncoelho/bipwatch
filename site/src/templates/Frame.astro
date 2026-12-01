@@ -10,6 +10,7 @@
 // the overview, and the fact rail shows only there.
 import { dataChecks, loadPrStates, loadSpecHistory, type BipBundle } from '@bipwatch/data';
 import AtAGlance from '../components/frame/AtAGlance.astro';
+import StatusPill from '../components/StatusPill.astro';
 import ApplicationsHero from '../components/layer/ApplicationsHero.astro';
 import CoreTrack from '../components/layer/CoreTrack.astro';
 import ConsensusHero from '../components/layer/ConsensusHero.astro';
@@ -58,7 +59,7 @@ const sections = [
     <h1><span class="num">BIP {bip.number}</span> {bip.title}</h1>
     <div class="chips">
       {bip.layer && <span class="pill">{bip.layer}</span>}
-      <span class="pill">Official status: {bip.status}</span>
+      <StatusPill status={bip.status} prefix="Official status:" />
       {bip.bipwatch.category && <span class="pill layer">{CATEGORY_LABEL[bip.bipwatch.category]}</span>}
       {bip.version && <span class="pill mono">v{bip.version}</span>}
       <span class="pill good">Live data · {built}</span>

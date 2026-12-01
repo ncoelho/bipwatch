@@ -284,7 +284,8 @@ export interface WeekData {
   /** Inclusive YYYY-MM-DD bounds: the 7 days up to the build. */
   from: string;
   to: string;
-  status_changes: { bip: number; status: string; date: string; sha: string }[];
+  /** `from` is the status before the change (absent when the diff did not show it). */
+  status_changes: { bip: number; from?: string; status: string; date: string; sha: string }[];
   /** The latest status change before the window, when none fell in it. */
   last_status_change: { bip: number; status: string; date: string } | null;
   commits: number;
@@ -299,7 +300,7 @@ export interface WeekData {
   discussion: { posts: number; threads: number };
   waiting: { open: number; median_days: number };
   /** Threads by posts in the window. */
-  hot: { title: string; url: string; source: string; posts: number; bips: number[] }[];
+  hot: { title: string; url: string; source: string; posts: number; bips: number[]; /** Posts on each of the 7 days, oldest first (older exports lack it). */ days?: number[] }[];
   /** Activity, newest first. */
   feed: { date: string; type: 'merged' | 'draft' | 'opened' | 'discussion'; title: string; url: string; bips: number[] }[];
 }

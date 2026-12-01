@@ -23,22 +23,27 @@ export async function weekData(db: pg.Pool, bipsDir: string, to = new Date()): P
 
   // Status changes across every spec file, newest first.
   const log = await git(bipsDir, 'log', '-p', '-U0', '--first-parent', '-G^ *Status:', '-n', '60', '--format=\u0001%H %cI', 'origin/master', '--', 'bip-*.mediawiki', 'bip-*.md');
-  const changes: { bip: number; status: string; date: string; sha: string }[] = [];
+  const changes: WeekData['status_changes'] = [];
   for (const chunk of log.split('\u0001').slice(1)) {
     const [head] = chunk.split('\n');
     const [sha, date] = head.split(' ');
     let bip = 0;
     let added = false;
+    let was: string | undefined;
     for (const line of chunk.split('\n')) {
       const f = line.match(/^diff --git a\/(\S+)/)?.[1].match(BIP_FILE);
       if (f) {
         bip = Number(f[1]);
         added = false;
+        was = undefined;
       }
       // A new spec file sets its first status; that is not a change.
       if (line.startsWith('new file mode')) added = true;
+      // With -U0 the removed line comes just before the added one.
+      const old = line.match(/^-\s*Status:\s*(.+?)\s*$/);
+      if (old) was = old[1];
       const s = line.match(/^\+\s*Status:\s*(.+?)\s*$/);
-      if (s && bip && !added) changes.push({ bip, status: s[1], date: day(date), sha });
+      if (s && bip && !added) changes.push({ bip, ...(was ? { from: was } : {}), status: s[1], date: day(date), sha });
     }
   }
   // The BIP 2 to BIP 3 rename changed every file in one commit; skip bulk changes.
@@ -77,11 +82,11 @@ export async function weekData(db: pg.Pool, bipsDir: string, to = new Date()): P
   const opened = prs.filter(({ b }) => !isNew(b) && b.created_at >= since).map(({ b }) => b);
 
   // Discussion: posts in the window, by thread.
-  const { rows: threads } = await db.query<{ source: string; thread_key: string; title: string | null; url: string; posts: number; last: Date; first: Date; bips: number[] }>(
+  const { rows: threads } = await db.query<{ source: string; thread_key: string; title: string | null; url: string; posts: number; times: Date[]; last: Date; first: Date; bips: number[] }>(
     `SELECT d.source, d.thread_key,
             (SELECT t.title FROM documents t WHERE t.source = d.source AND t.thread_key = d.thread_key AND t.title IS NOT NULL ORDER BY t.posted_at NULLS LAST, t.id LIMIT 1) AS title,
             (SELECT t.url FROM documents t WHERE t.source = d.source AND t.thread_key = d.thread_key ORDER BY t.posted_at NULLS LAST, t.id LIMIT 1) AS url,
-            count(*)::int AS posts, max(d.posted_at) AS last,
+            count(*)::int AS posts, array_agg(d.posted_at) AS times, max(d.posted_at) AS last,
             (SELECT min(t.posted_at) FROM documents t WHERE t.source = d.source AND t.thread_key = d.thread_key) AS first,
             coalesce((SELECT array_agg(DISTINCT m.bip ORDER BY m.bip) FROM bip_mentions m JOIN documents t ON t.id = m.document_id
                        WHERE t.source = d.source AND t.thread_key = d.thread_key), '{}') AS bips
@@ -128,11 +133,17 @@ export async function weekData(db: pg.Pool, bipsDir: string, to = new Date()): P
   const latestDrafts = draftsOf(prs.filter(({ b }) => isNew(b)).map(({ b }) => b), draftThreads).slice(0, LATEST_DRAFTS);
   // A thread is about the BIPs its title names; else the ones its posts mention.
   const titleBips = (t: string) => [...new Set([...t.matchAll(/\bBIP[ -]?0*(\d{1,4})\b/gi)].map((m) => Number(m[1])))];
+  // Posts per day across the window, oldest day first, for the homepage's small chart.
+  const perDay = (times: Date[]) => {
+    const n = Array<number>(7).fill(0);
+    for (const t of times) n[Math.min(6, Math.max(0, Math.floor((t.getTime() - start.getTime()) / 86_400_000)))]++;
+    return n;
+  };
   const hot = threads
     .filter((t) => t.title)
     .sort((x, y) => y.posts - x.posts || y.last.getTime() - x.last.getTime())
     .slice(0, 6)
-    .map((t) => ({ title: t.title!, url: t.url, source: SOURCE[t.source], posts: t.posts, bips: titleBips(t.title!).length ? titleBips(t.title!) : t.bips }));
+    .map((t) => ({ title: t.title!, url: t.url, source: SOURCE[t.source], posts: t.posts, days: perDay(t.times), bips: titleBips(t.title!).length ? titleBips(t.title!) : t.bips }));
 
   const feed: WeekData['feed'] = [
     ...merged.map((m) => ({ date: m.date, type: 'merged' as const, title: m.title, url: m.url, bips: m.bips })),

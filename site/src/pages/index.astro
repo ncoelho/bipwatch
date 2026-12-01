@@ -7,6 +7,8 @@
 // as its own section, and all activity, 10 at a time. Week data comes from
 // data/generated/week.json (npm run site-exports). The page works without
 // JavaScript; the feed tabs and "Show more" need it and keep ?feed= in the URL.
+import StatusPill from '../components/StatusPill.astro';
+import StatusChange from '../components/StatusChange.astro';
 import { NEED_DIMENSIONS, canonicalName, isoWeek, loadAll, loadPeople, loadPrStates, loadWeek, loadWeekly } from '@bipwatch/data';
 import Base from '../layouts/Base.astro';
 import Dots from '../components/Dots.astro';
@@ -52,7 +54,7 @@ const mainLabel = (labels: string[]) => labels.find((l) => l in LABEL_CHIP) ?? l
 // "Changed in the BIP repo" as one list, newest first: every merged pull
 // request, carrying the status change it made (matched by BIP, within a day),
 // and a row of its own for a status change that came without one.
-type RepoRow = { number: number; date: string; bips: number[]; url: string; title: string; labels: string[]; status?: string };
+type RepoRow = { number: number; date: string; bips: number[]; url: string; title: string; labels: string[]; status?: string; from?: string };
 const repoRows: RepoRow[] = [];
 if (week) {
   // The latest changes whatever the week; an older export only has this week's.
@@ -63,14 +65,13 @@ if (week) {
   for (const m of mergedList) {
     const k = statusList.findIndex((c, i) => !taken.has(i) && m.bips.includes(c.bip) && apart(c.date, m.date) <= 1);
     if (k >= 0) taken.add(k);
-    repoRows.push({ ...m, ...(k >= 0 ? { status: statusList[k].status } : {}) });
+    repoRows.push({ ...m, ...(k >= 0 ? { status: statusList[k].status, from: statusList[k].from } : {}) });
   }
   statusList.forEach((c, i) => {
-    if (!taken.has(i)) repoRows.push({ number: 0, date: c.date, bips: [c.bip], url: `https://github.com/bitcoin/bips/commit/${c.sha}`, title: `BIP ${c.bip} moved to ${c.status}`, labels: [], status: c.status });
+    if (!taken.has(i)) repoRows.push({ number: 0, date: c.date, bips: [c.bip], url: `https://github.com/bitcoin/bips/commit/${c.sha}`, title: `BIP ${c.bip} moved to ${c.status}`, labels: [], status: c.status, from: c.from });
   });
   repoRows.sort((x, y) => y.date.localeCompare(x.date) || y.number - x.number);
 }
-const STATUS_CHIP: Record<string, string> = { Deployed: 'good', Complete: 'good', Final: 'good', Active: 'good', Closed: '', Withdrawn: '', Rejected: '' };
 // "What's moving" shows this many items in each column, so the three line up.
 const MOVING = 6;
 // All activity shows this many at first, and this many more per click.
@@ -83,7 +84,17 @@ const FEED = [
   { key: 'discussion', label: 'Discussion' },
 ] as const;
 const TYPE_WORD = { merged: 'Merged', draft: 'New draft', opened: 'PR opened', discussion: 'Discussion' } as const;
-const maxHot = Math.max(1, ...(week?.hot.map((h) => h.posts) ?? [1]));
+// Most discussed: a small bar chart of posts per day, the busiest day in blue.
+const dayLabel = (i: number) => week ? new Date(Date.parse(`${week.from}T00:00:00Z`) + i * 86_400_000).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }) : '';
+const SPARK = { w: 7, gap: 4, h: 26 };
+const spark = (days: number[]) => {
+  const top = Math.max(1, ...days);
+  const peak = days.indexOf(Math.max(...days));
+  return days.map((n, i) => {
+    const h = n ? Math.max(5, Math.round((n / top) * SPARK.h)) : 3;
+    return { x: i * (SPARK.w + SPARK.gap), y: SPARK.h - h, h, peak: n > 0 && i === peak, label: `${dayLabel(i)}: ${n}` };
+  });
+};
 const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
 ---
 <Base title="This week in BIPs · BipWatch" current="week" description="What changed in Bitcoin Improvement Proposals this week: the lead story, new drafts, discussion, repo changes and the open work that needs attention, from the archive.">
@@ -105,7 +116,7 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
                 <div class="schips">
                   <span class="pill mono">BIP {sb.bip.number}</span>
                   {sb.bip.layer && <span class="pill">{sb.bip.layer}</span>}
-                  <span class:list={['pill', { good: sb.bip.status === 'Complete' || sb.bip.status === 'Deployed' }]}>{sb.bip.status}</span>
+                  <StatusPill status={sb.bip.status} />
                   <span class="sname">{sb.bip.title}</span>
                 </div>
                 <h2 id="h-story">{story.headline}</h2>
@@ -161,6 +172,7 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
               <a class="item" href={d.url} rel="noopener">
                 <span class="ih"><span class="it">{d.title}</span>{d.closed && <span class="pill">closed</span>}</span>
                 <span class="iw">{d.where} · {dated(d.date)}</span>
+                <span class="ev"><span class="hollow" aria-hidden="true"><i></i><i></i><i></i></span>No problem evidence recorded yet</span>
               </a>
             ))}
             {drafts.length === 0 && <p class="none">No drafts recorded yet.</p>}
@@ -176,7 +188,11 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
                 <span class="hfoot">
                   <span class:list={['hm', { nobip: !h.bips.length }]}>{h.bips.length ? h.bips.slice(0, 3).map((n) => `BIP ${n}`).join(', ') : 'No BIP linked'} · {h.source}</span>
                   <span class="hc">
-                    <span class="bar" aria-hidden="true"><span class:list={[{ nobip: !h.bips.length }]} style={`width:${((h.posts / maxHot) * 100).toFixed(0)}%`}></span></span>
+                    {h.days && (
+                      <svg class="spark" width={7 * SPARK.w + 6 * SPARK.gap} height={SPARK.h} viewBox={`0 0 ${7 * SPARK.w + 6 * SPARK.gap} ${SPARK.h}`} role="img" aria-label={`Posts per day: ${spark(h.days).map((b) => b.label).join(', ')}`}>
+                        {spark(h.days).map((b) => <rect x={b.x} y={b.y} width={SPARK.w} height={b.h} rx="2" class:list={[{ peak: b.peak }]}><title>{b.label}</title></rect>)}
+                      </svg>
+                    )}
                     <span class="n mono" aria-label={`${h.posts} posts`}>{h.posts}</span>
                   </span>
                 </span>
@@ -193,14 +209,11 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
                   <a href={m.url} rel="noopener">
                     <span class="mrow">
                       <span class="mono mb">{m.bips.length ? m.bips.map((n) => `BIP ${n}`).join(', ') : 'process'}</span>
-                      {m.status ? (
-                        <span class:list={['pill', STATUS_CHIP[m.status] ?? 'info']}>Status → {m.status}</span>
-                      ) : (
-                        mainLabel(m.labels) && <span class:list={['pill', LABEL_CHIP[mainLabel(m.labels)]]}>{mainLabel(m.labels)}</span>
-                      )}
+                      {!m.status && mainLabel(m.labels) && <span class:list={['pill', LABEL_CHIP[mainLabel(m.labels)]]}>{mainLabel(m.labels)}</span>}
                       <span class="md faint">{dated(m.date)}</span>
                     </span>
                     <span class="mt">{m.title}</span>
+                    {m.status && <StatusChange from={m.from} to={m.status} />}
                   </a>
                 </li>
               ))}
@@ -355,15 +368,18 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
   .ih { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
   .it { font-size: 14px; font-weight: 600; line-height: 1.35; }
   .iw { font-size: 13px; color: var(--muted); }
+  .ev { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--faint); }
+  .hollow { display: flex; gap: 3px; }
+  .hollow i { display: block; width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1px #5A5A63; }
   /* Title on top at full width; who it is about, then the post count and its bar, below. */
   .hot { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 12px; background: var(--card); text-decoration: none; color: var(--fg); min-height: 44px; }
   .hfoot { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
   .hc { display: flex; align-items: center; gap: 8px; flex: none; }
   .hm { font-size: 12.5px; color: var(--faint); }
   .hm.nobip { color: var(--accent-ink); }
-  .bar { display: block; flex: none; width: 56px; height: 6px; border-radius: 3px; background: var(--line-strong); }
-  .bar span { display: block; height: 100%; border-radius: 3px; background: var(--fg-2); }
-  .bar span.nobip { background: var(--accent); }
+  .spark { display: block; flex: none; }
+  .spark rect { fill: #47506A; }
+  .spark rect.peak { fill: var(--info); }
   .n { font-size: 14px; width: 26px; text-align: right; }
   .note { font-size: 12px; color: var(--faint); }
   .feedtabs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 20px; padding: 4px; border-radius: 14px; background: var(--panel); width: fit-content; max-width: 100%; }
