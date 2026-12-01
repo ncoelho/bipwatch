@@ -1,0 +1,28 @@
+---
+// The icon for a kind of open work (Heroicons, MIT, 16px solid set): a
+// wrench and screwdriver, a chat bubble with an ellipsis, a raised hand. In a
+// circle with the kind's own colour: tasks blue, open questions violet,
+// objections orange; addressed items grey with a check. Decorative: the row
+// or button around it names the kind in text.
+import task from 'heroicons/16/solid/wrench-screwdriver.svg?raw';
+import question from 'heroicons/16/solid/chat-bubble-left-ellipsis.svg?raw';
+import objection from 'heroicons/16/solid/hand-raised.svg?raw';
+import done from 'heroicons/16/solid/check.svg?raw';
+
+interface Props { kind: string; closed?: boolean; size?: 'sm' | 'md' }
+const { kind, closed = false, size = 'md' } = Astro.props;
+const key = closed || kind === 'addressed' ? 'done' : kind === 'objection' ? 'objection' : kind === 'open-question' ? 'question' : 'task';
+const svg = { task, question, objection, done }[key].replace(/\s(width|height)="[^"]*"/g, '').replace('<svg', '<svg focusable="false"');
+---
+<span class:list={['ki', key, size]} aria-hidden="true" set:html={svg} />
+
+<style>
+  .ki { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; border: 1px solid; }
+  .ki.sm { width: 20px; height: 20px; }
+  .ki :global(svg) { width: 14px; height: 14px; }
+  .ki.sm :global(svg) { width: 11px; height: 11px; }
+  .task { color: #8DB8FF; background: rgba(94, 155, 255, 0.12); border-color: rgba(94, 155, 255, 0.4); }
+  .question { color: #C4B5FF; background: rgba(184, 166, 255, 0.12); border-color: rgba(184, 166, 255, 0.4); }
+  .objection { color: #FFAB75; background: rgba(255, 143, 69, 0.12); border-color: rgba(255, 143, 69, 0.4); }
+  .done { color: #A1A1AA; background: rgba(161, 161, 170, 0.1); border-color: rgba(161, 161, 170, 0.3); }
+</style>

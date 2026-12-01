@@ -9,11 +9,12 @@
 // keeps all of it in the URL (#needs?dim=&area=&piece=&item=&done=1).
 import { NEED_AREAS, NEED_DIMENSIONS, type BipBundle } from '@bipwatch/data';
 import Dots from '../Dots.astro';
+import KindIcon from '../KindIcon.astro';
 import {
   AREA_LABEL, DIMENSION_LABEL, SOURCE_LABEL, WORK_KIND_LABEL,
   isPending, isStale, versionLabel, workModel,
 } from '../../lib/view.ts';
-import { TIERS, TIER_HINT, TIER_LABEL, triager, withTopicChoices, type Tier } from '../../lib/triage.ts';
+import { TIERS, TIER_HINT, TIER_LABEL, triager, withTopicChoices, withoutAge, type Tier } from '../../lib/triage.ts';
 import { raisedLabel, topicRows } from '../../lib/topics.ts';
 
 interface Props { bundle: BipBundle; }
@@ -47,7 +48,6 @@ const openRows = rows.filter((r) => isOpen(r.lead));
 const tierCount = (t: Tier) => openRows.filter((r) => tierOf.get(r.lead.id)?.tier === t).length;
 // The page opens on the first group that has anything in it.
 const firstTier = TIERS.find((t) => tierCount(t) > 0) ?? 'attention';
-const kindMark = (k: string) => (k === 'objection' ? 'sq' : k === 'open-question' ? 'dia' : 'bar');
 // The kinds present, for the list's key; each one filters the list.
 const kinds = [
   { key: 'task', label: 'Task' },
@@ -174,10 +174,10 @@ const msgLink = (url: string) => url;
           <span class="count" data-count>{m.open} open items</span>
           <span class="key" role="group" aria-label="Filter by kind">
             {kinds.map((k) => (
-              <button type="button" class="kbtn" data-kind-filter={k.key} aria-pressed="false"><span class:list={['mark', kindMark(k.key)]} aria-hidden="true"></span>{k.label} <span class="mono kn">{k.open}</span></button>
+              <button type="button" class="kbtn" data-kind-filter={k.key} aria-pressed="false"><KindIcon kind={k.key} size="sm" />{k.label} <span class="mono kn">{k.open}</span></button>
             ))}
           </span>
-          {m.addressed > 0 && <button type="button" class="done" data-done aria-pressed="false"><span class="mark sq closed" aria-hidden="true"></span><span data-done-label>Show {m.addressed} addressed</span></button>}
+          {m.addressed > 0 && <button type="button" class="done" data-done aria-pressed="false"><KindIcon kind="addressed" size="sm" /><span data-done-label>Show {m.addressed} addressed</span></button>}
         </div>
         <ol class="list">
           {rows.map((r) => {
@@ -192,11 +192,11 @@ const msgLink = (url: string) => url;
               <li id={c.id} data-row data-members={r.others.map((o) => o.id).join(' ') || undefined} data-tier={t?.tier ?? ''} data-kind={c.kind} data-area={c.area ?? ''} data-piece={piece} data-open={open ? '1' : '0'}>
                 {r.others.map((o) => <span id={o.id} class="anchor"></span>)}
                 <button type="button" class="rowbtn" data-select={c.id}>
-                  <span class:list={['mark', kindMark(c.kind), { closed: !open }]} aria-hidden="true"></span>
+                  <KindIcon kind={c.kind} closed={!open} />
                   <span class="rt">
-                    <span>{r.topic?.title ?? c.statement}</span>
-                    {t && <span class="why"><span class:list={['tchip', t.tier, { chosen: t.chosen }]}>{TIER_LABEL[t.tier]}</span>{raised && <span class="times">{raised}</span>}{t.reasons.map((x) => <span class="reason">{x}</span>)}</span>}
-                    <span class="meta">{WORK_KIND_LABEL[c.kind]} · {c.area ? AREA_LABEL[c.area] : 'no type'}{m.useGrid ? ` · ${piece}` : ''} · {c.subject?.name} · {c.source.date ?? 'undated'}{open ? '' : ' · addressed'}</span>
+                    <span class="st">{r.topic?.title ?? c.statement}</span>
+                    {t && <span class="why"><span class:list={['tchip', t.tier, { chosen: t.chosen }]}>{TIER_LABEL[t.tier]}</span>{c.area && <span class="area">{AREA_LABEL[c.area]}</span>}{raised && <span class="times">{raised}</span>}{withoutAge(t.reasons).map((x) => <span class="reason">{x}</span>)}</span>}
+                    <span class="meta">{[!t && (c.area ? AREA_LABEL[c.area] : ''), m.useGrid ? piece : '', c.source.date ?? 'undated', open ? '' : 'addressed'].filter(Boolean).join(' · ')}</span>
                   </span>
                 </button>
                 <div class="detail">
@@ -320,7 +320,7 @@ const msgLink = (url: string) => url;
   .tbtn[aria-pressed='true'] .tn { color: var(--info-ink); }
   .tbtn.attention .tn { color: var(--accent-ink); }
   .tier-hint { font-size: 12.5px; color: var(--muted); }
-  .why { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; margin-top: 2px; }
+  .why { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
   .reason { font-size: 12px; color: var(--muted); }
   .reason + .reason::before { content: '· '; color: var(--faint); }
   .tchip { font-size: 11.5px; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--inset); color: var(--muted); }
@@ -328,6 +328,7 @@ const msgLink = (url: string) => url;
   .tchip.important { background: var(--info-ground); color: var(--info-ink); }
   /* Set by a person: a ring, so it reads as a decision, not a computation. */
   .tchip.chosen { box-shadow: inset 0 0 0 1.5px currentColor; }
+  .area { font-size: 11.5px; padding: 1px 8px; border-radius: 999px; background: var(--card); color: var(--fg-2); }
   .times { font-size: 12px; font-weight: 600; color: var(--fg-2); }
   .times + .reason::before { content: '· '; color: var(--faint); }
   .anchor { display: block; scroll-margin-top: 16px; }
@@ -337,18 +338,14 @@ const msgLink = (url: string) => url;
   .mentions { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
   .mentions > li { background: var(--inset); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; }
   .dwhy { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+  .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
   .list li { scroll-margin-top: 16px; border-radius: 10px; }
-  .rowbtn { display: flex; gap: 10px; align-items: flex-start; width: 100%; min-height: 44px; text-align: left; padding: 9px 10px; border: 0; border-radius: 10px; background: transparent; color: var(--fg-2); font-size: 13.5px; }
-  .rowbtn:hover { background: var(--inset); }
+  .rowbtn { display: flex; gap: 10px; align-items: flex-start; width: 100%; min-height: 44px; text-align: left; padding: 9px 10px; border: 0; border-radius: 10px; background: var(--inset); color: var(--fg-2); font-size: 13.5px; transition: background-color 0.12s; }
+  .rowbtn:hover { background: #1E1E23; }
   li.sel > .rowbtn { background: var(--card); color: var(--fg); }
-  .rt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .rt { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .st { font-weight: 600; color: var(--fg); line-height: 1.4; }
   .meta { font-size: 12px; color: var(--faint); }
-  .mark { flex: none; display: inline-block; margin-top: 5px; background: var(--accent); }
-  .mark.closed { background: #5A5A63; }
-  .mark.sq { width: 10px; height: 10px; border-radius: 2px; }
-  .mark.dia { width: 9px; height: 9px; transform: rotate(45deg); }
-  .mark.bar { width: 14px; height: 5px; border-radius: 2px; margin-top: 8px; }
   /* Key for the marks, in the list header. */
   .key { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-right: auto; font-size: 12px; color: var(--muted); }
   .kbtn { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: 12.5px; cursor: pointer; }
@@ -356,7 +353,6 @@ const msgLink = (url: string) => url;
   .kbtn[aria-pressed='true'] { background: var(--info-ground); color: var(--info-ink); box-shadow: inset 0 0 0 1.5px var(--info); }
   .kn { color: var(--faint); font-size: 11.5px; }
   .kbtn[aria-pressed='true'] .kn { color: var(--info-ink); }
-  .key .mark, .done .mark { margin-top: 0; }
   .done { display: inline-flex; align-items: center; gap: 7px; }
   .detail { margin: 2px 0 10px 24px; padding: 14px 16px; border-radius: 12px; background: var(--card); display: flex; flex-direction: column; gap: 10px; }
   :global(html.js-explore) .list .detail { display: none; }
