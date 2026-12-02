@@ -1,0 +1,26 @@
+id: stance-antoine-riard-fe2d8735
+bip: 54
+kind: stance
+stance: needs-research
+scope: proposal
+statement: Antoine Riard finds a full ban on 64-byte transactions simpler to
+  analyze than a narrower restriction. Still, he considers it the least-analyzed
+  of BIP 54's four consensus changes, with the most uncertain concrete benefits.
+subject:
+  name: Antoine Riard
+  type: person
+applies_to_version: 1.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CALZpt+EDAz86ac8iNHG3OsyU0tcpd3oHk8tqMpb354nrTcSKjQ@mail.gmail.com/
+  type: mailing-list
+  title: "BIP54: 64 byte tx or not 64 byte tx outlaw"
+  date: 2026-12-01
+  retrieved: 2026-12-02
+  quote: outlawing 64 byte transaction is the change for which the attack surface
+    reduction fitness has been the less analyzed and the measurable concrete
+    benefits for the ecosystem the more uncertain.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-02
+  reviewed_by: null
