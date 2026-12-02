@@ -1,0 +1,24 @@
+id: task-murch-e2116542
+bip: 352
+kind: task
+status: addressed
+area: writing
+part_of: BIP 375
+statement: Explain in the spec how PSBT_OUT_SCRIPT and PSBT_OUT_SP_V0_INFO
+  interact when one or both are present on an output.
+subject:
+  name: Murch
+  type: person
+applies_to_version: 1.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1687#discussion_r1838700325
+  type: github
+  title: "BIP375: Sending Silent Payments in PSBTs"
+  date: 2024-11-12
+  retrieved: 2026-12-02
+  quote: Perhaps the interplay of these two fields could be elaborated.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-02
+  reviewed_by: null

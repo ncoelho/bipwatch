@@ -1,0 +1,27 @@
+id: open-question-yuval-kogman-668ad637
+bip: 352
+kind: open-question
+status: addressed
+area: design
+part_of: BIP 375
+statement: Decide whether the PSBT silent payments spec needs to require
+  SIGHASH_ALL, or whether forbidding ANYONECANPAY (as BIP 352 does) is
+  sufficient in the PSBT setting.
+subject:
+  name: Yuval Kogman
+  type: person
+applies_to_version: 1.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1687#discussion_r1844322136
+  type: github
+  title: "BIP375: Sending Silent Payments in PSBTs"
+  date: 2024-11-15
+  retrieved: 2026-12-02
+  quote: The rationale in BIP 352 seems to imply that just forbidding
+    ANYONECANPAY, i.e. that all signatures must fully commit to the input set,
+    which seems sufficient even the PSBT setting?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-02
+  reviewed_by: null

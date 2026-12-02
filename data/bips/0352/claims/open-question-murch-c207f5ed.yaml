@@ -1,0 +1,24 @@
+id: open-question-murch-c207f5ed
+bip: 352
+kind: open-question
+status: addressed
+area: design
+part_of: BIP 375
+statement: Decide whether the PSBT silent payments spec should restrict signers
+  to SIGHASH_ALL, which is stricter than BIP 352 allows, and justify the choice.
+subject:
+  name: Murch
+  type: person
+applies_to_version: 1.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1687#discussion_r1838722213
+  type: github
+  title: "BIP375: Sending Silent Payments in PSBTs"
+  date: 2024-11-12
+  retrieved: 2026-12-02
+  quote: this seems to be stricter than BIP 352 itself. Is this intentional?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-02
+  reviewed_by: null

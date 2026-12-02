@@ -1,0 +1,26 @@
+id: task-murch-8faca60f
+bip: 352
+kind: task
+status: addressed
+area: writing
+part_of: BIP 375
+statement: Explain, where PSBT_OUT_SP_V0_INFO is first introduced, that it and
+  PSBT_OUT_SCRIPT can both be set on the same output.
+subject:
+  name: Murch
+  type: person
+applies_to_version: 1.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1687#discussion_r1838710334
+  type: github
+  title: "BIP375: Sending Silent Payments in PSBTs"
+  date: 2024-11-12
+  retrieved: 2026-12-02
+  quote: I only understood here that both of these fields can be set at the same
+    time. Perhaps that could be explained above where `PSBT_OUT_SP_V0_INFO` is
+    first introduced.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-02
+  reviewed_by: null
