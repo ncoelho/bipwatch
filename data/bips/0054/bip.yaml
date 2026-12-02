@@ -14,8 +14,8 @@ authors:
 spec:
   repo: bitcoin/bips
   path: bip-0054.md
-  revision: 335eaac0e80751d382952ba78b4b1149f10876a1
-  synced: 2026-11-23
+  revision: 4b3f0cec30215d2fb7d71534237c4785093d6c9a
+  synced: 2026-12-02
 
 bipwatch:
   tracked: true
