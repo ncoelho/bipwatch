@@ -1,0 +1,26 @@
+id: objection-sebastian-falbesoner-f4e347a8
+bip: 352
+kind: objection
+status: addressed
+area: design
+part_of: BIP 375
+statement: Encode the ECDH share field in the silent payments PSBT spec as a
+  33-byte compressed point rather than x-only, since x-only adds complexity for
+  the DLEQ proof.
+subject:
+  name: Sebastian Falbesoner
+  type: person
+applies_to_version: 1.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1687#discussion_r1819522208
+  type: github
+  title: "BIP375: Sending Silent Payments in PSBTs"
+  date: 2024-10-28
+  retrieved: 2026-12-02
+  quote: this should have a size of 33 bytes instead, as it represents a point on
+    the curve
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-02
+  reviewed_by: null

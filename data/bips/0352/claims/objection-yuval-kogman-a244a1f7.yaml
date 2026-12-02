@@ -1,0 +1,26 @@
+id: objection-yuval-kogman-a244a1f7
+bip: 352
+kind: objection
+status: addressed
+area: design
+part_of: BIP 375
+statement: Replace ECDH shares that cover arbitrary subsets of input outpoints
+  with one ECDH share per input, because overlapping outpoint lists can make the
+  correct share sum impossible to compute.
+subject:
+  name: Yuval Kogman
+  type: person
+applies_to_version: 1.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1687#discussion_r1844379984
+  type: github
+  title: "BIP375: Sending Silent Payments in PSBTs"
+  date: 2024-11-15
+  retrieved: 2026-12-02
+  quote: If the outpoint lists are not disjoint, then the correct sum might not be
+    computable even if all inputs are accounted for by some share.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-02
+  reviewed_by: null

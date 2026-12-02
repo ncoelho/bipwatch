@@ -1,0 +1,27 @@
+id: open-question-murch-c5c0d5f4
+bip: 352
+kind: open-question
+status: addressed
+area: design
+part_of: BIP 375
+statement: Justify why the PSBT silent payments spec requires signing with
+  SIGHASH_ALL when BIP 352 only recommends it and BIP 370 imposes no such
+  requirement.
+subject:
+  name: Murch
+  type: person
+applies_to_version: 1.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1687#discussion_r1838690816
+  type: github
+  title: "BIP375: Sending Silent Payments in PSBTs"
+  date: 2024-11-12
+  retrieved: 2026-12-02
+  quote: What creates the requirement to sign with `SIGHASH_ALL`? A quick check
+    suggests that BIP 352 only recommends it, but doesn’t require it, and BIP
+    370 doesn’t seem to impose such a requirement.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-02
+  reviewed_by: null

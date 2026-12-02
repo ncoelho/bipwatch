@@ -1,0 +1,26 @@
+id: objection-yuval-kogman-aa21ff7c
+bip: 352
+kind: objection
+status: addressed
+area: design
+part_of: BIP 375
+statement: Ensure ECDH shares for a scan key cover each eligible BIP 352 input
+  exactly once (no duplicates or missing inputs) before summing, or make shares
+  per-input so the sum matches b_scan·A.
+subject:
+  name: Yuval Kogman
+  type: person
+applies_to_version: 1.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1687#discussion_r1844465220
+  type: github
+  title: "BIP375: Sending Silent Payments in PSBTs"
+  date: 2024-11-15
+  retrieved: 2026-12-02
+  quote: this needs to verify that the sets of outpoints in all ECDH_SHARE fields
+    for a given scan key form a valid partition of the [BIP 352 input set]
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-02
+  reviewed_by: null

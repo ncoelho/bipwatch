@@ -1,0 +1,27 @@
+id: open-question-yuval-kogman-01fd743e
+bip: 352
+kind: open-question
+status: open
+area: design
+part_of: BIP 375
+statement: Decide whether the silent payments PSBT format should add a global
+  flag indicating whether SP_V0_INFO blinding (and the extra communication round
+  it needs) is not used, optional, or required, with dummy SP_V0_INFO values on
+  non-silent-payment outputs in the required case.
+subject:
+  name: Yuval Kogman
+  type: person
+applies_to_version: 1.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1687#discussion_r1844433999
+  type: github
+  title: "BIP375: Sending Silent Payments in PSBTs"
+  date: 2024-11-15
+  retrieved: 2026-12-02
+  quote: A global flag to indicate whether the additional round is required might
+    make sense?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-02
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: open-question-yuval-kogman-53c0a98b
+bip: 352
+kind: open-question
+status: addressed
+area: design
+part_of: BIP 375
+statement: Decide whether the PSBT fields should carry one batched DLEQ proof
+  per set of silent payment outputs, rather than one proof per scan key.
+subject:
+  name: Yuval Kogman
+  type: person
+applies_to_version: 1.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1687#discussion_r1844390045
+  type: github
+  title: "BIP375: Sending Silent Payments in PSBTs"
+  date: 2024-11-15
+  retrieved: 2026-12-02
+  quote: This could be one batch proof per SP output set, instead of per
+    individual B_scan.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-02
+  reviewed_by: null

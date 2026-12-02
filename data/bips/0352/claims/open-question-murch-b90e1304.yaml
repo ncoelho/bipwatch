@@ -1,0 +1,26 @@
+id: open-question-murch-b90e1304
+bip: 352
+kind: open-question
+status: open
+area: design
+statement: Decide whether silent payment transactions should also exclude inputs
+  spending segwit version 1 outputs that are not P2TR (such as Pay to Anchor),
+  and confirm the protocol is robust to such inputs.
+subject:
+  name: Murch
+  type: person
+applies_to_version: 1.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1687#discussion_r1838719699
+  type: github
+  title: "BIP375: Sending Silent Payments in PSBTs"
+  date: 2024-11-12
+  retrieved: 2026-12-02
+  quote: should it perhaps also exclude native segwit outputs with version 1 that
+    are not P2TR inputs? Most of version 1 is yet unencumbered, are Silent
+    Payments robust in regard to Pay to Anchor?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-02
+  reviewed_by: null
