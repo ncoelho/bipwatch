@@ -1,0 +1,28 @@
+id: task-devdavidejesus-daac8b35
+bip: 360
+kind: task
+status: open
+area: testing
+part_of: libbitcoinpqc-bindings
+statement: Update the vendored P2MR test vector fixtures (p2mr_construction.json
+  and the PQC vector file) and their provenance notes in libbitcoinpqc-bindings
+  to match the updated vectors in bitcoin/bips.
+subject:
+  name: devdavidejesus
+  type: person
+applies_to_version: 0.12.1
+source:
+  url: https://github.com/bitcoin/bips/pull/2376#issuecomment-7362898217
+  type: github
+  title: "bip360: fix PQC lightning vector, run PQC vectors, fix typos"
+  date: 2026-12-03
+  retrieved: 2026-12-03
+  quote: "Both files would need updating to stay in sync with upstream, not just
+    the PQC file, since `p2mr_construction.json` also changes to use
+    `scriptTree: null`. The provenance notes in `tests/vectors/p2mr/README.md`
+    would need updating as well."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-03
+  reviewed_by: null
