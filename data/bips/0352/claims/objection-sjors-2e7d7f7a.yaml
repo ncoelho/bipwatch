@@ -1,0 +1,26 @@
+id: objection-sjors-2e7d7f7a
+bip: 352
+kind: objection
+status: addressed
+area: writing
+part_of: BIP 375
+statement: Clarify the BIP 375 wording so it does not suggest a new PSBT version
+  3. It should say instead that the BIP adds new PSBT fields and that silent
+  payments require PSBT version 2 or higher.
+subject:
+  name: Sjors
+  type: person
+applies_to_version: 1.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1687#discussion_r1922132244
+  type: github
+  title: "BIP375: Sending Silent Payments in PSBTs"
+  date: 2025-01-20
+  retrieved: 2026-12-03
+  quote: This sentence is ambiguous. It makes the reader (or at least me) expect
+    that this BIP introduces version 3.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-03
+  reviewed_by: null

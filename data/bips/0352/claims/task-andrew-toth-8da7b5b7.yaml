@@ -1,0 +1,28 @@
+id: task-andrew-toth-8da7b5b7
+bip: 352
+kind: task
+status: addressed
+area: design
+part_of: BIP 375
+statement: Replace the subset-keyed ECDH share fields in the PSBT silent
+  payments spec with simpler optional per-input fields or optional global fields
+  representing the sum of all inputs.
+subject:
+  name: Andrew Toth
+  type: person
+applies_to_version: 1.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1687#discussion_r1896266653
+  type: github
+  title: "BIP375: Sending Silent Payments in PSBTs"
+  date: 2024-12-24
+  retrieved: 2026-12-03
+  quote: How about optional fields per input or optional global fields? If the
+    global fields are present, they represent the sum of all inputs. Otherwise,
+    a field per input must be set. I think this is simpler than using the key to
+    specify subsets.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-03
+  reviewed_by: null

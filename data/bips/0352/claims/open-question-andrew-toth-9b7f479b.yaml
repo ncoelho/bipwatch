@@ -1,0 +1,29 @@
+id: open-question-andrew-toth-9b7f479b
+bip: 352
+kind: open-question
+status: open
+area: design
+part_of: BIP 375
+statement: Decide whether the PSBT silent payments spec should support blinded
+  outputs. Doing so would mean computing output scripts only for non-blinded
+  outputs. Fully hiding which participants add silent payment outputs would also
+  require dummy SP_V0_INFO entries with ECDH shares and proofs for every output.
+subject:
+  name: Andrew Toth
+  type: person
+applies_to_version: 1.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1687#discussion_r1876934043
+  type: github
+  title: "BIP375: Sending Silent Payments in PSBTs"
+  date: 2024-12-09
+  retrieved: 2026-12-03
+  quote: Yes, if we want to hide which participants add an SP vs a regular taproot
+    address entirely, we would need all outputs to have a dummy SP_V0_INFO and
+    have everyone compute shares and proofs for them, even if they don't end up
+    being used.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-03
+  reviewed_by: null
