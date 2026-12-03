@@ -1,0 +1,26 @@
+id: task-andrew-toth-dab080cc
+bip: 352
+kind: task
+status: addressed
+area: writing
+part_of: BIP 375
+statement: Specify which PSBT input field the updater must set so signers can
+  obtain public keys of non-taproot eligible inputs before witnesses or
+  scriptSigs exist (PSBT_IN_HASH160 or BIP32 derivation).
+subject:
+  name: Andrew Toth
+  type: person
+applies_to_version: 1.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1687#discussion_r1899167874
+  type: github
+  title: "BIP375: Sending Silent Payments in PSBTs"
+  date: 2024-12-29
+  retrieved: 2026-12-03
+  quote: I think the spec should be updated to have the updater add this field for
+    any non-Taproot inputs.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-03
+  reviewed_by: null

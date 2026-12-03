@@ -1,0 +1,27 @@
+id: task-andrew-toth-291b2c99
+bip: 352
+kind: task
+status: addressed
+area: design
+part_of: BIP 375
+statement: Specify how the public keys of non-taproot eligible inputs are made
+  available in the PSBT before signing, such as an Updater-set BIP32 derivation
+  field with an optional zero fingerprint, so implementations do not rely on
+  incompatible metadata fields.
+subject:
+  name: Andrew Toth
+  type: person
+applies_to_version: 1.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1687#discussion_r1900156330
+  type: github
+  title: "BIP375: Sending Silent Payments in PSBTs"
+  date: 2024-12-31
+  retrieved: 2026-12-03
+  quote: We can specify in this document to set this field for non-taproot sp
+    eligible inputs, and a zero fingerprint and empty path array for the value.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-03
+  reviewed_by: null

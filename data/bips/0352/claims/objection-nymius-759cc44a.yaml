@@ -1,0 +1,27 @@
+id: objection-nymius-759cc44a
+bip: 352
+kind: objection
+status: addressed
+area: design
+part_of: BIP 392
+statement: Encode label information in the silent payment spend/scan backup
+  format as a single maximum-label count rather than a list of labels, with the
+  change label always assumed, so the encoding is short and fixed-size.
+subject:
+  name: nymius
+  type: person
+applies_to_version: 1.0.2
+source:
+  url: https://github.com/bitcoin/bips/pull/2026#discussion_r2486925796
+  type: github
+  title: "BIP352: Add extra encoding formats for scanning and spending"
+  date: 2025-11-03
+  retrieved: 2026-12-03
+  quote: I prefer a single number to show the stop limit instead of a list of
+    labels, to push users towards a "dense" range of labels and produce a
+    shorter, fixed size encoding
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-03
+  reviewed_by: null

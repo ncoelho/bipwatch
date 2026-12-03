@@ -1,0 +1,27 @@
+id: open-question-guggero-0cb2fc81
+bip: 352
+kind: open-question
+status: addressed
+area: design
+part_of: BIP 375
+statement: Specify how a signer computing silent payment output scripts obtains
+  the public keys of non-taproot inputs (needed for input_hash) before any
+  witness exists, e.g. by requiring the updater to add BIP32 derivation info.
+subject:
+  name: guggero
+  type: person
+applies_to_version: 1.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1687#discussion_r1899160580
+  type: github
+  title: "BIP375: Sending Silent Payments in PSBTs"
+  date: 2024-12-29
+  retrieved: 2026-12-03
+  quote: So I think in a scenario where there are multiple signers, then the last
+    signer that wants to create the output keys will need to have the BIP-32
+    derivation info available for non-Taproot inputs.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-03
+  reviewed_by: null
