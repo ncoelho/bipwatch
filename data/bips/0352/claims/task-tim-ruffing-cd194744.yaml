@@ -1,0 +1,26 @@
+id: task-tim-ruffing-cd194744
+bip: 352
+kind: task
+status: addressed
+area: writing
+statement: Rephrase the K_max rationale footnote in terms of worst-case block
+  scanning time, so readers can see that the limit actually improves scanning
+  cost.
+subject:
+  name: Tim Ruffing
+  type: person
+applies_to_version: 1.0.2
+source:
+  url: https://github.com/bitcoin/bips/pull/2106#discussion_r2865932469
+  type: github
+  title: "BIP-352: introduce per-group recipient limit K_max (=2323)"
+  date: 2026-02-27
+  retrieved: 2026-12-04
+  quote: It may be worth rephrasing this in terms of worst-case *block* scanning
+    time. Because otherwise the reader may wonder if this is really an
+    improvement in the end.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-04
+  reviewed_by: null

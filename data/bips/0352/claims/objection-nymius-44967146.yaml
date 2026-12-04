@@ -1,0 +1,27 @@
+id: objection-nymius-44967146
+bip: 352
+kind: objection
+status: addressed
+area: design
+statement: Avoid adding a receiver-side scanning condition that skips
+  transactions whose taproot output count exceeds 2^32-1. A sender-side
+  recipient limit does not justify skipping such transactions when scanning,
+  because unrelated taproot outputs can be added to them.
+subject:
+  name: nymius
+  type: person
+applies_to_version: 1.0.2
+source:
+  url: https://github.com/bitcoin/bips/pull/2055#discussion_r2688212952
+  type: github
+  title: "BIP-352: limit number of recipients to 2^32-1"
+  date: 2026-01-13
+  retrieved: 2026-12-04
+  quote: I'm saying `The number of taproot outputs in the transaction fits within
+    an unsigned 32-bit integer` is an arbitrary limit that can be dropped
+    without harm, because is not there where the problem lies.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-04
+  reviewed_by: null

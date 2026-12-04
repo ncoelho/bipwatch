@@ -1,0 +1,27 @@
+id: objection-nymius-a5f00958
+bip: 352
+kind: objection
+status: addressed
+area: design
+statement: Drop the proposed receiver-side scanning condition that a
+  transaction's taproot output count must fit in a 32-bit integer, because a
+  sender-side recipient limit does not justify skipping larger transactions when
+  scanning.
+subject:
+  name: nymius
+  type: person
+applies_to_version: 1.0.2
+source:
+  url: https://github.com/bitcoin/bips/pull/2055#discussion_r2687839532
+  type: github
+  title: "BIP-352: limit number of recipients to 2^32-1"
+  date: 2026-01-13
+  retrieved: 2026-12-04
+  quote: I recommend to keep the reference for the recipient case but remove this
+    constraint, because even if the case was possible, the limit would be
+    something arbitrary.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-04
+  reviewed_by: null
