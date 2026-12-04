@@ -1,0 +1,25 @@
+id: task-craig-raw-2ed32f76
+bip: 352
+kind: task
+status: addressed
+area: writing
+part_of: BIP 376
+statement: Add a Finalizer role to BIP 376 that builds the key-path witness from
+  PSBT_IN_TAP_KEY_SIG and removes the silent payment tweak and spend-key
+  derivation fields afterwards.
+subject:
+  name: Craig Raw
+  type: person
+applies_to_version: 1.1.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2089#discussion_r2895151367
+  type: github
+  title: "BIP376: Spending Silent Payment outputs with PSBTs"
+  date: 2026-03-06
+  retrieved: 2026-12-04
+  quote: The Finalizer role should specify the additional cleanup required.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-04
+  reviewed_by: null
