@@ -1,0 +1,26 @@
+id: stance-jonatack-5eaf0ce1
+bip: 352
+kind: stance
+stance: concept-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2372
+  title: "BIP352: require the scan key path"
+statement: Jon Atack gave a concept ACK to a proposed amendment to BIP 352 that
+  would require the scan key path.
+subject:
+  name: jonatack
+  type: person
+applies_to_version: 1.1.2
+source:
+  url: https://github.com/bitcoin/bips/pull/2372#pullrequestreview-6176860591
+  type: github
+  title: "BIP352: require the scan key path"
+  date: 2026-12-03
+  retrieved: 2026-12-04
+  quote: Concept ACK
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-04
+  reviewed_by: null
