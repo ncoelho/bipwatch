@@ -1,0 +1,27 @@
+id: task-jonatack-a58de4eb
+bip: 360
+kind: task
+status: open
+area: testing
+statement: Make the Python reference implementation's test vector runner
+  (p2mr.py) fail correctly when run with python3 -O, by replacing assert
+  statements with explicit checks so corrupted vectors are not reported as
+  passing.
+subject:
+  name: jonatack
+  type: person
+applies_to_version: 0.12.1
+source:
+  url: https://github.com/bitcoin/bips/pull/2380#pullrequestreview-6194736825
+  type: github
+  title: "bip360: exit nonzero when a test vector fails"
+  date: 2026-12-04
+  retrieved: 2026-12-05
+  quote: running p2mr.py with python3 -O strips the assert checks in
+    run_single_test(). With the corrupted merkleRoot, the script then reports
+    all vectors as passing and exits 0.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-05
+  reviewed_by: null
