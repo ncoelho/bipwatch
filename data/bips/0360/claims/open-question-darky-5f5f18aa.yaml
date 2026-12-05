@@ -1,0 +1,29 @@
+id: open-question-darky-5f5f18aa
+bip: 360
+kind: open-question
+status: open
+area: activation
+part_of: pq signature bip
+statement: Decide whether P2MR and the PQ signature opcodes should share one
+  combined deployment, since activating P2MR first leaves outputs whose leaves
+  use 0xd0-0xd8 anyone-can-spend until the opcodes activate.
+subject:
+  name: Darky .
+  type: person
+applies_to_version: 0.12.1
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAMaSzvrT6NT4Fh8dg+0BxJ_M-MTPgqkEkyHcog5S7aRmYJR7qA@mail.gmail.com/
+  type: mailing-list
+  title: "Unaudited regtest prototype: P2MR + post-quantum signature opcodes
+    (ML-DSA-44, SLH-DSA-SHA2-128s, Falcon-512)"
+  date: 2026-12-04
+  retrieved: 2026-12-05
+  quote: |-
+    if p2mr activates
+    first, outputs whose leaves use 0xd0-0xd8 are anyone-can-spend until pqsig
+    activates. A single combined deployment is an alternative.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-05
+  reviewed_by: null
