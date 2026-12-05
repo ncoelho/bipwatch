@@ -1,10 +1,10 @@
-// Header sync against a throwaway "bitcoin/bips" repo and a copy of the real
-// BIP 352 record. No network.
+// Header sync against a throwaway "bitcoin/bips" repo and a frozen copy of the
+// BIP 352 record (fixtures/bip-0352.yaml), which matches the header fixture.
+// Not the live record: a header sync on data/ would break these tests. No network.
 import { execFileSync } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { findDataDir } from '@bipwatch/data';
 import { parse } from 'yaml';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { mergeDiscussion, summarize, syncHeaders } from '../src/sync-headers.ts';
@@ -41,9 +41,9 @@ beforeAll(() => {
   dataDir = join(root, 'data');
   mkdirSync(repo);
   g('init', '-q', '-b', 'master');
-  mkdirSync(join(dataDir, 'bips'), { recursive: true });
-  cpSync(join(findDataDir(), 'bips', '0352'), join(dataDir, 'bips', '0352'), { recursive: true });
+  mkdirSync(join(dataDir, 'bips', '0352'), { recursive: true });
   yamlFile = join(dataDir, 'bips', '0352', 'bip.yaml');
+  copyFileSync(new URL('./fixtures/bip-0352.yaml', import.meta.url), yamlFile);
 });
 
 afterAll(() => rmSync(root, { recursive: true, force: true }));
