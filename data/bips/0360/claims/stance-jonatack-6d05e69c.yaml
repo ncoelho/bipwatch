@@ -1,0 +1,30 @@
+id: stance-jonatack-6d05e69c
+bip: 360
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2387
+  title: "bip360: accept empty leaf scripts and bound sibling depth in p2mr.py"
+statement: jonatack tested and approved a change to BIP 360's reference p2mr.py
+  that accepts empty leaf scripts and bounds sibling depth, finding the fixes
+  correct and compatible with the spend path vectors.
+subject:
+  name: jonatack
+  type: person
+applies_to_version: 0.12.1
+source:
+  url: https://github.com/bitcoin/bips/pull/2387#pullrequestreview-6193176639
+  type: github
+  title: "bip360: accept empty leaf scripts and bound sibling depth in p2mr.py"
+  date: 2026-12-04
+  retrieved: 2026-12-05
+  quote: |-
+    Tested ACK a29e62496ea617263ed12548ed90e4f65299d5f4
+
+    Fixes look correct.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-05
+  reviewed_by: null
