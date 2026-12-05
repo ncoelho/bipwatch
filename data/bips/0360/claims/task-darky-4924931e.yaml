@@ -1,0 +1,27 @@
+id: task-darky-4924931e
+bip: 360
+kind: task
+status: open
+area: testing
+part_of: pq signature bip
+statement: Test the portable PQ verification build on ARM, big-endian, macOS and
+  Windows, not only x86-64 Linux.
+subject:
+  name: Darky .
+  type: person
+applies_to_version: 0.12.1
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAMaSzvrT6NT4Fh8dg+0BxJ_M-MTPgqkEkyHcog5S7aRmYJR7qA@mail.gmail.com/
+  type: mailing-list
+  title: "Unaudited regtest prototype: P2MR + post-quantum signature opcodes
+    (ML-DSA-44, SLH-DSA-SHA2-128s, Falcon-512)"
+  date: 2026-12-04
+  retrieved: 2026-12-05
+  quote: |-
+    The portable build has only been tested on x86-64 Linux (GCC 14). ARM,
+    big-endian, macOS and Windows have not been run.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-05
+  reviewed_by: null
