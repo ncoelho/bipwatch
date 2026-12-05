@@ -1,0 +1,27 @@
+id: task-nymius-b3ad2377
+bip: 352
+kind: task
+status: addressed
+area: design
+part_of: BIP 376
+statement: Make the BIP 376 Signer fail when PSBT_IN_SP_TWEAK is set on an input
+  whose PSBT_IN_WITNESS_UTXO is not a P2TR output, since silent payment outputs
+  can only be P2TR.
+subject:
+  name: nymius
+  type: person
+applies_to_version: 1.1.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2089#discussion_r3011429280
+  type: github
+  title: "BIP376: Spending Silent Payment outputs with PSBTs"
+  date: 2026-03-30
+  retrieved: 2026-12-05
+  quote: We can go a little bit further and fail if we have an `PSBT_IN_SP_TWEAK`
+    combined with a non P2TR `PSBT_IN_WITNESS_UTXO`, as that's something
+    impossible.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-05
+  reviewed_by: null

@@ -1,0 +1,24 @@
+id: task-nymius-9afce340
+bip: 352
+kind: task
+status: open
+area: writing
+statement: Add a rationale to BIP 352 explaining why the scan and spend keys are
+  33-byte compressed keys rather than x-only keys, so the key parity carries
+  into the silent payment derivation.
+subject:
+  name: nymius
+  type: person
+applies_to_version: 1.1.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2089#discussion_r2895705592
+  type: github
+  title: "BIP376: Spending Silent Payment outputs with PSBTs"
+  date: 2026-03-06
+  retrieved: 2026-12-05
+  quote: It would be a good addition to BIP 352 rationales.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-05
+  reviewed_by: null
