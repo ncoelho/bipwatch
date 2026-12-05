@@ -1,0 +1,24 @@
+id: task-jonatack-3934924f
+bip: 352
+kind: task
+status: addressed
+area: testing
+statement: Make the taproot key-path-with-annex test vector use an annex of 0x50
+  followed by BIP341's NUMS point H, so that implementations that fail to strip
+  the annex are caught.
+subject:
+  name: jonatack
+  type: person
+applies_to_version: 1.1.1
+source:
+  url: https://github.com/bitcoin/bips/pull/2337#discussion_r4364058863
+  type: github
+  title: "BIP352: add taproot key-path spend with annex vector"
+  date: 2026-10-23
+  retrieved: 2026-12-05
+  quote: 5050929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-05
+  reviewed_by: null
