@@ -1,0 +1,26 @@
+id: task-jeanpablojp-cc4f77ef
+bip: 360
+kind: task
+status: open
+area: engineering
+statement: 'If #2388 (restoring Script execution at depth zero) is merged,
+  update the reference p2mr.py to remove the depth-zero branch and fail an empty
+  stack with "missing signature".'
+subject:
+  name: jeanpablojp
+  type: person
+applies_to_version: 0.12.1
+source:
+  url: https://github.com/bitcoin/bips/pull/2396
+  type: github
+  title: "bip360: run the spend-path vectors in p2mr.py"
+  date: 2026-12-05
+  retrieved: 2026-12-06
+  quote: 'Whichever of the two goes in second needs a small change in `p2mr.py`:
+    the depth-zero branch goes away, and an empty stack fails with "missing
+    signature".'
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-06
+  reviewed_by: null
