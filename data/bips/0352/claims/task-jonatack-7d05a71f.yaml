@@ -1,0 +1,27 @@
+id: task-jonatack-7d05a71f
+bip: 352
+kind: task
+status: open
+area: writing
+part_of: BIP 375
+statement: State explicitly in BIP 375 that the sort key for assigning k among
+  silent payment codes sharing a scan key is the 66-byte serialized
+  PSBT_OUT_SP_V0_INFO value (scan key followed by spend key), with ties broken
+  by output index.
+subject:
+  name: jonatack
+  type: person
+applies_to_version: 1.1.3
+source:
+  url: https://github.com/bitcoin/bips/pull/2207#discussion_r4469825183
+  type: github
+  title: "BIP-375: correct labeled test vectors to include labeled-spend key in
+    PSBT_OUT_SP_V0_INFO"
+  date: 2026-11-04
+  retrieved: 2026-12-06
+  quote: Would it be useful to describe the sort key in the BIP to avoid ambiguity?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-06
+  reviewed_by: null
