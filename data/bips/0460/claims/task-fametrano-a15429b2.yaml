@@ -1,0 +1,26 @@
+id: task-fametrano-a15429b2
+bip: 460
+kind: task
+status: open
+area: testing
+statement: Add a consensus test vector where a witness v2 program wrapped in
+  P2SH is spent with an arbitrary witness and is valid, since BIP 341 leaves
+  such outputs unencumbered.
+subject:
+  name: fametrano
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2212#discussion_r4356136803
+  type: github
+  title: "BIP460: CISA for Taproot Key Path Spends"
+  date: 2026-10-23
+  retrieved: 2026-12-07
+  quote: "New row next to `program-not-32-bytes`: a witness v2 program wrapped in
+    P2SH, spent with an arbitrary witness. BIP 341 leaves it unencumbered, so
+    the vector is valid."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

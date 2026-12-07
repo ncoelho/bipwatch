@@ -1,0 +1,24 @@
+id: task-fametrano-ee04f4e9
+bip: 460
+kind: task
+status: open
+area: testing
+statement: Fix the BIP 460 test vector generator so its transaction
+  serialization writes the actual scriptSig length and bytes instead of a fixed
+  0x00.
+subject:
+  name: fametrano
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2212#discussion_r4356136777
+  type: github
+  title: "BIP460: CISA for Taproot Key Path Spends"
+  date: 2026-10-23
+  retrieved: 2026-12-07
+  quote: Writes the scriptSig length and bytes instead of a fixed `0x00`.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

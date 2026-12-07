@@ -1,0 +1,26 @@
+id: task-conduition-225d4ac1
+bip: 460
+kind: task
+status: addressed
+area: writing
+statement: Clarify that opted-out spends still differ from BIP 341 spends in
+  their witness version, and explain how the signature message prevents replay
+  across witness versions.
+subject:
+  name: conduition
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2212#issuecomment-5389466234
+  type: github
+  title: "BIP460: CISA for Taproot Key Path Spends"
+  date: 2026-08-24
+  retrieved: 2026-12-07
+  quote: So there will be _some_ change needed during signing (otherwise replay
+    can occur), but still changing a single byte is pretty minimal. Perhaps that
+    one byte is still worth mentioning?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

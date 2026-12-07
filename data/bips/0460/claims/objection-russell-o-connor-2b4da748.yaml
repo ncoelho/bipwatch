@@ -1,0 +1,28 @@
+id: objection-russell-o-connor-2b4da748
+bip: 460
+kind: objection
+status: addressed
+area: design
+statement: Avoid defining the input that holds the aggregate signature in a way
+  that depends on the run-time behavior of other input scripts, which
+  complicates the spec, invites implementation errors and lets scripts detect or
+  exploit their position.
+subject:
+  name: Russell O'Connor
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAMZUoK=A0CXVw81TeKhRSwPOp39qwqwyQ0_zoKLq8kONko14Ng@mail.gmail.com/
+  type: mailing-list
+  title: Design approaches for Signature Aggregation
+  date: 2018-01-30
+  retrieved: 2026-12-07
+  quote: Because not all inputs are necessarily participating the aggregation, the
+    canonical choice of input necessarily depends on the run-time behavior of
+    all the other input Scripts in the transaction.  This complicates the
+    specification and makes the implementation somewhat error-prone.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

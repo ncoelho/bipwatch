@@ -1,0 +1,26 @@
+id: objection-vostrnad-997152ee
+bip: 460
+kind: objection
+status: addressed
+area: writing
+statement: Clarify in the specification how validation treats a 32-byte witness
+  program that is not a valid public key, instead of simply calling the witness
+  program a public key.
+subject:
+  name: vostrnad
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2212#discussion_r3625743671
+  type: github
+  title: "BIP460: CISA for Taproot Key Path Spends"
+  date: 2026-07-21
+  retrieved: 2026-12-07
+  quote: saying that the 32-byte witness program is a public key introduces a tiny
+    bit of ambiguity as to whether the following validation rules apply when the
+    witness program isn't a valid public key
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

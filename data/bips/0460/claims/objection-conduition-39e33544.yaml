@@ -1,0 +1,24 @@
+id: objection-conduition-39e33544
+bip: 460
+kind: objection
+status: addressed
+area: design
+statement: Distribute the half-aggregation nonce shares across the individual
+  inputs' witnesses so every key path witness element has a fixed size.
+subject:
+  name: conduition
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2212#issuecomment-5389466234
+  type: github
+  title: "BIP460: CISA for Taproot Key Path Spends"
+  date: 2026-08-24
+  retrieved: 2026-12-07
+  quote: rather than the one i was expecting to see, where you distribute the
+    nonce components across the individual inputs' witnesses?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

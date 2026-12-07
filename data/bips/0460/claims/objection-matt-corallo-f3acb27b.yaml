@@ -1,0 +1,26 @@
+id: objection-matt-corallo-f3acb27b
+bip: 460
+kind: objection
+status: addressed
+area: design
+statement: Lay out aggregated witnesses so that the first n-1 aggregated inputs
+  carry only a minimal placeholder indicating aggregation and the last input
+  carries the combined signature.
+subject:
+  name: Matt Corallo
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/B8A34614-FCF3-427B-B05F-2A5F7F7AADFB@mattcorallo.com/
+  type: mailing-list
+  title: "Taproot: Privacy preserving switchable scripting"
+  date: 2018-01-27
+  retrieved: 2026-12-07
+  quote: I see no material reason why cross-input signature aggregation shouldn't
+    have the signatures in the first n-1 inputs replaced with something like a
+    single-byte push where a signature is required to indicate aggregation
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

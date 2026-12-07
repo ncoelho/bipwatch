@@ -1,0 +1,24 @@
+id: task-vostrnad-c15af882
+bip: 460
+kind: task
+status: addressed
+area: writing
+statement: Restructure the specification to state only its differences from the
+  SegWit v1 (BIP 341) rules instead of restating many of them.
+subject:
+  name: vostrnad
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2212#pullrequestreview-4749073598
+  type: github
+  title: "BIP460: CISA for Taproot Key Path Spends"
+  date: 2026-07-21
+  retrieved: 2026-12-07
+  quote: the opportunity to structure the specification around differences from
+    SegWit v1 instead of reiterating many of its rules
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

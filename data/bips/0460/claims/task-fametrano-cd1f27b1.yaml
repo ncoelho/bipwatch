@@ -1,0 +1,26 @@
+id: task-fametrano-cd1f27b1
+bip: 460
+kind: task
+status: addressed
+area: testing
+statement: Re-sign the optout-sighash-undefined test vector over the message
+  that hashes the undefined sighash byte 0xbb, so it catches verifiers that hash
+  the byte instead of rejecting it.
+subject:
+  name: fametrano
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2212#discussion_r4356136783
+  type: github
+  title: "BIP460: CISA for Taproot Key Path Spends"
+  date: 2026-10-23
+  retrieved: 2026-12-07
+  quote: Signs `optout-sighash-undefined` over the message that hashes `0xbb`, as
+    `member-sighash-undefined` does. A verifier that hashes the byte instead of
+    refusing it then accepts this input, and this vector catches it.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
