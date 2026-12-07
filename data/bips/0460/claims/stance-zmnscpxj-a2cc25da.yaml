@@ -1,0 +1,24 @@
+id: stance-zmnscpxj-a2cc25da
+bip: 460
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: ZmnSCPxj calls cross-input signature aggregation a nice-to-have that
+  Bitcoin wants, which supports the general idea behind this proposal. He said
+  this in passing, in a 2022 discussion that predates the specific BIP.
+subject:
+  name: ZmnSCPxj
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/NYPPZ7B4S9BQluVvyYLm7iBlBqmni5jOUYTqLtyZjCcSblwHhpXdbL5DQ4tmPVrI7eaIfdCB3d_MzQpbdD0Zdo-AvmpUbqs0JSpdB_R8nPE=@protonmail.com/
+  type: mailing-list
+  title: bitcoin scripting and lisp
+  date: 2022-03-08
+  retrieved: 2026-12-07
+  quote: But cross-input signature aggregation is a nice-to-have we want for Bitcoin
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

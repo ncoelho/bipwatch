@@ -1,0 +1,30 @@
+id: stance-jonatack-7bab756a
+bip: 460
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2212
+  title: "BIP460: CISA for Taproot Key Path Spends"
+statement: Jon Atack approved the pull request for BIP 460, finding its two new
+  test vectors valid and correct. He said the witness v2 collision with BIP 360
+  can be resolved later and does not block merging it as a draft.
+subject:
+  name: jonatack
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2212#pullrequestreview-5762840478
+  type: github
+  title: "BIP460: CISA for Taproot Key Path Spends"
+  date: 2026-11-04
+  retrieved: 2026-12-07
+  quote: |-
+    APPROVED: ACK
+
+    The 2 new test vectors are valid and correct.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
