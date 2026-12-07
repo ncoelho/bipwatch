@@ -1,0 +1,27 @@
+id: open-question-fjahr-45f3f289
+bip: 458
+kind: open-question
+status: open
+area: coordination
+part_of: cisa
+statement: Decide which witness version the CISA proposal should use, given that
+  its use of SegWit v2 collides with BIP360, or whether the spec should avoid
+  naming a version until activation approaches.
+subject:
+  name: fjahr
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2212
+  type: github
+  title: "BIP460: CISA for Taproot Key Path Spends"
+  date: 2026-07-21
+  retrieved: 2026-12-07
+  quote: "Note to the BIP editors: I am aware that SegWit v2 here collides with
+    BIP360. I am curious what you have to say about this, and I am happy to make
+    a change here if you request it"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

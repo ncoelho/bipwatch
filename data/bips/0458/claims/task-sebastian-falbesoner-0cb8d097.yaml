@@ -1,0 +1,24 @@
+id: task-sebastian-falbesoner-0cb8d097
+bip: 458
+kind: task
+status: addressed
+area: writing
+statement: Add a "fail if s >= n" check to the spec pseudocode to match the
+  reference implementation.
+subject:
+  name: Sebastian Falbesoner
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2205#discussion_r3983817443
+  type: github
+  title: "BIP458: Half-Aggregation of BIP 340 Signatures"
+  date: 2026-09-10
+  retrieved: 2026-12-07
+  quote: should there be a "fail if s >= n" part? the reference implementation
+    contains it (both in the comment and the code), and it seems reasonable
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

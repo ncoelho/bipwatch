@@ -1,0 +1,25 @@
+id: open-question-zmnscpxj-1fd7f68e
+bip: 458
+kind: open-question
+status: addressed
+area: research
+statement: Establish whether half-aggregation of BIP 340 signatures is secure,
+  backed by a security proof.
+subject:
+  name: ZmnSCPxj
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/6nZ-SkxvJLrOCOIdUtLOsdnl94DoX_NHY0uwZ7sw78t24FQ33QJlJU95W7Sk1ja5EFic5a3yql14MLmSAYFZvLGBS4lDUJfr8ut9hdB7GD4=@protonmail.com/
+  type: mailing-list
+  title: "`OP_EVICT`: An Alternative to `OP_TAPLEAFUPDATEVERIFY`"
+  date: 2022-02-18
+  retrieved: 2026-12-07
+  quote: |-
+    I am not aware of any security proofs that
+    half-aggregation is actually **safe**!
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

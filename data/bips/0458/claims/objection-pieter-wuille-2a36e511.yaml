@@ -1,0 +1,29 @@
+id: objection-pieter-wuille-2a36e511
+bip: 458
+kind: objection
+status: open
+area: design
+part_of: cisa
+statement: Pieter Wuille objects to bundling cross-input signature aggregation
+  with the P2TRv2 PQC output type. He argues the extra implementation and spec
+  complexity could delay long-tail PQC adoption while adding little adoption
+  incentive, so bundling them needs to be decided or justified.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/pqc-output-type-discussion/2749/6
+  type: forum
+  title: PQC output type discussion
+  date: 2026-08-17
+  retrieved: 2026-12-07
+  quote: my initial reaction is actually that adding CISA to the mix may be a net
+    negative for the goal of getting the long tail to adopt PQC, due to more
+    complexity in getting the output type spec'ed and softforked in, and
+    (probably) little change in incentives for adoption.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

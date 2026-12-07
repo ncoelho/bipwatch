@@ -1,0 +1,24 @@
+id: task-fametrano-17f6caec
+bip: 458
+kind: task
+status: addressed
+area: testing
+statement: Add FALSE verify test vectors with a too-short (31-byte) message and
+  a too-long (33-byte, 02-prefixed) public key so that weakened size checks are
+  caught.
+subject:
+  name: fametrano
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2205#pullrequestreview-5606136402
+  type: github
+  title: "BIP458: Half-Aggregation of BIP 340 Signatures"
+  date: 2026-10-21
+  retrieved: 2026-12-07
+  quote: The vectors only test messages that are too long and keys that are too short.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

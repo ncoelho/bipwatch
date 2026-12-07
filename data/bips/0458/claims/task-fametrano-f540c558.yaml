@@ -1,0 +1,26 @@
+id: task-fametrano-f540c558
+bip: 458
+kind: task
+status: addressed
+area: testing
+part_of: cisa
+statement: Consider adding a CISA consensus test vector where the 66-byte
+  half-aggregation final signature has its sighash byte set to the marker value
+  0xbc; the authors decided to leave it out because it is just another undefined
+  sighash value.
+subject:
+  name: fametrano
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2212#discussion_r4356136819
+  type: github
+  title: "BIP460: CISA for Taproot Key Path Spends"
+  date: 2026-10-23
+  retrieved: 2026-12-07
+  quote: 66-byte half-aggregation final whose sighash byte is the marker value 0xbc
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

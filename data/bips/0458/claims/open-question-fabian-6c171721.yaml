@@ -1,0 +1,24 @@
+id: open-question-fabian-6c171721
+bip: 458
+kind: open-question
+status: addressed
+area: design
+statement: Decide whether BIP 458's tagged hash tags should keep the descriptive
+  "HalfAgg/randomizer" name or switch to a BIP-number-based tag, weighing the
+  cost of breaking existing implementations.
+subject:
+  name: Fabian
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/dxapm4DOcrDL6_oCYSqBAdFP0fAQA9IHInRzzTuCeWVYD2Xd0ynPsTa8hYEcRFOYQPnvoQK15TtK6oAZBfa-4b5DbIuFemSFGVifxGTLOlc=@protonmail.com/
+  type: mailing-list
+  title: Convention for tagged hash tags in BIPs
+  date: 2026-09-22
+  retrieved: 2026-12-07
+  quote: BIP 458 has used "HalfAgg/randomizer" since long before it had a number
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
