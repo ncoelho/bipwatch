@@ -13,6 +13,7 @@ import StatusChange from '../components/StatusChange.astro';
 import { NEED_DIMENSIONS, canonicalName, loadAll, loadLead, loadPeople, loadPrStates, loadWeek } from '@bipwatch/data';
 import Base from '../layouts/Base.astro';
 import Dots from '../components/Dots.astro';
+import Freshness from '../components/Freshness.astro';
 import { AREA_LABEL, DIMENSION_LABEL, bipHref, isPending, storyTile, weekRange } from '../lib/view.ts';
 import { raisedLabel } from '../lib/topics.ts';
 import { withoutAge } from '../lib/triage.ts';
@@ -265,6 +266,7 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
         <button type="button" class="showmore" data-more hidden>Show more</button>
       </>
     )}
+    <Freshness />
   </div>
 </Base>
 
