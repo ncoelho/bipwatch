@@ -1,0 +1,24 @@
+id: task-macgyver13-7a5a9c90
+bip: 375
+kind: task
+status: open
+area: review
+statement: "Review PR #2389 to the BIP 375 validator and test vectors,
+  especially commit e93aca3. The PR requires a valid DLEQ proof for every
+  per-input ECDH share on eligible inputs, even before PSBT_OUT_SCRIPT is set."
+subject:
+  name: macgyver13
+  type: person
+applies_to_version: 0.1.4
+source:
+  url: https://github.com/bitcoin/bips/pull/2321#issuecomment-7487148020
+  type: github
+  title: "BIP375: require DLEQ proof for every per-input ECDH share"
+  date: 2026-12-07
+  retrieved: 2026-12-07
+  quote: "I would appreciate your review of #2389, especially commit e93aca3."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
