@@ -1,0 +1,30 @@
+id: stance-russell-o-connor-a138d746
+bip: 93
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Russell O'Connor recommends keeping one's master secret in codex32
+  (BIP 93) form, alongside a public descriptor, instead of a new encoding
+  scheme. His reason is that a compact, highly secret master secret benefits
+  from an error-correcting checksum and optional secret sharing for distributing
+  backups.
+subject:
+  name: Russell O'Connor
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAMZUoKkUwb36TJjXOG7ev-aLW1N68Xoz8qq=pmSwNL45+A+w1g@mail.gmail.com/
+  type: mailing-list
+  title: "[BIP Proposal] Compressed Base58 Encoding for BIP-39 Mnemonics with
+    Multisig Extensions"
+  date: 2025-07-14
+  retrieved: 2026-12-07
+  quote: |-
+    I'd personally be inclined to use a fully public descriptor
+    with all 3 xpubs/key paths and then keep one's own master secret in codex32
+    form (BIP-93) along with it.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

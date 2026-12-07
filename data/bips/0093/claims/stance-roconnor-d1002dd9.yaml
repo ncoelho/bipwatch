@@ -1,0 +1,33 @@
+id: stance-roconnor-d1002dd9
+bip: 93
+kind: stance
+stance: conditional
+condition: Total string length is limited to 94 characters (with an exception
+  for 96-character ms strings) and the HRP is restricted to letters, with no
+  digits.
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2040
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+statement: roconnor, discussing the change that generalizes codex32 to any HRP,
+  concedes that extra restrictions are needed. Otherwise errors in the HRP are
+  indistinguishable from errors in the checksum, so he calls for a length limit
+  and a letters-only HRP.
+subject:
+  name: roconnor
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040#discussion_r2566609752
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2025-11-26
+  retrieved: 2026-12-07
+  quote: Ugh, I'm starting to think you are right.  The total length of strings
+    must be 94 characters or less, with an exception that an ms string can be 96
+    characters.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

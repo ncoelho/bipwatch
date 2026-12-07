@@ -1,0 +1,28 @@
+id: stance-apoelstra-3cec725a
+bip: 93
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2258
+  title: "BIP93: Fix checksum selection bounds and restrict `ms` sizes"
+statement: apoelstra wants this pull request merged. It fixes the checksum
+  selection bounds and restricts `ms` sizes in BIP 93. He calls it small and
+  targeted and would defer cautionary text about byte-to-share conversion to a
+  later PR.
+subject:
+  name: apoelstra
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2258#issuecomment-5622153108
+  type: github
+  title: "BIP93: Fix checksum selection bounds and restrict `ms` sizes"
+  date: 2026-09-10
+  retrieved: 2026-12-07
+  quote: I'd really like to get this one in. It's small and targeted
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

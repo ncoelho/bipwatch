@@ -1,0 +1,25 @@
+id: stance-roconnor-blockstream-ee84b449
+bip: 93
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: roconnor-blockstream urges moving away from BIP-39, which is
+  discouraged for implementation, toward alternatives such as Codex32. He asks
+  for a BIP number to be assigned to it so people can be directed to it.
+subject:
+  name: roconnor-blockstream
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1429#issuecomment-1454767572
+  type: github
+  title: unicode normalization in BIP-39
+  date: 2023-03-04
+  retrieved: 2026-12-07
+  quote: We really need to follow that advice and move onto alternatives such as
+    SLIP-39 or [Codex32](https://github.com/bitcoin/bips/pull/1425).
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

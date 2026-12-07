@@ -1,0 +1,31 @@
+id: stance-benwestgate-d9abb509
+bip: 93
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2077
+  title: "BIP93: Restrict master seed lengths and Revise codex32 string length
+    specifications"
+statement: BenWestgate, who opened this helper pull request at another author's
+  request, no longer thinks BIP 93 should specify which checksum non-"ms"
+  applications must use, and suggests closing the pull request if an author
+  agrees.
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2077#issuecomment-3975657230
+  type: github
+  title: "BIP93: Restrict master seed lengths and Revise codex32 string length
+    specifications"
+  date: 2026-02-27
+  retrieved: 2026-12-07
+  quote: I no longer think BIP93 should define which checksum non-"ms"
+    applications must use. If he or another author agrees we can close this.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

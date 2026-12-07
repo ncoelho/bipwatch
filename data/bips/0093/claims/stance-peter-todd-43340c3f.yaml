@@ -1,0 +1,31 @@
+id: stance-peter-todd-43340c3f
+bip: 93
+kind: stance
+stance: nack
+scope: proposal
+statement: Peter Todd objects to codex32's checksum design for verifying shares
+  by hand, arguing it is far more complex than needed. He argues a simple mod-N
+  checksum that people can compute or even remember would serve better than a
+  complex procedure people won't actually perform.
+subject:
+  name: Peter Todd
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/Y%2FZCz2JlYiQ1MvaG@petertodd.org/
+  type: mailing-list
+  title: Codex32
+  date: 2023-02-22
+  retrieved: 2026-12-07
+  quote: >-
+    The checksum that Codex32
+
+    uses is much more complex than necessary if you are simply verifying a share
+    by
+
+    itself.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

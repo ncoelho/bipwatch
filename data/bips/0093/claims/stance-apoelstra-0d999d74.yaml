@@ -1,0 +1,23 @@
+id: stance-apoelstra-0d999d74
+bip: 93
+kind: stance
+stance: ack
+scope: proposal
+statement: apoelstra told the BIP editor that the new codex32 BIP pull request
+  is ready to be merged.
+subject:
+  name: apoelstra
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1425#issuecomment-1472305498
+  type: github
+  title: "new BIP: codex32"
+  date: 2023-03-16
+  retrieved: 2026-12-07
+  quote: I think we are ready to merge this
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

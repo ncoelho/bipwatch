@@ -1,0 +1,29 @@
+id: stance-benwestgate-f4924b6c
+bip: 93
+kind: stance
+stance: concept-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2258
+  title: "BIP93: Fix checksum selection bounds and restrict `ms` sizes"
+statement: Ben Westgate concept-ACKs the suggestion to restrict BIP 93 master
+  seeds to lengths of 128, 160, 192, 224, 256 and 512 bits and says he will add
+  it to this pull request as a separate commit. He adds that the
+  checksum-selection bounds must also be corrected so that later applications
+  are not left with unsafe checksum selection.
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2258#issuecomment-5415188689
+  type: github
+  title: "BIP93: Fix checksum selection bounds and restrict `ms` sizes"
+  date: 2026-08-25
+  retrieved: 2026-12-07
+  quote: cACK
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

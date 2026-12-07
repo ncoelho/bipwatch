@@ -1,0 +1,29 @@
+id: stance-vitrixlab-08509e64
+bip: 93
+kind: stance
+stance: conditional
+condition: Reproducible test vectors covering the new length boundaries are added.
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2258
+  title: "BIP93: Fix checksum selection bounds and restrict `ms` sizes"
+statement: vitrixLab approved the change that bases BIP 93 checksum selection on
+  the expanded codeword length, so 44–46-byte seeds must use the long checksum,
+  calling it a specification-consistent fix of the boundary issue. They name
+  reproducible boundary test vectors as the remaining requirement.
+subject:
+  name: vitrixLab
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2258#issuecomment-5312066582
+  type: github
+  title: "BIP93: Fix checksum selection bounds and restrict `ms` sizes"
+  date: 2026-08-17
+  retrieved: 2026-12-07
+  quote: LGTM!
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

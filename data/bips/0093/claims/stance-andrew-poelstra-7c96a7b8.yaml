@@ -1,0 +1,25 @@
+id: stance-andrew-poelstra-7c96a7b8
+bip: 93
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Andrew Poelstra defends codex32. He argues its main benefit is that
+  users can compute it by hand, and that a standard lets ordinary
+  hardware-wallet users switch to hand computation later. He concedes its listed
+  advantages over SLIP-0039 are individually weak.
+subject:
+  name: Andrew Poelstra
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/Y+40gVnMpj0prfQk@camus/
+  type: mailing-list
+  title: Codex32
+  date: 2023-02-16
+  retrieved: 2026-12-07
+  quote: In my view, the hand computation is actually the main benefit of this scheme.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

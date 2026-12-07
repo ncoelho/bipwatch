@@ -1,0 +1,29 @@
+id: stance-roconnor-3df37a28
+bip: 93
+kind: stance
+stance: concept-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2258
+  title: "BIP93: Fix checksum selection bounds and restrict `ms` sizes"
+statement: Russell O'Connor suggests amending BIP 93 to allow only seed lengths
+  of 128, 160, 192, 224, 256 and 512 bits, and says he slightly prefers this. He
+  argues that if such a restriction is made, it is better to make it from the
+  start.
+subject:
+  name: roconnor
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2258#issuecomment-5411804501
+  type: github
+  title: "BIP93: Fix checksum selection bounds and restrict `ms` sizes"
+  date: 2026-08-25
+  retrieved: 2026-12-07
+  quote: I think I slightly prefer that, and if we are going to make such a change
+    it would be better to do it from the get go.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

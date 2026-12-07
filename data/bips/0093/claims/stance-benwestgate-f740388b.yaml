@@ -1,0 +1,31 @@
+id: stance-benwestgate-f740388b
+bip: 93
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2258
+  title: "BIP93: Fix checksum selection bounds and restrict `ms` sizes"
+statement: Ben Westgate argues against the suggested compromise of allowing
+  codex32 ms secret sizes between 128 and 256 bits (adding 160, 192 and 224). He
+  says the extra lengths slow and weaken indel error correction to support
+  interconversion, which the BIP does not recommend, and he prefers generating
+  128-bit (or else 256-bit) seeds.
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2258#issuecomment-5464768878
+  type: github
+  title: "BIP93: Fix checksum selection bounds and restrict `ms` sizes"
+  date: 2026-08-29
+  retrieved: 2026-12-07
+  quote: Lastly we say "we do not recommend interconversion and suggest users
+    generate a fresh master seed" so this potentially harms an optional feature
+    to better support a not recommended feature.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

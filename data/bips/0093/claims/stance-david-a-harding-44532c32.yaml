@@ -1,0 +1,25 @@
+id: stance-david-a-harding-44532c32
+bip: 93
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: David A. Harding says he has become increasingly interested in
+  codex32 as he researched it. He was particularly drawn to the ability to
+  verify each share's integrity independently, by hand and without a computer.
+subject:
+  name: David A. Harding
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/f19acdabd3fbc0ff389669131acbb79e@dtrt.org/
+  type: mailing-list
+  title: Codex32
+  date: 2023-02-19
+  retrieved: 2026-12-07
+  quote: When I first saw the post about this, it was unclear to me that it was a
+    serious project, but I've become increasingly interested as I researched it.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
