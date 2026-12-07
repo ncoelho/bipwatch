@@ -8,10 +8,21 @@ import { CATEGORY_LABEL, bipHref, isPending } from '../../lib/view.ts';
 
 const all = loadAll();
 const tracked = all.filter((b) => b.bip.bipwatch.tracked);
-// Every BIP in bitcoin/bips, by number. Tracked ones are marked, and the
-// filters below are an enhancement: without the script the whole table shows.
-const rows = [...all].sort((a, b) => a.bip.number - b.bip.number);
+// Every BIP in bitcoin/bips, in groups: tracked first, then by status (Draft,
+// Deployed, Complete, Closed). Within a group, the latest status change
+// first; BIP numbers are not an order. The filters below are an
+// enhancement: without the script the whole table shows.
 const STATUSES = ['Draft', 'Complete', 'Deployed', 'Closed'] as const;
+const GROUP_ORDER = ['Draft', 'Deployed', 'Complete', 'Closed'] as const;
+const newestFirst = (a: (typeof all)[number], b: (typeof all)[number]) =>
+  (b.bip.status_since ?? '').localeCompare(a.bip.status_since ?? '') || a.bip.number - b.bip.number;
+const byStatus = (a: (typeof all)[number], b: (typeof all)[number]) =>
+  GROUP_ORDER.indexOf(a.bip.status as (typeof GROUP_ORDER)[number]) - GROUP_ORDER.indexOf(b.bip.status as (typeof GROUP_ORDER)[number]);
+const groups = [
+  { key: 'tracked', label: 'Tracked by BipWatch', rows: [...tracked].sort((a, b) => byStatus(a, b) || newestFirst(a, b)) },
+  ...GROUP_ORDER.map((st) => ({ key: st.toLowerCase(), label: st, rows: all.filter((b) => !b.bip.bipwatch.tracked && b.bip.status === st).sort(newestFirst) })),
+].filter((g) => g.rows.length);
+const rows = groups.flatMap((g) => g.rows);
 const LAYERS = ['Consensus (soft fork)', 'Consensus (hard fork)', 'Peer Services', 'API/RPC', 'Applications'];
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const monthYear = (d?: string) => (d ? `${MONTHS[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}` : '');
@@ -87,8 +98,10 @@ const searchText = (b: (typeof all)[number]) => [`bip ${b.bip.number}`, `bip-${S
           <thead>
             <tr><th scope="col" class="c-num">BIP</th><th scope="col">Title</th><th scope="col" class="c-layer">Layer</th><th scope="col" class="c-st">Status</th><th scope="col" class="c-since">Since</th></tr>
           </thead>
-          <tbody data-rows>
-            {rows.map((b) => (
+          {groups.map((g) => (
+          <tbody data-group={g.key}>
+            <tr class="grp"><th scope="colgroup" colspan="5">{g.label} <span class="mono gn" data-group-count>{g.rows.length}</span></th></tr>
+            {g.rows.map((b) => (
               <tr class:list={[{ 'is-tracked': b.bip.bipwatch.tracked }]} data-row data-status={b.bip.status} data-layer={b.bip.layer ?? 'none'} data-tracked={b.bip.bipwatch.tracked ? '1' : undefined} data-text={searchText(b)}>
                 <td class="c-num mono"><a href={bipHref(b.bip.number)} tabindex="-1" aria-hidden="true">{b.bip.number}</a></td>
                 <td class="c-title">
@@ -101,6 +114,7 @@ const searchText = (b: (typeof all)[number]) => [`bip ${b.bip.number}`, `bip-${S
               </tr>
             ))}
           </tbody>
+          ))}
         </table>
       </div>
       <p class="none muted" data-none hidden>No BIP matches these filters. <button type="button" class="linkbtn" data-reset>Show all</button></p>
@@ -158,6 +172,11 @@ const searchText = (b: (typeof all)[number]) => [`bip ${b.bip.number}`, `bip-${S
   .bips tbody tr:last-child td { border-bottom: 0; }
   .bips tbody tr { transition: background-color 160ms ease; }
   .bips tbody tr:hover, .bips tbody tr:focus-within { background: var(--hover); }
+  .bips tr.grp th { padding: 10px 14px; background: var(--inset); color: var(--fg-2); font-size: 12px; font-weight: 600; letter-spacing: 0.02em; text-align: left; border-bottom: 1px solid var(--line); }
+  .bips tbody + tbody tr.grp th { border-top: 1px solid var(--line); }
+  .bips tbody tr.grp:hover { background: none; }
+  .bips tbody[data-group='tracked'] tr.grp th { color: var(--accent-ink); }
+  .gn { margin-left: 6px; color: var(--faint); font-weight: 500; }
   .bips tr.is-tracked { background: var(--accent-ground); }
   .bips tr.is-tracked td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
   .bips tr.is-tracked:hover { background: #2A1B0F; }
