@@ -15,6 +15,7 @@ import Base from '../layouts/Base.astro';
 import Dots from '../components/Dots.astro';
 import { AREA_LABEL, DIMENSION_LABEL, bipHref, isPending, storyTile, weekRange } from '../lib/view.ts';
 import { raisedLabel } from '../lib/topics.ts';
+import { withoutAge } from '../lib/triage.ts';
 import { pickPerArea, workItems, workRows } from '../lib/work.ts';
 
 const week = loadWeek();
@@ -230,10 +231,11 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
         </div>
         <div class="attention">
           {workList.map(({ area, count, row: { lead: i, ...r } }) => (
-            <a class="item" href={i.bipHref}>
-              <span class="ih"><span class={`pill ${i.tier === 'attention' ? 'accent' : ''}`}>{AREA_LABEL[area]}</span><span class="mono faint">BIP {i.bip}{i.piece ? ` · ${i.piece}` : ''}</span></span>
-              <span class="it">{r.topic?.title ?? i.statement}</span>
-              <span class="iw">{[raisedLabel({ lead: i, ...r }), ...i.reasons, count > 1 ? `${count - 1} more in ${AREA_LABEL[area]}` : ''].filter(Boolean).join(' · ')}</span>
+            <a class="item acard" href={i.bipHref}>
+              <span class="ih"><span class="pill" data-ar={area}>{AREA_LABEL[area]}</span>{i.date && <time class="mono faint idate" datetime={i.date}>{dated(i.date)}</time>}</span>
+              <span class="it" title={r.topic?.title ?? i.statement}>{r.topic?.title ?? i.statement}</span>
+              <span class="ib"><span class="bipl mono">BIP {i.bip}</span>{i.piece && <span class="mono faint">{i.piece}</span>}</span>
+              <span class="iw">{[raisedLabel({ lead: i, ...r }), ...withoutAge(i.reasons), count > 1 ? `${count - 1} more in ${AREA_LABEL[area]}` : ''].filter(Boolean).join(' · ')}</span>
             </a>
           ))}
           {workList.length === 0 && <p class="none">Nothing holds a tracked BIP back right now.</p>}
@@ -335,6 +337,15 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
   .attention { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; margin-top: 24px; }
   .attention .item { background: var(--panel); }
   .attention .item:hover { background: var(--card); }
+  .acard { gap: 10px; padding: 14px 16px; }
+  .acard .ih { flex-wrap: nowrap; align-items: center; }
+  .idate { font-size: 12px; white-space: nowrap; }
+  /* Two lines at most; the full text is in the title attribute. */
+  .acard .it { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+  .ib { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 12px; }
+  .ib .faint { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bipl { flex: none; padding: 2px 8px; border-radius: 6px; background: #000; color: #fff; font-size: 12px; font-weight: 600; box-shadow: inset 0 0 0 1px var(--line-strong); }
+  .acard .iw { margin-top: auto; }
   .more-link { margin-top: 16px; font-size: 14px; }
   .showmore { align-self: flex-start; margin-top: 16px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 12px; background: var(--card); color: var(--fg); font: inherit; font-size: 14px; cursor: pointer; }
   .showmore:hover { background: var(--hover); }
