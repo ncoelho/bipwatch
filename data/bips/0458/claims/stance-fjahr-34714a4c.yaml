@@ -1,0 +1,27 @@
+id: stance-fjahr-34714a4c
+bip: 458
+kind: stance
+stance: ack
+scope: proposal
+statement: fjahr considers the half-aggregation BIP 458 specification complete,
+  citing its reference implementation and extensive test vectors. He says the
+  main remaining blocker is review of the secp256k1 implementation.
+subject:
+  name: fjahr
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/pqc-output-type-discussion/2749/11
+  type: forum
+  title: PQC output type discussion
+  date: 2026-08-23
+  retrieved: 2026-12-07
+  quote: The two aggregation scheme BIPs (458, 459) as well as the CISA BIP 460
+    have had a few eyes on them. More would be better, of course, but as far as
+    I am concerned they are complete with reference implementations and pretty
+    extensive test vectors.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
