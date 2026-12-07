@@ -1,0 +1,29 @@
+id: task-sebastian-falbesoner-7394f307
+bip: 352
+kind: task
+status: open
+area: engineering
+part_of: wallet support
+statement: Make the Bitcoin Core silent payments `GetPubKeyFromInput` function
+  safe for transactions that are not consensus-valid, or at least document
+  consensus validity as a precondition in its Doxygen header, since a scanning
+  RPC for user-supplied transactions could otherwise crash.
+subject:
+  name: Sebastian Falbesoner
+  type: person
+applies_to_version: 1.1.1
+source:
+  url: https://github.com/bitcoin/bitcoin/pull/35301#discussion_r3507759403
+  type: github
+  title: "Silent Payments: Implement bip352 (take 2)"
+  date: 2026-07-01
+  retrieved: 2026-12-07
+  quote: passing in a transaction that is not consensus-valid could lead to a
+    crash in theory. Assuming consensus-validity seems reasonable for the
+    typical SP scanning scenario, but we probably should document it as
+    precondition in the Doxygen header
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

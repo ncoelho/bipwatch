@@ -1,0 +1,27 @@
+id: task-josibake-da787592
+bip: 352
+kind: task
+status: open
+area: engineering
+part_of: wallet support
+statement: In the Bitcoin Core silent payments implementation, check that keys
+  and keypairs are valid (not null) before calling the libsecp256k1
+  `_create_outputs` function, and audit other calls for similar unchecked
+  preconditions.
+subject:
+  name: josibake
+  type: person
+applies_to_version: 1.1.1
+source:
+  url: https://github.com/bitcoin/bitcoin/pull/35301#discussion_r3812276114
+  type: github
+  title: "Silent Payments: Implement bip352 (take 2)"
+  date: 2026-08-19
+  retrieved: 2026-12-07
+  quote: Since today keypair and ckey can be in an empty/null state, I think we
+    need to check here before calling `_create_outputs`.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

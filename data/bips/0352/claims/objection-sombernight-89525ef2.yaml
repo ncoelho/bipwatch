@@ -1,0 +1,29 @@
+id: objection-sombernight-89525ef2
+bip: 352
+kind: objection
+status: open
+area: engineering
+part_of: light-client index
+statement: Address the shortcomings and tradeoffs of the Cake Wallet
+  blockstream-electrs silent payments index server that Electrum developers
+  raised in cake_wallet issue 2395 before relying on it.
+subject:
+  name: SomberNight
+  type: person
+applies_to_version: 1.1.0
+source:
+  url: https://github.com/spesmilo/electrum/pull/10526#issuecomment-4061798796
+  type: github
+  title: Sending and Receiving silent payments as a plugin
+  date: 2026-03-15
+  retrieved: 2026-12-07
+  quote: >-
+    Have you read my concerns about the serious shortcomings and tradeoffs of
+    that implementation?
+
+    They need to be addressed.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: task-macgyver13-16d68062
+bip: 352
+kind: task
+status: open
+area: design
+part_of: BIP 375
+statement: Change BIP 375 to allow SIGHASH_DEFAULT for taproot inputs alongside
+  SIGHASH_ALL, since implementors have read the current SIGHASH_ALL-only rule
+  differently.
+subject:
+  name: macgyver13
+  type: person
+applies_to_version: 1.1.3
+source:
+  url: https://github.com/bitcoin/bips/pull/2389
+  type: github
+  title: "BIP-375: allow SIGHASH_DEFAULT, harden validator, regenerate vectors"
+  date: 2026-12-05
+  retrieved: 2026-12-07
+  quote: Allow taproot `SIGHASH_DEFAULT` and check signature sighash types. This
+    is the only change to the specification, and implementors have read the spec
+    differently.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

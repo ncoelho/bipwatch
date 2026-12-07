@@ -1,0 +1,26 @@
+id: task-sebastian-falbesoner-842927bc
+bip: 352
+kind: task
+status: addressed
+area: engineering
+part_of: wallet support
+statement: In the Bitcoin Core silent payments scanning wrapper, handle a
+  failing return value instead of asserting, so that adversarially chosen spend
+  keys producing a point at infinity cannot crash the node.
+subject:
+  name: Sebastian Falbesoner
+  type: person
+applies_to_version: 1.1.1
+source:
+  url: https://github.com/bitcoin/bitcoin/pull/35301#discussion_r3771097886
+  type: github
+  title: "Silent Payments: Implement bip352 (take 2)"
+  date: 2026-08-12
+  retrieved: 2026-12-07
+  quote: I think we should check the return value here rather than `assert` to
+    avoid a potential crash.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

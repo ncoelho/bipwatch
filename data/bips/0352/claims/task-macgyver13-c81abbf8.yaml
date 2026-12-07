@@ -1,0 +1,26 @@
+id: task-macgyver13-c81abbf8
+bip: 352
+kind: task
+status: addressed
+area: testing
+part_of: BIP 375
+statement: Replace the BIP 375 bare OP_2 test vector, which passed only because
+  it was limited to the input-eligibility check, with an In Progress vector that
+  adds an eligible P2WPKH input carrying the ECDH share and passes every check.
+subject:
+  name: macgyver13
+  type: person
+applies_to_version: 1.1.3
+source:
+  url: https://github.com/bitcoin/bips/pull/2315#issuecomment-6747398892
+  type: github
+  title: "bip-0375: replace bare OP_2 vector with an in-progress PSBT"
+  date: 2026-11-09
+  retrieved: 2026-12-07
+  quote: Adding an eligible P2WPKH input that carries the ECDH share removes the
+    need for `checks` and keeps the intent of the vector.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

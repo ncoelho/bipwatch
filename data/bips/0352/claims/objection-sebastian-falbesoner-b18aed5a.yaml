@@ -1,0 +1,28 @@
+id: objection-sebastian-falbesoner-b18aed5a
+bip: 352
+kind: objection
+status: addressed
+area: engineering
+part_of: wallet support
+statement: Prevent the Bitcoin Core RPC that scans user-supplied transactions
+  for silent payments from crashing on malicious input (e.g. bogus P2PKH
+  scriptSig), since it extracts pubkeys without consensus-validating the
+  transaction.
+subject:
+  name: Sebastian Falbesoner
+  type: person
+applies_to_version: 1.1.1
+source:
+  url: https://github.com/bitcoin/bitcoin/pull/35301#discussion_r3518381680
+  type: github
+  title: "Silent Payments: Implement bip352 (take 2)"
+  date: 2026-07-03
+  retrieved: 2026-12-07
+  quote: I guess this RPC could currently crash triggered by malicious user input
+    (e.g. with bogus scriptSig and a P2PKH previous output script), as it
+    doesn't consensus-validate the tx before extracting pubkeys?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
