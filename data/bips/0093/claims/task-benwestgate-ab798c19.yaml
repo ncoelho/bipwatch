@@ -1,0 +1,24 @@
+id: task-benwestgate-ab798c19
+bip: 93
+kind: task
+status: addressed
+area: testing
+statement: Write test vectors for the change restricting ms master seed lengths
+  to the supported sizes.
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2258#issuecomment-5430682643
+  type: github
+  title: "BIP93: Fix checksum selection bounds and restrict `ms` sizes"
+  date: 2026-08-26
+  retrieved: 2026-12-07
+  quote: 'I drafted the next commit "BIP93: Restrict ms seed lengths", working on
+    the vectors.'
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

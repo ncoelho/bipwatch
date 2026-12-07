@@ -1,0 +1,24 @@
+id: task-ben-westgate-90f97d39
+bip: 93
+kind: task
+status: addressed
+area: review
+part_of: bip 85 codex32 application
+statement: Review the updated BIP-85 codex32 application commit adding
+  character-selection pseudocode and the threshold-0 constraint on n.
+subject:
+  name: Ben Westgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/dc8e0b5f-24dc-471d-89e4-4b4b2effcdc0n@googlegroups.com/
+  type: mailing-list
+  title: "[BIP Proposal] Add BIP-0093 (Codex32) as application to BIP-0085"
+  date: 2025-09-01
+  retrieved: 2026-12-07
+  quote: I’ve updated the PR with these changes and would appreciate your review.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

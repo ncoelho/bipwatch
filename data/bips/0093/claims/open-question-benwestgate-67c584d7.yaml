@@ -1,0 +1,29 @@
+id: open-question-benwestgate-67c584d7
+bip: 93
+kind: open-question
+status: addressed
+area: design
+statement: Decide how checksum selection (regular vs long) interacts with the
+  human-readable part when generalizing codex32 to arbitrary HRPs, so that long
+  strings are never shorter than regular ones and HRP errors stay correctable.
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040#discussion_r2567413699
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2025-11-27
+  retrieved: 2026-12-07
+  quote: >-
+    So I'm now restricting the HRP length and leaving
+    `codex32_verify_checksum()` alone. The checksum will remain selected as it
+    currently is: 
+
+    based on the length of the data.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: open-question-roconnor-71d6e769
+bip: 93
+kind: open-question
+status: addressed
+area: design
+statement: Decide whether ms master seeds should support all SLIP-39 lengths
+  (including 144, 176, 208 and 240 bits), weighing SLIP-39 compatibility against
+  harder insertion/deletion error recovery.
+subject:
+  name: roconnor
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2258#issuecomment-5463078861
+  type: github
+  title: "BIP93: Fix checksum selection bounds and restrict `ms` sizes"
+  date: 2026-08-29
+  retrieved: 2026-12-07
+  quote: I think we should at give some consideration in our discussion here in
+    supporting all SLIP-39 lengths.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

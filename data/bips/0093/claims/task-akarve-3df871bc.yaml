@@ -1,0 +1,24 @@
+id: task-akarve-3df871bc
+bip: 93
+kind: task
+status: open
+area: design
+part_of: bip 85 codex32 application
+statement: Simplify the BIP85 codex32 application's derivation path, byte
+  extraction and index handling as suggested on the mailing list.
+subject:
+  name: akarve
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1958#issuecomment-3276132097
+  type: github
+  title: "BIP85: Add codex32 as application 93'"
+  date: 2025-09-10
+  retrieved: 2026-12-07
+  quote: suggestions and simplifications (path, byte extraction, idx, etc.)
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

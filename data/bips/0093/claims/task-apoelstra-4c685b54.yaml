@@ -1,0 +1,23 @@
+id: task-apoelstra-4c685b54
+bip: 93
+kind: task
+status: addressed
+area: writing
+statement: Revise BIP 93 terminology so that the unshared secret is no longer
+  called a "secret share".
+subject:
+  name: apoelstra
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2023#issuecomment-3558044242
+  type: github
+  title: "BIP93: correct threshold range"
+  date: 2025-11-20
+  retrieved: 2026-12-07
+  quote: In particular avoiding the term "secret share" to refer to the secret.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

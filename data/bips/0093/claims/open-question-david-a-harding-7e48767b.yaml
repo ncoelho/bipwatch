@@ -1,0 +1,27 @@
+id: open-question-david-a-harding-7e48767b
+bip: 93
+kind: open-question
+status: open
+area: research
+statement: Find out whether deliberate replacement of shares with look-alike
+  shares that have the same metadata and valid checksums can be detected without
+  weakening the code, for example with extra verification data the owner keeps
+  that is not needed for recovery.
+subject:
+  name: David A. Harding
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/f19acdabd3fbc0ff389669131acbb79e@dtrt.org/
+  type: mailing-list
+  title: Codex32
+  date: 2023-02-19
+  retrieved: 2026-12-07
+  quote: |-
+    I'm curious about whether there's a way to prevent this attack without
+    otherwise compromising the properties of the code?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

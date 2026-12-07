@@ -1,0 +1,25 @@
+id: open-question-roconnor-feb10cc3
+bip: 93
+kind: open-question
+status: addressed
+area: design
+statement: Decide whether the human-readable part should count toward the
+  93-character checksum period (limiting HRP and data length) or be excluded
+  from error correction so HRPs can be arbitrarily long.
+subject:
+  name: roconnor
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040#discussion_r2565654406
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2025-11-26
+  retrieved: 2026-12-07
+  quote: Since we are excluding the HRP from the error-correction and detection
+    routine, the HRP can be as long as folks want.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

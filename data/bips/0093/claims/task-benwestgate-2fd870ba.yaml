@@ -1,0 +1,24 @@
+id: task-benwestgate-2fd870ba
+bip: 93
+kind: task
+status: addressed
+area: design
+statement: "Fix checksum selection so each checksum stays within its period:
+  verification enforces the 93 and 1023 maxima, the long checksum is selected
+  from expanded length 96, and lengths 94 and 95 are invalid."
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2258#issuecomment-5415188689
+  type: github
+  title: "BIP93: Fix checksum selection bounds and restrict `ms` sizes"
+  date: 2026-08-25
+  retrieved: 2026-12-07
+  quote: Checksum verification primitives enforce their maximum 93/1023 periods.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

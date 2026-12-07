@@ -1,0 +1,23 @@
+id: task-apoelstra-3ac3febc
+bip: 93
+kind: task
+status: addressed
+area: writing
+statement: Specify a maximum length for long codex32 strings in the checksum
+  selection rules.
+subject:
+  name: apoelstra
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040#issuecomment-5307813378
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2026-08-16
+  retrieved: 2026-12-07
+  quote: and also we forgot to put a maximum length in apparently
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

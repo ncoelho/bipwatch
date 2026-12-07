@@ -1,0 +1,26 @@
+id: task-javier-mateos-32209eac
+bip: 93
+kind: task
+status: addressed
+area: writing
+part_of: bip 85 codex32 application
+statement: Add explicit pseudocode for the DRNG-to-5-bit character extraction in
+  the BIP 85 codex32 application so implementations do not vary.
+subject:
+  name: Javier Mateos
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/8a0d48f9-bc15-492f-8b81-14dac4729a5cn@googlegroups.com/
+  type: mailing-list
+  title: "[BIP Proposal] Add BIP-0093 (Codex32) as application to BIP-0085"
+  date: 2025-09-01
+  retrieved: 2026-12-07
+  quote: |-
+    The DRNG→5-bit extraction process could benefit from explicit pseudocode 
+    to avoid implementation variations
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

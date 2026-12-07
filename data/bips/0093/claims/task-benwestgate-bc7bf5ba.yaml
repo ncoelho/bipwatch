@@ -1,0 +1,24 @@
+id: task-benwestgate-bc7bf5ba
+bip: 93
+kind: task
+status: open
+area: review
+part_of: bip 85 codex32 application
+statement: Do conceptual and approach review of the proposed BIP-85 application
+  93' for deriving codex32 secrets and shares from BIP-32 root keys.
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1958
+  type: github
+  title: "BIP85: Add codex32 as application 93'"
+  date: 2025-09-07
+  retrieved: 2026-12-07
+  quote: Ready for renewed conceptual and approach review.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

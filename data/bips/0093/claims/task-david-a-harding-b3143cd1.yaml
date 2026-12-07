@@ -1,0 +1,26 @@
+id: task-david-a-harding-b3143cd1
+bip: 93
+kind: task
+status: addressed
+area: writing
+statement: Make prominent in the BIP that each share's integrity can be checked
+  on its own by hand, without a computer and without exposing other shares.
+subject:
+  name: David A. Harding
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/f19acdabd3fbc0ff389669131acbb79e@dtrt.org/
+  type: mailing-list
+  title: Codex32
+  date: 2023-02-19
+  retrieved: 2026-12-07
+  quote: |-
+    What really did catch my attention, but which was kind of buried in the
+    project documentation, is the ability to verify the integrity of each
+    share independently without using a computer.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

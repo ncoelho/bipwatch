@@ -1,0 +1,26 @@
+id: open-question-benwestgate-c4987a0f
+bip: 93
+kind: open-question
+status: open
+area: design
+part_of: hrp correction bip
+statement: Decide whether a generalized codex32 should require every registered
+  HRP to be distinct in its lower 5 bits, so that HRP errors can be handled
+  through a valid-HRP lookup table and the checksum variant can be chosen by
+  string length alone.
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040#discussion_r2570037680
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2025-11-27
+  retrieved: 2026-12-07
+  quote: "If we REQUIRE every registered HRP be unique in the lower 5 bits then:"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: task-roconnor-696b1d08
+bip: 93
+kind: task
+status: open
+area: writing
+statement: Add a recommendation, in a separate PR with more detail and test
+  vectors, that users who re-split a master seed after some shares are
+  compromised use a fresh identifier so obsolete and new shares are not mixed
+  up.
+subject:
+  name: roconnor
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040#discussion_r2557214387
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2025-11-24
+  retrieved: 2026-12-07
+  quote: In such a case a user very much should use a fresh identifier so that
+    they do not get mix up their obsolete share data with their fresh shares.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

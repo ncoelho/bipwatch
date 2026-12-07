@@ -1,0 +1,24 @@
+id: task-benwestgate-93c62a86
+bip: 93
+kind: task
+status: addressed
+area: design
+statement: Decide whether to recommend using the first 4 characters of the
+  bech32-encoded fingerprint as the identifier for master seeds.
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2025-11-22
+  retrieved: 2026-12-07
+  quote: recommended using first 4 characters of the bech32-encoded fingerprint as
+    the identifier
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

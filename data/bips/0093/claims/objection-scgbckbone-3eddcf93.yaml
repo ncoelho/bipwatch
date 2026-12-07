@@ -1,0 +1,27 @@
+id: objection-scgbckbone-3eddcf93
+bip: 93
+kind: objection
+status: open
+area: design
+part_of: bip 85 codex32 application
+statement: Decide whether the BIP85 codex32 application should take the BIP85
+  HMAC entropy directly and use BIP85-DRNG/SHAKE256 only when more than 512 bits
+  are needed, instead of always requiring SHAKE256, which adds implementation
+  and audit burden for hardware wallets.
+subject:
+  name: scgbckbone
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1958#issuecomment-5660648645
+  type: github
+  title: "BIP85: Add codex32 as application 93'"
+  date: 2026-09-14
+  retrieved: 2026-12-07
+  quote: I agree one reading of this standard says to switch to DRNG when the
+    application needs a 513th bit as you suggested app-93 do
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

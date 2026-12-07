@@ -1,0 +1,25 @@
+id: open-question-benwestgate-22cdae46
+bip: 93
+kind: open-question
+status: addressed
+area: design
+part_of: bip 85 codex32 application
+statement: Decide whether to drop the default identifier for secrets and require
+  every codex32 string derivation to supply an identifier, as shares already do.
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1958#issuecomment-3976183256
+  type: github
+  title: "BIP85: Add codex32 as application 93'"
+  date: 2026-02-28
+  retrieved: 2026-12-07
+  quote: It would simplify implementations to drop this and require all strings to
+    provide an identifier.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

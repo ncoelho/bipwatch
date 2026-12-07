@@ -1,0 +1,26 @@
+id: task-javier-mateos-7ded7ed5
+bip: 93
+kind: task
+status: addressed
+area: writing
+part_of: bip 85 codex32 application
+statement: Make the rule that threshold 0 implies n equals 1 a normative
+  requirement in the BIP 85 codex32 application rather than a note.
+subject:
+  name: Javier Mateos
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/8a0d48f9-bc15-492f-8b81-14dac4729a5cn@googlegroups.com/
+  type: mailing-list
+  title: "[BIP Proposal] Add BIP-0093 (Codex32) as application to BIP-0085"
+  date: 2025-09-01
+  retrieved: 2026-12-07
+  quote: |-
+    The rule 'threshold == 0 implies n == 1' currently appears as a note but 
+    could be clearer as a normative requirement
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

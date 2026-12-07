@@ -1,0 +1,28 @@
+id: task-benwestgate-6baa63ab
+bip: 93
+kind: task
+status: open
+area: design
+part_of: xpub/xprv codex32 bip
+statement: Ensure codex32 applications that accept several HRPs (such as xpub
+  and xprv) cover the HRP within the checksum's guaranteed detection and
+  correction range, for example by restricting string length, so HRP
+  transcription errors can be reliably detected and repaired.
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040#discussion_r2566508035
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2025-11-26
+  retrieved: 2026-12-07
+  quote: It would be best to have error detection guarantees (and corrections) for
+    the HRP instead of the 1/(2^65) sort. And to get that, the hrp needs to be
+    covered.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

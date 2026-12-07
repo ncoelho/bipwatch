@@ -1,0 +1,25 @@
+id: task-benwestgate-f5931103
+bip: 93
+kind: task
+status: open
+area: writing
+statement: Write a separate BIP 93 change that recommends a default
+  deterministic identifier (derived from master seed fingerprints, including for
+  reshares) and a padding recommendation, with details and test vectors.
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040#discussion_r2558680888
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2025-11-25
+  retrieved: 2026-12-07
+  quote: I can move this recommendation (and the padding rec) into a separate
+    BIP93 PR pending the final BIP85 codex32 design
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: open-question-benwestgate-e5549ffc
+bip: 93
+kind: open-question
+status: addressed
+area: design
+statement: Decide whether ms master seeds should accept every even byte length
+  from 16 to 64 bytes for SLIP-0039 interconversion, or only the six retained
+  sizes, weighing the effect on insertion/deletion recovery.
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2258#issuecomment-5474397396
+  type: github
+  title: "BIP93: Fix checksum selection bounds and restrict `ms` sizes"
+  date: 2026-08-31
+  retrieved: 2026-12-07
+  quote: I will test indel recovery, if it's not meaningfully worse than the 6
+    lengths in my 2nd commit, I have no objection.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

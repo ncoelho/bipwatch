@@ -1,0 +1,26 @@
+id: objection-roconnor-b9e33ac2
+bip: 93
+kind: objection
+status: addressed
+area: design
+statement: Decide whether the codex32 checksum's error-detection guarantees
+  should cover the human-readable prefix, which would mean tightening the length
+  limit, or keep only a 93 data-character limit without HRP correction.
+subject:
+  name: roconnor
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040#discussion_r2566480703
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2025-11-26
+  retrieved: 2026-12-07
+  quote: I'm struggling to see how error correction is useful for the HRP.  You
+    need to already know the HRP in order to know select the codex32 error
+    correction algorithm to begin with.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,28 @@
+id: objection-scgbckbone-bf07251a
+bip: 93
+kind: objection
+status: open
+area: design
+part_of: bip 85 codex32 application
+statement: Resolve the objection that the BIP85 codex32 application
+  deterministically derives up to nine shares, adding no entropy. The suggested
+  alternative is to derive one secret deterministically and then Shamir-split
+  it.
+subject:
+  name: scgbckbone
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1958#issuecomment-5756587740
+  type: github
+  title: "BIP85: Add codex32 as application 93'"
+  date: 2026-09-21
+  retrieved: 2026-12-07
+  quote: this is completely useless way of doing it (as I mentioned on multiple
+    occasions before), as you generate multiple shares, deterministically, but
+    the resulting secret still only has N bits of entropy.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

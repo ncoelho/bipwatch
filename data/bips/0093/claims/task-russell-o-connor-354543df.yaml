@@ -1,0 +1,26 @@
+id: task-russell-o-connor-354543df
+bip: 93
+kind: task
+status: open
+area: research
+statement: Write up in detail the computer-aided error correction method, where
+  a user supplies only the computed checksum residue, and analyze how much share
+  information it can leak to the computer.
+subject:
+  name: Russell O'Connor
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAMZUoKnV6gGBY1_zzAdPyzHLhNAMzM1PiLAHDwiPdBQds3MAxA@mail.gmail.com/
+  type: mailing-list
+  title: Codex32
+  date: 2023-02-22
+  retrieved: 2026-12-07
+  quote: |-
+    This all still needs to be written up in more detail, but I figured I would
+    give a preview here.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: task-benwestgate-0d774b65
+bip: 93
+kind: task
+status: addressed
+area: design
+statement: Decide whether to restrict valid master seed lengths so that encoded
+  string lengths are spread far enough apart to reduce ambiguity for
+  insert/delete error correction.
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2077
+  type: github
+  title: "BIP93: Restrict master seed lengths and Revise codex32 string length
+    specifications"
+  date: 2026-01-08
+  retrieved: 2026-12-07
+  quote: Restricting seeds to 32-bit multiples makes valid secret seed **lengths**
+    differ by at least 6-7 characters reducing ambiguity to two valid lengths
+    for _insert/delete_-correcting error correcting wallets.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

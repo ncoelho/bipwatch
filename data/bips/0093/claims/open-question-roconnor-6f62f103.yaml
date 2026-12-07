@@ -1,0 +1,26 @@
+id: open-question-roconnor-6f62f103
+bip: 93
+kind: open-question
+status: addressed
+area: design
+statement: Decide how checksum selection between the 13-character and long
+  checksum should account for the human-readable part's length, so that expanded
+  codewords stay within the 93-symbol period of the regular checksum.
+subject:
+  name: roconnor
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040#discussion_r2566747046
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2025-11-26
+  retrieved: 2026-12-07
+  quote: the total length of a string + the length of the hrp (.i.e. double
+    counting the hrp) must be less than or equal to 93 should be the rule for
+    using the 13 character checksum.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

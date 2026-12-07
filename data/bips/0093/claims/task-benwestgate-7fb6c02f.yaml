@@ -1,0 +1,23 @@
+id: task-benwestgate-7fb6c02f
+bip: 93
+kind: task
+status: open
+area: testing
+statement: Add three test vectors for codex32 strings using the Core Lightning
+  'cl' human-readable part (HSM secret) application.
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2023#issuecomment-3560469461
+  type: github
+  title: "BIP93: correct threshold range"
+  date: 2025-11-20
+  retrieved: 2026-12-07
+  quote: It's worth adding 3 test vectors for this application
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

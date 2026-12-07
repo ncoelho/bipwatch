@@ -1,0 +1,27 @@
+id: task-benwestgate-72177524
+bip: 93
+kind: task
+status: open
+area: writing
+part_of: hrp correction bip
+statement: Write a separate specification for HRP error correction, including
+  the rule that a correction should assume the registered HRP with the fewest
+  edits.
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040#issuecomment-3657230206
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2025-12-15
+  retrieved: 2026-12-07
+  quote: Just enough to avoid disasters such *IF* hrp correction is attempted the
+    least edits should be assumed as the correct hrp. And in applications that
+    transmit data, probably MUST.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

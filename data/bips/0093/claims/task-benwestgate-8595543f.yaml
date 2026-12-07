@@ -1,0 +1,26 @@
+id: task-benwestgate-8595543f
+bip: 93
+kind: task
+status: open
+area: research
+statement: Use the codex32 error-correction test harness (codex32 PR 70) to
+  measure how much insert/delete correction loses in accuracy and performance
+  when it checks every valid length, compared with only 48, 61 or 74 characters.
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040#issuecomment-3658963700
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2025-12-16
+  retrieved: 2026-12-07
+  quote: https://github.com/BlockstreamResearch/codex32/pull/70 could give
+    objective data how much performance or accuracy insert/delete correction
+    loses when it checks every length or lengths other than 48, 61, or 74.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

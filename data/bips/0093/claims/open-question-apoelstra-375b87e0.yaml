@@ -1,0 +1,26 @@
+id: open-question-apoelstra-375b87e0
+bip: 93
+kind: open-question
+status: open
+area: design
+statement: Decide whether BIP 93 should allow converting shares to bytes, or
+  bytes to shares under careful conditions, and add a matching cautionary
+  warning against unsafe conversion.
+subject:
+  name: apoelstra
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2285#issuecomment-5645789232
+  type: github
+  title: "BIP93: Refactor format and seed sections"
+  date: 2026-09-12
+  retrieved: 2026-12-07
+  quote: This might require some discussion about whether we should allow shares
+    to bytes, whether we should allow bytes to shares if you're super careful,
+    etc etc
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

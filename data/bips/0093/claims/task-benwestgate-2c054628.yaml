@@ -1,0 +1,25 @@
+id: task-benwestgate-2c054628
+bip: 93
+kind: task
+status: addressed
+area: design
+statement: Count the expanded HRP in codex32 checksum selection and invalidate
+  the 44-, 45- and 46-byte master seed lengths, so no legacy exception is needed
+  for strings near the regular checksum limit.
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040#issuecomment-5304395231
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2026-08-15
+  retrieved: 2026-12-07
+  quote: we can avoid the legacy exception by invalidating these three "ms" byte
+    lengths.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

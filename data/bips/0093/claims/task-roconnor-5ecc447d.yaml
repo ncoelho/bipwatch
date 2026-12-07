@@ -1,0 +1,24 @@
+id: task-roconnor-5ecc447d
+bip: 93
+kind: task
+status: addressed
+area: engineering
+statement: Restructure the reference decoding code into separate regular and
+  long codex32 decoders, with a master-seed decoder that calls both.
+subject:
+  name: roconnor
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040#discussion_r2569539679
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2025-11-27
+  retrieved: 2026-12-07
+  quote: we should have `codex32_decode`, an independent `long_codex32_decode` and
+    an `ms_decode` that can call both of them.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

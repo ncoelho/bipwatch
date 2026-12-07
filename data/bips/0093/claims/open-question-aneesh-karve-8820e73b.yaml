@@ -1,0 +1,27 @@
+id: open-question-aneesh-karve-8820e73b
+bip: 93
+kind: open-question
+status: open
+area: design
+part_of: bip 85 codex32 application
+statement: Decide whether the BIP 85 codex32 application should draw ((chars *
+  5) // 8) bytes at once from the DRNG instead of one truncated byte per
+  character.
+subject:
+  name: Aneesh Karve
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/70561361-7237-43e8-bfb0-071c6fd60d54n@googlegroups.com/
+  type: mailing-list
+  title: "[BIP Proposal] Add BIP-0093 (Codex32) as application to BIP-0085"
+  date: 2025-09-07
+  retrieved: 2026-12-07
+  quote: |-
+    I keep wondering if implementers shouldn't draw ((chars * 5) 
+    // 8) bytes in one shot?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

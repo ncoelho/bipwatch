@@ -1,0 +1,26 @@
+id: task-apoelstra-9a860e2c
+bip: 93
+kind: task
+status: addressed
+area: writing
+statement: Clarify that the checksum's detection guarantee beyond 8 errors
+  applies only to random errors, since adversarial error patterns of 9 or more
+  characters can be constructed that pass the checksum.
+subject:
+  name: apoelstra
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2052#discussion_r2607131744
+  type: github
+  title: "BIP93: terminology, typo, and phrasing fixups"
+  date: 2025-12-10
+  retrieved: 2026-12-07
+  quote: We should say "random errors" or even "uniformly random errors". It's
+    important that it's possible (and not too hard) to construct adversarial
+    error patterns of 9 or more characters that still pass the checksum.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

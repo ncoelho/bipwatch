@@ -1,0 +1,24 @@
+id: open-question-roconnor-62f9834b
+bip: 93
+kind: open-question
+status: addressed
+area: design
+statement: Decide whether BIP 93 should restrict master seed lengths to 128,
+  160, 192, 224, 256 and 512 bits.
+subject:
+  name: roconnor
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2258#issuecomment-5411804501
+  type: github
+  title: "BIP93: Fix checksum selection bounds and restrict `ms` sizes"
+  date: 2026-08-25
+  retrieved: 2026-12-07
+  quote: I wonder if it everyone would find it preferable to simply restrict
+    BIP-93 to seed lengths 128, 160, 192, 224, 256 and 512.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

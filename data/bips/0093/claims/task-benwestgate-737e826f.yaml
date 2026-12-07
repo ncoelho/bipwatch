@@ -1,0 +1,24 @@
+id: task-benwestgate-737e826f
+bip: 93
+kind: task
+status: addressed
+area: engineering
+statement: Refactor the BIP 93 reference checksum primitives so they take a
+  plain list of values and leave HRP expansion and data handling to the caller.
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2320#discussion_r4160880296
+  type: github
+  title: "[WIP] BIP93: Allow other human-readable parts"
+  date: 2026-10-01
+  retrieved: 2026-12-07
+  quote: these primitives should accept `(values)` and not handle the HRP
+    expansion and data.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

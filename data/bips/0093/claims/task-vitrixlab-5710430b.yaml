@@ -1,0 +1,23 @@
+id: task-vitrixlab-5710430b
+bip: 93
+kind: task
+status: addressed
+area: testing
+statement: Add reproducible test vectors covering the regular/long checksum
+  selection boundaries, including the invalid expanded lengths 94–95.
+subject:
+  name: vitrixLab
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2258#issuecomment-5312066582
+  type: github
+  title: "BIP93: Fix checksum selection bounds and restrict `ms` sizes"
+  date: 2026-08-17
+  retrieved: 2026-12-07
+  quote: "Remaining gate: reproducible boundary vectors."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

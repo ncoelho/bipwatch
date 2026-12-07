@@ -1,0 +1,27 @@
+id: task-ben-westgate-409eaed3
+bip: 93
+kind: task
+status: open
+area: review
+part_of: bip 85 codex32 application
+statement: Review the proposed BIP-85 application (number 93') that
+  deterministically derives codex32 strings, including its derivation path, test
+  vectors and reference implementation.
+subject:
+  name: Ben Westgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/774faeb9-6c6b-4545-8071-56ec03e78cd0n@googlegroups.com/
+  type: mailing-list
+  title: "[BIP Proposal] Add BIP-0093 (Codex32) as application to BIP-0085"
+  date: 2025-08-31
+  retrieved: 2026-12-07
+  quote: |-
+    This PR 
+    proposes a deterministic way to generate codex32 strings using BIP-85.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

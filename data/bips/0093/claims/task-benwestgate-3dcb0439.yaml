@@ -1,0 +1,27 @@
+id: task-benwestgate-3dcb0439
+bip: 93
+kind: task
+status: open
+area: writing
+statement: Rewrite the BIP 93 generalization PR (#2040) so codex32 becomes a
+  fully generalized checksummed SSSS-aware base32 format for seeds with any HRP,
+  and add a Compatibility section.
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040#issuecomment-5263664257
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2026-08-12
+  retrieved: 2026-12-07
+  quote: "Rewrite of [BIP93: Generalize codex32 format for new
+    applications](https://github.com/bitcoin/bips/pull/2040) into fully
+    generalized `codex32: Checksummed SSSS-aware Base32 format for seeds`. Add
+    Compatibility section."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

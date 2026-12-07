@@ -1,0 +1,27 @@
+id: objection-benwestgate-3ebe8c71
+bip: 93
+kind: objection
+status: open
+area: design
+part_of: bip 85 codex32 application
+statement: Decide how the BIP 85 codex32 application handles the proposed rule
+  that apps use the raw HMAC output, since codex32 shares (and future profiles
+  such as extended keys or passwords) need more than 512 bits and so require the
+  DRNG.
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2295#issuecomment-5749222571
+  type: github
+  title: "bip85: require direct HMAC use when sufficient"
+  date: 2026-09-20
+  retrieved: 2026-12-07
+  quote: However for the BIP93 app we run into a conflict where BIP93 can't be
+    implemented with only 512-bits so its unfortunately a DRNG app.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

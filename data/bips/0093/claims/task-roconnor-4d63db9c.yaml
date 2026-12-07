@@ -1,0 +1,25 @@
+id: task-roconnor-4d63db9c
+bip: 93
+kind: task
+status: addressed
+area: design
+statement: Define which master seed sizes count as unusual and make strings of
+  those sizes invalid, removing the length exception for "ms" strings.
+subject:
+  name: roconnor
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040#discussion_r2566609752
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2025-11-26
+  retrieved: 2026-12-07
+  quote: maybe (in a separate PR) we should outlaw unusual sized master seed
+    strings too to get rid of even that "ms" exception if we can agree on a
+    definition of unusual sized.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

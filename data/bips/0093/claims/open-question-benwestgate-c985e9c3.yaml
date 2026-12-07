@@ -1,0 +1,25 @@
+id: open-question-benwestgate-c985e9c3
+bip: 93
+kind: open-question
+status: open
+area: writing
+statement: Decide whether the BIP 93 text should include higher-level encoders
+  for both master seeds and shares, or leave encode/decode functions to
+  reference implementations as BIP 173 does.
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2258#issuecomment-5571954885
+  type: github
+  title: "BIP93: Fix checksum selection bounds and restrict `ms` sizes"
+  date: 2026-09-07
+  retrieved: 2026-12-07
+  quote: Shares need a different encoder, though, so I'd rather include both or
+    omit both encoders from the BIP text.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

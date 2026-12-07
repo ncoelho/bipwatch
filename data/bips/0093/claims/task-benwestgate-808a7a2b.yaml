@@ -1,0 +1,25 @@
+id: task-benwestgate-808a7a2b
+bip: 93
+kind: task
+status: addressed
+area: review
+part_of: bip 85 codex32 application
+statement: Re-review the squashed and rebased BIP 85 codex32 application text at
+  the updated commit.
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1958#issuecomment-5379280088
+  type: github
+  title: "BIP85: Add codex32 as application 93'"
+  date: 2026-08-22
+  retrieved: 2026-12-07
+  quote: Requesting re-review at
+    https://github.com/bitcoin/bips/commit/120c923647dcb7117dcaa1fa6a85a5ded7546a6e.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

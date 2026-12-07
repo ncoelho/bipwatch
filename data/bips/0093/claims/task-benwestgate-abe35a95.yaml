@@ -1,0 +1,26 @@
+id: task-benwestgate-abe35a95
+bip: 93
+kind: task
+status: open
+area: design
+statement: Decide whether codex32 should let encoders pick the padding bits with
+  a CRC over the payload instead of random or zero padding, as a separate
+  recommendation for deterministic generation.
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040#discussion_r2558482066
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2025-11-25
+  retrieved: 2026-12-07
+  quote: "Encoders MAY select padding using a CRC-`w` where: `w =
+    pad_bits_needed`, `poly = 1 << w | 3`, `init = 1`, `const = 1 << w - 1`,
+    `refIn = false`, and `refOut = false`."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

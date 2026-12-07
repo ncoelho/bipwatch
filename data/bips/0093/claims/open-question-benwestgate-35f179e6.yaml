@@ -1,0 +1,26 @@
+id: open-question-benwestgate-35f179e6
+bip: 93
+kind: open-question
+status: addressed
+area: design
+statement: Decide whether the codex32 checksum variant should be chosen from the
+  combined length of the expanded HRP plus data, so the HRP length limit need
+  not be tighter than BIP-0173's.
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040#discussion_r2566787113
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2025-11-27
+  retrieved: 2026-12-07
+  quote: We pack the `bech32_hrp_expand(hrp) + data` and then use that to
+    determine `checksum_len`, that would eliminate our HRP length requirement
+    being smaller than BIP-0173's, do you agree with this solution?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

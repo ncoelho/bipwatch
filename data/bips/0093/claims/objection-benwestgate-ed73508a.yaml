@@ -1,0 +1,25 @@
+id: objection-benwestgate-ed73508a
+bip: 93
+kind: objection
+status: addressed
+area: design
+statement: Make checksum selection (regular vs long) defined by the format
+  itself rather than by the application's HRP, so a decoder can tell which
+  checksum applies even when the HRP may be corrupted.
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040#discussion_r2569931236
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2025-11-27
+  retrieved: 2026-12-07
+  quote: if which checksum depends on which `hrp` application, instead of just
+    codex32 string length, then we're stuck.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

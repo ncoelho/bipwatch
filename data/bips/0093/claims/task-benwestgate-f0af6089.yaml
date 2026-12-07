@@ -1,0 +1,23 @@
+id: task-benwestgate-f0af6089
+bip: 93
+kind: task
+status: addressed
+area: writing
+statement: Update the master seed format rules to restrict ms seeds to 128, 160,
+  192, 224, 256 and 512 bits and state the valid encoded lengths.
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2258#issuecomment-5415188689
+  type: github
+  title: "BIP93: Fix checksum selection bounds and restrict `ms` sizes"
+  date: 2026-08-25
+  retrieved: 2026-12-07
+  quote: Master seed format rules will update and state its valid lengths.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

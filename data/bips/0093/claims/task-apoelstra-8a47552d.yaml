@@ -1,0 +1,28 @@
+id: task-apoelstra-8a47552d
+bip: 93
+kind: task
+status: open
+area: writing
+part_of: hrp correction bip
+statement: Write a separate specification for error-correcting codex32 HRPs,
+  starting with xpub/xprv. It should cover handling characters outside the
+  allowed set, which corrections to prefer, and whether to try a fixed set of
+  supported HRPs.
+subject:
+  name: apoelstra
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040#issuecomment-3617849434
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2025-12-05
+  retrieved: 2026-12-07
+  quote: The HRP defines the checksum and SHOULD NOT be error-corrected, *unless*
+    there is a separate specification describing how to do this. `xpub`/`xprv` I
+    think needs to have its own BIP for this.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
