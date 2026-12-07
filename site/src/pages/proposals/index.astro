@@ -8,7 +8,14 @@ import { CATEGORY_LABEL, bipHref, isPending } from '../../lib/view.ts';
 
 const all = loadAll();
 const tracked = all.filter((b) => b.bip.bipwatch.tracked);
-const others = all.filter((b) => !b.bip.bipwatch.tracked);
+// Every BIP in bitcoin/bips, by number. Tracked ones are marked, and the
+// filters below are an enhancement: without the script the whole table shows.
+const rows = [...all].sort((a, b) => a.bip.number - b.bip.number);
+const STATUSES = ['Draft', 'Complete', 'Deployed', 'Closed'] as const;
+const LAYERS = ['Consensus (soft fork)', 'Consensus (hard fork)', 'Peer Services', 'API/RPC', 'Applications'];
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const monthYear = (d?: string) => (d ? `${MONTHS[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}` : '');
+const searchText = (b: (typeof all)[number]) => [`bip ${b.bip.number}`, `bip-${String(b.bip.number).padStart(4, '0')}`, b.bip.title, ...b.bip.authors].join(' ').toLowerCase();
 ---
 <Base title="Proposals · BipWatch" current="proposals">
   <div class="shell home">
@@ -53,20 +60,60 @@ const others = all.filter((b) => !b.bip.bipwatch.tracked);
       </ul>
     </section>
 
-    {others.length > 0 && (
-      <section>
-        <h2>Also in the dataset</h2>
-        <ul class="others">
-          {others.map((b) => (
-            <li><a href={bipHref(b.bip.number)}><span class="mono">BIP {b.bip.number}</span> {b.bip.title}</a><StatusPill status={b.bip.status} /></li>
+    <section class="all" data-all aria-labelledby="all-h">
+      <header class="allhead">
+        <h2 id="all-h">All BIPs <span class="mono total" data-shown>{rows.length}</span></h2>
+        <p class="muted">Every proposal in bitcoin/bips, with the facts from its header. BipWatch follows the {tracked.length} marked <span class="pill accent tiny">Tracked</span> in depth: what they need, who is building them and where people stand.</p>
+      </header>
+
+      <div class="filters" data-filters hidden>
+        <input type="search" class="q" data-q placeholder="Filter by number, title or author" aria-label="Filter BIPs by number, title or author" autocomplete="off" />
+        <div class="kinds" role="group" aria-label="Status">
+          <button type="button" class="kpill" data-status-pill="" aria-pressed="true">All <span class="mono kn" data-count>{rows.length}</span></button>
+          {STATUSES.map((st) => (
+            <button type="button" class="kpill" data-status-pill={st} aria-pressed="false">{st} <span class="mono kn" data-count>{rows.filter((b) => b.bip.status === st).length}</span></button>
           ))}
-        </ul>
-      </section>
-    )}
+        </div>
+        <select data-layer aria-label="Layer">
+          <option value="">All layers</option>
+          {LAYERS.map((l) => <option value={l}>{l}</option>)}
+          <option value="none">No layer</option>
+        </select>
+        <button type="button" class="kpill trk" data-tracked-pill aria-pressed="false">Tracked only <span class="mono kn" data-count>{tracked.length}</span></button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="bips">
+          <thead>
+            <tr><th scope="col" class="c-num">BIP</th><th scope="col">Title</th><th scope="col" class="c-layer">Layer</th><th scope="col" class="c-st">Status</th><th scope="col" class="c-since">Since</th></tr>
+          </thead>
+          <tbody data-rows>
+            {rows.map((b) => (
+              <tr class:list={[{ 'is-tracked': b.bip.bipwatch.tracked }]} data-row data-status={b.bip.status} data-layer={b.bip.layer ?? 'none'} data-tracked={b.bip.bipwatch.tracked ? '1' : undefined} data-text={searchText(b)}>
+                <td class="c-num mono"><a href={bipHref(b.bip.number)} tabindex="-1" aria-hidden="true">{b.bip.number}</a></td>
+                <td class="c-title">
+                  <a href={bipHref(b.bip.number)}><span class="sr">BIP {b.bip.number}: </span>{b.bip.title}</a>
+                  {b.bip.bipwatch.tracked && <span class="pill accent tiny">Tracked</span>}
+                </td>
+                <td class="c-layer">{b.bip.layer ?? <span class="faint">—</span>}</td>
+                <td class="c-st"><StatusPill status={b.bip.status} /></td>
+                <td class="c-since mono">{monthYear(b.bip.status_since)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="none muted" data-none hidden>No BIP matches these filters. <button type="button" class="linkbtn" data-reset>Show all</button></p>
+    </section>
 
     <Freshness />
   </div>
 </Base>
+
+<script>
+  import { initProposals } from '../../lib/proposals-filter.ts';
+  initProposals();
+</script>
 
 <style>
   .home { display: flex; flex-direction: column; gap: 44px; }
@@ -87,8 +134,52 @@ const others = all.filter((b) => !b.bip.bipwatch.tracked);
   .stats b { color: var(--fg); font-weight: 600; }
   .pend { color: var(--accent); }
   .mini { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 8px; border-top: 1px dashed var(--line); }
-  .others { display: flex; flex-direction: column; border-top: 1px solid var(--line); max-width: 760px; }
-  .others li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
-  .others a { text-decoration: none; min-width: 0; }
-  .others .mono { color: var(--faint); margin-right: 6px; font-size: 13px; }
+  .all { gap: 18px; }
+  .allhead { display: flex; flex-direction: column; gap: 8px; max-width: 760px; }
+  .allhead h2 { display: flex; align-items: baseline; gap: 10px; }
+  .total { font-size: 14px; color: var(--faint); font-weight: 500; }
+  .pill.tiny { font-size: 11px; padding: 1px 8px; vertical-align: 2px; }
+  .filters:not([hidden]) { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .q { height: 36px; min-width: 240px; flex: 1 1 260px; max-width: 360px; padding: 0 12px; border-radius: 10px; border: 0; background: var(--card); color: var(--fg); font: inherit; font-size: 13px; }
+  .q::placeholder { color: var(--faint); }
+  .kinds { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .kpill { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 4px 12px; border-radius: 999px; border: 0; font: inherit; font-size: 13px; background: var(--card); color: var(--fg-2); cursor: pointer; white-space: nowrap; transition: background-color 160ms ease, color 160ms ease; }
+  .kpill:hover { background: var(--hover); }
+  .kpill[aria-pressed='true'] { background: var(--fg); color: #000; font-weight: 600; }
+  .kpill.trk[aria-pressed='true'] { background: var(--accent); color: #000; }
+  .kn { font-size: 11.5px; opacity: 0.8; }
+  select { appearance: none; -webkit-appearance: none; height: 36px; padding: 0 32px 0 12px; border-radius: 10px; border: 0; font: inherit; font-size: 13px; cursor: pointer; background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23A1A1AA' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center; color: var(--fg); }
+  select.on { background-color: var(--info-ground); color: var(--info-ink); font-weight: 600; }
+  select option { background: var(--card); color: var(--fg); }
+  .table-wrap { background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px; overflow: hidden; }
+  .bips { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .bips th { text-align: left; font-size: 12px; font-weight: 600; color: var(--faint); padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .bips td { padding: 9px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  .bips tbody tr:last-child td { border-bottom: 0; }
+  .bips tbody tr { transition: background-color 160ms ease; }
+  .bips tbody tr:hover, .bips tbody tr:focus-within { background: var(--hover); }
+  .bips tr.is-tracked { background: var(--accent-ground); }
+  .bips tr.is-tracked td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+  .bips tr.is-tracked:hover { background: #2A1B0F; }
+  .c-num { width: 64px; color: var(--faint); }
+  .c-num a { color: inherit; text-decoration: none; }
+  .c-title { width: 100%; }
+  .c-title a { color: var(--fg); text-decoration: none; }
+  .c-title a:hover { color: var(--link-hover); text-decoration: underline; }
+  .c-title .pill { margin-left: 8px; }
+  .c-layer { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .c-st { white-space: nowrap; }
+  .c-since { color: var(--faint); font-size: 12.5px; white-space: nowrap; }
+  .faint { color: var(--faint); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .linkbtn { background: none; border: 0; padding: 0; font: inherit; color: var(--link); cursor: pointer; }
+  .linkbtn:hover { color: var(--link-hover); text-decoration: underline; }
+  @media (max-width: 760px) {
+    .c-layer, .c-since { display: none; }
+    .q { max-width: none; min-width: 0; flex-basis: 100%; }
+    select { width: 100%; }
+    .bips td, .bips th { padding-inline: 10px; }
+    .c-num { width: 48px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .kpill, .bips tbody tr { transition: none; } }
 </style>

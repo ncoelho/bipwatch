@@ -6,13 +6,14 @@ import Frame from '../../templates/Frame.astro';
 export function getStaticPaths() {
   const all = loadAll();
   const known = new Set(all.map((b) => b.bip.number));
-  return all.map((bundle) => ({ params: { number: String(bundle.bip.number) }, props: { bundle, known } }));
+  const trackedSet = new Set(all.filter((b) => b.bip.bipwatch.tracked).map((b) => b.bip.number));
+  return all.map((bundle) => ({ params: { number: String(bundle.bip.number) }, props: { bundle, known, trackedSet } }));
 }
 
-const { bundle, known } = Astro.props;
+const { bundle, known, trackedSet } = Astro.props;
 const { bip } = bundle;
 
 ---
 <Base title={`BIP ${bip.number}: ${bip.title} · BipWatch`} description={bip.bipwatch.summary} current="proposals">
-  <Frame bundle={bundle} known={known} />
+  <Frame bundle={bundle} known={known} trackedSet={trackedSet} />
 </Base>
