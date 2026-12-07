@@ -1,0 +1,22 @@
+id: task-macgyver13-822a4579
+bip: 375
+kind: task
+status: addressed
+area: review
+statement: Review the BIP 375 test vectors and Python validator added in the PR.
+subject:
+  name: macgyver13
+  type: person
+applies_to_version: 0.1.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2046
+  type: github
+  title: "BIP375: Add test vectors + validator"
+  date: 2025-11-26
+  retrieved: 2026-12-07
+  quote: Feedback welcome @andrewtoth @achow101 @theStack
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

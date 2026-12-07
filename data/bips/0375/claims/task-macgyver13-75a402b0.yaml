@@ -1,0 +1,26 @@
+id: task-macgyver13-75a402b0
+bip: 375
+kind: task
+status: open
+area: engineering
+statement: Extend the BIP 375 reference validator to reject scan-key keydata
+  that is not a valid compressed point, matching Bitcoin Core and rust-psbt, not
+  just checking for 33 bytes.
+subject:
+  name: macgyver13
+  type: person
+applies_to_version: 0.1.4
+source:
+  url: https://github.com/bitcoin/bips/pull/2318#issuecomment-6838514520
+  type: github
+  title: "BIP375: validate scan-key keydata lengths"
+  date: 2026-11-12
+  retrieved: 2026-12-07
+  quote: Bitcoin Core and rust-psbt both reject fields like these at
+    deserialization unless the keydata is a valid compressed point, not just 33
+    bytes. I will add point validation in a follow-up PR
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

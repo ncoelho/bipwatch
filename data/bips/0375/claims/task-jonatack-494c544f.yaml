@@ -1,0 +1,24 @@
+id: task-jonatack-494c544f
+bip: 375
+kind: task
+status: addressed
+area: writing
+statement: Specify that PSBT_OUT_SP_V0_INFO carries the labeled spend key, and
+  correct the labeled test vectors to match.
+subject:
+  name: jonatack
+  type: person
+applies_to_version: 0.1.3
+source:
+  url: https://github.com/bitcoin/bips/pull/2256#issuecomment-5882747089
+  type: github
+  title: "bip-0375: assign k in output index order, fix labeled test vectors"
+  date: 2026-09-29
+  retrieved: 2026-12-07
+  quote: "The field fix from #2207: `PSBT_OUT_SP_V0_INFO` carries the labeled
+    spend key"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

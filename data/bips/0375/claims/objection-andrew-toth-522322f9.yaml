@@ -1,0 +1,27 @@
+id: objection-andrew-toth-522322f9
+bip: 375
+kind: objection
+status: addressed
+area: coordination
+statement: Resolve the concern that prohibiting ECDH shares on ineligible inputs
+  is a backwards-incompatible change, either by announcing it on the mailing
+  list and collecting implementer feedback, or by making consumers ignore such
+  shares instead.
+subject:
+  name: Andrew Toth
+  type: person
+applies_to_version: 0.1.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2046#issuecomment-4158345840
+  type: github
+  title: "BIP375: Add test vectors + validator"
+  date: 2026-03-30
+  retrieved: 2026-12-07
+  quote: Thinking about this more, this is backwards incompatible change. So,
+    modifying the BIP in this way needs a mailing list post and some time to
+    gather feedback from existing implementers.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,23 @@
+id: task-macgyver13-c72c624e
+bip: 375
+kind: task
+status: addressed
+area: testing
+statement: Align the BIP 375 test vectors and reference validator with the spec
+  text's lexicographic k ordering for outputs sharing a scan key.
+subject:
+  name: macgyver13
+  type: person
+applies_to_version: 0.1.1
+source:
+  url: https://github.com/bitcoin/bips/pull/2256#issuecomment-5575920961
+  type: github
+  title: "bip-0375: assign k in output index order, fix labeled test vectors"
+  date: 2026-09-07
+  retrieved: 2026-12-07
+  quote: "#2207 was opened to match the vectors and validation with the BIP text."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

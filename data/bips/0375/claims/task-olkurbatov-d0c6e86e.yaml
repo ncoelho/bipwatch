@@ -1,0 +1,27 @@
+id: task-olkurbatov-d0c6e86e
+bip: 375
+kind: task
+status: open
+area: research
+part_of: aggdleq
+statement: Establish the hardness of the DH-AOMDL assumption that AggDLEQ's
+  joint unforgeability relies on, ideally with a generic bound or a reduction to
+  plain AOMDL.
+subject:
+  name: olkurbatov
+  type: person
+applies_to_version: 0.1.3
+source:
+  url: https://delvingbitcoin.org/t/silent-payments-for-multiparty-wallets/2960/1
+  type: forum
+  title: Silent Payments for Multiparty Wallets
+  date: 2026-10-15
+  retrieved: 2026-12-07
+  quote: the assumption is DH-AOMDL (AOMDL + static DH helper), and its hardness
+    is open. We budgeted it with the best attack to our knowledge, but we have
+    no sketch of a generic bound or a reduction to plain AOMDL.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

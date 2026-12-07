@@ -1,0 +1,24 @@
+id: task-andrew-toth-a23325ec
+bip: 375
+kind: task
+status: addressed
+area: testing
+statement: Add a valid test vector where an ineligible input carries a dummy
+  ECDH share that must be ignored.
+subject:
+  name: Andrew Toth
+  type: person
+applies_to_version: 0.1.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2046#discussion_r3033083042
+  type: github
+  title: "BIP375: Add test vectors + validator"
+  date: 2026-04-03
+  retrieved: 2026-12-07
+  quote: have an explicit test where a valid PSBT has an extra share of dummy data
+    attached to an ineligible input.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,24 @@
+id: open-question-guggero-22ac5a82
+bip: 375
+kind: open-question
+status: addressed
+area: design
+statement: Specify how a signer computing silent payment output keys obtains the
+  input public keys needed for input_hash before inputs are signed (e.g.
+  non-taproot inputs whose prevout script only has a key hash).
+subject:
+  name: guggero
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1687#pullrequestreview-2524956343
+  type: github
+  title: "BIP375: Sending Silent Payments in PSBTs"
+  date: 2024-12-29
+  retrieved: 2026-12-07
+  quote: One question about calculating the output keys
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,24 @@
+id: task-jonatack-bf0c2e67
+bip: 375
+kind: task
+status: addressed
+area: engineering
+statement: Make the BIP 375 reference code import its DLEQ implementation from
+  bip-0374/reference.py, rather than keeping a vendored copy, so the two cannot
+  drift out of sync.
+subject:
+  name: jonatack
+  type: person
+applies_to_version: 0.1.1
+source:
+  url: https://github.com/bitcoin/bips/pull/2304#pullrequestreview-5321000207
+  type: github
+  title: "bip375: sync vendored DLEQ code with BIP-374"
+  date: 2026-09-25
+  retrieved: 2026-12-07
+  quote: import from bip-0374/reference.py to have one source of truth
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

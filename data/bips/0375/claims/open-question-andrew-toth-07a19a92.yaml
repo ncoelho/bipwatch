@@ -1,0 +1,25 @@
+id: open-question-andrew-toth-07a19a92
+bip: 375
+kind: open-question
+status: addressed
+area: design
+statement: Decide whether and how a PSBT must carry the public keys of
+  non-taproot inputs (e.g. via BIP-32 derivation fields) so signers can compute
+  silent payment outputs before inputs are signed.
+subject:
+  name: Andrew Toth
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1687#discussion_r1899147124
+  type: github
+  title: "BIP375: Sending Silent Payments in PSBTs"
+  date: 2024-12-29
+  retrieved: 2026-12-07
+  quote: I'm not sure I follow why we need BIP-32 derivation information? The
+    public keys can be extracted from the prevout scripts of the inputs.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

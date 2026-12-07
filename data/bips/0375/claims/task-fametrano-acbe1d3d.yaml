@@ -1,0 +1,26 @@
+id: task-fametrano-acbe1d3d
+bip: 375
+kind: task
+status: open
+area: engineering
+part_of: btclib
+statement: Update btclib's silent payment PSBT implementation to assign k values
+  using the lexicographic ordering of silent payment codes that BIP 375
+  specifies, instead of output index order.
+subject:
+  name: fametrano
+  type: person
+applies_to_version: 0.1.3
+source:
+  url: https://github.com/bitcoin/bips/pull/2256#issuecomment-6644179623
+  type: github
+  title: "bip-0375: assign k in output index order, fix labeled test vectors"
+  date: 2026-11-04
+  retrieved: 2026-12-07
+  quote: keeps the lexicographic order the BIP's text already states; btclib will
+    switch to it.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

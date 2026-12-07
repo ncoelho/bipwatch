@@ -1,0 +1,26 @@
+id: objection-yuval-kogman-564237e4
+bip: 375
+kind: objection
+status: addressed
+area: design
+statement: Ensure ECDH shares that cover sets of inputs cannot overlap or miss
+  eligible inputs, either by validating that they partition the BIP 352 input
+  set or by switching to one share per input, so the summed share matches what
+  the receiver computes.
+subject:
+  name: Yuval Kogman
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1687#discussion_r1844465220
+  type: github
+  title: "BIP375: Sending Silent Payments in PSBTs"
+  date: 2024-11-15
+  retrieved: 2026-12-07
+  quote: this needs to verify that the sets of outpoints in all ECDH_SHARE fields
+    for a given scan key form a valid partition
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

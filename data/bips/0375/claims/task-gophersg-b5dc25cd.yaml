@@ -1,0 +1,24 @@
+id: task-gophersg-b5dc25cd
+bip: 375
+kind: task
+status: open
+area: engineering
+statement: Fix the BIP 375 reference validator so a per-input ECDH share without
+  a matching DLEQ proof is rejected even when PSBT_OUT_SCRIPT has not yet been
+  computed.
+subject:
+  name: gophersg
+  type: person
+applies_to_version: 0.1.3
+source:
+  url: https://github.com/bitcoin/bips/pull/2321
+  type: github
+  title: "BIP375: require DLEQ proof for every per-input ECDH share"
+  date: 2026-10-02
+  retrieved: 2026-12-07
+  quote: The reference validator does not enforce that pairing for in-progress PSBTs.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

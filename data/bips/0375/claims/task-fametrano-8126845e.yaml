@@ -1,0 +1,26 @@
+id: task-fametrano-8126845e
+bip: 375
+kind: task
+status: addressed
+area: engineering
+statement: Remove the unused vendored secp256k1lab copy from the BIP 375
+  reference code and its README entry, and point test_runner.py at BIP 374's
+  secp256k1lab so the validator cannot silently drift onto a different copy.
+subject:
+  name: fametrano
+  type: person
+applies_to_version: 0.1.3
+source:
+  url: https://github.com/bitcoin/bips/pull/2309#issuecomment-6078790728
+  type: github
+  title: "bip375: import DLEQ and secp256k1lab from BIP374 instead of vendoring"
+  date: 2026-10-09
+  retrieved: 2026-12-07
+  quote: I suggest also dropping `bip-0375/deps/secp256k1lab` in this PR, with its
+    README entry, and pointing its path in `test_runner.py` to
+    `bip-0374/secp256k1lab/src`.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

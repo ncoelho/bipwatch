@@ -1,0 +1,27 @@
+id: task-fametrano-886c8daf
+bip: 375
+kind: task
+status: open
+area: engineering
+part_of: btclib
+statement: Update btclib's silent payment PSBT code to assign k per scan key by
+  spend key and then output index, instead of by output index alone, so that it
+  matches the corrected BIP 375 test vectors.
+subject:
+  name: fametrano
+  type: person
+applies_to_version: 0.1.3
+source:
+  url: https://github.com/bitcoin/bips/pull/2207#issuecomment-6643979653
+  type: github
+  title: "BIP-375: correct labeled test vectors to include labeled-spend key in
+    PSBT_OUT_SP_V0_INFO"
+  date: 2026-11-04
+  retrieved: 2026-12-07
+  quote: With k assigned by spend key, then output index, that case passes too and
+    every invalid vector is still refused. btclib will switch to that order.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

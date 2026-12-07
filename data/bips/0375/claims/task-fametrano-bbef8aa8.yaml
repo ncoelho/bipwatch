@@ -1,0 +1,26 @@
+id: task-fametrano-bbef8aa8
+bip: 375
+kind: task
+status: addressed
+area: writing
+statement: Define in the spec text the canonical encoding and total order of
+  silent payment codes used as the sort key, instead of specifying it only in
+  the reference code.
+subject:
+  name: fametrano
+  type: person
+applies_to_version: 0.1.1
+source:
+  url: https://github.com/bitcoin/bips/pull/2207#issuecomment-5597937617
+  type: github
+  title: "BIP-375: correct labeled test vectors to include labeled-spend key in
+    PSBT_OUT_SP_V0_INFO"
+  date: 2026-09-09
+  retrieved: 2026-12-07
+  quote: '"sort the codes" still needs a canonical encoding and total order that
+    this PR pins only in code'
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

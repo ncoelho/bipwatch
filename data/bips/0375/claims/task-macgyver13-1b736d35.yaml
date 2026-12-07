@@ -1,0 +1,28 @@
+id: task-macgyver13-1b736d35
+bip: 375
+kind: task
+status: addressed
+area: writing
+part_of: psbt_in_sp_tweak
+statement: State explicitly in the spending-side PSBT spec that PSBT_IN_SP_TWEAK
+  must be included when an input spends a Silent Payment output, and that
+  PSBT_IN_SP_SPEND_BIP32_DERIVATION should be included when BIP 32 derivation is
+  used.
+subject:
+  name: macgyver13
+  type: person
+applies_to_version: 0.1.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2089#pullrequestreview-3809426746
+  type: github
+  title: "BIP376: Spending Silent Payment outputs with PSBTs"
+  date: 2026-02-16
+  retrieved: 2026-12-07
+  quote: I would like to see more explicit use of language to describe the
+    inclusion of these fields for spending Silent Payments, similar to BIP-375
+    (PSBT_OUT_SCRIPT / PSBT_OUT_SP_V0_INFO).
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

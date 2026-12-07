@@ -1,0 +1,26 @@
+id: open-question-fametrano-96594a94
+bip: 375
+kind: open-question
+status: addressed
+area: design
+statement: Decide whether silent payment outputs sharing a scan key get their k
+  values in lexicographic order of the silent payment code or in output index
+  order, so the spec text and the test vectors no longer contradict each other.
+subject:
+  name: fametrano
+  type: person
+applies_to_version: 0.1.1
+source:
+  url: https://github.com/bitcoin/bips/pull/2207#issuecomment-5572382518
+  type: github
+  title: "BIP-375: correct labeled test vectors to include labeled-spend key in
+    PSBT_OUT_SP_V0_INFO"
+  date: 2026-09-07
+  retrieved: 2026-12-07
+  quote: either direction removes the contradiction, and the owners' preference
+    decides which of the two lands
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
