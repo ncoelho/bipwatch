@@ -1,0 +1,24 @@
+id: task-dan-gould-b1064cbe
+bip: 77
+kind: task
+status: open
+area: writing
+statement: Correct the OH fragment parameter description to say the OHTTP Key
+  Identifier is 1 byte (34 bytes total with the 33-byte key), matching RFC 9458,
+  the example URI and rust-payjoin.
+subject:
+  name: Dan Gould
+  type: person
+applies_to_version: 0.2.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2400
+  type: github
+  title: "BIP 77: fix OH key identifier length and fragment parameter order"
+  date: 2026-12-07
+  retrieved: 2026-12-07
+  quote: The OH parameter's Key Identifier is 1 byte.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

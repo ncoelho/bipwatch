@@ -1,0 +1,22 @@
+id: task-dan-gould-2f7c4781
+bip: 77
+kind: task
+status: open
+area: testing
+statement: Add the missing test vectors to BIP 77 as part of moving it to Complete.
+subject:
+  name: Dan Gould
+  type: person
+applies_to_version: 0.2.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2401
+  type: github
+  title: "BIP 77: senders ignore unknown fragment parameters"
+  date: 2026-12-07
+  retrieved: 2026-12-07
+  quote: as well as fixups and missing test vectors later on
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
