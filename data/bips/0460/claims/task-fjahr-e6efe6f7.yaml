@@ -1,0 +1,28 @@
+id: task-fjahr-e6efe6f7
+bip: 460
+kind: task
+status: open
+area: review
+part_of: libsecp256k1 implementation
+statement: Review the pull requests to libsecp256k1 that implement the BIP 458
+  half-aggregation and BIP 459 full-aggregation schemes, which the author sees
+  as the main implementation blocker for CISA.
+subject:
+  name: fjahr
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/pqc-output-type-discussion/2749/11
+  type: forum
+  title: PQC output type discussion
+  date: 2026-08-23
+  retrieved: 2026-12-07
+  quote: There are pull requests to secp256k1 for BIP458 and BIP459. Review of the
+    secp256k1 implementations is probably the biggest lift looking at how long
+    Silent Payments took. I consider this the primary blocker in terms of
+    implementation.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: open-question-conduition-b99ea4b3
+bip: 460
+kind: open-question
+status: addressed
+area: design
+statement: Decide whether to swap the signature messages so that plain BIP
+  341-style v2 key spends are half-aggregatable by third parties by default and
+  opting out needs an explicit change.
+subject:
+  name: conduition
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2212#issuecomment-5389466234
+  type: github
+  title: "BIP460: CISA for Taproot Key Path Spends"
+  date: 2026-08-24
+  retrieved: 2026-12-07
+  quote: could you flip this logic on its head, and swap the signature message
+    functions of the "opted out" and "half-agg" signatures?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

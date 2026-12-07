@@ -1,0 +1,26 @@
+id: task-vostrnad-8cbbc6c9
+bip: 460
+kind: task
+status: addressed
+area: writing
+statement: Restructure the specification to say that witness v2 validation is
+  identical to v1 except for a concrete list of differences, and drop text that
+  only repeats unchanged rules such as script path and annex handling.
+subject:
+  name: vostrnad
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2212#discussion_r3625748130
+  type: github
+  title: "BIP460: CISA for Taproot Key Path Spends"
+  date: 2026-07-21
+  retrieved: 2026-12-07
+  quote: I think it would be great to base the whole specification on the fact
+    that validation of v2 spends is identical to v1 except for a concrete list
+    of differences.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

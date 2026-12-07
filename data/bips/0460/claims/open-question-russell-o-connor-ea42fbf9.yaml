@@ -1,0 +1,27 @@
+id: open-question-russell-o-connor-ea42fbf9
+bip: 460
+kind: open-question
+status: addressed
+area: design
+statement: "Decide where the aggregated signature should live: a new transaction
+  field committed via the BIP 141 witness reserved value, or the existing
+  witness structure."
+subject:
+  name: Russell O'Connor
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAMZUoKmfcmfgErhvAZUQgi8R7bzYCMotT7MMpqQrePej09NBmw@mail.gmail.com/
+  type: mailing-list
+  title: "Taproot: Privacy preserving switchable scripting"
+  date: 2018-01-27
+  retrieved: 2026-12-07
+  quote: |-
+    Cross-input signature aggregation probably requires a new field to be added
+    to the P2P transaction structure to hold the aggregated signature, since
+    there isn't really a good place to put it in the existing structure
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

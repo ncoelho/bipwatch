@@ -1,0 +1,24 @@
+id: task-fametrano-f540c558
+bip: 460
+kind: task
+status: addressed
+area: testing
+statement: Decide whether to add a consensus test vector for a 66-byte
+  half-aggregation final input whose sighash byte equals the marker value 0xbc,
+  which must be rejected as an undefined sighash type.
+subject:
+  name: fametrano
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2212#discussion_r4356136819
+  type: github
+  title: "BIP460: CISA for Taproot Key Path Spends"
+  date: 2026-10-23
+  retrieved: 2026-12-07
+  quote: 66-byte half-aggregation final whose sighash byte is the marker value 0xbc
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

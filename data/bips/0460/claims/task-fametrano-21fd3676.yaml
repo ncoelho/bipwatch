@@ -1,0 +1,24 @@
+id: task-fametrano-21fd3676
+bip: 460
+kind: task
+status: addressed
+area: testing
+statement: Regenerate the transaction in the `sighash-value-undefined` consensus
+  test vector so that it matches the generator's output.
+subject:
+  name: fametrano
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2212#discussion_r4356136818
+  type: github
+  title: "BIP460: CISA for Taproot Key Path Spends"
+  date: 2026-10-23
+  retrieved: 2026-12-07
+  quote: "The generated row for `sighash-value-undefined`: only the `tx` line
+    changes."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

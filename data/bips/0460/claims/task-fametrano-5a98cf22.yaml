@@ -1,0 +1,24 @@
+id: task-fametrano-5a98cf22
+bip: 460
+kind: task
+status: open
+area: testing
+statement: Add a consensus test vector for a witness v2 program wrapped in P2SH,
+  extending the test vector generator's TxIn with a scriptSig field to support
+  it.
+subject:
+  name: fametrano
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2212#discussion_r4356136768
+  type: github
+  title: "BIP460: CISA for Taproot Key Path Spends"
+  date: 2026-10-23
+  retrieved: 2026-12-07
+  quote: The P2SH-wrapped row suggested below needs a scriptSig on `TxIn`.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
