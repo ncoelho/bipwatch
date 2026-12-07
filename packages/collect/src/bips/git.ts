@@ -25,12 +25,14 @@ export function bipsRepoDir(): string {
 }
 
 /**
- * Makes sure a blobless clone exists and is fetched. Returns the sha of the
- * remote branch tip.
+ * Makes sure a full clone exists and is fetched. Returns the sha of the
+ * remote branch tip. Full, not blobless: the spec history reads every past
+ * version of every spec, which a blobless clone fetches one by one (minutes,
+ * against seconds for the 23 MB full clone).
  */
 export async function updateBipsRepo(dir = bipsRepoDir(), remote = BIPS_REMOTE): Promise<string> {
   if (!existsSync(join(dir, '.git')) && !existsSync(join(dir, 'HEAD'))) {
-    await run('git', ['clone', '--quiet', '--filter=blob:none', '--no-checkout', remote, dir], {
+    await run('git', ['clone', '--quiet', '--no-checkout', remote, dir], {
       maxBuffer: 64 * 1024 * 1024,
     });
   } else {

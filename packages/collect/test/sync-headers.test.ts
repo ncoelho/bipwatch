@@ -146,3 +146,21 @@ describe('syncHeaders without a Version header', () => {
     expect(parse(readFileSync(yamlFile, 'utf8')).version).toBe('1.2.1');
   });
 });
+
+describe('syncHeaders with addMissing', () => {
+  it('writes an untracked record for a spec that has none, then leaves it in sync', async () => {
+    const spec = header352.replace(/BIP: 352/, 'BIP: 999').replace(/^\s*Layer: .*\n/m, '');
+    writeFileSync(join(repo, 'bip-0999.mediawiki'), `${spec}\n\n== Abstract ==\n`);
+    g('add', '-A');
+    g('commit', '-q', '-m', 'Add BIP 999');
+    const changes = await syncHeaders({ dir: repo, dataDir, ref: 'HEAD', today: '2026-12-07', addMissing: true });
+    const added = changes.filter((c) => c.added);
+    expect(added.map((c) => c.number)).toEqual([999]);
+    const rec = parse(readFileSync(join(dataDir, 'bips', '0999', 'bip.yaml'), 'utf8'));
+    expect(rec).toMatchObject({ number: 999, spec: { path: 'bip-0999.mediawiki', synced: '2026-12-07' }, bipwatch: { tracked: false } });
+    // No Layer header, no layer key.
+    expect(rec).not.toHaveProperty('layer');
+    expect(summarize(changes, dataDir)).toContain('### New records');
+    expect(await syncHeaders({ dir: repo, dataDir, ref: 'HEAD', today: '2026-12-07', addMissing: true })).toEqual([]);
+  });
+});

@@ -5,12 +5,12 @@
   "description": "Facts about one BIP, copied from its spec header, plus BipWatch's own classification. One file per BIP at bips/<NNNN>/bip.yaml.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["number", "title", "layer", "type", "status", "authors", "spec", "bipwatch"],
+  "required": ["number", "title", "type", "status", "authors", "spec", "bipwatch"],
   "properties": {
     "number": { "type": "integer", "minimum": 1 },
     "title": { "type": "string", "minLength": 1 },
     "layer": {
-      "description": "Layer header from the spec. Absent in some older BIPs.",
+      "description": "Layer header from the spec. Left out when the spec has none (some older and Process BIPs).",
       "enum": ["Consensus (soft fork)", "Consensus (hard fork)", "Peer Services", "API/RPC", "Applications", null]
     },
     "type": { "enum": ["Specification", "Informational", "Process"] },
@@ -47,7 +47,7 @@
         "required": ["url"],
         "properties": {
           "date": { "type": "string", "format": "date" },
-          "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+          "url": { "description": "As the spec header gives it; a few old specs link http:// archives.", "type": "string", "format": "uri", "pattern": "^https?://" },
           "title": { "type": "string" }
         }
       }

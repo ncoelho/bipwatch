@@ -4,7 +4,7 @@ Read `docs/SPEC.md` before making changes. It explains what BipWatch is, the dec
 
 ## Rules
 
-- Run `npm run validate -- --bips ../bips` before committing anything under `data/` or `packages/data/`. If `../bips` is missing, clone it: `git clone --filter=blob:none --no-checkout https://github.com/bitcoin/bips.git ../bips`.
+- Run `npm run validate -- --bips ../bips` before committing anything under `data/` or `packages/data/`. If `../bips` is missing, clone it: `git clone --no-checkout https://github.com/bitcoin/bips.git ../bips`.
 - Every claim needs a source URL and, for prose kinds, a short verbatim `quote`. Never invent or reword a quote.
 - Machine-written claims keep `provenance.reviewed_by: null`. Only a person sets a reviewer.
 - One claim per file; the filename equals the claim `id`.
