@@ -1,0 +1,29 @@
+id: objection-luke-dashjr-ccf73e16
+bip: 141
+kind: objection
+status: addressed
+area: design
+statement: Luke Dashjr asked to raise the maximum witness program length to 75
+  bytes so that future softfork upgrades are not limited; the spec kept the
+  limit at 40 bytes.
+subject:
+  name: Luke Dashjr
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/201606081645.12598.luke@dashjr.org/
+  type: mailing-list
+  title: "BIP141 segwit consensus rule update: extension of witness program
+    definition"
+  date: 2016-06-08
+  retrieved: 2026-12-07
+  quote: |-
+    it limits the ability to do softfork 
+    upgrades in the future. I appreciate Pieter's concern that we'd need to do 
+    more development and testing to go to this extreme, which is why I am only 
+    asking the limit raised to 75 bytes.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

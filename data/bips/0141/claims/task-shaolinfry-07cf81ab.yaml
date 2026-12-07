@@ -1,0 +1,28 @@
+id: task-shaolinfry-07cf81ab
+bip: 141
+kind: task
+status: addressed
+area: activation
+part_of: bip-segwit-flagday
+statement: Release node code that rejects blocks not signalling segwit in the
+  weeks before the BIP9 timeout, and get the economic majority to commit
+  publicly to running it, so that the existing segwit deployment activates.
+subject:
+  name: shaolinfry
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/OUzy7vvSKdJW7OCcCNCbaVDT-hJcf7Fy3fxEi_z6AmBC3VY0dGZpSBOGxRs-fVE-CfOVToCjjwB-meqejkb4VXYAGu0HHPTzNFhomEhgVpk=@protonmail.ch/
+  type: mailing-list
+  title: Flag day activation of segwit
+  date: 2017-03-12
+  retrieved: 2026-12-07
+  quote: A better option would be to release code that causes the existing segwit
+    deployment to activate without requiring a completely new deployment nor
+    subject to hash power veto. This could be achieved if the economic majority
+    agree to run code that rejects non-signalling segwit blocks.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

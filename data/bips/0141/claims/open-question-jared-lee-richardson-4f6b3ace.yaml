@@ -1,0 +1,28 @@
+id: open-question-jared-lee-richardson-4f6b3ace
+bip: 141
+kind: open-question
+status: open
+area: activation
+part_of: BIP 91
+statement: Decide whether the segwit split-protection measure combined with
+  BIP91 should be an optional flag that signals on a bit other than bit 4. This
+  would give miners a more standard fallback activation path if the segwit2x
+  activation is late.
+subject:
+  name: Jared Lee Richardson
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAD1TkXskei1gk_kungSvdWGmbdJMA8AG+-zK+Osz6u5vSCN8BQ@mail.gmail.com/
+  type: mailing-list
+  title: User Activated Soft Fork Split Protection
+  date: 2017-06-07
+  retrieved: 2026-12-07
+  quote: |-
+    Could this risk mitigation measure be an optional flag?  And if so,
+    could it+BIP91 signal on a different bit than bit4?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

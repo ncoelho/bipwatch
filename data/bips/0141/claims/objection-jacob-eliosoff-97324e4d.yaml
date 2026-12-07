@@ -1,0 +1,28 @@
+id: objection-jacob-eliosoff-97324e4d
+bip: 141
+kind: objection
+status: open
+area: activation
+part_of: segsignal
+statement: Address the concern that the split-protection proposal's Aug 1
+  deadline is too rushed, since it would orphan blocks from miners not running
+  it or BIP148 before they could realistically deploy it.
+subject:
+  name: Jacob Eliosoff
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAAUaCygpA896zWrcxysAose2e8ThYiBDKXu1LVwK22hmSXY11A@mail.gmail.com/
+  type: mailing-list
+  title: User Activated Soft Fork Split Protection
+  date: 2017-06-07
+  retrieved: 2026-12-07
+  quote: |-
+    it will orphan blocks from any
+    miner who isn't running it (or BIP148) by Aug 1, right?  That seems rather
+    rushed for a non-backwards-compatible SF
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

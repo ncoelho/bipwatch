@@ -1,0 +1,26 @@
+id: objection-theuni-3b5de681
+bip: 141
+kind: objection
+status: open
+area: design
+part_of: BIP 145
+statement: "Replace the implementation-specific wording on getblocktemplate
+  handling of unsupported rules with defined behaviour: either a rules/degraded
+  signal or an error_degraded request option, plus a requirement to return a
+  minimally degraded valid template unless told otherwise."
+subject:
+  name: theuni
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/365#issuecomment-217652829
+  type: github
+  title: "BIP 141 and 145: GBT updates for SegWit"
+  date: 2016-05-07
+  retrieved: 2026-12-07
+  quote: I'm NACKing the language that makes the behavior implementation-specific.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

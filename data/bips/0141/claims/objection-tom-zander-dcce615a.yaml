@@ -1,0 +1,32 @@
+id: objection-tom-zander-dcce615a
+bip: 141
+kind: objection
+status: addressed
+area: activation
+statement: Tom Zander argued that segwit cannot be rolled back once segwit
+  spends exist after lock-in, so the deployment should allow more time after
+  lock-in to make sure all miners properly support the rules.
+subject:
+  name: Tom Zander
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/2028733.BSPBufMBT3@strawberry/
+  type: mailing-list
+  title: Start time for BIP141 (segwit)
+  date: 2016-10-16
+  retrieved: 2026-12-07
+  quote: >-
+    Because the network as a whole and any implementation is unable to roll
+    back 
+
+    in an environment where SegWit is a contriversial soft-fork, it is super 
+
+    important to make sure that it is properly supported by all miners. This 
+
+    takes time
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: task-mmgen-1e4b95a5
+bip: 141
+kind: task
+status: open
+area: writing
+statement: Clarify in the P2SH-nested witness examples that the leading 0x16
+  byte in the scriptSig hex is the push opcode, not part of the redeemScript, so
+  wallet developers do not mistakenly build a redeemScript starting with 0x16.
+subject:
+  name: mmgen
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/558
+  type: github
+  title: P2SH-P2WPKH redeem script must begin with 0x00
+  date: 2017-07-16
+  retrieved: 2026-12-07
+  quote: "The prepended 0x16 also results in the script being a single data push:
+    the witness mechanism is not triggered, the script evaluates to TRUE and the
+    TX is accepted by the network with no signature, creating a potentially
+    dangerous gotcha for wallet developers."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

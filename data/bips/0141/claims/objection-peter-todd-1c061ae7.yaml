@@ -1,0 +1,26 @@
+id: objection-peter-todd-1c061ae7
+bip: 141
+kind: objection
+status: addressed
+area: design
+statement: Decide whether to drop the rule that the coinbase witness holds
+  exactly one 32-byte value and instead commit to arbitrary extension data, so
+  future soft forks that add block data do not repeat the relay problem.
+subject:
+  name: Peter Todd
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20160128185124.GA5140@savin.petertodd.org/
+  type: mailing-list
+  title: Segwit Upgrade Procedures & Block Extension Data
+  date: 2016-01-28
+  retrieved: 2026-12-07
+  quote: |-
+    Remove the restriction that the coinbase witness contain exactly one
+       32byte value.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

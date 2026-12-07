@@ -1,0 +1,24 @@
+id: objection-luke-dashjr-c3d189df
+bip: 141
+kind: objection
+status: addressed
+area: activation
+part_of: BIP 149
+statement: Avoid giving the second segwit deployment a new name, since a new
+  deployment name would force miners to redeploy their mining software.
+subject:
+  name: Luke Dashjr
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/526#discussion_r114075821
+  type: github
+  title: "BIP 149: Segregated Witness (second deployment)"
+  date: 2017-04-30
+  retrieved: 2026-12-07
+  quote: Note that a new name will require redeployment of mining software.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: objection-nicolasdorier-3dbf3f57
+bip: 141
+kind: objection
+status: addressed
+area: design
+part_of: BIP 142
+statement: Make the segwit address scheme general across witness versions, so
+  wallets can pay to future segwit versions without adopting a new address
+  format, rather than one specific to version 0.
+subject:
+  name: NicolasDorier
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/283#issuecomment-172535257
+  type: github
+  title: New witness program definition in BIP141, and related revision in 142 - 144
+  date: 2016-01-18
+  retrieved: 2026-12-07
+  quote: Why making a scheme address specific for v0 and not something general to
+    all segwit payment ? If we use the BIP142 scheme, the problem is that when a
+    new segwit will release, no wallet will be able to send to it
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,23 @@
+id: task-gregory-sanders-fd97f6ca
+bip: 141
+kind: task
+status: addressed
+area: writing
+statement: Clarify the script failure rules so the text refers to the
+  witnessScript rather than the witness program where that is what is meant.
+subject:
+  name: Gregory Sanders
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/399#discussion_r65935924
+  type: github
+  title: BIP141 script failure clarifications
+  date: 2016-06-06
+  retrieved: 2026-12-07
+  quote: This is referring to the witnessScript, AFAIK, not the witness program.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

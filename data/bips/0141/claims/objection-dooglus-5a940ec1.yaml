@@ -1,0 +1,26 @@
+id: objection-dooglus-5a940ec1
+bip: 141
+kind: objection
+status: open
+area: activation
+part_of: BIP 148
+statement: Limit the UASF enforcement period so it ends when the SegWit BIP9
+  deployment times out on November 15th, 2017, rather than continuing after that
+  date.
+subject:
+  name: dooglus
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/514#issuecomment-293035043
+  type: github
+  title: Simplify UASF Activation Logic, and update specification.
+  date: 2017-04-10
+  retrieved: 2026-12-07
+  quote: There's no point in having this UASF active after the SegWit activation
+    period has timed out.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

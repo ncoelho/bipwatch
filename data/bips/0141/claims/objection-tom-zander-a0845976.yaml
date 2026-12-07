@@ -1,0 +1,25 @@
+id: objection-tom-zander-a0845976
+bip: 141
+kind: objection
+status: addressed
+area: activation
+statement: Tom Zander objected that the segwit BIP9 start time leaves too short
+  a window for safety and argued for a minimum two-month lead time, even if that
+  means not using BIP9.
+subject:
+  name: Tom Zander
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/9782389.Gd5V7OpbDZ@strawberry/
+  type: mailing-list
+  title: Start time for BIP141 (segwit)
+  date: 2016-10-16
+  retrieved: 2026-12-07
+  quote: I stand by the minimum of 2 months. There is no reason to use BIP9 as it
+    was coded in an older client.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

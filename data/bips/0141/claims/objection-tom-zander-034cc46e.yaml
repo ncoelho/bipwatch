@@ -1,0 +1,29 @@
+id: objection-tom-zander-034cc46e
+bip: 141
+kind: objection
+status: addressed
+area: activation
+statement: Tom Zander objected that the segwit deployment timeline was too short
+  because companies only roll out updates after lock-in, so the wider ecosystem
+  needs more time to upgrade; the deployment start time has since been fixed in
+  the spec.
+subject:
+  name: Tom Zander
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/2381760.VTJ5BOIlGi@strawberry/
+  type: mailing-list
+  title: Start time for BIP141 (segwit)
+  date: 2016-10-17
+  retrieved: 2026-12-07
+  quote: |-
+    companies will not 
+    roll out their updates until it locks in. Peter Todd says the same thing.
+    So your assumption that the lock-in time is the END of the upgrading is 
+    false.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

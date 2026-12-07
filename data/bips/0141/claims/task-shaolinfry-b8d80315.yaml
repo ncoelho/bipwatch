@@ -1,0 +1,27 @@
+id: task-shaolinfry-b8d80315
+bip: 141
+kind: task
+status: open
+area: activation
+statement: "Reserve a BIP9 backward-compatibility bit (proposed: bit 2, starting
+  November 15th, 2017, with a five-year timeout). Alternate segwit deployments
+  consensus-compatible with BIPs 141, 143 and 147 could signal on it, so
+  already-released nodes recognise segwit activation by other means."
+subject:
+  name: shaolinfry
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/jDtJkxIBasKcUY0FNhTSazUHceUImzXe32_2D8vluCtNLWl4zk4Oi9Wo8UsA0gXHhwsfVJu0nANRnYHgUBYDYXogK0YKeBiyqn_jeUj0TC0=@protonmail.ch/
+  type: mailing-list
+  title: extended BIP9 activation of segwit, for legacy nodes
+  date: 2017-04-14
+  retrieved: 2026-12-07
+  quote: |-
+    BIP9 assignments should reserve a backward compatibility bit which all
+    yet-unknown segwit-compatible proposals may utilize.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

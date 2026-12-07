@@ -1,0 +1,27 @@
+id: task-suhas-daftuar-40abbf43
+bip: 141
+kind: task
+status: open
+area: writing
+part_of: BIP 144
+statement: Document in a BIP that, after segwit activation, nodes may not
+  download blocks from peers lacking NODE_WITNESS, so miners running pre-segwit
+  software need a way to relay their blocks to segwit-enabled peers.
+subject:
+  name: Suhas Daftuar
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAFp6fsHhqdL=MNyAAyfwA7qw5-MhW19Whky+kY3n3=+u61bXBg@mail.gmail.com/
+  type: mailing-list
+  title: Segregated witness p2p layer compatibility
+  date: 2017-03-27
+  retrieved: 2026-12-07
+  quote: |-
+    this behavior should be better documented (I believe it deserves specific
+    mention in a BIP), as this is an important issue for miners to be aware of.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: objection-jeff-garzik-1638c396
+bip: 141
+kind: objection
+status: addressed
+area: activation
+statement: Decide whether segregated witness should be deployed as a hard fork
+  rather than a soft fork, given Jeff Garzik's concern that soft forks erode
+  full validation by non-upgraded nodes.
+subject:
+  name: Jeff Garzik
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CADm_WcYdAHP95mrxH0CjvxKaV12rXEdBXf-L5QtKHuBL1ndFaQ@mail.gmail.com/
+  type: mailing-list
+  title: Segregated Witness in the context of Scaling Bitcoin
+  date: 2015-12-17
+  retrieved: 2026-12-07
+  quote: Further, hard forks restore the full trustless nature of the
+    post-hard-fork nodes.  Soft forks continually erode that.  That's why SW
+    should come via hard fork.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

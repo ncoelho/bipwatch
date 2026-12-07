@@ -1,0 +1,24 @@
+id: objection-tom-zander-1f8717da
+bip: 141
+kind: objection
+status: addressed
+area: activation
+statement: Decide whether the segwit deployment start time leaves enough time
+  for end-user wallets to upgrade before activation; Tom Zander argued even two
+  months was too short.
+subject:
+  name: Tom Zander
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/1476639436.uo9cdjJaci@strawberry/
+  type: mailing-list
+  title: Start time for BIP141 (segwit)
+  date: 2016-10-16
+  retrieved: 2026-12-07
+  quote: Personally, I'd say that 2 months is even too fast.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: task-tom-zander-c4f00c3d
+bip: 141
+kind: task
+status: addressed
+area: activation
+statement: Tom Zander proposed replacing the BIP9 bit 1 segwit activation with a
+  single bit 4 activation at an 80% threshold and no end date, instead of
+  keeping several activation paths.
+subject:
+  name: Tom Zander
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/1729851.ePRgbNd32q@strawberry/
+  type: mailing-list
+  title: Barry Silbert segwit agreement
+  date: 2017-05-28
+  retrieved: 2026-12-07
+  quote: |-
+    You can safely replace the bit1 activation code with a bit4 activation 
+    logic, which is based on 80% and has no end-date.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

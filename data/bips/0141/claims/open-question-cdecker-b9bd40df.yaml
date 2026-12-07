@@ -1,0 +1,26 @@
+id: open-question-cdecker-b9bd40df
+bip: 141
+kind: open-question
+status: addressed
+area: design
+part_of: BIP 144
+statement: Find a way to relay segregated witness data alongside transactions
+  without breaking non-upgraded clients.
+subject:
+  name: cdecker
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/224#issuecomment-153454837
+  type: github
+  title: "BIP 140: Normalized transaction ID"
+  date: 2015-11-03
+  retrieved: 2026-12-07
+  quote: The problem is that it is difficult to tell not-upgraded clients that
+    they should now also relay the external script along with the transactions
+    itself.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

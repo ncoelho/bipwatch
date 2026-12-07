@@ -1,0 +1,24 @@
+id: task-tamas-blummer-53244296
+bip: 141
+kind: task
+status: addressed
+area: design
+statement: Make the segregated witness commitment structure include a slot for
+  future extension, such as additional soft-forked commitments.
+subject:
+  name: Tamas Blummer
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/7D7416E3-0038-484D-BBA9-35FA4C2AE3DC@bitsofproof.com/
+  type: mailing-list
+  title: Segregated Witness features wish list
+  date: 2015-12-10
+  retrieved: 2026-12-07
+  quote: please make sure the new SW data structure also has a new slot for future
+    extension.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

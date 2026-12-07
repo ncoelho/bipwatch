@@ -1,0 +1,27 @@
+id: task-shaolinfry-62ace281
+bip: 141
+kind: task
+status: addressed
+area: activation
+part_of: bip-segwit-flagday
+statement: Finish the implementation of a BIP8-based segwit UASF deployment on a
+  fresh bit, starting after the BIP9 segwit timeout in November and with a
+  flag-day timeout in April 2018.
+subject:
+  name: shaolinfry
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/X8k9ENqIddjVtibis1I8dLjHNxIUao0rLwZzpyoCNuWlc6Umgu7huGsbBWGhVY6Jd2XEUOVO8MxkgYKTyaNJ23nJbrE8dz7b8JKTBoE5Ljo=@protonmail.ch/
+  type: mailing-list
+  title: I do not support the BIP 148 UASF
+  date: 2017-04-20
+  retrieved: 2026-12-07
+  quote: I am still working on the finer implementation details, but you can see a
+    rough draft from this diff (which includes BIP8 in the first commit, and the
+    proposed bip-segwit-uasf in the second commit).
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

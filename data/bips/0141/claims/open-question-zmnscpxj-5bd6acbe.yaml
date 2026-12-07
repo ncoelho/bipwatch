@@ -1,0 +1,26 @@
+id: open-question-zmnscpxj-5bd6acbe
+bip: 141
+kind: open-question
+status: open
+area: design
+part_of: BIP 173
+statement: Decide how to change the bech32 address format for witness version 1
+  and above (for example by committing to the witness program length) so that
+  the insertion/deletion malleation weakness is closed while still allowing any
+  valid witness program length.
+subject:
+  name: ZmnSCPxj
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/sZtrFEIbPoH5v6IpNboec9kgSui-E8QLHllL3u3TgB42iRU3zkzi6cJuGTqUp1-9MMp0kURGuMRCmBv9AC6e9RPmMZpGVSAr0-HSRfyfhzM=@protonmail.com/
+  type: mailing-list
+  title: Bech32 weakness and impact on bip-taproot addresses
+  date: 2019-11-08
+  retrieved: 2026-12-07
+  quote: Can we modify Bech32 SegWit address format for version 1 and above as below?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

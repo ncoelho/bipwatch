@@ -1,0 +1,28 @@
+id: task-johnson-lau-ba9f15b6
+bip: 141
+kind: task
+status: open
+area: engineering
+part_of: wallet support
+statement: Make Bitcoin Core's createwitnessaddress RPC warn when it is given an
+  invalid or unspendable script, or remove the command, since it currently
+  returns a P2WSH address for any script without checking it.
+subject:
+  name: Johnson Lau
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/157136e7ad6.122f8dcad4225.6188604322226919947@xbt.hk/
+  type: mailing-list
+  title: Proposed segwit related consensus and policy rules in Bitcoin Core 0.13.1
+  date: 2016-09-10
+  retrieved: 2026-12-07
+  quote: createwitnessaddress will return an address for whatever scripts given,
+    without checking the validity at all. (even an OP_RETURN is provided, it
+    will still return a P2WSH address). We may need to give a warning, or simply
+    remove this command.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

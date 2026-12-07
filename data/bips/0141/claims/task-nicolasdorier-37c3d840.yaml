@@ -1,0 +1,24 @@
+id: task-nicolasdorier-37c3d840
+bip: 141
+kind: task
+status: addressed
+area: writing
+statement: Clarify whether "item 0" of the coinbase witness in the commitment
+  structure refers to the top or the bottom of the stack.
+subject:
+  name: NicolasDorier
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/316#discussion_r51551617
+  type: github
+  title: "BIP141: New commitment structure"
+  date: 2016-02-02
+  retrieved: 2026-12-07
+  quote: Item 0 mean top of the stack or bottom of the stack ? I assume bottom,
+    but maybe it can be clarified.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

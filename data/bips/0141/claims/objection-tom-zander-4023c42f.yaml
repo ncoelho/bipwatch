@@ -1,0 +1,25 @@
+id: objection-tom-zander-4023c42f
+bip: 141
+kind: objection
+status: addressed
+area: activation
+statement: Tom Zander objected that segwit's deployment gives too little time
+  for wallets to roll out and users to install updates, arguing for at least two
+  months between lock-in and activation.
+subject:
+  name: Tom Zander
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/2034434.4WpKWoeOrB@strawberry/
+  type: mailing-list
+  title: Start time for BIP141 (segwit)
+  date: 2016-10-16
+  retrieved: 2026-12-07
+  quote: This takes time, 2 months after the lock-in of SegWit would be the
+    minimum safe time for people to actually upgrade.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

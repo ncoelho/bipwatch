@@ -1,0 +1,26 @@
+id: objection-jonathan-toomim-b03d6611
+bip: 141
+kind: objection
+status: addressed
+area: design
+statement: Decide whether to cap combined block plus witness data at 1.75 MB so
+  that adversarial blocks (e.g. heavy multisig) cannot require hardware capable
+  of handling 4 MB.
+subject:
+  name: Jonathan Toomim
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/05E42ED2-8F04-4018-B137-74D79BD46348@toom.im/
+  type: mailing-list
+  title: Segregated Witness features wish list
+  date: 2015-12-14
+  retrieved: 2026-12-07
+  quote: I don't like the idea that SegWit would give us 1.75 MB of capacity in
+    the typical case, but we have to have hardware capable of 4 MB in
+    adversarial conditions (i.e. intentional multisig).
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

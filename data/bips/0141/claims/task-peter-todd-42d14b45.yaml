@@ -1,0 +1,28 @@
+id: task-peter-todd-42d14b45
+bip: 141
+kind: task
+status: open
+area: engineering
+part_of: BIP 144
+statement: Make segwit nodes advertise witness support (e.g. a NODE_SEGWIT
+  service bit) and prefer outgoing connections to segwit-supporting peers, so
+  the network does not partition after activation.
+subject:
+  name: Peter Todd
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20160128185124.GA5140@savin.petertodd.org/
+  type: mailing-list
+  title: Segwit Upgrade Procedures & Block Extension Data
+  date: 2016-01-28
+  retrieved: 2026-12-07
+  quote: |-
+    the obvious thing to do is to add a new service bit
+    such as NODE_SEGWIT, and/or bump the protocol version, and for outgoing
+    peers only connect to peers with segwit support.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

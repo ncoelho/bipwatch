@@ -1,0 +1,26 @@
+id: objection-tom-zander-d44406d1
+bip: 141
+kind: objection
+status: addressed
+area: activation
+statement: Decide whether to lengthen segwit's period between lock-in and
+  activation so that wallets and the wider ecosystem have more time to upgrade
+  safely.
+subject:
+  name: Tom Zander
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/7939356.11nSWPlGYM@strawberry/
+  type: mailing-list
+  title: Start time for BIP141 (segwit)
+  date: 2016-10-16
+  retrieved: 2026-12-07
+  quote: |-
+    Having a longer fallow period is a simple way to 
+    be safe.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

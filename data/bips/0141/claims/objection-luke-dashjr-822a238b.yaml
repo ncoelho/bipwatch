@@ -1,0 +1,26 @@
+id: objection-luke-dashjr-822a238b
+bip: 141
+kind: objection
+status: addressed
+area: activation
+part_of: BIP 149
+statement: Remove the specific version bit assignment from the BIP 149 second
+  segwit deployment while it is still a draft, so it does not appear ready for
+  implementation.
+subject:
+  name: Luke Dashjr
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/526#discussion_r114056514
+  type: github
+  title: "BIP 149: Segregated Witness (second deployment)"
+  date: 2017-04-29
+  retrieved: 2026-12-07
+  quote: Normally bits aren't assigned until the proposal leaves Draft stage (at
+    least in principle) I think?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

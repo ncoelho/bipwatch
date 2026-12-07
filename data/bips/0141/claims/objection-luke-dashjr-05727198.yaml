@@ -1,0 +1,25 @@
+id: objection-luke-dashjr-05727198
+bip: 141
+kind: objection
+status: addressed
+area: design
+statement: Ensure the 520-byte witness stack item limit does not apply to the
+  P2WSH witnessScript itself, so scripts can exceed 520 bytes and avoid
+  repeating the P2SH size limitation.
+subject:
+  name: Luke Dashjr
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/303#issuecomment-174815437
+  type: github
+  title: "BIP141: Add 520 bytes witness stack limit"
+  date: 2016-01-26
+  retrieved: 2026-12-07
+  quote: The script itself should be longer than 520 bytes or we get the P2SH
+    regression again...
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

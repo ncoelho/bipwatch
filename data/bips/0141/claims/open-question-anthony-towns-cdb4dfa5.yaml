@@ -1,0 +1,26 @@
+id: open-question-anthony-towns-cdb4dfa5
+bip: 141
+kind: open-question
+status: addressed
+area: design
+statement: Decide how the coinbase witness commitment should be structured so
+  later soft forks can add further consensus commitments, e.g. a chained hash of
+  reserved values versus a flat list of commitment hashes.
+subject:
+  name: Anthony Towns
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20160130153226.GA9757@sapphire.erisian.com.au/
+  type: mailing-list
+  title: Segwit Upgrade Procedures & Block Extension Data
+  date: 2016-01-30
+  retrieved: 2026-12-07
+  quote: If you want to have layered soft-forks adding new commitments, I think
+    you have to keep adding 32 byte hashed nonces; dropping them would be a hard
+    fork as far as I can see.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

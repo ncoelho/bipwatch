@@ -1,0 +1,27 @@
+id: task-ryan-grant-8628f5ef
+bip: 141
+kind: task
+status: open
+area: activation
+part_of: extended bip9 activation
+statement: Test and release the extended BIP9 segwit activation
+  (DEPLOYMENT_SEGWIT_ALT1), so that semi-legacy nodes can enforce segwit as soon
+  as a later UASF activates it.
+subject:
+  name: Ryan Grant
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAMnpzfrx5QA0qqOjfRn=q0_HUtcDpbhAKxRLPitU02ycxN1+kQ@mail.gmail.com/
+  type: mailing-list
+  title: extended BIP9 activation of segwit, for legacy nodes
+  date: 2017-06-11
+  retrieved: 2026-12-07
+  quote: |-
+    Its goal is to be incredibly easy to test and deploy, right now, even
+    before a decision on revisions to BIP149 is made
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

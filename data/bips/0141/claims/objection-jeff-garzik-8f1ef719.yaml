@@ -1,0 +1,25 @@
+id: objection-jeff-garzik-8f1ef719
+bip: 141
+kind: objection
+status: addressed
+area: design
+statement: Address the concern that separating witness data from core block
+  space creates two separate fee markets and a more complex bidding structure.
+subject:
+  name: Jeff Garzik
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CADm_WcYWh5EnBCzQQVc04sf-0seh2zrmc+5dH8Z-Bo78jhPnfA@mail.gmail.com/
+  type: mailing-list
+  title: Segregated Witness in the context of Scaling Bitcoin
+  date: 2015-12-16
+  retrieved: 2026-12-07
+  quote: |-
+    Splitting blocks into two pieces, each with separate and distinct behaviors
+    and resource values, creates *two fee markets.*
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

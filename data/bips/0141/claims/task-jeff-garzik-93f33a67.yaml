@@ -1,0 +1,27 @@
+id: task-jeff-garzik-93f33a67
+bip: 141
+kind: task
+status: open
+area: research
+statement: Analyze the new attack surfaces from separating signatures from
+  transactions, including attacks that degrade clients to core-block mode and
+  failure modes that could fool older clients into accepting fraudulent data.
+subject:
+  name: Jeff Garzik
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CADm_WcYWh5EnBCzQQVc04sf-0seh2zrmc+5dH8Z-Bo78jhPnfA@mail.gmail.com/
+  type: mailing-list
+  title: Segregated Witness in the context of Scaling Bitcoin
+  date: 2015-12-16
+  retrieved: 2026-12-07
+  quote: |-
+    opens the possibility of
+    some network attacks which cause some clients to degrade down from extended
+    block to core block mode temporarily.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

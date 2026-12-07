@@ -1,0 +1,26 @@
+id: objection-joseph-poon-bb69f354
+bip: 141
+kind: objection
+status: open
+area: design
+statement: Address the concern that BIP 141 leaves the witness commitment
+  optional for blocks without witness transactions, so it remains open to covert
+  ASICBoost; consider requiring the commitment.
+subject:
+  name: Joseph Poon
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20170406020949.GA28128@lightning.network/
+  type: mailing-list
+  title: "BIP proposal: Inhibiting a covert attack on the Bitcoin POW function"
+  date: 2017-04-06
+  retrieved: 2026-12-07
+  quote: if I saw BIP141/SegWit required a commitment instead of it being
+    optional, I would've probably thought about it. Why wasn't this required as
+    part of SegWit? BIP141 is still vulnerable.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

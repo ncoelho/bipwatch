@@ -1,0 +1,27 @@
+id: objection-nicolasdorier-c4c8e86e
+bip: 141
+kind: objection
+status: addressed
+area: design
+part_of: BIP 144
+statement: Signal witness support through a version service bit rather than a
+  separate havewitness message, which forces wallets to wait with a timeout
+  after verack to learn whether a peer supports witness.
+subject:
+  name: NicolasDorier
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/265#discussion_r48320596
+  type: github
+  title: "BIP 141: Segregated Witness (Consensus layer)"
+  date: 2015-12-23
+  retrieved: 2026-12-07
+  quote: Why not using "version" service bits ? Having a havewitness message is a
+    pain in the ass for wallet developers, because they need to know whether the
+    node support witness or not.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

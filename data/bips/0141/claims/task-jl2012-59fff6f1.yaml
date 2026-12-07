@@ -1,0 +1,24 @@
+id: task-jl2012-59fff6f1
+bip: 141
+kind: task
+status: addressed
+area: writing
+statement: Move the relay protocol description out of the BIP 141 consensus spec
+  and point to a separate BIP that defines it.
+subject:
+  name: jl2012
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/265#discussion_r48321104
+  type: github
+  title: "BIP 141: Segregated Witness (Consensus layer)"
+  date: 2015-12-23
+  retrieved: 2026-12-07
+  quote: To avoid confusion, may remove this part from this BIP and say the relay
+    protocol is defined in a separate BIP
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

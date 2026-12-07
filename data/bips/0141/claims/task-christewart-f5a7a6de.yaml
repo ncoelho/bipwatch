@@ -1,0 +1,24 @@
+id: task-christewart-f5a7a6de
+bip: 141
+kind: task
+status: addressed
+area: writing
+statement: Clarify in BIP 141 exactly which one-byte push opcodes count as a
+  witness version byte, making clear that OP_1NEGATE is not one.
+subject:
+  name: Christewart
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/487
+  type: github
+  title: Specify which 1 byte push op codes are valid
+  date: 2017-01-03
+  retrieved: 2026-12-07
+  quote: "`OP_1NEGATE` is a 1 byte push op code, but is NOT a valid 1 byte push op
+    code for segwit"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

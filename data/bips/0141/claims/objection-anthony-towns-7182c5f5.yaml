@@ -1,0 +1,28 @@
+id: objection-anthony-towns-7182c5f5
+bip: 141
+kind: objection
+status: addressed
+area: design
+statement: Decide how sigops inside segregated witnesses are counted and whether
+  the existing 20k sigop limit is too low when applied to the total including
+  witness sigops.
+subject:
+  name: Anthony Towns
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20151208024224.GA32631@sapphire.erisian.com.au/
+  type: mailing-list
+  title: Capacity increases for the Bitcoin system.
+  date: 2015-12-08
+  retrieved: 2026-12-07
+  quote: |-
+    I'm not sure if the current segwit branch
+    actually accounts for sigops in segregated witnesses? If it does, afaics
+    it simply applies the existing 20k limit to the total, which seems
+    too low to me?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
