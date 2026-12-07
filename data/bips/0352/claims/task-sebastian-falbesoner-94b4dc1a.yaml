@@ -1,0 +1,27 @@
+id: task-sebastian-falbesoner-94b4dc1a
+bip: 352
+kind: task
+status: addressed
+area: engineering
+part_of: wallet support
+statement: Make the Bitcoin Core silent payments scanning code skip P2TR outputs
+  whose x-only pubkey is not on the curve, so they do not cause a crash.
+subject:
+  name: Sebastian Falbesoner
+  type: person
+applies_to_version: 1.1.1
+source:
+  url: https://github.com/bitcoin/bitcoin/pull/35301#discussion_r3256003872
+  type: github
+  title: "Silent Payments: Implement bip352 (take 2)"
+  date: 2026-05-18
+  retrieved: 2026-12-07
+  quote: this call could fail if a transaction is scanned where one of the P2TR
+    outputs encodes an invalid x-only pubkey (i.e. not on the curve), so I
+    suppose this should be changed to e.g. `if (!ret) continue;` to avoid a
+    crash
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

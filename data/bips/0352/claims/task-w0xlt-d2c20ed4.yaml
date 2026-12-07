@@ -1,0 +1,29 @@
+id: task-w0xlt-d2c20ed4
+bip: 352
+kind: task
+status: open
+area: engineering
+part_of: wallet support
+statement: Fix ScanForSilentPaymentsOutputs in the Bitcoin Core BIP 352
+  implementation so that skipping invalid x-only taproot outputs does not leave
+  pointers indexed by the original output position, which can go out of bounds
+  or point at the wrong object; add a test with an invalid output before a valid
+  one.
+subject:
+  name: w0xlt
+  type: person
+applies_to_version: 1.1.1
+source:
+  url: https://github.com/bitcoin/bitcoin/pull/35301#discussion_r3314706113
+  type: github
+  title: "Silent Payments: Implement bip352 (take 2)"
+  date: 2026-05-28
+  retrieved: 2026-12-07
+  quote: If an invalid output appears before a valid one, this can take
+    `&tx_output_objs[i]` out of bounds or point at the wrong object during
+    scanning.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
