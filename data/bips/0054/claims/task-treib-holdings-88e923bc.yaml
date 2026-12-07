@@ -1,7 +1,7 @@
 id: task-treib-holdings-88e923bc
 bip: 54
 kind: task
-status: open
+status: addressed
 area: review
 statement: Review and verify the proposed correction to footnote 4, which would
   change the expected block interval reduction under attack with a 2-hour grace
@@ -19,6 +19,14 @@ source:
   quote: It is a one-number change in footnote 4, ~2.2 to ~3.3 seconds, and the
     working is in the description.
   verified: true
+resolution:
+  url: https://github.com/bitcoin/bips/pull/2341#pullrequestreview-6160285175
+  quote: "**Verdict: Correct (ACK).** The one-line change in `bip-0054.md` (`~2.2
+    seconds` → `~3.3 seconds`) is mathematically sound, matches the cited
+    source, and has no side effects elsewhere in the BIP."
+  date: 2026-12-02
+  found_by: model:claude-opus-5-5
+  found: 2026-12-07
 provenance:
   extracted_by: model:claude-opus-5-5
   extracted: 2026-12-01
