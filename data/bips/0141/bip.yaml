@@ -16,4 +16,20 @@ spec:
   revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
   synced: 2026-12-07
 bipwatch:
-  tracked: false
+  tracked: true
+  category: standard-everywhere
+  # Consensus (soft fork), activated in 2017: the reference case for the consensus page's activation history.
+  adoption_measure: activation-and-usage
+  summary: >-
+    Moves scripts and signatures out of the transaction into a separate
+    "witness" structure, committed to blocks apart from the transaction
+    merkle tree. The commitment sits in the coinbase transaction so the
+    change is a soft fork; it adds witness programs, block weight and
+    native SegWit outputs.
+  # Matched by the mention index; "BIP <n>" and spec links are found without them.
+  # "segwit" alone is left out: it appears in thousands of unrelated threads.
+  aliases:
+    - segregated witness
+    - segwit activation
+    - activating segwit
+    - segwit2x

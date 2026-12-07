@@ -63,8 +63,12 @@ Chosen by the owner on 2026-11-13: three consensus proposals and three applicati
 | 93 | codex32: Checksummed SSSS-aware BIP32 seeds | Applications | Draft | tracked 2026-12-07 |
 | 458 | Half-Aggregation of BIP 340 Signatures | Applications | Draft | tracked 2026-12-07 |
 | 460 | CISA for Taproot Key Path Spends in SegWit v2 | Consensus (soft fork) | Draft | tracked 2026-12-07 |
+| 141 | Segregated Witness (Consensus layer) | Consensus (soft fork) | Deployed | tracked 2026-12-07 |
+| 341 | Taproot: SegWit version 1 spending rules | Consensus (soft fork) | Deployed | tracked 2026-12-07 |
 
 Added by the owner on 2026-12-07, ranked by archive activity in the last 90 days and the last year (Deployed BIPs and numbers without a spec left out): 375 (BIP 352's PSBT companion), 361 (the migration that pairs with 360), 322 (Complete; adoption is the question), then 93, 458 and 460. Summaries come from each spec's abstract and, with the aliases, are pending owner review. Until the needs job has run, their pages say tracking has just started.
+
+Also added by the owner on 2026-12-07: 141 (SegWit) and 341 (Taproot), the two most recent soft forks, so the consensus page has finished activations to learn from: who spoke, which objections came up, and how activation was settled. Their aliases name the activation debates rather than the bare words "segwit" and "taproot", which appear in thousands of threads about other proposals (about 1,850 and 2,270 archive documents).
 
 **One BIP per layer** (owner, 2026-11-13), because each layer will get its own page design: what a proposal needs, and what "adopted" means, differ by layer. Consensus (soft fork) has 54, 448 and 360; Applications has 352, 77 and 353 + 321; Peer Services has 324; API/RPC has 22. Consensus (hard fork) has no open BIPs, so none is tracked. The examples also cover the stages: Draft (448, 360, 77), Complete (54, 352, 353, 321) and Deployed (324, 22).
 
