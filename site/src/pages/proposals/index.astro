@@ -87,7 +87,6 @@ const searchText = (b: (typeof all)[number]) => [`bip ${b.bip.number}`, `bip-${S
                     <div class="actnums tnum">
                       <span><b>{a.people7}</b> {a.people7 === 1 ? 'person' : 'people'}</span>
                       <span><b>{a.posts7}</b> {a.posts7 === 1 ? 'post' : 'posts'}</span>
-                      <span class="faint">last 7 days</span>
                     </div>
                     <svg class="spark" width={7 * SPARK.w + 6 * SPARK.gap} height={SPARK.h} viewBox={`0 0 ${7 * SPARK.w + 6 * SPARK.gap} ${SPARK.h}`} role="img" aria-label={`Posts per day: ${spark(a.days).map((x) => x.label).join(', ')}`}>
                       {spark(a.days).map((x) => <rect x={x.x} y={x.y} width={SPARK.w} height={x.h} rx="2" class:list={[{ peak: x.peak }]}><title>{x.label}</title></rect>)}
