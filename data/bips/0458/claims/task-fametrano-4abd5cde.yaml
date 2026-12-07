@@ -1,0 +1,23 @@
+id: task-fametrano-4abd5cde
+bip: 458
+kind: task
+status: open
+area: testing
+part_of: cisa
+statement: Add a CISA test vector that spends a P2SH-wrapped witness v2 program.
+subject:
+  name: fametrano
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2212#pullrequestreview-5623951991
+  type: github
+  title: "BIP460: CISA for Taproot Key Path Spends"
+  date: 2026-10-23
+  retrieved: 2026-12-07
+  quote: none spends a P2SH-wrapped v2 program
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

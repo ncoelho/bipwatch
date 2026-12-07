@@ -1,0 +1,24 @@
+id: task-jonatack-67a79a65
+bip: 458
+kind: task
+status: addressed
+area: writing
+statement: Add a Backward Compatibility section to BIP 458, explicitly stating
+  if none is needed.
+subject:
+  name: jonatack
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2205#pullrequestreview-4588049106
+  type: github
+  title: "BIP458: Half-Aggregation of BIP 340 Signatures"
+  date: 2026-06-28
+  retrieved: 2026-12-07
+  quote: Might be good to add a backward compatibility section (if not needed,
+    that could be explicitly stated).
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

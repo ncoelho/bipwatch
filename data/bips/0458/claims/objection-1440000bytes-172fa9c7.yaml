@@ -1,0 +1,26 @@
+id: objection-1440000bytes-172fa9c7
+bip: 458
+kind: objection
+status: open
+area: design
+part_of: cisa
+statement: Address the concern that cross-input signature aggregation's fee
+  discount would push users to co-spend more of their own inputs, which harms
+  privacy and undermines coin control.
+subject:
+  name: 1440000bytes
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/cisa-and-privacy/824/1
+  type: forum
+  title: CISA and Privacy
+  date: 2024-04-22
+  retrieved: 2026-12-07
+  quote: CISA encourages practices that are bad for privacy and introduces lot of
+    complexity for marginal fee savings.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

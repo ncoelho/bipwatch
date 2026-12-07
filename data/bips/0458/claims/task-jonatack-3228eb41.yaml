@@ -1,0 +1,24 @@
+id: task-jonatack-3228eb41
+bip: 458
+kind: task
+status: addressed
+area: writing
+statement: Reference MuSig2-related BIPs (BIP 327/328) to contrast
+  half-aggregation with interactive multisignature schemes.
+subject:
+  name: jonatack
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2205#discussion_r3488491957
+  type: github
+  title: "BIP458: Half-Aggregation of BIP 340 Signatures"
+  date: 2026-06-28
+  retrieved: 2026-12-07
+  quote: it might be useful to readers to reference BIPs 327-328, for instance, to
+    contrast the difference.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

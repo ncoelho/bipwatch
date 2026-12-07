@@ -1,0 +1,24 @@
+id: objection-fametrano-47659312
+bip: 458
+kind: objection
+status: addressed
+area: writing
+statement: Decide whether the pseudocode for IncAggregate and VerifyAggregate
+  should include explicit fail steps for wrong key, message and signature sizes.
+subject:
+  name: fametrano
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2205#pullrequestreview-5606136402
+  type: github
+  title: "BIP458: Half-Aggregation of BIP 340 Signatures"
+  date: 2026-10-21
+  retrieved: 2026-12-07
+  quote: It has no fail step for the key, message or signature sizes, though it
+    has one for `aggsig`.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

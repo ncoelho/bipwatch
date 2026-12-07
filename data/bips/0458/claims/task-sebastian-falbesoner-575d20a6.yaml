@@ -1,0 +1,24 @@
+id: task-sebastian-falbesoner-575d20a6
+bip: 458
+kind: task
+status: addressed
+area: testing
+statement: Change the test vector runner to catch only ValueError instead of
+  swallowing all exceptions, so bugs in the reference implementation are not
+  hidden.
+subject:
+  name: Sebastian Falbesoner
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2205#discussion_r3492700974
+  type: github
+  title: "BIP458: Half-Aggregation of BIP 340 Signatures"
+  date: 2026-06-29
+  retrieved: 2026-12-07
+  quote: I think swallowing _all_ exceptions in the test runner is problematic
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

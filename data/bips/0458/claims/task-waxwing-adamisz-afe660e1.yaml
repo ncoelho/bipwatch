@@ -1,0 +1,26 @@
+id: task-waxwing-adamisz-afe660e1
+bip: 458
+kind: task
+status: open
+area: research
+part_of: cisa
+statement: Provide a security justification (a reduction) for applying BIP 458
+  half-aggregation to DahLIAS full-aggregate signatures across CISA groups.
+subject:
+  name: waxwing/ AdamISZ
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/0a59ffec-6960-4919-80a6-9ca45203d858n@googlegroups.com/
+  type: mailing-list
+  title: "BIP draft: CISA for Taproot Key Path Spends"
+  date: 2026-07-30
+  retrieved: 2026-12-07
+  quote: It certainly *looks* like it would generalize (multi scalar
+    multiplication with randomizers) but I think it'd need some justification (a
+    reduction, etc.)?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

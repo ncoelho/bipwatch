@@ -1,0 +1,27 @@
+id: task-fjahr-38887d49
+bip: 458
+kind: task
+status: open
+area: engineering
+part_of: libsecp256k1
+statement: Update the schnorrsig_halfagg module in secp256k1-zkp, including its
+  test vectors, to use the new BIP0458/randomizer tag so it matches the spec
+  again.
+subject:
+  name: fjahr
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2205#issuecomment-5697868937
+  type: github
+  title: "BIP458: Half-Aggregation of BIP 340 Signatures"
+  date: 2026-09-16
+  retrieved: 2026-12-07
+  quote: the tag change means the spec now diverges from the `schnorrsig_halfagg`
+    module in secp256k1-zkp. Its aggregates and test vectors are no longer valid
+    under this BIP.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

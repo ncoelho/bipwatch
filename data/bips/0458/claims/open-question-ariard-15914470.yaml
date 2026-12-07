@@ -1,0 +1,28 @@
+id: open-question-ariard-15914470
+bip: 458
+kind: open-question
+status: addressed
+area: design
+part_of: cisa
+statement: "Specify who performs half-aggregation in a CISA deployment: signers
+  and wallets only, or relay nodes and mempool logic, given the privacy
+  deanonymization risks seen in Mimblewimble."
+subject:
+  name: ariard
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/pqc-output-type-discussion/2749/21
+  type: forum
+  title: PQC output type discussion
+  date: 2026-09-11
+  retrieved: 2026-12-07
+  quote: The BIPs say nothing about how it would be done in practice, if it would
+    be done by the wallets only, with not special support from network
+    full-node, or that for half-aggregation we would have magic mempool logic to
+    enable this.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
