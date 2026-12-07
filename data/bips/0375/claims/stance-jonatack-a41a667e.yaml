@@ -1,0 +1,28 @@
+id: stance-jonatack-a41a667e
+bip: 375
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2304
+  title: "bip375: sync vendored DLEQ code with BIP-374"
+statement: jonatack approved the change that syncs BIP 375's vendored DLEQ
+  reference code with BIP 374. He noted the copies may drift apart again and
+  suggested importing from BIP 374's reference code, or adding a comment to keep
+  them in lockstep, as follow-ups.
+subject:
+  name: jonatack
+  type: person
+applies_to_version: 0.1.1
+source:
+  url: https://github.com/bitcoin/bips/pull/2304#pullrequestreview-5321000207
+  type: github
+  title: "bip375: sync vendored DLEQ code with BIP-374"
+  date: 2026-09-25
+  retrieved: 2026-12-07
+  quote: ACK
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

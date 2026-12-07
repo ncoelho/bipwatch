@@ -1,0 +1,28 @@
+id: stance-fametrano-febd7aab
+bip: 375
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2321
+  title: "BIP375: require DLEQ proof for every per-input ECDH share"
+statement: fametrano approved the pull request amending BIP 375 to require a
+  DLEQ proof for every per-input ECDH share, noting that the only change since
+  their earlier review was the version bump in the preamble, so their earlier
+  checks still hold.
+subject:
+  name: fametrano
+  type: person
+applies_to_version: 0.1.3
+source:
+  url: https://github.com/bitcoin/bips/pull/2321#issuecomment-6096126206
+  type: github
+  title: "BIP375: require DLEQ proof for every per-input ECDH share"
+  date: 2026-10-10
+  retrieved: 2026-12-07
+  quote: ACK 4599942870c031d8f19abb09fde29e9e378be7e7
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

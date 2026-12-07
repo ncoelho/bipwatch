@@ -1,0 +1,28 @@
+id: stance-yuval-kogman-17b13671
+bip: 375
+kind: stance
+stance: conditional
+condition: The spec should either use one ECDH share per input (as a per-input
+  field) or at least clarify how to compute the sum of ECDH shares safely.
+scope: proposal
+statement: Yuval Kogman requested changes to the BIP 375 draft. He argued that
+  summing ECDH_SHARE values as specified needs extra validation to avoid
+  unspendable outputs, and suggested per-input ECDH shares instead, saying they
+  are more compact, better for privacy and easier to implement.
+subject:
+  name: Yuval Kogman
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1687#pullrequestreview-2439395304
+  type: github
+  title: "BIP375: Sending Silent Payments in PSBTs"
+  date: 2024-11-15
+  retrieved: 2026-12-07
+  quote: Instead of introducing this additional validation I think it would be
+    simpler to specify one ECDH share per input, as a per input field
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

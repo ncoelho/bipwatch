@@ -1,0 +1,26 @@
+id: stance-guggero-aa8a2f47
+bip: 375
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1687
+  title: "BIP375: Sending Silent Payments in PSBTs"
+statement: guggero approved the pull request that adds the BIP 375 draft
+  (sending silent payments with PSBTs), at a specific commit.
+subject:
+  name: guggero
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1687#pullrequestreview-2536456566
+  type: github
+  title: "BIP375: Sending Silent Payments in PSBTs"
+  date: 2025-01-08
+  retrieved: 2026-12-07
+  quote: ACK 3bfecc3d5d37b1dc77bbd6a139d61adeb1da1664
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

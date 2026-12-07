@@ -1,0 +1,27 @@
+id: stance-jonatack-8db9e8df
+bip: 375
+kind: stance
+stance: approach-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2321
+  title: "BIP375: require DLEQ proof for every per-input ECDH share"
+statement: Jon Atack gave an approach ACK to the pull request amending BIP 375
+  to require a DLEQ proof for every per-input ECDH share, while noting it needs
+  a rebase, version/changelog update and regenerated test vectors.
+subject:
+  name: jonatack
+  type: person
+applies_to_version: 0.1.3
+source:
+  url: https://github.com/bitcoin/bips/pull/2321#pullrequestreview-5829591178
+  type: github
+  title: "BIP375: require DLEQ proof for every per-input ECDH share"
+  date: 2026-11-09
+  retrieved: 2026-12-07
+  quote: Approach ACK.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

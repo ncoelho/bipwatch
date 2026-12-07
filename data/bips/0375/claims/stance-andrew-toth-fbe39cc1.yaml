@@ -1,0 +1,27 @@
+id: stance-andrew-toth-fbe39cc1
+bip: 375
+kind: stance
+stance: concept-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2046
+  title: "BIP375: Add test vectors + validator"
+statement: Andrew Toth welcomed the pull request adding test vectors and a
+  validator to BIP 375, while asking for more test cases (a P2PKH input, and a
+  global ECDH share covering a mix of eligible and ineligible inputs).
+subject:
+  name: Andrew Toth
+  type: person
+applies_to_version: 0.1.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2046#issuecomment-4148871731
+  type: github
+  title: "BIP375: Add test vectors + validator"
+  date: 2026-03-28
+  retrieved: 2026-12-07
+  quote: This is awesome, thank you!
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

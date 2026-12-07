@@ -1,0 +1,26 @@
+id: stance-jonatack-61a01650
+bip: 375
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2286
+  title: "BIP375: validate PSBT_OUT_SP_V0_LABEL length"
+statement: jonatack approved a change to BIP 375 that adds validation of the
+  PSBT_OUT_SP_V0_LABEL field length, and added a changelog entry for it.
+subject:
+  name: jonatack
+  type: person
+applies_to_version: 0.1.2
+source:
+  url: https://github.com/bitcoin/bips/pull/2286#issuecomment-5858307776
+  type: github
+  title: "BIP375: validate PSBT_OUT_SP_V0_LABEL length"
+  date: 2026-09-27
+  retrieved: 2026-12-07
+  quote: ACK 7ccde10a3c572b75d8fa5a584bf25463156cdcb3.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

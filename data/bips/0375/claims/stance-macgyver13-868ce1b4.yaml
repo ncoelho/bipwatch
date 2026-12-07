@@ -1,0 +1,26 @@
+id: stance-macgyver13-868ce1b4
+bip: 375
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2315
+  title: "bip-0375: replace bare OP_2 vector with an in-progress PSBT"
+statement: macgyver13 approved a change to BIP 375 that replaces a test vector
+  built on a bare OP_2 output with one using an in-progress PSBT.
+subject:
+  name: macgyver13
+  type: person
+applies_to_version: 0.1.4
+source:
+  url: https://github.com/bitcoin/bips/pull/2315#issuecomment-6779105295
+  type: github
+  title: "bip-0375: replace bare OP_2 vector with an in-progress PSBT"
+  date: 2026-11-10
+  retrieved: 2026-12-07
+  quote: ACK ec7f9b4
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

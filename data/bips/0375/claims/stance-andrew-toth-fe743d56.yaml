@@ -1,0 +1,26 @@
+id: stance-andrew-toth-fe743d56
+bip: 375
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2046
+  title: "BIP375: Add test vectors + validator"
+statement: Andrew Toth approved the pull request that adds test vectors and a
+  validator to BIP 375.
+subject:
+  name: Andrew Toth
+  type: person
+applies_to_version: 0.1.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2046#issuecomment-4227595824
+  type: github
+  title: "BIP375: Add test vectors + validator"
+  date: 2026-04-11
+  retrieved: 2026-12-07
+  quote: ACK b217897a628e3d5db369497d2697f76e5bab7f4d
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
