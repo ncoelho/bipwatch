@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LEAD_MAX, clip, fits } from '../src/weekly-limits.ts';
+import { LEAD_MAX, clip, fits } from '../src/lead-limits.ts';
 
 describe('clip', () => {
   it('leaves short text alone, tidying spaces', () => {

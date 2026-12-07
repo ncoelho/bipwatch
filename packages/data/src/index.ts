@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { parse } from 'yaml';
-import type { BipBundle, BipRecord, Claim, Fixes, Freshness, NeedsAssessment, People, PrStates, Road, SpecHistory, Topics, WeekData, WeeklyStory } from './types.ts';
+import type { BipBundle, BipRecord, Claim, Fixes, Freshness, NeedsAssessment, People, PrStates, Road, SpecHistory, Topics, WeekData, LeadStory } from './types.ts';
 
 export * from './types.ts';
 export { dataChecks, type DataCheck } from './checks.ts';
@@ -94,10 +94,21 @@ export function isoWeek(d = new Date()): string {
   return `${y}-W${String(w).padStart(2, '0')}`;
 }
 
-/** The lead story for a week from data/weekly, or null when none is approved. */
-export function loadWeekly(week = isoWeek(), dataDir = findDataDir()): WeeklyStory | null {
-  const file = join(dataDir, 'weekly', `${week}.yaml`);
-  return existsSync(file) ? readYaml<WeeklyStory>(file) : null;
+/**
+ * The newest lead story in data/lead written on or before `on` and at most
+ * `maxAgeDays` before it, or null. Files are named by date, so the newest
+ * sorts last.
+ */
+export function loadLead(on = new Date(), maxAgeDays = 7, dataDir = findDataDir()): LeadStory | null {
+  const dir = join(dataDir, 'lead');
+  if (!existsSync(dir)) return null;
+  const day = on.toISOString().slice(0, 10);
+  const oldest = new Date(on.getTime() - maxAgeDays * 86_400_000).toISOString().slice(0, 10);
+  const name = readdirSync(dir)
+    .filter((f) => /^\d{4}-\d{2}-\d{2}\.yaml$/.test(f) && f.slice(0, 10) <= day && f.slice(0, 10) >= oldest)
+    .sort()
+    .at(-1);
+  return name ? readYaml<LeadStory>(join(dir, name)) : null;
 }
 
 /** data/people.yaml, or an empty list. */

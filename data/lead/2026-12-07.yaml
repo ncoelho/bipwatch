@@ -1,6 +1,8 @@
-# Lead story for 2026-W50 (2026-11-30 to 2026-12-07), drafted by npm run weekly-digest
-# from the busiest thread about a tracked BIP. Merging the pull request approves it.
-week: 2026-W50
+# Lead story written 2026-12-07, for 2026-11-30 to 2026-12-07, by the weekly digest (before the daily lead job).
+# Model-written; pending review until provenance.reviewed_by is set.
+date: 2026-12-07
+from: 2026-11-30
+to: 2026-12-07
 bip: 360
 kind: spec
 headline: BIP 360 pull request proposes restoring depth-zero Script execution

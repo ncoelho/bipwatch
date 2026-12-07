@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bipwatch.com/schemas/lead.schema.json",
+  "title": "Lead story",
+  "description": "The homepage's lead story, about the busiest thread on a tracked BIP in the 7 days up to `date`: which BIP, what kind of story, a headline and a two-sentence lead (model-written text, pending review until a person sets provenance.reviewed_by), the sources it rests on, and tile keys whose numbers the site computes from data. The daily lead job (npm run lead-story) writes a new one only when the story changed, and its pull request merges itself once validation passes. lead/<YYYY-MM-DD>.yaml; the homepage shows the newest one from the last 7 days.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "date",
+    "from",
+    "to",
+    "bip",
+    "kind",
+    "headline",
+    "lead",
+    "link",
+    "tiles",
+    "sources",
+    "provenance"
+  ],
+  "properties": {
+    "date": {
+      "description": "When the story was written; also the file name.",
+      "type": "string",
+      "format": "date"
+    },
+    "from": {
+      "description": "First day of the 7-day window the story covers.",
+      "type": "string",
+      "format": "date"
+    },
+    "to": {
+      "description": "Last day of the window.",
+      "type": "string",
+      "format": "date"
+    },
+    "bip": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "kind": {
+      "enum": [
+        "implementation",
+        "status",
+        "discussion",
+        "draft",
+        "spec",
+        "activation"
+      ]
+    },
+    "headline": {
+      "type": "string",
+      "maxLength": 160
+    },
+    "lead": {
+      "description": "Two sentences. Avoid typed numbers; the tiles carry them.",
+      "type": "string",
+      "maxLength": 400
+    },
+    "link": {
+      "description": "The secondary button: the thread or pull request the story is about.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "url"
+      ],
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        }
+      }
+    },
+    "tiles": {
+      "description": "Up to four of: status_age, open_work, road_gap, pr_age:<GitHub PR url>, implementation:<claim id>.",
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "type": "string",
+        "pattern": "^(status_age|open_work|road_gap|pr_age:https://github\\.com/\\S+|implementation:\\S+)$"
+      }
+    },
+    "sources": {
+      "description": "Claim ids the story rests on.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "basis": {
+      "description": "What the story was written from, so the daily job can tell when it is out of date: the BIP's status and whether the linked pull request was merged.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "merged"
+      ],
+      "properties": {
+        "status": {
+          "type": "string"
+        },
+        "merged": {
+          "type": "boolean"
+        }
+      }
+    },
+    "provenance": {
+      "$ref": "claim.schema.json#/properties/provenance"
+    }
+  }
+}

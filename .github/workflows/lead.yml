@@ -1,0 +1,80 @@
+name: lead
+
+# The homepage's lead story, checked every day. Export the last 7 days from
+# the archive and the bips repo, then `npm run lead-story`: code picks the
+# busiest thread about one tracked BIP and decides whether the current story
+# is out of date (another thread leads, it is a week old, its BIP changed
+# status, its pull request was merged). Only then does the model write a new
+# data/lead/<date>.yaml (about 2k billed tokens) and this opens a pull request
+# that merges itself once the "Validate data" check passes. The story stays
+# pending review, and the homepage says so, until a person sets
+# provenance.reviewed_by. Off while EXTRACT_ENABLED is not "true", like the
+# other model jobs. Runs before the 09:17 site build.
+
+on:
+  schedule:
+    - cron: '47 6 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Write a new story even if the current one is up to date
+        type: boolean
+        default: false
+
+concurrency:
+  group: lead
+  cancel-in-progress: false
+
+jobs:
+  lead:
+    if: vars.EXTRACT_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - name: Fetch bitcoin/bips history
+        run: git clone --no-checkout https://github.com/bitcoin/bips.git ../bips
+      - uses: ./.github/actions/setup
+      - name: Export the last 7 days
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: npm run site-exports
+      - name: Check the lead story, write a new one if it is out of date
+        id: lead
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          FORCE: ${{ inputs.force && '--force' || '' }}
+        run: |
+          npm run lead-story -- $FORCE --summary "$RUNNER_TEMP/lead-summary.md"
+          if [ -f "$RUNNER_TEMP/lead-summary.md" ]; then echo "new=true" >> "$GITHUB_OUTPUT"; fi
+
+      # Fail early so a bad story never opens a PR. The PR is opened with
+      # BOT_TOKEN, so the required "Validate data" check runs on it too and
+      # gates the auto-merge.
+      - name: Validate and build
+        if: steps.lead.outputs.new == 'true'
+        run: |
+          npm run validate -- --bips ../bips
+          npm run build --workspace site
+
+      - name: Open the pull request
+        id: cpr
+        if: steps.lead.outputs.new == 'true'
+        uses: peter-evans/create-pull-request@v8
+        with:
+          token: ${{ secrets.BOT_TOKEN }}
+          branch: bot/lead
+          delete-branch: true
+          add-paths: data/lead/*.yaml
+          commit-message: 'Lead story, pending review'
+          title: 'Lead story, pending review'
+          body-path: ${{ runner.temp }}/lead-summary.md
+          labels: auto-accept
+
+      - name: Enable auto-merge
+        if: steps.cpr.outputs.pull-request-number && steps.cpr.outputs.pull-request-operation != 'closed'
+        env:
+          GH_TOKEN: ${{ secrets.BOT_TOKEN }}
+        run: gh pr merge "${{ steps.cpr.outputs.pull-request-number }}" --repo "$GITHUB_REPOSITORY" --auto --squash --delete-branch

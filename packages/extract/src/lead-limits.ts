@@ -1,6 +1,6 @@
-// Length limits for the weekly lead story, from data/schemas/weekly.schema.json.
+// Length limits for the lead story, from data/schemas/lead.schema.json.
 // The model is told them and asked again when it overshoots; clip() is the
-// last resort so a long draft never fails the validator and loses the week.
+// last resort so a long draft never fails the validator and loses the story.
 export const HEADLINE_MAX = 160;
 export const LEAD_MAX = 400;
 

@@ -1,6 +1,7 @@
 ---
 // Homepage (page templates spec): "What changed in BIPs this week?". The
-// lead story (the reviewed data/weekly/<ISO week>.yaml) with its BIP at a
+// lead story (the newest data/lead/<date>.yaml from the last 7 days, checked
+// daily by the lead workflow) with its BIP at a
 // glance beside it: highlights, the needs it scores lowest on, its open work.
 // Then "What's moving" (the latest drafts, the most discussed threads, the
 // latest changes in the BIP repo; six each), "Needs attention" (lib/triage.ts)
@@ -9,7 +10,7 @@
 // JavaScript; the feed tabs and "Show more" need it and keep ?feed= in the URL.
 import StatusPill from '../components/StatusPill.astro';
 import StatusChange from '../components/StatusChange.astro';
-import { NEED_DIMENSIONS, canonicalName, isoWeek, loadAll, loadPeople, loadPrStates, loadWeek, loadWeekly } from '@bipwatch/data';
+import { NEED_DIMENSIONS, canonicalName, loadAll, loadLead, loadPeople, loadPrStates, loadWeek } from '@bipwatch/data';
 import Base from '../layouts/Base.astro';
 import Dots from '../components/Dots.astro';
 import { AREA_LABEL, DIMENSION_LABEL, bipHref, isPending, storyTile, weekRange } from '../lib/view.ts';
@@ -21,7 +22,7 @@ const all = loadAll();
 const byNumber = new Map(all.map((b) => [b.bip.number, b]));
 const prs = loadPrStates();
 const now = new Date();
-const story = loadWeekly(isoWeek(now)) ?? loadWeekly(isoWeek(new Date(now.getTime() - 7 * 86_400_000)));
+const story = loadLead(now);
 const sb = story ? byNumber.get(story.bip) : undefined;
 const tiles = story && sb ? story.tiles.map((k) => storyTile(k, sb, prs)).filter((t) => t !== null) : [];
 // The latest drafts whenever proposed; an older export only has this week's.
@@ -124,7 +125,7 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
                 <div class="actions">
                   <a class="btn primary" href={bipHref(sb.bip.number)}>Open BIP {sb.bip.number}</a>
                   <a class="btn" href={story.link.url} rel="noopener">{story.link.label}</a>
-                  <span class="prov">From {story.sources.length} {story.sources.length === 1 ? 'claim' : 'claims'} and this week’s archive{isPending(story) && <> · <span class="warn">pending review</span></>}</span>
+                  <span class="prov">Written {dated(story.date)} from {story.sources.length} {story.sources.length === 1 ? 'claim' : 'claims'} and the last 7 days of the archive{isPending(story) && <> · <span class="warn" title="Written by a model from facts code picked; nobody has reviewed it yet">pending review</span></>}</span>
                 </div>
               </div>
               {(tiles.length > 0 || (brief && brief.needs.length > 0)) && (
@@ -155,7 +156,7 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
               )}
             </article>
           ) : (
-            <article class="story"><div class="eyebrow">Lead story</div><p class="slead">No lead story has been approved for this week yet.</p></article>
+            <article class="story"><div class="eyebrow">Lead story</div><p class="slead">No thread about a tracked BIP has led in the last 7 days.</p></article>
           )}
 
         </div>

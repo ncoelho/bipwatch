@@ -306,9 +306,12 @@ export interface WeekData {
   feed: { date: string; type: 'merged' | 'draft' | 'opened' | 'discussion'; title: string; url: string; bips: number[] }[];
 }
 
-/** data/weekly/<YYYY>-W<ww>.yaml: the homepage's lead story for a week. */
-export interface WeeklyStory {
-  week: string;
+/** data/lead/<YYYY-MM-DD>.yaml: the homepage's lead story, for the 7 days up to `to`. */
+export interface LeadStory {
+  /** When it was written; also the file name. */
+  date: string;
+  from: string;
+  to: string;
   bip: number;
   kind: 'implementation' | 'status' | 'discussion' | 'draft' | 'spec' | 'activation';
   headline: string;
@@ -316,5 +319,7 @@ export interface WeeklyStory {
   link: { label: string; url: string };
   tiles: string[];
   sources: string[];
+  /** What it was written from, so the daily job can tell when it is out of date. */
+  basis?: { status: string; merged: boolean };
   provenance: Provenance;
 }
