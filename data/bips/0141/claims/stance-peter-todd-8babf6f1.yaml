@@ -1,0 +1,28 @@
+id: stance-peter-todd-8babf6f1
+bip: 141
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/282
+  title: "Remove merge-mining suggest re: witness nonce"
+statement: Peter Todd proposed removing BIP 141's suggestion to use the witness
+  nonce for merge-mining. He argues it is very likely to be implemented
+  incorrectly, so it is better not to suggest it at all.
+subject:
+  name: Peter Todd
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/282
+  type: github
+  title: "Remove merge-mining suggest re: witness nonce"
+  date: 2016-01-13
+  retrieved: 2026-12-07
+  quote: Very likely that this won't be done correctly; better to not suggest it
+    at all.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

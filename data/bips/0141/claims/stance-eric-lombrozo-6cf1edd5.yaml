@@ -1,0 +1,25 @@
+id: stance-eric-lombrozo-6cf1edd5
+bip: 141
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Eric Lombrozo, announcing the segwit testnet, says he is very excited
+  about the fundamental improvements to Bitcoin that segregated witness will
+  enable.
+subject:
+  name: Eric Lombrozo
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/059B0A23-1423-4167-B86E-FD7C804E7F49@gmail.com/
+  type: mailing-list
+  title: SegWit testnet is live
+  date: 2016-01-07
+  retrieved: 2026-12-07
+  quote: We're right on schedule and are very excited about the fundamental
+    improvements to bitcoin that segwit will enable.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

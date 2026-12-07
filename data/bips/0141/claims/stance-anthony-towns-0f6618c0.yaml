@@ -1,0 +1,26 @@
+id: stance-anthony-towns-0f6618c0
+bip: 141
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Anthony Towns supports segregated witness, calling it great even if
+  it brings no gain in transactions per block. He would still prefer a design
+  that gives a larger capacity increase than the proposed witness discount
+  allows.
+subject:
+  name: Anthony Towns
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20151208065448.GB1042@sapphire.erisian.com.au/
+  type: mailing-list
+  title: Capacity increases for the Bitcoin system.
+  date: 2015-12-08
+  retrieved: 2026-12-07
+  quote: I mean, as far as I'm concerned, segwit is great even if it doesn't buy
+    any improvement in transactions/block, so even a 1% gain is brilliant.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

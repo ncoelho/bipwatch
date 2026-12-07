@@ -1,0 +1,26 @@
+id: stance-marek-palatinus-73e86f68
+bip: 141
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Marek Palatinus supports segwit, saying it is a blessing for hardware
+  wallets and that rolling it out will increase security by reducing the
+  complexity of hardware wallets.
+subject:
+  name: Marek Palatinus
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAJna-Hh8qoxv0n7XrfJ2-p_K1qDErr=dzakik2vAPcV-+-MYOw@mail.gmail.com/
+  type: mailing-list
+  title: Start time for BIP141 (segwit)
+  date: 2016-10-16
+  retrieved: 2026-12-07
+  quote: |-
+    Segwit is blessing for hardware wallets for many reasons. I
+    actually think that rolling out Segwit will increase security
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

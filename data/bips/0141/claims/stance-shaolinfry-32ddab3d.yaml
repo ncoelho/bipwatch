@@ -1,0 +1,27 @@
+id: stance-shaolinfry-32ddab3d
+bip: 141
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Shaolin Fry supports activating segwit. They argue that its delayed
+  activation is holding back further protocol innovations, and they propose a
+  flag-day rule that would force the existing segwit deployment to activate
+  despite a miner veto.
+subject:
+  name: shaolinfry
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/OUzy7vvSKdJW7OCcCNCbaVDT-hJcf7Fy3fxEi_z6AmBC3VY0dGZpSBOGxRs-fVE-CfOVToCjjwB-meqejkb4VXYAGu0HHPTzNFhomEhgVpk=@protonmail.ch/
+  type: mailing-list
+  title: Flag day activation of segwit
+  date: 2017-03-12
+  retrieved: 2026-12-07
+  quote: The delayed activation of segwit is also holding back a raft protocol of
+    innovations such as MAST, Covenants, Schnorr signature schemes and signature
+    aggregation and other script innovations
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

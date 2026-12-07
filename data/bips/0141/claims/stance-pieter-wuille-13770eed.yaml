@@ -1,0 +1,29 @@
+id: stance-pieter-wuille-13770eed
+bip: 141
+kind: stance
+stance: approach-ack
+scope: proposal
+statement: Pieter Wuille defends Segregated Witness as a soft fork. He says it
+  is not a replacement for a scale increase but can be adopted much more easily
+  than a hard fork, since wallets upgrade individually and get reduced fees,
+  while worst-case DoS effects stay constant.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAPg+sBhUso0ddfYQMgwF7yX9_VoqP9CZN5h45t3eQi4v3m6f6A@mail.gmail.com/
+  type: mailing-list
+  title: Segregated Witness in the context of Scaling Bitcoin
+  date: 2015-12-16
+  retrieved: 2026-12-07
+  quote: |-
+    SW is not a replacement for a scale increase. However, I
+    think it can be adopted much more easily, as it doesn't require the
+    massively pervasive consensus that a hardfork requires to perform
+    safely.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

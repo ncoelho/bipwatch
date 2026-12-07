@@ -1,0 +1,28 @@
+id: stance-jeff-garzik-093636c4
+bip: 141
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Jeff Garzik sees value in Segregated Witness, notably because it
+  fixes a major malleability vector. He argues it is not a short-term scaling
+  solution and should not replace a block size hard fork. He recommends pursuing
+  both in parallel and prefers deploying SegWit as a hard fork rather than a
+  soft fork.
+subject:
+  name: Jeff Garzik
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CADm_WcYWh5EnBCzQQVc04sf-0seh2zrmc+5dH8Z-Bo78jhPnfA@mail.gmail.com/
+  type: mailing-list
+  title: Segregated Witness in the context of Scaling Bitcoin
+  date: 2015-12-16
+  retrieved: 2026-12-07
+  quote: |-
+    It has useful attributes, notably addressing a major
+    malleability vector, but is not a short term scaling solution.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

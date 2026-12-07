@@ -1,0 +1,30 @@
+id: stance-gregory-maxwell-742eb982
+bip: 141
+kind: stance
+stance: nack
+scope: change
+statement: Gregory Maxwell opposes adding a SIGHASH_NOINPUT flag as a base
+  feature of segwit. He argues that segwit's scope must be kept to the minimum
+  needed for safe deployment, to avoid delays from scope creep, and that the
+  flag should instead come later as a new segwit script type.
+subject:
+  name: Gregory Maxwell
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAAS2fgTphe5T8EBtz0xKRpRuLaO0P=3WeW2d1WD6b4Ark79rMQ@mail.gmail.com/
+  type: mailing-list
+  title: SIGHASH_NOINPUT in Segregated Witness
+  date: 2016-02-26
+  retrieved: 2026-12-07
+  quote: |-
+    I think to be successful we must
+    be absolutely ruthless about changes that go in there beyond the
+    absolute minimum needed for the safe deployment of segwit... so I
+    think this should probably be constructed as a new segwit script type,
+    and not a base feature.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

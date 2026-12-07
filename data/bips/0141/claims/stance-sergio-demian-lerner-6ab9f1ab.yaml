@@ -1,0 +1,27 @@
+id: stance-sergio-demian-lerner-6ab9f1ab
+bip: 141
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Sergio Demian Lerner wants segwit activated. He wants to use its
+  non-malleability features and see the Lightning Network running, and he
+  proposes Segwit2Mb, which pairs segwit as it exists with a 2MB hard fork, as a
+  compromise to get it activated.
+subject:
+  name: Sergio Demian Lerner
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAKzdR-oN6tGvGSb04_awCf=Jsf3wgKJN5xUhCr8G2D2W9YgJww@mail.gmail.com/
+  type: mailing-list
+  title: Segwit2Mb - combined soft/hard fork - Request For Comments
+  date: 2017-03-31
+  retrieved: 2026-12-07
+  quote: |-
+    I personally want to see the Lightning Network in action this year, use the
+    non-malleability features in segwit
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

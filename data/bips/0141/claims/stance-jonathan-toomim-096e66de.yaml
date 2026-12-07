@@ -1,0 +1,32 @@
+id: stance-jonathan-toomim-096e66de
+bip: 141
+kind: stance
+stance: conditional
+condition: The combined size of block and witness data is capped at about 1.75
+  MB (nBlockMaxSize*7/4), so nodes need not handle 4 MB blocks in adversarial
+  cases.
+scope: proposal
+statement: Jonathan Toomim objects that segwit would deliver about 1.75 MB of
+  capacity normally while requiring hardware able to handle 4 MB under
+  adversarial conditions. He says capping the combined block and witness size at
+  1.75 MB would resolve that concern. He also urges that the change not be
+  rushed, so other software has time to adapt.
+subject:
+  name: Jonathan Toomim
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/05E42ED2-8F04-4018-B137-74D79BD46348@toom.im/
+  type: mailing-list
+  title: Segregated Witness features wish list
+  date: 2015-12-14
+  retrieved: 2026-12-07
+  quote: I don't like the idea that SegWit would give us 1.75 MB of capacity in
+    the typical case, but we have to have hardware capable of 4 MB in
+    adversarial conditions (i.e. intentional multisig). I think a limit to the
+    segwit size allays that concern.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

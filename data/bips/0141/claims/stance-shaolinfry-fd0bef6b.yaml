@@ -1,0 +1,25 @@
+id: stance-shaolinfry-fd0bef6b
+bip: 141
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: shaolinfry supports getting segwit activated quickly and offers a
+  miner-triggered BIP148 variant with a lower threshold to help. He criticises
+  the Barry Silbert agreement's alternative deployment, but not segwit itself.
+subject:
+  name: shaolinfry
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/2zSehquWdVTgHhfHfQpAHZTGAyzv-XFias7rRsns0j6TpJryz6Fyvst3N0v_2_Q3KsYiyRn9qd9Gb1QLUxh5F11RAlVmvezYN8d4m8q5F-A=@protonmail.ch/
+  type: mailing-list
+  title: Barry Silbert segwit agreement
+  date: 2017-05-22
+  retrieved: 2026-12-07
+  quote: The purpose of my email is to try and assist in the "immediate activation
+    of segwit" which only requires hashrate to participate
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

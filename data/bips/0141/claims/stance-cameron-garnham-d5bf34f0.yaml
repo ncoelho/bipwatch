@@ -1,0 +1,25 @@
+id: stance-cameron-garnham-d5bf34f0
+bip: 141
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Cameron Garnham strongly supports activating SegWit, calling it a
+  wonderful upgrade for Bitcoin and noting it also partially mitigates the
+  ASICBOOST vulnerability (CVE-2017-9230).
+subject:
+  name: Cameron Garnham
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/2E6BB6FA-65FF-497F-8AEA-4CC8655BAE69@gmail.com/
+  type: mailing-list
+  title: Emergency Deployment of SegWit as a partial mitigation of CVE-2017-9230
+  date: 2017-05-26
+  retrieved: 2026-12-07
+  quote: Before studding ASICBOOST I wanted to activate SegWit as it is a
+    wonderful upgrade for Bitcoin.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

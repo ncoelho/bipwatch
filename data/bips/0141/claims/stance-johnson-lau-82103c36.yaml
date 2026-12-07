@@ -1,0 +1,27 @@
+id: stance-johnson-lau-82103c36
+bip: 141
+kind: stance
+stance: approach-ack
+scope: proposal
+statement: Johnson Lau defends segwit's approach over BIP140. He argues that
+  BIP140, though perhaps easier to implement, carries significant and
+  unnecessary long-term UTXO overhead, and that segwit has further benefits
+  described in BIP141.
+subject:
+  name: Johnson Lau
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/24ADB268-7F46-4451-A53F-23D78CE66274@xbt.hk/
+  type: mailing-list
+  title: Why SegWit Anyway?
+  date: 2017-11-20
+  retrieved: 2026-12-07
+  quote: BIP140 might be easier to implement, but in longterm the UTXO overhead is
+    significant and unnecessary. There are also other benefits of segwit written
+    in BIP141.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

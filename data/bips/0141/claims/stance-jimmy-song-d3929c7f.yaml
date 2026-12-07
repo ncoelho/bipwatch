@@ -1,0 +1,27 @@
+id: stance-jimmy-song-d3929c7f
+bip: 141
+kind: stance
+stance: concept-ack
+scope: change
+statement: Jimmy Song argues for his proposed modification to Segwit that would
+  keep it compatible with ASICBoost. He says patent and legal concerns should
+  not drive Bitcoin policy, and that the change would make Segwit more likely to
+  be accepted and activated under BIP 141.
+subject:
+  name: Jimmy Song
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAJR7vkoq8Y_-fbdxN=--gF5wrGByr5oODc4FkTaCEvDSuP0whQ@mail.gmail.com/
+  type: mailing-list
+  title: A Small Modification to Segwit
+  date: 2017-04-08
+  retrieved: 2026-12-07
+  quote: |-
+    In the meantime, I believe such changes increase the odds of Segwit
+    actually being accepted and activated as per BIP-141.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

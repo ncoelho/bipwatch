@@ -1,0 +1,26 @@
+id: stance-codeshark-c9fb9cc6
+bip: 141
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/283
+  title: New witness program definition in BIP141, and related revision in 142 - 144
+statement: CodeShark approved the pull request revising BIP 141's witness
+  program definition (along with related BIP 143 changes).
+subject:
+  name: CodeShark
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/283#issuecomment-171603095
+  type: github
+  title: New witness program definition in BIP141, and related revision in 142 - 144
+  date: 2016-01-14
+  retrieved: 2026-12-07
+  quote: ACK on the 141 and 143 changes
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

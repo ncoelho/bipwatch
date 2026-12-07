@@ -1,0 +1,24 @@
+id: stance-adam-back-1bf8b401
+bip: 141
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Adam Back favors deploying segregated witness first as a soft fork,
+  considering it the safest and fastest path, and notes that it provides a
+  needed robust malleability fix for smart contracts and scaling features.
+subject:
+  name: Adam Back
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CALqxMTFY4oAAO4mXVJigEunjPw+q6y3x=zATLEw9ErDcS1RDuw@mail.gmail.com/
+  type: mailing-list
+  title: Segregated Witness features wish list
+  date: 2015-12-14
+  retrieved: 2026-12-07
+  quote: So I think personally soft-fork seg-witness first
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

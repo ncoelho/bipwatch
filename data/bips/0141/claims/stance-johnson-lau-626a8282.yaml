@@ -1,0 +1,28 @@
+id: stance-johnson-lau-626a8282
+bip: 141
+kind: stance
+stance: concept-ack
+scope: change
+statement: Johnson Lau supports extending BIP141's witness program definition
+  beyond 32 bytes so that more script versions become possible; he originally
+  proposed 33 bytes. He argues that a program longer than 40 bytes would not be
+  useful, since it costs more and takes more UTXO space.
+subject:
+  name: Johnson Lau
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/D192E876-1A4F-4B06-86F6-54F1BDEC857D@xbt.hk/
+  type: mailing-list
+  title: "BIP141 segwit consensus rule update: extension of witness program
+    definition"
+  date: 2016-06-08
+  retrieved: 2026-12-07
+  quote: This is exactly why I proposed to extend the definition. My initial
+    proposal was extending it to 33 bytes to effectively allow 16*256 new script
+    versions
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

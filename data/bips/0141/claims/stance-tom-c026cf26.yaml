@@ -1,0 +1,27 @@
+id: stance-tom-c026cf26
+bip: 141
+kind: stance
+stance: nack
+scope: proposal
+statement: Tom argues against Segregated Witness, saying its soft-fork design
+  adds technical debt and carries more risk. He proposes his hard-fork Flexible
+  Transactions format instead.
+subject:
+  name: Tom
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/1543956.nUE2O3xsdf@garp/
+  type: mailing-list
+  title: Introducing Flexible Transactions.
+  date: 2016-08-01
+  retrieved: 2026-12-07
+  quote: |-
+    The problem, then, is that SegWit introduces more technical debt, a term
+    software developers use to say the system-design isn't done and needs
+    significant more work.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

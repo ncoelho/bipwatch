@@ -1,0 +1,29 @@
+id: stance-pieter-wuille-32b41a87
+bip: 141
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/303
+  title: "BIP141: Add 520 bytes witness stack limit"
+statement: Pieter Wuille supports the change adding a 520-byte limit on witness
+  stack items to BIP 141, arguing it limits DoS potential from arbitrary-size
+  data in consensus code while removing no former functionality.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/303#issuecomment-174808832
+  type: github
+  title: "BIP141: Add 520 bytes witness stack limit"
+  date: 2016-01-26
+  retrieved: 2026-12-07
+  quote: |-
+    Why a limit? Because DoS potential. I don't like things that allow
+    arbitrary size data in consensus code.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

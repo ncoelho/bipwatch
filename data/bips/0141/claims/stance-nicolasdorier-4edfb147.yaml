@@ -1,0 +1,28 @@
+id: stance-nicolasdorier-4edfb147
+bip: 141
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/283
+  title: New witness program definition in BIP141, and related revision in 142 - 144
+statement: NicolasDorier approved the pull request revising the witness program
+  definition in BIP 141 (with related revisions to BIPs 142-144), suggesting
+  that a future segwit version could bring a new address scheme that is
+  generally secure for scripts.
+subject:
+  name: NicolasDorier
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/283#issuecomment-172540510
+  type: github
+  title: New witness program definition in BIP141, and related revision in 142 - 144
+  date: 2016-01-18
+  retrieved: 2026-12-07
+  quote: I see, ACK.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

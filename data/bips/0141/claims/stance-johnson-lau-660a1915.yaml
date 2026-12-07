@@ -1,0 +1,29 @@
+id: stance-johnson-lau-660a1915
+bip: 141
+kind: stance
+stance: approach-ack
+scope: proposal
+statement: Johnson Lau defends segwit's linear block weight formula (3*base size
+  + total size). He says it avoids adding non-linearity to fee estimation and
+  gives an incentive to limit UTXO growth. He calls the criticism that it makes
+  a simple 2MB hardfork more dangerous a straw man argument.
+subject:
+  name: Johnson Lau
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/7FA94C9F-970F-4526-AD83-C04078FEDA60@xbt.hk/
+  type: mailing-list
+  title: Consensus critical limits in Bitcoin protocol and proposed block
+    resources limit accounting
+  date: 2017-01-27
+  retrieved: 2026-12-07
+  quote: "In order to not introduce further non-linearity with segwit, after
+    examining different alternatives, we decided that the block weight limit
+    should be a simple linear function:  3*base size + total size, which allows
+    bigger block size and provides incentives to limit UTXO growth."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

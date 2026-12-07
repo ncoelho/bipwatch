@@ -1,0 +1,30 @@
+id: stance-martijn-meijering-d0380e95
+bip: 141
+kind: stance
+stance: conditional
+condition: Segregated Witness is modified to be aware of a planned 2-4-8-style
+  hard fork, and the witness section is limited to 1MB for the first two years
+  after deployment.
+scope: proposal
+statement: Martijn Meijering proposes deploying the Segregated Witness soft fork
+  as part of a compromise scaling package, but modified to account for an
+  upcoming block size hard fork. He also wants the witness section capped at 1MB
+  for two years to address miner concerns.
+subject:
+  name: Martijn Meijering
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAODYVYeYWqJi1r94j8wUbnH9=fccsktp3N6i1+gO_kfCp3=aOQ@mail.gmail.com/
+  type: mailing-list
+  title: "Block size: It's economics & user preparation & moral hazard"
+  date: 2015-12-17
+  retrieved: 2026-12-07
+  quote: |-
+    Deployed as already suggested by the developers, but modified to be aware
+    of the upcoming hard fork.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

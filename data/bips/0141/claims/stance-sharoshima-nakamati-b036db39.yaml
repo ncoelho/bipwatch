@@ -1,0 +1,27 @@
+id: stance-sharoshima-nakamati-b036db39
+bip: 141
+kind: stance
+stance: concept-ack
+scope: change
+statement: SHAroshima Nakamati proposes changing BIP 141's block weight function
+  so that it switches to counting only total size after a set HardForkTime. In
+  their view, this would allow more than 1MB of pure transaction data and
+  increase support for activating SegWit.
+subject:
+  name: SHAroshima Nakamati
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/-2vC5p3x3tB2BI3WGr_3ic_qfDygnVbDszHYrGDRz-1MFAlwfPe0cHUYAj9DQS1RVoVVNjYMfi2dUECFPzmjDjyXWlYoRC31nkiM2kxZBbI=@protonmail.com/
+  type: mailing-list
+  title: Proposing the SiTAH-fork, a mechanism for compromise.
+  date: 2017-03-31
+  retrieved: 2026-12-07
+  quote: I pose that implementing this would greatly improve support for the
+    introduction of SegWit as it provides a pledge to increase space for pure TX
+    data, which is something many are asking for.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

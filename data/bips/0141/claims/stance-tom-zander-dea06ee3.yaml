@@ -1,0 +1,28 @@
+id: stance-tom-zander-dea06ee3
+bip: 141
+kind: stance
+stance: nack
+scope: proposal
+statement: Tom Zander considers SegWit a very dangerous change because of how
+  much code and how many core Bitcoin concepts it changes, and says nobody can
+  yet know how those changes will interact. He also warns that users could lose
+  funds if a major flaw forces a rollback.
+subject:
+  name: Tom Zander
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/2381760.VTJ5BOIlGi@strawberry/
+  type: mailing-list
+  title: Start time for BIP141 (segwit)
+  date: 2016-10-17
+  retrieved: 2026-12-07
+  quote: |-
+    The amount of code and the amount of changes in SegWit makes this a very 
+    dangerous change in (of?) Bitcoin. I counted 10 core concepts in Bitcoin 
+    being changed with it.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

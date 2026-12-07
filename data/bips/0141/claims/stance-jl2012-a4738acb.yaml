@@ -1,0 +1,25 @@
+id: stance-jl2012-a4738acb
+bip: 141
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: jl2012 includes releasing the segwit soft fork in both of his
+  proposed roadmaps. He doubts its complexity allows it to be ready within 6
+  months, so his primary plan puts a simple 2MB hard fork (BIP102) first and
+  releases segwit by the end of 2016.
+subject:
+  name: jl2012
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/9869fe48a4fc53fc355a35cead73fca2@xbt.hk/
+  type: mailing-list
+  title: Segregated Witness in the context of Scaling Bitcoin
+  date: 2015-12-17
+  retrieved: 2026-12-07
+  quote: "Before 31 Dec 2016: release SWSF"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

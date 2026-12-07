@@ -1,0 +1,27 @@
+id: stance-gregory-maxwell-22ced39a
+bip: 141
+kind: stance
+stance: approach-ack
+scope: proposal
+statement: Gregory Maxwell backs Segregated Witness's witness-program
+  versioning, which makes future script upgrades as easy after SW as alongside
+  it. He argues that script enhancements should be kept out of SW so they do not
+  delay deployment or add complexity.
+subject:
+  name: Gregory Maxwell
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAAS2fgR0X1+-0UTxFWeRba84q3nz1aNHgP4jyw1Gxm+QxH3igg@mail.gmail.com/
+  type: mailing-list
+  title: Segregated Witness features wish list
+  date: 2015-12-10
+  retrieved: 2026-12-07
+  quote: I think we should consider any script enhancements completely off the
+    table for SW; otherwise the binding will delay deployment and increase
+    complexity.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

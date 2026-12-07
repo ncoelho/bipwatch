@@ -1,0 +1,29 @@
+id: stance-pieter-wuille-dc71c91b
+bip: 141
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Pieter Wuille supports Segregated Witness as a soft-fork first step
+  on scaling, arguing it shows progress, buys time, solves several other issues
+  at once, and does not need the near-universal agreement a hard fork requires.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAPg+sBi=Mw7UnxG1-0-0ZTRqxrS5+28VmowyYrGP2MAvYiu_pA@mail.gmail.com/
+  type: mailing-list
+  title: "Block size: It's economics & user preparation & moral hazard"
+  date: 2015-12-16
+  retrieved: 2026-12-07
+  quote: |-
+    I've proposed, and am
+    working hard, on an approach that includes Segregated Witness as a
+    first step. It shows the ecosystem that something is being done, it
+    kicks the can down the road, it solves/issues half a dozen other
+    issues at the same time
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: stance-matt-corallo-97973690
+bip: 141
+kind: stance
+stance: ack
+scope: change
+statement: Matt Corallo supports the proposed deployment start time for segwit's
+  BIP 9 activation. He says it is reasonable because it largely follows BIP 9's
+  proposed defaults.
+subject:
+  name: Matt Corallo
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/3F963D18-00A8-4425-8479-43034811664C@mattcorallo.com/
+  type: mailing-list
+  title: Start time for BIP141 (segwit)
+  date: 2016-10-16
+  retrieved: 2026-12-07
+  quote: This start time seems reasonable to me. It is mostly in line with BIP 9's
+    proposed defaults, which seems like an appropriate choice.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

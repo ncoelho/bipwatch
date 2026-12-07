@@ -1,0 +1,26 @@
+id: stance-matt-bell-6ec66d7f
+bip: 141
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Matt Bell wants Segwit activated sooner and proposes a trustless
+  bounty scheme that would pay miners only if it activates. He expects
+  activation to likely raise Bitcoin's price.
+subject:
+  name: Matt Bell
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CACV3+OU3wT6ZZ+ffUOEXpnmu9p0kf42fEBv3fPxnGPJ88BVwAg@mail.gmail.com/
+  type: mailing-list
+  title: Trustless Segwit activation bounty protocol (aka. bribing the miners)
+  date: 2017-04-27
+  retrieved: 2026-12-07
+  quote: |-
+    I've been thinking of an alternative to possibly get Segwit activated
+    sooner: bribing the miners.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

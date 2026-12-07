@@ -1,0 +1,26 @@
+id: stance-sergio-demian-lerner-71e46ad5
+bip: 141
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Sergio Demian Lerner wants segwit activated soon. He argues that
+  rejecting his Segwit2Mb compromise risks losing a unique opportunity to
+  activate it, and that waiting years would be too late.
+subject:
+  name: Sergio Demian Lerner
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAKzdR-o5eV-5+c+-n9xbGZgaotNuvc27ZtZfnuswG5Te1W3gdA@mail.gmail.com/
+  type: mailing-list
+  title: Segwit2Mb - combined soft/hard fork - Request For Comments
+  date: 2017-04-01
+  retrieved: 2026-12-07
+  quote: |-
+    Also you're risking the unique opportunity to see segwit activated for
+    what?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

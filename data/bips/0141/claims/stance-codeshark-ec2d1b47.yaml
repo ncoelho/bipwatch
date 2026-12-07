@@ -1,0 +1,26 @@
+id: stance-codeshark-ec2d1b47
+bip: 141
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/277
+  title: "BIP141: New commitment structure, sigop limits, etc"
+statement: CodeShark approved a pull request amending BIP 141 to introduce a new
+  witness commitment structure and sigop limits, among other changes.
+subject:
+  name: CodeShark
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/277#issuecomment-170625673
+  type: github
+  title: "BIP141: New commitment structure, sigop limits, etc"
+  date: 2016-01-11
+  retrieved: 2026-12-07
+  quote: ACK
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

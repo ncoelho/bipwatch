@@ -1,0 +1,25 @@
+id: stance-eric-lombrozo-82fa29a7
+bip: 141
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Eric Lombrozo defends Segregated Witness as a genuine scaling
+  solution, though he notes most of its important benefits are long term. He
+  argues that fee concerns are an economic issue separate from scaling.
+subject:
+  name: Eric Lombrozo
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/FC95D096-74AE-4B1C-B11B-1CB718538E7D@gmail.com/
+  type: mailing-list
+  title: Segregated Witness in the context of Scaling Bitcoin
+  date: 2015-12-17
+  retrieved: 2026-12-07
+  quote: At least SW *is* a scaling solution (albeit most of the important
+    benefits are long term).
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

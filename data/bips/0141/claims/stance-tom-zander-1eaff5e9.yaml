@@ -1,0 +1,26 @@
+id: stance-tom-zander-1eaff5e9
+bip: 141
+kind: stance
+stance: nack
+scope: proposal
+statement: Tom Zander regards SegWit as less safe than his own alternative,
+  Flexible Transactions, and suggests it may never be activated. He also argues
+  that wallets need at least two months after lock-in to upgrade safely.
+subject:
+  name: Tom Zander
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/2034434.4WpKWoeOrB@strawberry/
+  type: mailing-list
+  title: Start time for BIP141 (segwit)
+  date: 2016-10-16
+  retrieved: 2026-12-07
+  quote: |-
+    The fact that we have a much safer alternative 
+    in the form of Flexible Transactions may mean it will not get activated.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

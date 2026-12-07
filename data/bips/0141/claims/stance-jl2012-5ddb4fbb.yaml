@@ -1,0 +1,26 @@
+id: stance-jl2012-5ddb4fbb
+bip: 141
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: "jl2012 says segregated witness must be done, but argues it cannot
+  replace a short-term block size hardfork: users must upgrade before it adds
+  capacity, its space savings mostly help multisig, and it may take six months
+  or more to be ready."
+subject:
+  name: jl2012
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/9a02d94fbc78afaa3e9668e0294eef64@xbt.hk/
+  type: mailing-list
+  title: "Block size: It's economics & user preparation & moral hazard"
+  date: 2015-12-16
+  retrieved: 2026-12-07
+  quote: "Segregated witness must be done. However, it can't replace a short-term
+    block size hardfork for the following reasons:"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

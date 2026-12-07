@@ -1,0 +1,27 @@
+id: stance-johnson-lau-6ece12e9
+bip: 141
+kind: stance
+stance: ack
+scope: change
+statement: Johnson Lau announced and defended the BIP141 change that extends the
+  witness program definition from 2–32 to 2–40 byte data pushes. He argues the
+  old limit was too restrictive for future witness softforks, and that 8 extra
+  bytes give enough version space for any foreseeable use.
+subject:
+  name: Johnson Lau
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/A7E9BC23-6860-4B31-9D4E-11F771A5E581@xbt.hk/
+  type: mailing-list
+  title: "BIP141 segwit consensus rule update: extension of witness program
+    definition"
+  date: 2016-06-08
+  retrieved: 2026-12-07
+  quote: By extending the maximum length by 8 bytes, it allows up to 16 * 2 ^ 64
+    versions for future upgrades, which is enough for any foreseeable use.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,28 @@
+id: stance-luke-dashjr-11707019
+bip: 141
+kind: stance
+stance: concept-ack
+scope: change
+statement: Luke Dashjr argues that BIP141's witness program size limit should be
+  raised to 75 bytes. He says a stricter definition limits the room for future
+  softfork upgrades, and he accepts that going further would need more
+  development and testing.
+subject:
+  name: Luke Dashjr
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/201606081645.12598.luke@dashjr.org/
+  type: mailing-list
+  title: "BIP141 segwit consensus rule update: extension of witness program
+    definition"
+  date: 2016-06-08
+  retrieved: 2026-12-07
+  quote: |-
+    which is why I am only 
+    asking the limit raised to 75 bytes.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

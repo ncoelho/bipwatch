@@ -1,0 +1,27 @@
+id: stance-peter-todd-96cdbefb
+bip: 141
+kind: stance
+stance: concept-ack
+scope: change
+statement: Peter Todd proposes amending BIP 141's extensible commitment
+  structure. The coinbase witness would be allowed to carry arbitrary hashed and
+  committed extension data instead of exactly one 32-byte nonce. He argues the
+  current rule means every future soft-fork that adds block data will again
+  split the P2P relay network.
+subject:
+  name: Peter Todd
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20160128185124.GA5140@savin.petertodd.org/
+  type: mailing-list
+  title: Segwit Upgrade Procedures & Block Extension Data
+  date: 2016-01-28
+  retrieved: 2026-12-07
+  quote: Unfortunately, this means that the next soft-fork upgrade to add
+    additional data will have the above relaying problem all over again!
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

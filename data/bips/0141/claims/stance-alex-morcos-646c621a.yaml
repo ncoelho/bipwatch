@@ -1,0 +1,27 @@
+id: stance-alex-morcos-646c621a
+bip: 141
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Alex Morcos calls segregated witness a fundamental improvement to
+  cryptocurrency technology. He laments that such improvements are being
+  overshadowed by the block size debate.
+subject:
+  name: Alex Morcos
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAPWm=eV2VB+0X8RJ-ti7B4FX3=d_VL7ye+PxLisMez2UTRzc7A@mail.gmail.com/
+  type: mailing-list
+  title: Fees and the block-finding process
+  date: 2015-08-10
+  retrieved: 2026-12-07
+  quote: |-
+    fundamental improvements
+    to the science of cryptocurrencies (things like segregated witness and
+    confidential transactions)
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
