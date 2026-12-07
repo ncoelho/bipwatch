@@ -1,15 +1,77 @@
 # Open work items that ask for the same thing, grouped by `npm run topics`;
 # pending review. Items not listed here stand alone.
 bip: 360
-grouped: 2026-11-30
+grouped: 2026-12-07
 provenance:
   extracted_by: model:claude-opus-5-5
-  extracted: 2026-11-30
+  extracted: 2026-12-07
   reviewed_by: null
 topics:
-  - id: reduce-or-justify-p2mr-s-higher-spending-cost-versus-p2tr-ke
-    title: Reduce or justify P2MR's higher spending cost versus P2TR key-path spends, which may
-      discourage adoption
+  - id: reconsider-making-depth-zero-p2mr-script-trees-anyone-can-sp
+    title: Reconsider making depth-zero P2MR script trees anyone-can-spend by consensus
+    items:
+      - objection-dagztagz-6d71b628
+      - objection-dagztagz-ac4aa6ef
+      - objection-jeremyrubin-0610f9f4
+      - objection-jeremyrubin-9c632d53
+      - objection-jeremyrubin-aca283a1
+  - id: update-reference-implementations-and-test-vectors-for-the-de
+    title: Update reference implementations and test vectors for the depth-zero anyone-can-spend rule
+    items:
+      - task-conduition-c3838657
+      - task-hunter-beast-5ee8fe08
+  - id: add-an-explicit-fail-rule-in-script-validation-when-the-cont
+    title: Add an explicit fail rule in Script Validation when the control byte's low bit is not 1
+    items:
+      - objection-jonatack-c16a2062
+      - open-question-jeanpablojp-68d04f67
+      - open-question-jeanpablojp-8c89bc5d
+      - task-jeanpablojp-c1696102
+      - task-mossein-1a5e4c69
+  - id: normalize-the-test-vector-schema-field-name-and-empty-tree-e
+    title: Normalize the test vector schema field name and empty-tree encoding
+    items:
+      - task-jeanpablojp-240a028e
+      - task-jonatack-9fe29e52
+  - id: make-p2mr-py-run-the-p2mr-spending-json-spend-path-vectors
+    title: Make p2mr.py run the p2mr_spending.json spend-path vectors
+    items:
+      - task-jeanpablojp-324dd1ff
+      - task-jonatack-a5497e6a
+  - id: replace-assert-statements-in-the-p2mr-py-test-runner-with-ex
+    title: Replace assert statements in the p2mr.py test runner with explicit checks so it works under
+      python -O
+    items:
+      - task-devdavidejesus-27675c16
+      - task-jonatack-a58de4eb
+  - id: add-an-invalid-spend-path-test-vector-for-sighash-single-wit
+    title: Add an invalid spend-path test vector for SIGHASH_SINGLE without a matching output
+    items:
+      - task-jeanpablojp-5f9f35dc
+      - task-jeanpablojp-71104c53
+  - id: add-spend-path-consensus-test-vectors-with-valid-and-invalid
+    title: Add spend-path consensus test vectors with valid and invalid cases
+    items:
+      - task-jeanpablojp-9b65c2e6
+      - task-jeanpablojp-9e686122
+  - id: review-and-merge-the-proposed-spend-path-test-vectors-in-bit
+    title: Review and merge the proposed spend-path test vectors in bitcoin/bips#2232
+    items:
+      - task-jeanpablojp-3676c0a9
+      - task-jeanpablojp-70388110
+  - id: fix-the-different-leaf-versions-test-vector-so-the-control-b
+    title: Fix the different-leaf-versions test vector so the control byte encodes leaf version 250
+    items:
+      - task-jasonandjay-475195be
+      - task-murch-161378ac
+      - task-murch-dd6892b2
+  - id: resolve-the-segwit-version-2-collision-between-bip-360-and-b
+    title: Resolve the SegWit version 2 collision between BIP 360 and BIP 460
+    items:
+      - open-question-fjahr-8a092902
+      - task-jonatack-c4a8d494
+  - id: address-the-objection-that-p2mr-s-higher-spending-cost-than
+    title: Address the objection that P2MR's higher spending cost than P2TR discourages adoption
     items:
       - objection-antoine-poinsot-ccb1adde
       - objection-antoine-poinsot-f58252b1
@@ -19,109 +81,71 @@ topics:
       - objection-pieter-wuille-5729a2ac
       - objection-pieter-wuille-b7a440fe
       - objection-sjors-provoost-f6200986
-      - objection-pieter-wuille-7222cb10
-  - id: address-the-objection-that-address-reuse-leaves-p2mr-s-long
-    title: Address the objection that address reuse leaves P2MR's long-exposure protection ineffective
-      for most wallets
+  - id: address-the-objection-that-address-reuse-nullifies-p2mr-s-lo
+    title: Address the objection that address reuse nullifies P2MR's long-exposure protection
     items:
       - objection-matt-corallo-08a21095
+      - objection-matt-corallo-314e8e42
       - objection-matt-corallo-4706c1a7
       - objection-matt-corallo-49c59868
       - objection-matt-corallo-71b62bfe
       - objection-matt-corallo-af3fe266
-      - objection-matt-corallo-314e8e42
-  - id: justify-choosing-p2mr-over-a-p2trv2-style-taproot-version-th
-    title: Justify choosing P2MR over a P2TRv2-style taproot version that signals consent to future
-      key-path disabling
-    items:
-      - objection-matt-corallo-f87c0c28
-      - objection-matt-corallo-8710e321
       - objection-matt-corallo-f44f0dab
-      - open-question-matt-corallo-ea23f0fd
-      - objection-jonas-nick-f216164f
-  - id: qualify-p2mr-s-quantum-safety-claim-which-only-holds-if-user
-    title: Qualify P2MR's quantum-safety claim, which only holds if users never share public keys or xpubs
+  - id: address-the-objection-that-p2mr-protects-only-users-who-neve
+    title: Address the objection that P2MR protects only users who never share public keys, giving a
+      false sense of security
     items:
       - objection-pieter-wuille-21ed62e0
       - objection-pieter-wuille-a0bdb257
       - objection-pieter-wuille-ccbf137b
-  - id: decide-whether-p2mr-relies-on-an-expected-later-soft-fork-di
-    title: Decide whether P2MR relies on an expected later soft fork disabling its EC paths, without
-      which key-sharing workflows are unsafe
+  - id: decide-whether-p2mr-must-come-with-an-expected-ec-disabling
+    title: Decide whether P2MR must come with an expected EC-disabling soft fork to be useful for
+      key-sharing workflows
     items:
       - objection-pieter-wuille-669b59ca
       - objection-pieter-wuille-88bbb204
       - objection-pieter-wuille-f672ec12
       - objection-boris-nagaev-bde6ac59
       - open-question-pieter-wuille-8e122a41
-  - id: address-the-loss-of-taproot-s-key-path-privacy-where-script
-    title: Address the loss of Taproot's key-path privacy, where script use is indistinguishable from
-      key spends
+  - id: address-the-loss-of-taproot-s-key-path-privacy-benefits-from
+    title: Address the loss of Taproot's key-path privacy benefits from removing the key path
     items:
       - objection-antoine-poinsot-bdd3845b
       - objection-antoine-poinsot-cd8e6458
       - objection-matt-corallo-d66e58da
-  - id: address-how-non-pq-use-of-p2mr-would-make-a-later-ec-disabli
-    title: Address how non-PQ use of P2MR would make a later EC-disabling soft fork confiscatory and
-      hard to justify
+  - id: address-the-concern-that-non-pq-use-of-p2mr-makes-a-later-ec
+    title: Address the concern that non-PQ use of P2MR makes a later EC-disabling soft fork hard to
+      justify
     items:
       - objection-antoine-poinsot-7419b581
       - objection-antoine-poinsot-cff2eb05
-  - id: justify-deploying-p2mr-without-a-post-quantum-signature-sche
-    title: Justify deploying P2MR without a post-quantum signature scheme, or activate them together
+  - id: justify-deploying-p2mr-without-post-quantum-signatures
+    title: Justify deploying P2MR without post-quantum signatures
     items:
       - objection-anthony-towns-5718b5db
+      - objection-antoine-poinsot-dcf2bdd6
       - objection-leishman-d29f3893
-      - task-conduition-929aa357
-      - objection-pieter-wuille-011b0be8
-  - id: resolve-the-segwit-version-2-collision-between-bip-360-and-b
-    title: Resolve the SegWit version 2 collision between BIP 360 and BIP 460 (CISA)
+  - id: justify-choosing-p2mr-over-a-p2trv2-alternative-that-keeps-t
+    title: Justify choosing P2MR over a P2TRv2 alternative that keeps the key path
     items:
-      - open-question-fjahr-8a092902
-      - task-jonatack-c4a8d494
-  - id: add-an-explicit-fail-clause-for-a-control-byte-whose-low-bit
-    title: Add an explicit fail clause for a control byte whose low bit is not 1, or reword the footnote
+      - objection-matt-corallo-8710e321
+      - objection-matt-corallo-f87c0c28
+      - objection-jonas-nick-f216164f
+      - open-question-matt-corallo-ea23f0fd
+  - id: address-the-objection-that-p2mr-is-unlikely-to-become-the-de
+    title: Address the objection that P2MR is unlikely to become the default output type in mainstream
+      wallets
     items:
-      - open-question-jeanpablojp-68d04f67
-      - open-question-jeanpablojp-8c89bc5d
-      - task-jeanpablojp-c1696102
-  - id: update-reference-implementations-and-test-vectors-to-treat-d
-    title: Update reference implementations and test vectors to treat depth-zero script trees as
-      anyone-can-spend
-    items:
-      - task-conduition-c3838657
-      - task-hunter-beast-5ee8fe08
-  - id: fix-the-test-vector-control-block-byte-to-encode-the-declare
-    title: Fix the test vector control block byte to encode the declared non-default leaf version
-    items:
-      - task-jasonandjay-475195be
-      - task-murch-dd6892b2
-  - id: add-and-review-p2mr-spend-path-test-vectors-with-valid-and-i
-    title: Add and review P2MR spend-path test vectors with valid and invalid cases
-    items:
-      - task-jeanpablojp-3676c0a9
-      - task-jeanpablojp-70388110
-      - task-jeanpablojp-9b65c2e6
-      - task-jeanpablojp-9e686122
+      - objection-matt-corallo-304246f3
+      - objection-matt-corallo-418bc51a
   - id: decide-whether-to-pair-p2mr-with-a-new-witness-style-so-ecc
-    title: Decide whether to pair P2MR with a new witness style so ECC spends cost like P2TR key-path
+    title: Decide whether to pair P2MR with a new witness style so ECC spends cost like P2TR key path
       spends
     items:
       - open-question-pieter-wuille-afeb94d6
       - task-pieter-wuille-57efb2a0
-  - id: add-ec-public-key-recovery-for-p2mr-leaf-spends-to-bip-360-b
-    title: Add EC public key recovery for P2MR leaf spends to BIP 360 before activation
-    items:
-      - open-question-starius-41679ffb
-      - task-conduition-e75c0564
-  - id: extend-the-rule-against-duplicating-large-stack-elements-to
-    title: Extend the rule against duplicating large stack elements to every opcode that copies stack
-      items
-    items:
-      - objection-conduition-4c7ecc8f
-      - task-conduition-3f17d599
-  - id: work-out-xpub-style-public-child-key-derivation-for-post-qua
-    title: Work out xpub-style public child key derivation for post-quantum keys to support watch-only
+  - id: work-out-xpub-style-public-key-derivation-for-post-quantum-s
+    title: Work out xpub-style public key derivation for post-quantum signature keys for watch-only
       wallets
     items:
       - objection-mraksoll4-67e8c452
@@ -131,14 +155,18 @@ topics:
       - open-question-hunter-beast-6b8abc64
       - open-question-mraksoll4-e1ca1795
       - task-mraksoll4-bc18d0ed
-  - id: decide-whether-post-quantum-signatures-for-p2mr-must-support
-    title: Decide whether post-quantum signatures for P2MR must support cross-input signature aggregation
+  - id: extend-the-large-element-duplication-rule-to-every-stack-cop
+    title: Extend the large-element duplication rule to every stack-copying opcode, not just OP_DUP
+    items:
+      - objection-conduition-4c7ecc8f
+      - task-conduition-3f17d599
+  - id: decide-whether-post-quantum-signatures-in-p2mr-should-suppor
+    title: Decide whether post-quantum signatures in P2MR should support cross-input aggregation
     items:
       - open-question-ethan-heilman-076ef311
       - open-question-moonsettler-2f969e3e
-      - open-question-hunter-beast-0075f86a
   - id: write-the-companion-bip-specifying-ml-dsa-and-slh-dsa-signat
-    title: Write the companion BIP specifying ML-DSA and SLH-DSA signature opcodes for P2MR leaf scripts
+    title: Write the companion BIP specifying ML-DSA and SLH-DSA signature opcodes for P2MR leaves
     items:
       - task-conduition-01b1c9d4
       - task-conduition-08b400e8
@@ -146,35 +174,35 @@ topics:
       - task-ethan-heilman-6ca96c39
       - task-ethan-heilman-844ef057
       - task-ethan-heilman-e1f2a441
-  - id: specify-a-hash-based-slh-dsa-checksig-opcode-for-tapscript-a
-    title: Specify a hash-based (SLH-DSA) CHECKSIG opcode for tapscript as P2MR's quantum-safe spend path
+  - id: specify-a-hash-based-slh-dsa-checksig-opcode-for-p2mr-leaf-s
+    title: Specify a hash-based (SLH-DSA) CHECKSIG opcode for P2MR leaf scripts
     items:
       - task-conduition-7d7cd291
       - task-matt-corallo-fa94777b
       - task-ethan-heilman-7cd0d05c
       - task-ethan-heilman-a334d21b
-  - id: define-signature-opcodes-that-pick-the-algorithm-from-a-publ
-    title: Define signature opcodes that pick the algorithm from a public-key version byte and succeed
-      for unknown versions
+  - id: define-signature-opcodes-that-select-the-algorithm-from-a-ve
+    title: Define signature opcodes that select the algorithm from a versioned public key and succeed on
+      unknown versions
     items:
       - task-conduition-e4bc2113
       - task-conduition-ecf75c43
-  - id: choose-reduced-signature-count-slh-dsa-parameter-sets-to-get
-    title: Choose reduced-signature-count SLH-DSA parameter sets to get smaller hash-based signatures
+  - id: choose-reduced-signature-count-slh-dsa-parameter-sets-for-sm
+    title: Choose reduced-signature-count SLH-DSA parameter sets for smaller signatures
     items:
-      - open-question-bas-westerbaan-23f2b386
-      - open-question-ethan-heilman-de71cda3
       - task-conduition-7f362960
       - task-conduition-e46e9bec
-  - id: define-a-new-hd-wallet-standard-replacing-bip32-xpubs-for-de
-    title: Define a new HD wallet standard replacing BIP32 xpubs for deriving post-quantum keys in P2MR
+      - open-question-bas-westerbaan-23f2b386
+      - open-question-ethan-heilman-de71cda3
+  - id: create-a-new-wallet-standard-replacing-bip32-for-deriving-po
+    title: Create a new wallet standard replacing BIP32 for deriving post-quantum keys in P2MR outputs
     items:
-      - task-conduition-0f8e4c57
-      - task-conduition-13de004d
       - task-ethan-heilman-7ff3252c
       - task-ethan-heilman-fa7eeca5
+      - task-conduition-13de004d
+      - task-conduition-0f8e4c57
   - id: find-a-way-to-derive-child-post-quantum-public-keys-from-a-m
-    title: Find a way to derive child post-quantum public keys from a master public key for HD wallets
+    title: Find a way to derive child post-quantum public keys from a master public key
     items:
       - open-question-conduition-53e4e228
       - open-question-mraksoll4-cb500368
@@ -183,15 +211,14 @@ topics:
     items:
       - task-ethan-heilman-39f401d6
       - task-ethan-heilman-ad7967f3
-      - task-ethan-heilman-0c7f46f4
-  - id: implement-wallet-code-that-generates-slh-dsa-keys-and-builds
-    title: Implement wallet code that generates SLH-DSA keys and builds a P2MR tree with one leaf per
-      algorithm
+  - id: implement-wallet-code-generating-slh-dsa-keys-and-a-p2mr-tre
+    title: Implement wallet code generating SLH-DSA keys and a P2MR tree with one leaf per algorithm
     items:
       - task-ethan-heilman-770b91e4
       - task-ethan-heilman-ca23666e
   - id: address-the-loss-of-batch-validation-and-black-box-signature
-    title: Address the loss of batch validation and black-box signature use in EC-leaf public key recovery
+    title: Address the loss of batch validation and black-box signature use from EC-leaf public key
+      recovery
     items:
       - objection-pieter-wuille-3071acfb
       - objection-pieter-wuille-4a698055
@@ -201,25 +228,19 @@ topics:
     items:
       - open-question-pieter-wuille-b5ae2d7c
       - task-boris-nagaev-7aaf4fd2
-  - id: develop-a-formal-security-model-and-proof-for-the-recoverabl
-    title: Develop a formal security model and proof for the recoverable EC-leaf signature scheme
-    items:
-      - task-conduition-45f9e8ad
-      - task-conduition-ef45ffa6
-  - id: add-an-outer-backup-header-with-version-and-kdf-parameters-a
-    title: Add an outer backup header with version and KDF parameters authenticated as AEAD associated
-      data
+  - id: define-an-authenticated-outer-header-with-version-and-kdf-pa
+    title: Define an authenticated outer header with version and KDF parameters for the encrypted backup
+      format
     items:
       - objection-anzus-gemwallet-880b2713
       - task-coldtest-berlin-9210ac25
-  - id: specify-that-backup-decryption-failure-is-reported-as-authen
-    title: Specify that backup decryption failure is reported as "authentication failed"
+  - id: report-backup-decryption-failures-as-authentication-failed-r
+    title: Report backup decryption failures as authentication failed rather than wrong password
     items:
       - task-anzus-gemwallet-f8f20426
       - task-coldtest-berlin-79a379b2
-      - task-anzus-gemwallet-12137022
-  - id: add-test-vectors-for-corrupted-encrypted-single-address-pq-b
-    title: Add test vectors for corrupted encrypted single-address PQ backups
+  - id: add-test-vectors-for-corrupted-encrypted-p2mr-backups
+    title: Add test vectors for corrupted encrypted P2MR backups
     items:
       - task-anzus-gemwallet-1fe6f824
       - task-coldtest-berlin-025e3c70
