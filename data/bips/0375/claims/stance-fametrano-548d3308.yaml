@@ -1,0 +1,29 @@
+id: stance-fametrano-548d3308
+bip: 375
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2321
+  title: "BIP375: require DLEQ proof for every per-input ECDH share"
+statement: fametrano supports the change requiring a DLEQ proof for every
+  per-input ECDH share in BIP 375. He confirmed that master accepts the new test
+  vector while the change rejects it, calling the check correct and the hole
+  real, and asked only that the new vector's signed flag and partial signature
+  be fixed.
+subject:
+  name: fametrano
+  type: person
+applies_to_version: 0.1.3
+source:
+  url: https://github.com/bitcoin/bips/pull/2321#pullrequestreview-5402496059
+  type: github
+  title: "BIP375: require DLEQ proof for every per-input ECDH share"
+  date: 2026-10-03
+  retrieved: 2026-12-07
+  quote: The check is right and the hole is real
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

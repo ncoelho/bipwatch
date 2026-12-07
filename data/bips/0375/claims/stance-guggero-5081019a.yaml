@@ -1,0 +1,25 @@
+id: stance-guggero-5081019a
+bip: 375
+kind: stance
+stance: ack
+scope: proposal
+statement: Reviewing the pull request that introduces BIP 375, guggero said the
+  draft looks good apart from one open question about how the output keys are
+  calculated.
+subject:
+  name: guggero
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1687#pullrequestreview-2524956343
+  type: github
+  title: "BIP375: Sending Silent Payments in PSBTs"
+  date: 2024-12-29
+  retrieved: 2026-12-07
+  quote: One question about calculating the output keys, other than that this
+    looks good.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

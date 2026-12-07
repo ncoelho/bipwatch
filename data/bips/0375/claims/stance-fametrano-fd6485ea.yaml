@@ -1,0 +1,31 @@
+id: stance-fametrano-fd6485ea
+bip: 375
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2207
+  title: "BIP-375: correct labeled test vectors to include labeled-spend key in
+    PSBT_OUT_SP_V0_INFO"
+statement: "fametrano supports this PR, which corrects BIP 375's labeled test
+  vectors and orders k by spend key, then output index. He ran the new vectors
+  through btclib, found the ordering works and invalid vectors are still
+  refused, closed his competing PR #2256 and withdrew his objection."
+subject:
+  name: fametrano
+  type: person
+applies_to_version: 0.1.3
+source:
+  url: https://github.com/bitcoin/bips/pull/2207#issuecomment-6643979653
+  type: github
+  title: "BIP-375: correct labeled test vectors to include labeled-spend key in
+    PSBT_OUT_SP_V0_INFO"
+  date: 2026-11-04
+  retrieved: 2026-12-07
+  quote: "I'm closing #2256 in favour of this PR and withdraw my objection to its
+    ordering change."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

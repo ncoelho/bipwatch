@@ -1,0 +1,28 @@
+id: stance-fametrano-317b950b
+bip: 375
+kind: stance
+stance: concept-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2256
+  title: "bip-0375: assign k in output index order, fix labeled test vectors"
+statement: "fametrano considers the part of #2207 that puts the labeled spend
+  key in PSBT_OUT_SP_V0_INFO independent and still needed. They suggest reducing
+  #2207 to that part rather than closing it."
+subject:
+  name: fametrano
+  type: person
+applies_to_version: 0.1.1
+source:
+  url: https://github.com/bitcoin/bips/pull/2256#issuecomment-5572382055
+  type: github
+  title: "bip-0375: assign k in output index order, fix labeled test vectors"
+  date: 2026-09-07
+  retrieved: 2026-12-07
+  quote: its other half, the labeled spend key in `PSBT_OUT_SP_V0_INFO`, is
+    independent and still needed
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

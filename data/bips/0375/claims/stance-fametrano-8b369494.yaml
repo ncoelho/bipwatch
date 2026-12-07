@@ -1,0 +1,29 @@
+id: stance-fametrano-8b369494
+bip: 375
+kind: stance
+stance: conditional
+condition: "The partial signature on input 0 of the test vector's PSBT is
+  removed so it matches \"signed\": false."
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2321
+  title: "BIP375: require DLEQ proof for every per-input ECDH share"
+statement: fametrano would approve the change requiring a DLEQ proof for every
+  per-input ECDH share in BIP 375, once the test vector's PSBT no longer carries
+  a partial signature on input 0.
+subject:
+  name: fametrano
+  type: person
+applies_to_version: 0.1.3
+source:
+  url: https://github.com/bitcoin/bips/pull/2321#issuecomment-6067195893
+  type: github
+  title: "BIP375: require DLEQ proof for every per-input ECDH share"
+  date: 2026-10-08
+  retrieved: 2026-12-07
+  quote: ACK once the partial signature is removed.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

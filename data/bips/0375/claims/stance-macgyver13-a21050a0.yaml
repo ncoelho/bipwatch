@@ -1,0 +1,26 @@
+id: stance-macgyver13-a21050a0
+bip: 375
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2310
+  title: "BIP375: check SegWit versions in non-witness UTXOs"
+statement: macgyver13 approved the change to BIP 375 that adds checks of SegWit
+  versions for inputs given as non-witness UTXOs.
+subject:
+  name: macgyver13
+  type: person
+applies_to_version: 0.1.3
+source:
+  url: https://github.com/bitcoin/bips/pull/2310#pullrequestreview-5806588911
+  type: github
+  title: "BIP375: check SegWit versions in non-witness UTXOs"
+  date: 2026-11-06
+  retrieved: 2026-12-07
+  quote: ACK 242bfbe
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

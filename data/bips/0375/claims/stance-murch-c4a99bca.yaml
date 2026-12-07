@@ -1,0 +1,24 @@
+id: stance-murch-c4a99bca
+bip: 375
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: After a light review of the BIP 375 draft, Murch said the idea makes
+  sense and the content is coming along nicely. He mostly left questions and
+  suggested recording some answers as rationale footnotes.
+subject:
+  name: Murch
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1687#pullrequestreview-2430540807
+  type: github
+  title: "BIP375: Sending Silent Payments in PSBTs"
+  date: 2024-11-12
+  retrieved: 2026-12-07
+  quote: Your idea makes sense, the content is coming along nicely
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

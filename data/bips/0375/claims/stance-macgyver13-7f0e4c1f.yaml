@@ -1,0 +1,29 @@
+id: stance-macgyver13-7f0e4c1f
+bip: 375
+kind: stance
+stance: concept-ack
+scope: implementation
+change:
+  url: https://github.com/bitcoin/bips/pull/2318
+  title: "BIP375: validate scan-key keydata lengths"
+statement: macgyver13 supports adding a check of the 33-byte scan key keydata
+  length to the BIP 375 reference validator, because the field tables specify a
+  33-byte scan key for all four fields. They asked for the separate unit tests
+  to be dropped.
+subject:
+  name: macgyver13
+  type: person
+applies_to_version: 0.1.4
+source:
+  url: https://github.com/bitcoin/bips/pull/2318#issuecomment-6838514520
+  type: github
+  title: "BIP375: validate scan-key keydata lengths"
+  date: 2026-11-12
+  retrieved: 2026-12-07
+  quote: Checking the scan key keydata length alongside the existing value length
+    checks makes sense to me for the reference validator.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

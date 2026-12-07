@@ -1,0 +1,28 @@
+id: stance-fametrano-6bf15999
+bip: 375
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2310
+  title: "BIP375: check SegWit versions in non-witness UTXOs"
+statement: fametrano approved the BIP 375 pull request that adds checks of
+  SegWit versions in non-witness UTXOs. They noted that the new test vector's
+  previous txid now matches its UTXO, all 43 test vectors pass, and the vector
+  is still rejected for its segwit version.
+subject:
+  name: fametrano
+  type: person
+applies_to_version: 0.1.3
+source:
+  url: https://github.com/bitcoin/bips/pull/2310#issuecomment-5977644541
+  type: github
+  title: "BIP375: check SegWit versions in non-witness UTXOs"
+  date: 2026-10-04
+  retrieved: 2026-12-07
+  quote: ACK 242bfbe9cb2011733c16aea82de2227ba6fb2bc7
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
