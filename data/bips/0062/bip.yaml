@@ -1,0 +1,17 @@
+number: 62
+title: Dealing with malleability
+layer: Consensus (soft fork)
+type: Specification
+status: Closed
+status_since: 2015-11-17
+assigned: 2014-03-12
+license: BSD-2-Clause
+authors:
+  - Pieter Wuille
+spec:
+  repo: bitcoin/bips
+  path: bip-0062.mediawiki
+  revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

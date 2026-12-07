@@ -1,0 +1,25 @@
+number: 345
+title: OP_VAULT
+layer: Consensus (soft fork)
+type: Specification
+status: Closed
+status_since: 2025-05-08
+assigned: 2023-02-03
+license: BSD-3-Clause
+authors:
+  - James O'Beirne
+  - Greg Sanders
+discussion:
+  - date: 2023-01-09
+    url: https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2023-January/021318.html
+    title: OP_VAULT announcement
+  - date: 2023-03-01
+    url: https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2023-March/021510.html
+    title: BIP for OP_VAULT
+spec:
+  repo: bitcoin/bips
+  path: bip-0345.mediawiki
+  revision: 442e9628b3dcca1b65f0df8af2308f8260e00caa
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

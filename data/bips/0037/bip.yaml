@@ -1,0 +1,18 @@
+number: 37
+title: Connection Bloom filtering
+layer: Peer Services
+type: Specification
+status: Deployed
+status_since: 2016-02-12
+assigned: 2012-10-24
+license: PD
+authors:
+  - Mike Hearn
+  - Matt Corallo
+spec:
+  repo: bitcoin/bips
+  path: bip-0037.mediawiki
+  revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

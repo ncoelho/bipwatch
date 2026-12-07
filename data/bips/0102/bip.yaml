@@ -1,0 +1,16 @@
+number: 102
+title: Block size increase to 2MB
+layer: Consensus (hard fork)
+type: Specification
+status: Closed
+status_since: 2019-09-19
+assigned: 2015-06-23
+authors:
+  - Jeff Garzik
+spec:
+  repo: bitcoin/bips
+  path: bip-0102.mediawiki
+  revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

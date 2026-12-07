@@ -1,0 +1,22 @@
+number: 441
+title: Restoration of disabled script (Tapleaf 0xC2)
+layer: Consensus (soft fork)
+type: Specification
+status: Draft
+status_since: 2026-04-07
+version: 0.2.2
+assigned: 2026-03-25
+license: BSD-3-Clause
+authors:
+  - Rusty Russell
+  - Julian Moik
+requires: [440]
+discussion:
+  - url: https://groups.google.com/g/bitcoindev/c/GisTcPb8Jco/m/8znWcWwKAQAJ
+spec:
+  repo: bitcoin/bips
+  path: bip-0441.mediawiki
+  revision: 3a13d60ff202b94b9e02e7c58d6a7e87a94f3899
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

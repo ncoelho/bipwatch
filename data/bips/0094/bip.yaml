@@ -1,0 +1,21 @@
+number: 94
+title: Testnet 4
+layer: Applications
+type: Specification
+status: Deployed
+status_since: 2025-02-25
+assigned: 2024-05-27
+license: CC0-1.0
+authors:
+  - Fabian Jahr
+discussion:
+  - url: https://gnusha.org/pi/bitcoindev/CADL_X_eXjbRFROuJU0b336vPVy5Q2RJvhcx64NSNPH-3fDCUfw@mail.gmail.com/
+  - url: https://gnusha.org/pi/bitcoindev/a6e3VPsXJf9p3gt_FmNF_Up-wrFuNMKTN30-xCSDHBKXzXnSpVflIZIj2NQ8Wos4PhQCzI2mWEMvIms_FAEs7rQdL15MpC_Phmu_fnR9iTg=@protonmail.com/
+  - url: https://github.com/bitcoin/bitcoin/pull/29775
+spec:
+  repo: bitcoin/bips
+  path: bip-0094.mediawiki
+  revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

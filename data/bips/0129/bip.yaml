@@ -1,0 +1,22 @@
+number: 129
+title: Bitcoin Secure Multisig Setup (BSMS)
+layer: Applications
+type: Specification
+status: Complete
+status_since: 2021-05-15
+assigned: 2020-11-10
+license: BSD-2-Clause
+authors:
+  - Hugo Nguyen
+  - Peter Gray
+  - Marko Bencun
+  - Aaron Chen
+  - Rodolfo Novak
+requires: [32, 174, 322, 380, 381, 382, 383]
+spec:
+  repo: bitcoin/bips
+  path: bip-0129.mediawiki
+  revision: b3a069464a8879dd858c392a788c9d19a9f7a075
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

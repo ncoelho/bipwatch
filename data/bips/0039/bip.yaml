@@ -1,0 +1,20 @@
+number: 39
+title: Mnemonic code for generating deterministic keys
+layer: Applications
+type: Specification
+status: Deployed
+status_since: 2024-11-08
+assigned: 2013-09-10
+license: MIT
+authors:
+  - Marek Palatinus
+  - Pavol Rusnak
+  - Aaron Voisine
+  - Sean Bowe
+spec:
+  repo: bitcoin/bips
+  path: bip-0039.mediawiki
+  revision: 0d1b892ddb21c22def4af4541bfed7a2a3480e4a
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

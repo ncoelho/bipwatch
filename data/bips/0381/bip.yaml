@@ -1,0 +1,19 @@
+number: 381
+title: Non-Segwit Output Script Descriptors
+layer: Applications
+type: Specification
+status: Deployed
+status_since: 2024-07-10
+assigned: 2021-06-27
+license: BSD-2-Clause
+authors:
+  - Pieter Wuille
+  - Ava Chow
+requires: [380]
+spec:
+  repo: bitcoin/bips
+  path: bip-0381.mediawiki
+  revision: 66dbdb47101c9db105abffb4e449f9be0f1fd13b
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

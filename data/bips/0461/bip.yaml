@@ -1,0 +1,20 @@
+number: 461
+title: Deterministic ECDSA Signatures
+layer: Applications
+type: Specification
+status: Complete
+status_since: 2026-11-30
+assigned: 2026-08-12
+license: CC0-1.0
+authors:
+  - Liam Gilligan
+discussion:
+  - date: 2026-06-09
+    url: https://groups.google.com/g/bitcoindev/c/boEZRlqczvw
+spec:
+  repo: bitcoin/bips
+  path: bip-0461.md
+  revision: 133212ed50c1c51c281f5965f1606a542bc28f7b
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

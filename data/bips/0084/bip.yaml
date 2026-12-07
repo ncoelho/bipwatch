@@ -1,0 +1,17 @@
+number: 84
+title: Derivation scheme for P2WPKH based accounts
+layer: Applications
+type: Specification
+status: Deployed
+status_since: 2023-04-11
+assigned: 2017-12-28
+license: CC0-1.0
+authors:
+  - Pavol Rusnak
+spec:
+  repo: bitcoin/bips
+  path: bip-0084.mediawiki
+  revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

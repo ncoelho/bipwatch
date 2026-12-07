@@ -1,0 +1,17 @@
+number: 30
+title: Duplicate transactions
+layer: Consensus (soft fork)
+type: Specification
+status: Deployed
+status_since: 2013-10-21
+assigned: 2012-02-22
+license: BSD-2-Clause
+authors:
+  - Pieter Wuille
+spec:
+  repo: bitcoin/bips
+  path: bip-0030.mediawiki
+  revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

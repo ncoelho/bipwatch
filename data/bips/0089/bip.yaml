@@ -1,0 +1,22 @@
+number: 89
+title: Chain Code Delegation
+layer: Applications
+type: Specification
+status: Deployed
+status_since: 2026-08-12
+version: 1.0.0
+assigned: 2025-12-03
+license: BSD-3-Clause
+authors:
+  - Jesse Posner
+  - Jurvis Tan
+requires: [32, 340, 341]
+discussion:
+  - url: https://delvingbitcoin.org/t/chain-code-delegation-private-access-control-for-bitcoin-keys/1837
+spec:
+  repo: bitcoin/bips
+  path: bip-0089.mediawiki
+  revision: 3a13d60ff202b94b9e02e7c58d6a7e87a94f3899
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

@@ -1,0 +1,17 @@
+number: 19
+title: M-of-N Standard Transactions (Low SigOp)
+layer: Applications
+type: Specification
+status: Closed
+status_since: 2020-02-28
+assigned: 2012-01-30
+license: BSD-2-Clause
+authors:
+  - Luke Dashjr
+spec:
+  repo: bitcoin/bips
+  path: bip-0019.mediawiki
+  revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

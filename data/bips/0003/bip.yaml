@@ -1,0 +1,23 @@
+number: 3
+title: Updated BIP Process
+type: Process
+status: Deployed
+status_since: 2026-01-14
+version: 1.4.0
+assigned: 2025-01-09
+license: BSD-2-Clause
+authors:
+  - Murch
+requires: [123]
+discussion:
+  - date: 2024-05-13
+    url: https://github.com/murchandamus/bips/pull/2
+  - date: 2024-04-02
+    url: https://gnusha.org/pi/bitcoindev/59fa94cea6f70e02b1ce0da07ae230670730171c.camel@timruffing.de/#t
+spec:
+  repo: bitcoin/bips
+  path: bip-0003.md
+  revision: d853786cd8aabe35bd29afa5fe62f692bfc88edd
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

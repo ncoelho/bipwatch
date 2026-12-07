@@ -1,0 +1,17 @@
+number: 449
+title: OP_TWEAKADD - x-only key tweak addition
+layer: Consensus (soft fork)
+type: Specification
+status: Draft
+status_since: 2026-05-23
+assigned: 2026-03-05
+license: BSD-3-Clause
+authors:
+  - Jeremy Rubin
+spec:
+  repo: bitcoin/bips
+  path: bip-0449.md
+  revision: 76d434e5fc781b579495b336ab0b6a73e8e05a54
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

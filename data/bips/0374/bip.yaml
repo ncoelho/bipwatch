@@ -1,0 +1,23 @@
+number: 374
+title: Discrete Log Equality Proofs
+layer: Applications
+type: Specification
+status: Draft
+status_since: 2024-12-27
+version: 0.3.1
+assigned: 2024-12-26
+license: BSD-2-Clause
+authors:
+  - Andrew Toth
+  - Ruben Somsen
+  - Sebastian Falbesoner
+discussion:
+  - url: https://gist.github.com/andrewtoth/df97c3260cc8d12f09d3855ee61322ea
+  - url: https://groups.google.com/g/bitcoindev/c/MezoKV5md7s
+spec:
+  repo: bitcoin/bips
+  path: bip-0374.mediawiki
+  revision: f428b62526918da4d831f0fb979058e17968da72
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

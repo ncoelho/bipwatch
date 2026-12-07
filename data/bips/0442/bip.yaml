@@ -1,0 +1,21 @@
+number: 442
+title: OP_PAIRCOMMIT
+layer: Consensus (soft fork)
+type: Specification
+status: Draft
+status_since: 2026-03-03
+assigned: 2024-12-09
+license: BSD-3-Clause
+authors:
+  - moonsettler
+  - Brandon Black
+discussion:
+  - url: https://delvingbitcoin.org/t/op-paircommit-as-a-candidate-for-addition-to-lnhance/1216
+  - url: https://groups.google.com/g/bitcoindev/c/si6ZNIkVfOw/m/29VY_YRrCgAJ
+spec:
+  repo: bitcoin/bips
+  path: bip-0442.md
+  revision: 805c9b54f6d38f644d1f9c3ce871e2ea3df1f7d8
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

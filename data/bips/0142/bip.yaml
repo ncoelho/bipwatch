@@ -1,0 +1,17 @@
+number: 142
+title: Address Format for Segregated Witness
+layer: Applications
+type: Specification
+status: Closed
+status_since: 2016-03-16
+assigned: 2015-12-24
+license: PD
+authors:
+  - Johnson Lau
+spec:
+  repo: bitcoin/bips
+  path: bip-0142.mediawiki
+  revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

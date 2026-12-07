@@ -1,0 +1,23 @@
+number: 138
+title: Compact Encryption Scheme for Non-seed Wallet Data
+layer: Applications
+type: Specification
+status: Draft
+status_since: 2026-09-21
+version: 0.1.3
+assigned: 2026-05-11
+license: BSD-2-Clause
+authors:
+  - Pyth
+requires: [32, 340, 380, 388, 389, 390]
+discussion:
+  - url: https://delvingbitcoin.org/t/a-simple-backup-scheme-for-wallet-accounts/1607
+  - url: https://groups.google.com/g/bitcoindev/c/5NgJbpVDgEc/m/TtGK9sF9BgAJ
+  - url: https://github.com/bitcoin/bips/pull/1951
+spec:
+  repo: bitcoin/bips
+  path: bip-0138.md
+  revision: 346008db8943cb90c1e091eaac8277066d4dbee7
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

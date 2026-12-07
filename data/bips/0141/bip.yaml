@@ -1,0 +1,19 @@
+number: 141
+title: Segregated Witness (Consensus layer)
+layer: Consensus (soft fork)
+type: Specification
+status: Deployed
+status_since: 2018-02-12
+assigned: 2015-12-21
+license: PD
+authors:
+  - Eric Lombrozo
+  - Johnson Lau
+  - Pieter Wuille
+spec:
+  repo: bitcoin/bips
+  path: bip-0141.mediawiki
+  revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

@@ -1,0 +1,17 @@
+number: 34
+title: Block v2, Height in Coinbase
+layer: Consensus (soft fork)
+type: Specification
+status: Deployed
+status_since: 2016-02-12
+version: 1.0.4
+assigned: 2012-07-06
+authors:
+  - Gavin Andresen
+spec:
+  repo: bitcoin/bips
+  path: bip-0034.mediawiki
+  revision: d433c2e35de367f9dce3492ee9bf8d91c3cde96e
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

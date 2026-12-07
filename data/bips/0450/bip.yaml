@@ -1,0 +1,26 @@
+number: 450
+title: Formosa—Seed encoding by themed mnemonic stories
+layer: Applications
+type: Specification
+status: Draft
+status_since: 2026-05-20
+assigned: 2026-05-15
+license: BSD-2-Clause
+authors:
+  - Yuri S Villas Boas
+  - André Fidencio Gonçalves
+requires: [32, 39]
+discussion:
+  - date: 2023-05-02
+    url: https://gnusha.org/pi/bitcoindev/jQqInjh7VTC5byefTzENidJjigvRqf5Y7UvbrWjKPJykvhdlLETeglGE3zoAiVAxUyAXU8uWHsHEjJ0MHqqPTy4prgaIhgMyIrD9c6ZUuE0=@pm.me/#t
+  - date: 2023-09-10
+    url: https://gnusha.org/pi/bitcoindev/F4cs-RJRQYBXhjoS9fc_cUc93yLrkQS5DNQAeFRHrLEQ5bScCjKSnaqN-IcXb16fxqO053muqFCx8_GzzKN5XCGCIHD9Ir1_baI5voKYfOo=@pm.me/
+  - date: 2025-01-14
+    url: https://www.toptal.com/cryptocurrency/formosa-crypto-wallet-management
+spec:
+  repo: bitcoin/bips
+  path: bip-0450.mediawiki
+  revision: 0ed23dc950cdab2c484f7aa24a39547c0d00aa90
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

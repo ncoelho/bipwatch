@@ -1,0 +1,19 @@
+number: 384
+title: combo() Output Script Descriptors
+layer: Applications
+type: Specification
+status: Deployed
+status_since: 2024-07-10
+assigned: 2021-06-27
+license: BSD-2-Clause
+authors:
+  - Pieter Wuille
+  - Ava Chow
+requires: [380]
+spec:
+  repo: bitcoin/bips
+  path: bip-0384.mediawiki
+  revision: 2490324891d21038365b4d62708f94b26cea7ac0
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

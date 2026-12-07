@@ -1,0 +1,16 @@
+number: 121
+title: Proof of Payment URI scheme
+layer: Applications
+type: Specification
+status: Closed
+status_since: 2018-02-10
+assigned: 2015-07-27
+authors:
+  - Kalle Rosenbaum
+spec:
+  repo: bitcoin/bips
+  path: bip-0121.mediawiki
+  revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

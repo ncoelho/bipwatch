@@ -1,0 +1,22 @@
+number: 440
+title: Varops Budget For Script Runtime Constraint
+layer: Consensus (soft fork)
+type: Specification
+status: Draft
+status_since: 2026-04-07
+version: 0.2.1
+assigned: 2026-03-25
+license: BSD-3-Clause
+authors:
+  - Rusty Russell
+  - Julian Moik
+discussion:
+  - url: https://groups.google.com/g/bitcoindev/c/GisTcPb8Jco/m/8znWcWwKAQAJ
+  - url: https://delvingbitcoin.org/t/benchmarking-bitcoin-script-evaluation-for-the-varops-budget-great-script-restoration/2094
+spec:
+  repo: bitcoin/bips
+  path: bip-0440.mediawiki
+  revision: 503939b53d032d8d623eb3367cb0aae68c481947
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

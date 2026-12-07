@@ -1,0 +1,16 @@
+number: 132
+title: Committee-based BIP Acceptance Process
+type: Process
+status: Closed
+status_since: 2016-08-23
+assigned: 2015-08-31
+license: PD
+authors:
+  - Andy Chase
+spec:
+  repo: bitcoin/bips
+  path: bip-0132.mediawiki
+  revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

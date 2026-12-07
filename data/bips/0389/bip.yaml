@@ -1,0 +1,18 @@
+number: 389
+title: Multipath Descriptor Key Expressions
+layer: Applications
+type: Specification
+status: Deployed
+status_since: 2026-11-30
+assigned: 2022-07-26
+license: BSD-2-Clause
+authors:
+  - Ava Chow
+requires: [380]
+spec:
+  repo: bitcoin/bips
+  path: bip-0389.mediawiki
+  revision: 77d9900da94e864e9819564ef164f3d4c78b4d9e
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

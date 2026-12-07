@@ -1,0 +1,22 @@
+number: 14
+title: Protocol Version and User Agent
+layer: Peer Services
+type: Specification
+status: Deployed
+status_since: 2016-02-12
+assigned: 2011-11-10
+authors:
+  - Amir Taaki
+  - Patrick Strateman
+discussion:
+  - date: 2011-11-02
+    url: https://gnusha.org/pi/bitcoindev/1320268981.72296.YahooMailNeo@web121003.mail.ne1.yahoo.com/
+  - date: 2011-11-10
+    url: https://gnusha.org/pi/bitcoindev/1320959761.36702.YahooMailNeo@web121014.mail.ne1.yahoo.com/
+spec:
+  repo: bitcoin/bips
+  path: bip-0014.mediawiki
+  revision: 1761675f67d6b2b78e89f845a35c623a10b77809
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

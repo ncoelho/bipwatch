@@ -1,0 +1,19 @@
+number: 390
+title: musig() Descriptor Key Expression
+layer: Applications
+type: Specification
+status: Draft
+status_since: 2024-06-25
+version: 0.2.0
+assigned: 2024-06-04
+license: CC0-1.0
+authors:
+  - Ava Chow
+requires: [380, 328]
+spec:
+  repo: bitcoin/bips
+  path: bip-0390.mediawiki
+  revision: 2a20ce4e8e1c6b941d1a827a287d757a568750d8
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

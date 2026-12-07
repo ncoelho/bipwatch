@@ -1,0 +1,17 @@
+number: 329
+title: Wallet Labels Export Format
+layer: Applications
+type: Informational
+status: Draft
+status_since: 2023-01-17
+assigned: 2022-08-23
+license: BSD-2-Clause
+authors:
+  - Craig Raw
+spec:
+  repo: bitcoin/bips
+  path: bip-0329.mediawiki
+  revision: 5253e9a294cd46bd94b505ec544992dacc0f2b98
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

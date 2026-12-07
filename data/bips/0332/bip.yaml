@@ -1,0 +1,21 @@
+number: 332
+title: Stale Tip Relay
+layer: Peer Services
+type: Specification
+status: Draft
+status_since: 2026-09-09
+version: 0.1.0
+assigned: 2026-08-21
+license: BSD-3-Clause
+authors:
+  - Anthony Towns
+  - w0xlt
+  - Ram
+requires: [434]
+spec:
+  repo: bitcoin/bips
+  path: bip-0332.md
+  revision: 8aacefed1882e37e2e4daabedf721f1298a62530
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

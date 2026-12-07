@@ -1,0 +1,16 @@
+number: 134
+title: Flexible Transactions
+layer: Consensus (hard fork)
+type: Specification
+status: Closed
+status_since: 2020-08-20
+assigned: 2016-07-27
+authors:
+  - Tom Zander
+spec:
+  repo: bitcoin/bips
+  path: bip-0134.mediawiki
+  revision: 7c3fab6fa7c8323368c1eeddc132bcd085d5efc1
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

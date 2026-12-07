@@ -1,0 +1,17 @@
+number: 180
+title: Block size/weight fraud proof
+layer: Peer Services
+type: Specification
+status: Closed
+status_since: 2020-08-20
+assigned: 2017-03-17
+license: BSD-2-Clause
+authors:
+  - Luke Dashjr
+spec:
+  repo: bitcoin/bips
+  path: bip-0180.mediawiki
+  revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

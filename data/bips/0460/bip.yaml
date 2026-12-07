@@ -1,0 +1,21 @@
+number: 460
+title: CISA for Taproot Key Path Spends in SegWit v2
+layer: Consensus (soft fork)
+type: Specification
+status: Draft
+status_since: 2026-11-03
+assigned: 2026-07-28
+license: CC0-1.0 OR MIT
+authors:
+  - Fabian Jahr
+requires: [340, 341, 458, 459]
+discussion:
+  - date: 2026-07-18
+    url: https://groups.google.com/g/bitcoindev/c/1XH6sBLWZuA
+spec:
+  repo: bitcoin/bips
+  path: bip-0460.mediawiki
+  revision: 6ee9ac116edc46fa6e427331d47f044acd1087fb
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

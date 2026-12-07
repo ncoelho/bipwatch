@@ -1,0 +1,20 @@
+number: 157
+title: Client Side Block Filtering
+layer: Peer Services
+type: Specification
+status: Deployed
+status_since: 2025-09-15
+assigned: 2017-05-24
+license: CC0-1.0
+authors:
+  - Olaoluwa Osuntokun
+  - Alex Akselrod
+  - Jim Posen
+requires: [158]
+spec:
+  repo: bitcoin/bips
+  path: bip-0157.mediawiki
+  revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

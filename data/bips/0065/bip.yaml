@@ -1,0 +1,17 @@
+number: 65
+title: OP_CHECKLOCKTIMEVERIFY
+layer: Consensus (soft fork)
+type: Specification
+status: Deployed
+status_since: 2016-02-12
+assigned: 2014-10-01
+license: PD
+authors:
+  - Peter Todd
+spec:
+  repo: bitcoin/bips
+  path: bip-0065.mediawiki
+  revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

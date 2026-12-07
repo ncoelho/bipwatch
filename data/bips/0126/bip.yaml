@@ -1,0 +1,16 @@
+number: 126
+title: Best Practices for Heterogeneous Input Script Transactions
+type: Informational
+status: Draft
+status_since: 2016-07-15
+assigned: 2016-02-10
+license: PD
+authors:
+  - Kristov Atlas
+spec:
+  repo: bitcoin/bips
+  path: bip-0126.mediawiki
+  revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

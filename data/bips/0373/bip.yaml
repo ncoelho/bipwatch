@@ -1,0 +1,18 @@
+number: 373
+title: MuSig2 PSBT Fields
+layer: Applications
+type: Specification
+status: Complete
+status_since: 2025-02-14
+assigned: 2024-06-04
+license: CC0-1.0
+authors:
+  - Ava Chow
+requires: [32, 174, 327, 328, 370]
+spec:
+  repo: bitcoin/bips
+  path: bip-0373.mediawiki
+  revision: e315654e75fdce769642445da32e2ec442fb9de1
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

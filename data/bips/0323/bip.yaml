@@ -1,0 +1,19 @@
+number: 323
+title: 24 nVersion bits for general purpose use
+type: Specification
+status: Draft
+status_since: 2026-05-12
+assigned: 2026-04-22
+license: BSD-3-Clause OR CC0-1.0
+authors:
+  - Matt Corallo
+discussion:
+  - date: 2026-02-26
+    url: https://groups.google.com/g/bitcoindev/c/fCfbi8hy-AE/m/g85UXI4qAAAJ
+spec:
+  repo: bitcoin/bips
+  path: bip-0323.mediawiki
+  revision: 622e47722cd35514e96da37ae89f868e18d581e4
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

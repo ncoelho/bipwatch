@@ -1,0 +1,23 @@
+number: 458
+title: Half-Aggregation of BIP 340 Signatures
+layer: Applications
+type: Specification
+status: Draft
+status_since: 2026-11-02
+assigned: 2026-07-02
+license: CC0-1.0 OR MIT
+authors:
+  - Tim Ruffing
+  - Jonas Nick
+  - Fabian Jahr
+requires: [340]
+discussion:
+  - date: 2022-07-08
+    url: https://gnusha.org/pi/bitcoindev/33f275c2-06b1-4b4a-2a75-cafe36836503%40gmail.com/
+spec:
+  repo: bitcoin/bips
+  path: bip-0458.mediawiki
+  revision: bd0998bc4d917135c341f96205804df3e4d8677b
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

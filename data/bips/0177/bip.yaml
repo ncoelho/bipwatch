@@ -1,0 +1,16 @@
+number: 177
+title: Redefine Bitcoin's Base Unit
+type: Informational
+status: Draft
+status_since: 2025-05-08
+assigned: 2025-04-23
+license: CC0-1.0
+authors:
+  - John Carvalho
+spec:
+  repo: bitcoin/bips
+  path: bip-0177.mediawiki
+  revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

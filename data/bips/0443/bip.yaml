@@ -1,0 +1,22 @@
+number: 443
+title: OP_CHECKCONTRACTVERIFY
+layer: Consensus (soft fork)
+type: Specification
+status: Draft
+status_since: 2025-05-16
+assigned: 2025-05-08
+license: BSD-3-Clause
+authors:
+  - Salvatore Ingala
+discussion:
+  - date: 2022-11-08
+    url: https://gnusha.org/pi/bitcoindev/CAMhCMoH9uZPeAE_2tWH6rf0RndqV+ypjbNzazpFwFnLUpPsZ7g@mail.gmail.com
+  - date: 2023-07-30
+    url: https://gnusha.org/pi/bitcoindev/CAMhCMoFYF+9NL1sqKfn=ma3C_mfQv7mj2fqbqO5WXVwd6vyhLw@mail.gmail.com
+spec:
+  repo: bitcoin/bips
+  path: bip-0443.mediawiki
+  revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

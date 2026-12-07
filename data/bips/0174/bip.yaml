@@ -1,0 +1,18 @@
+number: 174
+title: Partially Signed Bitcoin Transaction Format
+layer: Applications
+type: Specification
+status: Deployed
+status_since: 2021-02-03
+version: 1.4.4
+assigned: 2017-07-12
+license: BSD-2-Clause
+authors:
+  - Ava Chow
+spec:
+  repo: bitcoin/bips
+  path: bip-0174.mediawiki
+  revision: 8bd2e39a36b2abc45a984383766d61801fe63b52
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

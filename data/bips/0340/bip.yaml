@@ -1,0 +1,22 @@
+number: 340
+title: Schnorr Signatures for secp256k1
+type: Specification
+status: Deployed
+status_since: 2023-02-27
+assigned: 2020-01-19
+license: BSD-2-Clause
+authors:
+  - Pieter Wuille
+  - Jonas Nick
+  - Tim Ruffing
+discussion:
+  - date: 2018-07-06
+    url: https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2018-July/016203.html
+    title: Schnorr signatures BIP
+spec:
+  repo: bitcoin/bips
+  path: bip-0340.mediawiki
+  revision: 2885f13d3f37890e328683166dbcbc60b488d13a
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

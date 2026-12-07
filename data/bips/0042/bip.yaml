@@ -1,0 +1,17 @@
+number: 42
+title: A finite monetary supply for Bitcoin
+layer: Consensus (soft fork)
+type: Specification
+status: Deployed
+status_since: 2018-07-05
+assigned: 2014-04-01
+license: PD
+authors:
+  - Pieter Wuille
+spec:
+  repo: bitcoin/bips
+  path: bip-0042.mediawiki
+  revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

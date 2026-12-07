@@ -1,0 +1,18 @@
+number: 99
+title: Motivation and deployment of consensus rule changes ([soft/hard]forks)
+type: Informational
+status: Closed
+status_since: 2020-06-01
+assigned: 2015-06-20
+license: PD
+authors:
+  - Jorge Timón
+discussion:
+  - url: http://lists.linuxfoundation.org/pipermail/bitcoin-dev/2015-June/008936.html
+spec:
+  repo: bitcoin/bips
+  path: bip-0099.mediawiki
+  revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

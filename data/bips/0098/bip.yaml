@@ -1,0 +1,19 @@
+number: 98
+title: Fast Merkle Trees
+layer: Consensus (soft fork)
+type: Specification
+status: Draft
+status_since: 2017-11-16
+assigned: 2017-08-24
+license: CC-BY-SA-4.0
+authors:
+  - Mark Friedenbach
+  - Kalle Alm
+  - BtcDrak
+spec:
+  repo: bitcoin/bips
+  path: bip-0098.mediawiki
+  revision: b48abb1624b14a42ee2a23c2a0402c9d82948169
+  synced: 2026-12-07
+bipwatch:
+  tracked: false
