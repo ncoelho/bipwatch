@@ -1,0 +1,28 @@
+id: objection-conduition-7232e575
+bip: 361
+kind: objection
+status: addressed
+area: design
+part_of: rescue protocol
+statement: Replace the rescue approach of proving knowledge of a BIP39 seed,
+  which would be far too costly to prove in zero knowledge, with proving
+  knowledge of a BIP32 parent xpriv, which is faster, more compact, reusable
+  across UTXOs and works for more wallet types.
+subject:
+  name: conduition
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#discussion_r3083374901
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2026-04-15
+  retrieved: 2026-12-07
+  quote: "I really want to dispell the myth of this folklore technique: that we
+    can prove knowledge of a BIP39 seed that derives a pubkey in order to spend
+    coins. That would be absurdly difficult to scale."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

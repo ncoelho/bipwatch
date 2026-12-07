@@ -1,0 +1,24 @@
+id: objection-ethan-heilman-298fe54f
+bip: 361
+kind: objection
+status: addressed
+area: design
+statement: Make Phase A depend on both a quantum-resistant output type and a BIP
+  specifying post-quantum signatures, since P2QRH alone only specifies an output
+  type.
+subject:
+  name: Ethan Heilman
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#discussion_r2208250842
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2025-07-15
+  retrieved: 2026-12-07
+  quote: Phase A should be P2QRH+ PQ signatures
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

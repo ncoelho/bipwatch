@@ -1,0 +1,26 @@
+id: open-question-lu-bish-65672aaf
+bip: 361
+kind: open-question
+status: open
+area: design
+part_of: post-quantum succession draft
+statement: Decide who pays fees for the announcement transaction when the heir
+  holds no other coins, e.g. via a sponsor output.
+subject:
+  name: lu_bish
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/post-quantum-succession-for-outputs-that-cannot-migrate-heirs-delegates-and-the-bip-361-cutoff/3261/1
+  type: forum
+  title: "Post-quantum succession for outputs that cannot migrate: heirs,
+    delegates and the BIP-361 cutoff"
+  date: 2026-12-06
+  retrieved: 2026-12-07
+  quote: Who pays for the announcement when the heir holds no other coins. A
+    sponsor output is the obvious route.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

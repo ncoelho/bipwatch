@@ -1,0 +1,28 @@
+id: open-question-hans-stringuer-09ac4855
+bip: 361
+kind: open-question
+status: open
+area: design
+part_of: witness v3 ml-dsa-65 bip
+statement: Decide whether the post-quantum output type should use ML-DSA-65 or
+  the smaller ML-DSA-44 parameter set, weighing input size against margin for
+  future lattice cryptanalysis.
+subject:
+  name: Hans Stringuer
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/23d3f227-fb57-4ad3-8dab-438d2bd6e651n@googlegroups.com/
+  type: mailing-list
+  title: BIP Draft Post-Quantum Address Format (bc1z) using ML-DSA-65
+  date: 2026-11-13
+  retrieved: 2026-12-07
+  quote: |-
+    ML-DSA-65 vs. smaller parameters: still open, and I would value
+       opinions. ML-DSA-44 inputs are 28% smaller (3,904 WU); ML-DSA-65
+       gives more margin against future lattice cryptanalysis.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

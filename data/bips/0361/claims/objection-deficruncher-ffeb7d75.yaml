@@ -1,0 +1,27 @@
+id: objection-deficruncher-ffeb7d75
+bip: 361
+kind: objection
+status: open
+area: writing
+statement: Reconsider or justify the rationale's claim that quantum-recovered
+  coins are "a theft from everyone". deficruncher argues that competition among
+  quantum operators would make key-breaking behave like a parallel form of
+  proof-of-work mining rather than a net harm.
+subject:
+  name: deficruncher
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#issuecomment-3074989717
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2025-07-15
+  retrieved: 2026-12-07
+  quote: Quantum UTXO hacking can be framed as another parallel process of
+    proof-of-work mining, but with the quantum-computers instead of SHA hashing
+    chips. And as such I don't think it is something to deem negative.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

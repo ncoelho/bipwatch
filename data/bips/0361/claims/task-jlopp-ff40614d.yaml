@@ -1,0 +1,24 @@
+id: task-jlopp-ff40614d
+bip: 361
+kind: task
+status: open
+area: design
+part_of: post-quantum signature bip
+statement: Develop a quantum-resistant signature scheme that can gain consensus,
+  which BIP 361 requires before its phases can apply.
+subject:
+  name: jlopp
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#issuecomment-3977060664
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2026-02-28
+  retrieved: 2026-12-07
+  quote: A quantum resistant scheme that gains consensus.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

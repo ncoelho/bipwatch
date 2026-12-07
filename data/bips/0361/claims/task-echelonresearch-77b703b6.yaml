@@ -1,0 +1,27 @@
+id: task-echelonresearch-77b703b6
+bip: 361
+kind: task
+status: open
+area: research
+part_of: witness v3 ml-dsa-65 bip
+statement: Benchmark worst-case block validation cost for ML-DSA-65 spends and
+  decide whether weight alone suffices or a sigop-style validation budget is
+  needed.
+subject:
+  name: echelonresearch
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/bip-draft-witness-version-3-ml-dsa-65-post-quantum-key-path-spending/2422/1
+  type: forum
+  title: "[BIP Draft] Witness Version 3: ML-DSA-65 Post-Quantum Key-Path Spending"
+  date: 2026-04-16
+  retrieved: 2026-12-07
+  quote: Implementations should benchmark worst-case block validation cost and
+    consider whether weight alone suffices or if an additional policy/consensus
+    accounting mechanism (e.g. sigop-style budget) is needed.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

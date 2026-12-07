@@ -1,0 +1,25 @@
+id: open-question-bip-e5004e3b
+bip: 361
+kind: open-question
+status: open
+area: design
+statement: Decide whether BIP 361 should replace the Phase B freeze of
+  unmigrated legacy coins with Doug Ellsley's PWLR mechanism. Under PWLR, legacy
+  coins could leave only as capped block rewards paid to a committed
+  post-quantum payee, instead of being frozen.
+subject:
+  name: bip
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/8AD39F44-7CA6-464F-8173-45A7EC534E38@sunval.com/
+  type: mailing-list
+  title: "[BIP Draft] Proof-of-Work Restricted Legacy Redemption (PWLR)"
+  date: 2026-12-06
+  retrieved: 2026-12-07
+  quote: Would the BIP 361 authors consider PWLR in place of Phase B?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

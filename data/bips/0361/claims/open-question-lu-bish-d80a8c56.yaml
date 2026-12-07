@@ -1,0 +1,26 @@
+id: open-question-lu-bish-d80a8c56
+bip: 361
+kind: open-question
+status: open
+area: design
+part_of: post-quantum succession draft
+statement: Resolve how the succession draft handles txid malleability for
+  non-SegWit inputs, where the txid named in the announcement could change.
+subject:
+  name: lu_bish
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/post-quantum-succession-for-outputs-that-cannot-migrate-heirs-delegates-and-the-bip-361-cutoff/3261/1
+  type: forum
+  title: "Post-quantum succession for outputs that cannot migrate: heirs,
+    delegates and the BIP-361 cutoff"
+  date: 2026-12-06
+  retrieved: 2026-12-07
+  quote: Txid stability for non-SegWit inputs, where signature malleability can
+    change the txid named in the announcement.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

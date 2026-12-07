@@ -1,0 +1,24 @@
+id: task-conduition-bcaa86b6
+bip: 361
+kind: task
+status: open
+area: design
+statement: Specify the rescue protocol (e.g. commit/reveal or ZK-STARK based)
+  that defines the tightened ECDSA/Schnorr verification conditions in Phase B.
+subject:
+  name: conduition
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2146
+  type: github
+  title: Corrections to BIP-0361 on rescue protocols
+  date: 2026-04-17
+  retrieved: 2026-12-07
+  quote: so as to still allow rescue using commit/reveal or STARK protocols
+    (design left unspecified)
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: task-jlopp-3b73edfc
+bip: 361
+kind: task
+status: addressed
+area: writing
+statement: Revise the BIP to recommend a ZK-based recovery (rescue) option for
+  legacy outputs combined with Hourglass for P2PK outputs, so that loss of funds
+  becomes a rare edge case.
+subject:
+  name: jlopp
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#discussion_r2874970660
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2026-03-02
+  retrieved: 2026-12-07
+  quote: My current thinking is ZK recovery + hourglass on P2PK outputs being the
+    recommendation in order to make actual likelihood of funds loss a very tiny
+    edge case.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

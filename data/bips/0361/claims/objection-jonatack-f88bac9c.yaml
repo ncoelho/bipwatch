@@ -1,0 +1,26 @@
+id: objection-jonatack-f88bac9c
+bip: 361
+kind: objection
+status: addressed
+area: design
+statement: Reconsider the controversial core premise that users who fail to
+  upgrade will certainly lose access to their funds.
+subject:
+  name: jonatack
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#discussion_r2874624565
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2026-03-02
+  retrieved: 2026-12-07
+  quote: |-
+    incentive: fail to upgrade and you will certainly lose access to your funds
+
+    This centerpiece of the proposal seems controversial.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

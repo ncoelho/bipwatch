@@ -1,0 +1,23 @@
+id: objection-tad-smith-e30770ff
+bip: 361
+kind: objection
+status: open
+area: design
+statement: Ensure the ECDSA/Schnorr sunset does not take effect before a
+  hash-preimage rescue path for minikey-derived outputs exists.
+subject:
+  name: Tad Smith
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/B36DCBE7-BF53-485D-B53F-2B42E9FF1B1A@gmail.com/
+  type: mailing-list
+  title: Post-quantum spend paths for physical bitcoins (Casascius minikeys)
+  date: 2026-12-06
+  retrieved: 2026-12-07
+  quote: If a sunset does advance, it should not take effect before this path exists.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

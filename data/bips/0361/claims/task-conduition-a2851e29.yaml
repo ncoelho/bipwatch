@@ -1,0 +1,28 @@
+id: task-conduition-a2851e29
+bip: 361
+kind: task
+status: open
+area: design
+statement: "Specify how Phase B verification works: after checking a BIP340 or
+  ECDSA signature, run a follow-up rescue-proof check (e.g. a commit/reveal
+  opening or ZK-STARK proof) whose data comes from a new transaction or block
+  field, rather than halting on any ECC opcode, so that rescue protocols, hybrid
+  ECC+PQC scripts and taproot key-path spends are handled."
+subject:
+  name: conduition
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#discussion_r3101174312
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2026-04-17
+  retrieved: 2026-12-07
+  quote: When the verifier encounters a BIP340 or ECDSA signature that they must
+    verify, they do so, but then they also enter a follow-up verification step
+    which checks whatever extra rescue protocol condition
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: objection-conduition-a50b70c1
+bip: 361
+kind: objection
+status: open
+area: design
+statement: Justify Phase A's consensus ban on sending to quantum-vulnerable
+  addresses, or replace it with a lighter alternative such as a mempool relay
+  policy that makes payments to legacy addresses non-standard.
+subject:
+  name: conduition
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/jG9NFDBJtTNnd3Fl9DxXjINqOHifXM3xqxnpLHcrcKrxCHY999yf8uHB3-zBdRjhyu65nuWSUnMl0BvmdAmxvDvx2qOyyoZ5desBEdVWGpY=@proton.me/
+  type: mailing-list
+  title: Aligning privacy incentives in P2MR
+  date: 2026-06-19
+  retrieved: 2026-12-07
+  quote: change mempool relay policy to consider payments to legacy addresses as
+    non-standard, and so further encourage migration without heavy-handed
+    consensus changes like those proposed by BIP361
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: objection-stwenhao-c4dbddca
+bip: 361
+kind: objection
+status: open
+area: design
+statement: Reconsider making legacy ECDSA/Schnorr script usage non-standard
+  rather than blocking it by consensus, since OP_CHECKSIG constructions such as
+  OP_SIZE-constrained signatures can remain quantum-resistant by also requiring
+  SHA-256 grinding.
+subject:
+  name: stwenhao
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#discussion_r2261974994
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2025-08-08
+  retrieved: 2026-12-07
+  quote: It should be non-standard, instead of being entirely blocked. Because
+    OP_CHECKSIG can still remain useful, if you will do something more, than
+    just ```<pubkey> OP_CHECKSIG```.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

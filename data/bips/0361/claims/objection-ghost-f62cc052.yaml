@@ -1,0 +1,25 @@
+id: objection-ghost-f62cc052
+bip: 361
+kind: objection
+status: addressed
+area: writing
+statement: Clarify the motivation claim that quantum algorithms are rapidly
+  improving, since Shor's algorithm itself has not fundamentally changed since
+  the 1990s and the improvements are in the resources needed to run it.
+subject:
+  name: ghost
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#issuecomment-3204315042
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2025-08-20
+  retrieved: 2026-12-07
+  quote: The assertion that '''quantum algorithms are rapidly improving''' is
+    misleading.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

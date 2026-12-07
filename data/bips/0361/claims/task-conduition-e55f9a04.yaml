@@ -1,0 +1,24 @@
+id: task-conduition-e55f9a04
+bip: 361
+kind: task
+status: open
+area: writing
+statement: Write a full technical specification that defines terms and states
+  exactly which transactions are allowed and disallowed in each phase.
+subject:
+  name: conduition
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#pullrequestreview-4110112784
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2026-04-15
+  retrieved: 2026-12-07
+  quote: No technical details. Terms are not defined and exact conditions for what
+    is and is not allowed aren't spec'd out.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: objection-conduition-793d1b1c
+bip: 361
+kind: objection
+status: open
+area: design
+statement: Reconsider enforcing the Phase A ban on sending to
+  legacy/quantum-vulnerable outputs in consensus, since it permanently disables
+  P2TR even if CRQCs never materialize; consider making it mempool policy
+  (non-standard) instead.
+subject:
+  name: conduition
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#discussion_r3083313838
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2026-04-15
+  retrieved: 2026-12-07
+  quote: I think there's an argument to be made that sending to legacy addresses
+    should eventually become non-standard in mempool policy, but to enforce it
+    in consensus seems too heavy-handed and inflexible to me.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

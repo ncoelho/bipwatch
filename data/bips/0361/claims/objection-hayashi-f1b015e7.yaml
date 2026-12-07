@@ -1,0 +1,25 @@
+id: objection-hayashi-f1b015e7
+bip: 361
+kind: objection
+status: open
+area: research
+statement: Assess whether shared xpubs make ZKP-of-hash-preimage rescue proofs
+  for unused addresses attackable, and identify alternative proof-of-ownership
+  methods for the Phase B rescue protocol.
+subject:
+  name: Hayashi
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/a1aab08b-bea4-4dd9-a289-59994375849fn@googlegroups.com/
+  type: mailing-list
+  title: In defense of a PQ output type
+  date: 2026-04-13
+  retrieved: 2026-12-07
+  quote: I’m concerned that shared xpubs could become an attack vector if we allow
+    ZKP of hash preimages for unused addresses (excluding P2PK/P2TR).
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

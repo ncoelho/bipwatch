@@ -1,0 +1,26 @@
+id: objection-conduition-ef49703b
+bip: 361
+kind: objection
+status: open
+area: design
+statement: Reconsider enforcing Phase A's ban on sending to quantum-vulnerable
+  outputs in consensus, since conduition argues a policy (standardness) rule
+  would suffice and keeps those output types available in case they are needed
+  later.
+subject:
+  name: conduition
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#discussion_r3101138788
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2026-04-17
+  retrieved: 2026-12-07
+  quote: There is no reason why this rule would need to be enforced by consensus,
+    since it is not immediately security-critical if bypassed.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

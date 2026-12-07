@@ -1,0 +1,26 @@
+id: task-ethan-heilman-4b9b1af4
+bip: 361
+kind: task
+status: open
+area: writing
+statement: Expand the rationale to explain why the proposal rejects transactions
+  relying on ECDSA/Schnorr signatures rather than freezing quantum-vulnerable
+  outputs.
+subject:
+  name: Ethan Heilman
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#discussion_r2208275850
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2025-07-15
+  retrieved: 2026-12-07
+  quote: I'd be interested an expanded rationale for the approach of rejecting
+    transactions that rely on ECDSA/Schnorr keys vs freezing quantum vulnerable
+    outputs.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,29 @@
+id: open-question-echelonresearch-f23d9c1f
+bip: 361
+kind: open-question
+status: open
+area: review
+part_of: witness v3 ml-dsa-65 bip
+statement: Review whether the PQ sighash's epoch=1 / ext_flag=3 construction
+  safely shares BIP 341 precomputed data without cross-version signature
+  confusion, or whether it needs an independent precompute.
+subject:
+  name: echelonresearch
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/bip-draft-witness-version-3-ml-dsa-65-post-quantum-key-path-spending/2422/1
+  type: forum
+  title: "[BIP Draft] Witness Version 3: ML-DSA-65 Post-Quantum Key-Path Spending"
+  date: 2026-04-16
+  retrieved: 2026-12-07
+  quote: |-
+    Is epoch=1 / ext_flag=3 the
+       right way to share BIP 341 precomputed data without cross-version
+       signature confusion, or should the PQ sighash use an independent
+       precompute?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

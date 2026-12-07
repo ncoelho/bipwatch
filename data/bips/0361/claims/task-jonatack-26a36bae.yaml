@@ -1,0 +1,24 @@
+id: task-jonatack-26a36bae
+bip: 361
+kind: task
+status: open
+area: writing
+statement: Clarify in the rationale whether and how the claim that existing
+  quantum proposals are insufficient applies to the pre-existing BIP 360.
+subject:
+  name: jonatack
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#discussion_r2874632131
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2026-03-02
+  retrieved: 2026-12-07
+  quote: It might be relevant or of interest, to clarify if and how this assertion
+    applies to pre-existing BIP360.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

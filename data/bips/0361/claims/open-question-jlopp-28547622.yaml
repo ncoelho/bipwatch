@@ -1,0 +1,27 @@
+id: open-question-jlopp-28547622
+bip: 361
+kind: open-question
+status: open
+area: design
+statement: Decide whether the Phase B restriction on elliptic-curve-only spends
+  should be a temporary timelock (e.g. 10 or 20 years) rather than permanent,
+  taking into account that second-layer protocols built on locked coins could
+  not rely on settling back to the main chain.
+subject:
+  name: jlopp
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#discussion_r3091879874
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2026-04-16
+  retrieved: 2026-12-07
+  quote: So perhaps we could say "after the deadline, spending with only elliptic
+    curve signatures is invalid for a period of 10 or 20 years, after which time
+    we'll know whether or not a CRQC has been invented."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

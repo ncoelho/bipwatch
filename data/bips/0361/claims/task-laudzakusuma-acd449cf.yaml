@@ -1,0 +1,28 @@
+id: task-laudzakusuma-acd449cf
+bip: 361
+kind: task
+status: open
+area: review
+part_of: rescue protocol
+statement: Review the proposed AQMP knowledge-asymmetry rescue protocol, in
+  particular its assumption that the unhardened BIP-32 parent chain code is
+  unknown to a quantum attacker and the mempool window bounds of its Dual-Commit
+  XOR front-running protection.
+subject:
+  name: laudzakusuma
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/676-byte-knowledge-asymmetry-utxo-rescue-and-stateless-lattice-pq-mpc-for-legacy-supply-migration/3116/1
+  type: forum
+  title: 676-Byte Knowledge-Asymmetry UTXO Rescue and Stateless Lattice PQ-MPC for
+    Legacy Supply Migration
+  date: 2026-11-24
+  retrieved: 2026-12-07
+  quote: I welcome technical critique on the BIP-32 chain-code knowledge-asymmetry
+    assumptions and the Dual-Commit XOR mempool window bounds.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

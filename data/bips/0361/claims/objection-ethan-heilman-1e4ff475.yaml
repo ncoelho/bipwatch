@@ -1,0 +1,26 @@
+id: objection-ethan-heilman-1e4ff475
+bip: 361
+kind: objection
+status: open
+area: design
+statement: Address that sunsetting Schnorr OP_CHECKSIG would break OP_CAT-based
+  covenants that use OP_CHECKSIG in a quantum-safe way to verify the transaction
+  hash, for example by exempting such uses or relying on an alternative like
+  OP_PUSH_TXHASH.
+subject:
+  name: Ethan Heilman
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#discussion_r2216168707
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2025-07-18
+  retrieved: 2026-12-07
+  quote: This would break OP_CAT based covenants since they use OP_CHECKSIG in a
+    quantum safe way to verify the txhash of the transaction on the stack.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: objection-conduition-f51e8cc1
+bip: 361
+kind: objection
+status: open
+area: design
+statement: Specify a concrete rescue path for coins restricted in Phase B, since
+  adding one after this soft fork would require a hard fork.
+subject:
+  name: conduition
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#pullrequestreview-4110112784
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2026-04-15
+  retrieved: 2026-12-07
+  quote: No rescue paths. The proposal confiscates coins and doesn't propose any
+    concrete way to rescue them, even when such methods are actively researched
+    and known to exist
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,30 @@
+id: open-question-ethan-heilman-bb1e7809
+bip: 361
+kind: open-question
+status: open
+area: design
+statement: Specify how nodes decide that a transaction relies on ECDSA/Schnorr
+  (e.g. presence of OP_CHECKSIG), including whether scripts combining a Schnorr
+  CHECKSIG with a PQ signature check are rejected.
+subject:
+  name: Ethan Heilman
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#discussion_r2208275850
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2025-07-15
+  retrieved: 2026-12-07
+  quote: >-
+    Is the mechanism to determine if a transaction is reject, if OP_CHECKSIG
+    appears in the script?
+
+
+    If someone did a Schnorr CHECKSIG and a PQ signature CHECKSIG_ML, would that
+    be rejected?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
