@@ -1,0 +1,23 @@
+id: stance-rhettcreighton-f3aff019
+bip: 361
+kind: stance
+stance: nack
+scope: proposal
+statement: RhettCreighton opposes BIP 361, calling its legacy signature sunset
+  confiscation by hard fork.
+subject:
+  name: RhettCreighton
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#issuecomment-4270432365
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2026-04-17
+  retrieved: 2026-12-07
+  quote: NACK. Confiscation by hard fork.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

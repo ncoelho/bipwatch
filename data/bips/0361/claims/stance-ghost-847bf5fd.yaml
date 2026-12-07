@@ -1,0 +1,25 @@
+id: stance-ghost-847bf5fd
+bip: 361
+kind: stance
+stance: nack
+scope: proposal
+statement: The author (ghost) opposes the proposal's plan to make
+  non-quantum-safe funds unspendable, calling it hostile to the Bitcoin
+  community and network.
+subject:
+  name: ghost
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#issuecomment-3092371872
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2025-07-19
+  retrieved: 2026-12-07
+  quote: Openly saying that we **can't spend in the future non-quantum compatible
+    funds**, is hostile for the Bitcoin community and the Bitcoin network!
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

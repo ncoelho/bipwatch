@@ -1,0 +1,29 @@
+id: stance-hayashi-b84f0818
+bip: 361
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Hayashi supports formalizing a plan to freeze quantum-vulnerable
+  coins now, either as a new BIP or an amendment to BIP 361. Hayashi argues this
+  would clarify how P2TR is treated, encourage earlier migration, and prepare
+  for quantum computers arriving early, and notes the plan could be changed
+  later if the threat changes.
+subject:
+  name: Hayashi
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/e737199f-6a69-4d2a-97b8-d9c4aad5f33bn@googlegroups.com/
+  type: mailing-list
+  title: In defense of a PQ output type
+  date: 2026-04-11
+  retrieved: 2026-12-07
+  quote: |-
+    by formalizing a freezing 
+    plan—either through a new BIP or an amendment to BIP361—I believe we gain 
+    several strategic advantages
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

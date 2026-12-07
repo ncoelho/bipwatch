@@ -1,0 +1,26 @@
+id: stance-ghost-a50233c3
+bip: 361
+kind: stance
+stance: nack
+scope: proposal
+statement: The author opposes BIP 361's restriction of legacy spending, calling
+  it absurd and unnecessary given that threatening quantum computers are likely
+  decades away; they suggest hybrid quantum-resistant addresses instead.
+subject:
+  name: ghost
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#issuecomment-3094503439
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2025-07-20
+  retrieved: 2026-12-07
+  quote: You don't have to restrict any spending! That is just absurd. You should
+    instead just propose hybrid addresses that are quantum resistant and also
+    backwards compatible with ECDSA.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

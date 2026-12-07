@@ -1,0 +1,26 @@
+id: stance-conduition-cfcb5132
+bip: 361
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: conduition sees a future soft fork restricting elliptic-curve
+  spending as the only step that can secure reused addresses, and calls it
+  desirable even with P2MR. He points readers to BIP 361 as the place to
+  contribute to that effort.
+subject:
+  name: conduition
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/sMhLbmV30g91LFREGHE2JfcnoPYAOeUXZpOdeP7rY7aqBDpx0BP4avqHHKIu2JXU5ba5N2CgPDvxe_2lzDqHJsz9bsSInuaqZ5SSstrFJsE=@proton.me/
+  type: mailing-list
+  title: PQC - What is our Goal, Even?
+  date: 2026-04-18
+  retrieved: 2026-12-07
+  quote: Your goal should be to push everyone to commit to an EC-restricting soft
+    fork later (maybe have a look at BIP361 and contribute to that).
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

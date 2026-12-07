@@ -1,0 +1,26 @@
+id: stance-jlopp-bc5c6c03
+bip: 361
+kind: stance
+stance: approach-ack
+scope: proposal
+statement: "jlopp defends the proposal's approach: if quantum computers become a
+  reasonable threat, spending should require an accompanying quantum-safe
+  cryptographic proof, so that legitimate spends cannot look like quantum
+  theft."
+subject:
+  name: jlopp
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#issuecomment-3094493021
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2025-07-20
+  retrieved: 2026-12-07
+  quote: I want spending restricted so that it requires a quantum safe
+    cryptographic proof accompanying it.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: stance-burmese-8d9e78e4
+bip: 361
+kind: stance
+stance: nack
+scope: proposal
+statement: burmese objects to BIP 361's single-chain sunset/freeze approach
+  because it overrides owners' spending rights with no exit. They propose
+  instead a pre-announced, opt-in chain split, so that owners who disagree can
+  keep the legacy chain.
+subject:
+  name: burmese
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/discussion-a-pre-announced-opt-in-chain-split-as-the-endgame-for-quantum-vulnerable-legacy-outputs/3265/1
+  type: forum
+  title: "[Discussion] A pre-announced, opt-in chain split as the endgame for
+    quantum-vulnerable legacy outputs"
+  date: 2026-12-06
+  retrieved: 2026-12-07
+  quote: A sunset/freeze (e.g. BIP-361) overrides owners' spending rights with no
+    exit.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

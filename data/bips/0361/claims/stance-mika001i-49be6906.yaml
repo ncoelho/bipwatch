@@ -1,0 +1,23 @@
+id: stance-mika001i-49be6906
+bip: 361
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Mika001i supports the BIP 361 effort, saying post-quantum migration
+  should be proactive rather than reactive.
+subject:
+  name: Mika001i
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#issuecomment-3090729699
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2025-07-18
+  retrieved: 2026-12-07
+  quote: Post-quantum migration should be pro-active rather than reactive.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

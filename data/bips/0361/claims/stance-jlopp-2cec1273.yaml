@@ -1,0 +1,26 @@
+id: stance-jlopp-2cec1273
+bip: 361
+kind: stance
+stance: ack
+scope: proposal
+statement: "Jameson Lopp, the proposal's author, considers the BIP 361 document
+  ready for publication as a draft. He notes that two issues still need
+  substantial research: a quantum-resistant signature scheme that gains
+  consensus, and a quantum-resistant zero-knowledge proof scheme for recovering
+  funds not migrated before the deadline."
+subject:
+  name: jlopp
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#issuecomment-3977060664
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2026-02-28
+  retrieved: 2026-12-07
+  quote: Yes, I think it's pretty well baked for now.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,29 @@
+id: stance-jsalser-cb672c9f
+bip: 361
+kind: stance
+stance: nack
+scope: proposal
+statement: jsalser criticizes BIP 361's sunsetting approach. They argue it
+  leaves users exposed to a mempool front-running race when public keys are
+  revealed, and they propose a voluntary, non-confiscatory commit-then-reveal
+  soft fork as an alternative to a mandatory freeze.
+subject:
+  name: jsalser
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/post-quantum-migrations-via-commit-then-reveal-ala-bip16-an-alternative-to-sunsetting/2467/1
+  type: forum
+  title: Post-Quantum Migrations via Commit-then-Reveal (ala BIP16) - An
+    Alternative to Sunsetting
+  date: 2026-04-29
+  retrieved: 2026-12-07
+  quote: Current post-quantum (PQ) migration strategies (like BIP 361) focus on
+    address "sunsetting," but they leave users vulnerable to a "mempool race"
+    where a quantum attacker could front-run a migration transaction the moment
+    the public key is revealed
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

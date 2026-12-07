@@ -1,0 +1,26 @@
+id: stance-shocknet-justin-993a6006
+bip: 361
+kind: stance
+stance: nack
+scope: proposal
+statement: shocknet-justin opposes the proposal's forced migration of coins,
+  arguing that a real quantum threat is itself sufficient incentive and that one
+  person's desire to quantum-proof their keys imposes no responsibility on
+  others.
+subject:
+  name: shocknet-justin
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#issuecomment-3075382709
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2025-07-15
+  retrieved: 2026-12-07
+  quote: Forced movement is a non-starter, ones desire to quantum-proof their key
+    does not impart a responsibility on anyone else.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

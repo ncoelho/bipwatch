@@ -1,0 +1,27 @@
+id: stance-jlopp-84d0fca2
+bip: 361
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Jameson Lopp defends BIP 361 against the charge that it is hostile to
+  the community, arguing that its purpose is to stop quantum-capable adversaries
+  from stealing bitcoin. He says the BIP continues ideas from his earlier essay
+  against quantum recovery of bitcoin.
+subject:
+  name: jlopp
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#issuecomment-3092354356
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2025-07-19
+  retrieved: 2026-12-07
+  quote: Simultaneously, this BIP is hostile for quantum capable adversaries
+    because it is saying that you **can't steal bitcoin with your fancy
+    computer**.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

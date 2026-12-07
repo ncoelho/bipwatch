@@ -1,0 +1,27 @@
+id: stance-conduition-cb50470e
+bip: 361
+kind: stance
+stance: needs-research
+scope: proposal
+statement: conduition likes the spirit and motivation of BIP 361 but considers
+  the technical solution not yet fully thought out or researched. He cites no
+  flexibility in height-based activation, no rescue paths for confiscated coins,
+  and a barren technical spec, and suggests splitting it into two BIPs.
+subject:
+  name: conduition
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#pullrequestreview-4110112784
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2026-04-15
+  retrieved: 2026-12-07
+  quote: In spirit, I like this, but i suspect many will not. The paragraphs
+    explaining motivation are mostly valid, but the technical solution proposed
+    is not fully thought-out or researched yet.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

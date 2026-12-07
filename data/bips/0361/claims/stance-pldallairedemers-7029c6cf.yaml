@@ -1,0 +1,26 @@
+id: stance-pldallairedemers-7029c6cf
+bip: 361
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: pldallairedemers argues against letting quantum attackers sweep
+  vulnerable coins, because doing so only funds quantum attackers and could
+  crash the market. They favour closing as much of the attack surface as
+  possible, which supports the idea behind the migration and legacy signature
+  sunset.
+subject:
+  name: pldallairedemers
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#issuecomment-3089968329
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2025-07-18
+  retrieved: 2026-12-07
+  quote: Quantum sweeping does not generate consensus, it only funds quantum.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

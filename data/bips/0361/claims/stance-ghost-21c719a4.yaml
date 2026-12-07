@@ -1,0 +1,25 @@
+id: stance-ghost-21c719a4
+bip: 361
+kind: stance
+stance: nack
+scope: proposal
+statement: The author opposes the BIP 361 draft, arguing it contains no
+  technical proposal and would simply prevent people from spending their
+  bitcoins in the future.
+subject:
+  name: ghost
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#issuecomment-3092389860
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2025-07-19
+  retrieved: 2026-12-07
+  quote: He just want us to not able to spend our Bitcoins in the future. I find
+    not a single technical proposal in this BIP draft.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
