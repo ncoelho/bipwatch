@@ -1,0 +1,26 @@
+id: task-macgyver13-4c08e6af
+bip: 352
+kind: task
+status: addressed
+area: writing
+part_of: BIP 375
+statement: "Clarify in BIP 375's unique identification section how each silent
+  payment output's script is serialized in the unsigned transaction: a 0x00
+  version byte, then the 33-byte scan key, then the 33-byte spend key."
+subject:
+  name: macgyver13
+  type: person
+applies_to_version: 1.1.3
+source:
+  url: https://github.com/bitcoin/bips/pull/2257#discussion_r4474301611
+  type: github
+  title: "bip-0375: say the version byte belongs to the identifier, not to the field"
+  date: 2026-11-04
+  retrieved: 2026-12-06
+  quote: What do you think about specifying the silent payment outputs directly
+    and saying how the script is serialized?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-06
+  reviewed_by: null

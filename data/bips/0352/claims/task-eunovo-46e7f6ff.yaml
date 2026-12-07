@@ -1,0 +1,26 @@
+id: task-eunovo-46e7f6ff
+bip: 352
+kind: task
+status: addressed
+area: engineering
+statement: Decide whether the BIP 352 reference implementation should fully
+  validate the taproot control block length (33 + 32m with m between 0 and 128)
+  per BIP 341 rules; reviewers concluded the existing max-size check is enough
+  given the new consensus-validity assumption.
+subject:
+  name: Eunovo
+  type: person
+applies_to_version: 1.1.3
+source:
+  url: https://github.com/bitcoin/bips/pull/2339#discussion_r4441144160
+  type: github
+  title: "Bip352: Add consensus-validity requirement to Scanning requirements"
+  date: 2026-11-02
+  retrieved: 2026-12-06
+  quote: I think the reference implementation should demonstrate proper validation
+    following the rules.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-06
+  reviewed_by: null
