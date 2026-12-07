@@ -17,7 +17,7 @@ const LATEST_DRAFTS = 6;
 const LATEST_REPO = 12;
 const day = (d: Date | string) => new Date(d).toISOString().slice(0, 10);
 
-export async function weekData(db: pg.Pool, bipsDir: string, to = new Date()): Promise<WeekData> {
+export async function weekData(db: pg.Pool, bipsDir: string, to = new Date(), tracked: number[] = []): Promise<WeekData> {
   const start = new Date(to.getTime() - 7 * 86_400_000);
   const since = start.toISOString();
 
@@ -152,6 +152,45 @@ export async function weekData(db: pg.Pool, bipsDir: string, to = new Date()): P
     .slice(0, 6)
     .map((t) => ({ title: t.title!, url: t.url, source: SOURCE[t.source], posts: t.posts, days: perDay(t.times), bips: titleBips(t.title!).length ? titleBips(t.title!) : t.bips }));
 
+  // How much each tracked BIP is being discussed: posts and people in the last
+  // 7 and 30 days, posts per day over the 7, and its busiest thread of the 7.
+  // For the proposals page, which leads with the most active ones.
+  const since30 = new Date(to.getTime() - 30 * 86_400_000).toISOString();
+  const { rows: recent } = tracked.length
+    ? await db.query<{ bip: number; author: string | null; posted_at: Date; source: string; thread_key: string; title: string | null; url: string | null }>(
+        `SELECT DISTINCT ON (m.bip, d.id) m.bip, d.author, d.posted_at, d.source, d.thread_key,
+                (SELECT t.title FROM documents t WHERE t.source = d.source AND t.thread_key = d.thread_key AND t.title IS NOT NULL ORDER BY t.posted_at NULLS LAST, t.id LIMIT 1) AS title,
+                (SELECT t.url FROM documents t WHERE t.source = d.source AND t.thread_key = d.thread_key ORDER BY t.posted_at NULLS LAST, t.id LIMIT 1) AS url
+           FROM bip_mentions m JOIN documents d ON d.id = m.document_id
+          WHERE m.bip = ANY($1::int[]) AND d.posted_at >= $2 AND d.posted_at <= $3 AND d.source IN ('delving', 'mailing-list', 'github')`,
+        [tracked, since30, to.toISOString()],
+      )
+    : { rows: [] };
+  const activity: NonNullable<WeekData['activity']> = tracked.map((bip) => {
+    const all = recent.filter((r) => r.bip === bip);
+    const week = all.filter((r) => r.posted_at >= start);
+    const threads = new Map<string, { title: string; url: string; source: string; posts: number }>();
+    for (const r of week) {
+      if (!r.title || !r.url) continue;
+      const k = `${r.source} ${r.thread_key}`;
+      const t = threads.get(k) ?? { title: r.title, url: r.url, source: SOURCE[r.source], posts: 0 };
+      t.posts++;
+      threads.set(k, t);
+    }
+    const top = [...threads.values()].sort((a, b) => b.posts - a.posts)[0] ?? null;
+    const last = all.reduce<Date | null>((m, r) => (!m || r.posted_at > m ? r.posted_at : m), null);
+    return {
+      bip,
+      posts7: week.length,
+      people7: new Set(week.map((r) => r.author).filter(Boolean)).size,
+      posts30: all.length,
+      people30: new Set(all.map((r) => r.author).filter(Boolean)).size,
+      days: perDay(week.map((r) => r.posted_at)),
+      last: last ? day(last) : null,
+      top,
+    };
+  });
+
   const feed: WeekData['feed'] = [
     ...merged.map((m) => ({ date: m.date, type: 'merged' as const, title: m.title, url: m.url, bips: m.bips })),
     ...drafts.map((d) => ({ date: d.date, type: 'draft' as const, title: d.title, url: d.url, bips: [] })),
@@ -175,6 +214,7 @@ export async function weekData(db: pg.Pool, bipsDir: string, to = new Date()): P
     discussion: { posts: threads.reduce((n, t) => n + t.posts, 0), threads: threads.length },
     waiting: { open: open.length, median_days: median },
     hot,
+    activity,
     feed,
   };
 }

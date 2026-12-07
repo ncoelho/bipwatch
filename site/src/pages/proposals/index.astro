@@ -1,10 +1,9 @@
 ---
-import { loadAll } from '@bipwatch/data';
+import { loadAll, loadWeek } from '@bipwatch/data';
 import Base from '../../layouts/Base.astro';
-import Dots from '../../components/Dots.astro';
 import StatusPill from '../../components/StatusPill.astro';
 import Freshness from '../../components/Freshness.astro';
-import { CATEGORY_LABEL, bipHref, isPending } from '../../lib/view.ts';
+import { WORK_KINDS, bipHref, isPending } from '../../lib/view.ts';
 
 const all = loadAll();
 const tracked = all.filter((b) => b.bip.bipwatch.tracked);
@@ -26,6 +25,31 @@ const rows = groups.flatMap((g) => g.rows);
 const LAYERS = ['Consensus (soft fork)', 'Consensus (hard fork)', 'Peer Services', 'API/RPC', 'Applications'];
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const monthYear = (d?: string) => (d ? `${MONTHS[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}` : '');
+// The three tracked BIPs most discussed right now: the most people posting
+// about them in the last 7 days, then the most posts, then the last 30 days
+// (data/generated/week.json). People first, so one busy two-person thread
+// does not outrank a proposal many are weighing in on. Without the export,
+// the ones with the most open work.
+const week = loadWeek();
+const activity = new Map((week?.activity ?? []).map((a) => [a.bip, a]));
+const openWork = (b: (typeof all)[number]) => b.claims.filter((c) => WORK_KINDS.includes(c.kind) && c.status !== 'addressed').length;
+const active = [...tracked]
+  .sort((a, b) => {
+    const x = activity.get(a.bip.number), y = activity.get(b.bip.number);
+    return (y?.people7 ?? 0) - (x?.people7 ?? 0) || (y?.posts7 ?? 0) - (x?.posts7 ?? 0) || (y?.people30 ?? 0) - (x?.people30 ?? 0) || openWork(b) - openWork(a);
+  })
+  .slice(0, 3);
+const DAY = (i: number) => (week ? new Date(Date.parse(`${week.from}T00:00:00Z`) + i * 86_400_000).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }) : '');
+const SPARK = { w: 7, gap: 4, h: 24 };
+const spark = (days: number[]) => {
+  const top = Math.max(1, ...days);
+  const peak = days.indexOf(Math.max(...days));
+  return days.map((n, i) => {
+    const h = n ? Math.max(5, Math.round((n / top) * SPARK.h)) : 3;
+    return { x: i * (SPARK.w + SPARK.gap), y: SPARK.h - h, h, peak: n > 0 && i === peak, label: `${DAY(i)}: ${n}` };
+  });
+};
+const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const searchText = (b: (typeof all)[number]) => [`bip ${b.bip.number}`, `bip-${String(b.bip.number).padStart(4, '0')}`, b.bip.title, ...b.bip.authors].join(' ').toLowerCase();
 ---
 <Base title="Proposals · BipWatch" current="proposals">
@@ -36,39 +60,53 @@ const searchText = (b: (typeof all)[number]) => [`bip ${b.bip.number}`, `bip-${S
       <p class="muted">BipWatch keeps an open, sourced record on top of the BIP repository: what problem a proposal solves, who is building it, and what is still missing.</p>
     </header>
 
-    <section>
-      <h2>Tracked proposals</h2>
-      <ul class="tracked">
-        {tracked.map((b) => {
-          const shipped = b.claims.filter((c) => c.kind === 'implementation' && c.implementation?.state === 'shipped').length;
-          const openQs = b.claims.filter((c) => c.kind === 'open-question' && c.status === 'open').length;
+    <section class="active" aria-labelledby="active-h">
+      <header class="activehead">
+        <div>
+          <span class="eyebrow">Most active now</span>
+          <h2 id="active-h">Where the discussion is</h2>
+          <p class="muted">{week?.activity ? <>The tracked proposals the most people posted about in the last 7 days, across the mailing list, Delving Bitcoin and GitHub.</> : <>The tracked proposals with the most open work.</>}</p>
+        </div>
+        <a class="seeall" href="?tracked=1#all-h">All {tracked.length} tracked proposals ↓</a>
+      </header>
+      <ol class="cards">
+        {active.map((b, i) => {
+          const a = activity.get(b.bip.number);
+          const open = openWork(b);
           const pending = b.claims.filter(isPending).length;
           return (
             <li>
               <a href={bipHref(b.bip.number)} class="card">
                 <div class="row">
-                  <span class="mono num">BIP {b.bip.number}</span>
-                  {b.bip.bipwatch.category && <span class="pill accent">{CATEGORY_LABEL[b.bip.bipwatch.category]}</span>}
+                  <span class="mono num">#{i + 1} · BIP {b.bip.number}</span>
+                  <StatusPill status={b.bip.status} />
                 </div>
                 <h3>{b.bip.title}</h3>
-                {b.bip.bipwatch.summary && <p class="muted sum">{b.bip.bipwatch.summary}</p>}
-                <div class="stats tnum">
-                  <span><b>{shipped}</b> shipped implementations</span>
-                  <span><b>{openQs}</b> open questions</span>
-                  {pending > 0 && <span class="pend">{pending} claims pending review</span>}
-                </div>
-                {b.needs && (
-                  <div class="mini">
-                    {Object.entries(b.needs.dimensions).map(([k, d]) => (
-                      <span title={k.replace('_', ' ')}><Dots score={d.score} /></span>
-                    ))}
+                {a && (
+                  <div class="act">
+                    <div class="actnums tnum">
+                      <span><b>{a.people7}</b> {a.people7 === 1 ? 'person' : 'people'}</span>
+                      <span><b>{a.posts7}</b> {a.posts7 === 1 ? 'post' : 'posts'}</span>
+                      <span class="faint">last 7 days</span>
+                    </div>
+                    <svg class="spark" width={7 * SPARK.w + 6 * SPARK.gap} height={SPARK.h} viewBox={`0 0 ${7 * SPARK.w + 6 * SPARK.gap} ${SPARK.h}`} role="img" aria-label={`Posts per day: ${spark(a.days).map((x) => x.label).join(', ')}`}>
+                      {spark(a.days).map((x) => <rect x={x.x} y={x.y} width={SPARK.w} height={x.h} rx="2" class:list={[{ peak: x.peak }]}><title>{x.label}</title></rect>)}
+                    </svg>
                   </div>
                 )}
+                {a?.top && (
+                  <p class="topthread"><span class="faint">Busiest thread</span> {a.top.title} <span class="faint">· {a.top.source} · {plural(a.top.posts, 'post')}</span></p>
+                )}
+                {b.bip.bipwatch.summary && <p class="muted sum">{b.bip.bipwatch.summary}</p>}
+                <div class="stats tnum">
+                  <span><b>{open}</b> open {open === 1 ? 'item' : 'items'} of work</span>
+                  {pending > 0 && <span class="pend">{pending} claims pending review</span>}
+                </div>
               </a>
             </li>
           );
         })}
-      </ul>
+      </ol>
     </section>
 
     <section class="all" data-all aria-labelledby="all-h">
@@ -137,17 +175,30 @@ const searchText = (b: (typeof all)[number]) => [`bip ${b.bip.number}`, `bip-${S
   section { display: flex; flex-direction: column; gap: 14px; }
   section h2 { font-size: 18px; }
   ul { list-style: none; margin: 0; padding: 0; }
-  .tracked { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
-  .card { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; text-decoration: none; height: 100%; transition: border-color .15s; }
-  .card:hover { border-color: var(--accent); }
+  .activehead { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 24px; flex-wrap: wrap; }
+  .activehead > div { display: flex; flex-direction: column; gap: 8px; max-width: 680px; }
+  .activehead h2 { font-size: 24px; }
+  .seeall { font-size: 14px; white-space: nowrap; }
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .card { display: flex; flex-direction: column; gap: 12px; padding: 20px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px; text-decoration: none; color: inherit; height: 100%; transition: background-color 160ms ease, border-color 160ms ease; }
+  .card:hover, .card:focus-visible { background: var(--card); border-color: var(--line-strong); }
   .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .num { font-size: 13px; color: var(--faint); }
-  .card h3 { font-size: 20px; }
-  .sum { font-size: 14px; }
-  .stats { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--muted); }
+  .card h3 { font-size: 20px; line-height: 1.2; color: var(--fg); }
+  .act { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 12px 14px; background: var(--inset); border-radius: 10px; }
+  .actnums { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 13px; color: var(--muted); }
+  .actnums b { color: var(--fg); font-size: 20px; font-weight: 650; margin-right: 3px; }
+  .spark { display: block; flex: none; }
+  .spark rect { fill: #47506A; }
+  .spark rect.peak { fill: var(--info); }
+  .topthread { font-size: 13.5px; line-height: 1.45; color: var(--fg-2); margin: 0; }
+  .topthread .faint:first-child { display: block; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 2px; }
+  .sum { font-size: 14px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin: 0; }
+  .stats { margin-top: auto; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--muted); }
   .stats b { color: var(--fg); font-weight: 600; }
-  .pend { color: var(--accent); }
-  .mini { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 8px; border-top: 1px dashed var(--line); }
+  .pend { color: var(--warn); }
+  @media (max-width: 960px) { .cards { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
   .all { gap: 18px; }
   .allhead { display: flex; flex-direction: column; gap: 8px; max-width: 760px; }
   .allhead h2 { display: flex; align-items: baseline; gap: 10px; }
