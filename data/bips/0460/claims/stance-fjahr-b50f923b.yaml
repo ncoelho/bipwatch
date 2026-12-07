@@ -1,0 +1,31 @@
+id: stance-fjahr-b50f923b
+bip: 460
+kind: stance
+stance: concept-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2212
+  title: "BIP460: CISA for Taproot Key Path Spends"
+statement: fjahr, the proposal's author, supports his planned revision that
+  drops the 0xbb opt-out marker so opted-out inputs become plain BIP 341 key
+  path spends, with the aggregation markers moved to the sighash byte position.
+  He says this makes adoption easier because wallets can reuse existing Taproot
+  signing code, and it saves a byte per opted-out input.
+subject:
+  name: fjahr
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2212#issuecomment-5387112895
+  type: github
+  title: "BIP460: CISA for Taproot Key Path Spends"
+  date: 2026-08-23
+  retrieved: 2026-12-07
+  quote: By now I believe that this is an improvement even if there is no
+    combination with a PQ P2TRv2 proposal so I plan to update the pull shortly
+    if I didn't overlook any serious issues.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

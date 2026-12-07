@@ -1,0 +1,27 @@
+id: stance-russell-o-connor-6cbd8a5f
+bip: 460
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Russell O'Connor strongly supports the idea of cross-input signature
+  aggregation, calling it the most important forthcoming development for
+  Bitcoin. In this 2018 design discussion he prefers an extended-transaction
+  design over the 'expedient' one, because the latter has unintended semantic
+  consequences.
+subject:
+  name: Russell O'Connor
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAMZUoK=A0CXVw81TeKhRSwPOp39qwqwyQ0_zoKLq8kONko14Ng@mail.gmail.com/
+  type: mailing-list
+  title: Design approaches for Signature Aggregation
+  date: 2018-01-30
+  retrieved: 2026-12-07
+  quote: cross-input signature aggregation is the most important forthcoming
+    development for Bitcoin
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
