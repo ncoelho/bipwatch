@@ -1,0 +1,26 @@
+id: objection-ismaelsadeeq-ef20e37b
+bip: 352
+kind: objection
+status: open
+area: engineering
+part_of: wallet support
+statement: In the Bitcoin Core BIP 352 implementation, replace PrevoutsSummary's
+  public default constructor and mutable Get() with a private constructor, a
+  static Create factory returning std::optional, and a const-only accessor, so
+  an unpopulated summary cannot be passed to Scan.
+subject:
+  name: ismaelsadeeq
+  type: person
+applies_to_version: 1.1.1
+source:
+  url: https://github.com/bitcoin/bitcoin/pull/35301#discussion_r4070468499
+  type: github
+  title: "Silent Payments: Implement bip352 (take 2)"
+  date: 2026-09-22
+  retrieved: 2026-12-07
+  quote: I'd suggest a factory that guarantees a valid, immutable value
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

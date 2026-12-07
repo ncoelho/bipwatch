@@ -1,0 +1,28 @@
+id: task-josibake-b852b671
+bip: 352
+kind: task
+status: open
+area: engineering
+part_of: wallet support
+statement: In the Bitcoin Core silent payments implementation, remove silent
+  payment addresses from DecodeDestination and add a dedicated silent payments
+  address decoder in common for wallets and RPCs.
+subject:
+  name: josibake
+  type: person
+applies_to_version: 1.1.1
+source:
+  url: https://github.com/bitcoin/bitcoin/pull/35301#discussion_r3812554401
+  type: github
+  title: "Silent Payments: Implement bip352 (take 2)"
+  date: 2026-08-19
+  retrieved: 2026-12-07
+  quote: we would completely remove silent payments from the DecodeDestination
+    function, because this returns a CTxDestination. This means we will need to
+    introduce a silent payments specific decoder in `common`, for wallets and
+    RPCs.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

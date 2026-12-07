@@ -1,0 +1,27 @@
+id: task-sebastian-falbesoner-2ad95753
+bip: 352
+kind: task
+status: addressed
+area: engineering
+part_of: libsecp256k1 silentpayments module
+statement: Resolve the undocumented requirement in the libsecp256k1 silent
+  payments API that pointers be NULL when the accompanying key list size is
+  zero, either by documenting it or by dropping it.
+subject:
+  name: Sebastian Falbesoner
+  type: person
+applies_to_version: 1.1.1
+source:
+  url: https://github.com/bitcoin/bitcoin/pull/35301#discussion_r3946630066
+  type: github
+  title: "Silent Payments: Implement bip352 (take 2)"
+  date: 2026-09-07
+  retrieved: 2026-12-07
+  quote: Opened https://github.com/bitcoin-core/secp256k1/issues/1930 to discuss
+    whether it makes more sense to fix the docs or drop the "must be NULL"
+    requirement for empty key lists.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: task-sebastian-falbesoner-bafcc1a1
+bip: 352
+kind: task
+status: open
+area: engineering
+part_of: wallet support
+statement: In Bitcoin Core's silent payments implementation, pass
+  SCRIPT_VERIFY_NONE instead of MANDATORY_SCRIPT_VERIFY_FLAGS when evaluating
+  scriptSigs to extract input pubkeys, so that a future soft fork cannot cause
+  historical transactions to be rejected during scanning.
+subject:
+  name: Sebastian Falbesoner
+  type: person
+applies_to_version: 1.1.1
+source:
+  url: https://github.com/bitcoin/bitcoin/pull/35301#discussion_r4041336491
+  type: github
+  title: "Silent Payments: Implement bip352 (take 2)"
+  date: 2026-09-17
+  retrieved: 2026-12-07
+  quote: simply passing zero a.k.a. `SCRIPT_VERIFY_NONE` here should be just fine?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

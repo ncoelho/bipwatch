@@ -1,0 +1,27 @@
+id: task-eunovo-257f3453
+bip: 352
+kind: task
+status: addressed
+area: research
+part_of: wallet support
+statement: Benchmark the label cache in the Bitcoin Core silent payments
+  implementation, comparing std::map keyed by CPubKey against std::unordered_map
+  keyed by CKeyID with a salted hasher, targeting support for 100,000 labels.
+subject:
+  name: Eunovo
+  type: person
+applies_to_version: 1.1.1
+source:
+  url: https://github.com/bitcoin/bitcoin/pull/35301#discussion_r3369164663
+  type: github
+  title: "Silent Payments: Implement bip352 (take 2)"
+  date: 2026-06-07
+  retrieved: 2026-12-07
+  quote: We'll have to check if it's better to use a `CPubKey + std::map<CPubKey,
+    uint256>` or `CKeyID + std::unordered_map<CKeyID, uint256,
+    SaltedSipHasher>`.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
