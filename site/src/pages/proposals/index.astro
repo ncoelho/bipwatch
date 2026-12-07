@@ -140,7 +140,7 @@ const searchText = (b: (typeof all)[number]) => [`bip ${b.bip.number}`, `bip-${S
             <tr class="grp"><th scope="colgroup" colspan="5">{g.label} <span class="mono gn" data-group-count>{g.rows.length}</span></th></tr>
             {g.rows.map((b) => (
               <tr class:list={[{ 'is-tracked': b.bip.bipwatch.tracked }]} data-row data-status={b.bip.status} data-layer={b.bip.layer ?? 'none'} data-tracked={b.bip.bipwatch.tracked ? '1' : undefined} data-text={searchText(b)}>
-                <td class="c-num mono"><a href={bipHref(b.bip.number)} tabindex="-1" aria-hidden="true">{b.bip.number}</a></td>
+                <td class="c-num mono" aria-hidden="true">{b.bip.number}</td>
                 <td class="c-title">
                   <a href={bipHref(b.bip.number)}><span class="sr">BIP {b.bip.number}: </span>{b.bip.title}</a>
                   {b.bip.bipwatch.tracked && <span class="pill accent tiny">Tracked</span>}
@@ -231,10 +231,15 @@ const searchText = (b: (typeof all)[number]) => [`bip ${b.bip.number}`, `bip-${S
   .bips tr.is-tracked td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
   .bips tr.is-tracked:hover { background: #2A1B0F; }
   .c-num { width: 64px; color: var(--faint); }
-  .c-num a { color: inherit; text-decoration: none; }
   .c-title { width: 100%; }
+  /* The whole row opens the BIP: the title link is stretched over it, so
+     there is still one link per row for keyboards and screen readers. */
+  .bips tr[data-row] { position: relative; cursor: pointer; }
   .c-title a { color: var(--fg); text-decoration: none; }
-  .c-title a:hover { color: var(--link-hover); text-decoration: underline; }
+  .c-title a::after { content: ''; position: absolute; inset: 0; }
+  .c-title a:focus-visible { outline: none; }
+  .bips tr[data-row]:has(a:focus-visible) { outline: 2px solid var(--link); outline-offset: -2px; }
+  .bips tr[data-row]:hover .c-title a { color: var(--link-hover); }
   .c-title .pill { margin-left: 8px; }
   .c-layer { color: var(--muted); font-size: 13px; white-space: nowrap; }
   .c-st { white-space: nowrap; }
