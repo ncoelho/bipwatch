@@ -17,4 +17,15 @@ spec:
   revision: 5117f5831bcbf0485949e5951d2954b792eded28
   synced: 2026-12-07
 bipwatch:
-  tracked: false
+  tracked: true
+  category: in-development
+  # Adoption is wallet and hardware support for codex32 backups.
+  adoption_measure: wallet-coverage
+  summary: >-
+    codex32: a checksummed base32 format for backing up and restoring a BIP
+    32 wallet's master seed, with an error-correcting checksum and optional
+    Shamir secret sharing into up to 31 shares. It is designed so checksums,
+    splitting and recovery can be done by hand with pen and paper.
+  # Matched by the mention index; "BIP <n>" and spec links are found without them.
+  aliases:
+    - codex32

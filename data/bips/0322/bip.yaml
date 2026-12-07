@@ -32,4 +32,17 @@ spec:
   revision: 99ece780c80af963cfd22eb23a46d3756f1d3a59
   synced: 2026-12-07
 bipwatch:
-  tracked: false
+  tracked: true
+  category: ready-to-build
+  # Complete: what it needs is wallet and signer support.
+  adoption_measure: wallet-coverage
+  summary: >-
+    A standard for signed messages based on Bitcoin Script, so coins under
+    any script can in principle be signed for, not only P2PKH addresses. The
+    signature resembles an unspendable transaction, so existing signing
+    hardware can make it. It shows a signer can control funds sent to an
+    address, not that they sent a past transaction.
+  # Matched by the mention index; "BIP <n>" and spec links are found without them.
+  aliases:
+    - generic signed message
+    - generic message signing

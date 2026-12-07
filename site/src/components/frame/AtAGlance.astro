@@ -95,6 +95,8 @@ const month = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-G
       </div>
     </div>
   </section>
+) : tracked ? (
+  <p class="invite">BipWatch started tracking this proposal recently. Open work and positions are being gathered from the archive, and the assessment of what it needs follows once there is enough to go on.</p>
 ) : (
   <p class="invite">BipWatch doesn’t track this proposal in depth yet, so there is no assessment of what it needs, and no open work or positions gathered. <a href="https://github.com/ncoelho/bipwatch">Help add it</a>.</p>
 )}

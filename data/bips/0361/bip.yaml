@@ -19,4 +19,16 @@ spec:
   revision: da7cc678d522c7ff09d3d4e3b5de1a1ccc1e90c9
   synced: 2026-12-07
 bipwatch:
-  tracked: false
+  tracked: true
+  category: in-development
+  # Consensus change that follows a post-quantum output type such as BIP 360.
+  adoption_measure: activation-and-usage
+  summary: >-
+    Follows the adoption of a post-quantum output type with a pre-announced
+    sunset of ECDSA and Schnorr signatures. Phase A stops sending to
+    quantum-vulnerable addresses. Phase B, at a flag day five years after
+    activation, restricts ECDSA and Schnorr spends to a quantum-safe rescue
+    protocol.
+  # Matched by the mention index; "BIP <n>" and spec links are found without them.
+  aliases:
+    - legacy signature sunset

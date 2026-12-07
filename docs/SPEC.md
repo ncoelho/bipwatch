@@ -57,6 +57,14 @@ Chosen by the owner on 2026-11-13: three consensus proposals and three applicati
 | 353 + 321 | DNS Payment Instructions + URI Scheme | Applications | Complete | tracked (as a pair) |
 | 324 | Version 2 P2P Encrypted Transport Protocol | Peer Services | Deployed | tracked (layer example) |
 | 22 | getblocktemplate - Fundamentals | API/RPC | Deployed | tracked (layer example) |
+| 375 | Sending Silent Payments with PSBTs | Applications | Draft | tracked 2026-12-07 |
+| 361 | Post Quantum Migration and Legacy Signature Sunset | Consensus (soft fork) | Draft | tracked 2026-12-07 |
+| 322 | Generic Signed Message Format | Applications | Complete | tracked 2026-12-07 |
+| 93 | codex32: Checksummed SSSS-aware BIP32 seeds | Applications | Draft | tracked 2026-12-07 |
+| 458 | Half-Aggregation of BIP 340 Signatures | Applications | Draft | tracked 2026-12-07 |
+| 460 | CISA for Taproot Key Path Spends in SegWit v2 | Consensus (soft fork) | Draft | tracked 2026-12-07 |
+
+Added by the owner on 2026-12-07, ranked by archive activity in the last 90 days and the last year (Deployed BIPs and numbers without a spec left out): 375 (BIP 352's PSBT companion), 361 (the migration that pairs with 360), 322 (Complete; adoption is the question), then 93, 458 and 460. Summaries come from each spec's abstract and, with the aliases, are pending owner review. Until the needs job has run, their pages say tracking has just started.
 
 **One BIP per layer** (owner, 2026-11-13), because each layer will get its own page design: what a proposal needs, and what "adopted" means, differ by layer. Consensus (soft fork) has 54, 448 and 360; Applications has 352, 77 and 353 + 321; Peer Services has 324; API/RPC has 22. Consensus (hard fork) has no open BIPs, so none is tracked. The examples also cover the stages: Draft (448, 360, 77), Complete (54, 352, 353, 321) and Deployed (324, 22).
 
