@@ -1,0 +1,27 @@
+id: stance-kallewoof-9da2677e
+bip: 322
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1279
+  title: clarify message serialization and add test vectors to BIP-322
+statement: kallewoof self-ACKed his own change to BIP 322 that clarifies message
+  serialization and adds test vectors, saying he considers nothing in it
+  controversial and intends to merge it soon.
+subject:
+  name: kallewoof
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1279#issuecomment-1029631449
+  type: github
+  title: clarify message serialization and add test vectors to BIP-322
+  date: 2022-02-04
+  retrieved: 2026-12-07
+  quote: Self-ACK f52e047d09d6ddc7c2dbf6549dfdc91c09e9a026
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

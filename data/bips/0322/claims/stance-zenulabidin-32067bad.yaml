@@ -1,0 +1,30 @@
+id: stance-zenulabidin-32067bad
+bip: 322
+kind: stance
+stance: concept-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1352
+  title: "[BIP322] remove empty message requirement for full (proof-of-funds) proofs"
+statement: ZenulAbidin proposes amending BIP 322 so that Full (proof-of-funds)
+  proofs keep a message. This would let one signature prove control of both an
+  address and UTXOs, instead of requiring two separate proofs for verifiers that
+  are not full nodes.
+subject:
+  name: ZenulAbidin
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1352
+  type: github
+  title: "[BIP322] remove empty message requirement for full (proof-of-funds) proofs"
+  date: 2022-08-13
+  retrieved: 2026-12-07
+  quote: Currently, you need to make two separate proofs to demonstrate control
+    over both the address and for UTXOs, since most verifiers are not full nodes
+    and have no UTXO set.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: stance-rxgrant-84765d4d
+bip: 322
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: rxgrant argues that BIP 322 signatures have meaning in human-mediated
+  contexts and that reliable code to check them is useful, even without
+  double-spend protection. Their view is that the BIP should go ahead and warn
+  about these limitations.
+subject:
+  name: rxgrant
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1347#discussion_r942962513
+  type: github
+  title: "BIP 322: Explain various signature intents, add TODOs"
+  date: 2022-08-10
+  retrieved: 2026-12-07
+  quote: I think the signatures do have meaning, but in the realm of
+    human-mediated concerns, rather than the realm of Bitcoin blockchain
+    transaction ordering.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

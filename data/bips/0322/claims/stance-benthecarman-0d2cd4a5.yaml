@@ -1,0 +1,27 @@
+id: stance-benthecarman-0d2cd4a5
+bip: 322
+kind: stance
+stance: concept-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1242
+  title: Allow Taproot outputs in BIP 322
+statement: benthecarman proposed amending BIP 322 so that it allows Taproot
+  (segwit v1) outputs, arguing that the BIP should support them now that Taproot
+  has activated.
+subject:
+  name: benthecarman
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1242
+  type: github
+  title: Allow Taproot outputs in BIP 322
+  date: 2021-11-23
+  retrieved: 2026-12-07
+  quote: With taproot activated now it should allow for segwit v1
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

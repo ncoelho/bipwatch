@@ -1,0 +1,25 @@
+id: stance-rxgrant-ce125b7f
+bip: 322
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: rxgrant, responding to doubt that BIP 322 adds value on its own,
+  argues that a way to show a UTXO's script can be satisfied is obviously
+  valuable.
+subject:
+  name: rxgrant
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1347#issuecomment-1211755176
+  type: github
+  title: "BIP 322: Explain various signature intents, add TODOs"
+  date: 2022-08-11
+  retrieved: 2026-12-07
+  quote: I think having a way to show that a UTXO's script can be satisfied is
+    obviously valuable.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

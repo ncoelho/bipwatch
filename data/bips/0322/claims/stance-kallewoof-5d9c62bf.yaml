@@ -1,0 +1,29 @@
+id: stance-kallewoof-5d9c62bf
+bip: 322
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1003
+  title: "BIP-322: switch to using tx based approach"
+statement: Kalle Alm agrees with Luke Dashjr's suggested amendment to require
+  message_challenge to be OP_TRUE for proof of funds, since provers sign the
+  inputs anyway. He asks whether the signatures are guaranteed to commit to the
+  BIP-322 input.
+subject:
+  name: kallewoof
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1003#issuecomment-703960511
+  type: github
+  title: "BIP-322: switch to using tx based approach"
+  date: 2020-10-06
+  retrieved: 2026-12-07
+  quote: Requiring message_challenge to be `OP_TRUE` for proof of funds is a good
+    idea, yep.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: stance-benthecarman-8ea8f50d
+bip: 322
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1279
+  title: clarify message serialization and add test vectors to BIP-322
+statement: benthecarman approved a pull request that clarifies how messages are
+  serialized in BIP 322 and adds test vectors.
+subject:
+  name: benthecarman
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1279#issuecomment-1029632040
+  type: github
+  title: clarify message serialization and add test vectors to BIP-322
+  date: 2022-02-04
+  retrieved: 2026-12-07
+  quote: ack f52e047d09d6ddc7c2dbf6549dfdc91c09e9a026
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

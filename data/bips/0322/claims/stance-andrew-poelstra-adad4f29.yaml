@@ -1,0 +1,31 @@
+id: stance-andrew-poelstra-adad4f29
+bip: 322
+kind: stance
+stance: concept-ack
+scope: change
+statement: Andrew Poelstra supported a proposed amendment to BIP 322 that uses
+  the "inconclusive" result to signal signatures relying on future consensus
+  rules and makes explicit that conforming validators never disagree on valid vs
+  invalid. He said he would add it to his pull request.
+subject:
+  name: Andrew Poelstra
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://gnusha.org/pi/bitcoindev/20201222011142.GF106279@boulet/
+  type: mailing-list
+  title: BIP-0322 (generic signmessage) improvements
+  date: 2020-12-22
+  retrieved: 2026-12-07
+  quote: >-
+    Now that
+
+    you say this, it's obvious that this is desireable, and also obvious that
+    using
+
+    the "inconclusive" state is an elegant way to achieve this.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

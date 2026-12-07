@@ -1,0 +1,25 @@
+id: stance-kallewoof-a54a1b61
+bip: 322
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: kallewoof considers the existing Trezor-style workaround for signing
+  with segwit addresses acceptable for now, but sees the BIP 322 generic signed
+  message format as the better long-term solution.
+subject:
+  name: kallewoof
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/725#issuecomment-420521630
+  type: github
+  title: "BIP 322: Generic Signed Message Format"
+  date: 2018-09-12
+  retrieved: 2026-12-07
+  quote: That seems like a good temporary workaround but I think the proposal here
+    is a better long term solution.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

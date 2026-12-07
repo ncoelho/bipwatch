@@ -1,0 +1,25 @@
+id: stance-profedustream-7c29f6ec
+bip: 322
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: ProfEduStream supports BIP 322 as necessary because their Bitcoin
+  association cannot sign proof-of-ownership messages with a multisig wallet,
+  which apps like Swiss Bitcoin Pay and Peach require.
+subject:
+  name: ProfEduStream
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1347#issuecomment-2090701376
+  type: github
+  title: "BIP 322: Explain various signature intents, add TODOs"
+  date: 2024-05-02
+  retrieved: 2026-12-07
+  quote: I'm unsure why BIP322 hasn't been pushed or addressed in the past few
+    months/years, but I want to highlight its necessity.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

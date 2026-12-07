@@ -1,0 +1,30 @@
+id: stance-kallewoof-cf4813e4
+bip: 322
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1003
+  title: "BIP-322: switch to using tx based approach"
+statement: kallewoof argued against the suggestion to make only the simple
+  signature case mandatory, with the proof-of-funds cases optional or moved to a
+  separate BIP. He says the other cases are only useful if they are a required
+  part of the spec, and that even the simple case needs most of the same
+  machinery.
+subject:
+  name: kallewoof
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1003#issuecomment-709868936
+  type: github
+  title: "BIP-322: switch to using tx based approach"
+  date: 2020-10-16
+  retrieved: 2026-12-07
+  quote: It feels like it wouldn't be useful to have 1-2 unless they were a
+    non-optional part of the specification.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,29 @@
+id: stance-murch-c9f5afd5
+bip: 322
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2141
+  title: "BIP-0322: clarify motivation/purpose, add prefix, clarify Proof of Funds
+    format, describe PSBT based signing"
+statement: Murch approved the pull request updating BIP 322, which clarifies its
+  motivation, adds a prefix, clarifies the Proof of Funds format and describes
+  PSBT-based signing, and suggested publishing it once the author is done.
+subject:
+  name: Murch
+  type: person
+applies_to_version: 1.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2141#pullrequestreview-4234919896
+  type: github
+  title: "BIP-0322: clarify motivation/purpose, add prefix, clarify Proof of Funds
+    format, describe PSBT based signing"
+  date: 2026-05-06
+  retrieved: 2026-12-07
+  quote: ACK. Looks good to me.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

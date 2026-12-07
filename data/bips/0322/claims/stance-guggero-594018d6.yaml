@@ -1,0 +1,30 @@
+id: stance-guggero-594018d6
+bip: 322
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2188
+  title: "BIP-0322: remove address optionality for PoF"
+statement: guggero proposes making the address mandatory for BIP 322 proof of
+  funds, cleaning up a leftover from an earlier change. He prefers this over
+  assuming OP_TRUE for an empty address, which he thinks could open up
+  vulnerabilities.
+subject:
+  name: guggero
+  type: person
+applies_to_version: 1.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2188
+  type: github
+  title: "BIP-0322: remove address optionality for PoF"
+  date: 2026-06-02
+  retrieved: 2026-12-07
+  quote: The alternative to removing the optionality of the address would be to
+    assume `OP_TRUE` in case of an empty address. But that sounds like it could
+    open up any number of potential vulnerabilities.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

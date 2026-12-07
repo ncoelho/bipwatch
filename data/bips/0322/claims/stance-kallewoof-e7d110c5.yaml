@@ -1,0 +1,26 @@
+id: stance-kallewoof-e7d110c5
+bip: 322
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1352
+  title: "[BIP322] remove empty message requirement for full (proof-of-funds) proofs"
+statement: kallewoof approved the change to BIP 322 that removes the requirement
+  for an empty message in full (proof-of-funds) proofs.
+subject:
+  name: kallewoof
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1352#issuecomment-2087972374
+  type: github
+  title: "[BIP322] remove empty message requirement for full (proof-of-funds) proofs"
+  date: 2024-05-01
+  retrieved: 2026-12-07
+  quote: ACK
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

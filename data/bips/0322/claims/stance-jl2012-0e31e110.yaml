@@ -1,0 +1,31 @@
+id: stance-jl2012-0e31e110
+bip: 322
+kind: stance
+stance: conditional
+condition: The signature hash computation must be modified (e.g. setting high
+  bits of nSigHash) so the fake transaction could never be valid on mainnet.
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/725
+  title: "BIP 322: Generic Signed Message Format"
+statement: jl2012 supports the suggested amendment to build BIP 322 signatures
+  as a fake bitcoin-like transaction rather than a custom format, provided the
+  sighash is altered so the transaction can't be valid on mainnet. He warns that
+  reusing hardware signers unchanged would be dangerous.
+subject:
+  name: jl2012
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/725#issuecomment-420040430
+  type: github
+  title: "BIP 322: Generic Signed Message Format"
+  date: 2018-09-10
+  retrieved: 2026-12-07
+  quote: I agree with @maaku , except that the `SignatureHash()` must be slightly
+    modified to make sure that the "fake tx" couldn't be valid on the mainnet.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,31 @@
+id: stance-luke-dashjr-e851b6fd
+bip: 322
+kind: stance
+stance: conditional
+condition: BIP 322 is stripped down to the one case actually implemented (Simple
+  signatures) before being marked Final; a system covering all use cases should
+  be a new BIP.
+scope: proposal
+statement: Luke Dashjr thinks the current BIP 322 draft cannot be developed
+  further without breaking compatibility, since it is already implemented. He
+  says it should be cut down to the implemented Simple case and marked Final,
+  with any complete signature system proposed as a new BIP.
+subject:
+  name: Luke Dashjr
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1598#issuecomment-2142717809
+  type: github
+  title: "bip-0322: add another valid sig vector not to confuse"
+  date: 2024-05-31
+  retrieved: 2026-12-07
+  quote: IMO at this stage, it should be stripped down to the one case actually
+    implemented (afaik just Simple) and marked Final (if someone wants to
+    complete a new signature system that actually covers all the use cases
+    correctly, it should be a new BIP).
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

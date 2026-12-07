@@ -1,0 +1,28 @@
+id: stance-apoelstra-28271d6c
+bip: 322
+kind: stance
+stance: approach-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1048
+  title: "bip322: (another) significant overhaul"
+statement: In review of a pull request overhauling BIP 322, apoelstra found
+  reasonable the handling that keeps the old base64 signmessage format usable
+  for P2PKH addresses. He said he would personally prefer to deprecate that
+  format, but recommending a move away from it would be needlessly breaking.
+subject:
+  name: apoelstra
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1048#discussion_r551518974
+  type: github
+  title: "bip322: (another) significant overhaul"
+  date: 2021-01-04
+  retrieved: 2026-12-07
+  quote: Yeah I think this is reasonable.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

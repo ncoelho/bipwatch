@@ -1,0 +1,29 @@
+id: stance-andrew-poelstra-6530e601
+bip: 322
+kind: stance
+stance: concept-ack
+scope: change
+statement: Andrew Poelstra proposes a rewrite of BIP 322. It merges the
+  consensus and upgradeable rules and redefines the "inconclusive" state, so
+  that validators can implement the BIP while supporting only a subset of
+  Script. He argues this answers opposition to the BIP's requirement for a full
+  script interpreter.
+subject:
+  name: Andrew Poelstra
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://gnusha.org/pi/bitcoindev/20201218152720.GW106279@boulet/
+  type: mailing-list
+  title: BIP-0322 (generic signmessage) improvements
+  date: 2020-12-18
+  retrieved: 2026-12-07
+  quote: |-
+    The goal is that implementors are able
+       to be meaningfully BIP-0322 while only supporting a subset of
+       Script
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
