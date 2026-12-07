@@ -1,0 +1,22 @@
+id: task-junderw-74543508
+bip: 341
+kind: task
+status: addressed
+area: testing
+statement: Convert the BIP 341 wallet test vectors into a JSON file format.
+subject:
+  name: junderw
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1225#issuecomment-957028666
+  type: github
+  title: BIP341 test vectors
+  date: 2021-11-02
+  retrieved: 2026-12-07
+  quote: Eventually I'm going to convert this to a JSON file
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

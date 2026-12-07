@@ -1,0 +1,27 @@
+id: open-question-0300dbdd1b-aa1951ca
+bip: 341
+kind: open-question
+status: open
+area: design
+part_of: unstructured annex bip
+statement: Decide whether the taproot annex form 0x50 0x00 <bytes> should be
+  reserved as unstructured data with no consensus meaning, and whether any
+  future consensus extension would need that prefix for something else.
+subject:
+  name: 0300dbdd1b
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/defining-0x50-0x00-as-unstructured-taproot-annex-data/2620/1
+  type: forum
+  title: Defining 0x50 0x00 as unstructured taproot annex data
+  date: 2026-06-16
+  retrieved: 2026-12-07
+  quote: whether `0x50 0x00 <bytes>` should be treated as the unstructured annex
+    form, and whether there are reasons future consensus extensions would need
+    to use that same form for something else.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

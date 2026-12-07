@@ -1,0 +1,26 @@
+id: task-jonasnick-110d2194
+bip: 341
+kind: task
+status: addressed
+area: writing
+statement: Reword the note about secret key negation so it does not read as an
+  instruction to negate before calling taproot_tweak_seckey, and drop the claim
+  that 32-byte public keys have even or odd Y.
+subject:
+  name: jonasnick
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1224#discussion_r739867268
+  type: github
+  title: "BIP341/342: Implementation clarifications"
+  date: 2021-10-31
+  retrieved: 2026-12-07
+  quote: This could be misunderstood as an instruction to negate the secret key
+    before calling `taproot_tweak_seckey`. Also, public keys are 32 byte arrays
+    and therefore don't have even- or odd-Y
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

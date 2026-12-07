@@ -1,0 +1,26 @@
+id: task-russell-o-connor-2da5847c
+bip: 341
+kind: task
+status: addressed
+area: design
+statement: Decide whether to split sha_outputs into separate hashes of output
+  values and output scriptPubKeys, so that fee computation does not require
+  processing scripts.
+subject:
+  name: Russell O'Connor
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAMZUoKm9sogtKS0YqOz8JNNbiiwBdkPbdEvf67yzcJr1BZ7_wA@mail.gmail.com/
+  type: mailing-list
+  title: "BIP-341: Committing to all scriptPubKeys in the signature message"
+  date: 2020-05-01
+  retrieved: 2026-12-07
+  quote: |-
+    propose separating the hashing of the output values
+    from the output ScriptPubKeys in `sha_outputs`
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

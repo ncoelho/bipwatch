@@ -1,0 +1,26 @@
+id: objection-bryan-bishop-20e82eef
+bip: 341
+kind: objection
+status: addressed
+area: writing
+statement: Advise that unspendable internal keys use a NUMS point randomized
+  with a single-use value rather than a few well-known constants, so wallets
+  cannot be fingerprinted.
+subject:
+  name: Bryan Bishop
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CABaSBaycBpXVhh0q7hHe05_=4nsR0ExWgQOsGwmNWZJWyggBgg@mail.gmail.com/
+  type: mailing-list
+  title: "Taproot public NUMS optimization (Re: Taproot (and graftroot) complexity)"
+  date: 2020-02-09
+  retrieved: 2026-12-07
+  quote: Instead, the NUMS point should only be used when a single use nonce can
+    be sent, so that NUMS cannot be distinguished from a normal Taproot to a
+    third party
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

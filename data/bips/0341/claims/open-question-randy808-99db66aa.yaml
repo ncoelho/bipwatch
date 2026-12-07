@@ -1,0 +1,25 @@
+id: open-question-randy808-99db66aa
+bip: 341
+kind: open-question
+status: addressed
+area: writing
+statement: Clarify why taproot_sign_key in the key path spending section takes a
+  script_tree parameter, and handle the case where there is no script path.
+subject:
+  name: Randy808
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1348#issuecomment-1210678188
+  type: github
+  title: Update bip-0341.mediawiki
+  date: 2022-08-10
+  retrieved: 2026-12-07
+  quote: why `script_tree` is a parameter to the `taproot_sign_key` in the
+    'Spending using the key path' section when no script is needed to compute
+    the tweak_seckey for a key path signature
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

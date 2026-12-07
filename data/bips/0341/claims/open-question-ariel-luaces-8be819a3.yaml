@@ -1,0 +1,24 @@
+id: open-question-ariel-luaces-8be819a3
+bip: 341
+kind: open-question
+status: addressed
+area: activation
+statement: Decide whether Taproot activation should drop its signaling threshold
+  from a supermajority (90-95%) to a simple majority (50%+1) during a final
+  MUST_SIGNAL phase instead of using a LOT flag.
+subject:
+  name: Ariel Luaces
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAOv1TniX-tkGQuLvHB23QcUSJ+VwzzopTnEgchVYDDGuLbB92w@mail.gmail.com/
+  type: mailing-list
+  title: Supermajority then simple majority Taproot Activation
+  date: 2021-03-05
+  retrieved: 2026-12-07
+  quote: To minimise the signal from 90% to 50%+1 during the MUST_SIGNAL phase.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

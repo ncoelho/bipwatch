@@ -1,0 +1,24 @@
+id: objection-michaelfolkson-8b44d6f3
+bip: 341
+kind: objection
+status: addressed
+area: writing
+statement: Decide whether the Speedy Trial changes to BIP 9 state transitions
+  belong in BIP 341 or in a separate general activation BIP, since they are not
+  Taproot-specific.
+subject:
+  name: michaelfolkson
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1104#issuecomment-819032548
+  type: github
+  title: "BIP341: speedy trial activation parameters"
+  date: 2021-04-13
+  retrieved: 2026-12-07
+  quote: If Speedy Trial may be used for future soft forks it is not Taproot specific.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

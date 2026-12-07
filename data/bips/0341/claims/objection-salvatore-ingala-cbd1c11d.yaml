@@ -1,0 +1,27 @@
+id: objection-salvatore-ingala-cbd1c11d
+bip: 341
+kind: objection
+status: addressed
+area: design
+part_of: BIP 371
+statement: Decide whether the Taproot PSBT leaf script field should use the up
+  to 4129-byte control block as keydata, or be split into separate script and
+  control block fields with no keydata so that PSBT keys stay short.
+subject:
+  name: Salvatore Ingala
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAMhCMoF7N4BuXDz1cSDBLi5zH8c06uZ3T3gc750azFH3JagcNw@mail.gmail.com/
+  type: mailing-list
+  title: Taproot Fields for PSBT
+  date: 2021-06-28
+  retrieved: 2026-12-07
+  quote: |-
+    Perhaps it would be better to split this into PSBT_IN_TAP_LEAF_SCRIPT
+    and PSBT_IN_TAP_LEAF_CONTROL_BLOCK (both with no keydata)?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

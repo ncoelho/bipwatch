@@ -1,0 +1,25 @@
+id: open-question-michael-folkson-77561814
+bip: 341
+kind: open-question
+status: addressed
+area: activation
+statement: Decide whether Taproot activation should use lockinontimeout true or
+  false, given that Luke Dashjr and others opposed false.
+subject:
+  name: Michael Folkson
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAFvNmHSaM4FotFG+Liv-0+C1jYFsVPQyG6aPgUXvEPtrr8XC+w@mail.gmail.com/
+  type: mailing-list
+  title: Yesterday's Taproot activation meeting on IRC
+  date: 2021-02-03
+  retrieved: 2026-12-07
+  quote: |-
+    Majority consensus for lockinontimeout false, though Luke Dashjr
+    strongly opposed.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: objection-bryan-bishop-67fccf3f
+bip: 341
+kind: objection
+status: addressed
+area: writing
+statement: Warn that a few well-known NUMS constants would fingerprint wallets,
+  and recommend a per-output randomized NUMS internal key instead.
+subject:
+  name: Bryan Bishop
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CABaSBawPJnoxf+9A0ocG_yec2fga+e1w2tk8_Tr6oj+FomDZZQ@mail.gmail.com/
+  type: mailing-list
+  title: Taproot (and graftroot) complexity (reflowed)
+  date: 2020-02-09
+  retrieved: 2026-12-07
+  quote: Instead, the NUMS point should only be used when a single use nonce can
+    be sent, so that NUMS cannot be distinguished from a normal Taproot to a
+    third party who doesn't know the setup
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

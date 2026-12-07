@@ -1,0 +1,27 @@
+id: objection-matt-corallo-62de7122
+bip: 341
+kind: objection
+status: addressed
+area: activation
+statement: Decide whether Speedy Trial's three-month signaling window for
+  Taproot should instead be replaced with two short signaling windows that start
+  later, after miners have had time to configure their software, to reduce the
+  risk of a UASF chain split.
+subject:
+  name: Matt Corallo
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/2a6955d6-d242-89f5-d622-82889d499cc0@mattcorallo.com/
+  type: mailing-list
+  title: Taproot activation proposal "Speedy Trial"
+  date: 2021-03-06
+  retrieved: 2026-12-07
+  quote: One alternative may be to reduce the signaling windows involved and start
+    slightly later. Instead of the likelihood of failure growing on the horizon,
+    simply have two signaling windows (maybe two weeks, maybe a moth each?).
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

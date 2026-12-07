@@ -1,0 +1,24 @@
+id: objection-sjors-b9a31a6d
+bip: 341
+kind: objection
+status: addressed
+area: writing
+statement: Decide whether the speedy trial changes to BIP 9 state logic belong
+  in a separate activation BIP rather than inside BIP 341.
+subject:
+  name: Sjors
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1104#issuecomment-818988745
+  type: github
+  title: "BIP341: speedy trial activation parameters"
+  date: 2021-04-13
+  retrieved: 2026-12-07
+  quote: I'm not a fan of documenting (potentially) structural changes to BIP 9
+    inside the BIP of a specific soft fork.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

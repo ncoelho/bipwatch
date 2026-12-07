@@ -1,0 +1,27 @@
+id: open-question-david-a-harding-444f9f72
+bip: 341
+kind: open-question
+status: open
+area: design
+part_of: wallet support
+statement: Find a reliable way for lite wallets to tell whether a peer relays
+  taproot spends, since checking for P2P protocol version 70016 also matches
+  Bitcoin Core 0.21.0, which never relays them.
+subject:
+  name: David A. Harding
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/0100017d413154f5-866f57e9-5545-4f92-83d9-d2d28649713a-000000@email.amazonses.com/
+  type: mailing-list
+  title: "Finding peers that relay taproot spends, was Re: bitcoinj fork with
+    Taproot support"
+  date: 2021-11-21
+  retrieved: 2026-12-07
+  quote: Can anyone recommend a better heuristic lite wallets can use to ensure
+    they're connecting to a taproot-activated node?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

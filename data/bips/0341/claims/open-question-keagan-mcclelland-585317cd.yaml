@@ -1,0 +1,26 @@
+id: open-question-keagan-mcclelland-585317cd
+bip: 341
+kind: open-question
+status: addressed
+area: activation
+statement: Reach consensus on whether Taproot's activation should use
+  lockinontimeout=true or false.
+subject:
+  name: Keagan McClelland
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CALeFGL1UbXx14aX7RK7nh7b4jwvmfF6AXrvqPJpriSB4ZvYT2A@mail.gmail.com/
+  type: mailing-list
+  title: Yesterday's Taproot activation meeting on lockinontimeout (LOT)
+  date: 2021-02-23
+  retrieved: 2026-12-07
+  quote: |-
+    finding
+    consensus on the LOT value is far more important than what the LOT value
+    actually is
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

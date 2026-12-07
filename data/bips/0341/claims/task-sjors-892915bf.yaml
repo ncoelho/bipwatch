@@ -1,0 +1,24 @@
+id: task-sjors-892915bf
+bip: 341
+kind: task
+status: addressed
+area: activation
+statement: Specify, or explain the lack of, Taproot activation parameters for
+  testnet, given that testnet block production is unpredictable.
+subject:
+  name: Sjors
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1081#discussion_r602135556
+  type: github
+  title: "BIP 341: Specify Speedy Trial activation parameters"
+  date: 2021-03-26
+  retrieved: 2026-12-07
+  quote: For Bitcoin testnet, TBD. Due to the difficulty reset, the pace of
+    testnet block generation is unpredictable.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

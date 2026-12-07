@@ -1,0 +1,26 @@
+id: task-matt-corallo-8464e9e7
+bip: 341
+kind: task
+status: addressed
+area: activation
+statement: Choose the Taproot activation method, with Matt Corallo proposing a
+  plain flag-height activation around August 2022 instead of a BIP 8-based
+  deployment.
+subject:
+  name: Matt Corallo
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/c35e1761-43ca-e157-6a5c-72d27f2c6c6e@mattcorallo.com/
+  type: mailing-list
+  title: Straight Flag Day (Height) Taproot Activation
+  date: 2021-02-28
+  retrieved: 2026-12-07
+  quote: it seems one way to keep the network in consensus would be to simply
+    activate taproot through a traditional, no-frills, flag-day (or -height)
+    activation with a flag day of roughly August, 2022.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: task-pieter-wuille-bc60555b
+bip: 341
+kind: task
+status: addressed
+area: research
+part_of: BIP 350
+statement: Survey which wallets, services and codebases currently support
+  sending to witness v1 BIP173 addresses, to inform the address-format decision.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/sYf9B0e3UaSdMfdBfChon1Vr7BRFdH_6mgzuXIt_xbtlKtdqns9JJp90dRlNfvwBoRq57YEVrKbKX-dHDWz7TE0gobU4u8dGGJTcFFz2n60=@wuille.net/
+  type: mailing-list
+  title: Progress on bech32 for future Segwit Versions (BIP-173)
+  date: 2020-10-16
+  retrieved: 2026-12-07
+  quote: |-
+    TL;DR: what codebases/services/infrastructure exists today that supports
+    sending to witness v1 BIP173 addresses?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

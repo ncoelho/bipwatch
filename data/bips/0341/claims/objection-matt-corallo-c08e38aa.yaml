@@ -1,0 +1,27 @@
+id: objection-matt-corallo-c08e38aa
+bip: 341
+kind: objection
+status: addressed
+area: activation
+statement: "Address the risk that a lockinontimeout=true deployment splits the
+  network: nodes on each side of the fork may ban each other over invalid
+  headers and cannot find each other without separate address databases, DNS
+  seeds and protocol magic."
+subject:
+  name: Matt Corallo
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/4FF38E1A-677B-478C-B32F-4640DF867810@mattcorallo.com/
+  type: mailing-list
+  title: Yesterday's Taproot activation meeting on lockinontimeout (LOT)
+  date: 2021-02-22
+  retrieved: 2026-12-07
+  quote: More importantly, nodes on both sides of the fork need to find each
+    other. There’s not a great way to do that without forking the address
+    database, DNS seeds and defining a new protocol magic.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

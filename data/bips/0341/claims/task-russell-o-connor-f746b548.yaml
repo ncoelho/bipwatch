@@ -1,0 +1,27 @@
+id: task-russell-o-connor-f746b548
+bip: 341
+kind: task
+status: addressed
+area: activation
+statement: "Split Bitcoin Core PR #19573 into separate non-MUST_SIGNAL
+  (LOT=false) and MUST_SIGNAL components and get the LOT=false part reviewed so
+  taproot activation can proceed."
+subject:
+  name: Russell O'Connor
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAMZUoKkWmdwi-VH3WUvFfG+5MDK3xhvZUac3eBQbxXX_b_btWw@mail.gmail.com/
+  type: mailing-list
+  title: Making the case for flag day activation of taproot
+  date: 2021-03-03
+  retrieved: 2026-12-07
+  quote: |-
+    Let's cherry-pick the commits of PR #19573
+    to split it up into non-MUST_SIGNAL and MUST_SIGNAL components, and get
+    some reviews on that first.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

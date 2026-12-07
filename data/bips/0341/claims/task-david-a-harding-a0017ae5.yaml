@@ -1,0 +1,26 @@
+id: task-david-a-harding-a0017ae5
+bip: 341
+kind: task
+status: addressed
+area: testing
+part_of: wallet support
+statement: Re-test wallets and services for their ability to send to segwit v1
+  addresses, since backends may have upgraded since the earlier compatibility
+  tests.
+subject:
+  name: David A. Harding
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20201020102952.4iwpugi5dxawufgo@ganymede/
+  type: mailing-list
+  title: Progress on bech32 for future Segwit Versions (BIP-173)
+  date: 2020-10-20
+  retrieved: 2026-12-07
+  quote: I would guess that some of the failures / stuck transactions might now be
+    successes if the backend infrastructure has upgraded to Bitcoin Core
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

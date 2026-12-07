@@ -1,0 +1,24 @@
+id: open-question-luke-dashjr-c320b7fb
+bip: 341
+kind: open-question
+status: addressed
+area: activation
+statement: Reach consensus on whether to use the Speedy Trial activation
+  proposal for Taproot, given that it conflicts with the timeline of the earlier
+  BIP8 plan.
+subject:
+  name: Luke Dashjr
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/202103151720.04687.luke@dashjr.org/
+  type: mailing-list
+  title: Taproot activation meeting on IRC - Tuesday 16th March 19:00 UTC
+  date: 2021-03-15
+  retrieved: 2026-12-07
+  quote: "Speedy Trial: Can we get a comparable consensus on the proposal?"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: task-junderw-91f26c70
+bip: 341
+kind: task
+status: addressed
+area: testing
+statement: Extend the BIP 341 wallet test vectors so wallets that implement only
+  some taproot spend types can check that they build correct witnesses or
+  serialized transactions, not just valid signatures.
+subject:
+  name: junderw
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1225#issuecomment-958649654
+  type: github
+  title: BIP341 test vectors
+  date: 2021-11-03
+  retrieved: 2026-12-07
+  quote: for any wallet that only implements a subset, they will only be able to
+    test if they can generate valid signatures and not test if they can form a
+    valid serialized transaction.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

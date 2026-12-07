@@ -1,0 +1,25 @@
+id: open-question-junderw-068aaa78
+bip: 341
+kind: open-question
+status: addressed
+area: design
+statement: Decide whether the TapTweak computation should handle the case where
+  the tweak hash is at least the curve order (e.g. by re-hashing in a loop)
+  instead of simply failing.
+subject:
+  name: junderw
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/876#discussion_r368440999
+  type: github
+  title: Add BIPs 340-342 bip-schnorr, bip-taproot, bip-tapscript
+  date: 2020-01-20
+  retrieved: 2026-12-07
+  quote: I understand it's an extremely rare occurrence, but shouldn't there be
+    some sort of consideration to prevent failure of this nature.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

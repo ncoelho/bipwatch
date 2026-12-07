@@ -1,0 +1,27 @@
+id: task-antoine-poinsot-6b3f23ac
+bip: 341
+kind: task
+status: open
+area: design
+part_of: descriptor unspendable keys
+statement: Design the unspendable() key's chaincode derivation so it can be
+  computed from the BIP388 wallet policy's list of xpubs alone, without needing
+  the policy template.
+subject:
+  name: Antoine Poinsot
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1746#issuecomment-2599858124
+  type: github
+  title: "BIP Draft: unspendable() Descriptor Key Expression"
+  date: 2025-01-18
+  retrieved: 2026-12-07
+  quote: when using wallet policies it's desirable to be able to derive the
+    chaincode only from the BIP388 list of xpubs, without the wallet policy
+    template
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

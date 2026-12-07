@@ -1,0 +1,26 @@
+id: task-pieter-wuille-948d05d2
+bip: 341
+kind: task
+status: addressed
+area: testing
+statement: Check the proposed BIP 341 signature message test vectors against
+  Bitcoin Core's implementation so they are confirmed to match the consensus
+  code.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1191#issuecomment-947094211
+  type: github
+  title: Add test vectors for BIP 341 SigMsg
+  date: 2021-10-19
+  retrieved: 2026-12-07
+  quote: I think @jonasnick is asking that these test vectors are added to Bitcoin
+    Core's implementation, so that we can be sure they match the consensus
+    implementation there.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

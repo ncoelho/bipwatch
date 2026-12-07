@@ -1,0 +1,26 @@
+id: task-ajtowns-c3643754
+bip: 341
+kind: task
+status: addressed
+area: writing
+statement: Reword the description of the 64-byte signature format so it no
+  longer suggests that a 65-byte signature with a 0x00 SIGHASH_DEFAULT byte is
+  allowed.
+subject:
+  name: ajtowns
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1330#discussion_r1068101634
+  type: github
+  title: "BIP-341: Explain the 64-byte signature format"
+  date: 2023-01-12
+  retrieved: 2026-12-07
+  quote: I read "a space optimization **can** be made" as suggesting that you
+    could have a 65 byte `SIGHASH_DEFAULT` signature, as omitting the sighash
+    byte would just be optional.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

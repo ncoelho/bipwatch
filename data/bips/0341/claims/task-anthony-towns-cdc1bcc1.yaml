@@ -1,0 +1,27 @@
+id: task-anthony-towns-cdc1bcc1
+bip: 341
+kind: task
+status: addressed
+area: activation
+statement: "Decide whether to activate Taproot with an unsignalled flag day at
+  block 747936, implemented by burying the deployment in Bitcoin Core (merging
+  PR #19438 and adding a TaprootHeight consensus parameter)."
+subject:
+  name: Anthony Towns
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20210303145902.cl4mzg6l7avjboil@erisian.com.au/
+  type: mailing-list
+  title: Straight Flag Day (Height) Taproot Activation
+  date: 2021-03-03
+  retrieved: 2026-12-07
+  quote: |-
+    I believe this sort of unsignalled flag day could be implemented
+    fairly easily by merging PR #19438, adding "int TaprootHeight;" to
+    Conensus::Params
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

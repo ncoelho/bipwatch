@@ -1,0 +1,25 @@
+id: objection-bryan-bishop-9db045b2
+bip: 341
+kind: objection
+status: addressed
+area: activation
+statement: Decide whether to deploy Merkle branch witnesses, Schnorr signatures
+  and Taproot as separate soft forks rather than as one bundle.
+subject:
+  name: Bryan Bishop
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CABaSBawPJnoxf+9A0ocG_yec2fga+e1w2tk8_Tr6oj+FomDZZQ@mail.gmail.com/
+  type: mailing-list
+  title: Taproot (and graftroot) complexity (reflowed)
+  date: 2020-02-09
+  retrieved: 2026-12-07
+  quote: |-
+    we propose a different path forward
+    for the Taproot family of changes:
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

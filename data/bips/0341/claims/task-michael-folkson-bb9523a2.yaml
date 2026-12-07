@@ -1,0 +1,27 @@
+id: task-michael-folkson-bb9523a2
+bip: 341
+kind: task
+status: addressed
+area: activation
+statement: Ship well-reviewed and well-tested activation code in Bitcoin Core so
+  that miners and users could activate Taproot during 2021.
+subject:
+  name: Michael Folkson
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAFvNmHS8_5riG1FvzQvbWS_twxxTq82GFnT2gLGXirz23Q=pcw@mail.gmail.com/
+  type: mailing-list
+  title: Yesterday’s UASF (LOT=true) kick off meeting
+  date: 2021-03-03
+  retrieved: 2026-12-07
+  quote: |-
+    But Core also needs to be
+    given the opportunity to ship a BIP 8(1 year, LOT=false) activation
+    that can be used to activate this year that is as well reviewed and
+    well tested as any other Core consensus code change.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

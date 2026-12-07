@@ -1,0 +1,26 @@
+id: task-giacomocaironi-7fe9a827
+bip: 341
+kind: task
+status: addressed
+area: testing
+statement: Extend the BIP 341 key-path spending test vectors with intermediate
+  results such as the tweaked public key and every field of the signature
+  message, not only global values like sha_prevouts.
+subject:
+  name: giacomocaironi
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1191#discussion_r738514843
+  type: github
+  title: Add test vectors for BIP 341 SigMsg
+  date: 2021-10-28
+  retrieved: 2026-12-07
+  quote: I would only add some fields to the intermediate results, such as the
+    tweaked public key and all the fields which are part of the signature
+    message
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

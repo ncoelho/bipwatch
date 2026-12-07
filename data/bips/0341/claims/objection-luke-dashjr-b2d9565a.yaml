@@ -1,0 +1,29 @@
+id: objection-luke-dashjr-b2d9565a
+bip: 341
+kind: objection
+status: addressed
+area: activation
+statement: Luke Dashjr objected to a straight flag-day (height) Taproot
+  activation because a chain without miner signaling would leave it unresolved
+  whether activation occurred, and would make it impractical to intentionally
+  reject the soft fork; the deployment mechanism needed to include signaling.
+subject:
+  name: Luke Dashjr
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/202102281720.07392.luke@dashjr.org/
+  type: mailing-list
+  title: Straight Flag Day (Height) Taproot Activation
+  date: 2021-02-28
+  retrieved: 2026-12-07
+  quote: >-
+    1) Such a chain does not indicate activation at all, leaving it unresolved
+    and 
+
+    debatable whether activation has occurred or not.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

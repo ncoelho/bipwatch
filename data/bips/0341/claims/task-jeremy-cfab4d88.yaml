@@ -1,0 +1,26 @@
+id: task-jeremy-cfab4d88
+bip: 341
+kind: task
+status: addressed
+area: review
+statement: Review Anthony Towns's substantially updated, purely MTP-based Speedy
+  Trial activation pull request (bitcoin/bitcoin#21377) for Taproot.
+subject:
+  name: Jeremy
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAD5xwhgTKLhA82=PsF9EXrhvmx6zcA=ffOvHD4qt4q1sAqzhng@mail.gmail.com/
+  type: mailing-list
+  title: "Taproot Activation Meeting Reminder: April 6th 19:00 UTC
+    bitcoin/bitcoin-dev"
+  date: 2021-04-04
+  retrieved: 2026-12-07
+  quote: |-
+    Please review https://github.com/bitcoin/bitcoin/pull/21377 as AJ updated
+    it substantially.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

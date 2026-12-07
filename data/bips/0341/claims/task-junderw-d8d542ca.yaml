@@ -1,0 +1,26 @@
+id: task-junderw-d8d542ca
+bip: 341
+kind: task
+status: addressed
+area: testing
+statement: Make the keyPathSpending test vectors usable by wallets that only
+  implement some spend types, for example key-path-only single-sig P2TR, so they
+  can check their results without signing every input type.
+subject:
+  name: junderw
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1225#issuecomment-958577754
+  type: github
+  title: BIP341 test vectors
+  date: 2021-11-03
+  retrieved: 2026-12-07
+  quote: eventually it would be nice to have a few more keyPathSpending vectors
+    that ONLY have a certain type of input. ie. so if a wallet only cares about
+    non-script-path spending.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

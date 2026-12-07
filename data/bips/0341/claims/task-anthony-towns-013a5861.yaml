@@ -1,0 +1,28 @@
+id: task-anthony-towns-013a5861
+bip: 341
+kind: task
+status: addressed
+area: activation
+statement: Set the Speedy Trial timeout to a midnight-UTC mediantime, around
+  1628640000 (11 Aug 2021), so that the MTP-based deployment matches the
+  height-based parameters given historical block-time variance.
+subject:
+  name: Anthony Towns
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20210325070204.GA10937@erisian.com.au/
+  type: mailing-list
+  title: March 23rd 2021 Taproot Activation Meeting Notes
+  date: 2021-03-25
+  retrieved: 2026-12-07
+  quote: |-
+    I think picking a
+    mediantime no later than ~139 days later, ie 1628640000 (00:00 UTC
+    11 Aug) would be the most likely to result in MTP logic matching the
+    height parameters above
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: task-vostrnad-c2cdadd1
+bip: 341
+kind: task
+status: open
+area: writing
+statement: Fix BIP 341's NUMS point H guidance so that it respects the
+  distinction between EC points and byte arrays, since the taproot internal key
+  is defined as a byte array rather than a point.
+subject:
+  name: vostrnad
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1458#discussion_r1399826654
+  type: github
+  title: "BIP 352: Silent Payments"
+  date: 2023-11-20
+  retrieved: 2026-12-07
+  quote: However, since BIP341 still has the same incorrect definition of _H_,
+    maybe leave it as is here, perhaps someone in the future will fix them both.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

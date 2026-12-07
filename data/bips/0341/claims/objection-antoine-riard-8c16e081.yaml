@@ -1,0 +1,28 @@
+id: objection-antoine-riard-8c16e081
+bip: 341
+kind: objection
+status: addressed
+area: design
+part_of: unstructured annex bip
+statement: Ensure the opt-in annex standardisation rule does not force existing
+  Taproot users such as Lightning `option_taproot` channels to add and commit to
+  an annex on every P2TR spend; it was clarified that the rule only requires all
+  inputs or none to carry an annex.
+subject:
+  name: Antoine Riard
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CALZpt+FUzpr=3jUfQmqs=LFBjOU=0Ah-snipf-_j1PQKuC4seQ@mail.gmail.com/
+  type: mailing-list
+  title: Standardisation of an unstructured taproot annex
+  date: 2023-06-18
+  retrieved: 2026-12-07
+  quote: this would require modifying current Taproot support on the
+    Lightning-side, where all P2TR spends must add an annex and commit to it in
+    the BIP341 signature digest.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

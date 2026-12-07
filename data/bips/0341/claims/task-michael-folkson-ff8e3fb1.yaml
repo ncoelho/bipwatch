@@ -1,0 +1,26 @@
+id: task-michael-folkson-ff8e3fb1
+bip: 341
+kind: task
+status: addressed
+area: activation
+statement: Set the Taproot minimum activation height so it falls in November
+  rather than December, avoiding holiday periods.
+subject:
+  name: Michael Folkson
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAFvNmHQthx=j=wu-LZT85Cm_25Tqua20wQBxz2Jg2jFtd_pmvg@mail.gmail.com/
+  type: mailing-list
+  title: (Recurring) Taproot activation meeting on IRC - Tuesday 23rd March 19:00
+    UTC + every fortnight
+  date: 2021-03-22
+  retrieved: 2026-12-07
+  quote: |-
+    Personally I think we should avoid the min activation height dragging into
+    December.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

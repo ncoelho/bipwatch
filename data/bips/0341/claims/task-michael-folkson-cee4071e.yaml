@@ -1,0 +1,22 @@
+id: task-michael-folkson-cee4071e
+bip: 341
+kind: task
+status: addressed
+area: review
+statement: "Review the Taproot activation code in Bitcoin Core PR #19573."
+subject:
+  name: Michael Folkson
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAFvNmHTGkQJnsp7J8q0W3rf2j_djO0J0GNFzrhTpdAvN1GihEA@mail.gmail.com/
+  type: mailing-list
+  title: Yesterday's Taproot activation meeting on lockinontimeout (LOT)
+  date: 2021-02-17
+  retrieved: 2026-12-07
+  quote: "Next week we are planning a code review of the Bitcoin Core PR #19573"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

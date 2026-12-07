@@ -1,0 +1,35 @@
+id: objection-luke-dashjr-ef07b395
+bip: 341
+kind: objection
+status: addressed
+area: activation
+statement: Resolve the overlap between the last Speedy Trial signalling period
+  and the proposed BIP8(True) deployment, which could make nodes activate
+  Taproot at different heights (697536 versus 709632), for example by moving the
+  Speedy Trial window one period earlier.
+subject:
+  name: Luke Dashjr
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/202103150251.46902.luke@dashjr.org/
+  type: mailing-list
+  title: Taproot activation proposal "Speedy Trial"
+  date: 2021-03-15
+  retrieved: 2026-12-07
+  quote: >-
+    The last period before timeoutheight here overlaps with the current
+    BIP8(True) 
+
+    deployment plan. So if this period specifically were to reach 90%
+    signalling, 
+
+    nodes would activate Taproot at height 697536, but ST-only nodes would
+    still 
+
+    wait until 709632 instead.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

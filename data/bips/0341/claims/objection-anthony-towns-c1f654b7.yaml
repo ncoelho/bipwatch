@@ -1,0 +1,26 @@
+id: objection-anthony-towns-c1f654b7
+bip: 341
+kind: objection
+status: addressed
+area: activation
+statement: Avoid deploying Taproot with BIP8 lockinontimeout=false parameters
+  that are compatible with lot=true nodes, since that risks consensus splits;
+  choose an alternative such as a speedy trial followed by a flag day.
+subject:
+  name: Anthony Towns
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20210306113326.mrftlkmmloy2dsag@erisian.com.au/
+  type: mailing-list
+  title: Straight Flag Day (Height) Taproot Activation
+  date: 2021-03-06
+  retrieved: 2026-12-07
+  quote: |-
+    deploying bip8/lot=false with compatible
+       parameters risks causing consensus splits, and should not be done
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

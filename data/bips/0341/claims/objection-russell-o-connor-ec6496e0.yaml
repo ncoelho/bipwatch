@@ -1,0 +1,27 @@
+id: objection-russell-o-connor-ec6496e0
+bip: 341
+kind: objection
+status: addressed
+area: activation
+statement: Decide between an MTP-based minimum lock-in time and a height-based
+  minimum activation for Taproot's deployment, given that MTP can give a bimodal
+  activation-time estimate with up to a two-week error near retarget boundaries.
+subject:
+  name: Russell O'Connor
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAMZUoKnjjhYbYABL+iw5VivQfKTn64vV0ereOtz5VFEb6g0xvw@mail.gmail.com/
+  type: mailing-list
+  title: "Taproot Activation Meeting Reminder: April 6th 19:00 UTC
+    bitcoin/bitcoin-dev"
+  date: 2021-04-06
+  retrieved: 2026-12-07
+  quote: If MIN_LOCKIN_TIME ends up close to a retargeting boundary, then the MTP
+    estimate becomes bimodal and provides much worse estimates than provided by
+    height based activation
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,24 @@
+id: task-giacomocaironi-726eed4b
+bip: 341
+kind: task
+status: addressed
+area: testing
+statement: Add test vectors for BIP 341 signature hashing and spending so that
+  implementers can catch implementation errors.
+subject:
+  name: giacomocaironi
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1224#issuecomment-955242862
+  type: github
+  title: "BIP341/342: Implementation clarifications"
+  date: 2021-10-30
+  retrieved: 2026-12-07
+  quote: I am working on some test vectors for these two BIP's because I too spent
+    a lot of time trying to implement them.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: objection-michael-folkson-a8fea436
+bip: 341
+kind: objection
+status: addressed
+area: activation
+statement: Settle whether the Speedy Trial deployment defines start and timeout
+  by median time past or by block height, since the two choices made Bitcoin
+  Core and the alternative release not fully compatible.
+subject:
+  name: Michael Folkson
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAFvNmHRDKtRmsXwGLVF+yjT=LqC_T=vVHEO9g+bCNx22pmxOkw@mail.gmail.com/
+  type: mailing-list
+  title: Yesterday's Taproot activation meeting on IRC
+  date: 2021-04-14
+  retrieved: 2026-12-07
+  quote: If these plans continue as is Bitcoin Core and this alternative release
+    won't be entirely compatible due to startheight and timeout being defined
+    according to MTP and block height respectively.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

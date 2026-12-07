@@ -1,0 +1,26 @@
+id: task-pieter-wuille-ebd093f9
+bip: 341
+kind: task
+status: addressed
+area: writing
+statement: Clarify the informal description of the Taproot signature format so
+  it no longer implies that omitting the sighash byte is optional for
+  SIGHASH_DEFAULT, given that 65-byte signatures with a 0x00 sighash byte are
+  invalid.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1330#issuecomment-2080078824
+  type: github
+  title: "BIP-341: Explain the 64-byte signature format"
+  date: 2024-04-26
+  retrieved: 2026-12-07
+  quote: The text still seems to imply that the omission is optional for
+    SIGHASH_DEFAULT.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

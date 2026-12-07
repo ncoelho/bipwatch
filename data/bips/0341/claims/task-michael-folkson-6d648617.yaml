@@ -1,0 +1,27 @@
+id: task-michael-folkson-6d648617
+bip: 341
+kind: task
+status: addressed
+area: review
+statement: Test and review the Bitcoin Core Speedy Trial activation PR (#21377)
+  so that Taproot activation code can be merged.
+subject:
+  name: Michael Folkson
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAFvNmHQTy+hfJHs7NvoOAOxkX0-dt6N8mg0Hj846KGr2H3mD5w@mail.gmail.com/
+  type: mailing-list
+  title: 'Update on "Speedy" Trial: The circus rolls on'
+  date: 2021-04-10
+  retrieved: 2026-12-07
+  quote: |-
+    there is an open Core
+    PR for Speedy Trial (#21377) that appears to be our best chance of
+    getting activation code merged into Core. The more testing and code
+    review this Core PR receives the better.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

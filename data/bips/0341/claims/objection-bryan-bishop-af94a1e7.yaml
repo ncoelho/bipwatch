@@ -1,0 +1,23 @@
+id: objection-bryan-bishop-af94a1e7
+bip: 341
+kind: objection
+status: addressed
+area: design
+statement: Decide whether to add a non-Taproot MAST spending path that omits the
+  internal key, saving the NUMS-point overhead when no key path is needed.
+subject:
+  name: Bryan Bishop
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CABaSBaycBpXVhh0q7hHe05_=4nsR0ExWgQOsGwmNWZJWyggBgg@mail.gmail.com/
+  type: mailing-list
+  title: "Taproot public NUMS optimization (Re: Taproot (and graftroot) complexity)"
+  date: 2020-02-09
+  retrieved: 2026-12-07
+  quote: "We propose to modify Taproot's specification in BIP-341 by adding the rule:"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

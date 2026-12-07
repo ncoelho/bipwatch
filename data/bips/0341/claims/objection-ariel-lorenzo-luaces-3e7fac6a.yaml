@@ -1,0 +1,25 @@
+id: objection-ariel-lorenzo-luaces-3e7fac6a
+bip: 341
+kind: objection
+status: addressed
+area: activation
+statement: Resolve the concern that a final activation threshold of 80% leaves a
+  51–79% signaling gap that encourages a miner-majority UASF; Ariel
+  Lorenzo-Luaces argued for a 51% threshold instead.
+subject:
+  name: Ariel Lorenzo-Luaces
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/baad4898-6605-4edc-ad13-0f74289484ae@gmail.com/
+  type: mailing-list
+  title: Yet another Taproot activation logic
+  date: 2021-03-07
+  retrieved: 2026-12-07
+  quote: The problem with what you're proposing is what do users do if signaling
+    is somewhere between 51% to 79%?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

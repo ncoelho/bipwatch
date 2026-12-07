@@ -1,0 +1,27 @@
+id: task-andrew-chow-08552fbc
+bip: 341
+kind: task
+status: open
+area: testing
+part_of: BIP 86
+statement: Add test vectors to the single-key P2TR derivation path BIP (later
+  BIP 86) for deriving internal keys, output keys and addresses.
+subject:
+  name: Andrew Chow
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/6bb9110e-b726-0470-96f0-2d68eadf23a3@achow101.com/
+  type: mailing-list
+  title: Derivation Paths for Single Key Taproot Scripts
+  date: 2021-06-23
+  retrieved: 2026-12-07
+  quote: |-
+    ==Test vectors==
+
+    TBD
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

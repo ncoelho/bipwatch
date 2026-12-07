@@ -1,0 +1,25 @@
+id: open-question-junderw-0f3dfc73
+bip: 341
+kind: open-question
+status: addressed
+area: testing
+statement: "Decide how script trees are encoded in the wallet test vectors:
+  null/object/array as proposed, or always an array, with an empty array
+  replacing null."
+subject:
+  name: junderw
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1225#issuecomment-958577754
+  type: github
+  title: BIP341 test vectors
+  date: 2021-11-03
+  retrieved: 2026-12-07
+  quote: Tests could definitely implement logic to check if the tree is null OR
+    object OR array... but I would rather just have it be null OR array.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
