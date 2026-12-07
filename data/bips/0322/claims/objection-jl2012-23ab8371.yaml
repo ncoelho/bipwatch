@@ -1,0 +1,25 @@
+id: objection-jl2012-23ab8371
+bip: 322
+kind: objection
+status: addressed
+area: design
+statement: Ensure that a transaction-based message signature cannot be valid on
+  mainnet, and that hardware wallets can tell a message-signing request apart
+  from a real transaction.
+subject:
+  name: jl2012
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/725#issuecomment-420040430
+  type: github
+  title: "BIP 322: Generic Signed Message Format"
+  date: 2018-09-10
+  retrieved: 2026-12-07
+  quote: This is very dangerous as the hardware wallet couldn't tell if they are
+    signing a message or a tx. Changes are needed, just as minimal as possible.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

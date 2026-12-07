@@ -1,0 +1,26 @@
+id: objection-sanket1729-83d2a53e
+bip: 322
+kind: objection
+status: open
+area: design
+statement: Relax the rule that the to_spend output must be spent at input index
+  0 (and the fixed output layout), so that covenant scripts that constrain
+  input/output positions can still be proven; only require that the to_spend
+  output is spent somewhere.
+subject:
+  name: sanket1729
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1048#discussion_r594808237
+  type: github
+  title: "bip322: (another) significant overhaul"
+  date: 2021-03-16
+  retrieved: 2026-12-07
+  quote: This would not work for covenants because fixed validation rules like
+    input spent must be at index 0 etc.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

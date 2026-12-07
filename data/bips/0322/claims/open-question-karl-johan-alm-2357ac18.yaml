@@ -1,0 +1,25 @@
+id: open-question-karl-johan-alm-2357ac18
+bip: 322
+kind: open-question
+status: addressed
+area: coordination
+statement: Decide whether the redone signmessage proposal should be submitted as
+  a new BIP replacing BIP 322 or as an update to BIP 322 itself.
+subject:
+  name: Karl-Johan Alm
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://gnusha.org/pi/bitcoindev/CALJw2w6cM7GH1yxW3Pc8rzoi-eezuf555GNB3OzBFyPfe2WL-w@mail.gmail.com/
+  type: mailing-list
+  title: Message signing (again)
+  date: 2020-10-01
+  retrieved: 2026-12-07
+  quote: Not much remains of the old BIP, so I am tentatively submitting this as a
+    replacement proposal. I'd be totally fine with submitting this as an updated
+    BIP-322 though, if people prefer that.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

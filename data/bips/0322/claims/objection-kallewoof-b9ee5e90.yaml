@@ -1,0 +1,27 @@
+id: objection-kallewoof-b9ee5e90
+bip: 322
+kind: objection
+status: addressed
+area: design
+statement: Ensure the signed-message format lets hardware signers tell a
+  message-signing request apart from a transaction, so users are not tricked
+  into signing one thing believing it is another.
+subject:
+  name: kallewoof
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/725#issuecomment-420153067
+  type: github
+  title: "BIP 322: Generic Signed Message Format"
+  date: 2018-09-11
+  retrieved: 2026-12-07
+  quote: it would be impossible for existing HW wallets (without a firmware
+    upgrade) to distinguish between messages and transactions, meaning there is
+    no way for the HW wallet to inform the user that they're signing a message
+    vs signing a transaction.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

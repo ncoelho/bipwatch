@@ -1,0 +1,25 @@
+id: open-question-harding-da129f5c
+bip: 322
+kind: open-question
+status: open
+area: research
+statement: Check whether the default nSequence of 0 in the virtual transactions,
+  instead of the usual 0xffffffff, causes warnings or failures in PSBT signers
+  such as hardware wallets.
+subject:
+  name: harding
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1048#discussion_r550791946
+  type: github
+  title: "bip322: (another) significant overhaul"
+  date: 2021-01-01
+  retrieved: 2026-12-07
+  quote: Since `version >= 2` is required to get BIP68 behavior, that seems fine,
+    but I don't know if it could cause a problem for any PSBT signers
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

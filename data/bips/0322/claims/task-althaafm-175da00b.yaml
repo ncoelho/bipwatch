@@ -1,0 +1,25 @@
+id: task-althaafm-175da00b
+bip: 322
+kind: task
+status: addressed
+area: review
+statement: Have a PSBT expert review the PSBT-based signing and Proof of Funds
+  format to check they align with BIP 174/370.
+subject:
+  name: AlthaafM
+  type: person
+applies_to_version: 1.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2141#issuecomment-4289876866
+  type: github
+  title: "BIP-0322: clarify motivation/purpose, add prefix, clarify Proof of Funds
+    format, describe PSBT based signing"
+  date: 2026-04-21
+  retrieved: 2026-12-07
+  quote: I would welcome a review from a PSBT expert to ensure the implementation
+    aligns perfectly with current standards (BIP 174/370).
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

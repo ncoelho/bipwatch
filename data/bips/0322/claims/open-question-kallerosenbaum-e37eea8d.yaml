@@ -1,0 +1,24 @@
+id: open-question-kallerosenbaum-e37eea8d
+bip: 322
+kind: open-question
+status: addressed
+area: design
+statement: Decide whether verifiers should return inconclusive when a signature
+  uses an unknown witness version.
+subject:
+  name: kallerosenbaum
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/725#discussion_r216815976
+  type: github
+  title: "BIP 322: Generic Signed Message Format"
+  date: 2018-09-11
+  retrieved: 2026-12-07
+  quote: Isn't it also important for the verifier to return INCONCLUSIVE for an
+    unknown witness version?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

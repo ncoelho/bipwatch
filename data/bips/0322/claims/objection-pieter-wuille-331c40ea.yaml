@@ -1,0 +1,26 @@
+id: objection-pieter-wuille-331c40ea
+bip: 322
+kind: objection
+status: addressed
+area: design
+statement: Stop including the scriptPubKey in the signature; it should be
+  verified against the scriptPubKey supplied by the verifier, as is done for
+  transactions.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/725#issuecomment-420137865
+  type: github
+  title: "BIP 322: Generic Signed Message Format"
+  date: 2018-09-11
+  retrieved: 2026-12-07
+  quote: But I don't understand why you're including the scriptPubKey in the
+    signature. Transactions don't have that either. You verify them *against* a
+    scriptPubKey.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

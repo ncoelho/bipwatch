@@ -1,0 +1,24 @@
+id: open-question-pieter-wuille-9ffbf91a
+bip: 322
+kind: open-question
+status: addressed
+area: design
+statement: Decide whether the signature needs to include the scriptPubKey, given
+  that it can be derived from the address being checked.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/725#issuecomment-419991283
+  type: github
+  title: "BIP 322: Generic Signed Message Format"
+  date: 2018-09-10
+  retrieved: 2026-12-07
+  quote: Does the scriptPubKey need to be included? That can be derived from the
+    address to check it against.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

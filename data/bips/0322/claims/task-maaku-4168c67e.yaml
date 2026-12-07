@@ -1,0 +1,27 @@
+id: task-maaku-4168c67e
+bip: 322
+kind: task
+status: addressed
+area: design
+statement: Decide how the virtual signing transaction should look to signing
+  devices and HSMs, for example whether it should pay 0 BTC back to the same
+  owner so that interfaces show a harmless transaction and HSM signing
+  restrictions are not hit.
+subject:
+  name: maaku
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/725#issuecomment-420172013
+  type: github
+  title: "BIP 322: Generic Signed Message Format"
+  date: 2018-09-11
+  retrieved: 2026-12-07
+  quote: to address the "sign something that looks like a transaction" concerns
+    you can make the transaction pay to the same owner, so any signing interface
+    shows a "0 btc" transaction.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

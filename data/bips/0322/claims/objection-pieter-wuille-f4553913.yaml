@@ -1,0 +1,28 @@
+id: objection-pieter-wuille-f4553913
+bip: 322
+kind: objection
+status: addressed
+area: design
+statement: Replace the optional consensus-only validation extension with a
+  single well-defined verification result (valid, invalid, inconclusive), where
+  signatures that trigger a listed set of upgradeable standardness rules return
+  inconclusive, so that no two validators can disagree with valid versus
+  invalid.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://gnusha.org/pi/bitcoindev/pa8YeCM--QSIGM9vegsiOzaxoLyXm55KTGQBZJk2Waw6blIz3l_RxY-rgKRQ40LmJupOmL-orWwfY7tVpDVboXd4BCCpZZEbC30l8HDum2k=@wuille.net/
+  type: mailing-list
+  title: BIP-0322 (generic signmessage) improvements
+  date: 2020-12-22
+  retrieved: 2026-12-07
+  quote: "If signature is not known to trigger standardness rules intended for
+    future extension (well-defined set of rules listed in BIP, and revisable):
+    return valid"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

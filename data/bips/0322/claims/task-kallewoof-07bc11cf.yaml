@@ -1,0 +1,23 @@
+id: task-kallewoof-07bc11cf
+bip: 322
+kind: task
+status: addressed
+area: writing
+statement: Clarify in the spec how the message is serialized into the tagged
+  hash, specifically whether a length prefix is included.
+subject:
+  name: kallewoof
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1279#issuecomment-1025547236
+  type: github
+  title: clarify message serialization and add test vectors to BIP-322
+  date: 2022-01-31
+  retrieved: 2026-12-07
+  quote: I realize the `message` serialization into the hasher is a little ambiguous.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

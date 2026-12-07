@@ -1,0 +1,25 @@
+id: open-question-karl-johan-alm-b0df08b8
+bip: 322
+kind: open-question
+status: addressed
+area: design
+statement: Decide whether an OP_MESSAGEONLY opcode should be introduced for
+  message signing.
+subject:
+  name: Karl-Johan Alm
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://gnusha.org/pi/bitcoindev/CALJw2w7w9DvOcnx8DZS6T4cDiBRxPBuFwjxnstg3BL11KMn_eg@mail.gmail.com/
+  type: mailing-list
+  title: "RFC: BIP 322: Generic Signed Message Format"
+  date: 2018-09-12
+  retrieved: 2026-12-07
+  quote: |-
+    There is also a divided opinion on whether an "OP_MESSAGEONLY" opcode
+    should be introduced
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

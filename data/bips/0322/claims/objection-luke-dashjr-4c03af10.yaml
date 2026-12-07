@@ -1,0 +1,27 @@
+id: objection-luke-dashjr-4c03af10
+bip: 322
+kind: objection
+status: addressed
+area: design
+statement: Define what a signature means (sender, receiver, or funds
+  availability), since these need distinct proofs and signatures are unusable
+  without a defined purpose.
+subject:
+  name: Luke Dashjr
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1347#discussion_r942989191
+  type: github
+  title: "BIP 322: Explain various signature intents, add TODOs"
+  date: 2022-08-10
+  retrieved: 2026-12-07
+  quote: These things all require distinct proofs, as the person who can produce
+    such a signature may be different people entirely. Without a well-defined
+    meaning at least to this degree, it isn't possible to use signed messages at
+    all.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

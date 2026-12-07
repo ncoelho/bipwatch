@@ -1,0 +1,24 @@
+id: task-apoelstra-f70c7bb8
+bip: 322
+kind: task
+status: addressed
+area: engineering
+part_of: bitcoin core support
+statement: Write a Bitcoin Core patch adding sign and verify RPCs for BIP 322
+  messages as part of the reference implementation.
+subject:
+  name: apoelstra
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1048#issuecomment-751279497
+  type: github
+  title: "bip322: (another) significant overhaul"
+  date: 2020-12-25
+  retrieved: 2026-12-07
+  quote: (a) a patch to Bitcoin Core which adds sign/verify RPCs
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

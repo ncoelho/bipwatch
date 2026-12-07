@@ -1,0 +1,27 @@
+id: objection-karl-johan-alm-876e00f6
+bip: 322
+kind: objection
+status: addressed
+area: design
+statement: Address the concern that message signing is misused to prove funds,
+  by deciding whether to replace or supplement generic message signing with a
+  proof-of-funds system.
+subject:
+  name: Karl-Johan Alm
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://gnusha.org/pi/bitcoindev/CALJw2w4ENV3y3Ufu=YRquDNwvQnewcwGHOe1njw8-ztNXJF-XQ@mail.gmail.com/
+  type: mailing-list
+  title: "RFC: Kicking BIP-322 (message signing) into motion"
+  date: 2020-03-04
+  retrieved: 2026-12-07
+  quote: |-
+    People use signmessage as a way to prove funds. This is misleading
+    and should be discouraged; throw the sign message stuff out and
+    replace it entirely with a prove funds system.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

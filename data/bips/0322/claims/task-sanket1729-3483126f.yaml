@@ -1,0 +1,24 @@
+id: task-sanket1729-3483126f
+bip: 322
+kind: task
+status: addressed
+area: writing
+statement: Specify how the scriptSig is handled for P2SH-wrapped segwit scripts,
+  for example by having the validator compute it from the witness script.
+subject:
+  name: sanket1729
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1048#discussion_r594806216
+  type: github
+  title: "bip322: (another) significant overhaul"
+  date: 2021-03-16
+  retrieved: 2026-12-07
+  quote: In case of p2sh wrapped segwit scripts, the validator should compute the
+    scriptsig based on witness script
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

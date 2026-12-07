@@ -1,0 +1,26 @@
+id: task-rxgrant-de379134
+bip: 322
+kind: task
+status: addressed
+area: writing
+statement: Add a warning to BIP 322 about the limits of signatures for
+  higher-layer uses, notably that a signature gives no double-spend protection
+  for the claim it backs.
+subject:
+  name: rxgrant
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1347#discussion_r942962513
+  type: github
+  title: "BIP 322: Explain various signature intents, add TODOs"
+  date: 2022-08-10
+  retrieved: 2026-12-07
+  quote: This BIP can also warn about the limitations that people will encounter
+    for whatever "L2" meaning they build, since BIP322-signature-double-spend
+    protection won't be available.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

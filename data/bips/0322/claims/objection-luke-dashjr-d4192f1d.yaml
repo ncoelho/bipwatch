@@ -1,0 +1,26 @@
+id: objection-luke-dashjr-d4192f1d
+bip: 322
+kind: objection
+status: addressed
+area: design
+statement: Settle how BIP 322 handles proof-of-funds and proof-of-sender, which
+  Luke Dashjr found more complicated than the draft's partial treatment
+  suggested.
+subject:
+  name: Luke Dashjr
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://gnusha.org/pi/bitcoindev/e617f6eb-dd11-4ca2-aba6-f80ace8863a8@dashjr.org/
+  type: mailing-list
+  title: BIP 322 use case
+  date: 2024-05-04
+  retrieved: 2026-12-07
+  quote: the feature with much higher demand is proof-of-funds and
+    proof-of-sender, which BIP322 began to address, but turns out to be much
+    more complicated than it seems at face value
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

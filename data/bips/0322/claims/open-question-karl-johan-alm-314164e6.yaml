@@ -1,0 +1,26 @@
+id: open-question-karl-johan-alm-314164e6
+bip: 322
+kind: open-question
+status: addressed
+area: design
+statement: Decide whether signature proofs should be encoded as Bitcoin
+  transactions rather than a custom SignatureProof container.
+subject:
+  name: Karl-Johan Alm
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://gnusha.org/pi/bitcoindev/CALJw2w6m4iJWC_ySt32-oKD_1e4p1UcJqJG1Lm5gZDnrPgEwmQ@mail.gmail.com/
+  type: mailing-list
+  title: "RFC: BIP 322: Generic Signed Message Format"
+  date: 2018-09-11
+  retrieved: 2026-12-07
+  quote: |-
+    I have received suggestions from several people to use a
+    Bitcoin transaction instead. If someone could explain why this is
+    beneficial, it would be very helpful.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

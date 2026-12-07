@@ -1,0 +1,24 @@
+id: objection-kallewoof-0bfb72f1
+bip: 322
+kind: objection
+status: addressed
+area: ux
+statement: Reconsider showing users a single-SHA256 hash of long messages, since
+  a hash conveys nothing meaningful to the user.
+subject:
+  name: kallewoof
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/725#discussion_r216535713
+  type: github
+  title: "BIP 322: Generic Signed Message Format"
+  date: 2018-09-11
+  retrieved: 2026-12-07
+  quote: I don't think I understand the benefits of single-sha256'ing and showing
+    that. It doesn't seem like it would convey anything at all to the user.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

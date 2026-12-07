@@ -1,0 +1,27 @@
+id: task-dgpv-0accacee
+bip: 322
+kind: task
+status: addressed
+area: writing
+statement: Specify that for CLTV/CSV scripts the to_sign transaction's nLockTime
+  must be set, and proof-of-funds inputs must carry correct sequences, when
+  checking that timelock conditions are not yet met.
+subject:
+  name: dgpv
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1003#issuecomment-709389654
+  type: github
+  title: "BIP-322: switch to using tx based approach"
+  date: 2020-10-15
+  retrieved: 2026-12-07
+  quote: I think it should be specified how checking "the CLTV and/or CSV
+    conditions are not yet met" means that nLockTime on to_sign transaction has
+    to be set for CLTV and that "proof of funds" UTXOs should specify correct
+    sequences.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

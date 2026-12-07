@@ -1,0 +1,26 @@
+id: objection-greg-sanders-b5b2557b
+bip: 322
+kind: objection
+status: addressed
+area: design
+statement: Avoid an OP_MESSAGEONLY approach, which would force hardware wallets
+  and other simple signers to interpret scripts to make sure they are not
+  signing a real spend.
+subject:
+  name: Greg Sanders
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAB3F3DtruOW8q7E8=wP+Jf-bdcPGrypgXjFjcABrD1qQcrX+gg@mail.gmail.com/
+  type: mailing-list
+  title: "RFC: Kicking BIP-322 (message signing) into motion"
+  date: 2020-03-04
+  retrieved: 2026-12-07
+  quote: OP_MESSAGEONLY would make "dumb" signers like HWW more difficult to
+    support. They'd have to do script interpretation to make sure they're not
+    signing something real with funds.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

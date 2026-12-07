@@ -1,0 +1,27 @@
+id: task-dgpv-35810c79
+bip: 322
+kind: task
+status: open
+area: engineering
+part_of: libbitcoinconsensus
+statement: Add an API to libbitcoinconsensus, such as a separate function, that
+  checks scripts against the standardness flags BIP 322 requires (MINIMALDATA,
+  STRICTENC, NULLFAIL and others), so standalone validators need neither their
+  own script interpreter nor a dependency on bitcoind.
+subject:
+  name: dgpv
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1048#issuecomment-750816534
+  type: github
+  title: "bip322: (another) significant overhaul"
+  date: 2020-12-24
+  retrieved: 2026-12-07
+  quote: Maybe there should be an API to do standardness checks in
+    libbitcoinconsensus, just as a different API function.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: objection-dgpv-6b832eb8
+bip: 322
+kind: objection
+status: addressed
+area: design
+statement: Make the spec account for to_sign needing a non-zero
+  nLockTime/nSequence when the scripts use CLTV/CSV, instead of fixing nLockTime
+  = 0.
+subject:
+  name: dgpv
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1003#issuecomment-709849852
+  type: github
+  title: "BIP-322: switch to using tx based approach"
+  date: 2020-10-16
+  retrieved: 2026-12-07
+  quote: current spec says `nLockTime = 0` on `to_sign` transaction, but for
+    proof-of-funds when scripts has CLTV, `nLockTime` has to be set accordingly.
+    For the spec to be consistent, it has to account for this.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

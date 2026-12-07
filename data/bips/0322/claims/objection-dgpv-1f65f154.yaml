@@ -1,0 +1,27 @@
+id: objection-dgpv-1f65f154
+bip: 322
+kind: objection
+status: addressed
+area: design
+statement: Resolve the problem that an 'in the future' flag needs to know
+  whether CLTV/CSV opcodes actually execute, which would require instrumenting
+  the interpreter; the simple signature format could instead exclude timelock
+  scripts and point them to another format.
+subject:
+  name: dgpv
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1003#issuecomment-709389654
+  type: github
+  title: "BIP-322: switch to using tx based approach"
+  date: 2020-10-15
+  retrieved: 2026-12-07
+  quote: I doubt that handling CLTV/CSV is needed at all for the simple "signature
+    for the address" case. Just say that if your script has these opcodes, you
+    should use "proof of funds" feature.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

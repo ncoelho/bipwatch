@@ -1,0 +1,24 @@
+id: task-apoelstra-a2104cd3
+bip: 322
+kind: task
+status: open
+area: writing
+statement: Update the verification text so that the nSequence-derived 'age'
+  output accounts for nSequence values that do not encode a relative timelock.
+subject:
+  name: apoelstra
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1048#discussion_r551519826
+  type: github
+  title: "bip322: (another) significant overhaul"
+  date: 2021-01-04
+  retrieved: 2026-12-07
+  quote: I forgot that `nSequence` has non-timelock values. I will update the text
+    to reflect this.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

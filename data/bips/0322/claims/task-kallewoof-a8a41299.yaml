@@ -1,0 +1,24 @@
+id: task-kallewoof-a8a41299
+bip: 322
+kind: task
+status: addressed
+area: writing
+statement: Clarify in the spec which nVersion the to_sign transaction must use
+  for the SIMPLE format (0 versus 2).
+subject:
+  name: kallewoof
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1279#discussion_r797243394
+  type: github
+  title: clarify message serialization and add test vectors to BIP-322
+  date: 2022-02-02
+  retrieved: 2026-12-07
+  quote: It can be either 0 or 2, but this isn't clearly defined anywhere, so
+    unless it's FULL format, you have to guess.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

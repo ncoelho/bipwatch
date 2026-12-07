@@ -1,0 +1,24 @@
+id: objection-kallewoof-1aab5f51
+bip: 322
+kind: objection
+status: addressed
+area: design
+statement: Resolve how the signing scheme handles OP_CODESEPARATOR, which
+  changes the scriptCode and affects signature validity.
+subject:
+  name: kallewoof
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/725#issuecomment-420135682
+  type: github
+  title: "BIP 322: Generic Signed Message Format"
+  date: 2018-09-11
+  retrieved: 2026-12-07
+  quote: This scheme might not be compatible with OP_CODESEPARATOR. While it is
+    rarely used, it changes scriptCode and affects the signature validity.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: objection-luke-dashjr-57baeed2
+bip: 322
+kind: objection
+status: addressed
+area: design
+statement: Decide whether BIP 322 should be stripped down to the only variant
+  actually implemented (Simple) and finalized, leaving fuller signature use
+  cases to a new BIP.
+subject:
+  name: Luke Dashjr
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1598#issuecomment-2142717809
+  type: github
+  title: "bip-0322: add another valid sig vector not to confuse"
+  date: 2024-05-31
+  retrieved: 2026-12-07
+  quote: IMO at this stage, it should be stripped down to the one case actually
+    implemented (afaik just Simple) and marked Final
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

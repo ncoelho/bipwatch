@@ -1,0 +1,27 @@
+id: open-question-karl-johan-alm-3f7bb934
+bip: 322
+kind: open-question
+status: addressed
+area: design
+statement: Decide whether BIP 322 signatures should be encoded as a Bitcoin
+  transaction (with the first input committing to the message hash so it cannot
+  be broadcast), so that existing hardware wallets can sign them without
+  firmware changes, rather than using a new format.
+subject:
+  name: Karl-Johan Alm
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://gnusha.org/pi/bitcoindev/CALJw2w4ENV3y3Ufu=YRquDNwvQnewcwGHOe1njw8-ztNXJF-XQ@mail.gmail.com/
+  type: mailing-list
+  title: "RFC: Kicking BIP-322 (message signing) into motion"
+  date: 2020-03-04
+  retrieved: 2026-12-07
+  quote: |-
+    Use a transaction rather than a new format; make the first input's
+    txid the message hash to ensure the tx cannot be broadcasted.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

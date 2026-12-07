@@ -1,0 +1,25 @@
+id: open-question-guggero-0a1de036
+bip: 322
+kind: open-question
+status: addressed
+area: design
+statement: Decide whether the PSBT field carrying the signed message should be a
+  per-input field or a global field.
+subject:
+  name: guggero
+  type: person
+applies_to_version: 1.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2141#issuecomment-4294099506
+  type: github
+  title: "BIP-0322: clarify motivation/purpose, add prefix, clarify Proof of Funds
+    format, describe PSBT based signing"
+  date: 2026-04-22
+  retrieved: 2026-12-07
+  quote: There [already is a proposal for a change to move the PSBT field from an
+    input field to a global field]
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

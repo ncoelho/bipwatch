@@ -1,0 +1,25 @@
+id: objection-kallerosenbaum-9e41f2ce
+bip: 322
+kind: objection
+status: addressed
+area: design
+statement: Ensure a verifier can check that the scriptPubKey being proven
+  matches the proof, since the early draft's proof did not include or commit to
+  the scriptPubKey.
+subject:
+  name: kallerosenbaum
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/725#discussion_r216774568
+  type: github
+  title: "BIP 322: Generic Signed Message Format"
+  date: 2018-09-11
+  retrieved: 2026-12-07
+  quote: You can't verify that the corresponding scriptPubKey matches the one
+    given by the proof. The scriptPubKey is not in the proof.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

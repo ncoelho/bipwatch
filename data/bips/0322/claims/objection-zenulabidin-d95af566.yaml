@@ -1,0 +1,25 @@
+id: objection-zenulabidin-d95af566
+bip: 322
+kind: objection
+status: addressed
+area: design
+statement: Remove the requirement that proof-of-funds signatures use an empty
+  message, so one proof can show control of both an address and a set of UTXOs.
+subject:
+  name: ZenulAbidin
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1352
+  type: github
+  title: "[BIP322] remove empty message requirement for full (proof-of-funds) proofs"
+  date: 2022-08-13
+  retrieved: 2026-12-07
+  quote: This changes removes those requirements of BIP322 that do away with the
+    Message in Full (proof of funds) proof, thereby allowing it to be used as
+    both a proof-of-address-control and proof-of-UTXO-control signature.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
