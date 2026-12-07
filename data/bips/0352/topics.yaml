@@ -1,14 +1,15 @@
 # Open work items that ask for the same thing, grouped by `npm run topics`;
 # pending review. Items not listed here stand alone.
 bip: 352
-grouped: 2026-11-30
+grouped: 2026-12-07
 provenance:
   extracted_by: model:claude-opus-5-5
-  extracted: 2026-11-30
+  extracted: 2026-12-07
   reviewed_by: null
 topics:
   - id: clarify-the-sender-grouping-step-so-k-max-counts-outputs-per
-    title: Clarify the sender grouping step so K_max counts outputs per scan key, not distinct addresses
+    title: Clarify the sender grouping step so K_max counts outputs per scan key rather than distinct
+      addresses
     items:
       - objection-edilmedeiros-7eac44e5
       - objection-edilmedeiros-b1faf880
@@ -18,14 +19,26 @@ topics:
       - task-sebastian-falbesoner-7cad2926
       - task-sebastian-falbesoner-7e82262a
       - task-sebastian-falbesoner-bfce1d32
+  - id: make-receivers-always-scan-for-the-change-label-in-the-refer
+    title: Make receivers always scan for the change label in the reference implementation and update
+      the test vectors
+    items:
+      - task-jirijakes-3fc270b9
+      - task-josibake-3c28b783
   - id: fix-the-bip-352-test-vectors-that-are-consensus-invalid
     title: Fix the BIP 352 test vectors that are consensus-invalid
     items:
-      - task-sebastian-falbesoner-2beca277
       - task-fametrano-9c506273
       - task-fametrano-aabba11d
-  - id: return-light-client-index-utxos-grouped-by-txid-and-drop-red
-    title: Return light-client index UTXOs grouped by txid and drop redundant per-output fields
+      - task-sebastian-falbesoner-2beca277
+  - id: add-a-forward-compatibility-section-covering-which-output-ty
+    title: Add a forward-compatibility section covering which output types, including bare-script soft
+      forks, can join the input list
+    items:
+      - objection-vostrnad-6229ca75
+      - task-josibake-968a6de1
+  - id: make-the-light-client-index-return-outputs-grouped-by-txid
+    title: Make the light-client index return outputs grouped by txid
     items:
       - task-cygnet3-42a734f0
       - task-cygnet3-43878209
@@ -35,9 +48,8 @@ topics:
     items:
       - open-question-josibake-20a18800
       - open-question-josibake-4cab7e4a
-  - id: benchmark-light-client-bandwidth-of-fetching-needed-transact
-    title: Benchmark light-client bandwidth of fetching needed transaction data versus downloading full
-      blocks
+  - id: measure-light-client-bandwidth-with-a-tweak-index-versus-dow
+    title: Measure light-client bandwidth with a tweak index versus downloading full blocks
     items:
       - task-setavenger-bf1d0719
       - task-setavenger-c7ad7a1a
@@ -47,7 +59,7 @@ topics:
       - task-josibake-3e8765c0
       - task-securitybrahh-0cbe2023
   - id: specify-how-silent-payment-addresses-are-carried-in-bitcoin
-    title: "Specify how silent payment addresses are carried in bitcoin: URIs, e.g. an sp= query
+    title: "Specify how silent payment addresses are carried in bitcoin: URIs, such as an sp= query
       parameter with optional fallback"
     items:
       - objection-matt-corallo-3999ccce
@@ -65,41 +77,46 @@ topics:
       - task-matt-corallo-df7c00c7
       - task-mattcorallo-2ce6ad1f
       - task-ruben-somsen-0c043c70
-  - id: relax-bip21-so-payment-uris-need-not-include-a-traditional-o
-    title: Relax BIP21 so payment URIs need not include a traditional on-chain address
+  - id: relax-bip21-so-payment-uris-need-no-traditional-on-chain-add
+    title: Relax BIP21 so payment URIs need no traditional on-chain address in the body
     items:
       - task-josibake-0ec4078a
       - task-matt-corallo-5a669188
       - task-matt-corallo-a4e56ce1
-  - id: update-bip21-generically-so-uris-can-carry-multiple-or-futur
-    title: Update BIP21 generically so URIs can carry multiple or future address formats without
-      per-type keys
+  - id: update-bip21-with-a-generic-way-to-carry-multiple-or-future
+    title: Update BIP21 with a generic way to carry multiple or future address types without per-type keys
     items:
       - task-ruben-somsen-16687c48
       - task-ruben-somsen-dc79335e
-  - id: address-the-weak-bech32m-checksum-on-the-long-spscan-spspend
-    title: Address the weak Bech32m checksum on the long spscan/spspend private key encodings
+  - id: address-the-weak-bech32m-checksum-guarantees-for-long-spscan
+    title: Address the weak Bech32m checksum guarantees for long spscan/spspend private key strings
     items:
       - objection-achow101-3775a79d
       - objection-achow101-a78883b7
       - objection-achow101-b97f38a9
-  - id: decide-whether-silent-payment-key-descriptor-formats-encode
-    title: Decide whether silent payment key/descriptor formats encode a wallet birthday and labels in use
+  - id: decide-whether-silent-payment-key-formats-carry-wallet-birth
+    title: Decide whether silent payment key formats carry wallet birthday and label information
     items:
       - open-question-craig-raw-b4df34f3
       - open-question-junderw-c19b81cb
-  - id: decide-whether-sp-descriptors-should-encode-a-label-range-or
-    title: Decide whether sp() descriptors should encode a label range or limit
+  - id: decide-whether-the-silent-payment-key-or-descriptor-format-e
+    title: Decide whether the silent payment key or descriptor format encodes a label range or limit
     items:
       - open-question-sebastian-falbesoner-8a8ef579
       - task-nymius-f8b61876
-  - id: get-the-bip-376-draft-reviewed-by-other-silent-payments-revi
-    title: Get the BIP 376 draft reviewed by other silent payments reviewers
+  - id: specify-that-updaters-hide-fingerprint-and-path-with-a-4-byt
+    title: Specify that Updaters hide fingerprint and path with a 4-byte zero fingerprint and no
+      derivation path
+    items:
+      - task-nymius-074a587f
+      - task-nymius-14f4852d
+  - id: get-the-bip-376-draft-reviewed-by-other-silent-payments-expe
+    title: Get the BIP 376 draft reviewed by other silent payments experts
     items:
       - task-murch-0a305615
       - task-nymius-630a42a8
-  - id: add-bip-376-test-vectors-covering-the-psbt-silent-payment-tw
-    title: Add BIP 376 test vectors covering the PSBT silent payment tweak field
+  - id: add-bip-376-test-vectors-covering-the-silent-payment-tweak-f
+    title: Add BIP 376 test vectors covering the silent payment tweak field and signing
     items:
       - task-nymius-da3a0cea
       - task-nymius-f6a0dae2
