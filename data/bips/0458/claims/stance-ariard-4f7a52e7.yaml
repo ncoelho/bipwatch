@@ -1,0 +1,27 @@
+id: stance-ariard-4f7a52e7
+bip: 458
+kind: stance
+stance: needs-research
+scope: proposal
+statement: ariard says he supports cross-input signature aggregation as an idea,
+  but is skeptical of how half-aggregation would work in practice. The BIPs do
+  not say whether it would be done by wallets alone or need mempool support, and
+  he cites privacy attacks on similar schemes in Mimblewimble.
+subject:
+  name: ariard
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/pqc-output-type-discussion/2749/21
+  type: forum
+  title: PQC output type discussion
+  date: 2026-09-11
+  retrieved: 2026-12-07
+  quote: about CISA while I'm supportive of the idea, the part where it's unclear
+    and where I'm a bit skeptical is on the half-aggregastion and full
+    aggregation flow.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
