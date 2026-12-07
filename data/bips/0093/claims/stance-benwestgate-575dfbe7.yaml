@@ -1,0 +1,29 @@
+id: stance-benwestgate-575dfbe7
+bip: 93
+kind: stance
+stance: approach-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2040
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+statement: BenWestgate argues that the proposed generalization of codex32 to any
+  hrp should pick the checksum from the string length and hrp length,
+  independent of the application. His reasons are that sharing and checksum
+  operations can then sit above the application layer and that error-detection
+  guarantees stay consistent.
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040#issuecomment-5262125772
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2026-08-12
+  retrieved: 2026-12-07
+  quote: "Checksum selection should be application agnostic as:"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

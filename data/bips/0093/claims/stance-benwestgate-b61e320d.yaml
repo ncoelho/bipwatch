@@ -1,0 +1,29 @@
+id: stance-benwestgate-b61e320d
+bip: 93
+kind: stance
+stance: conditional
+condition: Insertion/deletion recovery must not be meaningfully worse than with
+  the six lengths in his second commit.
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2258
+  title: "BIP93: Fix checksum selection bounds and restrict `ms` sizes"
+statement: BenWestgate does not object to amending BIP 93 to allow every even
+  byte length for ms secrets, provided his testing shows that insertion and
+  deletion error recovery is not harmed.
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2258#issuecomment-5474397396
+  type: github
+  title: "BIP93: Fix checksum selection bounds and restrict `ms` sizes"
+  date: 2026-08-31
+  retrieved: 2026-12-07
+  quote: I also don't oppose every even byte length if indel recovery is unharmed.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

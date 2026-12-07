@@ -1,0 +1,27 @@
+id: stance-apoelstra-8e176eb3
+bip: 93
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2258
+  title: "BIP93: Fix checksum selection bounds and restrict `ms` sizes"
+statement: apoelstra confirmed his ACK on the latest commit of the pull request
+  that fixes BIP 93's checksum selection bounds and restricts `ms` sizes, and
+  considers it ready to merge.
+subject:
+  name: apoelstra
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2258#issuecomment-5626604670
+  type: github
+  title: "BIP93: Fix checksum selection bounds and restrict `ms` sizes"
+  date: 2026-09-10
+  retrieved: 2026-12-07
+  quote: FYI my ACK above applies to the latest commit. I think we are good to merge.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

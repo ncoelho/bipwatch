@@ -1,0 +1,23 @@
+id: stance-vicariousdrama-be862949
+bip: 93
+kind: stance
+stance: nack
+scope: proposal
+statement: vicariousdrama opposes the codex32 BIP proposal, saying it is not in
+  keeping with the Bitcoin philosophy.
+subject:
+  name: vicariousdrama
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1425#issuecomment-1465244729
+  type: github
+  title: "new BIP: codex32"
+  date: 2023-03-12
+  retrieved: 2026-12-07
+  quote: NACK - Not in keeping with the Bitcoin Philosophy
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,28 @@
+id: stance-russell-o-connor-a40ab97d
+bip: 93
+kind: stance
+stance: nack
+scope: change
+statement: Russell O'Connor argues against changing the codex32 generator so
+  that the 1-character quick check matches the Bech32 addition table. The change
+  would lose the generator's three identical coefficients in a row, which ease
+  hand computation, and the 1-character check is too weak to be used anyway.
+subject:
+  name: Russell O'Connor
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAMZUoK=Y_AoTo+=_h-kqk12Kw=54bfboKKgD+rtJ26Q2m7sJLQ@mail.gmail.com/
+  type: mailing-list
+  title: Codex32
+  date: 2023-02-23
+  retrieved: 2026-12-07
+  quote: My conclusion is that it isn't worth compromising the ease of hand
+    computation for the sake of possibly making a
+    too-low-quality-checksum-that-no-one-should-be-using slightly more
+    convenient
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

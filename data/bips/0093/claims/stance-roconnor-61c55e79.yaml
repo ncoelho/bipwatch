@@ -1,0 +1,26 @@
+id: stance-roconnor-61c55e79
+bip: 93
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2258
+  title: "BIP93: Fix checksum selection bounds and restrict `ms` sizes"
+statement: roconnor approved a pull request amending BIP 93 that fixes the
+  checksum selection bounds and restricts the allowed `ms` sizes.
+subject:
+  name: roconnor
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2258#issuecomment-5622388156
+  type: github
+  title: "BIP93: Fix checksum selection bounds and restrict `ms` sizes"
+  date: 2026-09-10
+  retrieved: 2026-12-07
+  quote: LGTM
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

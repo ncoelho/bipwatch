@@ -1,0 +1,27 @@
+id: stance-andrew-poelstra-a5da5305
+bip: 93
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Andrew Poelstra, reviewing the Penlock scheme, recommends codex32 to
+  users willing to generate a new seed and sweep their coins, rather than
+  generating fresh BIP39 seeds by hand.
+subject:
+  name: Andrew Poelstra
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/ZkIYXs7PgbjazVFk@camus/
+  type: mailing-list
+  title: Penlock, a paper-computer for secret-splitting BIP39 seed phrases
+  date: 2024-05-13
+  retrieved: 2026-12-07
+  quote: |-
+    If somebody is willing to generate a whole new
+      seed and is willing to sweep their coins, they might as well just use
+      codex32.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

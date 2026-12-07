@@ -1,0 +1,30 @@
+id: stance-benwestgate-e23d332e
+bip: 93
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2023
+  title: "BIP93: correct threshold range"
+statement: BenWestgate gave an approach NACK on this pull request correcting
+  BIP93's threshold range, saying it hasn't reflected reviewer feedback and that
+  the better route is a new PR carrying only the non-HRP changes from PR 2040.
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2023#pullrequestreview-3549725496
+  type: github
+  title: "BIP93: correct threshold range"
+  date: 2025-12-07
+  retrieved: 2026-12-07
+  quote: |-
+    approach nACK.
+
+    At this point the updates haven't reflected reviewer feedback.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,30 @@
+id: stance-apoelstra-990a0ee5
+bip: 93
+kind: stance
+stance: concept-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2040
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+statement: apoelstra gives concept ACK to a proposed change that counts the HRP
+  toward the checksum length boundary between codex32 and codex32_long. He
+  acknowledges it is technically breaking for codex32 users with data byte
+  lengths 43 through 47, but considers that acceptable since such lengths are
+  implausible.
+subject:
+  name: apoelstra
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040#issuecomment-5307813378
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2026-08-16
+  retrieved: 2026-12-07
+  quote: So this is technically a breaking change for codex32 users but IMO it
+    seems fine to me.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
