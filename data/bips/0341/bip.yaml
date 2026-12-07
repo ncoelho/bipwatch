@@ -24,4 +24,18 @@ spec:
   revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
   synced: 2026-12-07
 bipwatch:
-  tracked: false
+  tracked: true
+  category: live-patchy-adoption
+  # Consensus (soft fork), activated in 2021: the reference case for the consensus page's activation history.
+  adoption_measure: activation-and-usage
+  summary: >-
+    A new SegWit version 1 output type whose spending rules combine Taproot,
+    Schnorr signatures (BIP 340) and Merkle branches of scripts (with BIP 342):
+    an output can be spent with one key, or by revealing just the script
+    path that is used.
+  # Matched by the mention index; "BIP <n>" and spec links are found without them.
+  # "taproot" alone is left out: most proposals since 2020 build on it.
+  aliases:
+    - taproot activation
+    - activating taproot
+    - taproot soft fork
