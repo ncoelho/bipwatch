@@ -1,0 +1,26 @@
+id: stance-antoine-riard-4628f366
+bip: 54
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Antoine Riard wants BIP 54 (Consensus Cleanup) to stay on track,
+  either on its own or bundled with the activation of a post-quantum upgrade
+  path.
+subject:
+  name: Antoine Riard
+  type: person
+applies_to_version: 1.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/c12a60df-847b-4366-8fad-eb99851306f6n@googlegroups.com/
+  type: mailing-list
+  title: Joint statement on post-quantum signature prioritization
+  date: 2026-12-06
+  retrieved: 2026-12-07
+  quote: |-
+    If we can keep on track BIP 54 or go to bundle it with the activation of an 
+    upgrade path, that would be great.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
