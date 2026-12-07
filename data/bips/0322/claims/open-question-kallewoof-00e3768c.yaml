@@ -1,0 +1,25 @@
+id: open-question-kallewoof-00e3768c
+bip: 322
+kind: open-question
+status: addressed
+area: design
+statement: Decide whether to remove the requirement that proof-of-funds (full)
+  proofs use an empty message, which Luke Dashjr originally proposed.
+subject:
+  name: kallewoof
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1352#issuecomment-1370413773
+  type: github
+  title: "[BIP322] remove empty message requirement for full (proof-of-funds) proofs"
+  date: 2023-01-04
+  retrieved: 2026-12-07
+  quote: The empty requirement was originally proposed by @luke-jr -- I have no
+    strong opinions on the matter, but I'll give him the opportunity to address
+    the suggestion before making a decision.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: objection-pieter-wuille-e2f833c4
+bip: 322
+kind: objection
+status: addressed
+area: design
+statement: Require validators to report inconclusive rather than invalid when
+  validation fails only due to the listed upgrade-related standardness rules
+  (e.g. OP_NOPn, future witness versions), so future extensions are detected
+  rather than rejected.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://gnusha.org/pi/bitcoindev/Xpjf4qIbUPHa_K-yS1GRlsG4rVXBR9OHgzsxjgABhw0hg7jPFn4l4wwgVH_1iRVR5jFDK2cUb0qsbA1FQKiQZRTFPh77MGibgaVUaVbB_Ng=@wuille.net/
+  type: mailing-list
+  title: BIP-0322 (generic signmessage) improvements
+  date: 2020-12-21
+  retrieved: 2026-12-07
+  quote: whenever validation fails due to any of those, require reporting
+    inconclusive instead of invalid (unless of course something actually invalid
+    also happens)
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

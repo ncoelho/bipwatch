@@ -1,0 +1,27 @@
+id: open-question-dgpv-0e0be2ac
+bip: 322
+kind: open-question
+status: open
+area: design
+part_of: libbitcoinconsensus
+statement: Decide whether BIP 322 verification flags should be exposed in
+  libbitcoinconsensus individually or bundled under a single flag or function,
+  and if bundled, how that bundle is versioned so software and library versions
+  do not disagree on which rules apply.
+subject:
+  name: dgpv
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1048#issuecomment-751269332
+  type: github
+  title: "bip322: (another) significant overhaul"
+  date: 2020-12-25
+  retrieved: 2026-12-07
+  quote: So either the flags shouldn't be bundled, or the bundling itself need to
+    be versioned.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

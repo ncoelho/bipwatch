@@ -1,0 +1,26 @@
+id: open-question-dgpv-97b31c5f
+bip: 322
+kind: open-question
+status: open
+area: design
+part_of: libbitcoinconsensus
+statement: "Decide how a BIP 322 verification API in libbitcoinconsensus handles
+  future changes to the required script flags: expose individual flags to
+  callers, or version the bundled flag set."
+subject:
+  name: dgpv
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1048#issuecomment-751267408
+  type: github
+  title: "bip322: (another) significant overhaul"
+  date: 2020-12-25
+  retrieved: 2026-12-07
+  quote: There might not ever be the need for this, but what if there are ? What
+    if the need to enforce certain new flag will emerge ?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

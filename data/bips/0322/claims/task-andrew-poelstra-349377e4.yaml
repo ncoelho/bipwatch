@@ -1,0 +1,28 @@
+id: task-andrew-poelstra-349377e4
+bip: 322
+kind: task
+status: addressed
+area: writing
+statement: Update the BIP so that signatures appearing to use future consensus
+  rules (upgradeable rules) yield the 'inconclusive' state, so that conforming
+  validators never disagree on valid versus invalid.
+subject:
+  name: Andrew Poelstra
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://gnusha.org/pi/bitcoindev/20201222011142.GF106279@boulet/
+  type: mailing-list
+  title: BIP-0322 (generic signmessage) improvements
+  date: 2020-12-22
+  retrieved: 2026-12-07
+  quote: >-
+    I'll add a commit to my PR at https://github.com/bitcoin/bips/pull/1048
+    which
+
+    adds these thoughts.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

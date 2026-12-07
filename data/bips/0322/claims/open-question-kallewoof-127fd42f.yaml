@@ -1,0 +1,25 @@
+id: open-question-kallewoof-127fd42f
+bip: 322
+kind: open-question
+status: addressed
+area: design
+statement: Determine whether signatures on proof-of-funds inputs are guaranteed
+  to commit to the BIP 322 message input; the spec now requires SIGHASH_ALL (or
+  SIGHASH_DEFAULT where supported).
+subject:
+  name: kallewoof
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1003#issuecomment-703960511
+  type: github
+  title: "BIP-322: switch to using tx based approach"
+  date: 2020-10-06
+  retrieved: 2026-12-07
+  quote: as long as the signatures are actually committing to the bip-322 input
+    (is this guaranteed?)
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

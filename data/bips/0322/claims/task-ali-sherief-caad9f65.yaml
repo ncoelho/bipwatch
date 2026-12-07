@@ -1,0 +1,26 @@
+id: task-ali-sherief-caad9f65
+bip: 322
+kind: task
+status: open
+area: design
+statement: Decide whether to specify a signing-delegation variant for BIP 322,
+  such as Ali Sherief's proposed delegation transaction paying to a P2WSH
+  hash-of-address-hash output, and define how verifiers would reconstruct and
+  recognise it.
+subject:
+  name: Ali Sherief
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://gnusha.org/pi/bitcoindev/20220814042526.n7osmg5n7pfssauh@artanis/
+  type: mailing-list
+  title: A method for BIP322 signing delegation
+  date: 2022-08-14
+  retrieved: 2026-12-07
+  quote: In BIP322, there is a [planned] provision for some person to delegate
+    signing to another person.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

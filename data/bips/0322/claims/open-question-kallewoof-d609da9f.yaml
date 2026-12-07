@@ -1,0 +1,25 @@
+id: open-question-kallewoof-d609da9f
+bip: 322
+kind: open-question
+status: addressed
+area: design
+statement: Decide how the proof-of-funds message is delimited from the committed
+  outpoints, for example with a length prefix instead of a "POF:" string prefix.
+subject:
+  name: kallewoof
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/725#discussion_r217252240
+  type: github
+  title: "BIP 322: Generic Signed Message Format"
+  date: 2018-09-13
+  retrieved: 2026-12-07
+  quote: Perhaps this should work the same way the signature proof container
+    works, i.e. a varint of the message length followed by the message sans NULL
+    term char.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

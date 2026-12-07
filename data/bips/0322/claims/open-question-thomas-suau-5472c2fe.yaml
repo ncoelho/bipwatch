@@ -1,0 +1,24 @@
+id: open-question-thomas-suau-5472c2fe
+bip: 322
+kind: open-question
+status: addressed
+area: design
+statement: Decide whether the generic signed message PSBT field should be a
+  per-input field on the first input or a global PSBT field.
+subject:
+  name: Thomas Suau
+  type: person
+applies_to_version: 1.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/fa1ca8ae-385a-4f16-85c2-544f8667b00en@googlegroups.com/
+  type: mailing-list
+  title: "BIP-322: Add type prefix, change PoF serialization, PSBT-based signing"
+  date: 2026-04-20
+  retrieved: 2026-12-07
+  quote: Why a per-input field rather than global? The signed message is a
+    property of the whole `to_sign` transaction, not of input 0 specifically.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

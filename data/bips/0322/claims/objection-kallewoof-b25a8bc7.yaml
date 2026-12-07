@@ -1,0 +1,25 @@
+id: objection-kallewoof-b25a8bc7
+bip: 322
+kind: objection
+status: addressed
+area: writing
+statement: Resolve the inconsistency where the signature-type table lists
+  non-P2PKH script types for the legacy format, although the Legacy section
+  restricts it to P2PKH.
+subject:
+  name: kallewoof
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/2136#discussion_r3062352479
+  type: github
+  title: "BIP-322: add clarifications and more test vectors"
+  date: 2026-04-10
+  retrieved: 2026-12-07
+  quote: This should only list `P2PKH`, I think. See "Legacy" section below in
+    which it states
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

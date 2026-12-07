@@ -1,0 +1,28 @@
+id: objection-saeidas582-lab-ed484c12
+bip: 322
+kind: objection
+status: addressed
+area: design
+statement: Add the taproot upgrade mechanisms (unknown leaf version, annex,
+  OP_SUCCESSx, unknown public key type) to BIP 322's upgradeable rules so that
+  signatures using them are inconclusive rather than valid.
+subject:
+  name: saeidas582-lab
+  type: person
+applies_to_version: 2.1.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2336#issuecomment-6358125722
+  type: github
+  title: "BIP-0322: name taproot upgrade mechanisms in the upgradeable rules"
+  date: 2026-10-23
+  retrieved: 2026-12-07
+  quote: >-
+    BIP322's upgradeable rules do not name four taproot upgrade mechanisms, so
+
+    > a verifier that follows the text calls a signature using one of them
+    valid.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

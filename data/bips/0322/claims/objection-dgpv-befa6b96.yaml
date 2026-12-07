@@ -1,0 +1,25 @@
+id: objection-dgpv-befa6b96
+bip: 322
+kind: objection
+status: addressed
+area: design
+statement: Move message_signature out of the to_sign transaction's output, since
+  placing it there makes the sighash depend on the signature and creates a
+  circular dependency.
+subject:
+  name: dgpv
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1003#discussion_r499466365
+  type: github
+  title: "BIP-322: switch to using tx based approach"
+  date: 2020-10-05
+  retrieved: 2026-12-07
+  quote: If the signature is over this exact "to_sign" transaction, it cannot be
+    included at the time of signing, because there will be a circular dependency
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

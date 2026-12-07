@@ -1,0 +1,26 @@
+id: task-dgpv-1070b246
+bip: 322
+kind: task
+status: addressed
+area: design
+statement: Specify a 'no inputs' variant in which the prover sends the full
+  signed to_sign transaction and the verifier validates its fields, so that
+  timelocked signatures for an address are supported.
+subject:
+  name: dgpv
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1003#issuecomment-709849852
+  type: github
+  title: "BIP-322: switch to using tx based approach"
+  date: 2020-10-16
+  retrieved: 2026-12-07
+  quote: It seems to me that it is easier to introduce a degenerate 'no inputs'
+    proof-of-funds case where prover passes the signed transaction to the
+    verifier, and the verifier validates and then verifies.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

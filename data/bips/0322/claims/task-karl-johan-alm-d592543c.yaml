@@ -1,0 +1,25 @@
+id: task-karl-johan-alm-d592543c
+bip: 322
+kind: task
+status: addressed
+area: testing
+statement: Update the BIP 322 test vectors, which were based on an earlier
+  format where signature proofs carried extra data, to match the simplified
+  spec.
+subject:
+  name: Karl-Johan Alm
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://gnusha.org/pi/bitcoindev/CALJw2w7r=rBFwkXpLZL_Vd40on7KGNuMOkv0-rFArk4k+-tEkQ@mail.gmail.com/
+  type: mailing-list
+  title: "RFC: Kicking BIP-322 (message signing) into motion"
+  date: 2020-03-25
+  retrieved: 2026-12-07
+  quote: "TODO: update test vectors, which are based on previous iteration where
+    signature proofs contained additional data"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

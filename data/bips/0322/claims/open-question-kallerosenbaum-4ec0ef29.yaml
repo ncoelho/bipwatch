@@ -1,0 +1,24 @@
+id: open-question-kallerosenbaum-4ec0ef29
+bip: 322
+kind: open-question
+status: addressed
+area: writing
+statement: Specify how a verifier matches each proof entry to its scriptPubKey,
+  for example whether the ordering is given by the verifier and preserved by the
+  prover.
+subject:
+  name: kallerosenbaum
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/725#discussion_r216780934
+  type: github
+  title: "BIP 322: Generic Signed Message Format"
+  date: 2018-09-11
+  retrieved: 2026-12-07
+  quote: How do you know which proof entry belongs to this particular scriptPubKey?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

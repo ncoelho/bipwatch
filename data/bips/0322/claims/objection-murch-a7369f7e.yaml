@@ -1,0 +1,26 @@
+id: objection-murch-a7369f7e
+bip: 322
+kind: objection
+status: addressed
+area: design
+statement: Decide how timelocks are treated in signatures, either leaving them
+  out of the spec or stating explicitly how validators handle them, instead of
+  leaving locktime as an optional feature with variable behavior.
+subject:
+  name: Murch
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1003#discussion_r506645531
+  type: github
+  title: "BIP-322: switch to using tx based approach"
+  date: 2020-10-16
+  retrieved: 2026-12-07
+  quote: I would propose that we choose to either not cover locktime at all (i.e.
+    have the spec fail to make a determination), or explicitly state how it
+    should be treated.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

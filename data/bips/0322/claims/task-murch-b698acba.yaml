@@ -1,0 +1,26 @@
+id: task-murch-b698acba
+bip: 322
+kind: task
+status: addressed
+area: coordination
+statement: Announce the proposed BIP 322 changes, including the breaking change
+  to the signature format, on the bitcoin-dev mailing list.
+subject:
+  name: Murch
+  type: person
+applies_to_version: 1.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2141#pullrequestreview-4114963585
+  type: github
+  title: "BIP-0322: clarify motivation/purpose, add prefix, clarify Proof of Funds
+    format, describe PSBT based signing"
+  date: 2026-04-15
+  retrieved: 2026-12-07
+  quote: Given the age of the proposal and the breaking change, I would heartily
+    recommend that you write to the mailing list about the changes you are
+    proposing in this PR.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

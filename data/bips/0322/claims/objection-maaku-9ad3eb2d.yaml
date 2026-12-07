@@ -1,0 +1,25 @@
+id: objection-maaku-9ad3eb2d
+bip: 322
+kind: objection
+status: addressed
+area: design
+statement: Make the signed message format signable by existing hardware wallets
+  and corporate HSMs without a firmware update, for example by making it
+  resemble a Bitcoin transaction.
+subject:
+  name: maaku
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/725#issuecomment-420145353
+  type: github
+  title: "BIP 322: Generic Signed Message Format"
+  date: 2018-09-11
+  retrieved: 2026-12-07
+  quote: how do you get your hardware wallet or corporate HSM to sign your scheme,
+    without a firmware update from the manufacturer?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

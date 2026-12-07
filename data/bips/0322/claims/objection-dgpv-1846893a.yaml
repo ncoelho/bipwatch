@@ -1,0 +1,25 @@
+id: objection-dgpv-1846893a
+bip: 322
+kind: objection
+status: addressed
+area: writing
+statement: Decide whether to specify the basic simple-proof case separately from
+  the extended cases (inputs, locktime and sequence) to reduce spec complexity.
+subject:
+  name: dgpv
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1003#issuecomment-709948097
+  type: github
+  title: "BIP-322: switch to using tx based approach"
+  date: 2020-10-16
+  retrieved: 2026-12-07
+  quote: Having the basic case specified in one spec, and then further extend it
+    in a separate spec for other use-cases seems to me like an adequate way to
+    manage complexity.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

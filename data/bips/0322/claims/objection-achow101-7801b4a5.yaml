@@ -1,0 +1,24 @@
+id: objection-achow101-7801b4a5
+bip: 322
+kind: objection
+status: addressed
+area: writing
+statement: Resolve the contradiction in the proof-of-funds description between
+  claiming the signature proves the signer owns an amount while not proving the
+  signer can spend the specific UTXOs.
+subject:
+  name: achow101
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1347#discussion_r932667630
+  type: github
+  title: "BIP 322: Explain various signature intents, add TODOs"
+  date: 2022-07-28
+  retrieved: 2026-12-07
+  quote: Lines 111 and 113 seem contradictory.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

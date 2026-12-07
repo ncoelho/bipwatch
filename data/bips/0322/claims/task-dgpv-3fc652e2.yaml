@@ -1,0 +1,28 @@
+id: task-dgpv-3fc652e2
+bip: 322
+kind: task
+status: open
+area: engineering
+part_of: libbitcoinconsensus
+statement: Add a BIP322-specific verification function to libbitcoinconsensus
+  (e.g. verify_script_bip322) that takes a BIP322 version parameter and selects
+  the matching set of script verification flags, so future flag changes do not
+  silently break callers.
+subject:
+  name: dgpv
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1048#issuecomment-751266800
+  type: github
+  title: "bip322: (another) significant overhaul"
+  date: 2020-12-25
+  retrieved: 2026-12-07
+  quote: or a separate function, `verify_script_bip322` or the like, that could
+    also take a version of bip322 as a paremeter, and set the flags for
+    `VerifyScript` accordingly.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

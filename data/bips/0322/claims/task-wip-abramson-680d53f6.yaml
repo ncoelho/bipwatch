@@ -1,0 +1,28 @@
+id: task-wip-abramson-680d53f6
+bip: 322
+kind: task
+status: addressed
+area: testing
+statement: Replace the incorrect signature test vectors in BIP 322 with correct
+  ones and add test vectors for the to_spend and to_sign transaction hashes.
+subject:
+  name: wip-abramson
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1323
+  type: github
+  title: Fix incorrect signature test vectors in BIP322
+  date: 2022-05-17
+  retrieved: 2026-12-07
+  quote: >-
+    This P.R. replaces the current test vectors with the ones from the P.R.
+
+
+    It also adds additional test vectors for the transaction hashes of the
+    to_spend and to_sign transactions.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

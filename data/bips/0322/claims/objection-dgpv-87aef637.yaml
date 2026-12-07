@@ -1,0 +1,28 @@
+id: objection-dgpv-87aef637
+bip: 322
+kind: objection
+status: addressed
+area: writing
+statement: Reword the description of what a signature shows so that it does not
+  claim proof of key control, since a custodian's customers may sign with
+  deposit addresses whose keys they don't hold; describe it instead as
+  committing to a message as the intended recipient of funds sent to the invoice
+  address.
+subject:
+  name: dgpv
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1003#discussion_r506683551
+  type: github
+  title: "BIP-322: switch to using tx based approach"
+  date: 2020-10-16
+  retrieved: 2026-12-07
+  quote: It seems to me that "committing to a message as the intended recipient of
+    the funds to be sent to the invoice address" would be more fitting
+    description
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

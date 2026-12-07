@@ -1,0 +1,23 @@
+id: task-karl-johan-alm-d496f062
+bip: 322
+kind: task
+status: addressed
+area: engineering
+statement: Provide a reference implementation of the signet-style generic signed
+  message format.
+subject:
+  name: Karl-Johan Alm
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://gnusha.org/pi/bitcoindev/CALJw2w6cM7GH1yxW3Pc8rzoi-eezuf555GNB3OzBFyPfe2WL-w@mail.gmail.com/
+  type: mailing-list
+  title: Message signing (again)
+  date: 2020-10-01
+  retrieved: 2026-12-07
+  quote: == Reference implementation == TODO
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

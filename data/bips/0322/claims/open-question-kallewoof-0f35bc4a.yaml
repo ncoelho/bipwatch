@@ -1,0 +1,24 @@
+id: open-question-kallewoof-0f35bc4a
+bip: 322
+kind: open-question
+status: addressed
+area: design
+statement: Decide how to handle CLTV/CSV time locks in proof-of-funds inputs,
+  and whether this should be treated the same as time locks in the signed
+  script.
+subject:
+  name: kallewoof
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1003#issuecomment-704704397
+  type: github
+  title: "BIP-322: switch to using tx based approach"
+  date: 2020-10-07
+  retrieved: 2026-12-07
+  quote: What to do when a CLTV/CSV is encountered in one of the proof-of-fund inputs.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

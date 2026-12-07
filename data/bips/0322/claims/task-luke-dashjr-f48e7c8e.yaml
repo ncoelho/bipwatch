@@ -1,0 +1,26 @@
+id: task-luke-dashjr-f48e7c8e
+bip: 322
+kind: task
+status: addressed
+area: design
+statement: Decide whether to make a currently invalid opcode valid only in
+  message signing, so a Tapscript leaf could be valid for signing messages but
+  never for actual spending.
+subject:
+  name: Luke Dashjr
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1347#discussion_r942890663
+  type: github
+  title: "BIP 322: Explain various signature intents, add TODOs"
+  date: 2022-08-10
+  retrieved: 2026-12-07
+  quote: Making an invalid opcode valid would be useful to provide a separate
+    Tapscript that is valid _only_ for signing messages, but not actual
+    spending.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

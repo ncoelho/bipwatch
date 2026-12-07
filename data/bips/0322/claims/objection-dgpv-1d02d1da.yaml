@@ -1,0 +1,25 @@
+id: objection-dgpv-1d02d1da
+bip: 322
+kind: objection
+status: addressed
+area: design
+statement: Specify how verifiers without knowledge of the current block height
+  should report signatures whose to_sign transaction sets a non-zero locktime or
+  sequence, since they cannot tell whether it is spendable now.
+subject:
+  name: dgpv
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1003#issuecomment-709950036
+  type: github
+  title: "BIP-322: switch to using tx based approach"
+  date: 2020-10-16
+  retrieved: 2026-12-07
+  quote: If you don't know the current height, you can only assume that
+    transaction _may_ be unspendable.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

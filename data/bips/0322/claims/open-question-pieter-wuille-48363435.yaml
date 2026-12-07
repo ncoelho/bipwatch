@@ -1,0 +1,25 @@
+id: open-question-pieter-wuille-48363435
+bip: 322
+kind: open-question
+status: addressed
+area: design
+statement: Decide whether the inconclusive rule should be redefined as any
+  script that performs no signature check, instead of a list of policy-like
+  upgradeable rules.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1048#issuecomment-750989081
+  type: github
+  title: "bip322: (another) significant overhaul"
+  date: 2020-12-24
+  retrieved: 2026-12-07
+  quote: Could the rule just be that any script that doesn't perform any signature
+    check at all, is "inconclusive"?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: task-guggero-0a7e65d0
+bip: 322
+kind: task
+status: open
+area: testing
+statement: Add or update the BIP 322 test vectors to cover the taproot upgrade
+  mechanisms (unknown leaf version, annex, OP_SUCCESSx, unknown public key type)
+  yielding inconclusive. This is planned once the btcd Golang implementation is
+  finalized and merged.
+subject:
+  name: guggero
+  type: person
+applies_to_version: 2.1.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2336#discussion_r4356634912
+  type: github
+  title: "BIP-0322: name taproot upgrade mechanisms in the upgradeable rules"
+  date: 2026-10-23
+  retrieved: 2026-12-07
+  quote: I will add/update the test vectors of BIP322 once the [Golang
+    implementation](https://github.com/btcsuite/btcd/pull/2521) is
+    finalized/merged.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

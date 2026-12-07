@@ -1,0 +1,26 @@
+id: task-dgpv-eb13a75d
+bip: 322
+kind: task
+status: addressed
+area: design
+statement: Specify how a verifier should report time-locked proofs when it
+  cannot tell whether CLTV/CSV ran, e.g. by deriving the result from a non-zero
+  nLockTime or nSequence on to_sign.
+subject:
+  name: dgpv
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1003#issuecomment-709912919
+  type: github
+  title: "BIP-322: switch to using tx based approach"
+  date: 2020-10-16
+  retrieved: 2026-12-07
+  quote: maybe the spec can say something like "if nLocktime or any of nSequence
+    for the inputs are not zero on the `to_spend` virtual transaction, the
+    in_future flag is set to true"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

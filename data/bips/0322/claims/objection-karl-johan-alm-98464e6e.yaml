@@ -1,0 +1,26 @@
+id: objection-karl-johan-alm-98464e6e
+bip: 322
+kind: objection
+status: addressed
+area: design
+statement: Decide whether to simplify BIP 322 by dropping multi-proof support
+  and the proof-of-funds extensibility so it focuses only on generic message
+  signing.
+subject:
+  name: Karl-Johan Alm
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://gnusha.org/pi/bitcoindev/CALJw2w5h=rdzhy+uVFs6w5qLe4hT+hfkdqOz6QkW9+cx_pzkjg@mail.gmail.com/
+  type: mailing-list
+  title: "RFC: Kicking BIP-322 (message signing) into motion"
+  date: 2020-03-04
+  retrieved: 2026-12-07
+  quote: "The current BIP itself is poorly written and/or unnecessarily complex:
+    e.g. remove the multi-proof support, and/or remove the extensibility stuff
+    for a future proof-of-funds extension"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
