@@ -20,5 +20,16 @@ spec:
   revision: ec7f9b44aa9e151f1add1fcaf1d575392886a05e
   synced: 2026-11-14
 bipwatch:
-  tracked: false
+  tracked: true
   category: in-development
+  # Companion to BIP 352: what hardware and multi-party signers need to send to silent payments.
+  adoption_measure: wallet-coverage
+  summary: >-
+    Adds fields and signer duties to PSBT version 2 (BIP 370) so wallets can
+    send to silent payment addresses (BIP 352). A silent payment output can
+    only be computed once all inputs are known, and others must be able to
+    check what a signer computed, so the PSBT carries the data to compute
+    and verify it.
+  # Matched by the mention index; "BIP <n>" and spec links are found without them.
+  aliases:
+    - sending silent payments with psbts

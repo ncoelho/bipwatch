@@ -20,4 +20,15 @@ spec:
   revision: bd0998bc4d917135c341f96205804df3e4d8677b
   synced: 2026-12-07
 bipwatch:
-  tracked: false
+  tracked: true
+  category: in-development
+  # A signature scheme other specs build on (BIP 460); no adoption measure of its own yet.
+  adoption_measure: not-applicable
+  summary: >-
+    Half-aggregation of BIP 340 Schnorr signatures: a non-interactive way to
+    combine a set of signatures into one aggregate signature about half
+    their combined size.
+  # Matched by the mention index; "BIP <n>" and spec links are found without them.
+  aliases:
+    - half-aggregation
+    - half aggregation

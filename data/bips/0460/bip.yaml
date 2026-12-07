@@ -18,4 +18,17 @@ spec:
   revision: 6ee9ac116edc46fa6e427331d47f044acd1087fb
   synced: 2026-12-07
 bipwatch:
-  tracked: false
+  tracked: true
+  category: in-development
+  # Consensus change: a new witness version (v2) built on BIP 458 half-aggregation.
+  adoption_measure: activation-and-usage
+  summary: >-
+    Cross-input signature aggregation (CISA) through a new witness version 2
+    with taproot-style key path spends. Inputs can combine their Schnorr
+    signatures by half-aggregation (non-interactive) or full aggregation
+    (interactive, constant size), or opt out for protocols that need a
+    specific signature on chain.
+  # Matched by the mention index; "BIP <n>" and spec links are found without them.
+  aliases:
+    - cross-input signature aggregation
+    - cross input signature aggregation
