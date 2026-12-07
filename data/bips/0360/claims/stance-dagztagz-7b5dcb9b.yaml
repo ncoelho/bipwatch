@@ -1,0 +1,30 @@
+id: stance-dagztagz-7b5dcb9b
+bip: 360
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2388
+  title: "BIP 360: restore depth-zero Script execution"
+statement: DagzTagz re-ACKed the change restoring depth-zero Script execution in
+  BIP 360, including its root wording and depth-zero rationale, arguing that
+  consensus should not discourage depth-zero behavior and that such policy
+  belongs at the relay level. He stated this is not an ACK of BIP 360 as a
+  whole.
+subject:
+  name: DagzTagz
+  type: person
+applies_to_version: 0.12.1
+source:
+  url: https://github.com/bitcoin/bips/pull/2388#issuecomment-7456494440
+  type: github
+  title: "BIP 360: restore depth-zero Script execution"
+  date: 2026-12-06
+  retrieved: 2026-12-07
+  quote: re-ACK 59520473c15be207f36155a0c83f0351de260436 for this change to the
+    documentation (TapLeaf/TapBranch root wording and depth-zero rationale).
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
