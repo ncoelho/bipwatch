@@ -1,0 +1,25 @@
+id: stance-matt-corallo-e8ddeb2a
+bip: 341
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Matt Corallo considers Taproot a huge improvement and looks forward
+  to using it. In the same message he cautions that its activation must be
+  handled carefully to minimise reorg risk.
+subject:
+  name: Matt Corallo
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/7b8543c3-8ff2-3a6a-b2d4-f4a6cf150d78@mattcorallo.com/
+  type: mailing-list
+  title: Yesterday's Taproot activation meeting on lockinontimeout (LOT)
+  date: 2021-02-18
+  retrieved: 2026-12-07
+  quote: while I think Taproot is a huge improvement and am looking forward to
+    being able to use it
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

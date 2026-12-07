@@ -1,0 +1,26 @@
+id: stance-michael-folkson-34c9a868
+bip: 341
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Michael Folkson supports getting the Taproot soft fork activated as
+  early as possible. He argues that proposing LOT=false for the activation
+  parameters avoids further delay toward that goal.
+subject:
+  name: Michael Folkson
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAFvNmHTGkQJnsp7J8q0W3rf2j_djO0J0GNFzrhTpdAvN1GihEA@mail.gmail.com/
+  type: mailing-list
+  title: Yesterday's Taproot activation meeting on lockinontimeout (LOT)
+  date: 2021-02-17
+  retrieved: 2026-12-07
+  quote: |-
+    Any further delay appears to me counterproductive in our collective
+    aim to get the Taproot soft fork activated as early as possible.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

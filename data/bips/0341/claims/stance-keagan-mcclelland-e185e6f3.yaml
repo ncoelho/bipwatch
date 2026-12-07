@@ -1,0 +1,27 @@
+id: stance-keagan-mcclelland-e185e6f3
+bip: 341
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Keagan McClelland calls the Taproot soft fork benign, saying it
+  essentially annexes unused script versions, and argues there seems to be no
+  valid reason to oppose Taproot itself. His main argument is about the
+  activation parameter (he prefers LOT=true), not the Taproot spec.
+subject:
+  name: Keagan McClelland
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CALeFGL1UbXx14aX7RK7nh7b4jwvmfF6AXrvqPJpriSB4ZvYT2A@mail.gmail.com/
+  type: mailing-list
+  title: Yesterday's Taproot activation meeting on lockinontimeout (LOT)
+  date: 2021-02-23
+  retrieved: 2026-12-07
+  quote: |-
+    there cannot exist a valid (rational?) reason to
+    oppose Taproot itself
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

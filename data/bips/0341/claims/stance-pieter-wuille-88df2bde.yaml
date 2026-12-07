@@ -1,0 +1,27 @@
+id: stance-pieter-wuille-88df2bde
+bip: 341
+kind: stance
+stance: ack
+scope: change
+statement: Pieter Wuille supports amending BIP341 so signatures commit to all
+  spent scriptPubKeys (using AJ's approach), because offline signers in CoinJoin
+  setups otherwise need entire creating transactions, and key-path sighash
+  semantics cannot be changed later by soft fork. He intends to make the change
+  unless there are objections.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/nBFUYhh-NT7PgBCGMWz2S41WT_NJqs7KTapXjwTCqXf8HrPAIEDm_zrpU_02RwO-eTEp5ocyWgkEtuYe7kvY2C7OTZi4ruL9xCXpga-a3BU=@wuille.net/
+  type: mailing-list
+  title: "BIP-341: Committing to all scriptPubKeys in the signature message"
+  date: 2020-05-11
+  retrieved: 2026-12-07
+  quote: Thus, unless there are objections, I'd like to go through with this and
+    make the suggested changes.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

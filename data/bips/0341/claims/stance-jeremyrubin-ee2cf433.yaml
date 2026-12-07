@@ -1,0 +1,28 @@
+id: stance-jeremyrubin-ee2cf433
+bip: 341
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1104
+  title: "BIP341: speedy trial activation parameters"
+statement: Jeremy Rubin accepted, for the time being, the change adding Speedy
+  Trial activation parameters to BIP 341. He said he generally opposes modifying
+  BIPs already deployed on the network except to fix divergences, and would
+  rather describe Speedy Trial afterwards in a separate BIP.
+subject:
+  name: JeremyRubin
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1104#issuecomment-819055853
+  type: github
+  title: "BIP341: speedy trial activation parameters"
+  date: 2021-04-13
+  retrieved: 2026-12-07
+  quote: This is OK for now.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

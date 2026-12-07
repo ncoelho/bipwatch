@@ -1,0 +1,25 @@
+id: stance-pieter-wuille-5fe02243
+bip: 341
+kind: stance
+stance: ack
+scope: proposal
+statement: Pieter Wuille, who wrote the Taproot proposal, considers it ready to
+  be published as a BIP. He points to the mailing-list discussions that led to
+  significant changes and to a structured review session that produced many
+  improvements.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/876
+  type: github
+  title: Add BIPs 340-342 bip-schnorr, bip-taproot, bip-tapscript
+  date: 2020-01-16
+  retrieved: 2026-12-07
+  quote: I believe it's time to actually publish them as BIPs.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

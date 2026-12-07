@@ -1,0 +1,26 @@
+id: stance-megoytambayan-1a7b5eae
+bip: 341
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1191
+  title: Add test vectors for BIP 341 SigMsg
+statement: MegoyTambayan approved the pull request adding test vectors for the
+  BIP 341 signature message (SigMsg).
+subject:
+  name: MegoyTambayan
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1191#pullrequestreview-776687619
+  type: github
+  title: Add test vectors for BIP 341 SigMsg
+  date: 2021-10-11
+  retrieved: 2026-12-07
+  quote: "APPROVED: Nicely Done!"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

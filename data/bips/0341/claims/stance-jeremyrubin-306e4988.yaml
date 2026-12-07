@@ -1,0 +1,27 @@
+id: stance-jeremyrubin-306e4988
+bip: 341
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1104
+  title: "BIP341: speedy trial activation parameters"
+statement: "Jeremy Rubin considers pull request #1104, which adds Speedy Trial
+  activation parameters to BIP 341, ready to merge. He argues the dispute over
+  BIP editor accountability is a separate issue."
+subject:
+  name: JeremyRubin
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1104#issuecomment-824279271
+  type: github
+  title: "BIP341: speedy trial activation parameters"
+  date: 2021-04-21
+  retrieved: 2026-12-07
+  quote: "this seems like a separate issue from the fact that #1104 is RTM"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

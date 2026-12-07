@@ -1,0 +1,26 @@
+id: stance-pieter-wuille-5fac3b8b
+bip: 341
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1379
+  title: "BIP341: add aux_rand argument to taproot_sign_key"
+statement: Pieter Wuille approved a pull request that adds an aux_rand argument
+  to the taproot_sign_key function in BIP 341's reference code.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1379#issuecomment-1310697465
+  type: github
+  title: "BIP341: add aux_rand argument to taproot_sign_key"
+  date: 2022-11-10
+  retrieved: 2026-12-07
+  quote: ACK e24f6859710a8047931eb68788dce0d0400a1569
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

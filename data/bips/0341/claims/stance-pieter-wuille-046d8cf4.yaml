@@ -1,0 +1,31 @@
+id: stance-pieter-wuille-046d8cf4
+bip: 341
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1104
+  title: "BIP341: speedy trial activation parameters"
+statement: Pieter Wuille, a BIP 341 author, supports merging the pull request
+  that adds the Speedy Trial activation parameters to BIP 341. He says it
+  reflects the authors' completed soft fork proposal and that he has seen no
+  reason not to update the document.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1104#issuecomment-822059055
+  type: github
+  title: "BIP341: speedy trial activation parameters"
+  date: 2021-04-18
+  retrieved: 2026-12-07
+  quote: This PR represents the BIP authors' now completed soft fork proposal,
+    free for anyone in the ecosystem to adopt and/or implement, or not. I
+    haven't seen any reasons why the BIP document shouldn't be updated to
+    reflect that reality.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

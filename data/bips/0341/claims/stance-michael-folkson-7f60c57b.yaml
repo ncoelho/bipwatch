@@ -1,0 +1,28 @@
+id: stance-michael-folkson-7f60c57b
+bip: 341
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Michael Folkson supports activating Taproot. He is organizing a
+  community UASF (LOT=true) release to activate it in case Bitcoin Core does not
+  ship activation code, citing overwhelming community and miner support.
+subject:
+  name: Michael Folkson
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAFvNmHR0WwMp0eNQhvs9uFFSq3wGdHVTFUFmByLLdz7EUjg8uQ@mail.gmail.com/
+  type: mailing-list
+  title: "UASF (LOT=true) kick off meeting - Tuesday March 2nd 19:00 UTC on ##uasf
+    IRC channel"
+  date: 2021-03-01
+  retrieved: 2026-12-07
+  quote: |-
+    Please
+    consider attending and supporting this effort to get Taproot
+    activated.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

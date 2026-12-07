@@ -1,0 +1,27 @@
+id: stance-sjors-1eb0c59f
+bip: 341
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1104
+  title: "BIP341: speedy trial activation parameters"
+statement: Sjors approved the change adding speedy trial activation parameters
+  to BIP 341. He noted he only mildly prefers height-based activation and does
+  not consider that a show stopper.
+subject:
+  name: Sjors
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1104#issuecomment-819300655
+  type: github
+  title: "BIP341: speedy trial activation parameters"
+  date: 2021-04-14
+  retrieved: 2026-12-07
+  quote: ACK 93d1b1528592ca129109b4630c17fa5372e4048a
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

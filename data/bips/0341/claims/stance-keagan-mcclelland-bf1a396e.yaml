@@ -1,0 +1,28 @@
+id: stance-keagan-mcclelland-bf1a396e
+bip: 341
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Keagan McClelland supports activating Taproot. He calls it an
+  extremely non-intrusive soft fork that only gives semantics to a previously
+  unused script version, and argues a small minority should not be able to block
+  it.
+subject:
+  name: Keagan McClelland
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CALeFGL1e+q2mrCox99sUOAXYu3qcC7Xce7AfkuKuLPmxh1oSiA@mail.gmail.com/
+  type: mailing-list
+  title: Yesterday's Taproot activation meeting on lockinontimeout (LOT)
+  date: 2021-02-18
+  retrieved: 2026-12-07
+  quote: |-
+    It is a
+    change that means that certain "always accept" transactions actually have
+    real conditions you have to meet. I can't imagine a less intrusive change.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,28 @@
+id: stance-uncomputable-1450af10
+bip: 341
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1423
+  title: Mark Taproot BIPs as Final
+statement: uncomputable proposes changing BIP 341's status to Final. They argue
+  that Taproot is supported by Bitcoin Core and adopted by a majority of the
+  network, and that the earlier status progression was likely forgotten.
+subject:
+  name: uncomputable
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1423
+  type: github
+  title: Mark Taproot BIPs as Final
+  date: 2023-02-19
+  retrieved: 2026-12-07
+  quote: Taproot is supported by Bitcoin Core and adopted by a majority of the
+    network, so it should be marked as Final.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

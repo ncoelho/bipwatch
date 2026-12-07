@@ -1,0 +1,27 @@
+id: stance-andrew-kozlik-c92d3b67
+bip: 341
+kind: stance
+stance: approach-ack
+scope: change
+statement: Andrew Kozlik supports amending the BIP 341 signature message to
+  commit to all spent scriptPubKeys (sha_scriptPubKeys), included only when
+  SIGHASH_ANYONECANPAY is not set. He argues that this does not warrant a new
+  sighash flag and would protect hardware wallets from attacks where the same
+  transaction is presented for signing twice.
+subject:
+  name: Andrew Kozlik
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CACvH2e=sxeJ22v6zFEftiNAyJfd5vEaqew4rTVQdhaSnnM0gSw@mail.gmail.com/
+  type: mailing-list
+  title: "BIP-341: Committing to all scriptPubKeys in the signature message"
+  date: 2020-05-04
+  retrieved: 2026-12-07
+  quote: I agree, sha_scriptPubKeys should be included only if hash_type does not
+    match SIGHASH_ANYONECANPAY.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

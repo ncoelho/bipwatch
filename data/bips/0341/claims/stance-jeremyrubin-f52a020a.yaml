@@ -1,0 +1,26 @@
+id: stance-jeremyrubin-f52a020a
+bip: 341
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1104
+  title: "BIP341: speedy trial activation parameters"
+statement: Jeremy Rubin approved the change adding Speedy Trial activation
+  parameters to BIP 341, saying he verified that all the timestamps make sense.
+subject:
+  name: JeremyRubin
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1104#issuecomment-819031524
+  type: github
+  title: "BIP341: speedy trial activation parameters"
+  date: 2021-04-13
+  retrieved: 2026-12-07
+  quote: ACK 93d1b15; verified all timestamps make sense
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

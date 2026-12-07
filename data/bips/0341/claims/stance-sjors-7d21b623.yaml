@@ -1,0 +1,27 @@
+id: stance-sjors-7d21b623
+bip: 341
+kind: stance
+stance: concept-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1081
+  title: "BIP 341: Specify Speedy Trial activation parameters"
+statement: Sjors supports the idea of adding Speedy Trial activation parameters
+  to BIP 341. He asks for estimated dates next to the heights, and wants Bitcoin
+  Core PR 21392 merged and backported before specific heights are committed to.
+subject:
+  name: Sjors
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1081#issuecomment-803372342
+  type: github
+  title: "BIP 341: Specify Speedy Trial activation parameters"
+  date: 2021-03-20
+  retrieved: 2026-12-07
+  quote: Concept ACK. Can you add estimated dates next to the heights?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

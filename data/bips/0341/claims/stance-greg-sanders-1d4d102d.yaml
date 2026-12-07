@@ -1,0 +1,28 @@
+id: stance-greg-sanders-1d4d102d
+bip: 341
+kind: stance
+stance: concept-ack
+scope: change
+statement: Greg Sanders supports the proposed amendment to BIP 341 that would
+  have signatures commit to all spent scriptPubKeys. He notes it had been
+  discussed as a lightweight way to tell offline signers whether inputs are
+  segwit, for malleability analysis, so it has direct use cases.
+subject:
+  name: Greg Sanders
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAB3F3Dt-HT8vX-eENE5B5Oz9Z6+he6FZWwNCq3MNExg0KA7zNw@mail.gmail.com/
+  type: mailing-list
+  title: "BIP-341: Committing to all scriptPubKeys in the signature message"
+  date: 2020-05-01
+  retrieved: 2026-12-07
+  quote: |-
+    this measure had been discussed as a lightweight way of
+    informing offline signers if inputs were segwit or not for malleability
+    analysis reasons. So there's at least a couple direct use-cases it seems.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,28 @@
+id: stance-jonasnick-fe631c4c
+bip: 341
+kind: stance
+stance: concept-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1225
+  title: BIP341 test vectors
+statement: Jonas Nick welcomed the pull request adding test vectors to BIP 341,
+  finding them sufficiently exhaustive for common constructions, though he
+  suggested moving them into a dedicated file.
+subject:
+  name: jonasnick
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1225#pullrequestreview-793758894
+  type: github
+  title: BIP341 test vectors
+  date: 2021-10-31
+  retrieved: 2026-12-07
+  quote: This is really nice. Seems to be sufficiently exhaustive for common
+    constructions.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

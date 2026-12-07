@@ -1,0 +1,26 @@
+id: stance-jonasnick-cf1023f6
+bip: 341
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1225
+  title: BIP341 test vectors
+statement: jonasnick gave an untested ACK to the pull request adding test
+  vectors to BIP 341.
+subject:
+  name: jonasnick
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1225#pullrequestreview-799583642
+  type: github
+  title: BIP341 test vectors
+  date: 2021-11-07
+  retrieved: 2026-12-07
+  quote: utACK 965025b075e67db702ab5f5708c0fe038d8737bb
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

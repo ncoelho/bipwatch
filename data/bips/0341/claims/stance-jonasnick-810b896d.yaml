@@ -1,0 +1,30 @@
+id: stance-jonasnick-810b896d
+bip: 341
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1224
+  title: "BIP341/342: Implementation clarifications"
+statement: jonasnick objected to a proposed clarification edit to BIP 341's
+  signature validation text, saying it would be a semantic change that prevents
+  future leaf versions from computing the signature message hash differently,
+  with no reason to do so.
+subject:
+  name: jonasnick
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1224#discussion_r742369473
+  type: github
+  title: "BIP341/342: Implementation clarifications"
+  date: 2021-11-03
+  retrieved: 2026-12-07
+  quote: That's a semantic change of the BIP and precludes new leaf versions from
+    computing the signature message hash differently. There's no reason to do
+    that.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

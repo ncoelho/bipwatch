@@ -1,0 +1,25 @@
+id: stance-prayank-f6e9a720
+bip: 341
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Prayank supports Taproot, saying it improves Bitcoin and helps
+  several projects. He argues that activating it by 2022 via Speedy Trial is not
+  rushed.
+subject:
+  name: Prayank
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/MVzGeC---3-2@tutanota.de/
+  type: mailing-list
+  title: Taproot activation meeting on IRC - Tuesday 16th March 19:00 UTC
+  date: 2021-03-17
+  retrieved: 2026-12-07
+  quote: It just improves Bitcoin and helps few projects mentioned in
+    https://en.bitcoin.it/wiki/Taproot_Uses
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

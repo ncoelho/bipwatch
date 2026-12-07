@@ -1,0 +1,29 @@
+id: stance-russell-o-connor-989b8e24
+bip: 341
+kind: stance
+stance: concept-ack
+scope: change
+statement: Russell O'Connor sees little reason not to amend BIP-341 to commit to
+  all input scriptPubKeys in the signature message, noting they are already
+  indirectly covered by the outpoints and readily available in consensus code.
+  He is not yet convinced that proving non-ownership of an input solves the
+  underlying problem robustly, and prefers hashing the scriptPubKeys separately
+  from the input values.
+subject:
+  name: Russell O'Connor
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAMZUoKm9sogtKS0YqOz8JNNbiiwBdkPbdEvf67yzcJr1BZ7_wA@mail.gmail.com/
+  type: mailing-list
+  title: "BIP-341: Committing to all scriptPubKeys in the signature message"
+  date: 2020-05-01
+  retrieved: 2026-12-07
+  quote: |-
+    I also see little
+    reason not to amend BIP-341 as proposed.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

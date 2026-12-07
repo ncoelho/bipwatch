@@ -1,0 +1,29 @@
+id: stance-jeremyrubin-08e8b19b
+bip: 341
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1104
+  title: "BIP341: speedy trial activation parameters"
+statement: Jeremy Rubin urges merging the pull request that adds Speedy Trial
+  activation parameters to BIP 341. He argues that it accurately describes the
+  deployment code in Bitcoin Core and has been widely ACK'd, and that any
+  alternative such as BIP8/UASF parameters should go in a separate PR.
+subject:
+  name: JeremyRubin
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1104#issuecomment-824152133
+  type: github
+  title: "BIP341: speedy trial activation parameters"
+  date: 2021-04-21
+  retrieved: 2026-12-07
+  quote: this PR accurately describes the code available in Bitcoin Core and has
+    been widely ACK'd
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
