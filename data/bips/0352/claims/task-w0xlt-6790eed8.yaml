@@ -1,0 +1,26 @@
+id: task-w0xlt-6790eed8
+bip: 352
+kind: task
+status: addressed
+area: engineering
+part_of: wallet support
+statement: Fix GenerateSilentPaymentsTaprootDestinations() in the Bitcoin Core
+  silent payments implementation so generated outputs keep the requested tx.vout
+  positions instead of contiguous 0..n-1 indexes, and add a test for this.
+subject:
+  name: w0xlt
+  type: person
+applies_to_version: 1.1.1
+source:
+  url: https://github.com/bitcoin/bitcoin/pull/35301#discussion_r3314444642
+  type: github
+  title: "Silent Payments: Implement bip352 (take 2)"
+  date: 2026-05-27
+  retrieved: 2026-12-07
+  quote: If SP outputs are mixed with regular outputs, callers would assign them
+    to the wrong positions; the original map keys should be preserved.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

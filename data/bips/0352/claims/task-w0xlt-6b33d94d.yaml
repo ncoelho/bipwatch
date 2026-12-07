@@ -1,0 +1,27 @@
+id: task-w0xlt-6b33d94d
+bip: 352
+kind: task
+status: addressed
+area: engineering
+part_of: wallet support
+statement: Fix the Bitcoin Core silent payments implementation so
+  GetSilentPaymentsPrevoutsSummary() returns no summary for any transaction
+  spending a witness v2+ prevout, as BIP 352 v0 requires, and add a test for it.
+subject:
+  name: w0xlt
+  type: person
+applies_to_version: 1.1.1
+source:
+  url: https://github.com/bitcoin/bitcoin/pull/35301#discussion_r3314571955
+  type: github
+  title: "Silent Payments: Implement bip352 (take 2)"
+  date: 2026-05-28
+  retrieved: 2026-12-07
+  quote: "`GetSilentPaymentsPrevoutsSummary()` currently still builds scan data
+    when a transaction has an eligible input plus another input spending an
+    unknown SegWit version (>1) prevout."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
