@@ -1,0 +1,16 @@
+number: 47
+title: Reusable Payment Codes for Hierarchical Deterministic Wallets
+layer: Applications
+type: Specification
+status: Deployed
+status_since: 2024-04-24
+assigned: 2015-04-24
+authors:
+  - Justus Ranvier
+spec:
+  repo: bitcoin/bips
+  path: bip-0047.mediawiki
+  revision: d22168c19f6d54fe17dd50620264f244ee7849b9
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

@@ -1,0 +1,20 @@
+number: 93
+title: "codex32: Checksummed SSSS-aware BIP32 seeds"
+layer: Applications
+type: Informational
+status: Draft
+status_since: 2023-03-17
+assigned: 2023-02-13
+license: BSD-3-Clause
+authors:
+  - Leon Olsson Curr and Pearlwort Sneed
+  - Andrew Poelstra
+discussion:
+  - url: https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2023-February/021469.html
+spec:
+  repo: bitcoin/bips
+  path: bip-0093.mediawiki
+  revision: 5117f5831bcbf0485949e5951d2954b792eded28
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

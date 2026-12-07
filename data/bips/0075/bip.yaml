@@ -1,0 +1,20 @@
+number: 75
+title: Out of Band Address Exchange using Payment Protocol Encryption
+layer: Applications
+type: Specification
+status: Deployed
+status_since: 2019-07-26
+assigned: 2015-11-20
+license: CC-BY-4.0
+authors:
+  - Justin Newton
+  - Matt David
+  - Aaron Voisine
+  - James MacWhyte
+spec:
+  repo: bitcoin/bips
+  path: bip-0075.mediawiki
+  revision: 8d36efb3e056bce8ad90fa2e792645ac764e979e
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

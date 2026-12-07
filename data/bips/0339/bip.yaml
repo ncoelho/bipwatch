@@ -1,0 +1,17 @@
+number: 339
+title: WTXID-based transaction relay
+layer: Peer Services
+type: Specification
+status: Deployed
+status_since: 2024-07-10
+assigned: 2020-02-03
+license: BSD-2-Clause
+authors:
+  - Suhas Daftuar
+spec:
+  repo: bitcoin/bips
+  path: bip-0339.mediawiki
+  revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

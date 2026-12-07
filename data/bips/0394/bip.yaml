@@ -1,0 +1,23 @@
+number: 394
+title: rawtr() Output Script Descriptors
+layer: Applications
+type: Specification
+status: Deployed
+status_since: 2026-11-30
+assigned: 2026-09-09
+license: BSD-2-Clause
+authors:
+  - jeanpablojp
+requires: [341, 380]
+discussion:
+  - date: 2026-03-02
+    url: https://github.com/bitcoin/bips/pull/2050#issuecomment-3986205616
+  - date: 2026-08-06
+    url: https://groups.google.com/g/bitcoindev/c/CCZN_qQ5C1s
+spec:
+  repo: bitcoin/bips
+  path: bip-0394.mediawiki
+  revision: f447972a630eb96f92c6cd1a4e7f201aef65250d
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

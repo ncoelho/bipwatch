@@ -1,0 +1,21 @@
+number: 350
+title: Bech32m format for v1+ witness addresses
+layer: Applications
+type: Specification
+status: Deployed
+status_since: 2023-06-05
+assigned: 2020-12-16
+license: BSD-2-Clause
+authors:
+  - Pieter Wuille
+discussion:
+  - date: 2021-01-05
+    url: https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2021-January/018338.html
+    title: "Bech32m BIP: new checksum, and usage for segwit address"
+spec:
+  repo: bitcoin/bips
+  path: bip-0350.mediawiki
+  revision: 8d36efb3e056bce8ad90fa2e792645ac764e979e
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

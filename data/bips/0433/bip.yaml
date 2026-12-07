@@ -1,0 +1,24 @@
+number: 433
+title: Pay to Anchor (P2A)
+layer: Applications
+type: Informational
+status: Deployed
+status_since: 2026-11-30
+assigned: 2025-12-08
+license: BSD-3-Clause
+authors:
+  - Gregory Sanders
+discussion:
+  - date: 2024-06-27
+    url: https://github.com/bitcoin/bitcoin/pull/30352
+    title: Github PR
+  - date: 2024-10-10
+    url: https://bitcoinops.org/en/bitcoin-core-28-wallet-integration-guide/
+    title: wallet integration guide
+spec:
+  repo: bitcoin/bips
+  path: bip-0433.mediawiki
+  revision: 7c72af58fa0ebbdcce6c366e8a3dcef3f89ae218
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

@@ -36,12 +36,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Fetch bitcoin/bips history
-        run: git clone --filter=blob:none --no-checkout https://github.com/bitcoin/bips.git ../bips
+        run: git clone --no-checkout https://github.com/bitcoin/bips.git ../bips
       - uses: ./.github/actions/setup
       - name: Re-sync bip.yaml facts from spec headers
         id: sync
         run: |
-          npm run sync-headers -- --bips ../bips --summary "$RUNNER_TEMP/sync-summary.md"
+          npm run sync-headers -- --bips ../bips --add-missing --summary "$RUNNER_TEMP/sync-summary.md"
           if [ -f "$RUNNER_TEMP/sync-summary.md" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
 
       # Fail early here so a broken sync never opens a PR. The PR itself is

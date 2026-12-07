@@ -5,19 +5,23 @@
  * loads on first focus or keystroke, and results are drawn here as a
  * listbox: title, an excerpt with the matched words marked, and up to two
  * matching sections of the page. Arrow keys move through them, Enter opens
- * one, Escape closes the list.
+ * one, Escape closes the list. Pages of BIPs BipWatch tracks carry
+ * `tracked: yes` in their Pagefind meta and win near-ties with others.
  */
 
 interface Sub { title: string; url: string; excerpt: string }
-interface Hit { url: string; excerpt: string; meta: { title?: string }; sub_results?: Sub[] }
+interface Hit { url: string; excerpt: string; meta: { title?: string; tracked?: string }; sub_results?: Sub[] }
 interface Pagefind {
   options(o: Record<string, unknown>): Promise<void>;
   init(): Promise<void>;
-  debouncedSearch(q: string, o?: Record<string, unknown>, ms?: number): Promise<{ results: { data(): Promise<Hit> }[] } | null>;
+  debouncedSearch(q: string, o?: Record<string, unknown>, ms?: number): Promise<{ results: { score: number; data(): Promise<Hit> }[] } | null>;
 }
 
 const MAX = 8;
 const SUBS = 2;
+/** Results looked at before re-ranking, and the score boost for a tracked BIP. */
+const POOL = 20;
+const TRACKED_BOOST = 1.15;
 
 export function initSearch() {
   const box = document.querySelector<HTMLElement>('[data-search]');
@@ -75,8 +79,14 @@ export function initSearch() {
     const res = await pf.debouncedSearch(q, {}, 150);
     if (!res || mine !== seq) return;
     if (!res.results.length) return note(`Nothing found for “${q}”.`);
-    const hits = await Promise.all(res.results.slice(0, MAX).map((r) => r.data()));
+    const pool = res.results.slice(0, POOL);
+    const data = await Promise.all(pool.map((r) => r.data()));
     if (mine !== seq) return;
+    const hits = data
+      .map((h, i) => ({ h, s: pool[i].score * (h.meta.tracked === 'yes' ? TRACKED_BOOST : 1), i }))
+      .sort((a, b) => b.s - a.s || a.i - b.i)
+      .slice(0, MAX)
+      .map((x) => x.h);
     let n = 0;
     const option = (href: string, cls: string, ...kids: Node[]) => {
       const a = Object.assign(document.createElement('a'), { href, className: cls, id: `sr-${n++}` });

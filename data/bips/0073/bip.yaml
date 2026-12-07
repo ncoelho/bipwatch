@@ -1,0 +1,16 @@
+number: 73
+title: Use "Accept" header for response type negotiation with Payment Request URLs
+layer: Applications
+type: Specification
+status: Deployed
+status_since: 2016-02-24
+assigned: 2013-08-27
+authors:
+  - Stephen Pair
+spec:
+  repo: bitcoin/bips
+  path: bip-0073.mediawiki
+  revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

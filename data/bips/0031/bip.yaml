@@ -1,0 +1,16 @@
+number: 31
+title: Pong message
+layer: Peer Services
+type: Specification
+status: Deployed
+status_since: 2016-02-12
+assigned: 2012-04-11
+authors:
+  - Mike Hearn
+spec:
+  repo: bitcoin/bips
+  path: bip-0031.mediawiki
+  revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

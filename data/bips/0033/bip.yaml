@@ -1,0 +1,16 @@
+number: 33
+title: Stratized Nodes
+layer: Peer Services
+type: Specification
+status: Closed
+status_since: 2020-04-30
+assigned: 2012-05-15
+authors:
+  - Amir Taaki
+spec:
+  repo: bitcoin/bips
+  path: bip-0033.mediawiki
+  revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

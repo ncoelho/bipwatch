@@ -1,0 +1,17 @@
+number: 60
+title: Fixed Length "version" Message (Relay-Transactions Field)
+layer: Peer Services
+type: Specification
+status: Closed
+status_since: 2025-03-21
+assigned: 2013-06-16
+license: PD
+authors:
+  - Amir Taaki
+spec:
+  repo: bitcoin/bips
+  path: bip-0060.mediawiki
+  revision: 8d36efb3e056bce8ad90fa2e792645ac764e979e
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

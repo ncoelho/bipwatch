@@ -1,0 +1,18 @@
+number: 330
+title: Transaction announcements reconciliation
+layer: Peer Services
+type: Specification
+status: Draft
+status_since: 2019-11-05
+assigned: 2019-09-25
+license: CC0-1.0
+authors:
+  - Gleb Naumenko
+  - Pieter Wuille
+spec:
+  repo: bitcoin/bips
+  path: bip-0330.mediawiki
+  revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

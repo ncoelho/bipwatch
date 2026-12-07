@@ -1,0 +1,19 @@
+number: 135
+title: Generalized version bits voting
+type: Informational
+status: Closed
+status_since: 2020-10-05
+assigned: 2017-03-29
+license: CC0-1.0 OR FSFAP
+authors:
+  - Sancho Panza
+discussion:
+  - url: https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2017-April/013969.html
+  - url: https://bitco.in/forum/threads/bip9-generalized-version-bits-voting-bip-genvbvoting.1968/
+spec:
+  repo: bitcoin/bips
+  path: bip-0135.mediawiki
+  revision: 76efa4aabf087b10049f494a95b0473c172483b0
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

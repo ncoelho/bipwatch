@@ -1,0 +1,17 @@
+number: 74
+title: Allow zero value OP_RETURN in Payment Protocol
+layer: Applications
+type: Specification
+status: Closed
+status_since: 2019-07-25
+assigned: 2016-01-29
+license: PD
+authors:
+  - Toby Padilla
+spec:
+  repo: bitcoin/bips
+  path: bip-0074.mediawiki
+  revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

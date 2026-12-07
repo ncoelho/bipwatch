@@ -1,0 +1,16 @@
+number: 71
+title: Payment Protocol MIME types
+layer: Applications
+type: Specification
+status: Deployed
+status_since: 2014-06-12
+assigned: 2013-07-29
+authors:
+  - Gavin Andresen
+spec:
+  repo: bitcoin/bips
+  path: bip-0071.mediawiki
+  revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

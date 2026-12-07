@@ -1,0 +1,17 @@
+number: 78
+title: A Simple Payjoin Proposal
+layer: Applications
+type: Specification
+status: Deployed
+status_since: 2026-05-21
+assigned: 2019-05-01
+license: BSD-2-Clause
+authors:
+  - Nicolas Dorier
+spec:
+  repo: bitcoin/bips
+  path: bip-0078.mediawiki
+  revision: da6d908cf14264a16622040b3299a592de779e70
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

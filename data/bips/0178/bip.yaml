@@ -1,0 +1,17 @@
+number: 178
+title: Version Extended WIF
+layer: Applications
+type: Specification
+status: Draft
+status_since: 2018-05-20
+assigned: 2018-04-04
+license: CC0-1.0
+authors:
+  - Karl-Johan Alm
+spec:
+  repo: bitcoin/bips
+  path: bip-0178.mediawiki
+  revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

@@ -1,0 +1,19 @@
+number: 385
+title: raw() and addr() Output Script Descriptors
+layer: Applications
+type: Specification
+status: Deployed
+status_since: 2024-07-10
+assigned: 2021-06-27
+license: BSD-2-Clause
+authors:
+  - Pieter Wuille
+  - Ava Chow
+requires: [380]
+spec:
+  repo: bitcoin/bips
+  path: bip-0385.mediawiki
+  revision: 4b63b2eb99dc6f40f1793044c7add57367af9381
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

@@ -19,7 +19,8 @@ export type Page = 'default' | 'applications' | 'consensus';
 export interface BipRecord {
   number: number;
   title: string;
-  layer: string | null;
+  /** Absent when the spec header has no Layer. */
+  layer?: string | null;
   type: 'Specification' | 'Informational' | 'Process';
   status: OfficialStatus;
   /** When it took its current status (header sync, from git history). */

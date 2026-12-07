@@ -1,0 +1,17 @@
+number: 370
+title: PSBT Version 2
+layer: Applications
+type: Specification
+status: Deployed
+status_since: 2024-07-11
+assigned: 2021-01-14
+license: BSD-2-Clause
+authors:
+  - Ava Chow
+spec:
+  repo: bitcoin/bips
+  path: bip-0370.mediawiki
+  revision: 1e431879afd53be71a3bafe29ddae93837337f40
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

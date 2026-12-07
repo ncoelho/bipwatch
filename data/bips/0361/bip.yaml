@@ -1,0 +1,22 @@
+number: 361
+title: Post Quantum Migration and Legacy Signature Sunset
+layer: Consensus (soft fork)
+type: Informational
+status: Draft
+status_since: 2026-04-14
+assigned: 2026-02-11
+license: BSD-3-Clause
+authors:
+  - Jameson Lopp
+  - Christian Papathanasiou
+  - Ian Smith
+  - Joe Ross
+  - Steve Vaile
+  - Pierre-Luc Dallaire-Demers
+spec:
+  repo: bitcoin/bips
+  path: bip-0361.mediawiki
+  revision: da7cc678d522c7ff09d3d4e3b5de1a1ccc1e90c9
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

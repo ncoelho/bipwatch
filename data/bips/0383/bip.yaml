@@ -1,0 +1,19 @@
+number: 383
+title: Multisig Output Script Descriptors
+layer: Applications
+type: Specification
+status: Deployed
+status_since: 2024-07-10
+assigned: 2021-06-27
+license: BSD-2-Clause
+authors:
+  - Pieter Wuille
+  - Ava Chow
+requires: [380]
+spec:
+  repo: bitcoin/bips
+  path: bip-0383.mediawiki
+  revision: 803c984919da30c575942e06b102690903ba01c5
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

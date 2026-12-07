@@ -1,0 +1,17 @@
+number: 137
+title: Signatures of Messages using Private Keys
+layer: Applications
+type: Specification
+status: Deployed
+status_since: 2019-03-30
+assigned: 2019-02-16
+license: BSD-2-Clause
+authors:
+  - Christopher Gilliard
+spec:
+  repo: bitcoin/bips
+  path: bip-0137.mediawiki
+  revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

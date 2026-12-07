@@ -27,8 +27,9 @@ import WorkExplorer from '../components/explorer/WorkExplorer.astro';
 import Source from '../components/Source.astro';
 import { CATEGORY_LABEL, WORK_KINDS, byKind, isPending } from '../lib/view.ts';
 
-interface Props { bundle: BipBundle; known: Set<number>; }
-const { bundle, known } = Astro.props;
+/** known: every BIP with a page. trackedSet: the ones BipWatch tracks in depth. */
+interface Props { bundle: BipBundle; known: Set<number>; trackedSet: Set<number>; }
+const { bundle, known, trackedSet } = Astro.props;
 const { bip, claims } = bundle;
 const tracked = bip.bipwatch.tracked;
 // Layer modules only for tracked BIPs whose page is set (their data exists).
@@ -58,6 +59,7 @@ const sections = [
   <header class="title">
     <h1><span class="num">BIP {bip.number}</span> {bip.title}</h1>
     <div class="chips">
+      {tracked && <span class="pill accent" title="BipWatch tracks this proposal in depth" data-pagefind-meta="tracked:yes">Tracked</span>}
       {bip.layer && <span class="pill">{bip.layer}</span>}
       <StatusPill status={bip.status} prefix="Official status:" />
       {bip.bipwatch.category && <span class="pill layer">{CATEGORY_LABEL[bip.bipwatch.category]}</span>}
@@ -74,7 +76,7 @@ const sections = [
   ) : page === 'consensus' && bundle.road ? (
     <ConsensusHero bundle={bundle} />
   ) : (
-    <AtAGlance bundle={bundle} known={known} history={history} />
+    <AtAGlance bundle={bundle} tracked={trackedSet} history={history} />
   )}
 
   <div class="details-head">

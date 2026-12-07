@@ -1,0 +1,18 @@
+number: 8
+title: Version bits with lock-in by height
+type: Informational
+status: Complete
+status_since: 2026-08-04
+version: 1.0.0
+assigned: 2017-02-01
+license: BSD-3-Clause OR CC0-1.0
+authors:
+  - Shaolin Fry
+  - Luke Dashjr
+spec:
+  repo: bitcoin/bips
+  path: bip-0008.mediawiki
+  revision: 3783cf7d40df8b715c1aa476aa216f828f0da10a
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

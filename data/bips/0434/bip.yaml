@@ -1,0 +1,23 @@
+number: 434
+title: Peer Feature Negotiation
+layer: Peer Services
+type: Specification
+status: Complete
+status_since: 2026-06-11
+version: 1.0.0
+assigned: 2026-01-14
+license: BSD-2-Clause
+authors:
+  - Anthony Towns
+discussion:
+  - date: 2025-12-19
+    url: https://gnusha.org/pi/bitcoindev/aUUXLgEUCgGb122o@erisian.com.au/T/#u
+  - date: 2020-08-21
+    url: https://gnusha.org/pi/bitcoindev/20200821023647.7eat4goqqrtaqnna@erisian.com.au/
+spec:
+  repo: bitcoin/bips
+  path: bip-0434.md
+  revision: b14d7c34e5ffa4dd910eeba3df4f92af6a9609d4
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

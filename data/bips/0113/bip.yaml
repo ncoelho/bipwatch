@@ -1,0 +1,18 @@
+number: 113
+title: Median time-past as endpoint for lock-time calculations
+layer: Consensus (soft fork)
+type: Specification
+status: Deployed
+status_since: 2016-07-18
+assigned: 2015-08-10
+license: PD
+authors:
+  - Thomas Kerin
+  - Mark Friedenbach
+spec:
+  repo: bitcoin/bips
+  path: bip-0113.mediawiki
+  revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

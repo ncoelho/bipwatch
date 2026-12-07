@@ -1,0 +1,17 @@
+number: 86
+title: Key Derivation for Single Key P2TR Outputs
+layer: Applications
+type: Specification
+status: Deployed
+status_since: 2024-07-11
+assigned: 2021-06-22
+license: BSD-2-Clause
+authors:
+  - Ava Chow
+spec:
+  repo: bitcoin/bips
+  path: bip-0086.mediawiki
+  revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

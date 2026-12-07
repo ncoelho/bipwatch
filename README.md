@@ -65,7 +65,7 @@ docs/SPEC.md       product and technical spec
 ```sh
 nvm use                                # Node 22.23.4 from .nvmrc (Astro needs >=22.23.4)
 npm install
-git clone --filter=blob:none --no-checkout https://github.com/bitcoin/bips.git ../bips
+git clone --no-checkout https://github.com/bitcoin/bips.git ../bips
 ```
 
 Credentials, all git-ignored:

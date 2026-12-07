@@ -1,0 +1,18 @@
+number: 199
+title: Hashed Time-Locked Contract transactions
+layer: Applications
+type: Specification
+status: Closed
+status_since: 2025-04-21
+assigned: 2017-03-27
+license: BSD-3-Clause OR CC0-1.0
+authors:
+  - Sean Bowe
+  - Daira Hopwood
+spec:
+  repo: bitcoin/bips
+  path: bip-0199.mediawiki
+  revision: 2885f13d3f37890e328683166dbcbc60b488d13a
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

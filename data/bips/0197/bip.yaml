@@ -1,0 +1,18 @@
+number: 197
+title: Hashed Time-Locked Collateral Contract
+layer: Applications
+type: Specification
+status: Draft
+status_since: 2019-03-29
+assigned: 2019-03-19
+license: BSD-3-Clause OR CC0-1.0
+authors:
+  - Matthew Black
+  - Tony Cai
+spec:
+  repo: bitcoin/bips
+  path: bip-0197.mediawiki
+  revision: 2885f13d3f37890e328683166dbcbc60b488d13a
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

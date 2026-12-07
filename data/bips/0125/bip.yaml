@@ -1,0 +1,18 @@
+number: 125
+title: Opt-in Full Replace-by-Fee Signaling
+layer: Applications
+type: Specification
+status: Deployed
+status_since: 2024-12-06
+assigned: 2015-12-04
+license: PD
+authors:
+  - David A. Harding
+  - Peter Todd
+spec:
+  repo: bitcoin/bips
+  path: bip-0125.mediawiki
+  revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

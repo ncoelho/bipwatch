@@ -1,0 +1,17 @@
+number: 105
+title: Consensus based block size retargeting algorithm
+layer: Consensus (hard fork)
+type: Specification
+status: Closed
+status_since: 2020-06-01
+assigned: 2015-08-21
+license: PD
+authors:
+  - BtcDrak
+spec:
+  repo: bitcoin/bips
+  path: bip-0105.mediawiki
+  revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

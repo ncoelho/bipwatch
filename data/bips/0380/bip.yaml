@@ -1,0 +1,18 @@
+number: 380
+title: Output Script Descriptors General Operation
+layer: Applications
+type: Specification
+status: Deployed
+status_since: 2024-07-10
+assigned: 2021-06-27
+license: BSD-2-Clause
+authors:
+  - Pieter Wuille
+  - Ava Chow
+spec:
+  repo: bitcoin/bips
+  path: bip-0380.mediawiki
+  revision: ef01e3fa98f1458137752aae9f7715bd7431defc
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

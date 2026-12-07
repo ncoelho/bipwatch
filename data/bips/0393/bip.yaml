@@ -1,0 +1,20 @@
+number: 393
+title: Output Script Descriptor Annotations
+layer: Applications
+type: Specification
+status: Draft
+status_since: 2026-04-07
+assigned: 2026-03-17
+license: BSD-2-Clause
+authors:
+  - Craig Raw
+requires: [380]
+discussion:
+  - url: https://groups.google.com/g/bitcoindev/c/ozjr1lF3Rkc
+spec:
+  repo: bitcoin/bips
+  path: bip-0393.mediawiki
+  revision: 6c2023e542afa77a728186ba6a9197fdf6050f35
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

@@ -1,0 +1,19 @@
+number: 68
+title: Relative lock-time using consensus-enforced sequence numbers
+layer: Consensus (soft fork)
+type: Specification
+status: Deployed
+status_since: 2016-07-18
+assigned: 2015-05-28
+authors:
+  - Mark Friedenbach
+  - BtcDrak
+  - Nicolas Dorier
+  - kinoshitajona
+spec:
+  repo: bitcoin/bips
+  path: bip-0068.mediawiki
+  revision: 6ac8c268704a479bdf65fad642c46d43cf19677e
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

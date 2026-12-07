@@ -1,0 +1,26 @@
+number: 327
+title: MuSig2 for BIP340-compatible Multi-Signatures
+type: Informational
+status: Deployed
+status_since: 2024-10-12
+version: 1.0.5
+assigned: 2022-03-22
+license: BSD-3-Clause
+authors:
+  - Jonas Nick
+  - Tim Ruffing
+  - Elliott Jin
+discussion:
+  - date: 2022-04-05
+    url: https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2022-April/020198.html
+    title: MuSig2 BIP
+  - date: 2022-10-11
+    url: https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2022-October/021000.html
+    title: MuSig2 BIP
+spec:
+  repo: bitcoin/bips
+  path: bip-0327.mediawiki
+  revision: 8d36efb3e056bce8ad90fa2e792645ac764e979e
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

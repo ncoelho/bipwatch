@@ -1,0 +1,16 @@
+number: 120
+title: Proof of Payment
+layer: Applications
+type: Specification
+status: Closed
+status_since: 2018-02-10
+assigned: 2015-07-28
+authors:
+  - Kalle Rosenbaum
+spec:
+  repo: bitcoin/bips
+  path: bip-0120.mediawiki
+  revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

@@ -1,0 +1,18 @@
+number: 44
+title: Multi-Account Hierarchy for Deterministic Wallets
+layer: Applications
+type: Specification
+status: Deployed
+status_since: 2024-04-22
+assigned: 2014-04-24
+authors:
+  - Marek Palatinus
+  - Pavol Rusnak
+requires: [32, 43]
+spec:
+  repo: bitcoin/bips
+  path: bip-0044.mediawiki
+  revision: 53dac1ba297a2e452f38f677f1041858eeaa90fb
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

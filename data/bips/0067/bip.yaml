@@ -1,0 +1,19 @@
+number: 67
+title: Deterministic Pay-to-script-hash multi-signature addresses through public key sorting
+layer: Applications
+type: Specification
+status: Complete
+status_since: 2016-12-15
+assigned: 2015-02-08
+license: PD
+authors:
+  - Thomas Kerin
+  - Jean-Pierre Rupp
+  - Ruben de Vries
+spec:
+  repo: bitcoin/bips
+  path: bip-0067.mediawiki
+  revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

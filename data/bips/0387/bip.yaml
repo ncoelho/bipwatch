@@ -1,0 +1,19 @@
+number: 387
+title: Tapscript Multisig Output Script Descriptors
+layer: Applications
+type: Specification
+status: Deployed
+status_since: 2024-07-10
+assigned: 2024-04-17
+license: BSD-2-Clause
+authors:
+  - Pieter Wuille
+  - Ava Chow
+requires: [380]
+spec:
+  repo: bitcoin/bips
+  path: bip-0387.mediawiki
+  revision: 3ac7c77174780bea5aa8999b1cf205f98da2ab46
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

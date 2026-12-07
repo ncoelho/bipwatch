@@ -1,0 +1,23 @@
+number: 95
+title: Testnet 5
+layer: Applications
+type: Specification
+status: Deployed
+status_since: 2026-11-17
+version: 1.0.0
+assigned: 2026-06-22
+license: CC0-1.0
+authors:
+  - Pol Espinasa
+  - Fabian Jahr
+requires: [54]
+discussion:
+  - date: 2026-06-02
+    url: https://groups.google.com/g/bitcoindev/c/kGUMTxOvdJA
+spec:
+  repo: bitcoin/bips
+  path: bip-0095.md
+  revision: a53289ff9b544f4db5e0c0d32bff22b39fb90904
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

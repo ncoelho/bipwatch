@@ -1,0 +1,18 @@
+number: 346
+title: OP_TXHASH
+layer: Consensus (soft fork)
+type: Specification
+status: Draft
+status_since: 2026-01-27
+assigned: 2024-04-24
+license: BSD-3-Clause
+authors:
+  - Steven Roose
+  - Brandon Black
+spec:
+  repo: bitcoin/bips
+  path: bip-0346.md
+  revision: 10c78888857fc5609a9b0ea1bf360407e3a5f203
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

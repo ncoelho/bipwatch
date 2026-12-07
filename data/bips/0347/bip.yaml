@@ -1,0 +1,24 @@
+number: 347
+title: OP_CAT in Tapscript
+layer: Consensus (soft fork)
+type: Specification
+status: Complete
+status_since: 2026-03-02
+version: 1.0.0
+assigned: 2023-12-11
+license: BSD-3-Clause
+authors:
+  - Ethan Heilman
+  - Armin Sabouri
+requires: [340, 341, 342]
+discussion:
+  - date: 2023-10-21
+    url: https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2023-October/022049.html
+    title: Proposed BIP for OP_CAT
+spec:
+  repo: bitcoin/bips
+  path: bip-0347.mediawiki
+  revision: 1609a4f576d300c92f3e85c55c3cea454ace04ca
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

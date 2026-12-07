@@ -1,0 +1,17 @@
+number: 80
+title: Hierarchy for Non-Colored Voting Pool Deterministic Multisig Wallets
+type: Informational
+status: Closed
+status_since: 2016-08-23
+assigned: 2014-08-11
+license: PD
+authors:
+  - Justus Ranvier
+  - Jimmy Song
+spec:
+  repo: bitcoin/bips
+  path: bip-0080.mediawiki
+  revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

@@ -30,7 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Fetch bitcoin/bips history
-        run: git clone --filter=blob:none --no-checkout https://github.com/bitcoin/bips.git ../bips
+        run: git clone --no-checkout https://github.com/bitcoin/bips.git ../bips
       - uses: ./.github/actions/setup
 
       - name: Group

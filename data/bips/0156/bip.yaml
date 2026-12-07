@@ -1,0 +1,22 @@
+number: 156
+title: Dandelion - Privacy Enhancing Routing
+layer: Peer Services
+type: Specification
+status: Closed
+status_since: 2020-08-01
+assigned: 2017-06-09
+license: CC0-1.0
+authors:
+  - Brad Denby
+  - Andrew Miller
+  - Giulia Fanti
+  - Surya Bakshi
+  - Shaileshh Bojja Venkatakrishnan
+  - Pramod Viswanath
+spec:
+  repo: bitcoin/bips
+  path: bip-0156.mediawiki
+  revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

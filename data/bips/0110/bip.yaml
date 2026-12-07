@@ -1,0 +1,20 @@
+number: 110
+title: Reduced Data Temporary Softfork
+layer: Consensus (soft fork)
+type: Specification
+status: Closed
+status_since: 2026-08-10
+version: 1.0.1
+assigned: 2025-12-03
+license: BSD-3-Clause
+authors:
+  - Dathon Ohm
+discussion:
+  - url: https://groups.google.com/g/bitcoindev/c/nOZim6FbuF8
+spec:
+  repo: bitcoin/bips
+  path: bip-0110.mediawiki
+  revision: c38071c8c45a1fc50cecaac0d82d99e3bbd56911
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

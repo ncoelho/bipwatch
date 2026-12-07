@@ -1,0 +1,18 @@
+number: 391
+title: Binary Output Descriptors
+layer: Applications
+type: Specification
+status: Closed
+status_since: 2026-04-23
+version: 0.0.2
+assigned: 2026-01-27
+license: BSD-2-Clause
+authors:
+  - SeedHammer
+spec:
+  repo: bitcoin/bips
+  path: bip-0391.mediawiki
+  revision: 9eb67f5764763746fcfd8aedd205bb9f4a6590a6
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

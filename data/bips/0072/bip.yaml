@@ -1,0 +1,16 @@
+number: 72
+title: "bitcoin: uri extensions for Payment Protocol"
+layer: Applications
+type: Specification
+status: Deployed
+status_since: 2014-06-12
+assigned: 2013-07-29
+authors:
+  - Gavin Andresen
+spec:
+  repo: bitcoin/bips
+  path: bip-0072.mediawiki
+  revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

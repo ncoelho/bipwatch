@@ -1,0 +1,17 @@
+number: 32
+title: Hierarchical Deterministic Wallets
+layer: Applications
+type: Informational
+status: Deployed
+status_since: 2016-02-12
+assigned: 2012-02-11
+license: BSD-2-Clause
+authors:
+  - Pieter Wuille
+spec:
+  repo: bitcoin/bips
+  path: bip-0032.mediawiki
+  revision: c0644a054fd1568ecbfc9c2b656ad5200b16ff74
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

@@ -1,0 +1,24 @@
+number: 451
+title: Dust UTXO Disposal Protocol
+layer: Applications
+type: Specification
+status: Draft
+status_since: 2026-05-06
+version: 0.1.0
+assigned: 2026-04-28
+license: CC0-1.0
+authors:
+  - bubb1es
+  - haris
+discussion:
+  - date: 2026-01-25
+    url: https://delvingbitcoin.org/t/disposing-of-dust-attack-utxos/2215
+  - date: 2026-03-30
+    url: https://groups.google.com/g/bitcoindev/c/pr1z3_j8vTc
+spec:
+  repo: bitcoin/bips
+  path: bip-0451.md
+  revision: 2cf42729484b385b310aeb590cb704ba3f0c9498
+  synced: 2026-12-07
+bipwatch:
+  tracked: false

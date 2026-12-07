@@ -1,0 +1,20 @@
+number: 337
+title: Compressed Transactions
+layer: API/RPC
+type: Specification
+status: Draft
+status_since: 2024-05-28
+assigned: 2024-02-01
+license: BSD-3-Clause
+authors:
+  - Tom Briar
+discussion:
+  - url: https://github.com/bitcoin/bitcoin/pull/29134
+  - url: https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2023-August/021924.html
+spec:
+  repo: bitcoin/bips
+  path: bip-0337.mediawiki
+  revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
+  synced: 2026-12-07
+bipwatch:
+  tracked: false
