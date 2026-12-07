@@ -1,0 +1,26 @@
+id: objection-pieter-wuille-40bdc88d
+bip: 360
+kind: objection
+status: open
+area: design
+part_of: ec disabling tripwire
+statement: Revise ECC-disabling semantics so that disabling ECC signature checks
+  in leaves that mix ECC and PQC opcodes does not make manually hybridized
+  scripts fail and burn funds.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.12.1
+source:
+  url: https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288/1
+  type: forum
+  title: Separate leaf types for ECC and PQC scripts
+  date: 2026-12-06
+  retrieved: 2026-12-07
+  quote: Under the semantics above, just executing the `OP_CHECKSIGVERIFY`
+    instantly fails the script after ECC disabling, possibly burning the funds
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
