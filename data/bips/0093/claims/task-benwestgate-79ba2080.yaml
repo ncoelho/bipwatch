@@ -1,0 +1,25 @@
+id: task-benwestgate-79ba2080
+bip: 93
+kind: task
+status: addressed
+area: writing
+statement: Restructure the specification to first describe the general codex32
+  format and then define the codex32 encoding of BIP-0032 master seeds, naming
+  an "ms" secret a secret seed or codex32 master seed.
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2023#issuecomment-3560984664
+  type: github
+  title: "BIP93: correct threshold range"
+  date: 2025-11-21
+  retrieved: 2026-12-07
+  quote: We first describe the general checksummed base32 format called codex32
+    and then define codex32-encoding of BIP-0032 Master Seeds using it.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

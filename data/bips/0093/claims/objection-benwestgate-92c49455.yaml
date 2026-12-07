@@ -1,0 +1,25 @@
+id: objection-benwestgate-92c49455
+bip: 93
+kind: objection
+status: addressed
+area: design
+statement: Settle whether codex32 should restrict the HRP character set beyond
+  BIP-0173, given the objection that doing so breaks compatibility with
+  BIP-0173.
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040#discussion_r2566787113
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2025-11-27
+  retrieved: 2026-12-07
+  quote: This is too breaking of BIP-0173 spec, just allow the entire range and
+    accept a shorter string.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

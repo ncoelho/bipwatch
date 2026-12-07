@@ -1,0 +1,26 @@
+id: task-benwestgate-9cc925a5
+bip: 93
+kind: task
+status: addressed
+area: design
+statement: Define codex32 encode and decode functions that select between the
+  regular and long checksums at the format level rather than per application, so
+  that errors in the human-readable part can be detected and corrected.
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040#discussion_r2569613685
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2025-11-27
+  retrieved: 2026-12-07
+  quote: We need codex32_encode and codex32_decode function to handle both
+    checksums. That has to be format level, not application level in order to
+    detect/correct HRP errors.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

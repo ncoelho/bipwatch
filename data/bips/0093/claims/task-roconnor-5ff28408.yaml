@@ -1,0 +1,24 @@
+id: task-roconnor-5ff28408
+bip: 93
+kind: task
+status: addressed
+area: engineering
+statement: Decide whether the reference ms32_encode function should return None
+  when the constructed codex32 string does not have a valid length.
+subject:
+  name: roconnor
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2258#discussion_r3894705566
+  type: github
+  title: "BIP93: Fix checksum selection bounds and restrict `ms` sizes"
+  date: 2026-08-31
+  retrieved: 2026-12-07
+  quote: I recommend returning None if the constructed string it doesn't have a
+    valid length.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

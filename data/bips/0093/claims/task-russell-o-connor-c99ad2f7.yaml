@@ -1,0 +1,29 @@
+id: task-russell-o-connor-c99ad2f7
+bip: 93
+kind: task
+status: open
+area: design
+part_of: multi-level secret sharing
+statement: Recover and develop the second-level (nested) share scheme for
+  codex32, including how to incorporate share metadata such as the share index
+  when splitting a share again.
+subject:
+  name: Russell O'Connor
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAMZUoKnV6gGBY1_zzAdPyzHLhNAMzM1PiLAHDwiPdBQds3MAxA@mail.gmail.com/
+  type: mailing-list
+  title: Codex32
+  date: 2023-02-22
+  retrieved: 2026-12-07
+  quote: |-
+    There was a design for a second level share scheme floating around
+    somewhere. I'll have to dig it up. As I recall this is made slightly more
+    complicated by needing to incorporate share metadata (i.e. the share index)
+    when doing a second split
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

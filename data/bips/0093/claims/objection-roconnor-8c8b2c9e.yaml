@@ -1,0 +1,26 @@
+id: objection-roconnor-8c8b2c9e
+bip: 93
+kind: objection
+status: addressed
+area: writing
+statement: Fix the misleading passage saying the lowercase form determines a
+  character's value, since upper- and lowercase bech32 characters have the same
+  value; the case rule only matters for the human-readable part in checksum
+  construction.
+subject:
+  name: roconnor
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040#discussion_r2557146292
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2025-11-24
+  retrieved: 2026-12-07
+  quote: This doesn't make sense.  The lowercase form and uppercase form of Bech32
+    characters have the same value.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

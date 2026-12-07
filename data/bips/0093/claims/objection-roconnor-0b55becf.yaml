@@ -1,0 +1,26 @@
+id: objection-roconnor-0b55becf
+bip: 93
+kind: objection
+status: addressed
+area: design
+statement: Limit codex32 string length, counting the human-readable part in the
+  checksum's 93-symbol period, so that errors in the human-readable part cannot
+  alias to checksum errors.
+subject:
+  name: roconnor
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040#discussion_r2566609752
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2025-11-26
+  retrieved: 2026-12-07
+  quote: Ugh, I'm starting to think you are right.  The total length of strings
+    must be 94 characters or less, with an exception that an ms string can be 96
+    characters.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

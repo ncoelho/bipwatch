@@ -1,0 +1,26 @@
+id: task-benwestgate-67d742ce
+bip: 93
+kind: task
+status: open
+area: design
+part_of: xpub/xprv codex32 bip
+statement: Consider a separate proposal for encoding extended keys in long
+  codex32 with checksum-covered human-readable parts such as "xpub", "xprv",
+  "tpub" and "tprv".
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040#discussion_r2561073066
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2025-11-25
+  retrieved: 2026-12-07
+  quote: Plenty of room to long codex32 encode extended keys with covered
+    human-readable parts "xpub", "xprv", "tprv" and "tpub" someday.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

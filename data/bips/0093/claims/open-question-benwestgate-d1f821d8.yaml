@@ -1,0 +1,24 @@
+id: open-question-benwestgate-d1f821d8
+bip: 93
+kind: open-question
+status: open
+area: design
+statement: "Decide whether the maximum human-readable part length for codex32
+  strings should be 83 or 500 characters, so that PR #2040 can be reopened."
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2258#discussion_r4068827238
+  type: github
+  title: "BIP93: Fix checksum selection bounds and restrict `ms` sizes"
+  date: 2026-09-22
+  retrieved: 2026-12-07
+  quote: "#2040 will be reopened after we decide whether the max HRP length should
+    be 83 or 500"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

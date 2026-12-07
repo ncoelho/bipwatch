@@ -1,0 +1,26 @@
+id: task-benwestgate-1993c405
+bip: 93
+kind: task
+status: addressed
+area: writing
+statement: State the maximum expanded codeword length for the long checksum's
+  correction and detection guarantees in the Long codex32 section, so the limit
+  in the reference code is not an unexplained magic number.
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040#discussion_r2567504835
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2025-11-27
+  retrieved: 2026-12-07
+  quote: Probably should mention its maximum length for the correction guarantees
+    in a sentence here, similar to what is in the checksum section.  Otherwise
+    1024 is a magic number in the reference snippets.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

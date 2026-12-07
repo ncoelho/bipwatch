@@ -1,0 +1,26 @@
+id: open-question-roconnor-31dabde3
+bip: 93
+kind: open-question
+status: addressed
+area: design
+statement: Decide which character set codex32 human-readable parts may use when
+  the format is generalized to any HRP, given that Andrew Poelstra's existing
+  prefix "BIP32_24W" mixes letters and digits and would break the proposed
+  restriction.
+subject:
+  name: roconnor
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040#discussion_r2566730566
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2025-11-26
+  retrieved: 2026-12-07
+  quote: already has a prefix, "BIP32_24W" which mixes up letter and numbers in
+    violation of my proposal.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

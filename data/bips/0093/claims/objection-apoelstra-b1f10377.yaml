@@ -1,0 +1,26 @@
+id: objection-apoelstra-b1f10377
+bip: 93
+kind: objection
+status: addressed
+area: design
+statement: When generalizing codex32 to arbitrary human-readable parts, keep the
+  BIP 173 HRP length limit of 83 rather than raising it (e.g. to 500), to avoid
+  complicating APIs and requiring heap allocation in libraries like rust-bech32.
+subject:
+  name: apoelstra
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040#issuecomment-5776035093
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2026-09-22
+  retrieved: 2026-12-07
+  quote: I'd prefer to keep 83. For many applications "if you don't know the HRP
+    you don't even know what checksum to use" so it would complicate API design
+    if some checksums had different HRP limits than others.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

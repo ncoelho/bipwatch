@@ -1,0 +1,26 @@
+id: open-question-roconnor-ece1164b
+bip: 93
+kind: open-question
+status: addressed
+area: design
+statement: Decide whether a generalized codex32 must restrict human-readable
+  parts to ASCII characters 96–126 (or their uppercase forms) so the checksum
+  stays safe, or use another rule such as limiting length.
+subject:
+  name: roconnor
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040#discussion_r2566724945
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2025-11-26
+  retrieved: 2026-12-07
+  quote: We might need to require hrps only consist of ascii characters between 96
+    and 126 (or their upper case variants) so that all their upper bits are
+    always `011` in order to be safe.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

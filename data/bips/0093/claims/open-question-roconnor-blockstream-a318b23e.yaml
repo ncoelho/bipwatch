@@ -1,0 +1,24 @@
+id: open-question-roconnor-blockstream-a318b23e
+bip: 93
+kind: open-question
+status: addressed
+area: writing
+statement: Decide whether "codex32" names only the BIP 93 master-seed format or
+  a more general format, and use "secret" versus "seed" consistently to match.
+subject:
+  name: roconnor-blockstream
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2023#issuecomment-3560706209
+  type: github
+  title: "BIP93: correct threshold range"
+  date: 2025-11-21
+  retrieved: 2026-12-07
+  quote: Does "codex32" mean BIP-93, or is it more general?  Should "secret" be
+    used in the book with "seed" preferred in BIP-93?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

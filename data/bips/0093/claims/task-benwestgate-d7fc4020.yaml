@@ -1,0 +1,25 @@
+id: task-benwestgate-d7fc4020
+bip: 93
+kind: task
+status: addressed
+area: engineering
+statement: Make the reference decoding code reject strings that would leave an
+  invalid incomplete bit group directly, rather than relying on later conversion
+  or sanity checks.
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2052#discussion_r2607333498
+  type: github
+  title: "BIP93: terminology, typo, and phrasing fixups"
+  date: 2025-12-10
+  retrieved: 2026-12-07
+  quote: We could reject incomplete groups here rather than wait for `convertbits`
+    or your `sanity_check`.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

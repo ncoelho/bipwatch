@@ -1,0 +1,28 @@
+id: objection-roconnor-980df844
+bip: 93
+kind: objection
+status: addressed
+area: design
+statement: "Resolve the flaw in the proposed HRP-generalization scheme:
+  restricting HRPs to characters with distinct low bits does not let error
+  correction fix high-bit errors, because at maximum length those errors wrap
+  around and appear as checksum errors."
+subject:
+  name: roconnor
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040#discussion_r2570046707
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2025-11-27
+  retrieved: 2026-12-07
+  quote: It's not that simple.  For maximum length codex32 string, errors in the
+    high bits _appear_ as errors in the checksum at the end of the string
+    because for BCH codes, any polynomial longer than the maximum length (93 in
+    our case) effectively wraps around.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

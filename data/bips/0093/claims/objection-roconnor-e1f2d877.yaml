@@ -1,0 +1,27 @@
+id: objection-roconnor-e1f2d877
+bip: 93
+kind: objection
+status: addressed
+area: writing
+statement: Avoid claiming in the spec that the checksum always detects or
+  corrects errors in the human-readable part, since with the longest regular
+  payloads the 93-character checksum period leaves no room to cover the HRP.
+subject:
+  name: roconnor
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040#discussion_r2560673322
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2025-11-25
+  retrieved: 2026-12-07
+  quote: Yes, in cases where the payload is 72 characters or less, our error
+    correction / detection properties extend to the low 5 bits of the ascii
+    characters of a 2 character prefix, but that doesn't apply to 73 or 74
+    character payloads.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

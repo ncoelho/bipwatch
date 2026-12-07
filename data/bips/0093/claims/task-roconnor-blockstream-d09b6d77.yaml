@@ -1,0 +1,26 @@
+id: task-roconnor-blockstream-d09b6d77
+bip: 93
+kind: task
+status: open
+area: writing
+statement: Add a note that when resharing a secret (recovering it from old
+  shares, discarding them and generating new ones), a fresh unique identifier
+  must be chosen so old and new shares cannot be accidentally combined.
+subject:
+  name: roconnor-blockstream
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1425#issuecomment-1437779893
+  type: github
+  title: "new BIP: codex32"
+  date: 2023-02-21
+  retrieved: 2026-12-07
+  quote: if you are resharing a secret by taking existing shares an recovering the
+    secret, tossing out the old shares and making new ones, it is important to
+    create a fresh unique ID.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,28 @@
+id: task-aneesh-karve-4828d898
+bip: 93
+kind: task
+status: open
+area: engineering
+part_of: bip 85 codex32 application
+statement: Rebase the codex32 BIP-85 reference implementation as a pull request
+  against the BIP-85 1.3.0 implementation instead of the stagnant original
+  repository.
+subject:
+  name: Aneesh Karve
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/78df4103-95f9-4eec-bf84-07977b831929n@googlegroups.com/
+  type: mailing-list
+  title: "[BIP Proposal] Add BIP-0093 (Codex32) as application to BIP-0085"
+  date: 2025-09-07
+  retrieved: 2026-12-07
+  quote: |-
+    The reference implementation should be a PR to the 1.3.0 
+       implementation (I'll help) so we don't confuse the history or introduce 
+       compatibility issues.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

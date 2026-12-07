@@ -1,0 +1,24 @@
+id: open-question-benwestgate-75f671c3
+bip: 93
+kind: open-question
+status: addressed
+area: design
+statement: Decide whether the maximum codex32 string length of 96 applies only
+  to the "ms" HRP, with a lower maximum of 94 for all other prefixes.
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040#discussion_r2564267959
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2025-11-26
+  retrieved: 2026-12-07
+  quote: Although perhaps at length = 96 the HRP we assume "ms" while the max
+    length for all other prefixes is 94?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

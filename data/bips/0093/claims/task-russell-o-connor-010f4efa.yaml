@@ -1,0 +1,26 @@
+id: task-russell-o-connor-010f4efa
+bip: 93
+kind: task
+status: open
+area: ux
+part_of: hand-computation worksheets
+statement: Design a "quick check" worksheet that verifies a partial (e.g. 5- or
+  10-bit) checksum by evaluating the codex32 string modulo a factor of the
+  generator.
+subject:
+  name: Russell O'Connor
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAMZUoK=j8spJv8UEu1WoThWL=gSrU=Gq+=mg3i9yA7V8+6susw@mail.gmail.com/
+  type: mailing-list
+  title: Codex32
+  date: 2023-02-22
+  retrieved: 2026-12-07
+  quote: This means we could build a "quick check" worksheet to evaluate the
+    string modulo (x - T) to verify a 5 bit checksum
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

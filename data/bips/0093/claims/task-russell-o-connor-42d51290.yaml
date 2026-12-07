@@ -1,0 +1,27 @@
+id: task-russell-o-connor-42d51290
+bip: 93
+kind: task
+status: open
+area: engineering
+part_of: wallet support
+statement: Finish Bitcoin Core support (PR 32652) for loading a codex32 master
+  secret, so the wallet can recognize which descriptor xpubs it holds keys for.
+subject:
+  name: Russell O'Connor
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAMZUoKkUwb36TJjXOG7ev-aLW1N68Xoz8qq=pmSwNL45+A+w1g@mail.gmail.com/
+  type: mailing-list
+  title: "[BIP Proposal] Compressed Base58 Encoding for BIP-39 Mnemonics with
+    Multisig Extensions"
+  date: 2025-07-14
+  retrieved: 2026-12-07
+  quote: I've been working towards this goal for Bitcoin Core in <
+    https://github.com/bitcoin/bitcoin/pull/32652>, but it is still a work in
+    progress.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

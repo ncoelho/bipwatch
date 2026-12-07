@@ -1,0 +1,24 @@
+id: task-roconnor-blockstream-1724b3ea
+bip: 93
+kind: task
+status: addressed
+area: coordination
+statement: Get a BIP number assigned to codex32 by the BIP editors (Luke Dashjr)
+  so users can be directed to it as a BIP-39 alternative.
+subject:
+  name: roconnor-blockstream
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1429#issuecomment-1454767572
+  type: github
+  title: unicode normalization in BIP-39
+  date: 2023-03-04
+  retrieved: 2026-12-07
+  quote: it would be helpful to get a BIP number assigned to Codex32 so that we
+    can start directing people to BIP-39 alternatives.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

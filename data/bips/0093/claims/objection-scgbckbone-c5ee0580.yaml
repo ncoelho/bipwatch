@@ -1,0 +1,26 @@
+id: objection-scgbckbone-c5ee0580
+bip: 93
+kind: objection
+status: open
+area: design
+part_of: bip 85 codex32 application
+statement: Address the objection that the BIP-85 codex32 application needs the
+  BIP-85 DRNG, because codex32 shares need more than 512 bits; the author says
+  this makes it unattractive to implement on hardware wallets.
+subject:
+  name: scgbckbone
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2295#issuecomment-5756719776
+  type: github
+  title: "bip85: require direct HMAC use when sufficient"
+  date: 2026-09-21
+  retrieved: 2026-12-07
+  quote: I really cared about the BIP93 app here - but in this current form I
+    rather not implement it and do my own thing
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,24 @@
+id: task-benwestgate-45bc4c8e
+bip: 93
+kind: task
+status: open
+area: design
+statement: Decide whether codex32 should be generalized so the human-readable
+  part is not restricted to "ms", letting other applications use their own
+  prefixes while master seeds keep "ms".
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2320
+  type: github
+  title: "[WIP] BIP93: Allow other human-readable parts"
+  date: 2026-10-01
+  retrieved: 2026-12-07
+  quote: Generalize codex32 so that the human-readable part is not restricted to `ms`.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

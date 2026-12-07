@@ -1,0 +1,25 @@
+id: task-benwestgate-c35b5963
+bip: 93
+kind: task
+status: open
+area: design
+statement: Define the generalized HRP registry so that every registered HRP
+  differs from every other in its low bits, keeping the 8-character error
+  detection guarantee.
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040#issuecomment-3657230206
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2025-12-15
+  retrieved: 2026-12-07
+  quote: I propose to restrict the _registry_ so that every hrp in it has unique
+    low bits from every other registered hrp.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

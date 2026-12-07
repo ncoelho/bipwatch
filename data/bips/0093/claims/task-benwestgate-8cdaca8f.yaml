@@ -1,0 +1,24 @@
+id: task-benwestgate-8cdaca8f
+bip: 93
+kind: task
+status: addressed
+area: writing
+statement: Remove or reword the passage copied from BIP 173 about how the
+  human-readable part is processed, since codex32's checksum does not achieve
+  BIP 173's HRP error-detection design goal.
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040#discussion_r2558171315
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2025-11-25
+  retrieved: 2026-12-07
+  quote: This was copied over from BIP-00173. Delete it?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

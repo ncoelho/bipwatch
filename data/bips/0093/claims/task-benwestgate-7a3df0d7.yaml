@@ -1,0 +1,24 @@
+id: task-benwestgate-7a3df0d7
+bip: 93
+kind: task
+status: open
+area: testing
+statement: Add BIP-0173-style valid and invalid test vectors for codex32 strings
+  with a generalized human-readable part.
+subject:
+  name: BenWestgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040#discussion_r2622428122
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2025-12-16
+  retrieved: 2026-12-07
+  quote: I'm working on a list of BIP-0173 style valid and invalid vectors and
+    will add them when complete.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

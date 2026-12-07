@@ -1,0 +1,26 @@
+id: open-question-roconnor-cebb3d63
+bip: 93
+kind: open-question
+status: open
+area: design
+statement: For the generalized any-HRP codex32 format, decide whether to keep a
+  fixed total string length cap or instead enforce maximum data-part lengths per
+  checksum (93 for regular, 1023 for long) and leave tighter limits to
+  applications.
+subject:
+  name: roconnor
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040#discussion_r2897029943
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2026-03-06
+  retrieved: 2026-12-07
+  quote: If we are using application specific checks do we still want to limit the
+    total length of to 1024?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,23 @@
+id: task-apoelstra-8dfb82a2
+bip: 93
+kind: task
+status: addressed
+area: writing
+statement: Qualify the checksum's failure-to-detect probability claims so they
+  refer to random (uniformly random) errors rather than errors in general.
+subject:
+  name: apoelstra
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2052#discussion_r2607156592
+  type: github
+  title: "BIP93: terminology, typo, and phrasing fixups"
+  date: 2025-12-10
+  retrieved: 2026-12-07
+  quote: should change "errors" to "random errors" or "uniformly random errors"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
