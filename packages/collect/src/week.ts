@@ -98,14 +98,21 @@ export async function weekData(db: pg.Pool, bipsDir: string, to = new Date()): P
   const SOURCE = { delving: 'Delving Bitcoin', 'mailing-list': 'bitcoin-dev', github: 'GitHub' } as Record<string, string>;
   // New BIPs proposed: "New BIP" pull requests and list or forum threads whose
   // title proposes one. One draft proposed in several places is one entry,
-  // oldest venue first.
+  // oldest venue first. A pull request closed without merging (withdrawn, or
+  // closed as premature) is no longer a draft, and neither is a thread with
+  // the same title.
   type DraftThread = { source: string; title: string | null; url: string; first: Date };
   const draftsOf = (prList: typeof prs[number]['b'][], threadList: DraftThread[]) => {
-    const list = [
-      ...prList.map((b) => ({ title: b.title.replace(/^(New BIP|BIP drafts?|BIP proposals?):\s*/i, ''), url: b.url, date: day(b.created_at), where: `bitcoin/bips #${b.number}`, closed: b.state !== 'OPEN' })),
-      ...threadList.map((t) => ({ title: (t.title ?? '').replace(/^\[?(BIP proposals?|BIP drafts?)\]?:?\s*/i, ''), url: t.url, date: day(t.first), where: SOURCE[t.source], closed: false })),
-    ].sort((x, y) => x.date.localeCompare(y.date));
+    const prTitle = (t: string) => t.replace(/^(New BIP|BIP drafts?|BIP proposals?):\s*/i, '');
     const key = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().slice(0, 40);
+    const shut = (b: (typeof prList)[number]) => b.state === 'CLOSED' && !b.merged_at;
+    const shutKeys = new Set(prList.filter(shut).map((b) => key(prTitle(b.title))));
+    const list = [
+      ...prList.filter((b) => !shut(b)).map((b) => ({ title: prTitle(b.title), url: b.url, date: day(b.created_at), where: `bitcoin/bips #${b.number}` })),
+      ...threadList.map((t) => ({ title: (t.title ?? '').replace(/^\[?(BIP proposals?|BIP drafts?)\]?:?\s*/i, ''), url: t.url, date: day(t.first), where: SOURCE[t.source] })),
+    ]
+      .filter((d) => !shutKeys.has(key(d.title)))
+      .sort((x, y) => x.date.localeCompare(y.date));
     const byTitle = new Map<string, (typeof list)[number]>();
     for (const d of list) {
       const seen = byTitle.get(key(d.title));

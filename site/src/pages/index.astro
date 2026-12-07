@@ -171,7 +171,7 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
             <div class="cl">
             {drafts.slice(0, MOVING).map((d) => (
               <a class="item" href={d.url} rel="noopener">
-                <span class="ih"><span class="it">{d.title}</span>{d.closed && <span class="pill">closed</span>}</span>
+                <span class="ih"><span class="it">{d.title}</span></span>
                 <span class="iw">{d.where} · {dated(d.date)}</span>
                 <span class="ev"><span class="hollow" aria-hidden="true"><i></i><i></i><i></i></span>No problem evidence recorded yet</span>
               </a>

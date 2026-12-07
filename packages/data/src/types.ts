@@ -291,9 +291,10 @@ export interface WeekData {
   last_status_change: { bip: number; status: string; date: string } | null;
   commits: number;
   merged: { number: number; title: string; url: string; date: string; labels: string[]; bips: number[] }[];
-  drafts: { title: string; url: string; date: string; where: string; closed: boolean }[];
+  /** New BIP drafts; pull requests closed without merging are left out. */
+  drafts: { title: string; url: string; date: string; where: string }[];
   /** The 6 newest drafts whenever proposed (older exports lack it). */
-  latest_drafts?: { title: string; url: string; date: string; where: string; closed: boolean }[];
+  latest_drafts?: { title: string; url: string; date: string; where: string }[];
   /** The 12 latest merged pull requests and status changes whenever they happened (older exports lack them). */
   latest_merged?: WeekData['merged'];
   latest_status_changes?: WeekData['status_changes'];
