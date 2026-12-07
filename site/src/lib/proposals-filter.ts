@@ -27,6 +27,12 @@ export function initProposals() {
     text: el.dataset.text!,
   }));
 
+  const groups = [...root.querySelectorAll<HTMLElement>('[data-group]')].map((el) => ({
+    el,
+    rows: [...el.querySelectorAll<HTMLTableRowElement>('[data-row]')],
+    count: el.querySelector<HTMLElement>('[data-group-count]')!,
+  }));
+
   const p = new URLSearchParams(location.search);
   const st: State = {
     q: p.get('q') ?? '',
@@ -66,6 +72,12 @@ export function initProposals() {
       const on = matches(r);
       r.el.hidden = !on;
       if (on) n++;
+    }
+    // A group shows while any of its rows does, with the count of those shown.
+    for (const g of groups) {
+      const visible = g.rows.filter((r) => !r.hidden).length;
+      g.el.hidden = visible === 0;
+      g.count.textContent = String(visible);
     }
     shown.textContent = n === rows.length ? String(n) : `${n} of ${rows.length}`;
     none.hidden = n > 0;

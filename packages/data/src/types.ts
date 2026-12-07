@@ -303,6 +303,21 @@ export interface WeekData {
   waiting: { open: number; median_days: number };
   /** Threads by posts in the window. */
   hot: { title: string; url: string; source: string; posts: number; bips: number[]; /** Posts on each of the 7 days, oldest first (older exports lack it). */ days?: number[] }[];
+  /**
+   * Discussion of each tracked BIP: posts and distinct authors in the last 7
+   * and 30 days, posts per day over the 7 (oldest first), the newest post's
+   * day and the busiest thread of the 7. Older exports lack it.
+   */
+  activity?: {
+    bip: number;
+    posts7: number;
+    people7: number;
+    posts30: number;
+    people30: number;
+    days: number[];
+    last: string | null;
+    top: { title: string; url: string; source: string; posts: number } | null;
+  }[];
   /** Activity, newest first. */
   feed: { date: string; type: 'merged' | 'draft' | 'opened' | 'discussion'; title: string; url: string; bips: number[] }[];
 }

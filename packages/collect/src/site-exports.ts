@@ -142,7 +142,7 @@ async function main() {
 
     // The homepage's week (needs the archive and the bips clone).
     if (existsSync(join(bipsDir, '.git')) || existsSync(join(bipsDir, 'HEAD'))) {
-      const week = await weekData(db, bipsDir);
+      const week = await weekData(db, bipsDir, new Date(), bundles.filter((b) => b.bip.bipwatch.tracked).map((b) => b.bip.number));
       writeFileSync(join(out, 'week.json'), `${JSON.stringify(week, null, 1)}\n`);
       console.log(`site-exports: week ${week.from} to ${week.to}: ${week.merged.length} merged, ${week.drafts.length} drafts, ${week.discussion.posts} posts.`);
     }
