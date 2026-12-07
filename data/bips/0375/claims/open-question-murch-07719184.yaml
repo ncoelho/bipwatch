@@ -1,0 +1,24 @@
+id: open-question-murch-07719184
+bip: 375
+kind: open-question
+status: addressed
+area: writing
+statement: Clarify how an output is to be treated when both PSBT_OUT_SP_V0_INFO
+  and PSBT_OUT_SCRIPT are set on it.
+subject:
+  name: Murch
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1687#discussion_r1838709641
+  type: github
+  title: "BIP375: Sending Silent Payments in PSBTs"
+  date: 2024-11-12
+  retrieved: 2026-12-07
+  quote: I found this sentence confusing. Does this also hold if both
+    `PSBT_OUT_SP_V0_INFO` and `PSBT_OUT_SCRIPT` are specified on an output?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

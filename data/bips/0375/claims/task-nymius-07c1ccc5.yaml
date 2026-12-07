@@ -1,0 +1,25 @@
+id: task-nymius-07c1ccc5
+bip: 375
+kind: task
+status: open
+area: writing
+statement: Reword the Updater rationale to explain that PSBT_IN_BIP32_DERIVATION
+  supplies the input public key that other entities need to verify DLEQ proofs,
+  rather than to create the ECDH shared secret.
+subject:
+  name: nymius
+  type: person
+applies_to_version: 0.1.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2120
+  type: github
+  title: "BIP375: fixes to Updater role"
+  date: 2026-03-12
+  retrieved: 2026-12-07
+  quote: "The argued reason for this is confusing: `so the public key is available
+    for creating the ecdh_shared_secret when the private key is not known.`"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

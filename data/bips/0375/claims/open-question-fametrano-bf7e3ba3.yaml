@@ -1,0 +1,24 @@
+id: open-question-fametrano-bf7e3ba3
+bip: 375
+kind: open-question
+status: addressed
+area: design
+statement: Decide whether k values for silent payment outputs sharing a scan key
+  are assigned in output-index order or in lexicographic order of the silent
+  payment codes, and fix the spec, test vectors and validator to match.
+subject:
+  name: fametrano
+  type: person
+applies_to_version: 0.1.2
+source:
+  url: https://github.com/bitcoin/bips/pull/2256#issuecomment-5860764867
+  type: github
+  title: "bip-0375: assign k in output index order, fix labeled test vectors"
+  date: 2026-09-27
+  retrieved: 2026-12-07
+  quote: "this and #2207 still need your call on which way to fix the k ordering."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

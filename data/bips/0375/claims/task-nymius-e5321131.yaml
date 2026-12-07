@@ -1,0 +1,28 @@
+id: task-nymius-e5321131
+bip: 375
+kind: task
+status: open
+area: writing
+statement: Clarify in the Updater section that PSBT_IN_BIP32_DERIVATION is
+  needed for p2wpkh, p2sh-p2wpkh and p2pkh inputs so other entities can verify
+  DLEQ proofs, and that p2tr inputs are omitted because their public key is
+  already in the witness UTXO.
+subject:
+  name: nymius
+  type: person
+applies_to_version: 0.1.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2120#issuecomment-4055159799
+  type: github
+  title: "BIP375: fixes to Updater role"
+  date: 2026-03-13
+  retrieved: 2026-12-07
+  quote: Without the `PSBT_IN_BIP32_DERIVATION`, the proof cannot be verified for
+    p2wpkh, p2sh-p2wpkh and p2pkh. However, it can be verified for p2tr because
+    the public key is known. That is the reasoning for the omission. I suppose
+    the explanation for this can be made more clear in the BIP.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

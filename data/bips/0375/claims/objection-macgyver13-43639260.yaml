@@ -1,0 +1,26 @@
+id: objection-macgyver13-43639260
+bip: 375
+kind: objection
+status: addressed
+area: design
+statement: Decide whether silent payment k values for outputs sharing a scan key
+  are assigned in output-index order (changing the BIP text) or by lexicographic
+  sorting of codes as the text says (fixing the implementations and test vectors
+  instead).
+subject:
+  name: macgyver13
+  type: person
+applies_to_version: 0.1.1
+source:
+  url: https://github.com/bitcoin/bips/pull/2256#issuecomment-5590731822
+  type: github
+  title: "bip-0375: assign k in output index order, fix labeled test vectors"
+  date: 2026-09-08
+  retrieved: 2026-12-07
+  quote: "Prefer #2207. Correcting implementations to match BIP text should be the
+    default."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

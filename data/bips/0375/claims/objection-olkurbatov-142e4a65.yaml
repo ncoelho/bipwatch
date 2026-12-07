@@ -1,0 +1,25 @@
+id: objection-olkurbatov-142e4a65
+bip: 375
+kind: objection
+status: open
+area: research
+statement: Analyze the security impact of a plain BIP 375 signer computing ECDH
+  shares for any scan key named in the PSBT, which makes its key a static
+  Diffie-Hellman oracle.
+subject:
+  name: olkurbatov
+  type: person
+applies_to_version: 0.1.3
+source:
+  url: https://delvingbitcoin.org/t/silent-payments-for-multiparty-wallets/2960/1
+  type: forum
+  title: Silent Payments for Multiparty Wallets
+  date: 2026-10-15
+  retrieved: 2026-12-07
+  quote: a plain BIP-375 signer computes $[a]B_{\mathrm{scan}}$ for whatever scan
+    key the PSBT names, so its key is a static DH oracle too.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

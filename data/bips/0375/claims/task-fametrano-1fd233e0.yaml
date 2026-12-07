@@ -1,0 +1,24 @@
+id: task-fametrano-1fd233e0
+bip: 375
+kind: task
+status: open
+area: testing
+statement: Fix the BIP 375 test vectors whose signatures do not verify, and make
+  the test runner check every vector's signatures so invalid ones fail.
+subject:
+  name: fametrano
+  type: person
+applies_to_version: 0.1.3
+source:
+  url: https://github.com/bitcoin/bips/pull/2317
+  type: github
+  title: "bip-0375: check test vector signatures in the test runner"
+  date: 2026-09-29
+  retrieved: 2026-12-07
+  quote: BIP-375's test runner does not check the signatures in the test vectors,
+    so master's vectors pass although only one of their 43 signatures verifies.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

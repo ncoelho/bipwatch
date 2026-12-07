@@ -1,0 +1,25 @@
+id: open-question-murch-bb1008f5
+bip: 375
+kind: open-question
+status: addressed
+area: design
+statement: Decide whether an output must carry PSBT_OUT_SCRIPT or
+  PSBT_OUT_SP_V0_INFO, and whether carrying both should make the PSBT invalid.
+subject:
+  name: Murch
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1687#discussion_r1838700325
+  type: github
+  title: "BIP375: Sending Silent Payments in PSBTs"
+  date: 2024-11-12
+  retrieved: 2026-12-07
+  quote: Would it perhaps be sufficient to declare an output that has both the
+    fields `PSBT_OUT_SCRIPT` and `PSBT_OUT_SP_V0_INFO` to make the PSBT invalid
+    (i.e. at most one of these two can be present)?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

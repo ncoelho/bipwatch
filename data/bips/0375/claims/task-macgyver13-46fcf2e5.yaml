@@ -1,0 +1,23 @@
+id: task-macgyver13-46fcf2e5
+bip: 375
+kind: task
+status: addressed
+area: review
+statement: Get the BIP 375 authors (such as Sebastian Falbesoner) to review the
+  pull request adding test vectors and a validator.
+subject:
+  name: macgyver13
+  type: person
+applies_to_version: 0.1.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2046#issuecomment-4122580821
+  type: github
+  title: "BIP375: Add test vectors + validator"
+  date: 2026-03-25
+  retrieved: 2026-12-07
+  quote: theStack mentioned he would take a look soon when we spoke last week.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

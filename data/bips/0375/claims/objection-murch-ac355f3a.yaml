@@ -1,0 +1,25 @@
+id: objection-murch-ac355f3a
+bip: 375
+kind: objection
+status: addressed
+area: design
+statement: Provide ECDH shares and DLEQ proofs per input rather than one per
+  participant, so other participants cannot learn which inputs were contributed
+  together by the same party.
+subject:
+  name: Murch
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1687#discussion_r1838729742
+  type: github
+  title: "BIP375: Sending Silent Payments in PSBTs"
+  date: 2024-11-12
+  retrieved: 2026-12-07
+  quote: In case there are multiple participants, this leaks to all other
+    participants which inputs were provided in bulk by one party.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

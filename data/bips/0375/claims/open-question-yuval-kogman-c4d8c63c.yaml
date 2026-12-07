@@ -1,0 +1,25 @@
+id: open-question-yuval-kogman-c4d8c63c
+bip: 375
+kind: open-question
+status: addressed
+area: design
+statement: Decide whether signers need to be restricted to SIGHASH_ALL, or
+  whether forbidding only ANYONECANPAY (so every signature commits to the full
+  input set) is enough for silent payment PSBTs.
+subject:
+  name: Yuval Kogman
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1687#discussion_r1844322136
+  type: github
+  title: "BIP375: Sending Silent Payments in PSBTs"
+  date: 2024-11-15
+  retrieved: 2026-12-07
+  quote: just forbidding ANYONECANPAY, i.e. that all signatures must fully commit
+    to the input set, which seems sufficient even the PSBT setting?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

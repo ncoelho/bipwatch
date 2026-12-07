@@ -1,0 +1,24 @@
+id: task-gophersg-33530c44
+bip: 375
+kind: task
+status: open
+area: testing
+statement: Add an invalid test vector for an in-progress PSBT (no
+  PSBT_OUT_SCRIPT) that has PSBT_IN_SP_ECDH_SHARE but no PSBT_IN_SP_DLEQ, since
+  the existing vector sets PSBT_OUT_SCRIPT and never exercises this path.
+subject:
+  name: gophersg
+  type: person
+applies_to_version: 0.1.3
+source:
+  url: https://github.com/bitcoin/bips/pull/2321
+  type: github
+  title: "BIP375: require DLEQ proof for every per-input ECDH share"
+  date: 2026-10-02
+  retrieved: 2026-12-07
+  quote: the existing one sets PSBT_OUT_SCRIPT, so it never exercised the skipped path
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

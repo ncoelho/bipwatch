@@ -1,0 +1,27 @@
+id: task-fametrano-07e534b3
+bip: 375
+kind: task
+status: open
+area: engineering
+statement: Fix the BIP 375 reference validator so it rejects, rather than
+  crashes on, three further kinds of invalid PSBT. It should also reject hybrid
+  PSBT_IN_BIP32_DERIVATION keys with the wrong parity prefix. Land the fix and
+  its test vectors from Fabio Tramontano's fork.
+subject:
+  name: fametrano
+  type: person
+applies_to_version: 0.1.4
+source:
+  url: https://github.com/bitcoin/bips/pull/2324#issuecomment-6850901562
+  type: github
+  title: "bip-0375: reject inputs with missing UTXO or redeem script instead of
+    crashing"
+  date: 2026-11-13
+  retrieved: 2026-12-07
+  quote: the validator crashes on three more kinds of invalid PSBT, and accepts a
+    hybrid `PSBT_IN_BIP32_DERIVATION` key with the wrong parity prefix
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
