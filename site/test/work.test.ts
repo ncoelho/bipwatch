@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { BipBundle, Claim } from '@bipwatch/data';
-import { age, isOld, pieceKey, piecesLead, sortItems, topPieces, usedAreas, workItems, workStats } from '../src/lib/work.ts';
+import { age, isOld, pickPerArea, pieceKey, piecesLead, sortItems, topPieces, usedAreas, workItems, workStats } from '../src/lib/work.ts';
 
 const today = new Date('2026-11-16T12:00:00Z');
 let n = 0;
@@ -91,5 +91,33 @@ describe('counts', () => {
     expect(usedAreas(items)).toEqual(['design', 'research', 'activation', '']);
     expect(topPieces(items)[0]).toMatchObject({ key: '352|', open: 3 });
     expect(piecesLead(items)).toMatch(/^Only 4 of 5 open items/);
+  });
+});
+
+describe('pickPerArea', () => {
+  type Row = Parameters<typeof pickPerArea>[0][number];
+  const row = (bip: number, area: string, date: string, tier = 'attention'): Row =>
+    ({ lead: { id: `${bip}-${area}-${date}`, bip, area, date, tier }, others: [], people: 1 }) as unknown as Row;
+
+  it('takes one row per area, in area order, and leaves out empty areas', () => {
+    const picks = pickPerArea([row(361, 'testing', '2026-12-01'), row(361, 'design', '2026-12-07'), row(360, 'design', '2026-12-05')]);
+    expect(picks.map((p) => p.area)).toEqual(['design', 'testing']);
+    expect(picks.map((p) => p.count)).toEqual([2, 1]);
+  });
+  it('falls back to important work only when an area has nothing that needs attention', () => {
+    const picks = pickPerArea([row(54, 'activation', '2026-12-06', 'important'), row(360, 'activation', '2026-01-01'), row(22, 'review', '2026-12-06', 'important'), row(22, 'review', '2026-12-01', 'later')]);
+    expect(picks.map((p) => [p.area, p.row.lead.bip, p.count])).toEqual([['review', 22, 1], ['activation', 360, 1]]);
+  });
+  it('spreads areas across BIPs, letting the smallest area choose first', () => {
+    const picks = pickPerArea([
+      row(361, 'design', '2026-12-07'),
+      row(360, 'design', '2026-12-06'),
+      row(361, 'testing', '2026-12-07'),
+    ]);
+    expect(picks.map((p) => [p.area, p.row.lead.bip])).toEqual([['design', 360], ['testing', 361]]);
+  });
+  it('repeats a BIP when an area has nothing else', () => {
+    const picks = pickPerArea([row(361, 'design', '2026-12-07'), row(361, 'testing', '2026-12-06')]);
+    expect(picks.map((p) => p.row.lead.bip)).toEqual([361, 361]);
   });
 });
