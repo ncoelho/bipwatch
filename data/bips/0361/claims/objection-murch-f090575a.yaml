@@ -1,0 +1,26 @@
+id: objection-murch-f090575a
+bip: 361
+kind: objection
+status: addressed
+area: activation
+statement: Resolve the deployment parameters' use of version bit 5, which
+  overlaps with a CTV activation attempt whose signaling window ends in May 2027
+  (the deployment section was later removed).
+subject:
+  name: Murch
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#discussion_r3059790894
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2026-04-09
+  retrieved: 2026-12-07
+  quote: Note that this overlaps with a (little known) [CTV deployment
+    attempt](https://delvingbitcoin.org/t/bip-119-ctv-activation-client/2242)
+    with a signaling window ending in May 2027 that also uses bit 5.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

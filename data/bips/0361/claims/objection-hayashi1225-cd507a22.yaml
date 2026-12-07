@@ -1,0 +1,27 @@
+id: objection-hayashi1225-cd507a22
+bip: 361
+kind: objection
+status: open
+area: design
+statement: Consider making the Phase A timeline responsive to quantum computing
+  progress, e.g. triggering earlier (such as a few months after a demonstrated
+  fault-tolerant machine with ~100 logical qubits) instead of a fixed 3 years
+  after activation.
+subject:
+  name: hayashi1225
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2146#discussion_r3129089234
+  type: github
+  title: Corrections to BIP-0361 on rescue protocols
+  date: 2026-04-23
+  retrieved: 2026-12-07
+  quote: e.g. "[demonstration of a fault-tolerant machine with more than 100(*)
+    logical qubits & 3 months after BIP-361 activation] or [3 years after
+    BIP-361 activation], whichever is earlier."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

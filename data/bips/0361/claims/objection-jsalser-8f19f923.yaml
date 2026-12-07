@@ -1,0 +1,27 @@
+id: objection-jsalser-8f19f923
+bip: 361
+kind: objection
+status: open
+area: design
+statement: "Address the mempool front-running risk for migrations: a quantum
+  attacker could derive the key once the public key is revealed during a
+  migration spend, for example by adopting a commit-then-reveal migration path."
+subject:
+  name: jsalser
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/post-quantum-migrations-via-commit-then-reveal-ala-bip16-an-alternative-to-sunsetting/2467/1
+  type: forum
+  title: Post-Quantum Migrations via Commit-then-Reveal (ala BIP16) - An
+    Alternative to Sunsetting
+  date: 2026-04-29
+  retrieved: 2026-12-07
+  quote: they leave users vulnerable to a "mempool race" where a quantum attacker
+    could front-run a migration transaction the moment the public key is
+    revealed
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

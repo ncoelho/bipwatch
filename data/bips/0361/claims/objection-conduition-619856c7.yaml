@@ -1,0 +1,25 @@
+id: objection-conduition-619856c7
+bip: 361
+kind: objection
+status: addressed
+area: writing
+statement: "Account in the rationale for a fourth option: restricting legacy
+  spending conditions so quantum theft is ruled out while authentic owners can
+  still spend."
+subject:
+  name: conduition
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#discussion_r3083336930
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2026-04-15
+  retrieved: 2026-12-07
+  quote: "You forgot the 4th option: Restrict legacy spending conditions to rule
+    out quantum theft but still permit authentic spending."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,29 @@
+id: task-secondorder-8d80c8cd
+bip: 361
+kind: task
+status: open
+area: design
+part_of: rescue protocol
+statement: Decide whether to add anonymous PACT pre-registration as a rescue
+  path alongside BIP-361's legacy spending freeze, with registration staying
+  open past the freeze, a minimum maturation period before recovery, and a
+  quantum canary or later upgrade that closes new registrations.
+subject:
+  name: SecondOrder
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/a-bitcoin-quantum-roadmap-combining-bip-361-and-pacts-to-preserve-ownership-rights/3122/1
+  type: forum
+  title: "A Bitcoin Quantum Roadmap: Combining BIP-361 and PACTs to Preserve
+    Ownership Rights"
+  date: 2026-11-25
+  retrieved: 2026-12-07
+  quote: Keep anonymous PACT registration open beyond the legacy spending freeze,
+    subject to a minimum maturation period (e.g. 365 days from registration)
+    before recovery is permitted.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

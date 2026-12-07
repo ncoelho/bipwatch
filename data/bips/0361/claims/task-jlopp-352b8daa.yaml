@@ -1,0 +1,26 @@
+id: task-jlopp-352b8daa
+bip: 361
+kind: task
+status: open
+area: research
+part_of: rescue protocol
+statement: Research and design a quantum-resistant zero-knowledge proof scheme
+  that lets owners recover funds not migrated before the ECDSA/Schnorr
+  deprecation deadline.
+subject:
+  name: jlopp
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#issuecomment-3977060664
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2026-02-28
+  retrieved: 2026-12-07
+  quote: A quantum resistant zero knowledge proof scheme for recovering funds that
+    don't migrate before the ECC deprecation deadline.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

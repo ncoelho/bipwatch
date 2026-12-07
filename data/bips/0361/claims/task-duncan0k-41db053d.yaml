@@ -1,0 +1,27 @@
+id: task-duncan0k-41db053d
+bip: 361
+kind: task
+status: open
+area: review
+part_of: exposure classification
+statement: Review the draft four-level exposure classification (EXPOSED_AT_REST,
+  EXPOSED_ON_SPEND, NOT_EXPOSED, UNDETERMINED) and its per-output-type
+  assignment table against real-world output situations to check that the
+  partition holds up.
+subject:
+  name: duncan0k
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/standardizing-an-exposure-classification-for-existing-outputs-pre-bip/2866/1
+  type: forum
+  title: Standardizing an exposure classification for existing outputs (pre-BIP)
+  date: 2026-09-03
+  retrieved: 2026-12-07
+  quote: whether the four-level partition holds up against situations you've hit
+    in practice
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

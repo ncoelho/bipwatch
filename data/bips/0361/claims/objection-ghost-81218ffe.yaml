@@ -1,0 +1,25 @@
+id: objection-ghost-81218ffe
+bip: 361
+kind: objection
+status: addressed
+area: design
+statement: Address the objection that permanently preventing spends from legacy
+  (non-quantum-safe) outputs, such as coins held since 2011, is hostile to users
+  and effectively freezes their funds.
+subject:
+  name: ghost
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#issuecomment-3092371872
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2025-07-19
+  retrieved: 2026-12-07
+  quote: Openly saying that we **can't spend in the future non-quantum compatible
+    funds**, is hostile for the Bitcoin community and the Bitcoin network!
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

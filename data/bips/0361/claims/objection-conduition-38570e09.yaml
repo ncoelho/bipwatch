@@ -1,0 +1,25 @@
+id: objection-conduition-38570e09
+bip: 361
+kind: objection
+status: open
+area: design
+statement: Reconsider activating the restrictive phases solely on fixed block
+  heights or dates, which removes flexibility to change course later.
+subject:
+  name: conduition
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#pullrequestreview-4110112784
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2026-04-15
+  retrieved: 2026-12-07
+  quote: No flexibility. To activate restrictive soft-forks based solely on block
+    height or real-world time discards many variables, and commits us all to a
+    path we may want to change later.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

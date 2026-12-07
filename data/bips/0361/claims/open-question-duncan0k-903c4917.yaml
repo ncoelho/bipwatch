@@ -1,0 +1,24 @@
+id: open-question-duncan0k-903c4917
+bip: 361
+kind: open-question
+status: open
+area: coordination
+part_of: exposure classification
+statement: Decide whether the exposure classification BIP 361 relies on should
+  be standardized as its own BIP or left as an implementation detail.
+subject:
+  name: duncan0k
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/standardizing-an-exposure-classification-for-existing-outputs-pre-bip/2866/1
+  type: forum
+  title: Standardizing an exposure classification for existing outputs (pre-BIP)
+  date: 2026-09-03
+  retrieved: 2026-12-07
+  quote: whether this belongs in a BIP at all versus staying an implementation detail
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

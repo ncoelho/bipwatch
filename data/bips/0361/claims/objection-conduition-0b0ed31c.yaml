@@ -1,0 +1,26 @@
+id: objection-conduition-0b0ed31c
+bip: 361
+kind: objection
+status: addressed
+area: design
+statement: Avoid making the legacy-signature restriction an unqualified
+  consensus rule with no rescue protocol, since that would confiscate coins en
+  masse and any later rescue would need a hard fork.
+subject:
+  name: conduition
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#discussion_r3083323015
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2026-04-15
+  retrieved: 2026-12-07
+  quote: if this rule goes into consensus unqualified with no rescue protocol to
+    back it up, this would amount to mass confiscation and rescuing those coins
+    would require a hard-fork.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: open-question-hayashi-cd2feb67
+bip: 361
+kind: open-question
+status: open
+area: design
+statement: Find alternative ways to prove ownership in the rescue protocol,
+  because accepting zero-knowledge proofs of hash preimages for unused addresses
+  could be attacked through shared xpubs.
+subject:
+  name: Hayashi
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/e737199f-6a69-4d2a-97b8-d9c4aad5f33bn@googlegroups.com/
+  type: mailing-list
+  title: In defense of a PQ output type
+  date: 2026-04-11
+  retrieved: 2026-12-07
+  quote: I’m concerned that shared xpubs could become an attack vector if we allow
+    ZKP of hash preimages for unused addresses (excluding P2PK/P2TR). Given
+    that, are there alternative methods for publishing proof of ownership that
+    we should consider?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: open-question-conduition-bea8cc95
+bip: 361
+kind: open-question
+status: open
+area: design
+statement: Define what it means for a spend to "rely on" ECDSA/Schnorr, and
+  decide how hybrid addresses that combine post-quantum and elliptic-curve
+  signatures are treated under the sunset rules.
+subject:
+  name: conduition
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#discussion_r3083323015
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2026-04-15
+  retrieved: 2026-12-07
+  quote: What does "rely on" mean?  What about hybrid addresses which blend PQC
+    and ECC?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

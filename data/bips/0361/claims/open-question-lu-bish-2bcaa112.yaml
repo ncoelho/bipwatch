@@ -1,0 +1,25 @@
+id: open-question-lu-bish-2bcaa112
+bip: 361
+kind: open-question
+status: open
+area: design
+part_of: post-quantum succession draft
+statement: Choose values for the cutoff height C and enrolment lead time D, and
+  decide whether C should equal BIP-361's Phase B height.
+subject:
+  name: lu_bish
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/post-quantum-succession-for-outputs-that-cannot-migrate-heirs-delegates-and-the-bip-361-cutoff/3261/1
+  type: forum
+  title: "Post-quantum succession for outputs that cannot migrate: heirs,
+    delegates and the BIP-361 cutoff"
+  date: 2026-12-06
+  retrieved: 2026-12-07
+  quote: Values for C and D, and whether C should simply be BIP-361's Phase B height.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

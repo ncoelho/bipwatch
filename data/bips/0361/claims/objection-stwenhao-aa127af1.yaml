@@ -1,0 +1,26 @@
+id: objection-stwenhao-aa127af1
+bip: 361
+kind: objection
+status: open
+area: design
+statement: Consider redesigning the migration so legacy UTXOs are still spent in
+  the current format old nodes understand. Each existing OP_CHECKSIG would carry
+  a quantum commitment in a separate witness-like space that only upgraded nodes
+  check, with its own weight factor adjustable by a later soft fork.
+subject:
+  name: stwenhao
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#discussion_r2261989351
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2025-08-08
+  retrieved: 2026-12-07
+  quote: For each and every OP_CHECKSIG call in any existing form, there should be
+    a valid commitment, which would be processed only by upgraded nodes.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

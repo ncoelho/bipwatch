@@ -1,0 +1,26 @@
+id: objection-amon-bazongo-ab75792f
+bip: 361
+kind: objection
+status: addressed
+area: design
+statement: Answer the objection that freezing quantum-vulnerable coins sets a
+  precedent for future freezes, and that those coins should instead be left
+  recoverable, for example as a bounty for quantum researchers.
+subject:
+  name: Amon BAZONGO
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAEsN3a6suk_8=oKtPmX-sU5CE95RqgneYAPvHQBgr7qyP8h8kQ@mail.gmail.com/
+  type: mailing-list
+  title: What if we let Quantum Hunters get Bitcoin rewards ?
+  date: 2026-05-22
+  retrieved: 2026-12-07
+  quote: |-
+    I am against freezing because if we freeze once, we might freeze a
+    second time for some other reason we don't know yet.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

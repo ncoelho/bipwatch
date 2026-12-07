@@ -1,0 +1,26 @@
+id: objection-antoine-riard-0bcf5ac8
+bip: 361
+kind: objection
+status: open
+area: design
+statement: Address the incentive problem that a flag-day sunset creates a choke
+  point where a quantum-capable entity could bribe a majority coalition of
+  miners to deep-reorg the chain around activation and steal legacy coins.
+subject:
+  name: Antoine Riard
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CALZpt+FOUJF3E7YDk5xh-Cv9kxduGiuOPVK5x171=25C3ryJPQ@mail.gmail.com/
+  type: mailing-list
+  title: The game-theory problems of PQ sunsetting modes
+  date: 2026-07-12
+  retrieved: 2026-12-07
+  quote: Even assuming a week-long period for a BIP9-like activation mechanism, a
+    coalition of miners might stil go to reorg in depth the chain before the
+    activation of said soft-fork.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

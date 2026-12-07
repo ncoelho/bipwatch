@@ -1,0 +1,28 @@
+id: open-question-besiktaspokemon-9d2323fc
+bip: 361
+kind: open-question
+status: open
+area: research
+part_of: rescue protocol
+statement: Assess whether a post-quantum-secure STARK verifier for timestamped
+  ownership-proof recovery fits within Bitcoin's consensus resource limits, or
+  whether another proof architecture is better.
+subject:
+  name: besiktaspokemon
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/pqop-preserving-historical-bitcoin-ownership-through-confidential-pre-quantum-commitments/3306/1
+  type: forum
+  title: "PQOP: Preserving Historical Bitcoin Ownership Through Confidential
+    Pre-Quantum Commitments"
+  date: 2026-12-07
+  retrieved: 2026-12-07
+  quote: Would a post-quantum-secure STARK-based verifier be practical within
+    Bitcoin's consensus resource constraints, or would another proof
+    architecture be preferable?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

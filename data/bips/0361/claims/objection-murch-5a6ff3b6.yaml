@@ -1,0 +1,26 @@
+id: objection-murch-5a6ff3b6
+bip: 361
+kind: objection
+status: addressed
+area: writing
+statement: Stop treating BIP 360 as a post-quantum output type, since its leaf
+  scripts still use BIP 340 Schnorr signatures, and make BIP 361 depend on a
+  separate post-quantum signature BIP instead.
+subject:
+  name: Murch
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#discussion_r2208881223
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2025-07-15
+  retrieved: 2026-12-07
+  quote: the leaf scripts still rely on BIP 340 Schnorr signatures. My
+    understanding is that the authors of BIP 360 intend to produce another BIP
+    that specifies the addition of PQ-signature schemes.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

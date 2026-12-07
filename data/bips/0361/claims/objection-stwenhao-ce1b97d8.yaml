@@ -1,0 +1,25 @@
+id: objection-stwenhao-ce1b97d8
+bip: 361
+kind: objection
+status: open
+area: design
+statement: Consider making legacy-signature funds timelocked until a future
+  block height rather than permanently unspendable, so that later adjustments
+  can be made by soft fork instead of hard fork.
+subject:
+  name: stwenhao
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#discussion_r2261981165
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2025-08-08
+  retrieved: 2026-12-07
+  quote: Timelocking is better than burning, because then, future adjustments can
+    be made as soft-forks, instead of being hard-forks.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

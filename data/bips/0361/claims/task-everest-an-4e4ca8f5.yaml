@@ -1,0 +1,24 @@
+id: task-everest-an-4e4ca8f5
+bip: 361
+kind: task
+status: open
+area: engineering
+part_of: post-quantum signature bip
+statement: Complete the reference implementation of the OP_CHECKSIGPQ
+  (ML-DSA-44) post-quantum signature opcode for P2MR script trees.
+subject:
+  name: everest-an
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2381
+  type: github
+  title: "Add BIP: Post-Quantum Signature Opcode for P2MR (v1: ML-DSA-44)"
+  date: 2026-12-03
+  retrieved: 2026-12-07
+  quote: Reference implementation
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

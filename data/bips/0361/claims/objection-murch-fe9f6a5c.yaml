@@ -1,0 +1,24 @@
+id: objection-murch-fe9f6a5c
+bip: 361
+kind: objection
+status: addressed
+area: writing
+statement: Remove the Deployment parameters from BIP 361, since its prerequisite
+  post-quantum signature scheme has not yet been proposed.
+subject:
+  name: Murch
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#pullrequestreview-4084468561
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2026-04-09
+  retrieved: 2026-12-07
+  quote: At this time however, the presence Deployment parameters doesn’t make
+    sense to me.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

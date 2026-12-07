@@ -1,0 +1,26 @@
+id: task-echelonresearch-709b56ff
+bip: 361
+kind: task
+status: open
+area: engineering
+part_of: witness v3 ml-dsa-65 bip
+statement: Replace the reference implementation's liboqs dependency with a
+  pinned, audited or fully in-tree ML-DSA-65 implementation before any
+  activation attempt.
+subject:
+  name: echelonresearch
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/bip-draft-witness-version-3-ml-dsa-65-post-quantum-key-path-spending/2422/1
+  type: forum
+  title: "[BIP Draft] Witness Version 3: ML-DSA-65 Post-Quantum Key-Path Spending"
+  date: 2026-04-16
+  retrieved: 2026-12-07
+  quote: a pinned, audited, or fully in-tree ML-DSA-65 implementation will be
+    required before any activation attempt
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

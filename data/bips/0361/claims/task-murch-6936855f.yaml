@@ -1,0 +1,23 @@
+id: task-murch-6936855f
+bip: 361
+kind: task
+status: addressed
+area: writing
+statement: Update the proposal's dependency on a post-quantum signature scheme,
+  since BIP 360 no longer proposes one.
+subject:
+  name: Murch
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#discussion_r2790593973
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2026-02-10
+  retrieved: 2026-12-07
+  quote: BIP 360 no longer proposes a post-quantum signature scheme.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

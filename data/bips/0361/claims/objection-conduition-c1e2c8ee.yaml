@@ -1,0 +1,25 @@
+id: objection-conduition-c1e2c8ee
+bip: 361
+kind: objection
+status: open
+area: design
+statement: Consider splitting the proposal into two independent BIPs, one
+  restricting sends to legacy address formats and one restricting spends from
+  EC-reliant outputs, so they can activate separately.
+subject:
+  name: conduition
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#pullrequestreview-4110112784
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2026-04-15
+  retrieved: 2026-12-07
+  quote: Structurally I think it'd be smarter to separate this proposal into two
+    independent BIPs
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

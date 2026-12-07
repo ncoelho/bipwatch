@@ -1,0 +1,27 @@
+id: open-question-besiktaspokemon-77ea9f6e
+bip: 361
+kind: open-question
+status: open
+area: design
+part_of: rescue protocol
+statement: Work out the most efficient way for full and pruned nodes to verify
+  that a recovery commitment was timestamped in the chain before the
+  registration cutoff.
+subject:
+  name: besiktaspokemon
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/pqop-preserving-historical-bitcoin-ownership-through-confidential-pre-quantum-commitments/3306/1
+  type: forum
+  title: "PQOP: Preserving Historical Bitcoin Ownership Through Confidential
+    Pre-Quantum Commitments"
+  date: 2026-12-07
+  retrieved: 2026-12-07
+  quote: What is the most efficient way for full and pruned nodes to verify
+    historical timestamp inclusion?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
