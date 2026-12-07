@@ -1,0 +1,29 @@
+id: stance-kallewoof-43a52c32
+bip: 322
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/725
+  title: "BIP 322: Generic Signed Message Format"
+statement: kallewoof opposes the suggested amendment to build BIP 322 signatures
+  as Bitcoin-like fake transactions. He argues this adds unnecessary data to the
+  proof and unnecessary complexity for provers and verifiers.
+subject:
+  name: kallewoof
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/725#issuecomment-420136135
+  type: github
+  title: "BIP 322: Generic Signed Message Format"
+  date: 2018-09-11
+  retrieved: 2026-12-07
+  quote: Why would you even bother with transactions in this case? It adds
+    unnecessary data to the proof, and unnecessary complexity to the
+    prover/verifier.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

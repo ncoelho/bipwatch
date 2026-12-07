@@ -1,0 +1,26 @@
+id: stance-pieter-wuille-394dfce6
+bip: 322
+kind: stance
+stance: nack
+scope: change
+statement: Pieter Wuille argued against the proposed "consensus-only validation"
+  extension to BIP 322. He said it does not replace the inconclusive state for
+  cases where consensus and standardness differ and does not seem very useful.
+  He proposed instead a well-defined valid/invalid/inconclusive result based on
+  a listed set of standardness rules reserved for future extension.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://gnusha.org/pi/bitcoindev/pa8YeCM--QSIGM9vegsiOzaxoLyXm55KTGQBZJk2Waw6blIz3l_RxY-rgKRQ40LmJupOmL-orWwfY7tVpDVboXd4BCCpZZEbC30l8HDum2k=@wuille.net/
+  type: mailing-list
+  title: BIP-0322 (generic signmessage) improvements
+  date: 2020-12-22
+  retrieved: 2026-12-07
+  quote: If so, I don't think it does, and regardless it doesn't seem very useful.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: stance-karl-johan-alm-06e4f64d
+bip: 322
+kind: stance
+stance: ack
+scope: change
+statement: Karl-Johan Alm, the BIP 322 author, supports the proposed
+  improvements to the BIP, including the modification of the two-checks
+  (invalid/inconclusive/valid) approach, seeing them as clear improvements.
+subject:
+  name: Karl-Johan Alm
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://gnusha.org/pi/bitcoindev/CALJw2w4bFp8qcxNzz7hn_ZeGG8WWTPu-mRv6A4cPt66EHimyeg@mail.gmail.com/
+  type: mailing-list
+  title: BIP-0322 (generic signmessage) improvements
+  date: 2020-12-21
+  retrieved: 2026-12-07
+  quote: |-
+    I am all for these changes, and I see them as clear
+    improvements all around.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

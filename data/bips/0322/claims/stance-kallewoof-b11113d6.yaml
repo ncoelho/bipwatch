@@ -1,0 +1,28 @@
+id: stance-kallewoof-b11113d6
+bip: 322
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1332
+  title: "[BIP322] Change private key format from wif to hex"
+statement: kallewoof opposes changing BIP 322's private key format from WIF to
+  hex, arguing that WIF is address-type agnostic and that switching to hex would
+  be a downgrade that drops WIF's built-in checksum for no reason.
+subject:
+  name: kallewoof
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1332#issuecomment-1181282669
+  type: github
+  title: "[BIP322] Change private key format from wif to hex"
+  date: 2022-07-12
+  retrieved: 2026-12-07
+  quote: Switching to hex seems like a downgrade, as it unnecessarily removes the
+    checksum built into WIF, and such, for no particular reason.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

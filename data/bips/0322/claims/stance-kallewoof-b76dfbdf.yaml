@@ -1,0 +1,28 @@
+id: stance-kallewoof-b76dfbdf
+bip: 322
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1048
+  title: "bip322: (another) significant overhaul"
+statement: kallewoof considers the pull request making a significant overhaul of
+  the BIP 322 specification ready to merge, noting it was discussed on the
+  mailing list and review comments were addressed.
+subject:
+  name: kallewoof
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1048#issuecomment-753227966
+  type: github
+  title: "bip322: (another) significant overhaul"
+  date: 2020-12-31
+  retrieved: 2026-12-07
+  quote: This is good to merge. It's been discussed on the ML and comments have
+    been addressed.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

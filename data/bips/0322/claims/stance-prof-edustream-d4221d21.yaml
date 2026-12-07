@@ -1,0 +1,27 @@
+id: stance-prof-edustream-d4221d21
+bip: 322
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Prof EduStream supports generic message signing that extends to
+  multisig addresses, as BIP 322 provides. They argue that multisig users should
+  be able to prove address ownership just as single-sig users already can, and
+  that the compliance concerns raised against it are limited.
+subject:
+  name: Prof EduStream
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://gnusha.org/pi/bitcoindev/050ed80d-f4a1-48de-8808-a8af7fac3cf1n@googlegroups.com/
+  type: mailing-list
+  title: BIP 322 use case
+  date: 2024-05-10
+  retrieved: 2026-12-07
+  quote: I also don't understand why a multi-sig user — who uses a multi-sig
+    wallet to secure their bitcoins — couldn't be able to do the same things as
+    a single-sig user.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

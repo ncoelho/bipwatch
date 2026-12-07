@@ -1,0 +1,25 @@
+id: stance-david-a-harding-a3f490cf
+bip: 322
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: David A. Harding hopes BIP 322 generic signed messages become widely
+  adopted. He notes that a scheme for proving input ownership could be tweaked
+  to be compatible with BIP 322, which would make it easier to support.
+subject:
+  name: David A. Harding
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://gnusha.org/pi/bitcoindev/20200502125312.y7y654uc4zdjh7m7@ganymede/
+  type: mailing-list
+  title: "BIP-341: Committing to all scriptPubKeys in the signature message"
+  date: 2020-05-02
+  retrieved: 2026-12-07
+  quote: BIP322 generic signed messages, which is something that could become
+    widely adopted (I hope)
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

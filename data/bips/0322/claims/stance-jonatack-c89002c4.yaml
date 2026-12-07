@@ -1,0 +1,28 @@
+id: stance-jonatack-c89002c4
+bip: 322
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2188
+  title: "BIP-0322: remove address optionality for PoF"
+statement: jonatack approved the change to BIP 322 that removes address
+  optionality for proof-of-funds signatures. He asked only whether it should
+  count as a major version bump, since it could break unknown implementations
+  that allowed address-less proofs.
+subject:
+  name: jonatack
+  type: person
+applies_to_version: 2.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2188#issuecomment-4623250085
+  type: github
+  title: "BIP-0322: remove address optionality for PoF"
+  date: 2026-06-04
+  retrieved: 2026-12-07
+  quote: LGTM, with one question on the changelog entry.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

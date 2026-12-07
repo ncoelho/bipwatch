@@ -1,0 +1,26 @@
+id: stance-rxgrant-8b495ebe
+bip: 322
+kind: stance
+stance: approach-ack
+scope: proposal
+statement: rxgrant defends BIP 322's approach of leaving the purpose or meaning
+  of a signature to the signed message itself, rather than defining it inside
+  BIP 322. He argues this objection should not derail the proposal.
+subject:
+  name: rxgrant
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1347#discussion_r943279337
+  type: github
+  title: "BIP 322: Explain various signature intents, add TODOs"
+  date: 2022-08-11
+  retrieved: 2026-12-07
+  quote: I belive it's a compelling example that allows you no room to try to
+    derail BIP322 on the grounds that all that meaning needs to be defined
+    inside BIP322.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

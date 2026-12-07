@@ -1,0 +1,25 @@
+id: stance-thomas-suau-f51c1235
+bip: 322
+kind: stance
+stance: concept-ack
+scope: change
+statement: Thomas Suau supports the direction of Oliver's proposed BIP-322
+  amendments (a type prefix, a new proof-of-funds serialization as a finalized
+  PSBT, and PSBT-based signing). He calls the finalized-PSBT proof-of-funds a
+  clean choice, while asking about the PSBT field placement.
+subject:
+  name: Thomas Suau
+  type: person
+applies_to_version: 1.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/fa1ca8ae-385a-4f16-85c2-544f8667b00en@googlegroups.com/
+  type: mailing-list
+  title: "BIP-322: Add type prefix, change PoF serialization, PSBT-based signing"
+  date: 2026-04-20
+  retrieved: 2026-12-07
+  quote: Concept ACK on the direction. Good to see this this moving forward.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

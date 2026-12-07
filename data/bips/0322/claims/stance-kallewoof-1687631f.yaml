@@ -1,0 +1,27 @@
+id: stance-kallewoof-1687631f
+bip: 322
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1323
+  title: Fix incorrect signature test vectors in BIP322
+statement: kallewoof verified the change that fixes incorrect signature test
+  vectors in BIP 322, reproducing the corrected signatures with bitcoin-cli
+  signmessage.
+subject:
+  name: kallewoof
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1323#discussion_r883324994
+  type: github
+  title: Fix incorrect signature test vectors in BIP322
+  date: 2022-05-27
+  retrieved: 2026-12-07
+  quote: Verified.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

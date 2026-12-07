@@ -1,0 +1,26 @@
+id: stance-jonatack-c9cbdf9f
+bip: 322
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2336
+  title: "BIP-0322: name taproot upgrade mechanisms in the upgradeable rules"
+statement: jonatack approved a pull request amending BIP 322 so that its list of
+  upgradeable rules names the taproot upgrade mechanisms.
+subject:
+  name: jonatack
+  type: person
+applies_to_version: 2.1.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2336#pullrequestreview-5634012284
+  type: github
+  title: "BIP-0322: name taproot upgrade mechanisms in the upgradeable rules"
+  date: 2026-10-23
+  retrieved: 2026-12-07
+  quote: ACK 99ece780c80af963cfd22eb23a46d3756f1d3a59
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

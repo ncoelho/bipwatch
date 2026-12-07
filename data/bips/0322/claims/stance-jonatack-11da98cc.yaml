@@ -1,0 +1,29 @@
+id: stance-jonatack-11da98cc
+bip: 322
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2377
+  title: "BIP322: update test vectors"
+statement: jonatack reviewed a pull request updating the BIP 322 test vectors,
+  independently verified all 139 vectors, and said the change looks great and
+  could be merged as-is. He left optional comments, mainly that one
+  proof-of-funds vector depends on a check not currently specified in the
+  Verification Process.
+subject:
+  name: jonatack
+  type: person
+applies_to_version: 2.1.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2377#pullrequestreview-6175654268
+  type: github
+  title: "BIP322: update test vectors"
+  date: 2026-12-03
+  retrieved: 2026-12-07
+  quote: Looks great. Independently verified all 139 test vectors
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

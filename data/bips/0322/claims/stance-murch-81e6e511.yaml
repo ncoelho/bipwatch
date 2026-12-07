@@ -1,0 +1,28 @@
+id: stance-murch-81e6e511
+bip: 322
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1598
+  title: "bip-0322: add another valid sig vector not to confuse"
+statement: Murch approved a pull request that adds another valid signature test
+  vector to BIP 322. He noted that the BIP champion had approved it and that it
+  seemed like an improvement to him.
+subject:
+  name: Murch
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1598#pullrequestreview-2091388456
+  type: github
+  title: "bip-0322: add another valid sig vector not to confuse"
+  date: 2024-05-31
+  retrieved: 2026-12-07
+  quote: "APPROVED: BIP champion approved this change, and it seems like an
+    improvement to me."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

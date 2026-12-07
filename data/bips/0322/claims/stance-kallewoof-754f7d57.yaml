@@ -1,0 +1,29 @@
+id: stance-kallewoof-754f7d57
+bip: 322
+kind: stance
+stance: approach-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/725
+  title: "BIP 322: Generic Signed Message Format"
+statement: "kallewoof agreed with Pieter Wuille's suggested amendment to BIP
+  322: requiring the verifier and prover to keep the scriptPubKeys in order, so
+  they no longer need to be included in the proof. He said he would make the
+  change."
+subject:
+  name: kallewoof
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/725#issuecomment-420138316
+  type: github
+  title: "BIP 322: Generic Signed Message Format"
+  date: 2018-09-11
+  retrieved: 2026-12-07
+  quote: I think it makes sense to require the verifier/prover to retain the order
+    of the SPKs which means they are not needed in the proof. Fixing.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

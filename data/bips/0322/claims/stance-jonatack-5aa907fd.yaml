@@ -1,0 +1,31 @@
+id: stance-jonatack-5aa907fd
+bip: 322
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2336
+  title: "BIP-0322: name taproot upgrade mechanisms in the upgradeable rules"
+statement: Jon Atack supports the change naming taproot upgrade mechanisms in
+  BIP 322's upgradeable rules, which makes such signatures inconclusive. He sees
+  it as making an implicit rule explicit and backs treating it as a minor
+  version bump.
+subject:
+  name: jonatack
+  type: person
+applies_to_version: 2.1.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2336#discussion_r4363881359
+  type: github
+  title: "BIP-0322: name taproot upgrade mechanisms in the upgradeable rules"
+  date: 2026-10-23
+  retrieved: 2026-12-07
+  quote: So this change is making an implicit rule explicit, rather than
+    introducing a new restriction on previously intended-valid signatures. As a
+    backward compatible clarification/extension of the spec, ACK minor bump
+    here.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,31 @@
+id: stance-murch-7729e946
+bip: 322
+kind: stance
+stance: concept-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2141
+  title: "BIP-0322: clarify motivation/purpose, add prefix, clarify Proof of Funds
+    format, describe PSBT based signing"
+statement: Murch gave a strong concept ACK to the pull request reviving BIP 322,
+  which clarifies its motivation, adds a prefix, clarifies the Proof of Funds
+  format and describes PSBT-based signing. Given the breaking change, he
+  recommended announcing it on the mailing list.
+subject:
+  name: Murch
+  type: person
+applies_to_version: 1.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2141#pullrequestreview-4114963585
+  type: github
+  title: "BIP-0322: clarify motivation/purpose, add prefix, clarify Proof of Funds
+    format, describe PSBT based signing"
+  date: 2026-04-15
+  retrieved: 2026-12-07
+  quote: I think it’s great that you want to pick up this proposal and bring it up
+    to speed. Strong concept ACK.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

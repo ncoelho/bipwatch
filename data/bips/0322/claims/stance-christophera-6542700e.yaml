@@ -1,0 +1,29 @@
+id: stance-christophera-6542700e
+bip: 322
+kind: stance
+stance: concept-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1003
+  title: "BIP-322: switch to using tx based approach"
+statement: ChristopherA gave a concept ACK to switching BIP 322 to a
+  transaction-based message signing approach, saying Blockchain Commons and a
+  number of its patrons are very interested in supporting a new message signing
+  approach.
+subject:
+  name: ChristopherA
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/1003#issuecomment-703025553
+  type: github
+  title: "BIP-322: switch to using tx based approach"
+  date: 2020-10-03
+  retrieved: 2026-12-07
+  quote: "Concept ACK: @BlockchainCommons and a number of our patrons are very
+    interested in supporting new message signing approach."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

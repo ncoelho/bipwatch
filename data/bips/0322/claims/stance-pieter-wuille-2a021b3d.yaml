@@ -1,0 +1,29 @@
+id: stance-pieter-wuille-2a021b3d
+bip: 322
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Pieter Wuille supports BIP322 as the obvious solution for message
+  signing, because it is not restricted to single-key policies, works with every
+  script type and extends easily to future schemes. He urges people to help move
+  it forward rather than inventing other formats.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://gnusha.org/pi/bitcoindev/BQZI2zpZwzJcXi_Gxr0f1wg9ZD6U5nb0HTOfIu4i50nM6FqFNqFjfm4DbOIxg94IwZQ4pHAthUNeGUkwHENJwAhap-bIkuKRN8ErZyFeR-o=@wuille.net/
+  type: mailing-list
+  title: Zero-knowledge proofs e.g. Schnorr are incompatible with address signing
+    without compromise
+  date: 2022-07-28
+  retrieved: 2026-12-07
+  quote: "I think it would be much better if people would cooperate to get BIP322
+    to move forward than to keep inventing other formats. It's the obvious
+    solution in my opinion: not restricted to single-key policies, compatible
+    with every script type, and trivially extensible to future schemes."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

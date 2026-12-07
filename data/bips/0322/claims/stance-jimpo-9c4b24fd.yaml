@@ -1,0 +1,25 @@
+id: stance-jimpo-9c4b24fd
+bip: 322
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: jimpo gives concept ACK to the generic signed message format BIP. He
+  asks that it specify how CLTV/CSV are verified and which sighash type
+  signatures use, and suggests building proof-of-funds around a dummy, invalid
+  transaction for hardware compatibility.
+subject:
+  name: jimpo
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/725#pullrequestreview-154741923
+  type: github
+  title: "BIP 322: Generic Signed Message Format"
+  date: 2018-09-12
+  retrieved: 2026-12-07
+  quote: Concept ACK.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

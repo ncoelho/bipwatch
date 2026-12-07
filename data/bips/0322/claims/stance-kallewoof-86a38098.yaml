@@ -1,0 +1,30 @@
+id: stance-kallewoof-86a38098
+bip: 322
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/725
+  title: "BIP 322: Generic Signed Message Format"
+statement: kallewoof objects to maaku's suggested approach for BIP 322, under
+  which message signatures would look like transactions. He grants that it is
+  nicely forward compatible, but warns that existing hardware wallets could not
+  tell messages from transactions, so signers could be fooled.
+subject:
+  name: kallewoof
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoin/bips/pull/725#issuecomment-420153067
+  type: github
+  title: "BIP 322: Generic Signed Message Format"
+  date: 2018-09-11
+  retrieved: 2026-12-07
+  quote: With the approach you are suggesting, it would be impossible for existing
+    HW wallets (without a firmware upgrade) to distinguish between messages and
+    transactions
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
