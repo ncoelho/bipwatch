@@ -1,0 +1,31 @@
+id: stance-dan-gould-06063abb
+bip: 77
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2401
+  title: "BIP 77: senders ignore unknown fragment parameters"
+statement: Dan Gould proposes amending BIP 77 so that senders must ignore
+  fragment parameters they don't recognize. He argues this lets a later
+  revision, such as planned post-quantum support, add parameters without
+  breaking deployed senders, and notes that rust-payjoin already behaves this
+  way.
+subject:
+  name: Dan Gould
+  type: person
+applies_to_version: 0.2.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2401
+  type: github
+  title: "BIP 77: senders ignore unknown fragment parameters"
+  date: 2026-12-07
+  retrieved: 2026-12-07
+  quote: This adds that senders MUST ignore them, so a later revision can add a
+    parameter without breaking deployed senders (I'm foreshadowing PQ support
+    here).
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
