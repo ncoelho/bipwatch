@@ -9,21 +9,25 @@ const utc = (iso: string) => `${iso.slice(0, 16).replace('T', ' ')} UTC`;
 ---
 {freshness && (
   <section class="fresh" aria-labelledby="fresh-h">
-    <h2 id="fresh-h">Sources</h2>
-    <p class="muted note">The archive BipWatch reads from, and when each source was last collected.</p>
-    <ul>
+    <div class="fresh-head">
+      <div class="eyebrow">Where this comes from</div>
+      <h2 id="fresh-h">Sources</h2>
+      <p class="lead">The archive BipWatch reads from, and when each source was last collected.</p>
+    </div>
+    <ul class="srcs">
       {freshness.sources.map((s) => (
-        <li>
-          <div class="what">
-            <span class="name">{s.label}</span>
-            <span class="count"><span class="tnum mono">{fmt.format(s.documents)}</span>{s.unit && ` ${s.unit}`}</span>
-          </div>
-          <div class="state">
+        <li class="src">
+          <div class="sh">
+            <span class="name"><span class:list={['dot', { late: s.stale || !s.last_success }]} aria-hidden="true"></span>{s.label}</span>
             {s.stale && <span class="pill warn">delayed</span>}
+          </div>
+          <div class="num tnum mono">{fmt.format(s.documents)}</div>
+          {s.unit && <div class="unit">{s.unit}</div>}
+          <div class="sf">
             {s.last_success ? (
-              <time class="when mono" datetime={s.last_success} title={utc(s.last_success)}>{utc(s.last_success)}</time>
+              <span>Collected <time class="mono" datetime={s.last_success} title={utc(s.last_success)}>{utc(s.last_success)}</time></span>
             ) : (
-              <span class="when mono">never</span>
+              <span>Never collected</span>
             )}
           </div>
         </li>
@@ -49,19 +53,20 @@ const utc = (iso: string) => `${iso.slice(0, 16).replace('T', ' ')} UTC`;
 </script>
 
 <style>
-  .fresh { display: flex; flex-direction: column; gap: 10px; max-width: 760px; }
-  .fresh h2 { font-size: 18px; }
-  .note { font-size: 14px; }
-  ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-  li {
-    display: flex; justify-content: space-between; align-items: center; gap: 6px 16px; flex-wrap: wrap;
-    padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px;
-  }
-  .what { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .count { color: var(--muted); font-size: 13px; }
-  .count .mono { color: var(--fg); }
-  .state { display: flex; align-items: center; gap: 8px; }
-  .when { color: var(--faint); font-size: 13px; }
-  .gen { color: var(--faint); font-size: 12px; }
+  /* Matches the homepage's sections: a ruled head, then boxes like its cards. */
+  .fresh { display: flex; flex-direction: column; }
+  .fresh-head { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--line); }
+  .fresh-head h2 { margin-top: 6px; font-size: 34px; letter-spacing: -0.02em; line-height: 1.12; }
+  .lead { margin-top: 10px; max-width: 720px; color: var(--muted); }
+  .srcs { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .src { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border-radius: 14px; background: var(--panel); border: 1px solid var(--panel-border); min-width: 0; }
+  .sh { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .name { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--good); flex: none; }
+  .dot.late { background: var(--warn); }
+  .num { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+  .unit { color: var(--muted); font-size: 13px; }
+  .sf { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; margin-top: auto; padding-top: 12px; color: var(--faint); font-size: 12.5px; }
+  .gen { margin-top: 14px; color: var(--faint); font-size: 12px; }
   .gen a { color: inherit; }
 </style>

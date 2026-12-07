@@ -223,3 +223,37 @@ export function piecesLead(items: WorkItem[]): string {
   const own = items.filter((i) => i.piece === '').length;
   return `Only ${own} of ${items.length} open items are about a BIP's own text. The rest belong to companion BIPs and projects: indexes, libraries, proxies, wallet integrations.`;
 }
+
+export interface AreaPick {
+  area: WorkArea;
+  row: TopicRow<WorkItem>;
+  /** Rows in this area and the picked row's group. */
+  count: number;
+}
+
+/**
+ * The homepage's "Needs attention": one row per type of work, so every area
+ * shows even when one (usually protocol design) has most of the open work.
+ * Each area takes its newest row that needs attention, or its newest
+ * important one when it has none; areas with neither are left out. Rows are
+ * spread across BIPs: an area takes its newest row about a BIP no other area
+ * shows yet, if it has one. The areas with the fewest rows choose first, so
+ * they keep their only choice. Returned in WORK_AREAS order.
+ */
+export function pickPerArea(rows: TopicRow<WorkItem>[]): AreaPick[] {
+  const newest = (a: TopicRow<WorkItem>, b: TopicRow<WorkItem>) => (b.lead.date ?? '').localeCompare(a.lead.date ?? '');
+  const pools = WORK_AREAS.map((area) => {
+    const mine = rows.filter((r) => r.lead.area === area);
+    const tier = (['attention', 'important'] as const).find((t) => mine.some((r) => r.lead.tier === t));
+    return { area, rows: tier ? mine.filter((r) => r.lead.tier === tier).sort(newest) : [] };
+  }).filter((p) => p.rows.length > 0);
+
+  const shown = new Set<number>();
+  const picked = new Map<WorkArea, AreaPick>();
+  for (const p of [...pools].sort((a, b) => a.rows.length - b.rows.length)) {
+    const row = p.rows.find((r) => !shown.has(r.lead.bip)) ?? p.rows[0];
+    shown.add(row.lead.bip);
+    picked.set(p.area, { area: p.area, row, count: p.rows.length });
+  }
+  return WORK_AREAS.flatMap((a) => picked.get(a) ?? []);
+}

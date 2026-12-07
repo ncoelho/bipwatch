@@ -80,8 +80,8 @@ const firstLeads = listRows.filter((r) => r.lead.tier === firstTier).map((r) => 
         {areas.map((a) => {
           const n = firstLeads.filter((i) => i.area === a).length;
           return (
-            <a href={`?area=${aKey(a)}#list`} class="role" data-area-tile={aKey(a)}>
-              <span class="rh"><span class="rl">{areaLabel(a)}</span><span class:list={['rc', 'mono', { hot: n > 0 }]} data-count>{n}</span></span>
+            <a href={`?area=${aKey(a)}#list`} class="role" data-area-tile={aKey(a)} data-ar={a || undefined}>
+              <span class="rh"><span class="rl"><span class="ard" aria-hidden="true"></span>{areaLabel(a)}</span><span class:list={['rc', 'mono', { hot: n > 0 }]} data-count>{n}</span></span>
               <span class="rhint">{AREA_HINT[aKey(a) as keyof typeof AREA_HINT]}</span>
             </a>
           );
@@ -149,7 +149,7 @@ const firstLeads = listRows.filter((r) => r.lead.tier === firstTier).map((r) => 
                       <span class:list={['age', 'mono', { oldage: i.old }]}>{age(i.date, today)}</span>
                     </span>
                     <span class="st">{title}</span>
-                    <span class="why"><span class:list={['tchip', i.tier, { chosen: i.chosen }]}>{TIER_LABEL[i.tier]}</span><span class="area">{i.areaLabel}</span>{raised && <span class="times">{raised}</span>}{withoutAge(i.reasons).map((x) => <span class="reason">{x}</span>)}{i.status === 'unknown' && <span class="reason">status unknown</span>}</span>
+                    <span class="why"><span class:list={['tchip', i.tier, { chosen: i.chosen }]}>{TIER_LABEL[i.tier]}</span><span class="area" data-ar={i.area || undefined}>{i.areaLabel}</span>{raised && <span class="times">{raised}</span>}{withoutAge(i.reasons).map((x) => <span class="reason">{x}</span>)}{i.status === 'unknown' && <span class="reason">status unknown</span>}</span>
                   </span>
                 </button>
                 <div class="detail">
@@ -157,7 +157,7 @@ const firstLeads = listRows.filter((r) => r.lead.tier === firstTier).map((r) => 
                   <div class="eyebrow2">{pieceName(i.piece, i.bip)}</div>
                   <div class="dchips">
                     <span class="pill">{i.kindLabel}</span>
-                    <span class="pill accent">{i.areaLabel}</span>
+                    <span class="pill" data-ar={i.area || undefined}>{i.areaLabel}</span>
                     <span class:list={['pill', { warn: i.status === 'unknown' }]}>{i.status === 'unknown' ? 'Status unknown' : 'Open'}</span>
                     {i.pending && <span class="pill warn">pending review</span>}
                   </div>
@@ -258,7 +258,7 @@ const firstLeads = listRows.filter((r) => r.lead.tier === firstTier).map((r) => 
   .role.zero .rl { font-weight: 500; }
   .role.zero[aria-disabled='true'] { cursor: default; }
   .rh { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; }
-  .rl { font-size: 15px; font-weight: 600; }
+  .rl { font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
   .rc { font-size: 14px; padding: 1px 9px; border-radius: 999px; background: var(--card); color: var(--faint); }
   .rc.hot { background: var(--accent-soft); color: var(--accent-ink); }
   .role[aria-pressed='true'] .rc { background: var(--info); color: #06101F; font-weight: 600; }

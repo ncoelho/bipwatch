@@ -2,7 +2,6 @@
 import { loadAll, loadWeek } from '@bipwatch/data';
 import Base from '../../layouts/Base.astro';
 import StatusPill from '../../components/StatusPill.astro';
-import Freshness from '../../components/Freshness.astro';
 import { WORK_KINDS, bipHref, isPending } from '../../lib/view.ts';
 
 const all = loadAll();
@@ -157,7 +156,6 @@ const searchText = (b: (typeof all)[number]) => [`bip ${b.bip.number}`, `bip-${S
       <p class="none muted" data-none hidden>No BIP matches these filters. <button type="button" class="linkbtn" data-reset>Show all</button></p>
     </section>
 
-    <Freshness />
   </div>
 </Base>
 

@@ -47,7 +47,7 @@ export const FRESH_DAYS = 90;
 export const OLD_DAYS = 730;
 
 /** Reasons without the item's age, for list rows that already show when it was raised. */
-export const withoutAge = (reasons: string[]) => reasons.filter((r) => !/^Raised [\d.]+ (days?|weeks?|months?|years?) ago$/.test(r));
+export const withoutAge = (reasons: string[]) => reasons.filter((r) => !/^Raised ([\d.]+ (days?|weeks?|months?|years?) ago|today)$/.test(r));
 
 export interface Triage {
   tier: Tier;
@@ -64,7 +64,7 @@ const chosenBy = (p: NonNullable<Claim['priority']>): Triage => ({
 
 const DAY = 86_400_000;
 const daysAgo = (date: string, today: Date) => Math.floor((today.getTime() - Date.parse(`${date}T00:00:00Z`)) / DAY);
-const ago = (d: number) => (d < 14 ? `${d} days ago` : d < 63 ? `${Math.floor(d / 7)} weeks ago` : d < 730 ? `${Math.floor(d / 30.44)} months ago` : `${(d / 365.25).toFixed(1)} years ago`);
+const ago = (d: number) => (d < 1 ? 'today' : d < 2 ? '1 day ago' : d < 14 ? `${d} days ago` : d < 63 ? `${Math.floor(d / 7)} weeks ago` : d < 730 ? `${Math.floor(d / 30.44)} months ago` : `${(d / 365.25).toFixed(1)} years ago`);
 
 /**
  * The dimensions holding a BIP back: those with open types of work and a

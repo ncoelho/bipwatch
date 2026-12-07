@@ -46,6 +46,21 @@ html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
    cross-document view transitions just navigate). */
 @view-transition { navigation: auto; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 160ms; }
+/* Type of work (claim area), one colour each wherever it shows: set data-ar
+   on the element. A pill or .area chip takes the colour on a tint; .ard is a
+   small dot of it beside a plain label. */
+[data-ar="design"] { --ar: #8FB8FF; }
+[data-ar="writing"] { --ar: #E9C46A; }
+[data-ar="engineering"] { --ar: #7FDDBF; }
+[data-ar="testing"] { --ar: #C3E66E; }
+[data-ar="review"] { --ar: #FF9EC7; }
+[data-ar="research"] { --ar: #C9B3FF; }
+[data-ar="ux"] { --ar: #FFB38A; }
+[data-ar="coordination"] { --ar: #6FD6F2; }
+[data-ar="activation"] { --ar: #FF8A80; }
+.pill[data-ar], .area[data-ar] { color: var(--ar); background: color-mix(in srgb, var(--ar) 15%, transparent); }
+.ard { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ar, var(--faint)); flex: none; }
+
 @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
 body {
   margin: 0;
