@@ -1,0 +1,26 @@
+id: stance-jlopp-c89b0289
+bip: 361
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2146
+  title: Corrections to BIP-0361 on rescue protocols
+statement: jlopp approved a pull request making corrections to BIP 361's text on
+  rescue protocols, apart from one minor nit.
+subject:
+  name: jlopp
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2146#pullrequestreview-4135715935
+  type: github
+  title: Corrections to BIP-0361 on rescue protocols
+  date: 2026-04-19
+  retrieved: 2026-12-07
+  quote: One minor nit, but otherwise ACK
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

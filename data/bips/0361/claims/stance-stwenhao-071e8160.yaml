@@ -1,0 +1,26 @@
+id: stance-stwenhao-071e8160
+bip: 361
+kind: stance
+stance: nack
+scope: proposal
+statement: stwenhao objects to the proposal's approach of entirely blocking
+  legacy signatures and argues they should only be made non-standard. Their
+  reason is that OP_CHECKSIG scripts that also constrain signature size (e.g.
+  with OP_SIZE) may stay secure, because spending them would also require
+  grinding SHA-256.
+subject:
+  name: stwenhao
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#discussion_r2261974994
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2025-08-08
+  retrieved: 2026-12-07
+  quote: It should be non-standard, instead of being entirely blocked.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

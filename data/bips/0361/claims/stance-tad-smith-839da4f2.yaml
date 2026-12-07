@@ -1,0 +1,29 @@
+id: stance-tad-smith-839da4f2
+bip: 361
+kind: stance
+stance: conditional
+condition: A hash-based zero-knowledge proof recovery path (proof of knowledge
+  of the SHA-256 preimage, e.g. a Casascius minikey, behind the private key)
+  must exist before any legacy signature sunset takes effect.
+scope: proposal
+statement: Tad Smith, a physical-bitcoin collector, warns that the ECDSA/Schnorr
+  sunset proposed in BIP-361 would strand sealed Casascius and similar coins. He
+  asks that any sunset not take effect until owners can recover funds with a
+  hash-based zero-knowledge proof of the minikey preimage, which he says would
+  remove the strongest objection to a sunset.
+subject:
+  name: Tad Smith
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/B36DCBE7-BF53-485D-B53F-2B42E9FF1B1A@gmail.com/
+  type: mailing-list
+  title: Post-quantum spend paths for physical bitcoins (Casascius minikeys)
+  date: 2026-12-06
+  retrieved: 2026-12-07
+  quote: If a sunset does advance, it should not take effect before this path exists.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

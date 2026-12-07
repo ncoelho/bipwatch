@@ -1,0 +1,26 @@
+id: stance-mamolas-79a12e50
+bip: 361
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: mamolas supports freezing old vulnerable coins after a reasonable
+  upgrade window. They argue that leaving vulnerable addresses, including
+  Satoshi's, exposed to quantum attack would unfairly burden later holders and
+  invite disaster.
+subject:
+  name: mamolas
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#issuecomment-7398672639
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2026-12-04
+  retrieved: 2026-12-07
+  quote: freezing ancient coins or wallet types with a reasonable timeframe to
+    enforce an upgrade is the sensible solution
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

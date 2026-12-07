@@ -1,0 +1,29 @@
+id: stance-conduition-b09c6807
+bip: 361
+kind: stance
+stance: conditional
+condition: The legacy signature sunset rule must be qualified and backed by a
+  rescue protocol, rather than enacted unqualified.
+scope: proposal
+statement: conditionsion objects to the BIP's rule disabling legacy signatures
+  if it is enacted without a rescue protocol. They argue this would amount to
+  mass confiscation, recovering the coins would need a hard fork, and such a
+  rule would never reach consensus.
+subject:
+  name: conduition
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#discussion_r3083323015
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2026-04-15
+  retrieved: 2026-12-07
+  quote: if this rule goes into consensus unqualified with no rescue protocol to
+    back it up, this would amount to mass confiscation and rescuing those coins
+    would require a hard-fork. I don't think you'll ever get consensus on this.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

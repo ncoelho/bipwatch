@@ -1,0 +1,27 @@
+id: stance-amon-bazongo-919cd3ad
+bip: 361
+kind: stance
+stance: nack
+scope: proposal
+statement: Amon BAZONGO opposes BIP-361's proposed freeze of quantum-exposed
+  coins, arguing that it suspends Bitcoin's neutrality. He offers an alternative
+  in which quantum capture of exposed coins funds a prize mechanism.
+subject:
+  name: Amon BAZONGO
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/46a49975-dbaa-48d5-b50f-36c649041933n@googlegroups.com/
+  type: mailing-list
+  title: What if we let Quantum Hunters get Bitcoin rewards ?
+  date: 2026-05-07
+  retrieved: 2026-12-07
+  quote: |-
+    rather than suspending Bitcoin's neutrality to prevent 
+    quantum theft, we can structure the inevitable quantum capture of exposed 
+    coins as a self-financing prize mechanism
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

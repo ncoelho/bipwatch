@@ -1,0 +1,26 @@
+id: stance-shocknet-justin-d7a10e27
+bip: 361
+kind: stance
+stance: nack
+scope: proposal
+statement: shocknet-justin opposes BIP 361, calling it a non-technical proposal
+  that tries to impose a view on the market. They argue that no change to
+  Bitcoin can protect against a quantum computer threat, since Bitcoin is not
+  the only link in the chain.
+subject:
+  name: shocknet-justin
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#issuecomment-3084295027
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2025-07-17
+  retrieved: 2026-12-07
+  quote: This is not a technical BIP, it's a vanity one trying to impose a view on
+    the market.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

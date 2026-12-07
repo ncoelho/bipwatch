@@ -1,0 +1,26 @@
+id: stance-ghost-582b2966
+bip: 361
+kind: stance
+stance: nack
+scope: proposal
+statement: The author (a deleted GitHub account, shown as ghost), who is
+  promoting a competing BIP, objects to BIP 361's Phase A. They read it as
+  blocking classical UTXOs immediately on activation and call that unreasonable,
+  in contrast to their own proposal's 8-year spending window.
+subject:
+  name: ghost
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#issuecomment-3097635386
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2025-07-21
+  retrieved: 2026-12-07
+  quote: you propose to **immediately** block all spending/receiving from
+    classical UTXOs upon activation—which is an unreasonable approach.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

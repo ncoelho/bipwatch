@@ -1,0 +1,27 @@
+id: stance-pldallairedemers-db21ff09
+bip: 361
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: pldallairedemers defends BIP 361 against criticism. They argue that a
+  costly but real quantum computer would target Bitcoin according to incentives,
+  and that the BIP minimizes the attack surface so the community does not become
+  exit liquidity for quantum computing companies.
+subject:
+  name: pldallairedemers
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#issuecomment-3090073169
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2025-07-18
+  retrieved: 2026-12-07
+  quote: The Bitcoin community must decide if they want to be the exit liquidity
+    of quantum computing companies. This BIP proposes a way to reduce the
+    surface of attack as much as possible.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: stance-21btc12vnsa25vj8pwh2wvbscs16hx-676a7372
+bip: 361
+kind: stance
+stance: nack
+scope: proposal
+statement: 21btc12VnSa25vj8pWh2wvBScs16Hx opposes BIP 361. They argue that its
+  quantum-threat urgency is inflated and alarmist, since capable quantum
+  computers are likely years away, and that the plan is being pushed through
+  without enough debate.
+subject:
+  name: 21btc12VnSa25vj8pWh2wvBScs16Hx
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#issuecomment-3220628262
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2025-08-25
+  retrieved: 2026-12-07
+  quote: This so-called urgency seems to be to try and push through their plan
+    without enough debate and review it has received.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

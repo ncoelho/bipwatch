@@ -1,0 +1,25 @@
+id: stance-scottwalker99-53a5cdd9
+bip: 361
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: scottwalker99 supports the BIP 361 post-quantum migration proposal,
+  calling it the best he has seen and arguing it should be supported because a
+  quantum threat (Q-day) is coming.
+subject:
+  name: scottwalker99
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1895#issuecomment-3092363773
+  type: github
+  title: "BIP361: Post Quantum Migration and Legacy Signature Sunset"
+  date: 2025-07-19
+  retrieved: 2026-12-07
+  quote: Q-day is coming sir and Lopp proposal is the best I have seen and should
+    be supported.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
