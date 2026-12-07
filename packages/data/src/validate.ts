@@ -15,7 +15,7 @@ import { parse } from 'yaml';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import { canonicalName, findDataDir, folderFor, loadPeople } from './index.ts';
-import type { BipRecord, Claim, Fixes, NeedsAssessment, Road, Topics, WeeklyStory } from './types.ts';
+import type { BipRecord, Claim, Fixes, NeedsAssessment, Road, Topics, LeadStory } from './types.ts';
 
 type Level = 'error' | 'warn';
 const findings: { level: Level; file: string; msg: string }[] = [];
@@ -57,7 +57,7 @@ const validators = {
   people: ajv.getSchema('people.schema.json')!,
   fixes: ajv.getSchema('fixes.schema.json')!,
   road: ajv.getSchema('road.schema.json')!,
-  weekly: ajv.getSchema('weekly.schema.json')!,
+  lead: ajv.getSchema('lead.schema.json')!,
   topics: ajv.getSchema('topics.schema.json')!,
 };
 
@@ -311,14 +311,15 @@ for (const folder of folders) {
   }
 }
 
-// ---- weekly lead stories ------------------------------------------------------------
-const weeklyDir = join(dataDir, 'weekly');
-if (existsSync(weeklyDir)) {
-  for (const f of readdirSync(weeklyDir).filter((f) => f.endsWith('.yaml'))) {
-    const file = join(weeklyDir, f);
-    const story = check<WeeklyStory>('weekly', file);
+// ---- lead stories ----------------------------------------------------------------
+const leadDir = join(dataDir, 'lead');
+if (existsSync(leadDir)) {
+  for (const f of readdirSync(leadDir).filter((f) => f.endsWith('.yaml'))) {
+    const file = join(leadDir, f);
+    const story = check<LeadStory>('lead', file);
     if (!story) continue;
-    if (`${story.week}.yaml` !== f) report('error', rel(file), `week ${story.week} does not match the file name`);
+    if (`${story.date}.yaml` !== f) report('error', rel(file), `date ${story.date} does not match the file name`);
+    if (story.from > story.to) report('error', rel(file), `window ${story.from} to ${story.to} runs backwards`);
     const folder = String(story.bip).padStart(4, '0');
     const claimsDir = join(dataDir, 'bips', folder, 'claims');
     if (!existsSync(join(dataDir, 'bips', folder))) report('error', rel(file), `BIP ${story.bip} has no folder`);

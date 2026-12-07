@@ -1,6 +1,8 @@
-# Lead story for 2026-W47 (2026-11-09 to 2026-11-16), drafted by npm run weekly-digest
-# from the busiest thread about a tracked BIP. Merging the pull request approves it.
-week: 2026-W47
+# Lead story written 2026-11-16, for 2026-11-09 to 2026-11-16, by the weekly digest (before the daily lead job).
+# Model-written; pending review until provenance.reviewed_by is set.
+date: 2026-11-16
+from: 2026-11-09
+to: 2026-11-16
 bip: 54
 kind: implementation
 headline: Bitcoin Core pull request implementing BIP 54 Consensus Cleanup,

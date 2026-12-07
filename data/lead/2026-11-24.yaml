@@ -1,6 +1,8 @@
-# Lead story for 2026-W48 (2026-11-17 to 2026-11-24), drafted by npm run weekly-digest
-# from the busiest thread about a tracked BIP. Merging the pull request approves it.
-week: 2026-W48
+# Lead story written 2026-11-24, for 2026-11-17 to 2026-11-24, by the weekly digest (before the daily lead job).
+# Model-written; pending review until provenance.reviewed_by is set.
+date: 2026-11-24
+from: 2026-11-17
+to: 2026-11-24
 bip: 54
 kind: spec
 headline: A BIP 54 pull request adding a footnote on ruling out forward blocks
