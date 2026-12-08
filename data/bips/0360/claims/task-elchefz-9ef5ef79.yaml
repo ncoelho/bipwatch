@@ -1,0 +1,23 @@
+id: task-elchefz-9ef5ef79
+bip: 360
+kind: task
+status: open
+area: testing
+statement: Add a test vector for an invalid P2MR spend whose control block has
+  the last bit of c[0] set to 0.
+subject:
+  name: ElChefZ
+  type: person
+applies_to_version: 0.12.1
+source:
+  url: https://github.com/bitcoin/bips/pull/2403#issuecomment-7499006271
+  type: github
+  title: "bip360: cite source for Shor gate count, link BIP 361 instead of QBIP"
+  date: 2026-12-07
+  retrieved: 2026-12-08
+  quote: a matching invalid spend in the test vectors
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-08
+  reviewed_by: null

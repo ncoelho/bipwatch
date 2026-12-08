@@ -1,0 +1,27 @@
+id: open-question-kshot3000-39450ab0
+bip: 360
+kind: open-question
+status: open
+area: design
+part_of: pq signature bip
+statement: Decide whether the reserved 0x20 FN-DSA-512 id is treated as unknown
+  or as defined-but-disabled, and whether FN-DSA uses a padded fixed-length
+  encoding compatible with the sighash-suffix rule.
+subject:
+  name: Kshot3000
+  type: person
+applies_to_version: 0.12.1
+source:
+  url: https://github.com/bitcoin/bips/pull/2395#issuecomment-7501383487
+  type: github
+  title: "bip360: Improvement proposal - P2MR with Post-Quantum Signatures"
+  date: 2026-12-08
+  retrieved: 2026-12-08
+  quote: |-
+    Is "reserved" treated as unknown (succeeds) or as
+       defined-but-disabled?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-08
+  reviewed_by: null
