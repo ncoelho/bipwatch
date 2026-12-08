@@ -108,3 +108,27 @@ describe('chainModel', () => {
     expect(chainModel([blk(10, 'a', true)]).states).toEqual(['grey']);
   });
 });
+
+describe('consensus map', () => {
+  it('places the timeline: earlier gutter, then 2024 to 2027 over 91%', async () => {
+    const { xOf, stack } = await import('../src/lib/consensus-map.ts');
+    expect(xOf('2019-03-01')).toBe(3.5);
+    expect(xOf('2024-01-01')).toBe(7);
+    expect(xOf('2027-01-01')).toBe(98);
+    const p = (name: string) => ({ name }) as never;
+    const { faces, levels } = stack([p('a'), p('b'), p('c')], (x: { name: string }) => (x.name === 'c' ? '2026-01-01' : '2025-01-01'));
+    expect(levels).toBe(2);
+    expect(faces.map((f) => f.level)).toEqual([0, 1, 0]);
+  });
+  it('spreads dots over a sector by stance first', async () => {
+    const { place } = await import('../src/lib/consensus-map.ts');
+    const d = (id: string, kind: 'ack' | 'nack' | 'silent') => ({ id, group: 'signed' as const, kind, weight: 1, current: true, sample: false, size: 8 });
+    expect(place([d('n', 'nack'), d('s', 'silent'), d('a', 'ack')], 246, 354, [192]).map((x) => x.id)).toEqual(['a', 'n', 's']);
+  });
+  it('keeps the sentiment proportions in the ring', async () => {
+    const { sentimentTicks } = await import('../src/lib/consensus-map.ts');
+    const t = sentimentTicks({ support: 77, unsure: 17, oppose: 26 });
+    expect(t).toHaveLength(120);
+    expect(t.filter((x) => x === 'oppose')).toHaveLength(26);
+  });
+});

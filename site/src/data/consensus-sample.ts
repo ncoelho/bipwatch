@@ -29,9 +29,9 @@ export interface Activation { bip: number; method: string; bit: number; threshol
 
 export const chainPeriod = (): Fed<ChainPeriod> => sample({ period: chain.period, blocks: chain.blocks as ChainBlock[] });
 export const poolList = (): Fed<Pool[]> => sample(pools.pools as Pool[]);
-export const companyList = () => sample(companies.companies);
-export const economicNodes = () => sample(economic.entities);
-export const publicSentiment = () => sample(sentiment);
+export const companyList = () => sample(companies.companies as { id: string; name: string; kind: string; stance: string | null; date?: string; statement: string }[]);
+export const economicNodes = () => sample(economic as { entities: { id: string; name: string; kind: string; status: 'enforcing' | 'committed' | 'silent' | 'opposed'; label: string; proof: string }[]; totals: { tracked: number; enforcing: number; committed: number; silent: number; opposed: number } });
+export const publicSentiment = () => sample(sentiment as { bip: number; window_days: number; responses: number; by_source: { nostr_polls: number; forum_polls: number }; support_pct: number; unsure_pct: number; oppose_pct: number; support_by_week_pct: number[]; ring_ticks: { count: number; support: number; unsure: number; oppose: number } });
 
 /**
  * Historical activation facts, by BIP. Not sample data, but not in data/
