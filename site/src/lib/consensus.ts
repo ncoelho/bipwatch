@@ -269,3 +269,48 @@ export function silent(b: BipBundle, canonical: (name: string) => string): { nam
 export function softForks(all: BipBundle[], canonical: (name: string) => string) {
   return all.filter(isSoftFork).map((b) => ({ bundle: b, tracked: b.bip.bipwatch.tracked, result: { ...gatesOf(b), people: positions(b, canonical).length } as Ranked }));
 }
+
+// ---- the chain ------------------------------------------------------------------
+
+/** What a block needs for a BIP's rule to be readable before activation. */
+export interface ChainRule {
+  bip: number;
+  /** "coinbase rule", for the lens label. */
+  name: string;
+  valid: (b: { height: number; coinbase_locktime: number; coinbase_sequence_final: boolean }) => boolean;
+}
+
+/**
+ * Rules that can be read from blocks before any signal exists. BIP 54's
+ * coinbase rule: the coinbase nLockTime is the block height minus one and
+ * its nSequence is not final.
+ */
+export const CHAIN_RULES: Record<number, ChainRule> = {
+  54: { bip: 54, name: 'coinbase rule', valid: (b) => b.coinbase_locktime === b.height - 1 && !b.coinbase_sequence_final },
+};
+
+export interface PoolTally { id: string; blocks: number; valid: number; failing: number }
+
+/** Counts for a period of blocks under a rule (or none). */
+export function chainModel<B extends { height: number; pool: string; coinbase_locktime: number; coinbase_sequence_final: boolean }>(blocks: B[], rule?: ChainRule) {
+  const ok = (b: B) => (rule ? rule.valid(b) : false);
+  const byPool = new Map<string, PoolTally>();
+  for (const b of blocks) {
+    const t = byPool.get(b.pool) ?? { id: b.pool, blocks: 0, valid: 0, failing: 0 };
+    t.blocks++;
+    if (rule) ok(b) ? t.valid++ : t.failing++;
+    byPool.set(b.pool, t);
+  }
+  const valid = rule ? blocks.filter(ok).length : 0;
+  const pools = [...byPool.values()].sort((a, b) => b.blocks - a.blocks);
+  return {
+    mined: blocks.length,
+    valid,
+    failing: rule ? blocks.length - valid : 0,
+    /** Valid blocks out of 100, rounded. */
+    per100: blocks.length && rule ? Math.round((valid / blocks.length) * 100) : 0,
+    pools,
+    worst: rule ? [...pools].sort((a, b) => b.failing - a.failing)[0] : undefined,
+    states: blocks.map((b) => (rule ? (ok(b) ? 'ok' : 'bad') : 'grey') as 'ok' | 'bad' | 'grey'),
+  };
+}

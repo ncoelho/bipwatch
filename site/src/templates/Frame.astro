@@ -20,6 +20,8 @@ import DataChecks from '../components/frame/DataChecks.astro';
 import Discussed from '../components/frame/Discussed.astro';
 import FactRail from '../components/frame/FactRail.astro';
 import Lifecycle from '../components/frame/Lifecycle.astro';
+import ConsensusWidget from '../components/consensus/ConsensusWidget.astro';
+import { isSoftFork } from '../lib/consensus.ts';
 import SpecHistory from '../components/frame/SpecHistory.astro';
 import Implementations from '../components/Implementations.astro';
 import PositionsExplorer from '../components/explorer/PositionsExplorer.astro';
@@ -70,6 +72,7 @@ const sections = [
   </header>
 
   <Lifecycle bip={bip} />
+  {isSoftFork(bundle) && <ConsensusWidget bundle={bundle} />}
   <DataChecks checks={checks} />
   {page === 'applications' ? (
     <ApplicationsHero bundle={bundle} checks={checks} />

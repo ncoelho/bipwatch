@@ -102,5 +102,7 @@ p { margin: 0; }
 .pill.st-complete { color: var(--info-ink); background: var(--info-ground); }
 .pill.st-deployed { color: #08142B; background: var(--info); font-weight: 600; }
 .pill.st-closed { color: var(--muted); background: transparent; border: 1px dashed #5A5A63; padding: 2px 9px; }
+/* Fed by sample fixtures until a real source exists (consensus-ui SPEC 3.5). */
+.pill.sample { color: #C9C3E8; background: transparent; border: 1px dashed #6A6488; padding: 2px 9px; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

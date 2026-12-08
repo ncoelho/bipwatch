@@ -93,3 +93,18 @@ describe('positions', () => {
     expect(silent(b, canon)).toEqual([{ name: 'Bob', claims: 2 }]);
   });
 });
+
+describe('chainModel', () => {
+  const blk = (height: number, pool: string, good: boolean) => ({ height, pool, coinbase_locktime: good ? height - 1 : 0, coinbase_sequence_final: !good });
+  it('counts valid and failing blocks per pool under BIP 54', async () => {
+    const { chainModel, CHAIN_RULES } = await import('../src/lib/consensus.ts');
+    const m = chainModel([blk(10, 'a', true), blk(11, 'a', true), blk(12, 'b', false), blk(13, 'b', true)], CHAIN_RULES[54]);
+    expect([m.mined, m.valid, m.failing, m.per100]).toEqual([4, 3, 1, 75]);
+    expect(m.worst?.id).toBe('b');
+    expect(m.states).toEqual(['ok', 'ok', 'bad', 'ok']);
+  });
+  it('has nothing to check without a rule', async () => {
+    const { chainModel } = await import('../src/lib/consensus.ts');
+    expect(chainModel([blk(10, 'a', true)]).states).toEqual(['grey']);
+  });
+});
