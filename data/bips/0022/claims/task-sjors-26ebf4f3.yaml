@@ -8,7 +8,7 @@ statement: Write a getblocktemplate extension, likely separate from BIP54, that
   specifies the coinbase locktime and sequence fields BIP54 requires. The
   original PR was closed and left up for grabs.
 subject:
-  name: Sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.0.0
 source:

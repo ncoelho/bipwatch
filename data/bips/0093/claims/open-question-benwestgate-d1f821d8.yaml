@@ -6,7 +6,7 @@ area: design
 statement: "Decide whether the maximum human-readable part length for codex32
   strings should be 83 or 500 characters, so that PR #2040 can be reopened."
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

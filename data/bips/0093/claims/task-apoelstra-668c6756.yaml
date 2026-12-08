@@ -6,7 +6,7 @@ area: writing
 statement: Link the new reference implementation (with PostScript and Rust) from
   the BIP text before merging.
 subject:
-  name: apoelstra
+  name: Andrew Poelstra
   type: person
 applies_to_version: 0.0.0
 source:

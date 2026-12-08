@@ -7,7 +7,7 @@ statement: Decide how checksum selection between the 13-character and long
   checksum should account for the human-readable part's length, so that expanded
   codewords stay within the 93-symbol period of the regular checksum.
 subject:
-  name: roconnor
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

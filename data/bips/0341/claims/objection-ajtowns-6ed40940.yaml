@@ -7,7 +7,7 @@ statement: Replace the proposed testnet activation heights, which testnet had
   already mined past without signalling, with workable testnet3 deployment
   parameters.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 0.0.0
 source:

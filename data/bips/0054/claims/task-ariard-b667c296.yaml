@@ -6,7 +6,7 @@ area: testing
 statement: Test the BIP 54 implementation for unintended interactions between
   the new consensus code and other components such as p2p.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 0.0.0
 source:

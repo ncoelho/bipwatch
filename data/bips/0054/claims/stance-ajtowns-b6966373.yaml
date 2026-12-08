@@ -9,7 +9,7 @@ statement: ajtowns favors making coinbase transactions unique by requiring their
   manual scripts would find bumping nLockTime much easier than adding a coinbase
   witness and its commitment.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 0.0.0
 source:

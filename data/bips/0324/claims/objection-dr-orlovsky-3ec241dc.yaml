@@ -7,7 +7,7 @@ statement: Decide whether the v2 transport should authenticate peers on
   automatic connections, for example by requiring a remote public key alongside
   each advertised address as Lightning does.
 subject:
-  name: dr-orlovsky
+  name: Maxim Orlovsky
   type: person
 applies_to_version: 0.0.0
 source:

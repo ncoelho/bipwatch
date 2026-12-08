@@ -7,7 +7,7 @@ statement: Present all known SPV verifier workarounds for the 64-byte
   transaction Merkle weakness in the rationale, neutrally, instead of only the
   proposal's preferred framing.
 subject:
-  name: evoskuil
+  name: Eric Voskuil
   type: person
 applies_to_version: 0.0.0
 source:

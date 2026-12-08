@@ -8,7 +8,7 @@ statement: Expose the coinbase transaction's locktime and whether its nSequence
   is final in verbosity-1 getblock output, so miners' BIP54 coinbase readiness
   can be scanned efficiently.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 0.0.0
 source:

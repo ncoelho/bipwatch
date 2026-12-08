@@ -8,7 +8,7 @@ statement: Add guidance on what miners must and should change (respecting
   that enforces the new limits through standardness) to avoid producing invalid
   blocks.
 subject:
-  name: Sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.0.0
 source:

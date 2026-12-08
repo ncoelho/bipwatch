@@ -7,7 +7,7 @@ statement: Add cautionary text to BIP 93 warning that codex32 shares must not be
   constructed from bytes (non-random padding can leak secret information), and
   that APIs should not offer this.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

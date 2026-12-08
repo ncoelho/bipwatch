@@ -7,7 +7,7 @@ statement: Decide whether to split the Consensus Cleanup into one BIP per fix,
   so that each mitigation can carry its own policy rules, rationale and notes on
   downstream impact.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 0.0.0
 source:

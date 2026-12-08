@@ -6,7 +6,7 @@ area: writing
 statement: Add an algorithmic (pseudocode) description that makes clear exactly
   how the Merkle tree is built and verified.
 subject:
-  name: jonasnick
+  name: Jonas Nick
   type: person
 applies_to_version: 0.6.1
 source:

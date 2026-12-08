@@ -7,7 +7,7 @@ statement: Define clearly the distinction between a codex32 application, a
   profile, and a human-readable part (HRP), e.g. where one application such as
   BIP32 key serialization could span many HRPs or several profiles.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

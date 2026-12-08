@@ -9,7 +9,7 @@ statement: Revert the change that derives codex32 strings by converting bytes,
   from BIP93's and the codex32 book's uniform random payload generation, so it
   reveals that the strings are BIP85 children.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

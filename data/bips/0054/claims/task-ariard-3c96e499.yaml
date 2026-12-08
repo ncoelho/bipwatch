@@ -7,7 +7,7 @@ statement: Make sure the timestamp test vectors cover both sides of the boundary
   of the rule that the first block of a difficulty period may be at most 7200
   seconds earlier than the previous block.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 0.0.0
 source:

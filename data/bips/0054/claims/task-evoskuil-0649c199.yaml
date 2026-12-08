@@ -7,7 +7,7 @@ statement: Clarify in the 64-byte transaction rationale which alternative
   mitigations are meant by 'better ways to mitigate this issue', and explain
   their relation to SPV verifiers and caching nodes.
 subject:
-  name: evoskuil
+  name: Eric Voskuil
   type: person
 applies_to_version: 0.0.0
 source:

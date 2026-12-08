@@ -8,7 +8,7 @@ statement: Add a test that exercises the sigops counting with a P2SH
   redeemScript containing deeply nested control flow (e.g. 10-deep OP_IF/OP_ELSE
   around OP_CHECKSIG), since fuzzing may never generate such structured scripts.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 1.0.0
 source:

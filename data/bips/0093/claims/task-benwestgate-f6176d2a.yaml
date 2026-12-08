@@ -7,7 +7,7 @@ statement: "Decide how a codex32 format generalized to any HRP should protect
   the HRP: guarantee BIP-0173-style detection of up to 8 errors without
   correcting the HRP, and recover a damaged prefix by trying suspected HRPs."
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

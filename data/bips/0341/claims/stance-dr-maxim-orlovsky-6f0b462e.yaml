@@ -8,7 +8,7 @@ statement: Maxim Orlovsky proposes amending BIP-341 to define signature
   standard should cover this with an "always succeed" rule for future leaf
   versions, since otherwise introducing them would require a hard fork.
 subject:
-  name: Dr. Maxim Orlovsky
+  name: Maxim Orlovsky
   type: person
 applies_to_version: 0.0.0
 source:

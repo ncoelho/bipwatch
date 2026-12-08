@@ -8,7 +8,7 @@ statement: Define per-input ECDH share and DLEQ proof PSBT fields and a
   per-output silent payment info field, so PSBTv2 can carry silent payment
   outputs without a new PSBT version.
 subject:
-  name: achow101
+  name: Andrew Chow
   type: person
 applies_to_version: 1.0.0
 source:

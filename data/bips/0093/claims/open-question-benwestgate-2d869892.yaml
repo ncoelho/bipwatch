@@ -6,7 +6,7 @@ area: design
 statement: Decide whether the switch between the regular and long checksums is
   defined by the codex32 format itself or left to each application.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

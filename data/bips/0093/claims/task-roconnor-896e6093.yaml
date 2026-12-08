@@ -7,7 +7,7 @@ statement: Rephrase the codex32 specification to say the human-readable part is
   application-specific, with "ms" (or "MS") being the value for the master-seed
   application this document defines.
 subject:
-  name: roconnor
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

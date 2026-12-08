@@ -8,7 +8,7 @@ statement: Add a faster way in Bitcoin Core to query coinbase nLockTime values,
   such as a dedicated RPC or a runtime cache of the last ~4032 blocks' coinbase
   nLockTimes.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 0.0.0
 source:

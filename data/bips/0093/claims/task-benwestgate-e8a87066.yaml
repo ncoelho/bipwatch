@@ -6,7 +6,7 @@ area: writing
 part_of: xpub/xprv codex32 bip
 statement: Write a separate BIP specifying codex32 encoding for xpub/xprv extended keys.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

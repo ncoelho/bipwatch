@@ -7,7 +7,7 @@ statement: Sjors gives concept ACK to BIP 54's timewarp and Murch-Zawy fixes and
   the 64-byte transaction ban, while saying he still needs to study the
   worst-case validation fix and the nLockTime change.
 subject:
-  name: Sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.0.0
 source:

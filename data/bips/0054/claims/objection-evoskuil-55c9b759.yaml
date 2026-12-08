@@ -7,7 +7,7 @@ statement: Justify or reconsider invalidating 64-byte transactions, given the
   objection that valid blocks do not have malleable hashes and that the rule
   adds unnecessary validation checks.
 subject:
-  name: evoskuil
+  name: Eric Voskuil
   type: person
 applies_to_version: 0.0.0
 source:

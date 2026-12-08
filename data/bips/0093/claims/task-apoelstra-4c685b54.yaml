@@ -6,7 +6,7 @@ area: writing
 statement: Revise BIP 93 terminology so that the unshared secret is no longer
   called a "secret share".
 subject:
-  name: apoelstra
+  name: Andrew Poelstra
   type: person
 applies_to_version: 0.0.0
 source:

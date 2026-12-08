@@ -9,7 +9,7 @@ statement: Address the concern that bech32m checksums degrade beyond 89
   private keys only guarantee detection of about 3 errors; consider a stronger
   checksum.
 subject:
-  name: achow101
+  name: Andrew Chow
   type: person
 applies_to_version: 1.0.2
 source:

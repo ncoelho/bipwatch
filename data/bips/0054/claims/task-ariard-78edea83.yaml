@@ -8,7 +8,7 @@ statement: Add a test vector for a Taproot transaction with an annex near the
   stripped, to check the size rule has no unintended interaction with annex
   handling.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 0.0.0
 source:

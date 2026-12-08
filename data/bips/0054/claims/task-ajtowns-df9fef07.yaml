@@ -8,7 +8,7 @@ statement: Investigate why ContextualCheckBlock can be reached with a null
   pindexPrev during ImportBlocks (seen in the kernel test), and make sure the
   BIP 54 checks handle that case safely.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 1.0.0
 source:

@@ -8,7 +8,7 @@ statement: Decide whether sp() descriptors should support both the single
   encoded-key form and the two-key form, given the objection that supporting
   both would confuse implementers.
 subject:
-  name: achow101
+  name: Andrew Chow
   type: person
 applies_to_version: 1.0.2
 source:

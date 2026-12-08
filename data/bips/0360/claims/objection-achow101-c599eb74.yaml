@@ -7,7 +7,7 @@ statement: Remove or correct the misleading list of items said to be affected by
   long exposure quantum attacks (addresses, xpubs, descriptors), since these do
   not appear on chain and descriptors are not necessarily affected.
 subject:
-  name: achow101
+  name: Andrew Chow
   type: person
 applies_to_version: 0.8.0
 source:

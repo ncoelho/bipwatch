@@ -7,7 +7,7 @@ statement: Clarify in the script validation rules that script execution with
   future (non-0xC0) leaf versions must succeed, so new leaf versions can be
   added as soft forks.
 subject:
-  name: dr-orlovsky
+  name: Maxim Orlovsky
   type: person
 applies_to_version: 0.0.0
 source:

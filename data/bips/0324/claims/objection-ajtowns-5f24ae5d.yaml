@@ -7,7 +7,7 @@ statement: Reserve one-byte message type IDs only for messages that benefit from
   compression, rather than for messages such as VERSION, VERACK, SENDHEADERS,
   WTXIDRELAY, SENDADDRV2 and GETADDR that are sent at most once per connection.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 0.0.0
 source:

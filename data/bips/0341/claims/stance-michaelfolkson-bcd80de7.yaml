@@ -11,7 +11,7 @@ statement: Michael Folkson approved the change adding Taproot's activation
   forks, because it makes BIP authors the authority on their own fork's
   activation height.
 subject:
-  name: michaelfolkson
+  name: Michael Folkson
   type: person
 applies_to_version: 0.0.0
 source:

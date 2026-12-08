@@ -7,7 +7,7 @@ statement: Describe the current workaround that invalidating 64-byte
   transactions replaces, such as verifying inclusion of the coinbase transaction
   to learn the tree depth.
 subject:
-  name: evoskuil
+  name: Eric Voskuil
   type: person
 applies_to_version: 0.0.0
 source:

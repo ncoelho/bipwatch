@@ -8,7 +8,7 @@ statement: "Decide the derivation path layout for the BIP85 codex32 application:
   whether to keep a full BIP85 child index, and how to pack the hrp, threshold,
   share index and identifier into the path."
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

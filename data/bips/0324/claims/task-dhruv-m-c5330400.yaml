@@ -6,7 +6,7 @@ area: review
 statement: Review the refreshed BIP324 specification text (BIP PR 1378) and its
   related Bitcoin Core implementation.
 subject:
-  name: Dhruv M
+  name: Dhruv Mehta
   type: person
 applies_to_version: 0.0.0
 source:

@@ -8,7 +8,7 @@ statement: rxgrant argues that BIP 322 signatures have meaning in human-mediated
   double-spend protection. Their view is that the BIP should go ahead and warn
   about these limitations.
 subject:
-  name: rxgrant
+  name: Ryan Grant
   type: person
 applies_to_version: 0.0.1
 source:

@@ -7,7 +7,7 @@ statement: roconnor-blockstream urges moving away from BIP-39, which is
   discouraged for implementation, toward alternatives such as Codex32. He asks
   for a BIP number to be assigned to it so people can be directed to it.
 subject:
-  name: roconnor-blockstream
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

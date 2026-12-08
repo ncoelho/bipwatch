@@ -7,7 +7,7 @@ statement: Get the Bitcoin Core Speedy Trial activation implementation (PR
   21392) merged and backported before committing to specific activation
   parameters.
 subject:
-  name: Sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.0.0
 source:

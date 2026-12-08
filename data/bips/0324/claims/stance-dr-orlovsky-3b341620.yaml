@@ -8,7 +8,7 @@ statement: dr-orlovsky objects to BIP 324's unauthenticated exchange-exchange
   anonymity because the connecting peer already knows its target. He argues that
   an exchange-known scheme like Noise_XK would be more adequate.
 subject:
-  name: dr-orlovsky
+  name: Maxim Orlovsky
   type: person
 applies_to_version: 0.0.0
 source:

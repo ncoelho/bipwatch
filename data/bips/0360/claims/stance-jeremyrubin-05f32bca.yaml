@@ -12,7 +12,7 @@ statement: "Jeremy Rubin opposes the earlier edit (#2198) that made depth-zero
   taproot could accidentally turn a single script into an anyone-can-spend
   output."
 subject:
-  name: JeremyRubin
+  name: Jeremy Rubin
   type: person
 applies_to_version: 0.12.1
 source:

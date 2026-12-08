@@ -7,7 +7,7 @@ statement: Decide whether to delay activation by one or more years in case
   miners need to change custom coinbase-processing software beyond upgrading
   their node.
 subject:
-  name: sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.0.0
 source:

@@ -7,7 +7,7 @@ statement: Mention in BIP 93 that codex32 human-readable prefixes should be
   registered (as in the BIP 173 registry) to avoid arbitrary HRP reuse if the
   format is generalized to any HRP.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

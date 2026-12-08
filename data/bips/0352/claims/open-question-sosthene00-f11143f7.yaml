@@ -7,7 +7,7 @@ statement: Decide whether a sender paying several labeled addresses of the same
   receiver in one transaction may reuse the same shared-secret tweak instead of
   incrementing k.
 subject:
-  name: Sosthene00
+  name: Sosthene
   type: person
 applies_to_version: 0.0.0
 source:

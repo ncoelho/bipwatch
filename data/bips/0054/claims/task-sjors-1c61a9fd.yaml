@@ -8,7 +8,7 @@ statement: Decide whether BIP 54 should specify new getblocktemplate (BIP 22)
   fields `lock_time` and `sequence` that give miners the required coinbase
   values, and review the Bitcoin Core implementation of them.
 subject:
-  name: Sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.0.0
 source:

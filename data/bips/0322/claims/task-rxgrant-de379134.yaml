@@ -7,7 +7,7 @@ statement: Add a warning to BIP 322 about the limits of signatures for
   higher-layer uses, notably that a signature gives no double-spend protection
   for the claim it backs.
 subject:
-  name: rxgrant
+  name: Ryan Grant
   type: person
 applies_to_version: 0.0.1
 source:

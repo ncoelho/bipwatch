@@ -8,7 +8,7 @@ statement: Sjors proposes raising the timewarp grace period in the Consensus
   reason testnet4 originally used. He adds that anything under one day is
   probably good enough.
 subject:
-  name: sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.0.0
 source:

@@ -7,7 +7,7 @@ statement: Restrict the valid codex32 master seed sizes to a small set (such as
   the BIP-39 entropy sizes 128–256 bits plus 512 bits for long strings) to
   remove the problematic length exceptions.
 subject:
-  name: roconnor
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

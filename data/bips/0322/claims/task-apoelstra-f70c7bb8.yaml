@@ -7,7 +7,7 @@ part_of: bitcoin core support
 statement: Write a Bitcoin Core patch adding sign and verify RPCs for BIP 322
   messages as part of the reference implementation.
 subject:
-  name: apoelstra
+  name: Andrew Poelstra
   type: person
 applies_to_version: 0.0.1
 source:

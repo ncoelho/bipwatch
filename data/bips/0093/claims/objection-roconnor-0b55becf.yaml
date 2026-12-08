@@ -7,7 +7,7 @@ statement: Limit codex32 string length, counting the human-readable part in the
   checksum's 93-symbol period, so that errors in the human-readable part cannot
   alias to checksum errors.
 subject:
-  name: roconnor
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

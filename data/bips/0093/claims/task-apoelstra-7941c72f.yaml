@@ -7,7 +7,7 @@ statement: Add cautionary text to BIP 93 warning implementers not to convert raw
   bytes into codex32 shares and not to provide APIs that construct shares from
   bytes or decode bytes from shares.
 subject:
-  name: apoelstra
+  name: Andrew Poelstra
   type: person
 applies_to_version: 0.0.0
 source:

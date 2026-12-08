@@ -11,7 +11,7 @@ statement: achow101 rejects the premise of a proposed change requiring the full
   signatures only need the amounts and scripts of the UTXOs being spent, not the
   full previous transactions.
 subject:
-  name: achow101
+  name: Andrew Chow
   type: person
 applies_to_version: 0.0.0
 source:

@@ -7,7 +7,7 @@ statement: Enforce the coinbase uniqueness rule within a few years of activation
   instead of deferring its effect until block 1,983,702, so that implementers
   actually adopt it.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 0.0.0
 source:

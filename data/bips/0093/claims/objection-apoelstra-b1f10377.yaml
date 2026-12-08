@@ -7,7 +7,7 @@ statement: When generalizing codex32 to arbitrary human-readable parts, keep the
   BIP 173 HRP length limit of 83 rather than raising it (e.g. to 500), to avoid
   complicating APIs and requiring heap allocation in libraries like rust-bech32.
 subject:
-  name: apoelstra
+  name: Andrew Poelstra
   type: person
 applies_to_version: 0.0.0
 source:

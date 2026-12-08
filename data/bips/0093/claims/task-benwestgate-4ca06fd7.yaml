@@ -7,7 +7,7 @@ part_of: bip39 words in codex32 standard
 statement: Write up Andrew Poelstra's informal scheme for storing BIP39 words in
   codex32 as a formal standard, for example in the SLIPs repository.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

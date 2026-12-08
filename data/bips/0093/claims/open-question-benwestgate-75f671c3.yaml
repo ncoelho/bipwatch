@@ -6,7 +6,7 @@ area: design
 statement: Decide whether the maximum codex32 string length of 96 applies only
   to the "ms" HRP, with a lower maximum of 94 for all other prefixes.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

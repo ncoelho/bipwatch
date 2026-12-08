@@ -7,7 +7,7 @@ statement: Include the DNSSEC proof test vectors in the bips repository, inline
   or in auxiliary files, instead of linking to proofs hosted on a third-party
   website.
 subject:
-  name: achow101
+  name: Andrew Chow
   type: person
 applies_to_version: 0.0.0
 source:

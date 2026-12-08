@@ -9,7 +9,7 @@ statement: Mitigate dust-spamming deanonymization in the light-client protocol,
   clients download the matching blocks of simplified UTXOs, for example by
   having clients fetch data like BIP158 clients over ephemeral Tor identities.
 subject:
-  name: harding
+  name: David A. Harding
   type: person
 applies_to_version: 1.0.0
 source:

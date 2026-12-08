@@ -8,7 +8,7 @@ statement: Make the seed derived by the BIP85 codex32 application independent of
   the threshold, e.g. by removing k from the derivation path and taking the seed
   from the first bytes of the DRNG.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

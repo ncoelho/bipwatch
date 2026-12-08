@@ -9,7 +9,7 @@ statement: Decide whether a generalized codex32 should require every registered
   through a valid-HRP lookup table and the checksum variant can be chosen by
   string length alone.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

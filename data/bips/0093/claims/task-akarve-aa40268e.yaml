@@ -8,7 +8,7 @@ statement: Reword the BIP 85 codex32 application's randomness description to
   remove the circular definition, stating that the BIP85-DRNG-SHAKE256 is seeded
   with the full 64 bytes of BIP 85 entropy derived at the application path.
 subject:
-  name: akarve
+  name: Aneesh Karve
   type: person
 applies_to_version: 0.0.0
 source:

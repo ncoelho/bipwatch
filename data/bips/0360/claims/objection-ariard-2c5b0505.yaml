@@ -7,7 +7,7 @@ statement: Reconsider the long-exposure versus short-exposure definitions, which
   treat the mempool as a black box, possibly grounding them in block time and
   mining difficulty instead.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 0.6.1
 source:

@@ -7,7 +7,7 @@ statement: Clarify in BIP 324 that 1-byte short message type IDs are aliases for
   their 13-byte equivalents, so nodes behave the same whichever encoding is
   received.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 1.0.0
 source:

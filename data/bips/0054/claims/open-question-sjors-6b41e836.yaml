@@ -6,7 +6,7 @@ area: design
 statement: Decide whether OP_CHECKSIGVERIFY and OP_CHECKMULTISIGVERIFY count
   toward the new signature-operation limit.
 subject:
-  name: Sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.0.0
 source:

@@ -8,7 +8,7 @@ statement: Fix the BIP54 fuzz test's handling of coinbase-like transactions,
   either by dropping the coinbase assertion in CheckSigopsBIP54 or by returning
   early for coinbases before calling CheckTxInputs.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 0.0.0
 source:

@@ -7,7 +7,7 @@ statement: Clarify the FSChaCha20Poly1305 and FSChaCha20 sections of BIP 324
   beyond pseudocode, adding precise typing and stricter cryptographic vocabulary
   to help re-implementers.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 0.0.0
 source:

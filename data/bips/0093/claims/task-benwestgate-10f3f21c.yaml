@@ -7,7 +7,7 @@ part_of: bip 85 codex32 application
 statement: Write a reference implementation of the BIP85 codex32 application
   (application 93').
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

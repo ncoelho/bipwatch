@@ -8,7 +8,7 @@ statement: Decide whether to drop the default identifier for secrets in the
   BIP85 codex32 application and require an identifier for all strings, showing
   how the derivations would differ.
 subject:
-  name: akarve
+  name: Aneesh Karve
   type: person
 applies_to_version: 0.0.0
 source:

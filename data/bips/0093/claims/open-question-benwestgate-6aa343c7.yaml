@@ -6,7 +6,7 @@ area: design
 statement: Decide whether codex32 encoders must always emit lowercase strings or
   whether all-uppercase output is also allowed.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

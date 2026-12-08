@@ -8,7 +8,7 @@ statement: Review the Bitcoin Core BIP 54 implementation for bad interactions
   with the disconnectpool during reorgs caused by the new coinbase rules or the
   sigops limit on spends of old inputs.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 1.0.0
 source:

@@ -8,7 +8,7 @@ statement: Add tests in the Bitcoin Core BIP 54 implementation covering
   disconnect pool, mempool reorg handling (including a reorg across the
   activation block), and the script execution and signature caches.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 1.0.0
 source:

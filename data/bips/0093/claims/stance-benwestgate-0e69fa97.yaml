@@ -11,7 +11,7 @@ statement: Ben Westgate welcomes the proposed amendment to BIP 93 restricting
   drops the "ms" exceptions. He notes the trade-off that insert/delete error
   correction would then only work for 16, 24, 32 and 64 byte seeds.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

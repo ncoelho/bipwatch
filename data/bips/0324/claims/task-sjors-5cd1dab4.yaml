@@ -7,7 +7,7 @@ statement: Decide whether the spec should document an assumption that any future
   AAD use is fixed before a packet is received and checked in the first packet,
   even when that packet is a decoy.
 subject:
-  name: Sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.0.0
 source:

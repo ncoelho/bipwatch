@@ -8,7 +8,7 @@ statement: "Resolve the flaw in the proposed HRP-generalization scheme:
   correction fix high-bit errors, because at maximum length those errors wrap
   around and appear as checksum errors."
 subject:
-  name: roconnor
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

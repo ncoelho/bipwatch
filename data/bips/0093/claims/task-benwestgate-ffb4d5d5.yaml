@@ -8,7 +8,7 @@ statement: Switch the BIP 85 codex32 application to the original design where
   the 's' secret derivation does not incorporate the identifier, while shares
   still do, so fingerprint-based default identifiers can be computed.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

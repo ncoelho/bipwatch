@@ -6,7 +6,7 @@ area: design
 statement: Decide whether 144-bit master seeds should be a supported codex32
   size, given that combining shares may reduce dice bias.
 subject:
-  name: roconnor
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

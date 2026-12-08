@@ -6,7 +6,7 @@ area: engineering
 statement: Decide whether the reference ms32_encode function should return None
   when the constructed codex32 string does not have a valid length.
 subject:
-  name: roconnor
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

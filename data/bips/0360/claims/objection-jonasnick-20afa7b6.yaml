@@ -7,7 +7,7 @@ statement: Make the commitment a proper Merkle tree, so that proving inclusion
   of one leaf only needs its sibling hashes rather than revealing every other
   leaf.
 subject:
-  name: jonasnick
+  name: Jonas Nick
   type: person
 applies_to_version: 0.6.1
 source:

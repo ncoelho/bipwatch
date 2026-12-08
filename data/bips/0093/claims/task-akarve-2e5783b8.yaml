@@ -9,7 +9,7 @@ statement: "Add an upfront explanation to the BIP 85 codex32 application that
   or one initial share for thresholds 2–9, with the lowercase form defined as
   the canonical initial codex32 string."
 subject:
-  name: akarve
+  name: Aneesh Karve
   type: person
 applies_to_version: 0.0.0
 source:

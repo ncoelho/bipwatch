@@ -6,7 +6,7 @@ area: writing
 statement: Decide whether "codex32" names only the BIP 93 master-seed format or
   a more general format, and use "secret" versus "seed" consistently to match.
 subject:
-  name: roconnor-blockstream
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

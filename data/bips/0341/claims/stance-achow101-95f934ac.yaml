@@ -9,7 +9,7 @@ change:
 statement: achow101 approved the pull request adding Speedy Trial activation
   parameters to the Taproot BIP 341 text.
 subject:
-  name: achow101
+  name: Andrew Chow
   type: person
 applies_to_version: 0.0.0
 source:

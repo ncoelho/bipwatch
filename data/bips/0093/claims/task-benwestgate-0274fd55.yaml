@@ -8,7 +8,7 @@ statement: "Specify byte extraction for the BIP85 codex32 application: draw
   byte_length bytes and pad to a multiple of 5 bits with a CRC, using the (1 <<
   crc_len) | 3 polynomial."
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

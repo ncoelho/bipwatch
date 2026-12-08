@@ -7,7 +7,7 @@ statement: Decide whether P2MR should use its own tagged hashes (e.g.
   "QuantumLeaf"/"QuantumBranch") instead of TapLeaf/TapBranch, so that spends
   cannot be accidentally reused or replayed between P2TR and P2MR.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 0.9.0
 source:

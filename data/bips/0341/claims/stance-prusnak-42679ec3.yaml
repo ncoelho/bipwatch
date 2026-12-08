@@ -9,7 +9,7 @@ change:
 statement: prusnak approved the change to BIP 341 that makes the signature
   message commit to the scriptPubKeys of all spent outputs.
 subject:
-  name: prusnak
+  name: Pavol Rusnak
   type: person
 applies_to_version: 0.0.0
 source:

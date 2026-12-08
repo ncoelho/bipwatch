@@ -8,7 +8,7 @@ statement: Check whether the BIP152 compact block reception code validates the
   prefilled coinbase against the new rule before committing resources after
   CMPCTBLOCK.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 1.0.0
 source:

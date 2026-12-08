@@ -11,7 +11,7 @@ statement: Russell O'Connor suggests amending BIP 93 to allow only seed lengths
   argues that if such a restriction is made, it is better to make it from the
   start.
 subject:
-  name: roconnor
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

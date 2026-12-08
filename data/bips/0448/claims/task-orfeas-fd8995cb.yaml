@@ -6,7 +6,7 @@ area: writing
 statement: Add a rationale comparison of BIP 448 against BIP 118
   (SIGHASH_ANYPREVOUT), explaining which applications each enables.
 subject:
-  name: orfeas
+  name: Orfeas Litos
   type: person
 applies_to_version: 0.0.0
 source:

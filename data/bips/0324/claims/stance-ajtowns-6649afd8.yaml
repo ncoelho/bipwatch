@@ -10,7 +10,7 @@ statement: ajtowns gives a concept ACK to the breaking change removing the
   garbage authentication packet from BIP 324, saying fewer states is a win and a
   simpler protocol could more easily be reused for other applications.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 0.0.0
 source:

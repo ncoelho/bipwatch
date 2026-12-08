@@ -7,7 +7,7 @@ statement: Use regular logarithmic-size Merkle inclusion proofs instead of
   revealing all leaves, and support trees whose number of leaves is not a power
   of two.
 subject:
-  name: jonasnick
+  name: Jonas Nick
   type: person
 applies_to_version: 0.6.1
 source:

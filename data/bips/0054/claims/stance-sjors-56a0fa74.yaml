@@ -8,7 +8,7 @@ statement: Sjors supports pursuing the consensus cleanup soft fork while keeping
   using slow-validating blocks could push pool operators into unhealthy
   off-chain coordination.
 subject:
-  name: sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.0.0
 source:

@@ -8,7 +8,7 @@ statement: Specify that constructors may only add silent payment outputs when no
   inputs spend segwit v2+ outputs, and that signers must reject PSBTs with
   silent payment outputs and segwit v2+ inputs.
 subject:
-  name: achow101
+  name: Andrew Chow
   type: person
 applies_to_version: 1.0.0
 source:

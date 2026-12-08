@@ -8,7 +8,7 @@ statement: Decide how the one-byte message type ID mapping can be updated later,
   for example through versioned mapping tables that peers negotiate before
   VERACK.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 0.0.0
 source:

@@ -6,7 +6,7 @@ area: writing
 statement: Word the 1-byte/13-byte message type equivalence requirement so that
   a future negotiation that drops or reassigns a short ID would not violate it.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 1.0.0
 source:

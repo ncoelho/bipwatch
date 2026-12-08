@@ -8,7 +8,7 @@ statement: Decide how the PSBT silent payments spec handles ANYONECANPAY
   signatures, for example by restricting when silent payment outputs can be
   added or which sighash types signers may use.
 subject:
-  name: achow101
+  name: Andrew Chow
   type: person
 applies_to_version: 1.0.0
 source:

@@ -45,8 +45,69 @@ people:
   - name: Tim Ruffing
     aliases: [real-or-random]
   - name: Dhruv Mehta
-    aliases: [dhruv]
+    aliases: [dhruv, Dhruv M]
   - name: Jonas Schnelli
     aliases: [jonasschnelli]
   - name: Luke Dashjr
     aliases: [luke-jr]
+  # Duplicate handles across the tracked BIPs (added 2026-12-08, consensus
+  # plan step 1). Only where the login or address clearly belongs to the
+  # person; first names alone ("jeremy", "hunter", "josh") are left apart.
+  - name: Sjors Provoost
+    aliases: [Sjors]
+  - name: Eric Voskuil
+    aliases: [evoskuil]
+  - name: Anthony Towns
+    aliases: [ajtowns]
+  - name: Antoine Riard
+    aliases: [ariard]
+  - name: Jeremy Rubin
+    aliases: [JeremyRubin]
+  - name: Chris Stewart
+    aliases: [Chris_Stewart_5, Christewart]
+  - name: Andrew Chow
+    aliases: [achow101]
+  - name: Andrew Poelstra
+    aliases: [apoelstra]
+  - name: Gregory Maxwell
+    aliases: [gmaxwell]
+  - name: Jameson Lopp
+    aliases: [jlopp]
+  - name: Jonas Nick
+    aliases: [jonasnick]
+  - name: Michael Folkson
+    aliases: [michaelfolkson]
+  - name: David A. Harding
+    aliases: [harding]
+  - name: Pavol Rusnak
+    aliases: [prusnak]
+  - name: Russell O'Connor
+    aliases: [roconnor, roconnor-blockstream]
+  - name: Ben Westgate
+    aliases: [BenWestgate]
+  - name: Melvin Carvalho
+    aliases: [melvincarvalho]
+  - name: Giacomo Caironi
+    aliases: [giacomocaironi]
+  - name: BtcDrak
+    aliases: [Btc Drak]
+  - name: Aneesh Karve
+    aliases: [akarve]
+  - name: Maxim Orlovsky
+    aliases: [dr-orlovsky, Dr. Maxim Orlovsky]
+  - name: Ryan Grant
+    aliases: [rxgrant]
+  - name: Jean Pablo
+    aliases: [jeanpablojp]
+  - name: Christopher Allen
+    aliases: [ChristopherA]
+  - name: Wladimir J. van der Laan
+    aliases: [Wladimir, laanwj]
+  - name: Zenul Abidin
+    aliases: [ZenulAbidin, Zenul_Abidin]
+  - name: Prof EduStream
+    aliases: [ProfEduStream]
+  - name: Orfeas Litos
+    aliases: [OrfeasLitos, orfeas]
+  - name: Sosthene
+    aliases: [Sosthene00]

@@ -7,7 +7,7 @@ statement: Decide how Taproot should be activated on testnet3, for example
   whether it should simply be always active rather than using Speedy Trial
   parameters.
 subject:
-  name: achow101
+  name: Andrew Chow
   type: person
 applies_to_version: 0.0.0
 source:

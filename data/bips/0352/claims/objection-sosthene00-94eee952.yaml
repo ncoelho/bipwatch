@@ -7,7 +7,7 @@ statement: Weigh whether adding P2PK to the inputs eligible for shared secret
   derivation is worth the extra scriptPubKey lookups it would force on indexers
   serving tweak data to light clients.
 subject:
-  name: Sosthene00
+  name: Sosthene
   type: person
 applies_to_version: 0.0.0
 source:

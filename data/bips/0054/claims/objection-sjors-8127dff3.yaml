@@ -6,7 +6,7 @@ area: design
 statement: Raise the timewarp fix grace period from 600 seconds to 7200 seconds,
   so that miners rolling nTime aggressively do not produce invalid blocks.
 subject:
-  name: sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.0.0
 source:

@@ -7,7 +7,7 @@ statement: Add a short footnote to BIP 54 noting that its timewarp fix rules out
   the "forward blocks" scaling proposal, linking to the original paper and to
   the discussion of it.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 1.0.0
 source:

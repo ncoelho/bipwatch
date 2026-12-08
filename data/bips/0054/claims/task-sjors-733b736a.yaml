@@ -8,7 +8,7 @@ statement: Check whether and how the Stratum v2 template code handles BIP 54
   rule signaling, so the version field signals support only when the mining
   client supports it.
 subject:
-  name: Sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.0.0
 source:

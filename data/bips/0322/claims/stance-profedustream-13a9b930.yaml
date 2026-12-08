@@ -7,7 +7,7 @@ statement: ProfEduStream argues BIP 322 is needed because their Bitcoin
   association cannot sign a proof-of-ownership message with its multi-sig
   wallet, which apps like Swiss Bitcoin Pay and Peach require.
 subject:
-  name: ProfEduStream
+  name: Prof EduStream
   type: person
 applies_to_version: 0.0.1
 source:

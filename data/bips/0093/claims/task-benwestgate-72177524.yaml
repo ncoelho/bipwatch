@@ -8,7 +8,7 @@ statement: Write a separate specification for HRP error correction, including
   the rule that a correction should assume the registered HRP with the fewest
   edits.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

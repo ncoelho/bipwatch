@@ -8,7 +8,7 @@ statement: Decide which character set codex32 human-readable parts may use when
   prefix "BIP32_24W" mixes letters and digits and would break the proposed
   restriction.
 subject:
-  name: roconnor
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

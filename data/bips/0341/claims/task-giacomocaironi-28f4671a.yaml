@@ -7,7 +7,7 @@ statement: Clarify in the sha_scriptpubkeys definition that each scriptPubKey is
   serialized with its compact_size length prefix, rather than changing the
   hashing rule.
 subject:
-  name: giacomocaironi
+  name: Giacomo Caironi
   type: person
 applies_to_version: 0.0.0
 source:

@@ -8,7 +8,7 @@ statement: Ensure block templates never include transactions violating the BIP
   54 sigops limit, particularly for blocks at the activation boundary, for
   example via a sanitization check in getblocktemplate.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 1.0.0
 source:

@@ -8,7 +8,7 @@ statement: harding argues that the consensus cleanup's change to restore the
   transaction issue) is a genuine fix worth carefully weighing. He says
   documentation alone does not adequately protect downstream developers.
 subject:
-  name: harding
+  name: David A. Harding
   type: person
 applies_to_version: 0.0.0
 source:

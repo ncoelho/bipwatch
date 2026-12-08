@@ -6,7 +6,7 @@ area: testing
 statement: Add shared consensus spend-path test vectors for P2MR, since the
   official vectors only cover output construction.
 subject:
-  name: jeanpablojp
+  name: Jean Pablo
   type: person
 applies_to_version: 0.12.1
 source:

@@ -8,7 +8,7 @@ statement: Choose the fixed share indices the BIP85 codex32 application outputs
   for each threshold (e.g. A, C, D... or S, A, C...) so that different index
   combinations at the same BIP85 index do not recover different seeds.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

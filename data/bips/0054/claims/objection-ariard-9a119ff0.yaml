@@ -7,7 +7,7 @@ statement: Decide whether the four consensus fixes (timewarp, worst-case block
   validation, 64-byte transactions, duplicate transactions) should be split into
   separate BIPs instead of one bundled document.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 0.0.0
 source:

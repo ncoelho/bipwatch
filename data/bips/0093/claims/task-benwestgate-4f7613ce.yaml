@@ -8,7 +8,7 @@ statement: Revert the share byte-plus-padding encoding language so shares draw
   ceil(bit_length/5) uniform bech32 payload characters from the BIP85 DRNG, as
   BIP 93 requires.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

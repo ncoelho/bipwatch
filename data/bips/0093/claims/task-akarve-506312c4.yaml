@@ -8,7 +8,7 @@ statement: Decide, and clarify in the BIP85 spec, whether applications such as
   the codex32 application that sometimes need BIP85-DRNG must use it for every
   output or only when more than 512 bits are required.
 subject:
-  name: akarve
+  name: Aneesh Karve
   type: person
 applies_to_version: 0.0.0
 source:

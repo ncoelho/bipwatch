@@ -8,7 +8,7 @@ statement: Resolve the conflict between the proposed one-byte ID for the FEATURE
   message and utreexo's existing use of short IDs 29-36, for example by
   recording the utreexo assignments in the BIP 324 message type ID table first.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 1.0.1
 source:

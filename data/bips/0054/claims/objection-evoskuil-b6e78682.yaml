@@ -7,7 +7,7 @@ statement: Update the 64-byte transaction rationale so it no longer implies that
   one alternative is the only viable one, and mention the option of not changing
   consensus and relying on existing mitigations instead.
 subject:
-  name: evoskuil
+  name: Eric Voskuil
   type: person
 applies_to_version: 0.0.0
 source:

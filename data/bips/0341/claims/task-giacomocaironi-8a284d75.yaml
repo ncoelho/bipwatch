@@ -7,7 +7,7 @@ statement: Clarify that the 206-byte maximum applies only to SigMsg() itself,
   and that signature extensions are appended to its output rather than being
   part of it.
 subject:
-  name: giacomocaironi
+  name: Giacomo Caironi
   type: person
 applies_to_version: 0.0.0
 source:

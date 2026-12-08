@@ -7,7 +7,7 @@ statement: Get the alternative full-node implementations (btcd, libbitcoin,
   bcoin, bitcore, gocoin, Knots) to confirm the Speedy Trial activation
   parameters, and identify any implementations missing from the list.
 subject:
-  name: JeremyRubin
+  name: Jeremy Rubin
   type: person
 applies_to_version: 0.0.0
 source:

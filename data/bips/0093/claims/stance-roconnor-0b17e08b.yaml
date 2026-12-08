@@ -10,7 +10,7 @@ statement: roconnor opposes the pull request generalizing the codex32 format in
   BIP 93 to arbitrary HRPs, saying the design was never meant for that and that
   others wanting to reuse the polynomial should write their own BIP.
 subject:
-  name: roconnor
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

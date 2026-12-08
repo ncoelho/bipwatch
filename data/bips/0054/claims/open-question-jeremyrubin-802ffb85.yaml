@@ -7,7 +7,7 @@ statement: Decide whether the consensus cleanup soft fork should be transitory,
   expiring after a fixed period (e.g. two years) unless explicitly renewed,
   rather than permanent.
 subject:
-  name: JeremyRubin
+  name: Jeremy Rubin
   type: person
 applies_to_version: 0.0.0
 source:

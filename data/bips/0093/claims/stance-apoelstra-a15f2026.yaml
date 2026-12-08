@@ -9,7 +9,7 @@ change:
 statement: Andrew Poelstra approved the pull request fixing BIP 93's checksum
   selection bounds and restricting `ms` sizes, saying it looks good to him.
 subject:
-  name: apoelstra
+  name: Andrew Poelstra
   type: person
 applies_to_version: 0.0.0
 source:

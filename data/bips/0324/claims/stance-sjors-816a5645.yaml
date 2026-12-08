@@ -10,7 +10,7 @@ statement: Sjors gave an untested ACK to the BIP 324 change removing the garbage
   authentication packet (a breaking change to the protocol), with some minor
   suggestions on example code.
 subject:
-  name: Sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.0.0
 source:

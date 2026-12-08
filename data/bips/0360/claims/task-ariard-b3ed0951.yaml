@@ -9,7 +9,7 @@ statement: Analyze and document the security properties of any proposed
   security, non-malleability and linearity, as BIP 340 does for Schnorr
   signatures.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 0.9.0
 source:

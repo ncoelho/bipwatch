@@ -9,7 +9,7 @@ statement: Address that the spscan and spspend Bech32m encodings exceed the BIP
   decide whether a separate checksummed encoding is needed given the descriptor
   checksum.
 subject:
-  name: achow101
+  name: Andrew Chow
   type: person
 applies_to_version: 1.0.2
 source:

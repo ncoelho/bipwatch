@@ -6,7 +6,7 @@ area: design
 statement: Specify exactly how a label m is defined and converted into the
   32-byte scalar used to tweak the spend key.
 subject:
-  name: Sosthene00
+  name: Sosthene
   type: person
 applies_to_version: 0.0.0
 source:

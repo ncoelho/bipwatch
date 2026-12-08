@@ -7,7 +7,7 @@ statement: Use the codex32 error-correction test harness (codex32 PR 70) to
   measure how much insert/delete correction loses in accuracy and performance
   when it checks every valid length, compared with only 48, 61 or 74 characters.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

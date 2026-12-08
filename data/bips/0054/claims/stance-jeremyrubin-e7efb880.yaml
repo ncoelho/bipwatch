@@ -8,7 +8,7 @@ statement: Jeremy Rubin opposes the part of Consensus Cleanup that invalidates
   alternatives for helping SPV users. He wants that rule unbundled so the other
   cleanup components can proceed without churn.
 subject:
-  name: JeremyRubin
+  name: Jeremy Rubin
   type: person
 applies_to_version: 1.0.0
 source:

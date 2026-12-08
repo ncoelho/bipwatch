@@ -7,7 +7,7 @@ statement: Decide whether the handshake should split the initiator's garbage
   around the responder's reply, so that the garbage terminator plus version
   packet is not identifiable as a fixed-size response.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 0.0.0
 source:

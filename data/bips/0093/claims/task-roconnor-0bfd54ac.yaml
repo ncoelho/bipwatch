@@ -7,7 +7,7 @@ statement: Write the recommendations for deterministic share generation as a
   separate section of BIP 93, proposed in its own PR rather than bundled with
   the hrp generalization change.
 subject:
-  name: roconnor
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

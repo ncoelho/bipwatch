@@ -8,7 +8,7 @@ statement: Build a performant silent payments tweak index, preferably in Bitcoin
   Core or a dedicated indexer, since computing it in electrs made signet sync
   about ten times slower.
 subject:
-  name: Sosthene00
+  name: Sosthene
   type: person
 applies_to_version: 0.0.0
 source:

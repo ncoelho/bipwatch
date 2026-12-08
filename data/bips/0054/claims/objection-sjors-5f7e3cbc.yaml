@@ -7,7 +7,7 @@ statement: Make clear that the new sigops limit counts legacy signature
   operations without the 4x segwit scaling factor, so readers don't assume
   legacy sigops are multiplied by 4.
 subject:
-  name: Sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.0.0
 source:

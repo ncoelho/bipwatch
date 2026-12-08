@@ -6,7 +6,7 @@ area: writing
 statement: Correct the claim that a P2MR witness is always 32 bytes smaller than
   a P2TR script path spend, noting the 34-byte saving at depth m = 7.
 subject:
-  name: jeanpablojp
+  name: Jean Pablo
   type: person
 applies_to_version: 0.12.1
 source:

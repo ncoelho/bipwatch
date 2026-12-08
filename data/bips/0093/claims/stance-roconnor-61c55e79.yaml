@@ -9,7 +9,7 @@ change:
 statement: roconnor approved a pull request amending BIP 93 that fixes the
   checksum selection bounds and restricts the allowed `ms` sizes.
 subject:
-  name: roconnor
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

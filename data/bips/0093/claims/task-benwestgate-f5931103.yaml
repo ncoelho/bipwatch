@@ -7,7 +7,7 @@ statement: Write a separate BIP 93 change that recommends a default
   deterministic identifier (derived from master seed fingerprints, including for
   reshares) and a padding recommendation, with details and test vectors.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

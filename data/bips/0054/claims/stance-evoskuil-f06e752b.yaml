@@ -8,7 +8,7 @@ statement: evoskuil opposes the Consensus Cleanup's proposed invalidation of
   effective fix for block hash malleability exists that needs no new consensus
   rule.
 subject:
-  name: evoskuil
+  name: Eric Voskuil
   type: person
 applies_to_version: 0.0.0
 source:

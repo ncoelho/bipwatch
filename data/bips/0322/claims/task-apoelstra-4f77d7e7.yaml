@@ -7,7 +7,7 @@ part_of: libbitcoinconsensus
 statement: Write a small C program that uses libbitcoinconsensus to sign and
   verify a BIP 322 message.
 subject:
-  name: apoelstra
+  name: Andrew Poelstra
   type: person
 applies_to_version: 0.0.1
 source:

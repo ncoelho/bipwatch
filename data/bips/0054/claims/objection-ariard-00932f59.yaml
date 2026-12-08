@@ -9,7 +9,7 @@ statement: Address the concern that invalidating 64-byte transactions forces
   burn and anyone-can-spend constructions that protocols such as spacechains and
   miner fee bumping use.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 1.0.0
 source:

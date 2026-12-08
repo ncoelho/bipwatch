@@ -8,7 +8,7 @@ statement: Fix the misleading passage saying the lowercase form determines a
   value; the case rule only matters for the human-readable part in checksum
   construction.
 subject:
-  name: roconnor
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

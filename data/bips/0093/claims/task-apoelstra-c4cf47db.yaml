@@ -6,7 +6,7 @@ area: writing
 statement: Add cautionary text warning against converting raw bytes directly
   into codex32 shares and against providing APIs that do so.
 subject:
-  name: apoelstra
+  name: Andrew Poelstra
   type: person
 applies_to_version: 0.0.0
 source:

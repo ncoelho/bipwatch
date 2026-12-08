@@ -8,7 +8,7 @@ statement: harding supports the Consensus Cleanup's new rule against the SPV
   software, simplifies future software and reduces bandwidth, whereas the
   coinbase-depth workaround adds code and inflates proof sizes.
 subject:
-  name: harding
+  name: David A. Harding
   type: person
 applies_to_version: 0.0.0
 source:

@@ -7,7 +7,7 @@ statement: Expand the BIP's rationale for the coinbase nSequence/nLockTime rule,
   explaining why the nSequence restriction is needed so that timelock validation
   applies to the coinbase transaction.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 0.0.0
 source:

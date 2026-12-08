@@ -7,7 +7,7 @@ statement: Decide whether the timewarp fix should use a rolling
   earliest-time-past rule applied to every block instead of a constraint only on
   the first and last blocks of each difficulty period.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 0.0.0
 source:

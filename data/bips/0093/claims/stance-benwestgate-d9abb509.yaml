@@ -12,7 +12,7 @@ statement: BenWestgate, who opened this helper pull request at another author's
   applications must use, and suggests closing the pull request if an author
   agrees.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

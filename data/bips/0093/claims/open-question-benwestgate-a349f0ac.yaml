@@ -8,7 +8,7 @@ statement: Decide how the codex32 identifier maps into the BIP85 derivation
   path, e.g. by packing it into the low 20 bits of the child index level rather
   than into the header level.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

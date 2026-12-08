@@ -9,7 +9,7 @@ change:
 statement: Jeremy Rubin opposes the proposed change to BIP 360 that would make
   depth-zero script trees anyone-can-spend, calling it a massive footgun.
 subject:
-  name: JeremyRubin
+  name: Jeremy Rubin
   type: person
 applies_to_version: 0.12.1
 source:

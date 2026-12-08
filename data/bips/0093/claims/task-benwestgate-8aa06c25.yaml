@@ -5,7 +5,7 @@ status: addressed
 area: review
 statement: Review the commit fixing codex32 checksum selection bounds.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

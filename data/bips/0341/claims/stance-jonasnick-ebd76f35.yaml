@@ -10,7 +10,7 @@ statement: Jonas Nick approved the change adding speedy trial activation
   parameters to BIP 341's deployment section, while noting it isn't the ideal
   place to specify subtle BIP9 changes but is fine given the speed objective.
 subject:
-  name: jonasnick
+  name: Jonas Nick
   type: person
 applies_to_version: 0.0.0
 source:

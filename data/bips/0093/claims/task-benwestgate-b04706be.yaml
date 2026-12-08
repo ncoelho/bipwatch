@@ -8,7 +8,7 @@ statement: Amend the wallet guidance (Wallets.md) so that error-correcting
   wallets may assume the correct length is the closest of 48, 61 or 74
   characters, instead of only 48 or 74.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

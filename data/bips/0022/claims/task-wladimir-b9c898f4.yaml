@@ -6,7 +6,7 @@ area: coordination
 statement: Gain community agreement to move BIP 22 to Final status, since it is
   widely implemented and fixed in place.
 subject:
-  name: Wladimir
+  name: Wladimir J. van der Laan
   type: person
 applies_to_version: 0.0.0
 source:

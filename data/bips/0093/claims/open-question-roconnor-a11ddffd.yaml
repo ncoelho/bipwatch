@@ -8,7 +8,7 @@ statement: "Decide how to keep codewords within the 13-character checksum's
   to 32 values with distinct low bits, or adopt a length rule that counts the
   HRP twice."
 subject:
-  name: roconnor
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

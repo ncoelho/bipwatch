@@ -8,7 +8,7 @@ statement: Reword the BIP's description of the sigop limit so it does not say
   count (1 per CHECKSIG, 1-16 for OP_1..OP_16 CHECKMULTISIG, 20 otherwise,
   including VERIFY variants).
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 0.0.0
 source:

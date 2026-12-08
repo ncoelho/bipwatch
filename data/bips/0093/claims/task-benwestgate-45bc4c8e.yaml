@@ -7,7 +7,7 @@ statement: Decide whether codex32 should be generalized so the human-readable
   part is not restricted to "ms", letting other applications use their own
   prefixes while master seeds keep "ms".
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

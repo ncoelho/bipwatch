@@ -7,7 +7,7 @@ statement: Decide whether BIP 93 should state length limits as a maximum string
   length or keep stating a maximum payload length, which is mathematically
   messier but potentially more useful, when allowing other human-readable parts.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

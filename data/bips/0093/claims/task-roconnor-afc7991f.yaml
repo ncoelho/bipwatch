@@ -7,7 +7,7 @@ statement: Add wording saying the human-readable part is interpreted in
   lowercase when constructing or verifying the checksum, since the HRP is no
   longer a fixed "ms" constant.
 subject:
-  name: roconnor
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

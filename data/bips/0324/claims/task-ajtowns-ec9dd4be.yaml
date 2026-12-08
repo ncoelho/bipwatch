@@ -8,7 +8,7 @@ statement: Move new one-byte message type ID assignments out of the BIP 324 text
   into a separate, non-authoritative table file (e.g. bip-0324/message_types.md)
   that helps BIPs coordinate and avoid ID conflicts.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 1.0.1
 source:

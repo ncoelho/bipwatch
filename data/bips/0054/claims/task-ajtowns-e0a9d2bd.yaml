@@ -6,7 +6,7 @@ area: writing
 statement: Give the new per-transaction limit its own name, distinct from the
   existing "sigop" count, to avoid confusing the two limits.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 0.0.0
 source:

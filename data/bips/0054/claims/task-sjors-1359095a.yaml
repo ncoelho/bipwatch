@@ -7,7 +7,7 @@ statement: State explicitly in the BIP that miners must update their coinbase
   transaction construction before activation, unlike the optional BIP 145
   upgrade for SegWit.
 subject:
-  name: Sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.0.0
 source:

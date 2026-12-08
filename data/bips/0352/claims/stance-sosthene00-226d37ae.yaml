@@ -10,7 +10,7 @@ statement: Sosthene00 concept-ACKs adding a limit on the per-recipient k in BIP
   352, while considering the attack largely theoretical. He suggests 1000 as a
   reasonable cap that bounds scanning time without interfering with policy.
 subject:
-  name: Sosthene00
+  name: Sosthene
   type: person
 applies_to_version: 1.0.2
 source:

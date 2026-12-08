@@ -7,7 +7,7 @@ statement: State the regular-checksum length limit so that it accounts for the
   human-readable part, keeping the HRP-expanded codeword within the 93-symbol
   period.
 subject:
-  name: roconnor
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

@@ -6,7 +6,7 @@ area: activation
 statement: Document the Speedy Trial activation changes to BIP 9 as a delta
   inside BIP 341's deployment section instead of changing the final BIP 9.
 subject:
-  name: harding
+  name: David A. Harding
   type: person
 applies_to_version: 0.0.0
 source:

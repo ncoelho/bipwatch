@@ -8,7 +8,7 @@ statement: Decide whether implementers of sp() descriptors must support every
   form (sp(KEY) and sp(KEY,KEY)) to avoid fragmentation and user confusion
   between wallets.
 subject:
-  name: achow101
+  name: Andrew Chow
   type: person
 applies_to_version: 1.0.2
 source:

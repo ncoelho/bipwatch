@@ -6,7 +6,7 @@ area: design
 statement: Decide whether codex32 master seeds should allow 144-bit secrets so
   users can skip debiasing dice entropy while keeping 128 bits of security.
 subject:
-  name: roconnor
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

@@ -7,7 +7,7 @@ statement: Decide whether the special rule for the 'ms' prefix at the
   regular/long checksum boundary applies only when verifying (deprecating such
   strings) or also when creating strings.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

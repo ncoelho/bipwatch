@@ -8,7 +8,7 @@ statement: Submit a PR adding the codex32 BIP85 application to the bipsea 1.3.0
   reference client while keeping full compatibility with all prior-version
   features.
 subject:
-  name: akarve
+  name: Aneesh Karve
   type: person
 applies_to_version: 0.0.0
 source:

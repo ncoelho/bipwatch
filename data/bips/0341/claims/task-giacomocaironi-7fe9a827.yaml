@@ -7,7 +7,7 @@ statement: Extend the BIP 341 key-path spending test vectors with intermediate
   results such as the tweaked public key and every field of the signature
   message, not only global values like sha_prevouts.
 subject:
-  name: giacomocaironi
+  name: Giacomo Caironi
   type: person
 applies_to_version: 0.0.0
 source:

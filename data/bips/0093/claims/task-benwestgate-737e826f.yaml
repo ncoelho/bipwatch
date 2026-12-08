@@ -6,7 +6,7 @@ area: engineering
 statement: Refactor the BIP 93 reference checksum primitives so they take a
   plain list of values and leave HRP expansion and data handling to the caller.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

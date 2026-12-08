@@ -7,7 +7,7 @@ statement: Decide how to allocate the 1-byte message type ID space so that IDs
   stay coordinated across BIPs and doors stay open for future extension, such as
   restricting IDs to [1, 127].
 subject:
-  name: Dhruv M
+  name: Dhruv Mehta
   type: person
 applies_to_version: 0.0.0
 source:

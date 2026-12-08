@@ -8,7 +8,7 @@ statement: Reconsider Bech32m encoding of private keys in spscan/spspend, since
   its error detection and correction may give false negatives or correct to the
   wrong key when there are enough errors.
 subject:
-  name: achow101
+  name: Andrew Chow
   type: person
 applies_to_version: 1.0.2
 source:

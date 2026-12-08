@@ -8,7 +8,7 @@ statement: Decide whether the BIP85 codex32 application's length parameter
   should be expressed in bytes, bits or payload length so it does not constrain
   future non-byte applications.
 subject:
-  name: akarve
+  name: Aneesh Karve
   type: person
 applies_to_version: 0.0.0
 source:

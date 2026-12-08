@@ -6,7 +6,7 @@ area: design
 statement: Decide whether the BIP-61 REJECT message, still supported by btcd,
   should be given a one-byte message type ID in the v2 table.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 0.0.0
 source:

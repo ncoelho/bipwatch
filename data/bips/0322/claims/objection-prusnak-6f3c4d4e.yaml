@@ -8,7 +8,7 @@ statement: Address the concern that signing messages via a specially crafted
   by having signers present the request as a message signature rather than a
   transaction.
 subject:
-  name: prusnak
+  name: Pavol Rusnak
   type: person
 applies_to_version: 0.0.1
 source:

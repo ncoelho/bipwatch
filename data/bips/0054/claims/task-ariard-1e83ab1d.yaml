@@ -7,7 +7,7 @@ statement: Explain in the BIP why the coinbase nLockTime must be set to the
   block height minus 1, and how this interacts with the nSequence requirement
   and timelock finality rules.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 0.0.0
 source:

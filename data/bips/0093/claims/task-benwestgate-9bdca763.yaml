@@ -7,7 +7,7 @@ part_of: bip 85 codex32 application
 statement: Review the BIP85 codex32 application (app 93') at commit 294108c,
   which uses the BIP85-DRNG unconditionally for every output.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

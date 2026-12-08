@@ -7,7 +7,7 @@ statement: Decide whether ms master seeds should support all SLIP-39 lengths
   (including 144, 176, 208 and 240 bits), weighing SLIP-39 compatibility against
   harder insertion/deletion error recovery.
 subject:
-  name: roconnor
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

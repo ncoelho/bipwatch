@@ -8,7 +8,7 @@ statement: Decide whether the BIP 85 codex32 application should take a bit
   length or payload length instead of a byte length, so that future applications
   that do not encode bytes are not constrained.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

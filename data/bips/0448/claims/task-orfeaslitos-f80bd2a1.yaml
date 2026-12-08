@@ -6,7 +6,7 @@ area: writing
 statement: Add a comparison with BIP 118 (APO) to the BIP 448 rationale section,
   covering the trade-offs between the two approaches.
 subject:
-  name: OrfeasLitos
+  name: Orfeas Litos
   type: person
 applies_to_version: 0.0.0
 source:

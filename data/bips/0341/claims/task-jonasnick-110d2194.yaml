@@ -7,7 +7,7 @@ statement: Reword the note about secret key negation so it does not read as an
   instruction to negate before calling taproot_tweak_seckey, and drop the claim
   that 32-byte public keys have even or odd Y.
 subject:
-  name: jonasnick
+  name: Jonas Nick
   type: person
 applies_to_version: 0.0.0
 source:

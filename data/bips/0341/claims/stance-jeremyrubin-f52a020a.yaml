@@ -9,7 +9,7 @@ change:
 statement: Jeremy Rubin approved the change adding Speedy Trial activation
   parameters to BIP 341, saying he verified that all the timestamps make sense.
 subject:
-  name: JeremyRubin
+  name: Jeremy Rubin
   type: person
 applies_to_version: 0.0.0
 source:

@@ -7,7 +7,7 @@ statement: Encourage miners to run software that sets the coinbase nLockTime
   well before activation parameters are set, to uncover unknown compatibility
   problems.
 subject:
-  name: sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.0.0
 source:

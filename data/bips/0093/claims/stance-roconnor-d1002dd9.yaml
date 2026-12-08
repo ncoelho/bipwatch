@@ -14,7 +14,7 @@ statement: roconnor, discussing the change that generalizes codex32 to any HRP,
   indistinguishable from errors in the checksum, so he calls for a length limit
   and a letters-only HRP.
 subject:
-  name: roconnor
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

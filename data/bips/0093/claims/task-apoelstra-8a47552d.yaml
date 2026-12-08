@@ -9,7 +9,7 @@ statement: Write a separate specification for error-correcting codex32 HRPs,
   allowed set, which corrections to prefer, and whether to try a fixed set of
   supported HRPs.
 subject:
-  name: apoelstra
+  name: Andrew Poelstra
   type: person
 applies_to_version: 0.0.0
 source:

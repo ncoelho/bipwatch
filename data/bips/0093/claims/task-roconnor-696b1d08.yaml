@@ -8,7 +8,7 @@ statement: Add a recommendation, in a separate PR with more detail and test
   compromised use a fresh identifier so obsolete and new shares are not mixed
   up.
 subject:
-  name: roconnor
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

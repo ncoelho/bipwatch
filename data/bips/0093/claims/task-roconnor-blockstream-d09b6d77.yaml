@@ -7,7 +7,7 @@ statement: Add a note that when resharing a secret (recovering it from old
   shares, discarding them and generating new ones), a fresh unique identifier
   must be chosen so old and new shares cannot be accidentally combined.
 subject:
-  name: roconnor-blockstream
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

@@ -8,7 +8,7 @@ statement: Decide whether the getblocktemplate fields for the coinbase locktime
   and sequence should be specified in a separate BIP rather than in BIP 54
   itself.
 subject:
-  name: JeremyRubin
+  name: Jeremy Rubin
   type: person
 applies_to_version: 1.0.0
 source:

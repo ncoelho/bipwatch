@@ -7,7 +7,7 @@ statement: Add a spend-path test vector for SIGHASH_SINGLE without a matching
   output, which needs a two-input invalid transaction and a new field in the
   invalid test vector format.
 subject:
-  name: jeanpablojp
+  name: Jean Pablo
   type: person
 applies_to_version: 0.12.1
 source:

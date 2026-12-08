@@ -7,7 +7,7 @@ statement: Justify or drop the use of double SHA-256 (HASH256) for the output
   commitment, since hashing twice adds no meaningful resistance to Grover's
   algorithm.
 subject:
-  name: jonasnick
+  name: Jonas Nick
   type: person
 applies_to_version: 0.6.1
 source:

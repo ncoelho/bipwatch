@@ -7,7 +7,7 @@ statement: Ground the distinction between long-exposure and short-exposure
   quantum attacks in a concrete criterion tied to Bitcoin's block confirmation
   window, rather than leaving it as an undefined heuristic.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 0.9.0
 source:

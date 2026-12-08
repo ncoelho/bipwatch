@@ -9,7 +9,7 @@ statement: Decide whether the segwit address encoding used for taproot should
   address, for example by changing the checksum constant in a BIP173
   replacement.
 subject:
-  name: roconnor-blockstream
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

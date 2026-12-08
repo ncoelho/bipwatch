@@ -8,7 +8,7 @@ statement: Make getblocktemplate never select transactions that violate the BIP
   54 sigops rule, including in the blocks around activation, so miners do not
   produce an invalid block.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 0.0.0
 source:

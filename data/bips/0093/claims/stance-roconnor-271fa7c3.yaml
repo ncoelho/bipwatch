@@ -12,7 +12,7 @@ statement: roconnor objects to adding a CRC-based method for choosing padding
   correction has already failed. At most he would accept it as an optional
   recommendation, perhaps in a separate PR.
 subject:
-  name: roconnor
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

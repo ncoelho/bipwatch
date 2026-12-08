@@ -7,7 +7,7 @@ statement: Decide whether the v2 transport should authenticate peers against
   static public keys advertised via P2P, rather than connecting to DNS or IP
   addresses without verifying who is behind them.
 subject:
-  name: dr-orlovsky
+  name: Maxim Orlovsky
   type: person
 applies_to_version: 0.0.0
 source:

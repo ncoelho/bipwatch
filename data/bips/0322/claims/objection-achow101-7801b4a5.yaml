@@ -7,7 +7,7 @@ statement: Resolve the contradiction in the proof-of-funds description between
   claiming the signature proves the signer owns an amount while not proving the
   signer can spend the specific UTXOs.
 subject:
-  name: achow101
+  name: Andrew Chow
   type: person
 applies_to_version: 0.0.1
 source:

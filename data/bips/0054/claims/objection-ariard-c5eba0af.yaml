@@ -9,7 +9,7 @@ statement: Test whether a relayed valid block can be mutated by changing the
   CheckBlock() runs before ContextualCheckBlock() in some code paths such as
   AcceptBlock().
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 1.0.0
 source:

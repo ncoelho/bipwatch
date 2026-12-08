@@ -7,7 +7,7 @@ statement: Clarify the witness program definition so it says the version is any
   one of OP_0 through OP_16 (not a 'select subset'), and say clearly what the
   'version byte' means for OP_0.
 subject:
-  name: evoskuil
+  name: Eric Voskuil
   type: person
 applies_to_version: 0.0.0
 source:

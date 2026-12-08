@@ -11,7 +11,7 @@ statement: ajtowns proposes assigning a hardcoded one-byte BIP 324 v2 message
   before verack, so a short ID saves bandwidth, and that the ID must be
   hardcoded because it is used before negotiation completes.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 1.0.1
 source:

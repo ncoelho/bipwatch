@@ -9,7 +9,7 @@ change:
 statement: Jeremy Rubin approved the pull request amending BIP 360 to restore
   depth-zero Script execution.
 subject:
-  name: JeremyRubin
+  name: Jeremy Rubin
   type: person
 applies_to_version: 0.12.1
 source:

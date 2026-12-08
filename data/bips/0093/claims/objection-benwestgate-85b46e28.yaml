@@ -8,7 +8,7 @@ statement: In the change allowing other human-readable parts, remove the
   a proposed `<key origin>xpub` carry human-readable data, and leave BIP-173
   authoritative on HRP semantics.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

@@ -7,7 +7,7 @@ statement: Change the instruction for converting an existing secret from padding
   with arbitrary bits to padding with uniformly random bits, so the logic stays
   safe if reused to turn bytes into shares.
 subject:
-  name: apoelstra
+  name: Andrew Poelstra
   type: person
 applies_to_version: 0.0.0
 source:

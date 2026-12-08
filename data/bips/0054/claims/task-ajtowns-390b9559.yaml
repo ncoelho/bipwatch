@@ -7,7 +7,7 @@ statement: Shrink the BIP 54 timewarp header test vector JSON by dropping
   redundant data (repeated headers, null coinbases, prevhash, fixed
   version/nbits) so the vectors are easier to use.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 0.0.0
 source:

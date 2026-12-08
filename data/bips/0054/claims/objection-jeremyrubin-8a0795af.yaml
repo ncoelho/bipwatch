@@ -8,7 +8,7 @@ statement: Resolve the objection that BIP 54 was marked Complete without
   them to a separate deployment-parameters BIP that stays incomplete until the
   deployment is buried.
 subject:
-  name: JeremyRubin
+  name: Jeremy Rubin
   type: person
 applies_to_version: 1.0.0
 source:

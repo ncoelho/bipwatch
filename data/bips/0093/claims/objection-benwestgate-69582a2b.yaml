@@ -8,7 +8,7 @@ statement: Base codex32's maximum length limit on the full codeword including
   different applications keep their error-detection guarantees against each
   other.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

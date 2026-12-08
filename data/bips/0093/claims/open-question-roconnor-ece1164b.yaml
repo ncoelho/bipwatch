@@ -7,7 +7,7 @@ statement: Decide whether a generalized codex32 must restrict human-readable
   parts to ASCII characters 96–126 (or their uppercase forms) so the checksum
   stays safe, or use another rule such as limiting length.
 subject:
-  name: roconnor
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

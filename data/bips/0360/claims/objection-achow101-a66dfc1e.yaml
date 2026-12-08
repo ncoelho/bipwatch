@@ -6,7 +6,7 @@ area: design
 statement: Use the next sequential SegWit version for the new output type
   instead of skipping a version number to get a mnemonic address prefix.
 subject:
-  name: achow101
+  name: Andrew Chow
   type: person
 applies_to_version: 0.8.0
 source:

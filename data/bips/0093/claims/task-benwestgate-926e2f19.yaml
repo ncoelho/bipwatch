@@ -7,7 +7,7 @@ statement: Restrict valid master seed lengths to a small set of well-spaced
   sizes, so that insert/delete error correction cannot be ambiguous between two
   valid lengths.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

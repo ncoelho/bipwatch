@@ -7,7 +7,7 @@ statement: Clarify in the 64-byte transaction motivation that a block with a
   malleated Merkle root cannot pass validation, so the weakness only affects SPV
   verifiers.
 subject:
-  name: evoskuil
+  name: Eric Voskuil
   type: person
 applies_to_version: 0.0.0
 source:

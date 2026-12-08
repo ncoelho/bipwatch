@@ -9,7 +9,7 @@ change:
 statement: ajtowns approved a change to BIP 324 that defines fixed-length
   message type IDs, saying it looks good to him.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 0.0.0
 source:

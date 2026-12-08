@@ -7,7 +7,7 @@ statement: Decide whether the human-readable part should count toward the
   93-character checksum period (limiting HRP and data length) or be excluded
   from error correction so HRPs can be arbitrarily long.
 subject:
-  name: roconnor
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

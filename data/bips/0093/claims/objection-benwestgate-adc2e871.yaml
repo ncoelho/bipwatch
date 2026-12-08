@@ -8,7 +8,7 @@ statement: Add cautionary text to BIP 93 that shares must not be built from
   information given k-1 shares, and recommend generating share payloads
   uniformly at random rather than offering a bytes-to-share encoder.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

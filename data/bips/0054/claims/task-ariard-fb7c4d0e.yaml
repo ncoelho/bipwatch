@@ -6,7 +6,7 @@ area: review
 statement: Review the Bitcoin Core implementation of the BIP 54 signature
   operations limit that fixes long block validation times.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 1.0.0
 source:

@@ -7,7 +7,7 @@ statement: Define the generalized HRP registry so that every registered HRP
   differs from every other in its low bits, keeping the 8-character error
   detection guarantee.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

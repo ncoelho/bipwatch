@@ -6,7 +6,7 @@ area: writing
 statement: Clarify in the spec what a signature does and does not prove, such as
   control versus ownership or unique control of UTXOs.
 subject:
-  name: apoelstra
+  name: Andrew Poelstra
   type: person
 applies_to_version: 0.0.1
 source:

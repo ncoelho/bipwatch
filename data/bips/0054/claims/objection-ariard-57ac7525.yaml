@@ -7,7 +7,7 @@ statement: Decide whether each Consensus Cleanup fix should get its own
   activation deployment (e.g. a separate BIP9 version bit) rather than
   activating all fixes together.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 0.0.0
 source:

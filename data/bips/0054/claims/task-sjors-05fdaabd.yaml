@@ -7,7 +7,7 @@ statement: Define the new per-transaction signature operation limit in raw
   (unscaled) sigop counts, without the ×4 witness-scale factor that applies to
   pre-SegWit sigops.
 subject:
-  name: sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.0.0
 source:

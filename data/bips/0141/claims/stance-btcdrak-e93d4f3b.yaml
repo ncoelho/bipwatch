@@ -9,7 +9,7 @@ change:
 statement: btcdrak approved the pull request that sets the start and end times
   for BIP 141's deployment.
 subject:
-  name: btcdrak
+  name: BtcDrak
   type: person
 applies_to_version: 0.0.0
 source:

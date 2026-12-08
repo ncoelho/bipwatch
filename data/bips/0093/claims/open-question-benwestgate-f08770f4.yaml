@@ -8,7 +8,7 @@ statement: "Decide how the {header} component of the BIP85 codex32 derivation
   path is encoded as an integer: the HRP alone, the HRP plus threshold, or the
   HRP plus threshold plus identifier."
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

@@ -8,7 +8,7 @@ statement: Allow the scan and spend keys to be given as two separate key
   expressions in sp(), so that BIP 352 derivation paths can be used, rather than
   only as a concatenated spscan/spspend encoding.
 subject:
-  name: achow101
+  name: Andrew Chow
   type: person
 applies_to_version: 1.0.2
 source:

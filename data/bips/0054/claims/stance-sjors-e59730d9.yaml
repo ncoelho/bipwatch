@@ -10,7 +10,7 @@ statement: Sjors reviewed the consensus-change commits in the Bitcoin Core BIP54
   implementation PR and found them consistent with the BIP54 specification,
   praising the PR's organization; he has not yet reviewed the tests in detail.
 subject:
-  name: Sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.0.0
 source:

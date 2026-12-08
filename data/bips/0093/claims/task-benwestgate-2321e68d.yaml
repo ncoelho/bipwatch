@@ -7,7 +7,7 @@ statement: Decide whether the codex32 format should be generalized to arbitrary
   human-readable parts rather than only "ms", with master seed encoding defined
   as one application of it.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

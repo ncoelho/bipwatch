@@ -7,7 +7,7 @@ statement: Make the reference decoding code reject strings that would leave an
   invalid incomplete bit group directly, rather than relying on later conversion
   or sanity checks.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

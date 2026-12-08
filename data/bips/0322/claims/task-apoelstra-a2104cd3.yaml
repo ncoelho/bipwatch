@@ -6,7 +6,7 @@ area: writing
 statement: Update the verification text so that the nSequence-derived 'age'
   output accounts for nSequence values that do not encode a relative timelock.
 subject:
-  name: apoelstra
+  name: Andrew Poelstra
   type: person
 applies_to_version: 0.0.1
 source:

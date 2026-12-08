@@ -9,7 +9,7 @@ change:
 statement: Jonas Nick objected to a proposed edit to the BIP 341 text, saying
   the commit is wrong because h is meant to be a hash, not a tweaked public key.
 subject:
-  name: jonasnick
+  name: Jonas Nick
   type: person
 applies_to_version: 0.0.0
 source:

@@ -8,7 +8,7 @@ statement: ariard says he supports cross-input signature aggregation as an idea,
   not say whether it would be done by wallets alone or need mempool support, and
   he cites privacy attacks on similar schemes in Mimblewimble.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 0.0.0
 source:

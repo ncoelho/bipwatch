@@ -7,7 +7,7 @@ statement: Restrict allowed human-readable part lengths in the generalized
   codex32 format so the HRP stays covered by the checksum's error-detection
   guarantees.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

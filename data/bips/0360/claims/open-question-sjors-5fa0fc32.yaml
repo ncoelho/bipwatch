@@ -7,7 +7,7 @@ statement: Decide whether P2MR's new SegWit version should also carry opt-in
   replay protection, in which an annex starting with a block height commits the
   signature to that block's hash (at least 100 blocks deep).
 subject:
-  name: sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.12.1
 source:

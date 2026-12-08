@@ -7,7 +7,7 @@ statement: Decide whether the long codex32 checksum should have no minimum
   length, which would require shortening the 'too short checksum' invalid test
   vector to 20 data-part characters.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

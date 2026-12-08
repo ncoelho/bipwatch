@@ -13,7 +13,7 @@ statement: BenWestgate proposes and supports changing BIP93 so that checksum
   guarantee, and that the size restriction lowers false-correction risk and
   improves performance.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

@@ -7,7 +7,7 @@ statement: "Add spend-path test vectors for two rules the current vectors miss:
   rejecting a 0x00 sighash byte on 65-byte signatures, and the annex on a
   three-element witness (proposed in #2382)."
 subject:
-  name: jeanpablojp
+  name: Jean Pablo
   type: person
 applies_to_version: 0.12.1
 source:

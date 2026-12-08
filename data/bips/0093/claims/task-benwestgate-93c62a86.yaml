@@ -6,7 +6,7 @@ area: design
 statement: Decide whether to recommend using the first 4 characters of the
   bech32-encoded fingerprint as the identifier for master seeds.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

@@ -6,7 +6,7 @@ area: design
 statement: Remove the requirement that proof-of-funds signatures use an empty
   message, so one proof can show control of both an address and a set of UTXOs.
 subject:
-  name: ZenulAbidin
+  name: Zenul Abidin
   type: person
 applies_to_version: 0.0.1
 source:

@@ -7,7 +7,7 @@ part_of: BIP 392
 statement: Decide whether a wallet birthday belongs in the sp() output script
   descriptor or in a separate, generic wallet backup format.
 subject:
-  name: achow101
+  name: Andrew Chow
   type: person
 applies_to_version: 1.0.2
 source:

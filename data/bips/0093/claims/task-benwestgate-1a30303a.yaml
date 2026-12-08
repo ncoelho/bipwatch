@@ -7,7 +7,7 @@ statement: Clarify that the identifier should be distinct for every secret or
   set of shares, so the text does not suggest an identifier may be reused when
   the same secret is reshared.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

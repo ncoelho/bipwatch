@@ -7,7 +7,7 @@ statement: Explain in the BIP 54 rationale why enforcing the coinbase timelock
   (a finality restriction) guarantees coinbase uniqueness, rather than relying
   on the height commitment alone.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 0.0.0
 source:

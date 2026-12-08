@@ -7,7 +7,7 @@ statement: Specify the serialization of the DNSSEC proof in the PSBT output
   field explicitly and link the relevant RFC section, since RFC 9102 is vague on
   this.
 subject:
-  name: achow101
+  name: Andrew Chow
   type: person
 applies_to_version: 0.0.0
 source:

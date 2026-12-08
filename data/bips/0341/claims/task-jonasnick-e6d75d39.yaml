@@ -6,7 +6,7 @@ area: testing
 statement: Add a version field to the BIP 341 wallet test vectors JSON so users
   can tell whether they are using the latest set.
 subject:
-  name: jonasnick
+  name: Jonas Nick
   type: person
 applies_to_version: 0.0.0
 source:

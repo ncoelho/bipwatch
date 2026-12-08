@@ -6,7 +6,7 @@ area: writing
 statement: Shorten the Motivation section by dropping the material that is not
   needed to explain why the BIP should exist.
 subject:
-  name: achow101
+  name: Andrew Chow
   type: person
 applies_to_version: 0.8.0
 source:

@@ -10,7 +10,7 @@ statement: BenWestgate approved commit 9c5a8d3 in the pull request that lets BIP
   93 (codex32) use human-readable parts other than the default. He found this
   approach much better than expanding the hrp everywhere.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

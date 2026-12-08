@@ -7,7 +7,7 @@ statement: Change codex32 checksum selection to count the expanded
   human-readable part together with the data part when deciding between the
   regular and long checksum.
 subject:
-  name: apoelstra
+  name: Andrew Poelstra
   type: person
 applies_to_version: 0.0.0
 source:

@@ -8,7 +8,7 @@ statement: "Qualify the Motivation's claim that users of Merkle proofs need not
   pre-signed transactions (e.g. Lightning on a BIP157 client) would now have to
   make sure counterparty contributions cannot produce a 64-byte transaction."
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 0.0.0
 source:

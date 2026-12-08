@@ -7,7 +7,7 @@ statement: State the maximum expanded codeword length for the long checksum's
   correction and detection guarantees in the Long codex32 section, so the limit
   in the reference code is not an unexplained magic number.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

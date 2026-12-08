@@ -7,7 +7,7 @@ statement: Decide whether the Speedy Trial changes to BIP 9 state transitions
   belong in BIP 341 or in a separate general activation BIP, since they are not
   Taproot-specific.
 subject:
-  name: michaelfolkson
+  name: Michael Folkson
   type: person
 applies_to_version: 0.0.0
 source:

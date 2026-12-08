@@ -7,7 +7,7 @@ statement: Decide whether a generalized codex32 HRP should be capped at
   BIP-0173's 83 characters or allowed up to 500 characters within the
   1023-symbol long checksum limit.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

@@ -8,7 +8,7 @@ statement: Decide whether to check the coinbase against the new BIP54 rules when
   a compact block arrives, to avoid storing state for blocks that will be
   invalid.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 0.0.0
 source:

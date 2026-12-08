@@ -7,7 +7,7 @@ statement: Clarify the spec wording so readers don't think the BIP introduces
   PSBT version 3, making clear it adds new silent payment fields that require
   PSBT version 2 or later.
 subject:
-  name: Sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.1.0
 source:

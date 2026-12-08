@@ -10,7 +10,7 @@ statement: Sjors objected to the pull request adding Speedy Trial activation
   parameters to BIP 341, because it would document potentially structural
   changes to BIP 9 inside the BIP of one specific soft fork.
 subject:
-  name: Sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.0.0
 source:

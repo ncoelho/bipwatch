@@ -6,7 +6,7 @@ area: engineering
 statement: Restructure the reference decoding code into separate regular and
   long codex32 decoders, with a master-seed decoder that calls both.
 subject:
-  name: roconnor
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

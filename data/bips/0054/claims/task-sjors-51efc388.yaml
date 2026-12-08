@@ -6,7 +6,7 @@ area: writing
 statement: Explain in the BIP why a 64-byte transaction can only have an output
   script that lets anyone spend the funds or that burns them.
 subject:
-  name: Sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.0.0
 source:

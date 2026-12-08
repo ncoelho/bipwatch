@@ -9,7 +9,7 @@ statement: Ensure codex32 applications that accept several HRPs (such as xpub
   correction range, for example by restricting string length, so HRP
   transcription errors can be reliably detected and repaired.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

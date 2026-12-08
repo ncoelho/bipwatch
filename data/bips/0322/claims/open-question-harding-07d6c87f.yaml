@@ -7,7 +7,7 @@ statement: Clarify what the verifier should output when the signature uses no
   timelocks (e.g. nLockTime = 0 and nSequence = 0xffffffff), rather than always
   reporting "valid at time T and age S".
 subject:
-  name: harding
+  name: David A. Harding
   type: person
 applies_to_version: 0.0.1
 source:

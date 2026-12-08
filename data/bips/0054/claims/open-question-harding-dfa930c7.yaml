@@ -7,7 +7,7 @@ statement: Decide whether to fix the Merkle tree weakness by committing to tree
   depth in the block header version field rather than by other means such as
   invalidating 64-byte transactions.
 subject:
-  name: harding
+  name: David A. Harding
   type: person
 applies_to_version: 0.0.0
 source:

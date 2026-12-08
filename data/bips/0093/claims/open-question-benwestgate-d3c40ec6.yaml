@@ -7,7 +7,7 @@ statement: Decide whether, in a codex32 format generalized to any HRP, the
   application rather than the string length should determine which checksum
   (regular, long, or even Bech32/Bech32m) is used.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

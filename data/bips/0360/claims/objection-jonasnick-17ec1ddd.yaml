@@ -7,7 +7,7 @@ statement: Give the script validation section a clear algorithmic specification,
   including how the Merkle root is computed from a proof using inner nodes,
   instead of prose that implies a flat hash of public key hashes.
 subject:
-  name: jonasnick
+  name: Jonas Nick
   type: person
 applies_to_version: 0.6.1
 source:

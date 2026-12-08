@@ -7,7 +7,7 @@ statement: Add a practical definition of what makes a Bitcoin address or output
   type vulnerable to quantum attack (exposing a Shor-solvable EC public key on
   chain), rather than only quantitative estimates of exposed scriptPubKeys.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 0.6.1
 source:

@@ -6,7 +6,7 @@ area: testing
 statement: "Make the Python reference implementation (p2mr.py) run the
   p2mr_spending.json spend-path vectors once #2380 is merged."
 subject:
-  name: jeanpablojp
+  name: Jean Pablo
   type: person
 applies_to_version: 0.12.1
 source:

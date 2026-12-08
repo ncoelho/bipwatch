@@ -10,7 +10,7 @@ statement: ajtowns approved the BIP 324 pull request removing the garbage
   authentication packet (a breaking change to the handshake), after discussing
   how decoy packets and length semantics fit the design.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 0.0.0
 source:

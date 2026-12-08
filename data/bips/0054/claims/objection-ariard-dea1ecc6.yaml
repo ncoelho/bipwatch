@@ -7,7 +7,7 @@ statement: Check whether early Bitcoin versions (such as 0.1.5) enforced
   nLockTime finality during block validation, which affects the argument that
   nLockTime-based coinbase uniqueness rules out past duplicates.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 0.0.0
 source:

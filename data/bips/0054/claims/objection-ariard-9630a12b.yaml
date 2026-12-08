@@ -8,7 +8,7 @@ statement: Ensure that, around activation, transactions violating the BIP 54
   sigops limit cannot sit in a mempool and later be selected into a block
   template that would make the block invalid.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 1.0.0
 source:

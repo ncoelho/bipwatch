@@ -8,7 +8,7 @@ statement: Clarify in the spec that 1-byte message type IDs and the
   uppercase names in the text and a divergent Rust implementation showed the
   wording was ambiguous.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 1.0.0
 source:

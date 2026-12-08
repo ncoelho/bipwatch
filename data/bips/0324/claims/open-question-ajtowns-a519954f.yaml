@@ -7,7 +7,7 @@ statement: Decide whether the first packet after the garbage terminator should
   always be a headerless version packet whose whole contents drive version
   negotiation.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 0.0.0
 source:

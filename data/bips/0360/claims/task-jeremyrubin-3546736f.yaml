@@ -7,7 +7,7 @@ statement: Correct the witness-size comparison so it no longer claims every P2MR
   spend is larger than a P2TR key-path spend, since short P2MR leaves can be
   smaller.
 subject:
-  name: JeremyRubin
+  name: Jeremy Rubin
   type: person
 applies_to_version: 0.12.1
 source:

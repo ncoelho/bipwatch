@@ -11,7 +11,7 @@ statement: Jeremy Rubin accepted, for the time being, the change adding Speedy
   BIPs already deployed on the network except to fix divergences, and would
   rather describe Speedy Trial afterwards in a separate BIP.
 subject:
-  name: JeremyRubin
+  name: Jeremy Rubin
   type: person
 applies_to_version: 0.0.0
 source:

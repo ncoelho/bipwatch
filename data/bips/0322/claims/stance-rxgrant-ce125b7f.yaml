@@ -7,7 +7,7 @@ statement: rxgrant, responding to doubt that BIP 322 adds value on its own,
   argues that a way to show a UTXO's script can be satisfied is obviously
   valuable.
 subject:
-  name: rxgrant
+  name: Ryan Grant
   type: person
 applies_to_version: 0.0.1
 source:

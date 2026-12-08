@@ -7,7 +7,7 @@ statement: Open a separate small PR changing the BIP 93 reference implementation
   to use Ben Westgate's application-agnostic checksum selector, so it can be
   discussed on its own.
 subject:
-  name: apoelstra
+  name: Andrew Poelstra
   type: person
 applies_to_version: 0.0.0
 source:

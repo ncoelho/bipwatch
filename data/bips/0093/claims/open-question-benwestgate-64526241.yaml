@@ -8,7 +8,7 @@ statement: Decide whether the BIP 85 codex32 application should use CRC padding
   instead of zero padding for threshold-0 master seed outputs, given that CRC
   padding helps filter candidate repairs but adds complexity.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

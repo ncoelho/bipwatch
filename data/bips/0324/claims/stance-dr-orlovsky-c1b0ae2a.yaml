@@ -11,7 +11,7 @@ statement: dr-orlovsky agrees that separating authentication from encryption is
   authentication. He argues that knowing peer identity can be desirable even for
   automatic connections.
 subject:
-  name: dr-orlovsky
+  name: Maxim Orlovsky
   type: person
 applies_to_version: 0.0.0
 source:

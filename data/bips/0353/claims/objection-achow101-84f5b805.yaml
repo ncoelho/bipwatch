@@ -6,7 +6,7 @@ area: design
 statement: Decide whether the BIP 353 DNSSEC proof PSBT output field should take
   the next sequential key type (0x09) instead of 0x35.
 subject:
-  name: achow101
+  name: Andrew Chow
   type: person
 applies_to_version: 0.0.0
 source:

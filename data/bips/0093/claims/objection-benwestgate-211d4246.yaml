@@ -8,7 +8,7 @@ statement: Decide which master seed sizes codex32 ms strings allow, weighing
   against the extra cost and ambiguity that more lengths add to
   insertion/deletion error correction.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

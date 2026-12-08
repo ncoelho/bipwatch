@@ -9,7 +9,7 @@ statement: jlopp believes BIP 361 would have no chance of success without a ZK
   recovery option. His current recommendation is ZK recovery plus hourglass on
   P2PK outputs, so that loss of funds becomes a very small edge case.
 subject:
-  name: jlopp
+  name: Jameson Lopp
   type: person
 applies_to_version: 0.0.0
 source:

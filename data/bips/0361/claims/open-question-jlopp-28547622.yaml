@@ -8,7 +8,7 @@ statement: Decide whether the Phase B restriction on elliptic-curve-only spends
   taking into account that second-layer protocols built on locked coins could
   not rely on settling back to the main chain.
 subject:
-  name: jlopp
+  name: Jameson Lopp
   type: person
 applies_to_version: 0.0.0
 source:

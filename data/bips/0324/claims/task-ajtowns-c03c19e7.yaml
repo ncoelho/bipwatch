@@ -8,7 +8,7 @@ statement: Update BIP 324's message type ID table to claim the one-byte ID that
   BIP 434 (Peer Feature Negotiation) specifies, in step with BIP 434 picking a
   real number.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 0.0.0
 source:
