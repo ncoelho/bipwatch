@@ -56,11 +56,12 @@ const STEP = ['Spec complete', 'Runs in a full node', 'Objections answered', 'Ev
 ---
 <section class="cwrap" aria-labelledby="h-road">
 <div class="shead">
-  <div class="eyebrow">Soft forks · road to activation</div>
-  <h2 id="h-road">{headline}</h2>
+  <div class="eyebrow">Across soft forks</div>
+  <h2 id="h-road">Road to activation</h2>
   <p class="lead">Every open soft fork against the same seven gates, from a finished spec to rules enforced on mainnet.</p>
 </div>
 <div class="panel ch">
+  <h3 class="ph3">{headline}</h3>
 
   {lead && (
     <div class="cols">
@@ -115,6 +116,7 @@ const STEP = ['Spec complete', 'Runs in a full node', 'Objections answered', 'Ev
   .shead h2 { margin: 6px 0 0; font-size: 34px; letter-spacing: -0.02em; line-height: 1.12; font-weight: 650; }
   .shead .lead { margin: 10px 0 0; max-width: 720px; color: var(--muted); }
   .cwrap { display: flex; flex-direction: column; }
+  .ph3 { margin: 0; font-size: 26px; letter-spacing: -0.015em; line-height: 1.2; font-weight: 650; max-width: 760px; }
   .cwrap > .more { margin-top: 16px; font-size: 14px; padding: 0; }
   .ch { margin-top: 24px; padding: 24px; gap: 20px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 18px; display: flex; flex-direction: column; }
   .cols { display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch; }
@@ -168,6 +170,7 @@ const STEP = ['Spec complete', 'Runs in a full node', 'Objections answered', 'Ev
   .fg { color: var(--fg); }
   @media (max-width: 640px) {
     .ch { padding: 16px; }
+    .ph3 { font-size: 22px; }
     .track { grid-template-columns: 1fr; gap: 6px; }
     .track li { flex-direction: row; align-items: center; gap: 10px; }
     .bar { width: 28px; flex: none; }
