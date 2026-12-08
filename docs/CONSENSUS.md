@@ -142,8 +142,8 @@ sample fixtures and swap them out as each real source lands.
 
 | # | Step | Replaces sample | Needs |
 |---|---|---|---|
-| 1 | Merge duplicate handles in `people.yaml` | the data-check banner | review of the list |
-| 2 | Consensus UI from `docs/consensus-ui/` | (all on samples, real developers) | none |
+| 1 | Merge duplicate handles in `people.yaml` (done 2026-12-08) | the data-check banner | review of the list |
+| 2 | Consensus UI from `docs/consensus-ui/` (built 2026-12-08: BIP page widget and Consensus tab, `/consensus/`, homepage module) | (all on samples, real developers) | none |
 | 3 | Chain collector + BIP 54 readiness | `chain-period`, pool rows | mempool.space API |
 | 4 | Signed developer statements (format, CI check, schema) | "Ask to sign" placeholder | none |
 | 5 | Entity registry + organisation statement collector | `companies` | first entries |

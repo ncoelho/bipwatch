@@ -119,7 +119,7 @@ Six dimensions, each scored 0 to 5 (5 = no help needed, `null` = not enough evid
 
 ### Consensus signaling module (designed, not built)
 
-For BIPs in `needs-consensus`. **Planned in `docs/CONSENSUS.md` (2026-12-08)**: four groups, how each one signals, and the order of work. The UI is specified in `docs/consensus-ui/SPEC.md` (four views: a Consensus tab, `/consensus/`, a widget on BIP pages and a homepage module). Design decisions already made:
+For BIPs in `needs-consensus`. **Planned in `docs/CONSENSUS.md` (2026-12-08)**: four groups, how each one signals, and the order of work. The UI is specified in `docs/consensus-ui/SPEC.md` (four views: a Consensus tab, `/consensus/`, a widget on BIP pages and a homepage module), built 2026-12-08 in `site/src/components/consensus/` with the gates and positions in `site/src/lib/consensus.ts`; miners, economic nodes, companies and sentiment still read the sample fixtures and say so. Design decisions already made:
 
 - Rows are four stakeholder groups (owner, 2026-12-08; replaces the earlier six): devs & companies, miners, economic nodes, public sentiment. Sentiment is context only, never part of a verdict.
 - Vocabulary is Bitcoin Core's review language: Concept ACK, Approach ACK, ACK, NACK, conditional (condition stated), needs research, no public position. Objections get their own list with status open / addressed / disputed.
