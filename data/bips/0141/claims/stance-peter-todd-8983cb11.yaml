@@ -1,0 +1,29 @@
+id: stance-peter-todd-8983cb11
+bip: 141
+kind: stance
+stance: concept-ack
+scope: change
+statement: Peter Todd argues that segregated witness should include a second
+  witness scheme that allows 128-bit collision security. He says avoiding that
+  small extra complexity would push much larger complexity, and possible
+  exploits, onto higher layers.
+subject:
+  name: Peter Todd
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20160108185254.GA18199@muck/
+  type: mailing-list
+  title: Time to worry about 80-bit collision attacks or not?
+  date: 2016-01-08
+  retrieved: 2026-12-07
+  quote: |-
+    trying to avoid the relatively
+    small amount of complexity of having two different segregated witness
+    schemes to allow for 128bit security could lead to a significant amount
+    of upper level complexity trying to regain security.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

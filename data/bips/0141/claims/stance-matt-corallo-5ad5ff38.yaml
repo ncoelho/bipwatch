@@ -1,0 +1,28 @@
+id: stance-matt-corallo-5ad5ff38
+bip: 141
+kind: stance
+stance: approach-ack
+scope: proposal
+statement: Matt Corallo backs deploying Segregated Witness as a soft fork rather
+  than raising capacity with a hard fork. He argues it can be deployed quickly
+  once the code is ready, and that gradual ecosystem adoption is a feature
+  because it offers a fee-relief valve. He sees a hard fork as taking years and
+  risking harm to nodes that have not upgraded.
+subject:
+  name: Matt Corallo
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/49257841-66C8-4EF7-980B-73DC604CA591@mattcorallo.com/
+  type: mailing-list
+  title: Segregated Witness in the context of Scaling Bitcoin
+  date: 2015-12-16
+  retrieved: 2026-12-07
+  quote: once the code is ready (probably a six month affair) we can get it
+    deployed very quickly. It's true the ecosystem may take some time to
+    upgrade, but I see that as a feature, not a bug
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

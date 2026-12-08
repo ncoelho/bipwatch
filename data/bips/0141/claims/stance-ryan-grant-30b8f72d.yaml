@@ -1,0 +1,27 @@
+id: stance-ryan-grant-30b8f72d
+bip: 141
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Ryan Grant supports activating segwit. He says the technical
+  consensus for it is clear despite noisy objections, and he proposes a reserved
+  BIP9 bit so that legacy nodes could still follow segwit if it is activated by
+  alternate means.
+subject:
+  name: Ryan Grant
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAMnpzfr5hLFqRm0_KWb6=N8YsD4dfQBtRBPFwfjz-EHA31d34A@mail.gmail.com/
+  type: mailing-list
+  title: extended BIP9 activation of segwit, for legacy nodes
+  date: 2017-04-14
+  retrieved: 2026-12-07
+  quote: |-
+    my read has long been that the technical consensus is clear,
+    despite noisy objections
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

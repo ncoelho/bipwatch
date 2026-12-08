@@ -1,0 +1,26 @@
+id: stance-andrew-15072403
+bip: 141
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Andrew says he likes the idea of Segregated Witness. He objects,
+  though, to deploying it as a soft fork that enforces its rules on all miners,
+  and argues it should be optional.
+subject:
+  name: Andrew
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAL8tG=mfRHidipraCbG7m6V18khf_czWbe=zZN7F6=Ksdae8AQ@mail.gmail.com/
+  type: mailing-list
+  title: The Soft Fork Deception
+  date: 2016-10-27
+  retrieved: 2026-12-07
+  quote: |-
+    I like the idea of
+    Segregated Witness
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

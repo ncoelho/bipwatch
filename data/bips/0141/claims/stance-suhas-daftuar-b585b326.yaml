@@ -1,0 +1,26 @@
+id: stance-suhas-daftuar-b585b326
+bip: 141
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Suhas Daftuar says the Bitcoin network ought to adopt segwit and that
+  its ideas are fundamentally good. He opposes activating it through the BIP 148
+  UASF and favors less disruptive deployment methods.
+subject:
+  name: Suhas Daftuar
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAFp6fsGcKip_R7OH217mXBQ8OK9N_3Ea-1HtRin3EtwzvJaBhQ@mail.gmail.com/
+  type: mailing-list
+  title: I do not support the BIP 148 UASF
+  date: 2017-05-22
+  retrieved: 2026-12-07
+  quote: |-
+    even though I think
+    the Bitcoin network ought to adopt segwit
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

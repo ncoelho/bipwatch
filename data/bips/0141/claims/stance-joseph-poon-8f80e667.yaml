@@ -1,0 +1,27 @@
+id: stance-joseph-poon-8f80e667
+bip: 141
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Joseph Poon speaks favorably of Segregated Witness. He says it
+  prevents badly designed wallets and services from making mistakes and resolves
+  transaction malleability without compromises.
+subject:
+  name: Joseph Poon
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20160226014807.GA23810@lightning.network/
+  type: mailing-list
+  title: SIGHASH_NOINPUT in Segregated Witness
+  date: 2016-02-26
+  retrieved: 2026-12-07
+  quote: |-
+    SegWit itself is very nice in that it
+    prevents improperly designed wallets and services using the bitcoin RPC
+    from making mistakes, you can resolve malleability without compromises
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

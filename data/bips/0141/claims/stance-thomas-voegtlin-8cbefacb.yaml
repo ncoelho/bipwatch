@@ -1,0 +1,26 @@
+id: stance-thomas-voegtlin-8cbefacb
+bip: 141
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Thomas Voegtlin states he fully supports Segregated Witness and its
+  activation by users through BIP148. He proposes threshold signaling to reduce
+  the risks of that activation, not to replace it.
+subject:
+  name: Thomas Voegtlin
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/0a38c993-9269-efb5-7790-e49cd4f7987f@electrum.org/
+  type: mailing-list
+  title: "Proposal: Soft Fork Threshold Signaling"
+  date: 2017-04-13
+  retrieved: 2026-12-07
+  quote: |-
+    I am fully supportive of Segregated Witness and its
+    activation by users through BIP148.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

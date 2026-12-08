@@ -1,0 +1,26 @@
+id: stance-btcdrak-dc907a1e
+bip: 141
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/283
+  title: New witness program definition in BIP141, and related revision in 142 - 144
+statement: btcdrak approved the pull request introducing a new witness program
+  definition in BIP 141, with related revisions to BIPs 142–144.
+subject:
+  name: btcdrak
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/283#issuecomment-172328653
+  type: github
+  title: New witness program definition in BIP141, and related revision in 142 - 144
+  date: 2016-01-17
+  retrieved: 2026-12-07
+  quote: ACK
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: stance-joseph-poon-e625f9ef
+bip: 141
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Joseph Poon views Segregated Witness positively, saying it resolves
+  malleability in nearly every case that matters and gives safe defaults for
+  standard payments. He proposes an additional SIGHASH_NOINPUT flag on top of it
+  for Lightning use cases.
+subject:
+  name: Joseph Poon
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20160226010746.GB10295@lightning.network/
+  type: mailing-list
+  title: SIGHASH_NOINPUT in Segregated Witness
+  date: 2016-02-26
+  retrieved: 2026-12-07
+  quote: |-
+    Segwit is very helpful in resolving malleability in pretty much every
+    case which matters.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

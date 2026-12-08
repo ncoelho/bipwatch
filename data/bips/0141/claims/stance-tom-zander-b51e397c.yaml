@@ -1,0 +1,28 @@
+id: stance-tom-zander-b51e397c
+bip: 141
+kind: stance
+stance: needs-research
+scope: proposal
+statement: Tom Zander calls SegWit the most disruptive and invasive change ever
+  made to Bitcoin and a controversial upgrade that could split the network. He
+  argues that wallet readiness has not been adequately checked, and asks for a
+  longer fallow period before activation for safety.
+subject:
+  name: Tom Zander
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/7939356.11nSWPlGYM@strawberry/
+  type: mailing-list
+  title: Start time for BIP141 (segwit)
+  date: 2016-10-16
+  retrieved: 2026-12-07
+  quote: SegWit is probably the most disruptive and most invasive change ever made
+    to Bitcoin. We have miners actively saying they don't like it and this makes
+    it a contriversial upgrade which means the network may split and other
+    issues.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

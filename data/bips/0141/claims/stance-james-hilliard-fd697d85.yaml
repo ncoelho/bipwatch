@@ -1,0 +1,24 @@
+id: stance-james-hilliard-fd697d85
+bip: 141
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: James Hilliard supports activating Segregated Witness as soon as
+  possible, via mandatory signalling such as BIP91, before any hard fork. He
+  argues this staged rollout is the fastest safe upgrade path.
+subject:
+  name: James Hilliard
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CADvTj4o2pFXZFHALfP-dJ10+AQxfFLVuohcpBn-tupf+CHRBYA@mail.gmail.com/
+  type: mailing-list
+  title: Barry Silbert segwit agreement
+  date: 2017-05-26
+  retrieved: 2026-12-07
+  quote: Use BIP91 or similar to activate BIP141 via mandatory signalling ASAP
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

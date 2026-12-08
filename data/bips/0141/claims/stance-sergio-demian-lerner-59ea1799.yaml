@@ -1,0 +1,25 @@
+id: stance-sergio-demian-lerner-59ea1799
+bip: 141
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Sergio Demian Lerner calls segregated witness a virtuous improvement.
+  He proposes a rule that requires a segwit-style commitment so that covert
+  ASICBOOST use cannot block it.
+subject:
+  name: Sergio Demian Lerner
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAKzdR-rzb6oBq01DQM530pdgNUjzc79yjtYp_HAyF5GZpBPnFw@mail.gmail.com/
+  type: mailing-list
+  title: "BIP Proposal: Inhibiting a covert optimization on the Bitcoin POW function"
+  date: 2017-04-07
+  retrieved: 2026-12-07
+  quote: the protocol interactions of the covert method can block the
+    implementation of virtuous improvements such as segregated witness.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: stance-chris-belcher-91e42f09
+bip: 141
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Chris Belcher welcomed segregated witness and supports activating it
+  on the network as soon as is technically and safely possible.
+subject:
+  name: Chris Belcher
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/ce9180af-dc83-c79f-4134-941acb626dc5@riseup.net/
+  type: mailing-list
+  title: Start time for BIP141 (segwit)
+  date: 2016-10-16
+  retrieved: 2026-12-07
+  quote: |-
+    For the timing, I'd support segwit being usable on the network as soon
+    as is technically and safely possible.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

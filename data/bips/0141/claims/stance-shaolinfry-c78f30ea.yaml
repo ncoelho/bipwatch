@@ -1,0 +1,24 @@
+id: stance-shaolinfry-c78f30ea
+bip: 141
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: shaolinfry supports getting segwit activated. He proposes a new
+  user-activated segwit deployment using BIP8 with a fresh bit and an April 2018
+  timeout as a more measured alternative to BIP148.
+subject:
+  name: shaolinfry
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/X8k9ENqIddjVtibis1I8dLjHNxIUao0rLwZzpyoCNuWlc6Umgu7huGsbBWGhVY6Jd2XEUOVO8MxkgYKTyaNJ23nJbrE8dz7b8JKTBoE5Ljo=@protonmail.ch/
+  type: mailing-list
+  title: I do not support the BIP 148 UASF
+  date: 2017-04-20
+  retrieved: 2026-12-07
+  quote: With BIP8 we could perform a UASF segwit deployment.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

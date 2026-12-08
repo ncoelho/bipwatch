@@ -1,0 +1,28 @@
+id: stance-james-hilliard-a615db20
+bip: 141
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: James Hilliard supports activating Segregated Witness. He proposes a
+  reduced-threshold signalling mechanism to activate it quickly and separately
+  from any hard fork, saying this lets Bitcoin scale without the risks of a
+  rushed combined segwit and hard fork.
+subject:
+  name: James Hilliard
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CADvTj4pQ8eJvzm9UOgC8bYm1ERGuTX7qq+a7etRe55S=KodrHQ@mail.gmail.com/
+  type: mailing-list
+  title: Reduced signalling threshold activation of existing segwit deployment
+  date: 2017-05-22
+  retrieved: 2026-12-07
+  quote: |-
+    By activating segwit immediately and separately from any HF we can
+    scale quickly without risking a rushed combined segwit+HF that would
+    almost certainly cause widespread issues.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,29 @@
+id: stance-matt-corallo-94d793a1
+bip: 141
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Matt Corallo supports moving forward with Segregated Witness as a
+  roughly 2MB soft fork in the short term. He argues that any later hard fork
+  raising the block size should build on SegWit, because SegWit fixes non-linear
+  signature-hashing validation costs.
+subject:
+  name: Matt Corallo
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/56B8EBF8.4050602@mattcorallo.com/
+  type: mailing-list
+  title: On Hardforks in the Context of SegWit
+  date: 2016-02-08
+  retrieved: 2026-12-07
+  quote: |-
+    I'm confident
+    continuing to work towards SegWit as a 2MB-ish soft-fork in the short
+    term with some plans on what a hard fork should look like if we can form
+    broad consensus can go a long way to resolving much of the contention
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

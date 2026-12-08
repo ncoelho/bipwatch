@@ -1,0 +1,24 @@
+id: stance-kree-love-3dae9460
+bip: 141
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Kree Love says they support the development of Segregated Witness,
+  though they argue that this should not mean users face ever-increasing fees
+  under the limited block size.
+subject:
+  name: Kree Love
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/1B1886A2-B2F5-44EB-8916-2F77723E2B10@kreelove.com/
+  type: mailing-list
+  title: Bitcoin fungibility and inscribed sats
+  date: 2023-04-20
+  retrieved: 2026-12-07
+  quote: Whilst I support the development of Lightning Networks and Segregated Witness
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

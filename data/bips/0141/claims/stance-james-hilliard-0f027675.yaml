@@ -1,0 +1,26 @@
+id: stance-james-hilliard-0f027675
+bip: 141
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: James Hilliard implicitly supports activating SegWit. He criticizes
+  segwit2x for bundling it with a hard fork, which he says needlessly
+  complicates and delays SegWit activation.
+subject:
+  name: James Hilliard
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CADvTj4r6aHYd53Zi-kE+MQZoDv-ONdFf6CDmNA8YXgqVdwmR=g@mail.gmail.com/
+  type: mailing-list
+  title: User Activated Soft Fork Split Protection
+  date: 2017-06-08
+  retrieved: 2026-12-07
+  quote: |-
+    And yet segwit2x is insisting on activation bundling which needlessly
+    complicates and delays SegWit activation.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

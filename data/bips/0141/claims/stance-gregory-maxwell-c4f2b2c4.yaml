@@ -1,0 +1,26 @@
+id: stance-gregory-maxwell-c4f2b2c4
+bip: 141
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Gregory Maxwell describes segregated witness as a virtuous
+  improvement to Bitcoin. He proposes a rule to stop covert ASICBOOST because it
+  can block improvements like SegWit.
+subject:
+  name: Gregory Maxwell
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAAS2fgR84898xD0nyq7ykJnB7qkdoCJYnFg6z5WZEUu0+-=mMA@mail.gmail.com/
+  type: mailing-list
+  title: "BIP proposal: Inhibiting a covert attack on the Bitcoin POW function"
+  date: 2017-04-05
+  retrieved: 2026-12-07
+  quote: |-
+    the protocol interactions of the covert method can block the
+    implementation of virtuous improvements such as segregated witness.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

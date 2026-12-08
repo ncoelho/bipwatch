@@ -1,0 +1,25 @@
+id: stance-johnson-lau-08ae71f7
+bip: 141
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Johnson Lau argues that BIP141 (segwit) should be activated first,
+  before any extension block design. He says segwit increases transaction
+  throughput and that the main chain needs its malleability fix.
+subject:
+  name: Johnson Lau
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/B15790EC-B298-4F6A-BEBF-AF8C3DA74EED@xbt.hk/
+  type: mailing-list
+  title: Extension block proposal by Jeffrey et al
+  date: 2017-04-04
+  retrieved: 2026-12-07
+  quote: I see no reason why we couldn’t activate BIP141 first (which could be
+    done in 2 weeks), then work together to make ext block possible.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

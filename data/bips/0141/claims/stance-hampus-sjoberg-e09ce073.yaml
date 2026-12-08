@@ -1,0 +1,24 @@
+id: stance-hampus-sjoberg-e09ce073
+bip: 141
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Hampus Sjöberg supports activating SegWit (BIP141) as soon as
+  possible, ahead of any hardfork to 2MB. He considers the 2MB hardfork in the
+  Silbert agreement poorly designed and too rushed.
+subject:
+  name: Hampus Sjöberg
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAFMkqK_8CfaPmZgwMqGWpRujmmyGKXhZyxK_tQ6f1OMHKdEMJA@mail.gmail.com/
+  type: mailing-list
+  title: Barry Silbert segwit agreement
+  date: 2017-05-22
+  retrieved: 2026-12-07
+  quote: I think it's much better to activate BIP141 ASAP
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

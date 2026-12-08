@@ -1,0 +1,26 @@
+id: stance-douglas-roark-497b7d50
+bip: 141
+kind: stance
+stance: ack
+scope: proposal
+statement: Douglas Roark supports deploying segwit with the proposed November 15
+  start date. He argues that wallet readiness is no reason to delay it, since
+  many wallet developers have already worked on support and users can easily
+  move funds to wallets that support it.
+subject:
+  name: Douglas Roark
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/03831fcd-1fd5-b769-0b3b-41e996894e1f@vt.edu/
+  type: mailing-list
+  title: Start time for BIP141 (segwit)
+  date: 2016-10-16
+  retrieved: 2026-12-07
+  quote: I can't think of a single good reason to hold back SegWit solely due to
+    wallet support.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: stance-gregory-maxwell-dbd4f85a
+bip: 141
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Gregory Maxwell supports segwit, saying it was carefully designed to
+  support Bitcoin's security and stability and is a good improvement worth
+  waiting for, while opposing forced activation via BIP148.
+subject:
+  name: Gregory Maxwell
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAAS2fgRdSOu8N6L3+fBpnye+rM+W6+F=cePy=9oL4tJuCj=Jsw@mail.gmail.com/
+  type: mailing-list
+  title: I do not support the BIP 148 UASF
+  date: 2017-04-14
+  retrieved: 2026-12-07
+  quote: |-
+    Segwit is a good improvement
+    and we should respect it by knowing that it's good enough to wait for
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
