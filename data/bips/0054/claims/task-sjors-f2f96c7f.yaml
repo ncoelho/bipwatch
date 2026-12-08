@@ -7,7 +7,7 @@ statement: Add guidance in the BIP that miners must honour the getblocktemplate
   `mintime` field or use `curtime` unmodified for block timestamps, to stay
   valid under the timewarp fix.
 subject:
-  name: Sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.0.0
 source:

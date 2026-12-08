@@ -7,7 +7,7 @@ statement: Decide whether BIP 341's deployment section should also document the
   activation parameters of the alternative BIP 8-based 'Bitcoin Core
   0.21.0-based Taproot Client' release.
 subject:
-  name: michaelfolkson
+  name: Michael Folkson
   type: person
 applies_to_version: 0.0.0
 source:

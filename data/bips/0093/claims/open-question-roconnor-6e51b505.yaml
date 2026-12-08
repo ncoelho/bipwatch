@@ -7,7 +7,7 @@ statement: Decide whether the choice between the regular and long codex32
   checksum is left to each application (with arbitrary HRPs) or fixed by the
   format itself.
 subject:
-  name: roconnor
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

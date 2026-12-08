@@ -7,7 +7,7 @@ statement: Justify or drop the rule invalidating 64-byte transactions, which the
   author argues is an unnecessary consensus change whose only real benefit is a
   minor SPV bandwidth saving.
 subject:
-  name: evoskuil
+  name: Eric Voskuil
   type: person
 applies_to_version: 0.0.0
 source:

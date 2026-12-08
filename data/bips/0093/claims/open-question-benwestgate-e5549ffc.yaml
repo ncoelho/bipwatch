@@ -7,7 +7,7 @@ statement: Decide whether ms master seeds should accept every even byte length
   from 16 to 64 bytes for SLIP-0039 interconversion, or only the six retained
   sizes, weighing the effect on insertion/deletion recovery.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

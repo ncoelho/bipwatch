@@ -8,7 +8,7 @@ statement: Restrict the BIP85 codex32 application to the first k alphabetical
   share indices, and require threshold 0 for the secret index "s", so that each
   child index and header recovers a single unique secret.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

@@ -7,7 +7,7 @@ statement: Extend the sigops test vector that mixes inputs reaching exactly 2500
   BIP54 sigops with a future Segwit program input so it covers future Segwit
   versions beyond 0, 1 and 2 (for example up to version 16).
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 0.0.0
 source:

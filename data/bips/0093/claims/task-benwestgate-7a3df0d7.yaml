@@ -6,7 +6,7 @@ area: testing
 statement: Add BIP-0173-style valid and invalid test vectors for codex32 strings
   with a generalized human-readable part.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

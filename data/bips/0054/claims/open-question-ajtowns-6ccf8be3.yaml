@@ -6,7 +6,7 @@ area: design
 statement: Decide whether the cleanup soft fork should cap scriptPubKey size
   (e.g. at 105 bytes) to move validation cost to the spending block.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 0.0.0
 source:

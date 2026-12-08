@@ -10,7 +10,7 @@ statement: BenWestgate gave an approach NACK on this pull request correcting
   BIP93's threshold range, saying it hasn't reflected reviewer feedback and that
   the better route is a new PR carrying only the non-HRP changes from PR 2040.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

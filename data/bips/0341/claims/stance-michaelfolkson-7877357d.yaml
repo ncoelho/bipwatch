@@ -12,7 +12,7 @@ statement: michaelfolkson objects to the pull request adding Speedy Trial
   soft-fork-specific BIP, because Speedy Trial may be reused for future soft
   forks and is not Taproot-specific.
 subject:
-  name: michaelfolkson
+  name: Michael Folkson
   type: person
 applies_to_version: 0.0.0
 source:

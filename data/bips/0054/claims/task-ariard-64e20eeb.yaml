@@ -6,7 +6,7 @@ area: testing
 statement: Add sigops-limit test vectors for segwit scripts using CHECKMULTISIG
   preceded by OP_2 through OP_16.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 0.0.0
 source:

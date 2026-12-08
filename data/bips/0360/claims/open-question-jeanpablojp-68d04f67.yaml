@@ -7,7 +7,7 @@ statement: Decide whether a P2MR control byte whose last bit is 0 must make
   validation fail, and state that failure condition explicitly in Script
   Validation (or reword the footnote if it is not enforced).
 subject:
-  name: jeanpablojp
+  name: Jean Pablo
   type: person
 applies_to_version: 0.12.1
 source:

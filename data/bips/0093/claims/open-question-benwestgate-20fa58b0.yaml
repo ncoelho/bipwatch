@@ -8,7 +8,7 @@ statement: Decide whether the BIP85 codex32 application should default the
   identifier to the master pubkey fingerprint, drop that default, or apply it
   only to unshared ms secrets (ms10).
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

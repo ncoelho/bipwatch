@@ -6,7 +6,7 @@ area: writing
 statement: Update the master seed format rules to restrict ms seeds to 128, 160,
   192, 224, 256 and 512 bits and state the valid encoded lengths.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

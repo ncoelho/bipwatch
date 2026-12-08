@@ -7,7 +7,7 @@ part_of: bip 85 codex32 application
 statement: Decide whether the BIP85 codex32 derivation path specifies length as
   bitsize, byte length, or payload-character length.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

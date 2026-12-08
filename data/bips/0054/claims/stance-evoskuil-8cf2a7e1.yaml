@@ -8,7 +8,7 @@ statement: evoskuil opposes one proposed new consensus rule in the Consensus
   unnecessary fix for the security issue it targets, and that its modest
   bandwidth saving for SPV proofs does not justify a new consensus rule.
 subject:
-  name: evoskuil
+  name: Eric Voskuil
   type: person
 applies_to_version: 0.0.0
 source:

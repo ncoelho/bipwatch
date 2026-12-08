@@ -6,7 +6,7 @@ area: testing
 statement: Build a valid test vector reproducing the Murch–Zawy attack, possibly
   at reduced hashrate cost, that a post-BIP54 implementation rejects as invalid.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 0.0.0
 source:

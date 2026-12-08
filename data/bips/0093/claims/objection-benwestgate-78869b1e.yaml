@@ -7,7 +7,7 @@ statement: Settle how codex32 checksums work for strings whose human-readable
   part is not "ms", since other applications (CLN, SLIP-0173) cite BIP 93 for
   such strings.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

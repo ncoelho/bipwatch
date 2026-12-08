@@ -11,7 +11,7 @@ statement: ajtowns proposes clarifying in BIP 324 that 1-byte short message IDs
   keeps a single namespace for message types and makes dynamically allocating
   short IDs simpler.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 1.0.0
 source:

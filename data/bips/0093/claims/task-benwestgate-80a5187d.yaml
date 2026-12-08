@@ -7,7 +7,7 @@ part_of: bip 85 codex32 application
 statement: Add a 103-character share test vector that exercises the BIP85-DRNG,
   and update the existing vectors to match the chosen entropy-source rule.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

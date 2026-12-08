@@ -8,7 +8,7 @@ statement: Update bipsea (BIP85 tooling) to support more than two path
   parameters before the terminal index so it can derive the codex32
   application's new path format.
 subject:
-  name: akarve
+  name: Aneesh Karve
   type: person
 applies_to_version: 0.0.0
 source:

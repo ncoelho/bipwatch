@@ -7,7 +7,7 @@ statement: Move the normative output and witness construction details out of the
   Introduction/Design section into the Specification section so implementers do
   not miss them.
 subject:
-  name: achow101
+  name: Andrew Chow
   type: person
 applies_to_version: 0.8.0
 source:

@@ -8,7 +8,7 @@ statement: Jameson Lopp defends BIP 361 against the charge that it is hostile to
   from stealing bitcoin. He says the BIP continues ideas from his earlier essay
   against quantum recovery of bitcoin.
 subject:
-  name: jlopp
+  name: Jameson Lopp
   type: person
 applies_to_version: 0.0.0
 source:

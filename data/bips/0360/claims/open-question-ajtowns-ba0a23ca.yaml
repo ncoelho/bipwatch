@@ -8,7 +8,7 @@ statement: 'Evaluate whether a "P2TRH" alternative should be adopted instead of
   key from the signature, saving 32 bytes on EC key-path spends while hiding the
   key at rest.'
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 0.12.0
 source:

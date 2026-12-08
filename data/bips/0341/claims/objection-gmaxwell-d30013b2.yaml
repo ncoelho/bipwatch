@@ -7,7 +7,7 @@ statement: Decide whether the signature message commitment to spent
   scriptPubKeys should be folded into the commitment to input amounts, to save
   verifier hashing and reduce data sent to signers.
 subject:
-  name: gmaxwell
+  name: Gregory Maxwell
   type: person
 applies_to_version: 0.0.0
 source:

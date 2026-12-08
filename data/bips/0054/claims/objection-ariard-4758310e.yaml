@@ -7,7 +7,7 @@ statement: Decide whether to drop the rule that the coinbase nSequence must not
   be 0xffffffff, since the nLockTime height check alone makes the coinbase final
   and nSequence could stay free as an extranonce.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 0.0.0
 source:

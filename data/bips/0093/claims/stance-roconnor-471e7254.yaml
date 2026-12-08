@@ -11,7 +11,7 @@ statement: roconnor supports keeping the pull request's restriction of BIP 93
   notes that the common 128-bit and 256-bit seeds, and all sizes the amendment
   allows, remain interconvertible with SLIP-39.
 subject:
-  name: roconnor
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

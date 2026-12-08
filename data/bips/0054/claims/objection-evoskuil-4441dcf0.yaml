@@ -7,7 +7,7 @@ statement: Weigh whether invalidating 64-byte transactions is worth a soft fork
   and mandatory size checks, given that SPV clients can instead verify the
   coinbase Merkle path to learn tree depth at modest bandwidth cost.
 subject:
-  name: evoskuil
+  name: Eric Voskuil
   type: person
 applies_to_version: 0.0.0
 source:

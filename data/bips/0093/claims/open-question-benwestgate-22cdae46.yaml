@@ -7,7 +7,7 @@ part_of: bip 85 codex32 application
 statement: Decide whether to drop the default identifier for secrets and require
   every codex32 string derivation to supply an identifier, as shares already do.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

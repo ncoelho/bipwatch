@@ -7,7 +7,7 @@ statement: "Decide where the speedy trial activation changes to BIP 9 are
   documented: in BIP 9 itself, in a separate activation BIP, or as a delta
   inside BIP 341."
 subject:
-  name: Sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.0.0
 source:

@@ -7,7 +7,7 @@ statement: Decide whether ms master seeds should accept any size from 128 to 256
   bits (plus 512-bit long format) with non-standard sizes merely discouraged, or
   be restricted to the 128/160/192/224/256/512-bit sizes.
 subject:
-  name: roconnor
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

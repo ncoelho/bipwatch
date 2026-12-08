@@ -7,7 +7,7 @@ statement: "Decide where BIP 54's deployment parameters should be specified: in
   the BIP itself after it reaches Complete, or in a separate activation document
   such as bip-0054/activation-202605.md."
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 1.0.0
 source:

@@ -9,7 +9,7 @@ statement: "Document in the BIP85 codex32 application which threshold and share
   an index from 1 to the threshold; any other index is invalid for threshold 0
   or a non-canonical initial share for 2-9."
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

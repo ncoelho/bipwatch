@@ -7,7 +7,7 @@ statement: Add a comparison with BIP 118 (SIGHASH_ANYPREVOUT) to the BIP 448
   rationale, along with delegation, optimised DLCs and use as building blocks
   for future soft forks, as proposed in bips PR 2255.
 subject:
-  name: orfeas
+  name: Orfeas Litos
   type: person
 applies_to_version: 0.0.0
 source:

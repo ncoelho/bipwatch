@@ -7,7 +7,7 @@ part_of: bip 85 codex32 application
 statement: Update the BIP 85 codex32 application so that payload_len is
   restricted to the master seed lengths BIP 93 now allows.
 subject:
-  name: apoelstra
+  name: Andrew Poelstra
   type: person
 applies_to_version: 0.0.0
 source:

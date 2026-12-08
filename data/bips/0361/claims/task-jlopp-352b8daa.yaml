@@ -8,7 +8,7 @@ statement: Research and design a quantum-resistant zero-knowledge proof scheme
   that lets owners recover funds not migrated before the ECDSA/Schnorr
   deprecation deadline.
 subject:
-  name: jlopp
+  name: Jameson Lopp
   type: person
 applies_to_version: 0.0.0
 source:

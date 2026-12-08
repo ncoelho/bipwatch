@@ -8,7 +8,7 @@ statement: "Specify who performs half-aggregation in a CISA deployment: signers
   and wallets only, or relay nodes and mempool logic, given the privacy
   deanonymization risks seen in Mimblewimble."
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 0.0.0
 source:

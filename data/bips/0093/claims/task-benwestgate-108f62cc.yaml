@@ -7,7 +7,7 @@ statement: Re-review the behavior-neutral BIP 93 refactor PR (deduplicated
   specification, reorganized sections, clarified seed-size units, added revision
   history) at its current head.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

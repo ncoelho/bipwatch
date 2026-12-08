@@ -7,7 +7,7 @@ statement: Consider adding timewarp test vectors for a difficulty-adjustment
   block whose previous block's timestamp is 7199, 7200 and 7201 seconds later,
   to exercise the exact boundary of the two-hour grace period.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 0.0.0
 source:

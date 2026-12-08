@@ -9,7 +9,7 @@ statement: "Jameson Lopp, the proposal's author, considers the BIP 361 document
   consensus, and a quantum-resistant zero-knowledge proof scheme for recovering
   funds not migrated before the deadline."
 subject:
-  name: jlopp
+  name: Jameson Lopp
   type: person
 applies_to_version: 0.0.0
 source:

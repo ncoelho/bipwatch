@@ -8,7 +8,7 @@ statement: Specify that the BIP85 codex32 application exits with an explicit
   error, rather than silently producing no output, in the cases where it
   currently says there is no output, to avoid downstream confusion.
 subject:
-  name: akarve
+  name: Aneesh Karve
   type: person
 applies_to_version: 0.0.0
 source:

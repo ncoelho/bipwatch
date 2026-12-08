@@ -7,7 +7,7 @@ statement: Settle whether codex32 should restrict the HRP character set beyond
   BIP-0173, given the objection that doing so breaks compatibility with
   BIP-0173.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

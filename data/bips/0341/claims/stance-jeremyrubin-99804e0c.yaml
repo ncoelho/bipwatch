@@ -10,7 +10,7 @@ statement: Jeremy Rubin said the pull request adding Speedy Trial activation
   parameters to the BIP 341 text should be merged, with other proposed updates
   handled separately.
 subject:
-  name: JeremyRubin
+  name: Jeremy Rubin
   type: person
 applies_to_version: 0.0.0
 source:

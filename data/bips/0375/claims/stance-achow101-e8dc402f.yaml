@@ -9,7 +9,7 @@ change:
 statement: achow101 approved a change to BIP 375 that adds validation of the
   length of the PSBT_OUT_SP_V0_LABEL field.
 subject:
-  name: achow101
+  name: Andrew Chow
   type: person
 applies_to_version: 0.1.1
 source:

@@ -7,7 +7,7 @@ statement: Decide whether codex32 should let encoders pick the padding bits with
   a CRC over the payload instead of random or zero padding, as a separate
   recommendation for deterministic generation.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

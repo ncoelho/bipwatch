@@ -7,7 +7,7 @@ statement: Describe in the motivation the specific SPV-verifier workarounds that
   invalidating 64-byte transactions would make unnecessary, so readers can weigh
   a new consensus rule against the existing workarounds.
 subject:
-  name: evoskuil
+  name: Eric Voskuil
   type: person
 applies_to_version: 0.0.0
 source:

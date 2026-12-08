@@ -7,7 +7,7 @@ statement: 'If #2388 (restoring Script execution at depth zero) is merged,
   update the reference p2mr.py to remove the depth-zero branch and fail an empty
   stack with "missing signature".'
 subject:
-  name: jeanpablojp
+  name: Jean Pablo
   type: person
 applies_to_version: 0.12.1
 source:

@@ -7,7 +7,7 @@ statement: Resolve the objection that codex32's design was never meant to
   support arbitrary human-readable parts, so the generalization should be
   dropped and left to separate BIPs.
 subject:
-  name: roconnor
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

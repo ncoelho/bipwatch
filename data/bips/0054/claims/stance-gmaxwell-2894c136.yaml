@@ -8,7 +8,7 @@ statement: gmaxwell opposes modifying BIP54's timewarp fix to allow a future
   hardfork for this issue, considers using timewarp for it unclean, and is
   concerned that such a change would open room for abuse.
 subject:
-  name: gmaxwell
+  name: Gregory Maxwell
   type: person
 applies_to_version: 0.0.0
 source:

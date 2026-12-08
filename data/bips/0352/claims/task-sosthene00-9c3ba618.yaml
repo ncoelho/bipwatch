@@ -8,7 +8,7 @@ statement: Finish the BIP 392 sp() descriptor implementation in the spdk library
   and try it in the Dana wallet to check that the design works for wallet
   implementers.
 subject:
-  name: Sosthene00
+  name: Sosthene
   type: person
 applies_to_version: 1.1.0
 source:

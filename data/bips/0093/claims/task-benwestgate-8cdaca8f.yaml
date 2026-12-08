@@ -7,7 +7,7 @@ statement: Remove or reword the passage copied from BIP 173 about how the
   human-readable part is processed, since codex32's checksum does not achieve
   BIP 173's HRP error-detection design goal.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

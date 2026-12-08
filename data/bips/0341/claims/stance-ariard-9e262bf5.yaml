@@ -10,7 +10,7 @@ statement: ariard approved the pull request adding Speedy Trial activation
   parameters to BIP 341, only asking whether leaving BIP 340 unmentioned was
   intentional.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 0.0.0
 source:

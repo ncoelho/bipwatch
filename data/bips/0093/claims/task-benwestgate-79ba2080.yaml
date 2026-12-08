@@ -7,7 +7,7 @@ statement: Restructure the specification to first describe the general codex32
   format and then define the codex32 encoding of BIP-0032 master seeds, naming
   an "ms" secret a secret seed or codex32 master seed.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

@@ -6,7 +6,7 @@ area: design
 statement: Justify why BIP 324 defines its own transport encryption scheme
   instead of reusing the Lightning Network's BOLT8 messaging structure.
 subject:
-  name: dr-orlovsky
+  name: Maxim Orlovsky
   type: person
 applies_to_version: 0.0.0
 source:

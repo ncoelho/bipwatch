@@ -8,7 +8,7 @@ statement: Clarify the BIP 375 wording so it does not suggest a new PSBT version
   3. It should say instead that the BIP adds new PSBT fields and that silent
   payments require PSBT version 2 or higher.
 subject:
-  name: Sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 1.0.1
 source:

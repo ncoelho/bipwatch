@@ -7,7 +7,7 @@ statement: Decide whether the PSBT DNSSEC proof field needs to carry the
   human-readable name explicitly, given that the RFC 9102 authentication chain
   already contains the record.
 subject:
-  name: achow101
+  name: Andrew Chow
   type: person
 applies_to_version: 0.0.0
 source:

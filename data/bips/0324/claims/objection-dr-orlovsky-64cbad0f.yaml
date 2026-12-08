@@ -7,7 +7,7 @@ statement: Decide whether the handshake should authenticate the responder with a
   known static key (a Noise_XK-style pattern) instead of an unauthenticated
   exchange of ephemeral keys, to prevent man-in-the-middle attacks.
 subject:
-  name: dr-orlovsky
+  name: Maxim Orlovsky
   type: person
 applies_to_version: 0.0.0
 source:

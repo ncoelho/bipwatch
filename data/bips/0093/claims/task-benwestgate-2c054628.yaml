@@ -7,7 +7,7 @@ statement: Count the expanded HRP in codex32 checksum selection and invalidate
   the 44-, 45- and 46-byte master seed lengths, so no legacy exception is needed
   for strings near the regular checksum limit.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

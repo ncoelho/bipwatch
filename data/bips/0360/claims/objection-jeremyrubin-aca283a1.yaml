@@ -7,7 +7,7 @@ statement: Reconsider making depth-zero P2MR script trees anyone-can-spend,
   since wallet code reused from taproot could accidentally turn a single-leaf
   script into a stealable output; restore script execution at depth zero.
 subject:
-  name: JeremyRubin
+  name: Jeremy Rubin
   type: person
 applies_to_version: 0.12.1
 source:

@@ -9,7 +9,7 @@ statement: Sjors argues that the 600-second backwards grace period in the
   have accurate clocks, and nTime rolling can combine with blocks timestamped in
   the future.
 subject:
-  name: sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.0.0
 source:

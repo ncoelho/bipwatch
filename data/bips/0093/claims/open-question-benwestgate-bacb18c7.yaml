@@ -7,7 +7,7 @@ statement: Decide how the human-readable part's length counts toward the
   93-symbol limit of the 13-character checksum, so that HRP errors stay within
   the detection and correction guarantees.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

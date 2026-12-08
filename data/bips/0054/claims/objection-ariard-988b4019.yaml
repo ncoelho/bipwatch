@@ -7,7 +7,7 @@ statement: Justify or reconsider counting a bare CHECKMULTISIG as 20 signature
   operations versus 1 for OP_1 CHECKMULTISIG, since a party to a collaborative
   transaction could cheaply push it over the 2500 sigops limit.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 1.0.0
 source:

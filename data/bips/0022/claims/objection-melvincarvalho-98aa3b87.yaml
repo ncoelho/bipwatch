@@ -9,7 +9,7 @@ statement: Decide whether the new getblocktemplate fields for coinbase locktime
   into BIP54, so that BIP54's consensus fixes are not tied to added policy
   surface.
 subject:
-  name: melvincarvalho
+  name: Melvin Carvalho
   type: person
 applies_to_version: 0.0.0
 source:

@@ -7,7 +7,7 @@ statement: Clarify in the Simple section exactly what data must be placed on the
   witness stack to form a valid simple signature, rather than relying on readers
   knowing BIP325 challenges.
 subject:
-  name: ZenulAbidin
+  name: Zenul Abidin
   type: person
 applies_to_version: 0.0.1
 source:

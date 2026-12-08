@@ -7,7 +7,7 @@ statement: Wladimir proposed moving BIP 22 (getblocktemplate) to Final status.
   His reason is that it is widely implemented and therefore fixed in place, so
   any changes would need a new BIP.
 subject:
-  name: Wladimir
+  name: Wladimir J. van der Laan
   type: person
 applies_to_version: 0.0.0
 source:

@@ -10,7 +10,7 @@ statement: Sjors gave a concept ACK to the change removing the garbage
   authentication packet from BIP 324, noting he reviewed only the code change
   and not the BIP text changes.
 subject:
-  name: Sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.0.0
 source:

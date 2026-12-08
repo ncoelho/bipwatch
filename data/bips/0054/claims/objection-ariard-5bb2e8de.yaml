@@ -7,7 +7,7 @@ statement: Resolve the objection that requiring the coinbase nSequence to differ
   from 0xffffffff is superfluous if the BIP 54 activation height is buried and
   BIP 30 checks are disabled past it.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 0.0.0
 source:

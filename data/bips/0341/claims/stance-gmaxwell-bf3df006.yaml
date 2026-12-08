@@ -10,7 +10,7 @@ statement: Gregory Maxwell approved the change adding Speedy Trial activation
   parameters for Taproot to BIP 341, pointing to his earlier comment on the
   corresponding Bitcoin Core pull request.
 subject:
-  name: gmaxwell
+  name: Gregory Maxwell
   type: person
 applies_to_version: 0.0.0
 source:

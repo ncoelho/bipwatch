@@ -8,7 +8,7 @@ statement: Pick up the abandoned change that adds the BIP 54 coinbase nLockTime
   and nSequence requirements to the getblocktemplate (GBT) specification, likely
   as a separate document.
 subject:
-  name: Sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 1.0.0
 source:

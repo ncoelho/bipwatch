@@ -7,7 +7,7 @@ statement: "Add invalid test vectors for the new checksum-selection bounds:
   regular checksums at sizes that need the long checksum, expanded lengths 94,
   95 and above 1023, and remove vectors that are now accepted."
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

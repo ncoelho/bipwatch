@@ -11,7 +11,7 @@ statement: In review of a pull request overhauling BIP 322, apoelstra found
   for P2PKH addresses. He said he would personally prefer to deprecate that
   format, but recommending a move away from it would be needlessly breaking.
 subject:
-  name: apoelstra
+  name: Andrew Poelstra
   type: person
 applies_to_version: 0.0.1
 source:

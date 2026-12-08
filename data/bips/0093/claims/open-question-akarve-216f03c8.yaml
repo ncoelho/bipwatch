@@ -8,7 +8,7 @@ statement: Choose the ordering of parameters (identifier, share index, etc.) in
   the BIP 85 codex32 application derivation path from the proposed options,
   accepting that test vectors will change.
 subject:
-  name: akarve
+  name: Aneesh Karve
   type: person
 applies_to_version: 0.0.0
 source:

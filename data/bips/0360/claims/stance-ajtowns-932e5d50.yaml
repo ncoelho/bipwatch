@@ -8,7 +8,7 @@ statement: ajtowns thinks targeting large cold-ish wallets, so they can move to
   features later, is a fair balance for P2MR. He adds that even this limited
   scope needs a lot of tooling work.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 0.11.0
 source:

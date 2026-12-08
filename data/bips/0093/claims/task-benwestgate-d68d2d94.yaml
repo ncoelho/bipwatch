@@ -7,7 +7,7 @@ statement: Update the Backwards Compatibility section to note which previously
   valid seed sizes are removed, and limit SLIP-0039 interconvertibility to
   supported lengths.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

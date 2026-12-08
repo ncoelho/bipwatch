@@ -6,7 +6,7 @@ area: design
 statement: Use SegWit version 2 rather than version 3 for the output's
   scriptPubKey, since versions 0 and 1 are already taken.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 0.9.0
 source:

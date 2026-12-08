@@ -6,7 +6,7 @@ area: activation
 statement: Decide and specify how Taproot activates on testnet, either with its
   own deployment parameters or tied to mainnet activation.
 subject:
-  name: michaelfolkson
+  name: Michael Folkson
   type: person
 applies_to_version: 0.0.0
 source:

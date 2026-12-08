@@ -7,7 +7,7 @@ statement: Decide how checksum selection (regular vs long) interacts with the
   human-readable part when generalizing codex32 to arbitrary HRPs, so that long
   strings are never shorter than regular ones and HRP errors stay correctable.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

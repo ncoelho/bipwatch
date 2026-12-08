@@ -7,7 +7,7 @@ statement: ariard argues that the known DoS surface addressed by the Great
   Consensus Cleanup should be fixed before any block size increase, to keep the
   base-layer network robust.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 0.0.0
 source:

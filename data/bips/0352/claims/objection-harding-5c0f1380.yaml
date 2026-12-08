@@ -9,7 +9,7 @@ statement: Address the attack where a malicious filter server reuses the inputs
   payment address, learning the victim's network identity in a way that
   tweak-data audits cannot detect.
 subject:
-  name: harding
+  name: David A. Harding
   type: person
 applies_to_version: 1.0.0
 source:

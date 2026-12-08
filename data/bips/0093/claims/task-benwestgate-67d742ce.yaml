@@ -8,7 +8,7 @@ statement: Consider a separate proposal for encoding extended keys in long
   codex32 with checksum-covered human-readable parts such as "xpub", "xprv",
   "tpub" and "tprv".
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

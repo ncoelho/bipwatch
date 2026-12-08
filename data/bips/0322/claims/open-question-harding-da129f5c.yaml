@@ -7,7 +7,7 @@ statement: Check whether the default nSequence of 0 in the virtual transactions,
   instead of the usual 0xffffffff, causes warnings or failures in PSBT signers
   such as hardware wallets.
 subject:
-  name: harding
+  name: David A. Harding
   type: person
 applies_to_version: 0.0.1
 source:

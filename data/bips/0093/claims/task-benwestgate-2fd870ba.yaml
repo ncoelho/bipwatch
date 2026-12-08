@@ -7,7 +7,7 @@ statement: "Fix checksum selection so each checksum stays within its period:
   verification enforces the 93 and 1023 maxima, the long checksum is selected
   from expanded length 96, and lengths 94 and 95 are invalid."
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

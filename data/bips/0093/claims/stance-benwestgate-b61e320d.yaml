@@ -12,7 +12,7 @@ statement: BenWestgate does not object to amending BIP 93 to allow every even
   byte length for ms secrets, provided his testing shows that insertion and
   deletion error recovery is not harmed.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

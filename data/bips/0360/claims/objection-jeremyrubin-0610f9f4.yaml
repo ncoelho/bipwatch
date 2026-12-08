@@ -7,7 +7,7 @@ statement: Reconsider making depth-zero P2MR script trees anyone-can-spend as a
   consensus rule, since it is a footgun for users; discouraging them through
   policy instead has been suggested.
 subject:
-  name: JeremyRubin
+  name: Jeremy Rubin
   type: person
 applies_to_version: 0.12.1
 source:

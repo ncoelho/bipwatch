@@ -6,7 +6,7 @@ scope: proposal
 statement: apoelstra told the BIP editor that the new codex32 BIP pull request
   is ready to be merged.
 subject:
-  name: apoelstra
+  name: Andrew Poelstra
   type: person
 applies_to_version: 0.0.0
 source:

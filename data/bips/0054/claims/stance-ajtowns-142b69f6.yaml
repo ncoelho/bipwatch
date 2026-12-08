@@ -10,7 +10,7 @@ statement: ajtowns considers the BIP 54 Consensus Cleanup implementation pull
   request for Bitcoin Inquisition mergeable. He says none of his review comments
   are show-stoppers.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 0.0.0
 source:

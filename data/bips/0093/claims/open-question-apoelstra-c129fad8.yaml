@@ -7,7 +7,7 @@ statement: Decide the length threshold at which codex32 switches from the
   regular checksum to the long checksum, taking the HRP length into account,
   including how the "ms" prefix is handled.
 subject:
-  name: apoelstra
+  name: Andrew Poelstra
   type: person
 applies_to_version: 0.0.0
 source:

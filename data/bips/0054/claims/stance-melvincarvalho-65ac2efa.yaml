@@ -11,7 +11,7 @@ statement: Melvin Carvalho opposes adding coinbase locktime and sequence fields
   otherwise uncontroversial consensus fixes controversial and widen the policy
   surface. He says these additions should be specified separately.
 subject:
-  name: melvincarvalho
+  name: Melvin Carvalho
   type: person
 applies_to_version: 0.0.0
 source:

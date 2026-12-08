@@ -6,7 +6,7 @@ area: design
 statement: Decide to enforce the coinbase nLockTime rule as soon as the soft
   fork activates rather than waiting until block 1,983,702.
 subject:
-  name: sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.0.0
 source:

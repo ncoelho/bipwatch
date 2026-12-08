@@ -5,7 +5,7 @@ status: open
 area: review
 statement: Review the Bitcoin Core implementation of BIP 54 (bitcoin/bitcoin PR 35793).
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 1.0.0
 source:

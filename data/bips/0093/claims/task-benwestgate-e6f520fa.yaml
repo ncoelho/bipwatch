@@ -8,7 +8,7 @@ statement: Update the BIP85 codex32 application so payload_len restrictions are
   defined by the selected profile, removing the old 16–64 byte rule that
   conflicts with BIP93's restricted seed lengths.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

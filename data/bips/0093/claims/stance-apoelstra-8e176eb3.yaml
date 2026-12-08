@@ -10,7 +10,7 @@ statement: apoelstra confirmed his ACK on the latest commit of the pull request
   that fixes BIP 93's checksum selection bounds and restricts `ms` sizes, and
   considers it ready to merge.
 subject:
-  name: apoelstra
+  name: Andrew Poelstra
   type: person
 applies_to_version: 0.0.0
 source:

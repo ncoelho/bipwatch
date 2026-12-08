@@ -7,7 +7,7 @@ statement: Drop the node-side justifications for invalidating 64-byte
   transactions (earlier malleation detection, caching invalid block hashes,
   unique block identification) and justify the rule on its SPV benefits instead.
 subject:
-  name: evoskuil
+  name: Eric Voskuil
   type: person
 applies_to_version: 0.0.0
 source:

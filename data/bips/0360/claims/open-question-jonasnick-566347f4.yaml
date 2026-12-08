@@ -6,7 +6,7 @@ area: design
 statement: Justify the use of double SHA-256 in the output commitment, or drop
   it; the current spec now uses BIP 341 tagged hashes instead.
 subject:
-  name: jonasnick
+  name: Jonas Nick
   type: person
 applies_to_version: 0.6.1
 source:

@@ -7,7 +7,7 @@ statement: Jeremy Rubin objected to invalidating 64-byte witness-stripped
   transactions to benefit SPV users, arguing that better alternatives exist; the
   BIP authors needed to decide between invalidation and those alternatives.
 subject:
-  name: JeremyRubin
+  name: Jeremy Rubin
   type: person
 applies_to_version: 1.0.0
 source:

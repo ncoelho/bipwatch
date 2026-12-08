@@ -7,7 +7,7 @@ statement: Avoid inheriting bech32's arbitrary-length HRP rules, which can let
   HRP errors go undetected, by keeping the expanded HRP within the checksum's
   guaranteed period so HRP errors stay detectable and correctable.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

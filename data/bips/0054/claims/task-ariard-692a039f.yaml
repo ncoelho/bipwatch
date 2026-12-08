@@ -7,7 +7,7 @@ statement: Clarify the 64-byte transaction rule by explicitly referencing BIP
   144 so it is unambiguous whether the witness marker and flag bytes count
   toward the witness-stripped serialized size.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 1.0.0
 source:

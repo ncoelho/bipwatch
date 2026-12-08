@@ -12,7 +12,7 @@ statement: BenWestgate argues that the proposed generalization of codex32 to any
   operations can then sit above the application layer and that error-detection
   guarantees stay consistent.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

@@ -9,7 +9,7 @@ statement: Set up a registry for the profile numbers in the BIP 85 codex32
   applications to register an HRP's profile rather than picking one, so profile
   numbers do not collide.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

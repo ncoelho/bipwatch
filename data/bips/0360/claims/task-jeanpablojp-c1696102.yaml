@@ -6,7 +6,7 @@ area: writing
 statement: Add an explicit "Fail if" clause in Script Validation for a control
   byte whose low bit is not 1.
 subject:
-  name: jeanpablojp
+  name: Jean Pablo
   type: person
 applies_to_version: 0.12.1
 source:

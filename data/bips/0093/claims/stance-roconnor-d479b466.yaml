@@ -12,7 +12,7 @@ statement: "Russell O'Connor supports amending BIP 93 to restrict the allowed
   would also not oppose limiting sizes further to the BIP-39 entropy sizes, but
   hesitates to make breaking changes twice."
 subject:
-  name: roconnor
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

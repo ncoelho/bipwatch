@@ -9,7 +9,7 @@ change:
 statement: ajtowns approved the pull request amending BIP 341 so that the
   signature message commits to the scriptPubKeys of all spent outputs.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 0.0.0
 source:

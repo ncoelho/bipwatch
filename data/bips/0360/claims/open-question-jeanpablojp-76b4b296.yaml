@@ -6,7 +6,7 @@ area: testing
 statement: Decide whether the depth-0 single-leaf construction test vector
   should carry a warning that such outputs are anyone-can-spend.
 subject:
-  name: jeanpablojp
+  name: Jean Pablo
   type: person
 applies_to_version: 0.12.1
 source:

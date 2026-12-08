@@ -8,7 +8,7 @@ statement: "Decide how codex32 is generalized beyond the \"ms\" prefix: whether
   ASCII 96 to 126), what the maximum HRP length is, and list each registered
   HRP's maximum string length in a table."
 subject:
-  name: apoelstra
+  name: Andrew Poelstra
   type: person
 applies_to_version: 0.0.0
 source:

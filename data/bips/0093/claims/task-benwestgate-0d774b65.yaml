@@ -7,7 +7,7 @@ statement: Decide whether to restrict valid master seed lengths so that encoded
   string lengths are spread far enough apart to reduce ambiguity for
   insert/delete error correction.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

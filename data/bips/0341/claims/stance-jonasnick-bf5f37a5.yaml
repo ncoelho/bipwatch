@@ -9,7 +9,7 @@ change:
 statement: jonasnick approved the pull request that adds an aux_rand argument to
   the taproot_sign_key function in BIP 341's example code.
 subject:
-  name: jonasnick
+  name: Jonas Nick
   type: person
 applies_to_version: 0.0.0
 source:

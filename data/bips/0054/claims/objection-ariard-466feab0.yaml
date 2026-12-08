@@ -7,7 +7,7 @@ statement: Resolve the objection that requiring a non-final coinbase nSequence
   is superfluous and that relying on proof-of-work ordering would be a simpler
   way to avoid coinbase duplicates.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 0.0.0
 source:

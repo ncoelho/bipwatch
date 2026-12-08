@@ -7,7 +7,7 @@ statement: Reword the description of the 64-byte signature format so it no
   longer suggests that a 65-byte signature with a 0x00 SIGHASH_DEFAULT byte is
   allowed.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 0.0.0
 source:

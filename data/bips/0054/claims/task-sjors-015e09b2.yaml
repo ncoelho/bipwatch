@@ -7,7 +7,7 @@ statement: State clearly in the BIP that miners must upgrade their mining pool
   software, not just their node, before activation so that coinbase transactions
   set nLockTime correctly.
 subject:
-  name: Sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.0.0
 source:

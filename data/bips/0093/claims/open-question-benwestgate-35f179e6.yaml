@@ -7,7 +7,7 @@ statement: Decide whether the codex32 checksum variant should be chosen from the
   combined length of the expanded HRP plus data, so the HRP length limit need
   not be tighter than BIP-0173's.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

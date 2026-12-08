@@ -5,7 +5,7 @@ status: addressed
 area: testing
 statement: Include the resulting master xprv in each test vector.
 subject:
-  name: roconnor-blockstream
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

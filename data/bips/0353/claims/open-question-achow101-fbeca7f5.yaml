@@ -7,7 +7,7 @@ statement: Decide whether the PSBT DNSSEC proof field needs special handling for
   RRSIGs that cover multiple RRs, which must all be included to verify the
   signature.
 subject:
-  name: achow101
+  name: Andrew Chow
   type: person
 applies_to_version: 0.0.0
 source:

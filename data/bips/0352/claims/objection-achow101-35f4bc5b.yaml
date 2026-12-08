@@ -8,7 +8,7 @@ statement: Decide whether the silent payment descriptor needs its own dedicated
   key expression (spscan/spspend) or can use existing key expressions as
   separate scan and spend arguments.
 subject:
-  name: achow101
+  name: Andrew Chow
   type: person
 applies_to_version: 1.0.2
 source:

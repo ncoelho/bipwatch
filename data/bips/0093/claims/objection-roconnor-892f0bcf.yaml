@@ -7,7 +7,7 @@ statement: Decide whether BIP 93 should specify CRC-based selection of padding
   bits; Russell O'Connor objects that readers cannot tell CRC padding from
   random padding, so it adds little beyond codex32 error correction.
 subject:
-  name: roconnor
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

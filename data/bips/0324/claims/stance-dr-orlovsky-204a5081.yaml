@@ -7,7 +7,7 @@ statement: dr-orlovsky approved the pull request adding the BIP324 v2 P2P
   transport protocol specification, saying all their questions had been
   answered.
 subject:
-  name: dr-orlovsky
+  name: Maxim Orlovsky
   type: person
 applies_to_version: 0.0.0
 source:

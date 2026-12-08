@@ -7,7 +7,7 @@ statement: Decide whether the spec should define an ordering of labeled spend
   keys within each scan-key group when sending, since the order changes the
   generated outputs.
 subject:
-  name: Sosthene00
+  name: Sosthene
   type: person
 applies_to_version: 0.0.0
 source:

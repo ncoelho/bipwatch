@@ -10,7 +10,7 @@ statement: Sjors approved the change adding speedy trial activation parameters
   to BIP 341. He noted he only mildly prefers height-based activation and does
   not consider that a show stopper.
 subject:
-  name: Sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.0.0
 source:

@@ -7,7 +7,7 @@ statement: rxgrant defends BIP 322's approach of leaving the purpose or meaning
   of a signature to the signed message itself, rather than defining it inside
   BIP 322. He argues this objection should not derail the proposal.
 subject:
-  name: rxgrant
+  name: Ryan Grant
   type: person
 applies_to_version: 0.0.1
 source:

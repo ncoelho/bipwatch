@@ -9,7 +9,7 @@ change:
 statement: ajtowns ACKed the change to BIP 324 that removes the separate garbage
   authentication packet, a breaking protocol change.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 0.0.0
 source:

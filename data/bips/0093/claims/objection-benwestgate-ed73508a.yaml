@@ -7,7 +7,7 @@ statement: Make checksum selection (regular vs long) defined by the format
   itself rather than by the application's HRP, so a decoder can tell which
   checksum applies even when the HRP may be corrupted.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

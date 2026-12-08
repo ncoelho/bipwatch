@@ -7,7 +7,7 @@ statement: Explain in a footnote why the coinbase transaction is exempt from the
   signature operations limit (its scriptSig size is constrained so the limit
   cannot be reached).
 subject:
-  name: Sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.0.0
 source:

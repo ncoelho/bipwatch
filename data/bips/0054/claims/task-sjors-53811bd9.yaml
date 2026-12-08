@@ -7,7 +7,7 @@ statement: State explicitly that the signature operation limit counts only
   operations in inputs (scriptSig and the spent scriptPubKey), not in the
   transaction's own output scriptPubKeys such as bare multisig.
 subject:
-  name: Sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.0.0
 source:

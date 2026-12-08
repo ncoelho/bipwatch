@@ -8,7 +8,7 @@ statement: Keep the set of labels in use out of the sp() descriptor, since
   listing them makes the descriptor variable; document label range choices in
   BIP 352 or a separate BIP instead.
 subject:
-  name: achow101
+  name: Andrew Chow
   type: person
 applies_to_version: 1.0.2
 source:

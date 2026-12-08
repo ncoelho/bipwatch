@@ -6,7 +6,7 @@ area: writing
 statement: Qualify the checksum's failure-to-detect probability claims so they
   refer to random (uniformly random) errors rather than errors in general.
 subject:
-  name: apoelstra
+  name: Andrew Poelstra
   type: person
 applies_to_version: 0.0.0
 source:

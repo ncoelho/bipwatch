@@ -6,7 +6,7 @@ area: writing
 statement: Note that sharing BIP 32 xpubs exposes public keys to quantum attack
   even when no coins are ever sent to the derived addresses.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 0.6.1
 source:

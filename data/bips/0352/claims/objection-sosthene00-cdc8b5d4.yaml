@@ -7,7 +7,7 @@ statement: Warn implementers that scanning must continue to higher k after a
   cryptographic match even if the matched output is ignored by wallet policy
   (e.g. below dust), or later outputs to the same recipient will be missed.
 subject:
-  name: Sosthene00
+  name: Sosthene
   type: person
 applies_to_version: 1.0.2
 source:

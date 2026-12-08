@@ -6,7 +6,7 @@ area: writing
 statement: Add a rationale section explaining why codex32 encodes BIP32 master
   seeds rather than BIP-0039 entropy.
 subject:
-  name: roconnor-blockstream
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

@@ -7,7 +7,7 @@ statement: Clarify that the checksum's detection guarantee beyond 8 errors
   applies only to random errors, since adversarial error patterns of 9 or more
   characters can be constructed that pass the checksum.
 subject:
-  name: apoelstra
+  name: Andrew Poelstra
   type: person
 applies_to_version: 0.0.0
 source:

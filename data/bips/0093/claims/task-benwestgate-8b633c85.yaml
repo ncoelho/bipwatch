@@ -7,7 +7,7 @@ statement: "Generalize the codex32 human-readable part in BIP 93 along BIP 173
   lines (PR #2040), and reword the application-restriction sentence so it
   applies to the payload rather than the whole string."
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

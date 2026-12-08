@@ -10,7 +10,7 @@ statement: Antoine Riard supports splitting the Consensus Cleanup protocol
   changes into independent BIPs, because separate BIPs allow separate activation
   flags and let people support some fixes without supporting all of them.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 1.0.0
 source:

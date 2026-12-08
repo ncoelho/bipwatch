@@ -7,7 +7,7 @@ statement: Increase the timewarp fix grace period from 600 seconds to 2 hours so
   that nTime rolling combined with inaccurate peer clocks does not risk invalid
   blocks.
 subject:
-  name: sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.0.0
 source:

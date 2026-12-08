@@ -8,7 +8,7 @@ statement: Produce a formal security proof that using a MuSig aggregate key as
   the silent payment spend key (as allowed by musig() inside sp() descriptors)
   is safe.
 subject:
-  name: achow101
+  name: Andrew Chow
   type: person
 applies_to_version: 1.1.0
 source:

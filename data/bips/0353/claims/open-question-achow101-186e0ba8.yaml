@@ -7,7 +7,7 @@ statement: Specify how validators of a PSBT DNSSEC proof should treat RRSIG
   validity periods, given the delay that can occur between PSBT updating and
   signing.
 subject:
-  name: achow101
+  name: Andrew Chow
   type: person
 applies_to_version: 0.0.0
 source:

@@ -7,7 +7,7 @@ statement: Clarify in the introduction that the new silent payment fields extend
   PSBT version 2 (minimum PSBT version 2) and do not introduce a new PSBT
   version.
 subject:
-  name: Sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.1.0
 source:

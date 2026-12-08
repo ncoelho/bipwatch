@@ -8,7 +8,7 @@ statement: 'Decide the codex32 length limit for regular checksums when
   with per-HRP restrictions, or shorten it so error detection also covers the
   HRP.'
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

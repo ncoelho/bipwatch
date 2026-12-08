@@ -6,7 +6,7 @@ area: design
 statement: Restrict the allowed master seed payload lengths for the "ms" HRP in
   a helper change, while other applications keep the wider length range.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

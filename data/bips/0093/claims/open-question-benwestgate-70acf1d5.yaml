@@ -7,7 +7,7 @@ statement: Decide whether codex32 length limits should keep the human-readable
   part within the checksum's error-detection guarantee, or drop the length
   restriction and not promise detection of HRP errors.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

@@ -7,7 +7,7 @@ statement: OrfeasLitos favors BIP 448's approach over APO. He argues it achieves
   most of what APO does while adding only three simple opcodes and minimal new
   script powers, which makes scripts and future updates easier to reason about.
 subject:
-  name: OrfeasLitos
+  name: Orfeas Litos
   type: person
 applies_to_version: 0.0.0
 source:

@@ -10,7 +10,7 @@ statement: Jeremy Rubin opposes the proposed BIP 360 change making depth-zero
   script trees anyone-can-spend as a consensus rule, arguing it could instead be
   discouraged via policy.
 subject:
-  name: JeremyRubin
+  name: Jeremy Rubin
   type: person
 applies_to_version: 0.12.1
 source:

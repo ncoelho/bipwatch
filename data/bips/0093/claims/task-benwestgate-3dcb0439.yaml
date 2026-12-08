@@ -7,7 +7,7 @@ statement: Rewrite the BIP 93 generalization PR (#2040) so codex32 becomes a
   fully generalized checksummed SSSS-aware base32 format for seeds with any HRP,
   and add a Compatibility section.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

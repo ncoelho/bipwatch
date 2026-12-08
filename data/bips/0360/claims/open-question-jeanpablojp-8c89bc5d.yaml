@@ -7,7 +7,7 @@ statement: Decide whether validation must fail when the control byte's low bit
   is not 1, and either add an explicit fail clause to the validation steps or
   reword the footnote and drop the enforcing test case.
 subject:
-  name: jeanpablojp
+  name: Jean Pablo
   type: person
 applies_to_version: 0.12.1
 source:

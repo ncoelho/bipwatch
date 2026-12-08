@@ -6,7 +6,7 @@ area: activation
 statement: Decide when and with which parameters to specify Taproot's testnet
   activation, possibly only after it activates on mainnet.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 0.0.0
 source:

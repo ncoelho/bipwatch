@@ -7,7 +7,7 @@ statement: Add a footnote explaining that a Cryptographically Relevant Quantum
   Computer is only loosely defined today, and is understood here as a
   hardware-agnostic machine able to run Shor's algorithm efficiently.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 0.6.1
 source:

@@ -7,7 +7,7 @@ statement: Decide whether the sunset should reject every legacy checksig opcode
   outright, or only scripts that lack an accompanying post-quantum checksig
   opcode, to avoid users accidentally locking their funds.
 subject:
-  name: jlopp
+  name: Jameson Lopp
   type: person
 applies_to_version: 0.0.0
 source:

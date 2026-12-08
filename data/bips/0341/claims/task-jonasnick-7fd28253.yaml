@@ -7,7 +7,7 @@ statement: Make the proposed BIP 341 signature-message test vectors part of the
   reference implementation's test harness, so they are checked against the
   consensus code.
 subject:
-  name: jonasnick
+  name: Jonas Nick
   type: person
 applies_to_version: 0.0.0
 source:

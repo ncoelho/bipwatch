@@ -7,7 +7,7 @@ statement: Resolve the objection that requiring the coinbase nSequence to be
   non-final is unnecessary given the nLockTime rule, and that the field could
   instead be left free for an extranonce or a future commitment.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 0.0.0
 source:

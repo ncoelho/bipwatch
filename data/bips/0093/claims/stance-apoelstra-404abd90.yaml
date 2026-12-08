@@ -14,7 +14,7 @@ statement: Andrew Poelstra supports generalizing codex32 to arbitrary HRPs if
   specification. He agrees with the PR's non-HRP fixes and wants them split into
   their own PR.
 subject:
-  name: apoelstra
+  name: Andrew Poelstra
   type: person
 applies_to_version: 0.0.0
 source:

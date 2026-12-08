@@ -6,7 +6,7 @@ area: design
 statement: Add the NULLDUMMY rule (the extra CHECKMULTISIG stack item must be
   the empty push) to the required validation rules.
 subject:
-  name: apoelstra
+  name: Andrew Poelstra
   type: person
 applies_to_version: 0.0.1
 source:

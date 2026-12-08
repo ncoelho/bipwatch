@@ -6,7 +6,7 @@ area: testing
 statement: Add three test vectors for codex32 strings using the Core Lightning
   'cl' human-readable part (HSM secret) application.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

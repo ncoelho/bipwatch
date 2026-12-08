@@ -10,7 +10,7 @@ statement: "Jeremy Rubin considers pull request #1104, which adds Speedy Trial
   activation parameters to BIP 341, ready to merge. He argues the dispute over
   BIP editor accountability is a separate issue."
 subject:
-  name: JeremyRubin
+  name: Jeremy Rubin
   type: person
 applies_to_version: 0.0.0
 source:

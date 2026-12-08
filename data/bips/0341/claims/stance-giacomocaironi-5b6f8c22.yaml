@@ -10,7 +10,7 @@ statement: giacomocaironi approved the pull request adding SigMsg test vectors
   to BIP 341, and wants them merged as soon as possible provided Bitcoin Core
   passes the tests.
 subject:
-  name: giacomocaironi
+  name: Giacomo Caironi
   type: person
 applies_to_version: 0.0.0
 source:

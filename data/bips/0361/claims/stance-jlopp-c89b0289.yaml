@@ -9,7 +9,7 @@ change:
 statement: jlopp approved a pull request making corrections to BIP 361's text on
   rescue protocols, apart from one minor nit.
 subject:
-  name: jlopp
+  name: Jameson Lopp
   type: person
 applies_to_version: 0.0.0
 source:

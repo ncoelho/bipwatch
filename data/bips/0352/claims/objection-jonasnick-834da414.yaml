@@ -7,7 +7,7 @@ statement: Replace the input hash built by summing per-outpoint hashes. Wagner's
   generalized birthday algorithm makes that construction neither preimage- nor
   collision-resistant against an adversary.
 subject:
-  name: jonasnick
+  name: Jonas Nick
   type: person
 applies_to_version: 0.0.0
 source:

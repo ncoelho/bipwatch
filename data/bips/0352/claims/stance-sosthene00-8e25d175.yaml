@@ -11,7 +11,7 @@ statement: "Sosthene00 supports the suggested change to BIP 352's sending test
   address to its generated taproot outputs. He notes he already removed amounts
   from his own tests without affecting determinism."
 subject:
-  name: Sosthene00
+  name: Sosthene
   type: person
 applies_to_version: 0.0.0
 source:

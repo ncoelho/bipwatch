@@ -7,7 +7,7 @@ statement: Decide whether BIP 54's activation parameters will be added to the
   BIP itself after it reached Complete, or specified in a separate deployment
   BIP.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 1.0.0
 source:

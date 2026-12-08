@@ -8,7 +8,7 @@ statement: Extend getblocktemplate to expose the BIP 54 coinbase requirements,
   and update the Stratum v1 software that relies on that RPC to use the new
   fields.
 subject:
-  name: Sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.0.0
 source:

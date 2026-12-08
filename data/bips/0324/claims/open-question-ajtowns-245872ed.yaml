@@ -6,7 +6,7 @@ area: design
 statement: Decide whether ADDR still needs a short message type ID, given that
   v2 clients might be expected to use ADDRV2 instead.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 0.0.0
 source:

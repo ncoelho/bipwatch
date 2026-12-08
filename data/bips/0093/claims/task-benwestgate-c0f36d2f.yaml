@@ -6,7 +6,7 @@ area: design
 statement: Decide whether to recommend setting master seed padding bits with a
   CRC code for extra error detection instead of leaving them arbitrary.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

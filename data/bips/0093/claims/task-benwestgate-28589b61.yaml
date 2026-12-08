@@ -7,7 +7,7 @@ statement: Add an ms_decode reference function to the master seed format section
   that decodes a codex32 master seed string all the way to seed bytes, alongside
   an ms_encode counterpart.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

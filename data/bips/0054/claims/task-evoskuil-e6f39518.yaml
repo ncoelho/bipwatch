@@ -6,7 +6,7 @@ area: writing
 statement: Describe the existing SPV workarounds that invalidating 64-byte
   transactions replaces in enough detail for readers to weigh the tradeoff.
 subject:
-  name: evoskuil
+  name: Eric Voskuil
   type: person
 applies_to_version: 0.0.0
 source:

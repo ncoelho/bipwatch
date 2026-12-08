@@ -6,7 +6,7 @@ area: writing
 statement: Explain in the "For an existing secret" section which seed lengths
   use the regular codex32 checksum and which use long codex32.
 subject:
-  name: apoelstra
+  name: Andrew Poelstra
   type: person
 applies_to_version: 0.0.0
 source:

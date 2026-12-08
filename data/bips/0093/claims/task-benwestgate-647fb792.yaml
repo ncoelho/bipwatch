@@ -7,7 +7,7 @@ statement: Make codex32 checksum selection depend on the full expanded length
   including the HRP, and drop the legacy 'ms' window that allowed up to 93 data
   characters with the regular checksum.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

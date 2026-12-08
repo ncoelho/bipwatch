@@ -6,7 +6,7 @@ area: activation
 statement: Specify the Taproot activation parameters for testnet, which had been
   dropped and marked TBD.
 subject:
-  name: achow101
+  name: Andrew Chow
   type: person
 applies_to_version: 0.0.0
 source:

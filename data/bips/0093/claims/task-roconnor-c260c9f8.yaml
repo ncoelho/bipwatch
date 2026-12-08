@@ -7,7 +7,7 @@ statement: Decide which master seed bit sizes codex32 permits, including whether
   160-bit seeds are allowed and whether odd lengths such as 96-character ms
   strings are deprecated.
 subject:
-  name: roconnor
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

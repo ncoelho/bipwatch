@@ -7,7 +7,7 @@ statement: Refactor the overlapping "For a fresh secret" and "For an existing
   secret" share-generation sections to remove duplication, so readers do not
   miss requirements such as choosing initial share indices alphabetically.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

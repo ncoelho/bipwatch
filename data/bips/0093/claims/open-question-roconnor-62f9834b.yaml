@@ -6,7 +6,7 @@ area: design
 statement: Decide whether BIP 93 should restrict master seed lengths to 128,
   160, 192, 224, 256 and 512 bits.
 subject:
-  name: roconnor
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

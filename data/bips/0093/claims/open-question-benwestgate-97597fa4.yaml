@@ -8,7 +8,7 @@ statement: Decide how to consolidate the BIP85 codex32 derivation paths, such as
   deriving the codex32 identifier from the bech32 encoding of the BIP85 index
   and choosing a fallback once the index exceeds 32^4.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

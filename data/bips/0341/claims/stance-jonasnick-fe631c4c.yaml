@@ -10,7 +10,7 @@ statement: Jonas Nick welcomed the pull request adding test vectors to BIP 341,
   finding them sufficiently exhaustive for common constructions, though he
   suggested moving them into a dedicated file.
 subject:
-  name: jonasnick
+  name: Jonas Nick
   type: person
 applies_to_version: 0.0.0
 source:

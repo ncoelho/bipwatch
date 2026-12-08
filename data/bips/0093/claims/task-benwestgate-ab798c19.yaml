@@ -6,7 +6,7 @@ area: testing
 statement: Write test vectors for the change restricting ms master seed lengths
   to the supported sizes.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

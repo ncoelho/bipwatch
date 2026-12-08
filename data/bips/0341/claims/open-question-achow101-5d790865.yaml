@@ -7,7 +7,7 @@ statement: Decide the testnet activation parameters for the Speedy Trial
   deployment of Taproot, which had not been discussed and were chosen ad hoc by
   Ava Chow.
 subject:
-  name: achow101
+  name: Andrew Chow
   type: person
 applies_to_version: 0.0.0
 source:

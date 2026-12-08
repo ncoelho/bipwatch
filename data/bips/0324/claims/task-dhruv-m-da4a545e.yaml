@@ -6,7 +6,7 @@ area: design
 statement: Remove 1-byte message type ID allocations for messages that are sent
   at most once per connection per direction.
 subject:
-  name: Dhruv M
+  name: Dhruv Mehta
   type: person
 applies_to_version: 0.0.0
 source:

@@ -12,7 +12,7 @@ statement: Ben Westgate concept-ACKs the suggestion to restrict BIP 93 master
   checksum-selection bounds must also be corrected so that later applications
   are not left with unsafe checksum selection.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

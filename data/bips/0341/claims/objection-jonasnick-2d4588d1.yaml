@@ -6,7 +6,7 @@ area: activation
 statement: Justify why the Speedy Trial deployment changes the BIP9 state
   transitions instead of simply moving the timeout two weeks earlier.
 subject:
-  name: jonasnick
+  name: Jonas Nick
   type: person
 applies_to_version: 0.0.0
 source:

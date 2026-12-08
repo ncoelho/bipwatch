@@ -7,7 +7,7 @@ part_of: bitcoin inquisition
 statement: Decide whether the implementation's timewarp checks should be skipped
   when fPowNoRetargeting is set, exempting regtest.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 0.0.0
 source:

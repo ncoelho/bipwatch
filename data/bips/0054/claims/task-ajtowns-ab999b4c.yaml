@@ -7,7 +7,7 @@ statement: "Specify precisely how signature operations are counted for the new
   limit: CHECKMULTISIG counts by an immediately preceding OP_1..OP_16 (otherwise
   20), and opcodes in unexecuted branches are counted."
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 0.0.0
 source:

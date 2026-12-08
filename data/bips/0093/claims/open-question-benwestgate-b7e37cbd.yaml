@@ -7,7 +7,7 @@ statement: Decide whether codex32 should enforce maximum length limits itself or
   leave them to each application and only warn about the length beyond which
   8-error detection is lost.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

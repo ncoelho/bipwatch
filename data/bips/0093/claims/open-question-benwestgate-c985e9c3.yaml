@@ -7,7 +7,7 @@ statement: Decide whether the BIP 93 text should include higher-level encoders
   for both master seeds and shares, or leave encode/decode functions to
   reference implementations as BIP 173 does.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

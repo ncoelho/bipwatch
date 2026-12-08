@@ -8,7 +8,7 @@ statement: Avoid PSBT silent payment fields that depend on input ordering or
   lists of input indexes, since inputs can be added or removed while Inputs
   Modifiable is set.
 subject:
-  name: achow101
+  name: Andrew Chow
   type: person
 applies_to_version: 1.0.0
 source:

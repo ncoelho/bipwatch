@@ -6,7 +6,7 @@ area: review
 statement: "Review Ben Westgate's PR #2040, which generalizes BIP 93 to support
   any human-readable prefix for applications beyond master seeds."
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

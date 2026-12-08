@@ -9,7 +9,7 @@ statement: Decide whether the BIP85 codex32 application (app 93') should seed
   512 bits or fewer are needed, following the outcome of the separate BIP85
   clarification.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

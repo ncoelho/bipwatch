@@ -7,7 +7,7 @@ statement: Check whether any coinbase transaction mined before nLockTime
   enforcement in 0.2.6 violates the BIP34 height rule and has an nLockTime above
   height 1,983,702, which could allow a duplicate coinbase.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 0.0.0
 source:

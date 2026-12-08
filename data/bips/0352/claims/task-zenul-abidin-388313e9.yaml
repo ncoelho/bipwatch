@@ -7,7 +7,7 @@ part_of: electrum silent payments plugin
 statement: Add support for Taproot inputs, batching, payjoin and swaps to the
   Electrum silent payments sender plugin.
 subject:
-  name: Zenul_Abidin
+  name: Zenul Abidin
   type: person
 applies_to_version: 1.1.1
 source:

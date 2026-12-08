@@ -8,7 +8,7 @@ statement: Decide whether the choice between regular and long codex32 checksums
   than fixed in the specification, as an alternative to restricting "ms" master
   seed lengths.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

@@ -6,7 +6,7 @@ area: testing
 statement: Identify and publish the code used to generate BIP 322's signature
   test vectors so that they can be reproduced and checked.
 subject:
-  name: rxgrant
+  name: Ryan Grant
   type: person
 applies_to_version: 0.0.1
 source:

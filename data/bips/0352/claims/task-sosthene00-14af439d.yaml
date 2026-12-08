@@ -7,7 +7,7 @@ statement: Explain in the reference implementation and testing notes that the
   order in which the sender processes labeled spend keys changes the generated
   outputs but does not affect the receiver's ability to find them.
 subject:
-  name: Sosthene00
+  name: Sosthene
   type: person
 applies_to_version: 0.0.0
 source:

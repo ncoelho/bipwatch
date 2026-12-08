@@ -8,7 +8,7 @@ statement: ajtowns opposes including a fix for the SIGHASH_SINGLE bug in the
   cheaply sweeping insecure dust and reusable 'release' signatures, and that
   people can avoid it by using p2wpkh, p2wsh or p2tr.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 0.0.0
 source:

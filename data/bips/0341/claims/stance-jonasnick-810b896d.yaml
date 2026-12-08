@@ -11,7 +11,7 @@ statement: jonasnick objected to a proposed clarification edit to BIP 341's
   future leaf versions from computing the signature message hash differently,
   with no reason to do so.
 subject:
-  name: jonasnick
+  name: Jonas Nick
   type: person
 applies_to_version: 0.0.0
 source:

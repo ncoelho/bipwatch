@@ -6,7 +6,7 @@ area: testing
 statement: Add more test vectors covering Murch-Zawy attack scenarios for the
   timestamp rules.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 0.0.0
 source:

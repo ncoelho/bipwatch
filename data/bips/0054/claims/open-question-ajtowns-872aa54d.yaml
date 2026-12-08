@@ -7,7 +7,7 @@ statement: Decide whether BIP 54 should state the timewarp rules in terms of the
   difficulty retarget interval rather than hardcoding mainnet's 2016-block
   figure.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 0.0.0
 source:

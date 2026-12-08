@@ -7,7 +7,7 @@ statement: Review the BIP 54 implementation(s) beyond the timewarp fix, covering
   the signature operations limit, the 64-byte transaction ban and the coinbase
   nLockTime rule.
 subject:
-  name: Sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.0.0
 source:

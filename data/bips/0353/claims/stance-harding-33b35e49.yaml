@@ -7,7 +7,7 @@ statement: harding defends BIP 353's choice of DNS records over a .well-known
   HTTPS path. He finds its arguments about not revealing sender IP addresses and
   not relying on TLS certificate authorities really strong.
 subject:
-  name: harding
+  name: David A. Harding
   type: person
 applies_to_version: 0.0.0
 source:

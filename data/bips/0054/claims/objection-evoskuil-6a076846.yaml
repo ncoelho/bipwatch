@@ -7,7 +7,7 @@ statement: Address the concern that making one specific transaction size invalid
   is itself a footgun, since transaction creation and validation must avoid that
   size.
 subject:
-  name: evoskuil
+  name: Eric Voskuil
   type: person
 applies_to_version: 0.0.0
 source:

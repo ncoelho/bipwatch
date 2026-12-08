@@ -8,7 +8,7 @@ statement: Decide whether Taproot's Speedy Trial deployment should use block
   minimum activation height, given the split risk with alternative clients and
   the timewarp concern.
 subject:
-  name: michaelfolkson
+  name: Michael Folkson
   type: person
 applies_to_version: 0.0.0
 source:

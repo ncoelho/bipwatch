@@ -8,7 +8,7 @@ statement: Decide whether the BIP85 codex32 application's derivation path should
   split the combined header index into separate path fields (threshold,
   identifier, share index), departing from the terminal-index convention.
 subject:
-  name: akarve
+  name: Aneesh Karve
   type: person
 applies_to_version: 0.0.0
 source:

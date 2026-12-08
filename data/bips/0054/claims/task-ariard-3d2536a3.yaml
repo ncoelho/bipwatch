@@ -6,7 +6,7 @@ area: testing
 statement: Add 64-byte transaction test vectors for Taproot spends with an empty
   annex and with a full annex.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 0.0.0
 source:

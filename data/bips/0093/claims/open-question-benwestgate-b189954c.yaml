@@ -7,7 +7,7 @@ statement: Decide whether to keep the special rule tying maximum string length
   to the "ms" HRP or to lower the maximum length so the HRP is always covered by
   the checksum, given the impact on existing 46-byte master seed encodings.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

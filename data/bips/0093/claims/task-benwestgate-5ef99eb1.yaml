@@ -8,7 +8,7 @@ statement: Re-review the BIP85 codex32 application change that restricts the
   payload_len definition to lengths valid for the selected profile and removes
   the repeated BIP93 length rules.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

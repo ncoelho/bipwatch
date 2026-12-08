@@ -8,7 +8,7 @@ statement: Remove the unnecessary normative sentence in BIP 376 saying when a
   Signer must or can skip signing an input, since a signer without the field
   simply cannot sign.
 subject:
-  name: achow101
+  name: Andrew Chow
   type: person
 applies_to_version: 1.1.0
 source:

@@ -7,7 +7,7 @@ statement: State explicitly that the new signature-operation limit ignores the
   witness and applies no 4x scaling for non-segwit scripts, unlike existing
   sigops accounting.
 subject:
-  name: Sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.0.0
 source:

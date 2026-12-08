@@ -7,7 +7,7 @@ statement: Review the proposed P2MR spend-path test vectors in
   bitcoin/bips#2232, which cover valid spends up to a depth-128 control block
   and invalid cases for the control block size and depth limit.
 subject:
-  name: jeanpablojp
+  name: Jean Pablo
   type: person
 applies_to_version: 0.12.1
 source:

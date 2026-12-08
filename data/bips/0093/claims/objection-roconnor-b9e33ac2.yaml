@@ -7,7 +7,7 @@ statement: Decide whether the codex32 checksum's error-detection guarantees
   should cover the human-readable prefix, which would mean tightening the length
   limit, or keep only a 93 data-character limit without HRP correction.
 subject:
-  name: roconnor
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

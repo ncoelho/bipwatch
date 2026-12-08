@@ -8,7 +8,7 @@ statement: Define a descriptor form for hashed-pubkey EC leaves that carries the
   key origin and the public key hash instead of the xpub (for example
   hpkh([fingerprint/path]hash)), so descriptors do not expose public keys.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 0.11.0
 source:

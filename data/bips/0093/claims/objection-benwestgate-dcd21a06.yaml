@@ -9,7 +9,7 @@ statement: Revert the change that converts DRNG bytes to strings and go back to
   reveals that strings are BIP 85 children and differs from the BIP 93 and
   codex32 book generation method.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

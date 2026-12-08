@@ -9,7 +9,7 @@ statement: Allow sp() descriptors to take other key expressions (such as
   types can be composed without first converting them to spscan/spspend
   encodings.
 subject:
-  name: achow101
+  name: Andrew Chow
   type: person
 applies_to_version: 1.0.2
 source:

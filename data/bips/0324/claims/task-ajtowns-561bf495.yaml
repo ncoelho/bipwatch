@@ -8,7 +8,7 @@ statement: Write a specification for negotiating dynamic BIP 324 one-byte
   message type aliases (a bip324-shortid-negotiation feature with BIP324ALIAS
   messages), building on Anthony Towns's existing rough code.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 1.0.0
 source:

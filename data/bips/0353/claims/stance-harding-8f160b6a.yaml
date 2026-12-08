@@ -7,7 +7,7 @@ statement: harding defends BIP 353's choice of DNS over a .well-known HTTPS
   path. He accepts that DNS is less developer-friendly but values the better
   privacy and not tying Bitcoin standards to TLS.
 subject:
-  name: harding
+  name: David A. Harding
   type: person
 applies_to_version: 0.0.0
 source:

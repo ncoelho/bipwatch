@@ -9,7 +9,7 @@ statement: evoskuil questions whether BIP 54's consensus rule against 64-byte
   new rule, and that it is unclear whether removing that SPV complication is
   worth the cost of a consensus change.
 subject:
-  name: evoskuil
+  name: Eric Voskuil
   type: person
 applies_to_version: 0.0.0
 source:

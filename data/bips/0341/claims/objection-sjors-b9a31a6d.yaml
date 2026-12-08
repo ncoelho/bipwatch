@@ -6,7 +6,7 @@ area: writing
 statement: Decide whether the speedy trial changes to BIP 9 state logic belong
   in a separate activation BIP rather than inside BIP 341.
 subject:
-  name: Sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.0.0
 source:

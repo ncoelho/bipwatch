@@ -8,7 +8,7 @@ statement: Remove BIP 376 checks that assume the silent payment spend key was
   derived with BIP 32, and use PSBT_IN_SP_SPEND_BIP32_DERIVATION only for
   derivation path information.
 subject:
-  name: achow101
+  name: Andrew Chow
   type: person
 applies_to_version: 1.1.0
 source:

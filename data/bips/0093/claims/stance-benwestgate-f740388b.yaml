@@ -12,7 +12,7 @@ statement: Ben Westgate argues against the suggested compromise of allowing
   interconversion, which the BIP does not recommend, and he prefers generating
   128-bit (or else 256-bit) seeds.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

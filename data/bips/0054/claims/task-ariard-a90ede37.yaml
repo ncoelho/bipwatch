@@ -8,7 +8,7 @@ statement: Test that a transaction with 2501 signature operations is rejected
   under the BIP 54 sigops limit, confirming the boundary at exactly 2500 is
   handled correctly.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 1.0.0
 source:

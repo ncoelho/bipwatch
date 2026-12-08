@@ -11,7 +11,7 @@ statement: ZenulAbidin proposes amending BIP 322 so that Full (proof-of-funds)
   address and UTXOs, instead of requiring two separate proofs for verifiers that
   are not full nodes.
 subject:
-  name: ZenulAbidin
+  name: Zenul Abidin
   type: person
 applies_to_version: 0.0.1
 source:

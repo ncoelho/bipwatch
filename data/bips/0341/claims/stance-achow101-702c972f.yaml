@@ -11,7 +11,7 @@ statement: achow101 supports adding the Speedy Trial activation parameters
   a separate BIP should be written for reusing Speedy Trial in future soft
   forks.
 subject:
-  name: achow101
+  name: Andrew Chow
   type: person
 applies_to_version: 0.0.0
 source:

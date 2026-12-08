@@ -8,7 +8,7 @@ statement: prusnak opposes BIP 322's approach of implementing generic message
   on hardware wallets that display transaction contents, and noting an existing
   signing scheme for segwit addresses already used by Trezor and other wallets.
 subject:
-  name: prusnak
+  name: Pavol Rusnak
   type: person
 applies_to_version: 0.0.1
 source:

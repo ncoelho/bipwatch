@@ -8,7 +8,7 @@ statement: Antoine Riard supports the proposal's approach of separating the
   the output type can be committed via a new witness program, taproot leaf
   version, or future graftroot-style construction.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 0.6.1
 source:

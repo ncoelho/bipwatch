@@ -12,7 +12,7 @@ statement: apoelstra gives concept ACK to a proposed change that counts the HRP
   lengths 43 through 47, but considers that acceptable since such lengths are
   implausible.
 subject:
-  name: apoelstra
+  name: Andrew Poelstra
   type: person
 applies_to_version: 0.0.0
 source:

@@ -7,7 +7,7 @@ statement: Add BIP 341 signature message test vectors built from standard
   transactions, as BIP 143 did, alongside the existing consensus test vectors
   that use non-standard transactions.
 subject:
-  name: giacomocaironi
+  name: Giacomo Caironi
   type: person
 applies_to_version: 0.0.0
 source:

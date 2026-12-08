@@ -8,7 +8,7 @@ statement: Resolve the objection that the single-key sp(spscan/spspend) form is
   a bespoke, redundant encoding that does not fit the descriptor paradigm,
   either by dropping it or by justifying it.
 subject:
-  name: achow101
+  name: Andrew Chow
   type: person
 applies_to_version: 1.0.2
 source:

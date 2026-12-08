@@ -6,7 +6,7 @@ scope: proposal
 statement: rxgrant argues that BIP 322 adds value, answering doubts about its
   usefulness by saying it provides a foothold for layer-2 use cases.
 subject:
-  name: rxgrant
+  name: Ryan Grant
   type: person
 applies_to_version: 0.0.1
 source:

@@ -7,7 +7,7 @@ statement: Decide whether BIP 93 should allow converting shares to bytes, or
   bytes to shares under careful conditions, and add a matching cautionary
   warning against unsafe conversion.
 subject:
-  name: apoelstra
+  name: Andrew Poelstra
   type: person
 applies_to_version: 0.0.0
 source:

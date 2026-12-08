@@ -6,7 +6,7 @@ area: writing
 statement: Specify a maximum length for long codex32 strings in the checksum
   selection rules.
 subject:
-  name: apoelstra
+  name: Andrew Poelstra
   type: person
 applies_to_version: 0.0.0
 source:

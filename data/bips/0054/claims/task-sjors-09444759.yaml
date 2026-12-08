@@ -7,7 +7,7 @@ statement: Show whether every consensus-valid 64-byte transaction can be
   third-party malleated to add or remove a byte, to settle concerns that
   invalidating them could confiscate funds.
 subject:
-  name: Sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.0.0
 source:

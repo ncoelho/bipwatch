@@ -9,7 +9,7 @@ statement: Redesign the light-client protocol's transaction-fetching step so
   the user, for example by fetching full blocks from a random full node over a
   separate network identity.
 subject:
-  name: harding
+  name: David A. Harding
   type: person
 applies_to_version: 1.0.0
 source:

@@ -6,7 +6,7 @@ area: design
 statement: Define which master seed sizes count as unusual and make strings of
   those sizes invalid, removing the length exception for "ms" strings.
 subject:
-  name: roconnor
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

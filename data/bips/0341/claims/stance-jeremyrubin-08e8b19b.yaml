@@ -11,7 +11,7 @@ statement: Jeremy Rubin urges merging the pull request that adds Speedy Trial
   deployment code in Bitcoin Core and has been widely ACK'd, and that any
   alternative such as BIP8/UASF parameters should go in a separate PR.
 subject:
-  name: JeremyRubin
+  name: Jeremy Rubin
   type: person
 applies_to_version: 0.0.0
 source:

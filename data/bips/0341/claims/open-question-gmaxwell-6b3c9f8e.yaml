@@ -7,7 +7,7 @@ statement: Decide whether the signature message should hash input amounts and
   scriptPubKeys separately or as one hash with the two interleaved, as in the
   ANYONECANPAY case.
 subject:
-  name: gmaxwell
+  name: Gregory Maxwell
   type: person
 applies_to_version: 0.0.0
 source:

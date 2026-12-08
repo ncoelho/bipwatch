@@ -8,7 +8,7 @@ statement: Rework the BIP 85 codex32 application text for readability so a
   first-time implementer meets concepts in order, with defined terms and clear
   steps at each stage, before it can be merged.
 subject:
-  name: akarve
+  name: Aneesh Karve
   type: person
 applies_to_version: 0.0.0
 source:

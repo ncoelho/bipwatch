@@ -7,7 +7,7 @@ statement: Decide how to make future coinbase transactions unique from block
   1,983,702 onward, such as by requiring a witness commitment in non-empty
   blocks or by another field.
 subject:
-  name: sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.0.0
 source:

@@ -7,7 +7,7 @@ statement: Remove the payment 'amount' values from the sending test vectors and
   identify generated outputs by recipient instead, with deterministic ordering
   that does not rely on amounts.
 subject:
-  name: Sosthene00
+  name: Sosthene
   type: person
 applies_to_version: 0.0.0
 source:

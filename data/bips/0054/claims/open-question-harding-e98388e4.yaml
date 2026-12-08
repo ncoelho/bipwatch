@@ -7,7 +7,7 @@ statement: Specify how many signature operations OP_CHECKMULTISIG counts for
   under the new per-transaction sigop limit (fixed 20 as for bare scripts, or
   the number of keys as for P2SH).
 subject:
-  name: harding
+  name: David A. Harding
   type: person
 applies_to_version: 0.0.0
 source:

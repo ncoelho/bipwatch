@@ -6,7 +6,7 @@ area: coordination
 statement: Get a BIP number assigned to codex32 by the BIP editors (Luke Dashjr)
   so users can be directed to it as a BIP-39 alternative.
 subject:
-  name: roconnor-blockstream
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

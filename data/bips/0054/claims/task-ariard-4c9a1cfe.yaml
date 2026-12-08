@@ -7,7 +7,7 @@ statement: Make clear that the sigops limit is a static count of signature
   operations, not a runtime check of executed ones, so toolchain developers
   (e.g. PSBT) know where and how to verify the limit.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 0.0.0
 source:

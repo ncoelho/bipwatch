@@ -6,7 +6,7 @@ area: activation
 statement: Specify the testnet activation parameters (start, timeout and minimum
   activation height) for the Speedy Trial deployment of Taproot.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 0.0.0
 source:

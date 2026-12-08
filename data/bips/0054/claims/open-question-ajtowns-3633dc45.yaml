@@ -6,7 +6,7 @@ area: design
 statement: Decide whether the coinbase nLockTime should be set to the parent
   block's height rather than the block's own height.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 0.0.0
 source:

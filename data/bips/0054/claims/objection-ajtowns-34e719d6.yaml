@@ -8,7 +8,7 @@ statement: Reconsider the Bitcoin Core implementation's move of the BIP54 sigops
   check from the node library to the common library, which was done only because
   policy.cpp, needed by bitcoin-wallet, now calls CheckSigopsBIP54.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 0.0.0
 source:

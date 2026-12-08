@@ -7,7 +7,7 @@ statement: Merge the pull request that adds the Speedy Trial activation
   parameters to BIP 341, so the spec matches the deployment merged into Bitcoin
   Core.
 subject:
-  name: JeremyRubin
+  name: Jeremy Rubin
   type: person
 applies_to_version: 0.0.0
 source:

@@ -12,7 +12,7 @@ statement: apoelstra proposes overhauling BIP 322 validation so that
   this allows Miniscript-based and limited (e.g. p2wpkh-only) validators to stay
   within spec, which should encourage adoption.
 subject:
-  name: apoelstra
+  name: Andrew Poelstra
   type: person
 applies_to_version: 0.0.1
 source:

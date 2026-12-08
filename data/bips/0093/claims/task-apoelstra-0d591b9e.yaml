@@ -8,7 +8,7 @@ statement: Merge the branch the codex32 book was printed from into the master
   branch of the codex32 repository, cleaning up the old nix build code, so fixes
   to the book can be submitted as PRs.
 subject:
-  name: apoelstra
+  name: Andrew Poelstra
   type: person
 applies_to_version: 0.0.0
 source:

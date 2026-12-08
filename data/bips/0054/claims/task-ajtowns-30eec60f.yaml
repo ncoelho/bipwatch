@@ -9,7 +9,7 @@ statement: Refactor the timewarp checks into standalone functions so unit tests
   would avoid PoW and -vbparams setup and shrink the test JSON file by about
   3.6MB.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 0.0.0
 source:

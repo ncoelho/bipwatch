@@ -5,7 +5,7 @@ status: open
 area: writing
 statement: Add a comparison with BIP 118 (ANYPREVOUT) to the Rationale section of BIP 448.
 subject:
-  name: orfeas
+  name: Orfeas Litos
   type: person
 applies_to_version: 0.0.0
 source:

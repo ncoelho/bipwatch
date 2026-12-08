@@ -8,7 +8,7 @@ statement: Update rust-bitcoin, floresta and the bip324 crate so they accept the
   13-byte ASCII encoding for message types that also have a one-byte short ID,
   instead of rejecting it.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 1.0.0
 source:

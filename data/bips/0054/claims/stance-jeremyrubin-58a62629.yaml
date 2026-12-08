@@ -15,7 +15,7 @@ statement: Jeremy Rubin objects to moving BIP 54 to Complete while still
   that a recipe for disaster. He suggests putting deployment parameters in a
   separate BIP that stays incomplete until buried.
 subject:
-  name: JeremyRubin
+  name: Jeremy Rubin
   type: person
 applies_to_version: 1.0.0
 source:

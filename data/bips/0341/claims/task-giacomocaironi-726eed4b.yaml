@@ -6,7 +6,7 @@ area: testing
 statement: Add test vectors for BIP 341 signature hashing and spending so that
   implementers can catch implementation errors.
 subject:
-  name: giacomocaironi
+  name: Giacomo Caironi
   type: person
 applies_to_version: 0.0.0
 source:

@@ -8,7 +8,7 @@ statement: For the generalized any-HRP codex32 format, decide whether to keep a
   checksum (93 for regular, 1023 for long) and leave tighter limits to
   applications.
 subject:
-  name: roconnor
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

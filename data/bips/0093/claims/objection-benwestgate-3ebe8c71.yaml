@@ -9,7 +9,7 @@ statement: Decide how the BIP 85 codex32 application handles the proposed rule
   such as extended keys or passwords) need more than 512 bits and so require the
   DRNG.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

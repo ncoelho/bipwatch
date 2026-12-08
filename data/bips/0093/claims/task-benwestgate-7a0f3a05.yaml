@@ -8,7 +8,7 @@ statement: Drop the default identifier for secrets in the BIP85 codex32
   application and require every string to provide an identifier parameter, which
   would simplify implementations.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

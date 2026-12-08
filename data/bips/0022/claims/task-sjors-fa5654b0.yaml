@@ -8,7 +8,7 @@ statement: Specify a getblocktemplate extension where the server adds "!bip54"
   to its rules at activation and clients signal "bip54" in their request, so
   miners must set the coinbase nLockTime and nSequence correctly.
 subject:
-  name: Sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.0.0
 source:

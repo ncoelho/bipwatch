@@ -6,7 +6,7 @@ area: writing
 statement: Fix the abstract's stated threshold range to 2–9 (not 1–9) and say
   secrets can be encoded directly or split, consistent with the detailed spec.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

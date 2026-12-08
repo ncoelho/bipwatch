@@ -7,7 +7,7 @@ statement: Avoid claiming in the spec that the checksum always detects or
   corrects errors in the human-readable part, since with the longest regular
   payloads the 93-character checksum period leaves no room to cover the HRP.
 subject:
-  name: roconnor
+  name: "Russell O'Connor"
   type: person
 applies_to_version: 0.0.0
 source:

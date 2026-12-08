@@ -10,7 +10,7 @@ statement: Sjors supports the idea of adding Speedy Trial activation parameters
   to BIP 341. He asks for estimated dates next to the heights, and wants Bitcoin
   Core PR 21392 merged and backported before specific heights are committed to.
 subject:
-  name: Sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.0.0
 source:

@@ -7,7 +7,7 @@ statement: Add a footnote to BIP 54 acknowledging that its timewarp mitigation
   rules out the "forward blocks" scaling proposal, briefly introducing and
   linking that proposal for historical context.
 subject:
-  name: ariard
+  name: Antoine Riard
   type: person
 applies_to_version: 1.0.0
 source:

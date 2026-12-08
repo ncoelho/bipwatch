@@ -7,7 +7,7 @@ statement: Explain in the spec what happens to the coinbase nLockTime rule once
   block height reaches LOCKTIME_THRESHOLD (500,000,000), when the value would be
   interpreted as a timestamp.
 subject:
-  name: Sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.0.0
 source:

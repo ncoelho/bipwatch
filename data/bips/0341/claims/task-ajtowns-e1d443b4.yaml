@@ -6,7 +6,7 @@ area: writing
 statement: "Update the Speedy Trial deployment section so that it also activates
   BIP 342 alongside BIP 341, by rebasing on #1091."
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 0.0.0
 source:

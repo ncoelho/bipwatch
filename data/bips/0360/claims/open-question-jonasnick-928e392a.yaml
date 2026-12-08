@@ -6,7 +6,7 @@ area: writing
 statement: Clarify whether a spend must reveal every leaf and public key, or
   only the spent leaf plus the hashes of the other leaves.
 subject:
-  name: jonasnick
+  name: Jonas Nick
   type: person
 applies_to_version: 0.6.0
 source:

@@ -6,7 +6,7 @@ area: writing
 statement: Clarify in BIP 141 exactly which one-byte push opcodes count as a
   witness version byte, making clear that OP_1NEGATE is not one.
 subject:
-  name: Christewart
+  name: Chris Stewart
   type: person
 applies_to_version: 0.0.0
 source:

@@ -6,7 +6,7 @@ area: design
 statement: Specify whether signature operations in a bare previous output script
   (e.g. P2PK) count towards the 2,500 per-transaction sigop limit.
 subject:
-  name: harding
+  name: David A. Harding
   type: person
 applies_to_version: 0.0.0
 source:

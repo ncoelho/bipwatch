@@ -7,7 +7,7 @@ statement: Give the 0x00 hash type a standardized name (SIGHASH_DEFAULT) and
   state clearly in the spec that it is a new hashtype that signs the whole
   transaction like SIGHASH_ALL.
 subject:
-  name: jonasnick
+  name: Jonas Nick
   type: person
 applies_to_version: 0.0.0
 source:

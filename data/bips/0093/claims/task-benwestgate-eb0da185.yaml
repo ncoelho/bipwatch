@@ -7,7 +7,7 @@ statement: Change the Python reference checksum code to take the human-readable
   part as a parameter instead of folding the 'ms' prefix into the initial
   residue value.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

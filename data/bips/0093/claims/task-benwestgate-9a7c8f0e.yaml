@@ -8,7 +8,7 @@ statement: Specify that codex32-encoded master xprvs and xpubs use the 20 most
   significant bits of the master key fingerprint as their default identifier,
   matching the master seed's identifier.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

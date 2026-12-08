@@ -7,7 +7,7 @@ statement: Determine whether forbidding 1-input, 1-output SegWit transactions
   that pay to 2-byte witness programs (such as P2A) harms any use case, and
   document the consequence.
 subject:
-  name: Chris_Stewart_5
+  name: Chris Stewart
   type: person
 applies_to_version: 0.0.0
 source:

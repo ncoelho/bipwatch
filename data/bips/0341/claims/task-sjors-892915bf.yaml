@@ -6,7 +6,7 @@ area: activation
 statement: Specify, or explain the lack of, Taproot activation parameters for
   testnet, given that testnet block production is unpredictable.
 subject:
-  name: Sjors
+  name: Sjors Provoost
   type: person
 applies_to_version: 0.0.0
 source:

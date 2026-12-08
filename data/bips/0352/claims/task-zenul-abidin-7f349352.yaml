@@ -6,7 +6,7 @@ area: review
 part_of: electrum silent payments plugin
 statement: Audit the Electrum silent payments sender plugin code.
 subject:
-  name: Zenul_Abidin
+  name: Zenul Abidin
   type: person
 applies_to_version: 1.1.1
 source:

@@ -8,7 +8,7 @@ statement: "jlopp defends the proposal's approach: if quantum computers become a
   cryptographic proof, so that legitimate spends cannot look like quantum
   theft."
 subject:
-  name: jlopp
+  name: Jameson Lopp
   type: person
 applies_to_version: 0.0.0
 source:

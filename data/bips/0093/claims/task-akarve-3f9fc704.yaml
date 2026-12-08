@@ -7,7 +7,7 @@ part_of: bip 85 codex32 application
 statement: Finish the BIP85 reference implementation app refactor and add a
   codex32 application to it.
 subject:
-  name: akarve
+  name: Aneesh Karve
   type: person
 applies_to_version: 0.0.0
 source:

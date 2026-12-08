@@ -9,7 +9,7 @@ change:
 statement: ajtowns reviewed the BIP54 Consensus Cleanup implementation pull
   request at a specific commit and considers it ready to merge.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 0.0.0
 source:

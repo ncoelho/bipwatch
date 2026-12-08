@@ -7,7 +7,7 @@ statement: Update the "wrong checksum for their given data sizes" test vector
   that becomes valid once checksum length switching counts the HRP (remove it or
   mark it as expected to fail).
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

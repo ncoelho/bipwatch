@@ -7,7 +7,7 @@ statement: Define codex32 encode and decode functions that select between the
   regular and long checksums at the format level rather than per application, so
   that errors in the human-readable part can be detected and corrected.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

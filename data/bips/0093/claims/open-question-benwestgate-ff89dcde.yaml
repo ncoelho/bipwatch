@@ -7,7 +7,7 @@ statement: Decide which master seed sizes codex32 allows, for example only the
   BIP-39 entropy sizes (128, 160, 192, 224, 256 bits) for regular strings and
   exactly 512 bits for long strings.
 subject:
-  name: BenWestgate
+  name: Ben Westgate
   type: person
 applies_to_version: 0.0.0
 source:

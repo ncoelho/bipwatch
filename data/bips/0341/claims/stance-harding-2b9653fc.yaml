@@ -10,7 +10,7 @@ statement: harding prefers documenting the Speedy Trial activation details as a
   delta in BIP 341 rather than making significant changes to the final BIP 9,
   calling that approach more in line with the normal BIP process.
 subject:
-  name: harding
+  name: David A. Harding
   type: person
 applies_to_version: 0.0.0
 source:

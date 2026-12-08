@@ -7,7 +7,7 @@ statement: Document the speedy trial activation details (modified BIP9 state
   machine, threshold, min_activation_height) directly in BIP 341's Deployment
   section.
 subject:
-  name: ajtowns
+  name: Anthony Towns
   type: person
 applies_to_version: 0.0.0
 source:
