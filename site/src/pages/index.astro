@@ -107,10 +107,12 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
       <div class="eyebrow">This week in BIPs</div>
       <h1>{week ? weekRange(week.from, week.to) : 'This week'} <span class="yr mono">{year}</span></h1>
     </header>
-    <ConsensusHome from={week?.from} to={week?.to} />
 
     {!week ? (
-      <p class="empty">This build has no week export (it needs the archive and a bitcoin/bips clone at build time). <a href="/proposals/">See the proposals</a>.</p>
+      <>
+        <p class="empty">This build has no week export (it needs the archive and a bitcoin/bips clone at build time). <a href="/proposals/">See the proposals</a>.</p>
+        <ConsensusHome />
+      </>
     ) : (
       <>
         <div class="lead-row">
@@ -244,6 +246,8 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
           {workList.length === 0 && <p class="none">Nothing holds a tracked BIP back right now.</p>}
         </div>
         <a class="more-link" href="/work/">See all {attention.length} that need attention, and the rest of the open work →</a>
+
+        <ConsensusHome from={week.from} to={week.to} />
 
         <div class="section-head">
           <div class="eyebrow">Everything this week</div>

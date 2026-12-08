@@ -1,5 +1,6 @@
 ---
-// The homepage's soft-fork module (consensus-ui SPEC 5.4): which soft fork
+// The homepage's soft-fork module (consensus-ui SPEC 5.4), below Needs
+// attention (owner, 2026-12-08): which soft fork
 // is closest to activation and what blocks it, the next four in line, and
 // the last soft fork activated. Ordered by gates, never by agreement.
 import { canonicalName, loadAll, loadPeople, type Claim } from '@bipwatch/data';
@@ -109,7 +110,7 @@ const STEP = ['Spec complete', 'Runs in a full node', 'Objections answered', 'Ev
 </section>
 
 <style>
-  .ch { margin-top: 28px; padding: 24px; gap: 20px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 18px; display: flex; flex-direction: column; }
+  .ch { margin-top: 48px; padding: 24px; gap: 20px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 18px; display: flex; flex-direction: column; }
   .chh { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 24px; flex-wrap: wrap; }
   .chl { max-width: 720px; }
   h2 { margin: 6px 0 0; font-size: 30px; letter-spacing: -0.02em; line-height: 1.15; font-weight: 650; }
