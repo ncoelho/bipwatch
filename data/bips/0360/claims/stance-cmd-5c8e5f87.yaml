@@ -1,0 +1,23 @@
+id: stance-cmd-5c8e5f87
+bip: 360
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: cmd supports P2MR as a way to fix taproot, while objecting to the
+  broader hybrid/tripwire design discussed in the thread.
+subject:
+  name: cmd
+  type: person
+applies_to_version: 0.12.1
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/11
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-08
+  retrieved: 2026-12-08
+  quote: It would be nice to fix taproot, so I am definitely for P2MR.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-08
+  reviewed_by: null
