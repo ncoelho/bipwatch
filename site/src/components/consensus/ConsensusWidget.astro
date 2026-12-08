@@ -5,7 +5,7 @@
 // chain row reads sample blocks until the chain series is collected.
 import { canonicalName, loadPeople, type BipBundle } from '@bipwatch/data';
 import { CHAIN_RULES, chainModel, gatesOf, positions, type GateResult } from '../../lib/consensus.ts';
-import { activation, chainPeriod, poolList } from '../../data/consensus-sample.ts';
+import { activation, chainPeriod, poolNames } from '../../data/consensus-sample.ts';
 import { isPending } from '../../lib/view.ts';
 import BlockCube from './BlockCube.astro';
 import GateTrack from './GateTrack.astro';
@@ -32,7 +32,7 @@ const short = bip.title.split(':')[0];
 
 // The chain row: sample blocks, read under the BIP's rule when it has one.
 const chain = chainPeriod();
-const names = Object.fromEntries(poolList().data.map((p) => [p.id, p.name]));
+const names = poolNames();
 const rule = r.widgetState === 'consensus-mode' ? CHAIN_RULES[bip.number] : undefined;
 const m = chainModel(chain.data.blocks, rule);
 const last12 = m.states.slice(-12);

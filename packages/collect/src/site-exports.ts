@@ -28,6 +28,7 @@ import { bipsRepoDir, git, showFile, updateBipsRepo } from './bips/git.ts';
 import { specHistory, type SpecChange } from './bips/history.ts';
 import { connect } from './db.ts';
 import { weekData } from './week.ts';
+import { chainExport } from './chain.ts';
 
 export type ChangeType = 'says' | 'edit' | 'process';
 
@@ -145,6 +146,16 @@ async function main() {
       const week = await weekData(db, bipsDir, new Date(), bundles.filter((b) => b.bip.bipwatch.tracked).map((b) => b.bip.number));
       writeFileSync(join(out, 'week.json'), `${JSON.stringify(week, null, 1)}\n`);
       console.log(`site-exports: week ${week.from} to ${week.to}: ${week.merged.length} merged, ${week.drafts.length} drafts, ${week.discussion.posts} posts.`);
+    }
+    // The current difficulty period, for the consensus views (none until the chain workflow has run).
+    try {
+      const chain = await chainExport(db);
+      if (chain) {
+        writeFileSync(join(out, 'chain-period.json'), `${JSON.stringify(chain)}\n`);
+        console.log(`site-exports: chain period ${chain.period.index}, ${chain.period.mined} blocks to ${chain.period.tip_height}.`);
+      }
+    } catch (e) {
+      console.log(`site-exports: no chain period (${(e as Error).message}).`);
     }
     await db.end();
   }

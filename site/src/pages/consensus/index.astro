@@ -13,7 +13,7 @@ import PeriodGrid from '../../components/consensus/PeriodGrid.astro';
 import PoolBars from '../../components/consensus/PoolBars.astro';
 import SampleBadge from '../../components/consensus/SampleBadge.astro';
 import { CHAIN_RULES, GATES, GATE_CHIP, blockingLine, chainModel, leadFor, positions, rank, softForks, type GateState } from '../../lib/consensus.ts';
-import { chainPeriod, poolList } from '../../data/consensus-sample.ts';
+import { chainPeriod, poolNames } from '../../data/consensus-sample.ts';
 import { bipHref } from '../../lib/view.ts';
 
 const canon = canonicalName(loadPeople());
@@ -39,8 +39,7 @@ const kpis = [
 
 // The chain: sample blocks, read under BIP 54's coinbase rule or for version bits.
 const chain = chainPeriod();
-const pools = poolList();
-const names = Object.fromEntries(pools.data.map((p) => [p.id, p.name]));
+const names = poolNames();
 const { period, blocks } = chain.data;
 const rule = CHAIN_RULES[54];
 const m54 = chainModel(blocks, rule);

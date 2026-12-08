@@ -8,7 +8,7 @@
 import { canonicalName, loadPeople, type BipBundle, type Claim } from '@bipwatch/data';
 import { CHAIN_RULES, LANE_OF, VERDICT, blockingLine, chainModel, gatesOf, openObjections, positions, silent, type Lane, type Person } from '../../lib/consensus.ts';
 import { MAP, SECTORS, T0, TICKS, initials, path, place, sentimentTicks, stack, xOf, type Dot, type Kind } from '../../lib/consensus-map.ts';
-import { chainPeriod, companyList, economicNodes, poolList, publicSentiment } from '../../data/consensus-sample.ts';
+import { chainPeriod, companyList, economicNodes, poolList, poolNames, publicSentiment } from '../../data/consensus-sample.ts';
 import { SOURCE_LABEL } from '../../lib/view.ts';
 import BlockCube from './BlockCube.astro';
 import GateTrack from './GateTrack.astro';
@@ -116,7 +116,7 @@ const verdictText =
     ? `Active on mainnet. The gates passed; positions from before activation are not reconstructed.`
     : `${r.passed} of 7 readiness gates passed${r.blocking.length ? `, and ${blockingLine(r)} ${r.blocking.length === 1 ? 'blocks' : 'block'} activation` : ''}. ${people.length} developers have a position on the proposal; miners, economic nodes and companies show sample data until their sources exist.`;
 const groups = [
-  { key: 'miners', title: 'Miners', tag: 'Sample', sub: r.gates.activation_method === 'pass' ? 'Signaling is read from block headers' : 'Nothing to signal yet: no deployment in the spec', value: rule ? `${m.per100}%` : '—', status: rule ? 'of blocks already valid' : 'Waits for gate 5', icon: 'empty' },
+  { key: 'miners', title: 'Miners', tag: chain.sample ? 'Sample' : 'Real', sub: r.gates.activation_method === 'pass' ? 'Signaling is read from block headers' : 'Nothing to signal yet: no deployment in the spec', value: rule ? `${m.per100}%` : '—', status: rule ? 'of blocks already valid' : 'Waits for gate 5', icon: 'empty' },
   { key: 'econ', title: 'Economic nodes', tag: 'Sample', sub: 'Committed to enforce, from their own statements', value: `${econ.data.totals.enforcing} of ${econ.data.totals.tracked}`, status: 'Enforcing', icon: 'half' },
   { key: 'signed', title: 'Devs & companies', tag: 'Real', sub: `${people.length} developers have a stance · ${current.length} on ${vLabel} · ${objections.length} open objections`, value: String(people.length), status: 'Not signed yet', icon: 'half' },
   { key: 'sentiment', title: 'Public sentiment', tag: 'Sample', sub: 'Unverified · not in the verdict', value: fmt.format(mood.data.responses), status: 'Responses · context only', icon: 'dashed' },
@@ -157,9 +157,9 @@ const p0 = first ? personOf[first.name] : null;
 const top = Math.max(1, ...m.pools.map((p) => p.blocks));
 const poolRows = m.pools.map((t) => {
   const p = pools.data.find((x) => x.id === t.id);
-  return { name: p?.name ?? t.id, blocks: t.blocks, label: p?.label ?? '', kind: KIND_OF_STANCE(p?.stance), note: p?.note ?? '', valid: t.valid, failing: t.failing, pct: t.blocks ? Math.round((t.valid / t.blocks) * 100) : 0, w: (t.blocks / top) * 100 };
+  return { name: poolNames()[t.id] ?? p?.name ?? t.id, blocks: t.blocks, label: p?.label ?? '', kind: KIND_OF_STANCE(p?.stance), note: p?.note ?? '', valid: t.valid, failing: t.failing, pct: t.blocks ? Math.round((t.valid / t.blocks) * 100) : 0, w: (t.blocks / top) * 100 };
 });
-const worst = m.worst ? pools.data.find((p) => p.id === m.worst!.id)?.name : undefined;
+const worst = m.worst ? (poolNames()[m.worst.id] ?? m.worst.id) : undefined;
 
 const STANCE_CLASS: Record<Kind, string> = { ack: 'k-ack', conditional: 'k-cond', nack: 'k-nack', silent: 'k-silent' };
 const json = (v: unknown) => JSON.stringify(v).replace(/</g, '\\u003c');
@@ -287,9 +287,9 @@ const json = (v: unknown) => JSON.stringify(v).replace(/</g, '\\u003c');
             <ul class="pools">
               {poolRows.map((p) => (
                 <li>
-                  <div class="pr1"><span class="pn">{p.name}</span><span class="mono pb">{p.blocks} blocks</span><span class={`chip ${STANCE_CLASS[p.kind]}`}>{p.label}</span></div>
+                  <div class="pr1"><span class="pn">{p.name}</span><span class="mono pb">{p.blocks} blocks</span>{p.label && <span class={`chip ${STANCE_CLASS[p.kind]}`}>{p.label}</span>}</div>
                   <div class="pr2"><span class="track" style={`width:${p.w.toFixed(1)}%`}><span class="ok" style={`flex:${p.valid} 1 0`}></span><span class="bad" style={`flex:${p.failing} 1 0`}></span></span><span class:list={['pp', { warn: p.failing > 0 }]}>{p.pct}% valid</span></div>
-                  <div class="pnote">{p.note}</div>
+                  {p.note && <div class="pnote">{p.note}</div>}
                 </li>
               ))}
             </ul>

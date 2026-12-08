@@ -16,6 +16,7 @@
     "sync-headers": "tsx src/sync-headers.ts",
     "freshness": "tsx --env-file-if-exists=../../.env.local --env-file-if-exists=../../.env src/freshness.ts",
     "reindex-mentions": "tsx --env-file-if-exists=../../.env.local --env-file-if-exists=../../.env src/reindex.ts",
+    "chain": "tsx --env-file-if-exists=../../.env.local --env-file-if-exists=../../.env src/chain.ts",
     "site-exports": "tsx --env-file-if-exists=../../.env.local --env-file-if-exists=../../.env src/site-exports.ts"
   },
   "dependencies": {

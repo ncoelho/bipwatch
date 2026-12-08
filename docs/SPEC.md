@@ -216,7 +216,7 @@ flowchart TD
 | GitHub reviews and issues | schedule | hourly |
 | Delving Bitcoin | schedule | 30 min |
 | Mailing list | schedule | hourly |
-| Chain headers (version bits) | schedule, only while a deployment signals | 10 min |
+| Chain blocks (coinbase rules, version bits) | schedule | 30 min |
 | Node versions | schedule | daily |
 | LLM extraction | new linked items | hourly batch |
 | Spec-change check | commit touching a tracked BIP | on event |
@@ -415,7 +415,7 @@ Re-running any collector with the same cursor must not create duplicates (`conte
 
 ### 6.3 Chain and network series
 
-Only for consensus BIPs (54, 448 and later picks). Version-bit signaling per retarget window from block headers, node client-version shares from a crawler, written to Postgres and exported as daily CSV into `data/series/`. Not needed for BIP 352, whose adoption is wallet coverage.
+Only for consensus BIPs (54, 448 and later picks). Version-bit signaling per retarget window from block headers, node client-version shares from a crawler, written to Postgres and exported as daily CSV into `data/series/`. **Blocks built 2026-12-08** (`packages/collect/src/chain.ts`, workflow `chain.yml`): every 30 minutes, each new block of the current and previous difficulty period from the public mempool.space API (pool attribution, version, coinbase nLockTime and nSequence, coinbase tag) into `chain_blocks`; code checks BIP 54's coinbase rule itself and warns when the API's own reading disagrees. The build exports the current period to `data/generated/chain-period.json` (not committed) instead of a CSV; the consensus views read it and drop the Sample badge. Node versions are not collected yet. Not needed for BIP 352, whose adoption is wallet coverage.
 
 ### 6.4 Signed contribution intake
 
