@@ -1,0 +1,30 @@
+{
+  "sample": true,
+  "note": "Sample public sentiment. Context only: never part of the verdict or the gates.",
+  "bip": 54,
+  "window_days": 30,
+  "responses": 4212,
+  "by_source": {
+    "nostr_polls": 2904,
+    "forum_polls": 1308
+  },
+  "support_pct": 64,
+  "unsure_pct": 14,
+  "oppose_pct": 22,
+  "support_by_week_pct": [
+    51,
+    54,
+    58,
+    57,
+    60,
+    62,
+    63,
+    64
+  ],
+  "ring_ticks": {
+    "count": 120,
+    "support": 77,
+    "unsure": 17,
+    "oppose": 26
+  }
+}

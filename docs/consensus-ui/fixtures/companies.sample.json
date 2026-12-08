@@ -1,0 +1,37 @@
+{
+  "sample": true,
+  "note": "Sample companies (wallets, L2s, custody software). Shown in the Devs & companies sector of the signal map and as a dashed lane in the stance timeline.",
+  "companies": [
+    {
+      "id": "c1",
+      "name": "Arbor Wallet",
+      "kind": "Self-custody wallet",
+      "stance": "concept-ack",
+      "date": "2026-11-24",
+      "statement": "We want the slow-block fix before anything else changes in consensus."
+    },
+    {
+      "id": "c2",
+      "name": "Lantern L2",
+      "kind": "Layer 2 protocol",
+      "stance": "concept-ack",
+      "date": "2026-11-28",
+      "statement": "Removing 64-byte transaction ambiguity simplifies our SPV proofs."
+    },
+    {
+      "id": "c3",
+      "name": "Basin Custody Tools",
+      "kind": "Custody software",
+      "stance": "conditional",
+      "date": "2026-12-02",
+      "statement": "ACK once the activation method gives pools at least a year."
+    },
+    {
+      "id": "c4",
+      "name": "Gravel Wallet",
+      "kind": "Mobile wallet",
+      "stance": null,
+      "statement": "Tracked, nothing published."
+    }
+  ]
+}

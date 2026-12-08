@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BIP 54 · Consensus tab</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+/* Site primitives copied from site/src/styles/global.css and the frame components, so these boards read as the live site. */
+body{margin:0;background:#000}
+a{color:#9CC2FF;text-underline-offset:3px}a:hover{color:#C8DCFF}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #9CC2FF;outline-offset:2px;border-radius:3px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;line-height:1.4;padding:3px 10px;border-radius:999px;border:0;background:#202024;color:#D4D4D8;white-space:nowrap}
+.pill.accent{color:#FFB88A;background:rgba(255,143,69,.16)}
+.pill.layer{color:#D4CAFF;background:rgba(184,166,255,.16)}
+.pill.good{color:#7FDDBF;background:rgba(63,191,154,.16)}
+.pill.warn{color:#F5D76E;background:rgba(245,215,110,.14)}
+.pill.info{color:#A9C9FF;background:#0E1A33}
+.pill.sample{color:#C9C3E8;background:transparent;border:1px dashed #6A6488;padding:2px 9px}
+.eyebrow{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:#FF8F45}
+.panel{background:#161619;border:1px solid #ffffff10;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap}
+.ph h2,.ph h3{margin:0;font-size:17px;font-weight:650}
+.sub{font-weight:400;color:#8A8A93;font-size:14px}
+.mono{font-family:'Geist Mono',monospace}
+.navlink{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:9px;color:#A1A1AA;font-weight:500;text-decoration:none;font-size:14px}
+.navlink.on{background:#F2F2F3;color:#000}
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:#000;color:#F2F2F3;font-family:'Geist',system-ui,sans-serif;font-size:15px;line-height:1.5">
+<header>
+<div style="max-width:1240px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;gap:12px 28px;flex-wrap:wrap">
+<a href="#" aria-label="BipWatch, home" style="display:flex;align-items:center;color:#F2F2F3;text-decoration:none"><svg aria-hidden="true" focusable="false" style="display:block;height:30px;width:auto" viewBox="0 0 237 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_1_12)">
+<path d="M83.3227 9.05437C83.3946 9.05437 83.4665 9.04372 83.5385 9.02243C85.5013 8.42347 87.3604 8.41016 89.3206 8.9825C89.7068 9.0943 90.1143 8.87335 90.2261 8.48736C90.338 8.10136 90.1169 7.69405 89.7308 7.58228C87.5255 6.93807 85.3176 6.95404 83.1097 7.6302C82.7235 7.74733 82.5078 8.15728 82.625 8.54059C82.7208 8.85205 83.0111 9.05437 83.3227 9.05437Z" fill="currentColor"></path>
+<path d="M79.1919 58.3866C78.5154 58.3866 77.9668 57.8382 77.9668 57.1621V56.2782C77.9668 56.2729 77.9694 56.2703 77.9694 56.2649C77.9694 56.2623 77.9694 56.2623 77.9668 56.2596V54.6278C77.9668 53.9516 78.5154 53.4032 79.1919 53.4032C79.8684 53.4032 80.4171 53.9516 80.4171 54.6278V57.1621C80.4171 57.8383 79.8684 58.3866 79.1919 58.3866ZM84.3296 57.1621C84.3296 57.8382 83.7809 58.3866 83.1044 58.3866C82.4279 58.3866 81.8792 57.8382 81.8792 57.1621V54.6305C81.8792 53.9543 82.4279 53.4059 83.1044 53.4059C83.7809 53.4059 84.3296 53.9543 84.3296 54.6305V57.1621ZM85.7891 56.1372V54.6305C85.7891 53.1504 84.5852 51.9445 83.1044 51.9445C82.332 51.9445 81.6396 52.2773 81.1495 52.8017C80.9018 52.5381 80.6062 52.3225 80.2706 52.1734C74.8693 44.2832 71.4444 36.4353 70.1817 29.155C71.4734 29.7433 73.1514 29.9483 74.246 29.7992C75.6416 31.7345 77.3514 32.6263 79.9721 32.7993C80.6593 33.6884 81.714 34.306 82.8272 34.9583C83.9885 35.6397 85.1896 36.3425 85.9034 37.3567C86.0392 37.5511 86.263 37.6682 86.5 37.6682C86.737 37.6682 86.9608 37.5511 87.0966 37.3567C87.8077 36.3451 89.0089 35.6397 90.1727 34.9583C91.2834 34.3061 92.3407 33.6884 93.0279 32.7993C95.6513 32.6236 97.3585 31.7318 98.754 29.7992C99.854 29.9483 101.54 29.7407 102.832 29.1497C102.821 29.2136 102.813 29.2775 102.802 29.3414C102.725 29.7886 102.64 30.2225 102.547 30.667C102.422 31.2181 102.296 31.7665 102.16 32.3042C102.083 32.6103 101.998 32.9271 101.905 33.2679C101.868 33.4249 101.825 33.574 101.78 33.731L101.665 34.1304C101.63 34.2501 101.599 34.3673 101.559 34.4897C101.396 35.0168 101.234 35.5332 101.047 36.0603C100.64 37.2742 100.152 38.5467 99.5957 39.8431C99.1163 40.9718 98.6076 42.0685 98.0483 43.192C98.0297 43.2292 98.0137 43.2612 97.995 43.3011C97.9418 43.4103 97.8832 43.5167 97.8272 43.6232C97.5955 44.0864 97.3585 44.5496 97.0975 45.0235C96.7912 45.5985 96.4743 46.1655 96.128 46.7591C95.9682 47.052 95.7978 47.3528 95.6167 47.6509C95.2598 48.2472 94.8949 48.8541 94.5007 49.4638C94.3223 49.7566 94.1332 50.0494 93.9361 50.3556L93.3422 51.2607C93.1904 51.4949 93.0279 51.7318 92.8654 51.9661C92.4739 52.1125 92.1277 52.3441 91.848 52.6449C91.358 52.1205 90.6655 51.7878 89.8931 51.7878C88.4123 51.7878 87.2058 52.9937 87.2058 54.4738V56.1402C86.7211 56.2041 86.2418 56.2037 85.7891 56.1372ZM89.8906 58.2189C89.2141 58.2189 88.6655 57.6705 88.6655 56.9943V56.7947C88.6761 56.7201 88.6788 56.6483 88.6655 56.5764V54.4627C88.6655 53.7866 89.2141 53.2382 89.8906 53.2382C90.5671 53.2382 91.1158 53.7865 91.1158 54.4627V56.9943C91.1158 57.6704 90.5671 58.2189 89.8906 58.2189ZM95.0282 56.997C95.0282 57.6732 94.4796 58.2216 93.8031 58.2216C93.1266 58.2216 92.5779 57.6732 92.5779 56.997V54.4654C92.5779 53.7893 93.1266 53.2409 93.8031 53.2409C94.4796 53.2409 95.0282 53.7893 95.0282 54.4654V56.997ZM106.433 38.4825C105.176 43.2076 101.351 47.5203 95.0528 51.3162C95.0848 51.2656 95.1141 51.2177 95.1433 51.1698L95.1726 51.1272C95.178 51.1192 95.1833 51.1085 95.1886 51.1006C95.391 50.8024 95.5801 50.5043 95.7373 50.2354C96.1315 49.6231 96.507 49.0029 96.8665 48.3986C97.0583 48.0845 97.2394 47.765 97.4018 47.4669C97.7374 46.8866 98.0597 46.2983 98.3873 45.7046C98.7015 45.1163 99.0078 44.5333 99.3035 43.9451C99.9347 42.6832 100.47 41.5253 100.939 40.4125C101.509 39.0815 102.009 37.7718 102.428 36.5313C102.617 35.9989 102.784 35.4638 102.952 34.9234C102.992 34.793 103.03 34.6625 103.069 34.5294L103.184 34.1355C103.235 33.9598 103.285 33.7867 103.322 33.6297C103.41 33.3022 103.501 32.9775 103.578 32.6686C103.727 32.1016 103.855 31.5372 103.975 30.9809C104.076 30.515 104.164 30.0571 104.244 29.5913C104.332 29.0855 104.412 28.5797 104.484 28.0659L104.497 27.9621C104.516 27.813 104.532 27.6586 104.55 27.5095C104.556 27.4723 104.564 27.4377 104.564 27.4004C104.593 27.1502 104.625 26.9053 104.651 26.6444L104.683 26.2664V26.2637C104.686 26.2344 104.689 26.2078 104.691 26.1785C106.843 30.6055 107.429 34.7391 106.433 38.4825ZM100.459 13.5123C99.3192 13.9889 98.1234 14.6437 96.8716 15.4636C96.8663 15.4663 96.8583 15.4716 96.853 15.4769C95.2124 16.5524 93.4652 17.9314 91.5929 19.627C91.5822 19.6403 91.5662 19.6483 91.5556 19.659C91.4224 19.7788 91.2946 19.8879 91.1614 20.013C91.9178 14.5426 94.0485 11.1217 97.644 9.58295C98.19 9.35401 98.7413 9.09047 99.3246 8.78432C101.21 7.82064 102.824 6.65469 104.124 5.31838C104.497 4.92972 104.856 4.51975 105.208 4.09914C105.301 3.98734 105.394 3.87287 105.488 3.7584C105.802 3.36974 106.108 2.96774 106.404 2.54986C106.438 2.50194 106.476 2.45669 106.51 2.40611C106.771 2.03608 107.024 1.65273 107.275 1.25611C107.205 7.49323 105.008 11.4202 100.459 13.5123ZM97.628 18.6075C97.628 20.0237 96.4668 21.1764 95.0366 21.1764C94.2695 21.1764 93.5557 20.8196 93.0843 20.25C93.3746 19.9944 93.6623 19.7415 93.9446 19.5019C94.2109 19.848 94.6264 20.0742 95.0951 20.0742C95.8995 20.0742 96.5573 19.4194 96.5573 18.6128C96.5573 18.2614 96.4268 17.9393 96.2164 17.689C96.5173 17.4681 96.8103 17.2658 97.1033 17.0635C97.4415 17.5 97.628 18.0405 97.628 18.6075ZM95.0979 18.6128V18.6155H95.0153C95.0153 18.6155 95.018 18.6155 95.018 18.6128H95.0979ZM105.519 1.25073C105.49 1.29599 105.461 1.34391 105.429 1.38916C105.179 1.7512 104.92 2.09463 104.659 2.43265C104.537 2.59237 104.419 2.76274 104.292 2.91714C103.9 3.40163 103.495 3.86215 103.074 4.30137C102.789 4.59419 102.486 4.87637 102.166 5.15322C102.062 5.24373 101.948 5.32625 101.841 5.4141C101.618 5.59511 101.394 5.7788 101.157 5.95183C101.024 6.05032 100.88 6.14083 100.741 6.23666C100.515 6.39373 100.286 6.54812 100.046 6.6972C99.8945 6.79037 99.7347 6.88088 99.5775 6.97138C99.4124 7.06721 99.242 7.16039 99.0715 7.25356C98.8904 7.10981 98.7119 6.97937 98.5335 6.84094C98.4696 6.79036 98.403 6.73978 98.3391 6.69187C98.0781 6.49488 97.8144 6.30321 97.5534 6.11953C97.4495 6.04499 97.3457 5.97578 97.2418 5.9039C97.1006 5.80807 96.9568 5.70159 96.8157 5.60842C99.7773 4.54095 102.757 3.04494 105.519 1.25073ZM94.714 6.04775C94.738 6.06106 94.7619 6.07437 94.7886 6.08502C95.7208 6.60944 96.6556 7.23768 97.6277 7.98574C97.4413 8.07092 97.2549 8.15877 97.0711 8.23597C92.8763 10.0328 90.3781 14.1457 89.6325 20.4706C88.9533 19.4643 87.8001 18.8015 86.4977 18.8015C85.1926 18.8015 84.042 19.4644 83.3629 20.4733C82.6171 14.1483 80.1189 10.0357 75.9188 8.2359C75.7377 8.15871 75.5512 8.07352 75.3621 7.98567C75.5406 7.84991 75.7137 7.71947 75.8868 7.59435C75.972 7.53312 76.0573 7.46924 76.1425 7.40801C76.3476 7.2616 76.55 7.12317 76.7524 6.9874C76.7977 6.95812 76.843 6.92884 76.8856 6.8969C77.1173 6.74516 77.3463 6.60141 77.5727 6.46565C77.7778 6.32722 77.9908 6.2021 78.1959 6.08764C78.2226 6.07699 78.2492 6.06368 78.2732 6.05037C83.8076 2.8932 89.1824 2.89325 94.714 6.04775ZM84.1779 22.5791C84.1779 21.3014 85.2192 20.2605 86.4976 20.2605C87.776 20.2605 88.8174 21.3014 88.8174 22.5791C88.8174 23.1488 88.1782 24.9377 86.3831 28.2519C85.0035 25.4435 84.1779 23.3245 84.1779 22.5791ZM75.876 5.81605C75.6497 5.96779 75.4233 6.12218 75.1889 6.29255C75.0238 6.41234 74.8587 6.53746 74.6935 6.66258C74.5337 6.78237 74.3739 6.90482 74.2115 7.0326C74.1156 7.10713 74.0197 7.17635 73.9238 7.25355C73.764 7.16837 73.6069 7.08052 73.4524 6.99267C73.282 6.89418 73.1088 6.79834 72.9437 6.69452C72.7173 6.5561 72.5043 6.40969 72.2885 6.26328C72.1394 6.16212 71.9849 6.06096 71.8411 5.95714C71.6147 5.79209 71.4016 5.6164 71.1859 5.44337C71.0687 5.34754 70.9462 5.25702 70.8317 5.15853C70.5121 4.88168 70.2084 4.5995 69.9208 4.30402C69.4974 3.86478 69.0926 3.4016 68.6983 2.91979C68.5678 2.76007 68.4453 2.58437 68.3175 2.41667C68.0591 2.08125 67.8034 1.74317 67.5557 1.38647C67.5238 1.34122 67.4945 1.29064 67.4625 1.24539C70.2271 3.04225 73.2127 4.54096 76.1796 5.60843C76.0784 5.67232 75.9772 5.74949 75.876 5.81605ZM65.7231 1.25864C65.9708 1.64996 66.2238 2.03062 66.4822 2.40067C66.5141 2.44592 66.5461 2.48852 66.578 2.53111C66.879 2.95703 67.1933 3.36436 67.5102 3.75832C67.6034 3.87279 67.694 3.98726 67.7872 4.09906C68.1414 4.52232 68.501 4.93231 68.8712 5.31564C70.1789 6.66 71.7929 7.82329 73.6598 8.77362C74.2511 9.08507 74.8051 9.34862 75.3458 9.5749C78.9439 11.1162 81.0746 14.5369 81.831 20.0077C78.3367 16.7866 75.2818 14.6543 72.5467 13.515C67.995 11.428 65.7925 7.50087 65.7231 1.25864ZM76.041 17.3988C76.0916 17.3563 76.1236 17.303 76.1582 17.2524C76.4858 17.4814 76.8161 17.7236 77.1543 17.9792C76.6057 18.1895 76.2168 18.7192 76.2168 19.3395C76.2168 20.1434 76.872 20.8009 77.679 20.8009C78.4087 20.8009 79.0106 20.2605 79.1172 19.5578C79.4368 19.8293 79.7644 20.1194 80.0946 20.4123C80.0653 20.4495 80.0307 20.4788 80.0068 20.5241C79.5833 21.3733 78.7124 21.903 77.7376 21.903C76.31 21.903 75.1461 20.7503 75.1461 19.3341C75.1435 18.5754 75.4711 17.8727 76.041 17.3988ZM78.4061 19.3368H77.6764V19.3342L78.4061 19.3368ZM71.9635 14.854C72.9116 15.248 73.9051 15.7857 74.9438 16.4405C74.1474 17.1886 73.6813 18.2188 73.6813 19.3289C73.6813 21.5517 75.4978 23.3592 77.7323 23.3592C79.1732 23.3592 80.4649 22.6112 81.1734 21.4C81.5036 21.7088 81.8365 22.0202 82.1748 22.3503C82.4145 22.7176 82.6356 23.0877 82.8433 23.463C83.123 24.6343 83.866 26.4498 85.0699 28.8989C85.3122 29.3887 85.7996 29.7002 86.3483 29.7108H86.3776C86.9156 29.7108 87.4056 29.418 87.6613 28.9442C88.993 26.4897 89.816 24.6636 90.1276 23.479C90.3087 23.1409 90.5217 22.7816 90.7934 22.3663C91.1982 21.9723 91.5951 21.5996 91.9866 21.2349C92.7324 22.1107 93.8296 22.6325 95.0335 22.6325C97.268 22.6325 99.0845 20.825 99.0845 18.6021C99.0845 17.7476 98.8075 16.9384 98.3201 16.2649C99.2602 15.6899 100.163 15.208 101.029 14.8487C101.037 14.846 101.045 14.8434 101.053 14.838C101.418 14.6703 101.766 14.492 102.105 14.303C102.968 17.1753 103.404 20.2606 103.362 23.5084C103.362 23.5111 103.359 23.5137 103.359 23.5164C103.359 23.5191 103.362 23.5217 103.362 23.5244C103.354 24.0169 103.333 24.5093 103.306 25.0098C103.287 25.3958 103.258 25.7738 103.218 26.1758L103.191 26.4979C103.167 26.7268 103.138 26.9504 103.112 27.1767C102.672 27.8395 101.05 28.3 99.8143 28.3746C100.145 27.7783 100.419 27.0648 100.523 26.4127C100.587 26.0134 100.315 25.6407 99.9156 25.5768C99.5187 25.5076 99.1432 25.7844 99.0792 26.181C98.9194 27.182 98.2909 28.1217 98.0805 28.3293C98.0619 28.3399 98.0485 28.3559 98.0299 28.3692C97.9979 28.3905 97.9686 28.4145 97.9393 28.4411C97.9074 28.4704 97.8808 28.4997 97.8541 28.5316C97.8408 28.5476 97.8248 28.5582 97.8142 28.5742C96.866 30.0303 95.7794 30.8236 94.1894 31.1617C94.6501 30.2912 94.9831 29.2131 94.8179 28.1483C94.7566 27.749 94.3811 27.4774 93.9842 27.5387C93.5847 27.5999 93.3131 27.9726 93.3743 28.3719C93.5768 29.679 92.6073 31.1031 92.1332 31.5531C92.1093 31.577 92.0986 31.6063 92.0773 31.6303C92.056 31.6542 92.0267 31.6675 92.0107 31.6941C91.5366 32.4555 90.5139 33.0545 89.4326 33.688C88.4445 34.2657 87.3525 34.9073 86.4976 35.7883C85.6427 34.9072 84.5507 34.2656 83.5626 33.688C82.4813 33.0545 81.4586 32.4555 80.9845 31.6941C80.9658 31.6649 80.9339 31.6516 80.9126 31.6249C80.8939 31.601 80.8833 31.5717 80.862 31.5504C80.3879 31.1005 79.4184 29.6737 79.6209 28.3692C79.6821 27.9699 79.4105 27.5973 79.0109 27.536C78.6141 27.4748 78.2386 27.7463 78.1773 28.1456C78.0122 29.2104 78.3451 30.2885 78.8058 31.159C77.2158 30.821 76.1292 30.0276 75.181 28.5715C75.1704 28.5556 75.1544 28.5449 75.1437 28.5316C75.1171 28.497 75.0878 28.465 75.0532 28.4358C75.0266 28.4118 74.9973 28.3878 74.968 28.3692C74.9493 28.3559 74.936 28.3399 74.9147 28.3293C74.7043 28.119 74.0757 27.1819 73.916 26.181C73.852 25.7817 73.4792 25.5076 73.0796 25.5768C72.6801 25.6407 72.4111 26.0133 72.4724 26.4127C72.5763 27.0675 72.8506 27.7809 73.1809 28.3772C71.9477 28.3027 70.3284 27.8422 69.8837 27.182C69.7345 25.9468 69.644 24.7276 69.6253 23.5323C69.6253 23.527 69.628 23.5243 69.628 23.5217C69.628 23.5163 69.6253 23.511 69.6253 23.5057C69.596 21.392 69.7665 19.329 70.1287 17.3724C70.2033 16.9597 70.2965 16.5684 70.3977 16.1745C70.5548 15.5835 70.7706 14.9792 71.0129 14.3749C71.3219 14.5426 71.6359 14.7049 71.9635 14.854ZM66.5462 38.5218C65.5368 34.7684 66.1228 30.6207 68.2828 26.17C68.9859 34.0547 72.2778 42.6584 77.908 51.3132C71.6305 47.5252 67.811 43.2288 66.5462 38.5218Z" fill="currentColor"></path>
+<path d="M83.8736 40.1545C83.4715 40.1545 83.1439 40.4819 83.1439 40.8839C83.1439 41.4455 82.6858 41.9061 82.1212 41.9061C81.5592 41.9061 81.0984 41.4482 81.0984 40.8839C81.0984 40.4819 80.7708 40.1545 80.3687 40.1545C79.9665 40.1545 79.6389 40.4819 79.6389 40.8839C79.6389 42.2521 80.7522 43.3648 82.1212 43.3648C83.4901 43.3648 84.6034 42.2521 84.6034 40.8839C84.6034 40.4819 84.2785 40.1545 83.8736 40.1545Z" fill="currentColor"></path>
+<path d="M90.8732 43.3649C92.2421 43.3649 93.3554 42.2522 93.3554 40.8839C93.3554 40.482 93.0278 40.1545 92.6257 40.1545C92.2235 40.1545 91.8959 40.482 91.8959 40.8839C91.8959 41.4456 91.4378 41.9061 90.8732 41.9061C90.3086 41.9061 89.8505 41.4483 89.8505 40.8839C89.8505 40.482 89.5229 40.1545 89.1207 40.1545C88.7185 40.1545 88.391 40.482 88.391 40.8839C88.391 42.2522 89.5042 43.3649 90.8732 43.3649Z" fill="currentColor"></path>
+<path d="M88.9798 46.8098C88.9798 46.4078 88.6522 46.0804 88.25 46.0804C87.8479 46.0804 87.5203 46.4078 87.5203 46.8098C87.5203 47.3715 87.0622 47.832 86.4975 47.832C85.9329 47.832 85.4748 47.3742 85.4748 46.8098C85.4748 46.4078 85.1472 46.0804 84.7451 46.0804C84.3429 46.0804 84.0153 46.4078 84.0153 46.8098C84.0153 48.1781 85.1286 49.2908 86.4975 49.2908C87.8665 49.2908 88.9798 48.1781 88.9798 46.8098Z" fill="currentColor"></path>
+<path class="word" d="M3.6 57.56V8.43999H2.4L3.2 0.999996H15.84C18.08 0.999996 19.8933 1.69333 21.28 3.08C22.6667 4.41333 23.36 6.2 23.36 8.43999V25.24C23.36 25.9867 23.2533 26.7067 23.04 27.4C24.32 28.7867 24.96 30.5467 24.96 32.68V50.12C24.96 52.36 24.1067 54.1733 22.4 55.56C20.7467 56.8933 18.8 57.56 16.56 57.56H3.6ZM15.36 8.43999H11.2V25.24H15.36C15.6267 25.24 15.76 25.1067 15.76 24.84V8.84C15.76 8.57333 15.6267 8.43999 15.36 8.43999ZM16.96 32.68H11.2V50.12H16.96C17.2267 50.12 17.36 49.9867 17.36 49.72V33.08C17.36 32.8133 17.2267 32.68 16.96 32.68ZM28.5312 57V8.43999H27.3312L28.1313 0.999996H36.1312V57H28.5312ZM38.5031 8.43999L39.3031 0.999996H51.9431C54.1831 0.999996 55.9965 1.69333 57.3831 3.08C58.7698 4.41333 59.4631 6.2 59.4631 8.43999V33.48C59.4631 35.72 58.6098 37.5333 56.9031 38.92C55.2498 40.2533 53.3031 40.92 51.0631 40.92H47.3031V57H39.7031V8.43999H38.5031ZM51.4631 8.43999H47.3031V33.48H51.4631C51.7298 33.48 51.8631 33.3467 51.8631 33.08V8.84C51.8631 8.57333 51.7298 8.43999 51.4631 8.43999Z" fill="currentColor"></path>
+<path class="word" d="M116.96 57L112 0.999996H119.6L122.56 34.04L125.92 8.92H131.12L134.48 34.04L137.44 0.999996H145.04L140.08 57H132.4L128.56 26.84L124.64 57H116.96ZM151.884 57H144.284L148.604 8.43999H147.164L147.964 0.999996H162.604L167.564 57H159.964L159.084 47.4H152.764L151.884 57ZM153.404 39.96H158.444L155.964 12.12L153.404 39.96ZM165.944 8.43999V0.999996H187.944V8.43999H180.744V57H173.144V8.43999H165.944ZM211.197 32.68V49.88C211.197 52.12 210.504 53.9333 209.117 55.32C207.73 56.6533 205.917 57.32 203.677 57.32H197.917C195.677 57.32 193.864 56.6533 192.477 55.32C191.09 53.9333 190.397 52.12 190.397 49.88V8.12C190.397 5.88 191.09 4.09333 192.477 2.76C193.864 1.37333 195.677 0.679996 197.917 0.679996H203.677C205.917 0.679996 207.73 1.37333 209.117 2.76C210.504 4.09333 211.197 5.88 211.197 8.12V26.04L203.597 25.24V8.52C203.597 8.25333 203.464 8.12 203.197 8.12H198.397C198.13 8.12 197.997 8.25333 197.997 8.52V49.48C197.997 49.7467 198.13 49.88 198.397 49.88H203.197C203.464 49.88 203.597 49.7467 203.597 49.48V32.68H211.197ZM222.381 0.999996V25.16H226.941V0.999996H234.541V57H226.941V32.6H222.381V57H214.781V8.43999H213.581L214.381 0.999996H222.381Z" fill="currentColor"></path>
+</g>
+<defs>
+<clipPath id="clip0_1_12">
+<rect width="235" height="60" fill="currentColor" transform="translate(2)"></rect>
+</clipPath>
+</defs>
+</svg>
+</a>
+<nav aria-label="Main"><ul style="list-style:none;margin:0;padding:0;display:flex;gap:2px;flex-wrap:wrap">
+<li><a href="#" class="navlink on">Proposals</a></li>
+<li><a href="#" class="navlink">Consensus</a></li>
+<li><a href="#" class="navlink">What needs doing</a></li>
+</ul></nav>
+<label style="margin-left:auto;flex:0 1 320px;min-width:180px;position:relative;display:block"><svg width="16" height="16" viewBox="0 0 20 20" fill="#8A8A93" aria-hidden="true" style="position:absolute;left:13px;top:13px"><path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM2 9a7 7 0 1 1 12.45 4.39l3.08 3.08a.75.75 0 1 1-1.06 1.06l-3.08-3.08A7 7 0 0 1 2 9Z" clip-rule="evenodd"></path></svg><input type="search" aria-label="Search BIPs and discussions" placeholder="Search BIPs and discussions" style="width:100%;height:42px;box-sizing:border-box;padding:0 36px 0 38px;border-radius:12px;border:1px solid #303036;background:#161619;color:#F2F2F3;font:inherit;font-size:14px"><span aria-hidden="true" style="position:absolute;right:10px;top:10px;min-width:22px;height:22px;display:grid;place-items:center;border-radius:6px;font:12px 'Geist Mono',monospace;color:#8A8A93;box-shadow:inset 0 0 0 1px #303036">/</span></label>
+</div>
+</header>
+
+<main style="max-width:1240px;margin:0 auto;padding:28px 20px 72px">
+
+<h1 style="margin:0;font-size:clamp(38px,6vw,60px);font-weight:650;letter-spacing:-0.03em;line-height:1.02"><span style="font-family:'Geist Mono',monospace;font-weight:500;color:#8A8A93;font-size:.82em;letter-spacing:-0.04em">BIP 54</span> Consensus Cleanup</h1>
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px">
+<span class="pill accent">Tracked</span><span class="pill">Consensus (soft fork)</span><span class="pill info">Official status: Complete</span><span class="pill layer">Needs consensus</span><span class="pill mono">v1.0.0</span><span class="pill good">Live data · 7 Dec</span><span class="pill warn">480 of 480 claims pending review</span>
+</div>
+
+<div style="margin-top:56px;padding-top:32px;border-top:1px solid #26262B">
+<div class="eyebrow">Spec, work and positions</div>
+<h2 style="margin:6px 0 0;font-size:34px;letter-spacing:-0.02em;line-height:1.12;font-weight:650">BIP Details</h2>
+<div role="tablist" aria-label="BIP details" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:20px;padding:4px;border-radius:14px;background:#161619;width:fit-content;max-width:100%">
+<button type="button" role="tab" aria-selected="false" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:transparent;color:#A1A1AA;font-size:14.5px">Overview</button>
+<button type="button" role="tab" aria-selected="false" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:transparent;color:#A1A1AA;font-size:14.5px">What it needs <span class="pill accent mono" style="padding:1px 7px;font-size:11.5px">115</span></button>
+<button type="button" role="tab" aria-selected="false" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:transparent;color:#A1A1AA;font-size:14.5px">Positions <span class="pill mono" style="padding:1px 7px;font-size:11.5px">167</span></button>
+<button type="button" role="tab" aria-selected="true" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:#202024;color:#F2F2F3;font-weight:600;font-size:14.5px">Consensus <span class="pill info mono" style="padding:1px 7px;font-size:11.5px">Not yet</span></button>
+</div>
+</div>
+
+<div style="margin-top:20px;padding:12px 16px;border-radius:14px;background:#1F140B;display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;align-items:center">
+<span style="font-size:14px;color:#F2D9C4"><strong style="color:#FFB88A">Data check:</strong> {{dupeLine}}</span>
+<a href="#" style="color:#FFB88A;font-size:13px">Merge them in people.yaml</a>
+</div>
+
+<section aria-labelledby="h-safe" style="margin-top:32px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+<div>
+<div class="eyebrow">Consensus · soft fork</div>
+<h2 id="h-safe" style="margin:6px 0 0;font-size:34px;letter-spacing:-0.02em;line-height:1.12;font-weight:650">Is it safe to activate?</h2>
+<p style="margin:6px 0 0;color:#A1A1AA;font-size:15px">Groups are ordered by what makes a soft fork safe. Tap a group to isolate it, or any dot to see who it is.</p>
+</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill good">Real: developers</span><span class="pill sample">Sample: companies, miners, economic nodes, sentiment</span></div>
+</div>
+
+<section class="panel" aria-labelledby="h-wheel" style="padding:24px;gap:20px">
+<div style="display:flex;flex-wrap:wrap;gap:28px 40px;align-items:flex-start">
+
+<div style="flex:1 1 510px;min-width:0;display:flex;flex-direction:column;gap:14px">
+<div><div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8A8A93;font-weight:600">Signal map</div><h3 id="h-wheel" style="margin:2px 0 0;font-size:20px;font-weight:650">Who stands where</h3><p style="margin:4px 0 0;font-size:14px;color:#A1A1AA">One dot per developer, company, pool or economic node with a known position. The outer ring is public sentiment. Tap a group name to isolate it, or a dot to see who it is.</p></div>
+<div style="display:flex;justify-content:center;overflow-x:auto">
+<div role="group" aria-label="Signal map: every dot is one developer, company, miner or economic node. The outer ring is public sentiment." style="{{mapBox}}">
+<button type="button" onClick="{{pickSigned}}" style="{{labSigned}}">Devs &amp; companies</button>
+<button type="button" onClick="{{pickMiners}}" style="{{labMiners}}">Miners</button>
+<button type="button" onClick="{{pickEcon}}" style="{{labEcon}}">Economic nodes</button>
+<sc-for list="{{ticks}}" as="t" hint-placeholder-count="120"><span aria-hidden="true" style="{{t}}"></span></sc-for>
+<div aria-hidden="true" style="{{innerRing}}"></div>
+<div style="{{core}}">
+<span style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8A8A93">Verdict</span>
+<span style="font-size:20px;font-weight:650">Not yet</span>
+</div>
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="80"><button type="button" aria-label="{{d.aria}}" onClick="{{d.pick}}" style="{{d.style}}"></button></sc-for>
+</div>
+</div>
+</div>
+
+<div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:14px;padding-left:28px;border-left:1px solid #26262B">
+<div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8A8A93;font-weight:600">Verdict</div>
+<div style="font-size:44px;line-height:1.05;font-weight:650;letter-spacing:-0.02em">Not yet.</div>
+<p style="margin:0;color:#D4D4D8">{{verdictText}}</p>
+<ul style="list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="4"><li style="{{g.li}}"><button type="button" onClick="{{g.pick}}" aria-pressed="{{g.on}}" style="{{g.style}}">
+<span aria-hidden="true" style="{{g.iconStyle}}"></span>
+<span style="flex:1 1 auto;min-width:0;text-align:left"><span style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span style="font-weight:600;font-size:15px">{{g.title}}</span><span style="{{g.tagStyle}}">{{g.tag}}</span></span><span style="display:block;font-size:13px;color:#A1A1AA">{{g.sub}}</span></span>
+<span style="text-align:right;flex:none"><span style="display:block;font-weight:600;font-size:18px;font-family:'Geist Mono',monospace">{{g.value}}</span><span style="{{g.statusStyle}}">{{g.status}}</span></span>
+</button></li></sc-for>
+</ul>
+<div style="display:flex;flex-direction:column;gap:8px;padding-top:14px;border-top:1px solid #26262B">
+<div style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><span style="color:#A1A1AA">Readiness gates</span><span><span class="mono" style="color:#F2F2F3">1 of 7</span><span style="color:#8A8A93"> · 2 blocking</span></span></div>
+<span style="display:flex;gap:4px" aria-hidden="true"><sc-for list="{{gateBar}}" as="b" hint-placeholder-count="7"><span style="{{b}}"></span></sc-for></span>
+<span style="font-size:12.5px;color:#8A8A93">Blocking: open objections, and no activation method in the spec.</span>
+</div>
+<a href="#" style="font-size:13px">How the verdict is computed</a>
+</div>
+
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;padding-top:20px;border-top:1px solid #26262B">
+<div aria-live="polite" style="flex:2 1 460px;min-width:0;background:#202024;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#8A8A93;font-weight:600">{{sel.group}}</span><sc-if value="{{sel.sample}}" hint-placeholder-val="{{ false }}"><span class="pill sample">Sample</span></sc-if></div>
+<div style="font-size:20px;font-weight:650;line-height:1.2">{{sel.name}}</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><span style="{{sel.chipStyle}}">{{sel.label}}</span><sc-if value="{{sel.hasV}}" hint-placeholder-val="{{ true }}"><span style="{{sel.vStyle}}">{{sel.v}}</span></sc-if></div>
+<div style="font-size:14.5px;color:#D4D4D8">{{sel.text}}</div>
+<div style="font-size:12.5px;color:#8A8A93">{{sel.evidence}}</div>
+<a href="#" style="font-size:13px">{{sel.link}}</a>
+</div>
+<ul aria-label="Legend" style="flex:1 1 300px;min-width:0;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:13px;color:#D4D4D8">
+<li style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="width:10px;height:10px;border-radius:50%;background:#5E9BFF;flex:none"></span>Signaling, enforcing or ACK</li>
+<li style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="width:10px;height:10px;border-radius:50%;background:#B8A6FF;flex:none"></span>Conditional, committed or needs research</li>
+<li style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="width:10px;height:10px;border-radius:50%;background:#FF8F45;flex:none"></span>Objection or NACK</li>
+<li style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="width:10px;height:10px;border-radius:50%;border:1.5px solid #7C8596;box-sizing:border-box;flex:none"></span>Took part, no stance on the proposal yet</li>
+<li style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="width:10px;height:10px;border-radius:50%;background:#5E9BFF;opacity:.4;flex:none"></span>Stance made before the current spec</li>
+<li style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="width:10px;height:10px;border-radius:50%;background:#5E9BFF;outline:1px dashed #6A6488;outline-offset:1px;flex:none"></span>Sample data</li>
+<li style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="width:10px;display:flex;justify-content:center;flex:none"><span style="width:2px;height:12px;background:#7C8596;border-radius:1px"></span></span>Outer ring: public sentiment, unverified</li>
+<li style="font-size:12px;color:#8A8A93;margin-top:2px">Dot size = hashrate or volume share; for developers, how many statements</li>
+</ul>
+</div>
+</section>
+</section>
+
+<div style="margin-top:56px">
+<div class="eyebrow">Four groups, four ways to say where they stand</div>
+<h2 style="margin:6px 0 0;font-size:34px;letter-spacing:-0.02em;line-height:1.12;font-weight:650">How each group tells BipWatch</h2>
+<p style="margin:8px 0 0;color:#A1A1AA;font-size:15px;max-width:760px">One statement format for everyone: which BIP, which spec version, what stance, under what condition. What changes per group is how we know it is really them.</p>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:20px;margin-top:20px">
+
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+
+<section class="panel" aria-labelledby="h-miners" style="flex:1 1 560px;min-width:0;padding:24px;gap:20px">
+<div class="ph"><div><div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8A8A93;font-weight:600">Readiness</div><h3 id="h-miners" style="margin:2px 0 0;font-size:20px;font-weight:650">Miners</h3></div><span class="pill sample">Sample · until the chain series is collected</span></div>
+<p style="margin:-8px 0 0;font-size:14px;color:#A1A1AA">Miners answer in the blocks they mine. For BIP 54 that can be read today, before any signal exists: does each block already follow the new coinbase rule?</p>
+
+<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 16px;border-radius:14px;background:#1C1C20">
+<svg width="46" height="50" viewBox="0 0 84 92" aria-hidden="true" style="flex:none"><polygon points="42,4 80,23 42,42 4,23" fill="#6FE0BE"></polygon><polygon points="4,23 42,42 42,88 4,69" fill="#2FA383"></polygon><polygon points="42,42 80,23 80,69 42,88" fill="#1D6F58"></polygon></svg>
+<div style="flex:1 1 220px;min-width:0"><div><span style="font-family:'Geist Mono',monospace;font-size:34px;font-weight:600;letter-spacing:-0.02em;color:#7FDDBF">{{mPct}}%</span><span style="color:#A1A1AA;font-size:14.5px"> of this period's blocks already valid</span></div><div style="font-size:13px;color:#8A8A93">{{mSub}}</div></div>
+<a href="#" style="font-size:13px;flex:none">See every block →</a>
+</div>
+
+<div>
+<div style="display:flex;justify-content:space-between;font-size:12.5px;color:#8A8A93;margin-bottom:4px;gap:8px;flex-wrap:wrap"><span>Pools, by share of this period's blocks</span><span>Valid · would fail · what the pool says</span></div>
+<ul style="list-style:none;margin:0;padding:0">
+<sc-for list="{{mRows}}" as="p" hint-placeholder-count="7"><li style="padding:10px 0;border-top:1px solid #26262B;display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap"><span style="flex:1 1 140px;min-width:0;font-weight:550;font-size:14px">{{p.name}}</span><span style="font-family:'Geist Mono',monospace;font-size:12.5px;color:#A1A1AA">{{p.blocks}}</span><span style="{{p.chipStyle}}">{{p.label}}</span></div>
+<div style="display:flex;align-items:center;gap:10px"><span style="{{p.track}}"><span style="{{p.ok}}"></span><span style="{{p.bad}}"></span></span><span style="{{p.pctStyle}}">{{p.pct}}</span></div>
+<div style="font-size:12.5px;color:#8A8A93">{{p.note}}</div>
+</li></sc-for>
+</ul>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-radius:14px;background:#1C1C20">
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+<span aria-hidden="true" style="display:flex;align-items:center;flex:none"><svg width="22" height="24" viewBox="0 0 84 92" style="display:block"><polygon points="42,4 80,23 42,42 4,23" fill="#3A3A42"></polygon><polygon points="4,23 42,42 42,88 4,69" fill="#2A2A30"></polygon><polygon points="42,42 80,23 80,69 42,88" fill="#1E1E22"></polygon></svg><span style="display:block;width:6px;height:3px;background:#303036;border-radius:2px"></span><svg width="22" height="24" viewBox="0 0 84 92" style="display:block"><polygon points="42,4 80,23 42,42 4,23" fill="#3A3A42"></polygon><polygon points="4,23 42,42 42,88 4,69" fill="#2A2A30"></polygon><polygon points="42,42 80,23 80,69 42,88" fill="#1E1E22"></polygon></svg><span style="display:block;width:6px;height:3px;background:#303036;border-radius:2px"></span><svg width="22" height="24" viewBox="0 0 84 92" style="display:block"><polygon points="42,4 80,23 42,42 4,23" fill="none" stroke="#5A5A63" stroke-width="4" stroke-dasharray="9 9"></polygon><polygon points="4,23 42,42 42,88 4,69" fill="none" stroke="#5A5A63" stroke-width="4" stroke-dasharray="9 9"></polygon><polygon points="42,42 80,23 80,69 42,88" fill="none" stroke="#5A5A63" stroke-width="4" stroke-dasharray="9 9"></polygon></svg></span>
+<div style="flex:1 1 200px;min-width:0"><div style="font-size:15px;font-weight:600">Version-bit signaling: nothing to signal yet</div><div style="font-size:13px;color:#A1A1AA">Needs a deployment in the spec (gate 5). Then each 2,016-block period fills toward the lock-in line.</div></div>
+<span class="pill accent" style="flex:none">Waits for gate 5</span>
+</div>
+<div style="position:relative;height:10px;border-radius:5px;background:#26262B"><span style="position:absolute;left:90%;top:-5px;bottom:-5px;width:2px;background:#8A8A93;border-radius:1px"></span><span style="position:absolute;left:90%;top:14px;transform:translateX(-50%);font-size:11px;color:#8A8A93;font-family:'Geist Mono',monospace">90%</span></div>
+<div style="height:8px"></div>
+</div>
+
+<div style="background:#1C1C20;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px">
+<div style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#FF8F45;font-weight:600">Proposal · how they tell us</div>
+<ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:#D4D4D8">
+<li><strong style="color:#F2F2F3">What they already do counts:</strong> for BIP 54, code reads whether each block's coinbase already meets the new locktime rule.</li>
+<li><strong style="color:#F2F2F3">Saying it out loud:</strong> the pool adds a short tag to its coinbase, such as <span class="mono" style="font-size:12.5px">/bip54:ready/</span>. Pools already tag every block, so the tag is theirs.</li>
+<li><strong style="color:#F2F2F3">After a deployment:</strong> the version bit, read from block headers for every 2,016-block period.</li>
+</ol>
+</div>
+</section>
+
+<section class="panel" aria-labelledby="h-econ" style="flex:1 1 480px;min-width:0;padding:24px;gap:20px">
+<div class="ph"><div><div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8A8A93;font-weight:600">Enforcement</div><h3 id="h-econ" style="margin:2px 0 0;font-size:20px;font-weight:650">Economic nodes</h3></div><span class="pill sample">Sample</span></div>
+<p style="margin:0;font-size:14px;color:#A1A1AA">Exchanges, custodians and payment companies that will reject blocks breaking the new rules. Their enforcement is what makes activation safe.</p>
+<div>
+<div style="display:flex;height:28px;border-radius:8px;overflow:hidden;gap:2px"><span style="flex:3 1 0;background:#5E9BFF"></span><span style="flex:3 1 0;background:#B8A6FF"></span><span style="flex:5 1 0;border:1px dashed #5A5A63;box-sizing:border-box"></span><span style="flex:1 1 0;background:#FF8F45"></span></div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px">
+<div><div style="font-size:22px;font-weight:650;font-family:'Geist Mono',monospace">3</div><div style="font-size:12.5px;color:#A1A1AA">Enforcing</div></div>
+<div><div style="font-size:22px;font-weight:650;font-family:'Geist Mono',monospace">3</div><div style="font-size:12.5px;color:#A1A1AA">Committed</div></div>
+<div><div style="font-size:22px;font-weight:650;font-family:'Geist Mono',monospace">5</div><div style="font-size:12.5px;color:#A1A1AA">Silent</div></div>
+<div><div style="font-size:22px;font-weight:650;font-family:'Geist Mono',monospace">1</div><div style="font-size:12.5px;color:#A1A1AA">Opposed</div></div>
+</div>
+<p style="margin:10px 0 0;font-size:12.5px;color:#8A8A93">12 tracked entities, counted, not weighted: there is no public, verifiable source for volume share yet.</p>
+</div>
+<ul style="list-style:none;margin:0;padding:0">
+<sc-for list="{{econRows}}" as="e" hint-placeholder-count="6"><li style="padding:10px 0;border-top:1px solid #26262B"><div style="display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap"><span style="flex:1 1 150px;min-width:0"><span style="display:block;font-weight:550;font-size:14px">{{e.name}}</span><span style="display:block;font-size:12.5px;color:#8A8A93">{{e.kind}}</span></span><span style="{{e.chipStyle}}">{{e.label}}</span></div><div style="font-size:12.5px;color:#8A8A93;margin-top:4px">{{e.proof}}</div></li></sc-for>
+</ul>
+<div style="background:#1C1C20;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px">
+<div style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#FF8F45;font-weight:600">Proposal · how they tell us</div>
+<ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:#D4D4D8">
+<li>The company adds an enforcement commitment to <span class="mono" style="font-size:12.5px">/.well-known/bipwatch.json</span> on its domain: which BIP, which spec, and from when it will enforce.</li>
+<li>BipWatch fetches it on every build. The domain proves who said it; removing the file withdraws it, and the page says so.</li>
+<li>"Enforcing" needs more than a promise: a signed message from the node they run, or a public release note naming the version.</li>
+</ol>
+</div>
+</section>
+
+</div>
+
+<section class="panel" aria-labelledby="h-signed" style="padding:24px;gap:20px">
+<div class="ph"><div><div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8A8A93;font-weight:600">Statements</div><h3 id="h-signed" style="margin:2px 0 0;font-size:20px;font-weight:650">Developers &amp; companies</h3></div><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill good">Real: developers</span><span class="pill sample">Sample: companies</span></div></div>
+<p style="margin:-8px 0 0;font-size:14px;color:#A1A1AA;max-width:860px">{{timelineLead}}</p>
+
+<div style="overflow-x:auto"><div style="min-width:900px;display:flex;flex-direction:column;gap:6px">
+<div style="display:grid;grid-template-columns:150px 1fr;gap:12px">
+<span></span>
+<div style="position:relative;height:22px">
+<span style="position:absolute;left:0;width:7%;top:0;font-size:11.5px;color:#8A8A93;text-align:center;font-family:'Geist Mono',monospace">earlier</span>
+<sc-for list="{{tlTicks}}" as="t" hint-placeholder-count="6"><span style="{{t.style}}">{{t.label}}</span></sc-for>
+<span style="{{v1Label}}">v1.0.0 · Complete</span>
+</div>
+</div>
+<sc-for list="{{lanes}}" as="l" hint-placeholder-count="5">
+<div style="display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:stretch">
+<div style="display:flex;flex-direction:column;justify-content:center;gap:2px;padding:6px 10px;border-radius:10px;background:#1C1C20"><span style="display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600"><span aria-hidden="true" style="{{l.sw}}"></span>{{l.label}}</span><span style="font-size:12px;color:#8A8A93">{{l.meta}}</span></div>
+<div style="{{l.track}}">
+<span aria-hidden="true" style="position:absolute;left:7%;top:0;bottom:0;width:1px;background:#26262B"></span>
+<span aria-hidden="true" style="{{v1Band}}"></span>
+<span aria-hidden="true" style="{{v1Line}}"></span>
+<sc-for list="{{l.trail}}" as="h" hint-placeholder-count="4"><span aria-hidden="true" style="{{h}}"></span></sc-for>
+<sc-for list="{{l.people}}" as="p" hint-placeholder-count="8"><button type="button" onClick="{{p.pick}}" aria-label="{{p.aria}}" aria-pressed="{{p.on}}" style="{{p.style}}">{{p.ini}}<span aria-hidden="true" style="{{p.badge}}"></span></button></sc-for>
+</div>
+</div>
+</sc-for>
+</div></div>
+<div style="display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:#D4D4D8">
+<span style="display:flex;align-items:center;gap:6px"><span aria-hidden="true" style="width:18px;height:18px;border-radius:50%;background:#5E9BFF"></span>Latest stance, on the current spec</span>
+<span style="display:flex;align-items:center;gap:6px"><span aria-hidden="true" style="width:18px;height:18px;border-radius:50%;background:rgba(94,155,255,.28);box-shadow:inset 0 0 0 1.5px #5E9BFF"></span>Made before v1.0.0</span>
+<span style="display:flex;align-items:center;gap:6px"><span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:#F2F2F3"></span>Stance changed over time · tap to see the path</span>
+<span style="display:flex;align-items:center;gap:6px"><span aria-hidden="true" style="width:18px;height:18px;border-radius:50%;border:1.5px dashed #6A6488;box-sizing:border-box"></span>Sample</span>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;padding-top:18px;border-top:1px solid #26262B">
+<article aria-live="polite" style="flex:3 1 520px;min-width:0;background:#202024;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:12px"><span aria-hidden="true" style="{{card.avatar}}">{{card.ini}}</span><div style="flex:1 1 auto;min-width:0"><div style="font-weight:650;font-size:17px">{{card.name}}</div><div style="font-size:13px;color:#A1A1AA">{{card.role}}</div></div><sc-if value="{{card.sample}}" hint-placeholder-val="{{ false }}"><span class="pill sample">Sample</span></sc-if></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><span style="{{card.chipStyle}}">{{card.label}}</span><span style="{{card.vStyle}}">{{card.v}}</span><span style="{{card.proofStyle}}">{{card.proof}}</span></div>
+<p style="margin:0;font-size:14.5px;color:#F2F2F3">{{card.text}}</p>
+<sc-if value="{{card.hasQuote}}" hint-placeholder-val="{{ true }}"><blockquote style="margin:0;padding:10px 12px;border-radius:10px;background:#161619;font-size:13px;color:#D4D4D8">“{{card.quote}}”<span style="display:block;margin-top:4px;font-size:12px;color:#7FDDBF">{{card.src}}</span></blockquote></sc-if>
+<sc-if value="{{card.hasPath}}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;color:#8A8A93">How their stance moved</span><div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center"><sc-for list="{{card.path}}" as="x" hint-placeholder-count="5"><span style="{{x.style}}">{{x.t}}</span></sc-for></div></div></sc-if>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:2px"><a href="#" style="display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;background:#F2F2F3;color:#000;text-decoration:none;font-weight:600;font-size:13.5px">{{card.cta}}</a><a href="#" style="display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px;background:#303036;color:#F2F2F3;text-decoration:none;font-size:13.5px">Open the message</a></div>
+</article>
+<div style="flex:2 1 360px;min-width:0;display:flex;flex-direction:column;gap:8px">
+<div style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#8A8A93;font-weight:600">Took part, no stance on the proposal yet · {{nSilent}}</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{silent}}" as="x" hint-placeholder-count="15"><button type="button" onClick="{{x.pick}}" aria-pressed="{{x.on}}" style="{{x.style}}">{{x.name}} <span class="mono" style="font-size:11px;color:#8A8A93">{{x.n}}</span></button></sc-for></div>
+<div style="font-size:12.5px;color:#8A8A93">Reviewed code, raised tasks or commented on changes, but never said where they stand on the proposal itself. They are the first people to ask.</div>
+</div>
+</div>
+
+<div style="background:#1C1C20;border-radius:14px;padding:18px;display:flex;flex-wrap:wrap;gap:20px">
+<div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:10px">
+<div style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#FF8F45;font-weight:600">Proposal · how they tell us</div>
+<ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:#D4D4D8">
+<li><strong style="color:#F2F2F3">Today:</strong> we read what developers already say in pull requests, Delving and the mailing list, and keep the quote. Nothing to do for them.</li>
+<li><strong style="color:#F2F2F3">Confirm it:</strong> a developer signs a short statement with a key already tied to their public identity: the SSH or GPG key on their GitHub account, or a Nostr key.</li>
+<li><strong style="color:#F2F2F3">Companies</strong> publish the same statement at <span class="mono" style="font-size:12.5px">/.well-known/bipwatch.json</span> on their own domain. The domain is the proof.</li>
+<li>Code checks the signature or the domain, pins the statement to the spec commit it names, and marks it stale when the spec changes.</li>
+</ol>
+</div>
+<div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-size:12px;color:#8A8A93">The statement, signed as plain text</span><span class="pill sample">Format proposal</span></div>
+<pre style="margin:0;padding:12px 14px;border-radius:10px;background:#000;border:1px solid #26262B;font:12.5px/1.6 'Geist Mono',monospace;color:#D4D4D8;white-space:pre-wrap;overflow-wrap:anywhere">bipwatch-statement: 1
+bip: 54
+spec: 1.0.0 @8d36efb
+stance: concept-ack
+condition: none
+by: github:&lt;handle&gt;
+date: 2026-12-07
+-----BEGIN SSH SIGNATURE-----
+U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkA…
+-----END SSH SIGNATURE-----</pre>
+</div>
+</div>
+
+<div>
+<h4 style="margin:0 0 6px;font-size:15px;font-weight:600">Open objections <span style="font-weight:400;color:#8A8A93">· {{nObj}} open, newest first</span></h4>
+<ul style="list-style:none;margin:0;padding:0">
+<sc-for list="{{objections}}" as="o" hint-placeholder-count="4"><li style="display:flex;gap:8px 12px;padding:12px 0;border-top:1px solid #26262B;align-items:flex-start;flex-wrap:wrap"><span style="font-family:'Geist Mono',monospace;color:#8A8A93;font-size:13px;flex:none;width:28px;padding-top:2px">{{o.n}}</span><div style="flex:1 1 220px;min-width:0"><div style="font-weight:550;font-size:14.5px">{{o.title}}</div><div style="font-size:13px;color:#A1A1AA">{{o.meta}}</div></div><span class="pill accent">Open</span></li></sc-for>
+</ul>
+</div>
+</section>
+
+<section aria-labelledby="h-sent" style="background:#0B0B0D;border:1px dashed #303036;border-radius:18px;padding:24px;display:flex;flex-wrap:wrap;gap:24px 40px">
+<div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<div><div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8A8A93;font-weight:600">Context only</div><h3 id="h-sent" style="margin:2px 0 0;font-size:20px;font-weight:650">Public sentiment</h3><div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><span style="display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:12px;border:1px dashed #5A5A63;color:#B4BBC8">Unverified · not in the verdict</span><span class="pill sample">Sample</span></div></div>
+<div>
+<div style="display:flex;height:12px;border-radius:6px;overflow:hidden;gap:2px"><span style="flex:64 1 0;background:#5E9BFF;opacity:.8"></span><span style="flex:14 1 0;background:#5A5A63"></span><span style="flex:22 1 0;background:#FF8F45;opacity:.8"></span></div>
+<div style="display:flex;justify-content:space-between;margin-top:10px;font-size:13px;gap:8px"><span><span style="font-family:'Geist Mono',monospace;font-weight:600;font-size:18px">64%</span><span style="color:#A1A1AA"> support</span></span><span style="color:#A1A1AA">14% unsure</span><span style="text-align:right"><span style="font-family:'Geist Mono',monospace;font-weight:600;font-size:18px">22%</span><span style="color:#A1A1AA"> oppose</span></span></div>
+<div style="font-size:12.5px;color:#8A8A93;margin-top:6px">4,212 responses in the last 30 days · Nostr polls 2,904 · forum polls 1,308</div>
+</div>
+<div>
+<div style="font-size:13px;color:#A1A1AA;margin-bottom:8px">Support, last 8 weeks</div>
+<div style="height:64px;display:flex;align-items:flex-end;gap:6px;border-bottom:1px solid #303036"><sc-for list="{{weeks}}" as="w" hint-placeholder-count="8"><span style="{{w}}"></span></sc-for></div>
+<div style="display:flex;justify-content:space-between;font-size:11.5px;color:#8A8A93;margin-top:4px"><span>51%</span><span>64%</span></div>
+</div>
+<p style="margin:0;font-size:13.5px;color:#A1A1AA">One person can vote many times, so this shows the mood without counting it toward consensus.</p>
+<button type="button" style="min-height:44px;padding:0 18px;border-radius:10px;border:1px solid #303036;background:transparent;font-size:14px;font-weight:550;align-self:flex-start">Add your view</button>
+</div>
+<div style="flex:1 1 340px;min-width:0;align-self:flex-start;background:#161619;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px">
+<div style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#FF8F45;font-weight:600">Proposal · how they tell us</div>
+<ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:#D4D4D8">
+<li>Anyone answers a poll per BIP from their Nostr key, one answer per key, changeable any time. Forum polls on Delving count too, one per account.</li>
+<li>Keys and accounts are free, so one person can answer many times. That is why this is the outer ring: mood, never counted toward the verdict.</li>
+</ol>
+</div>
+</section>
+
+</div>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4600}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { focus: null, sel: 'Antoine Poinsot', tab: 'devs', open: null, who: 'Antoine Poinsot' }; }
+  renderVals() {
+    const s = this.state;
+    const mono = "font-family:'Geist Mono',monospace;";
+    /* data/bips/0054/claims, 7 Dec. Developers: each person's latest stance on the proposal (handles merged), and people who took part without one. */
+    const DV = {"P": [["Matt Corallo", "approach-ack", "2024-07-22", "Matt Corallo favors the Consensus Cleanup making coinbase transactions unique through the nLockTime field, not the witness commitment. He argues that using the witness commitment would ruin its use as a flexible future commitment root, and that miners can adapt given a year or two of lead time.", "The nLockTime field is a *much* neater way of doing this, and I don't really see why \"miners have to slightly tweak their software\" is a huge deal as long as they get a year or two of lead time to do it.", "forum", "Great Consensus Cleanup Revival", "https://delvingbitcoin.org/t/great-consensus-cleanup-revival/710/20", "0.0.0", 5, "", 13, true], ["Russell O'Connor", "nack", "2019-03-13", "Russell O'Connor opposes the Consensus Cleanup's plan to invalidate unusual sighash type bytes. He prefers the alternative of caching the sha256 midstate, because consensus rule changes should be avoided when reasonable alternatives exist, though he concedes the change is not unprecedented.", "I still think the alternative proposal of caching the sha256 midstate is the better choice.  We should strive to avoid changing the consensus rules when we have reasonable alternatives to achieve our goals.", "mailing-list", "Sighash Type Byte; Re: BIP Proposal: The Great Consensus Cleanup", "https://gnusha.org/pi/bitcoindev/CAMZUoKkd_mApqcYqaQA3ChR2UCbVieH=4D=LvfbZ+tLAZ63B3A@mail.gmail.com/", "0.0.0", 5, "", 20, true], ["LORD HIS EXCELLENCY JAMES HRMH", "conditional", "2019-03-10", "James HRMH supports the cleanup's removal of OP_CODESEPARATOR, but wants it scheduled about ten years ahead and widely publicised so anyone affected has time to act.", "Lock in a blockheight to get rid of it 10 years in the future.", "mailing-list", "OP_CODESEPARATOR Re: BIP Proposal: The Great Consensus Cleanup", "https://gnusha.org/pi/bitcoindev/PS2P216MB0179EEBB4E8EBF86EB25EACD9D4F0@PS2P216MB0179.KORP216.PROD.OUTLOOK.COM/", "0.0.0", 1, "The removal of OP_CODESEPARATOR should be locked in at a block height about 10 years in the future, with wide publicity so affected users can move their funds first.", 1, true], ["Jacob Eliosoff", "concept-ack", "2019-03-12", "Jacob Eliosoff supports the Consensus Cleanup's disabling of OP_CODESEPARATOR. He argues that research found no users relying on it, so refusing to disable it over backward-compatibility concerns takes caution too far.", "a case like this where extensive research unearthed zero users, is taking caution too far.", "mailing-list", "OP_CODESEPARATOR Re: BIP Proposal: The Great Consensus Cleanup", "https://gnusha.org/pi/bitcoindev/CAAUaCyixU14z-ym6s62b_BDn2c4TL9jEk-Fa7VwPeNWPm9SPbg@mail.gmail.com/", "0.0.0", 1, "", 2, true], ["Anthony Towns", "concept-ack", "2025-05-02", "Anthony Towns says transactions that cause quadratic-hashing validation delays should be made invalid by consensus rather than only blocked at relay. He expresses hope that BIP 54's consensus cleanup does this.", "Transactions like that should really be removed from consensus validity not just prevented at the relay level, and BIP 54's consensus cleanup hopefully does that.", "mailing-list", "Relax OP_RETURN standardness restrictions", "https://gnusha.org/pi/bitcoindev/aBSVn7nJnrheLy5Z@erisian.com.au/", "0.0.0", 5, "", 28, true], ["Antoine Poinsot", "concept-ack", "2026-11-19", "Antoine Poinsot argues that preventing the forward blocks exploit is an intended goal of the Consensus Cleanup timewarp fix, not a side effect. He sees it as a benefit that any lifting of block space limits would then need users to opt into a consensus change rather than being forced on them through an exploit.", "i do see as a benefit that it makes it necessary to convince Bitcoin users to opt into a consensus change that lifts block space constraints, instead of being able to force it onto them through an exploit.", "github", "BIP54: Add a footnote mentioning the rule-out of forward block", "https://github.com/bitcoin/bips/pull/2344#issuecomment-7014007812", "1.0.0", 25, "", 96, true], ["Sjors Provoost", "approach-ack", "2025-03-28", "Sjors Provoost defends the Consensus Cleanup's invalidation of 64-byte transactions. He argues that the real flaw is the original Merkle tree design, which only a hard fork could truly fix, so this rule is as good as a soft fork can do. He adds that it simplifies SPV proofs for other smart contract systems.", "Imo the real ward is the originally broken Merkle tree design. That has required a bunch of engineering all over the place to compensate. Afaik it can only be truly fixed with a hard fork. This seems to be as good as it gets with a soft fork.", "mailing-list", "Consensus Cleanup BIP draft", "https://gnusha.org/pi/bitcoindev/17A67D4A-3EF4-4676-8356-B1DE6B0C2D8D@sprovoost.nl/", "0.0.0", 3, "", 37, true], ["Antoine Riard", "concept-ack", "2026-12-06", "Antoine Riard wants BIP 54 (Consensus Cleanup) to stay on track, either on its own or bundled with the activation of a post-quantum upgrade path.", "If we can keep on track BIP 54 or go to bundle it with the activation of an \nupgrade path, that would be great.", "mailing-list", "Joint statement on post-quantum signature prioritization", "https://gnusha.org/pi/bitcoindev/c12a60df-847b-4366-8fad-eb99851306f6n@googlegroups.com/", "1.0.0", 18, "", 97, true], ["recent798", "nack", "2024-04-05", "recent798 objects to the duplicate-coinbase part of the Consensus Cleanup, the requirement for a witness commitment. They argue that a soft fork cannot be enforced on past blocks, so fallback code is needed anyway, and the fix seems better done without a consensus deployment.", "So requiring a witness commitment does not seem appropriate, because it can not be enforced on past blocks.", "forum", "Great Consensus Cleanup Revival", "https://delvingbitcoin.org/t/great-consensus-cleanup-revival/710/11", "0.0.0", 1, "", 3, true], ["Mark F", "nack", "2024-04-30", "Mark F objects to the consensus cleanup's timewarp fix. He argues it would permanently remove the ability to make changes like flexible block size and subsidy smoothing as backwards-compatible soft forks (as in his forward blocks proposal).", "Therefore fixing the timewarp bug will _permanently_ cutoff the bitcoin community from ever having the ability to scale on-chain in a backwards-compatible way, now or decades or centuries into the future.", "mailing-list", "Great Consensus Cleanup Revival", "https://gnusha.org/pi/bitcoindev/67ec72f6-b89f-4f8d-8629-0ebc8bdb7acfn@googlegroups.com/", "0.0.0", 2, "", 4, true], ["Eric Voskuil", "needs-research", "2026-05-15", "evoskuil questions whether BIP 54's consensus rule against 64-byte transactions is needed. He argues that malleation only affects node caching optimizations and SPV inclusion proofs, that both can be mitigated without a new rule, and that it is unclear whether removing that SPV complication is worth the cost of a consensus change.", "Eliminating (5) may or may not be worth the costs of adding a consensus rule.", "github", "BIP 54: clarify 64-byte transactions item description and rationale", "https://github.com/bitcoin/bips/pull/2159#discussion_r3245207353", "0.0.0", 8, "", 31, true], ["harding", "concept-ack", "2024-08-26", "harding supports the Consensus Cleanup's new rule against the SPV merkle-tree vulnerability. He argues that fixing it helps widely used software, simplifies future software and reduces bandwidth, whereas the coinbase-depth workaround adds code and inflates proof sizes.", "Fixing a vulnerability that affects widely used software, that simplifies the design of future software, and that reduces network (and potentially consensus) bandwidth seems useful to me.", "forum", "Great Consensus Cleanup Revival", "https://delvingbitcoin.org/t/great-consensus-cleanup-revival/710/31", "0.0.0", 2, "", 5, true], ["Chris Stewart", "concept-ack", "2025-03-27", "Chris Stewart gives a concept ACK to the Consensus Cleanup proposal. His concerns are procedural: he wants each of the four security fixes documented in its own BIP, though they could still be deployed together.", "First off, concept ACK. My concerns are procedural rather than objections\nto the individual security fixes themselves.", "mailing-list", "Consensus Cleanup BIP draft", "https://gnusha.org/pi/bitcoindev/CAGL6+mFQqTS21cQZ_aU=hXtMaKkw5ygAk2PT9hQpdB4THz9X_A@mail.gmail.com/", "0.0.0", 3, "", 5, true], ["Murch", "concept-ack", "2026-09-25", "Murch supports BIP 54's goal of preventing the hypothetical attack in which timestamp manipulation creates difficulty periods with negative duration.", "While it makes sense to me to prevent this hypothetical attack", "github", "bip-0054: distinguish miner enforcement of the two timestamp restrictions", "https://github.com/bitcoin/bips/pull/2293#pullrequestreview-5319241292", "1.0.0", 2, "", 17, true], ["/dev /fd0", "needs-research", "2025-03-27", "/dev /fd0 agrees with separating the consensus cleanup changes but says more details and discussion are needed before judging them, since any consensus change could introduce bugs.", "I need more details as some of them could be CIA proxy and introduce \nanother bug. Any change in consensus code need more discussion.", "mailing-list", "Consensus Cleanup BIP draft", "https://gnusha.org/pi/bitcoindev/e32b5d5c-1326-451c-b2eb-d7a92c50d9ban@googlegroups.com/", "0.0.0", 1, "", 1, true], ["Jeremy Rubin", "nack", "2026-05-28", "Jeremy Rubin opposes the part of Consensus Cleanup that invalidates 64-byte witness-stripped transactions, calling it a mistake with better alternatives for helping SPV users. He wants that rule unbundled so the other cleanup components can proceed without churn.", "I think removing 64 byte witness stripped transactions from Bitcoin to benefit SPV users is a mistake, and a mistake with better alternatives.", "github", "Consensus Cleanup Protocol Changes as Independent BIPs", "https://github.com/bitcoin/bips/pull/2177#issuecomment-4568079777", "1.0.0", 2, "", 13, true], ["Luke Dashjr", "nack", "2025-04-04", "Luke Dashjr objects to the Consensus Cleanup draft's rule that fixes the coinbase transaction's nLockTime. He argues nLockTime is the best place for an extranonce and should not be used up without good reason.", "nLockTime is the most ideal location to put an extranonce, so it seems like a bad idea to burn it for no good reason.", "github", "BIP 54: Consensus Cleanup", "https://github.com/bitcoin/bips/pull/1800#discussion_r2029450291", "0.0.0", 1, "", 5, true], ["salvatoshi", "concept-ack", "2025-04-19", "salvatoshi, in passing, says he looks forward to the Great Consensus Cleanup properly mitigating quadratic hashing, which today parallel input validation only poorly mitigates.", "which I look forward to see mitigated more properly with your work on the Great Consensus Cleanup", "forum", "OP_CHECKCONTRACTVERIFY and its amount semantic", "https://delvingbitcoin.org/t/op-checkcontractverify-and-its-amount-semantic/1527/11", "0.0.0", 1, "", 1, true], ["jonatack", "nack", "2025-04-23", "jonatack objects to the way the proposal is packaged, not to its consensus content. He prefers splitting the four fixes into separate, focused BIPs, as BIP 2 and BIP 3 recommend, and is mildly negative (-0.5 to -0.9) even on a single document with clearer separation.", "I'd prefer to see separate, focused BIPs, as recommended in both BIP 2 and BIP 3, as that would be much clearer. Failing which, then clearer separation in this draft but -0.5 to -0.9 on that.", "github", "BIP 54: Consensus Cleanup", "https://github.com/bitcoin/bips/pull/1800#pullrequestreview-2788772574", "0.0.0", 1, "", 11, true], ["josh", "conditional", "2025-12-15", "josh supports preventing the timewarp attack. He argues BIP54's current rule inadvertently rules out a future soft fork for the nTime overflow, and he prefers a fix that does not bind future generations, proposing a coinbase u64 timestamp modification.", "But I would tend to prefer a fix to the timewarp problem that does not bind the hands of future generations.", "forum", "Modifying BIP54 to Support Future nTime Soft Fork", "https://delvingbitcoin.org/t/modifying-bip54-to-support-future-ntime-soft-fork/2163/1", "0.0.0", 1, "BIP54's timewarp fix is modified, for example by committing a u64 timestamp in the coinbase, so that a future soft fork can still resolve the 2106 nTime overflow.", 4, true], ["Pieter Wuille", "approach-ack", "2026-09-17", "Pieter Wuille analyzed BIP-54's two timewarp rules and concluded, with a Lean-checked proof, that they are each necessary and together sufficient to tightly bound chain growth. This supports the timewarp-fix part of the proposal's approach.", "This shows that **both rules are necessary and together sufficient** to get a tight bound.", "forum", "Bounds on chain length with BIP-54 timewarp fixes", "https://delvingbitcoin.org/t/bounds-on-chain-length-with-bip-54-timewarp-fixes/2899/1", "1.0.0", 1, "", 2, true], ["garlonicon", "concept-ack", "2026-09-27", "garlonicon calls the Consensus Cleanup small and non-controversial, and argues it should ship on its own rather than be bundled with other changes, which would risk not getting BIP 54 at all.", "It is easier to reach consensus for a change, where mining pools are already supporting it, and it is quite small and non-controversial, than add more things into it, and risking not having BIP-54 at all.", "forum", "Softfork before GTA VI?", "https://delvingbitcoin.org/t/softfork-before-gta-vi/2913/2", "1.0.0", 1, "", 1, true]], "S": [["optout21", 8], ["Sebastian Falbesoner", 7], ["ViniciusCestarii", 6], ["zawy", 5], ["Gregory Sanders", 5], ["nervana21", 4], ["fametrano", 4], ["polespinasa", 3], ["fjahr", 3], ["vostrnad", 3], ["Josh Doman", 3], ["treib-holdings", 2], ["l0rinc", 2], ["douglaz", 2], ["fanquake", 2]], "merged": [["Sjors Provoost", "Sjors", "sjors"], ["Eric Voskuil", "evoskuil"], ["Anthony Towns", "ajtowns"], ["Antoine Riard", "ariard", "Ariard6"], ["JeremyRubin", "jeremy"], ["Chris Stewart", "Chris_Stewart_5"]], "rawCount": 30};
+    const P = DV.P, S = DV.S;
+    const O = [["objection-antoine-riard-26e3aa7b", "2026-12-01", "Antoine Riard", "Analyze how much attack surface the 64-byte transaction invalidation actually removes, and quantify its concrete benefits for the ecosystem, since this is the least analyzed of BIP 54's four changes.", "research", "", [], "https://gnusha.org/pi/bitcoindev/CALZpt+EDAz86ac8iNHG3OsyU0tcpd3oHk8tqMpb354nrTcSKjQ@mail.gmail.com/"], ["objection-ariard-c5eba0af", "2026-11-23", "ariard", "Test whether a relayed valid block can be mutated by changing the coinbase nSequence so that it is wrongly treated as invalid, given that CheckBlock() runs before ContextualCheckBlock() in some code paths such as AcceptBlock().", "testing", "bitcoin core implementation", [], "https://github.com/bitcoin/bitcoin/pull/35793#discussion_r4672543560"], ["objection-optout21-b154b750", "2026-10-27", "optout21", "Address the regtest getblocktemplate break in the Bitcoin Core BIP 54 implementation, where clients must now list \"consensuscleanup\" in rules: either document it in release notes or make the rule optional (gbt_optional_rule = true).", "engineering", "bitcoin core implementation", [], "https://github.com/bitcoin/bitcoin/pull/35793#discussion_r4387647295"], ["objection-douglaz-6cb1d38f", "2026-09-18", "douglaz", "Correct the claim that a timestamp below getblocktemplate's mintime always produces an invalid block, since Core's template floor uses a 600-second grace period while BIP 54 allows 7200 seconds.", "writing", "", [], "https://github.com/bitcoin/bips/pull/2293"], ["objection-ariard-988b4019", "2026-07-29", "ariard", "Justify or reconsider counting a bare CHECKMULTISIG as 20 signature operations versus 1 for OP_1 CHECKMULTISIG, since a party to a collaborative transaction could cheaply push it over the 2500 sigops limit.", "design", "", [], "https://github.com/bitcoin/bitcoin/pull/35793#discussion_r3670609391"], ["objection-ariard-00932f59", "2026-06-03", "ariard", "Address the concern that invalidating 64-byte transactions forces layer-2 protocols that assemble transactions from several parties' contributions to check that the result is never exactly 64 bytes, and removes burn and anyone-can-spend constructions that protocols such as spacechains and miner fee bumping use.", "design", "", [], "https://github.com/bitcoin/bips/pull/2159#discussion_r3345304118"], ["objection-jeremyrubin-8a0795af", "2026-05-26", "JeremyRubin", "Resolve the objection that BIP 54 was marked Complete without deployment parameters, which could be added or changed later; consider moving them to a separate deployment-parameters BIP that stays incomplete until the deployment is buried.", "activation", "", [], "https://github.com/bitcoin/bips/pull/2172#issuecomment-4549357344"], ["objection-ariard-6d9fa633", "2026-05-20", "ariard", "Qualify the Motivation's claim that users of Merkle proofs need not even know a workaround is necessary: multi-party protocols that cache pre-signed transactions (e.g. Lightning on a BIP157 client) would now have to make sure counterparty contributions cannot produce a 64-byte transaction.", "writing", "", [], "https://github.com/bitcoin/bips/pull/2159#discussion_r3270752073"], ["objection-jeremy-3c38b39d", "2026-05-01", "jeremy", "Address in the rationale whether invalidating 64-byte transactions complicates future introspection or covenant constructions that would need a valid way to add a padding byte without upsetting a state machine.", "design", "", [], "https://gnusha.org/pi/bitcoindev/123e5545-2eda-4eca-9532-4f4cea2b83ecn@googlegroups.com/"], ["objection-antoine-poinsot-4b499429", "2026-02-10", "Antoine Poinsot", "Decide whether getblocktemplate should expose the BIP 54 coinbase locktime and sequence fields; Antoine Poinsot argues they are redundant with the block height pools already have, and that requiring a newer Bitcoin Core may raise the bar for compatibility rather than lower it.", "design", "getblocktemplate support", [], "https://github.com/bitcoin/bips/pull/2097#issuecomment-3878382662"], ["objection-ajtowns-34e719d6", "2026-01-19", "ajtowns", "Reconsider the Bitcoin Core implementation's move of the BIP54 sigops check from the node library to the common library, which was done only because policy.cpp, needed by bitcoin-wallet, now calls CheckSigopsBIP54.", "engineering", "bitcoin core implementation", [], "https://github.com/bitcoin-inquisition/bitcoin/pull/99#discussion_r2703861996"], ["objection-antoine-riard-be97141a", "2026-01-08", "Antoine Riard", "Decide whether to split the four fixes into separate proposals, each with its own deployment bit, instead of a single bundled activation.", "activation", "", [], "https://gnusha.org/pi/bitcoindev/05f5b0ee-b487-4733-9860-ac0705b6b901n@googlegroups.com/"], ["objection-portlandhodl-14e02f6d", "2025-10-18", "PortlandHODL", "Address the confiscation risk of BIP 54's per-transaction signature operation limit: transactions breaking that rule have already been mined (e.g. txid bb41a757…), and outputs that could be spent the same way already exist on-chain.", "design", "", [], "https://gnusha.org/pi/bitcoindev/78475572-3e52-44e4-8116-8f1a917995a4n@googlegroups.com/"], ["objection-jonatack-b06cd9bf", "2025-04-23", "jonatack", "Substantiate or drop the motivation's claim that bundling the fixes amortizes the fixed cost of deploying a soft fork, given that SegWit and Taproot were each deployed as multiple BIPs.", "writing", "", [], "https://github.com/bitcoin/bips/pull/1800#discussion_r2056929117"], ["objection-sjors-provoost-fd8eedfd", "2025-03-28", "Sjors Provoost", "Address the risk that invalidating 64-byte transactions leaves presigned SegWit transactions signed with SIGHASH_ALL, or committed inside a CTV tree, permanently unconfirmable because they cannot be malleated to a different size.", "design", "", [], "https://gnusha.org/pi/bitcoindev/80010585-E209-4042-B6F6-5B7DC6675247@sprovoost.nl/"]];
+    const CUR = '1.0.0';
+    const AUTH = ['Antoine Poinsot', 'Matt Corallo'];
+    const SW = { 'concept-ack': 'Concept ACK', 'approach-ack': 'Approach ACK', ack: 'ACK', nack: 'NACK', conditional: 'Conditional', 'needs-research': 'Needs research' };
+    const SRC = { forum: 'Delving', github: 'GitHub', 'mailing-list': 'Mailing list', spec: 'The spec' };
+    const kind = (x) => x === 'nack' ? 'nack' : (x === 'conditional' || x === 'needs-research') ? 'cond' : 'ack';
+    const paint = { ack: 'background:#5E9BFF;border:0;', cond: 'background:#B8A6FF;border:0;', nack: 'background:#FF8F45;border:0;', silent: 'background:#161619;border:1.5px solid #7C8596;' };
+    const chipC = { ack: 'background:rgba(94,155,255,.16);color:#A9C9FF;', cond: 'background:rgba(184,166,255,.16);color:#D4CAFF;', nack: 'background:rgba(255,143,69,.16);color:#FFB88A;', silent: 'background:rgba(255,255,255,.07);color:#B4BBC8;' };
+    const chip = (k, extra) => 'display:inline-flex;align-items:center;justify-content:center;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap;' + chipC[k] + (extra || '');
+    const rank = { ack: 0, cond: 1, nack: 2, silent: 3 };
+    const K = 1.5, CX = 170 * K, CY = 188 * K;
+    const polar = (r, deg) => { const a = (deg - 90) * Math.PI / 180; return { x: CX + r * Math.cos(a), y: CY + r * Math.sin(a) }; };
+
+    /* sample groups, kept from the original Signal map */
+    const miners = [['m1', 'Northwind Pool', 22.4, 'ack', 'Ready tag', 'Tagging /bip54:ready/ since 2 Nov', '100%'], ['m2', 'Kestrel Hash', 17.8, 'ack', 'Ready tag', 'Tagging since 9 Nov', '100%'], ['m3', 'Basalt Pool', 13.1, 'cond', 'Conditional', 'Signed: ready once two exchanges commit', '97%'], ['m4', 'Ridgeline Mining', 11.6, 'silent', 'No tag', 'No tag; its blocks already follow the rule', '100%'], ['m5', 'Halcyon Hash', 9.2, 'ack', 'Ready tag', 'Tagging since 20 Nov', '100%'], ['m6', 'Tern Mining', 7.9, 'nack', 'Opposed', 'Signed statement against, see the thread', '58%'], ['m7', 'Other and unidentified', 18.0, 'silent', 'Mixed', 'No tags found', '88%']];
+    const econ = [['e1', 'Ledgerly', 'Exchange', 'ack', 'Enforcing', 'well-known file + signed node message'], ['e2', 'Kiln Exchange', 'Exchange', 'ack', 'Enforcing', 'well-known file + release note'], ['e3', 'Meridian Custody', 'Custodian', 'cond', 'Committed', 'well-known file: enforcing from activation height'], ['e4', 'Lumen Pay', 'Payments', 'cond', 'Committed', 'well-known file: enforcing by March 2027'], ['e5', 'Quay Markets', 'Exchange', 'silent', 'No statement', 'Tracked · no file published'], ['e6', 'Northgate Custody', 'Custodian', 'nack', 'Opposed', 'well-known file: opposed, links its reasons']];
+    const econExtra = [['e7', 'silent'], ['e8', 'silent'], ['e9', 'silent'], ['e10', 'silent'], ['e11', 'ack'], ['e12', 'cond']];
+    const comps = [['c1', 'Arbor Wallet', 'Self-custody wallet', 'ack', 'Concept ACK', 'We want the slow-block fix before anything else changes in consensus.'], ['c2', 'Lantern L2', 'Layer 2 protocol', 'ack', 'Concept ACK', 'Removing 64-byte transaction ambiguity simplifies our SPV proofs.'], ['c3', 'Basin Custody Tools', 'Custody software', 'cond', 'Conditional', 'ACK once the activation method gives pools at least a year.'], ['c4', 'Gravel Wallet', 'Mobile wallet', 'silent', 'No statement', 'Tracked, no file published.']];
+
+    /* dots */
+    const devDots = P.map(p => ({ id: p[0], group: 'signed', k: kind(p[1]), w: p[9], cur: p[8] === CUR, size: Math.min(13, 7 + p[9] * 0.25), real: true }));
+    const silentDots = S.map(x => ({ id: 'S:' + x[0], group: 'signed', k: 'silent', w: x[1], cur: true, size: 7, real: true, silentName: x[0], n: x[1] }));
+    const compDots = comps.map(c => ({ id: c[0], group: 'signed', k: c[3], w: 1, cur: true, size: 8, sample: true }));
+    const mDots = miners.map(m => ({ id: m[0], group: 'miners', k: m[3], w: m[2], cur: true, size: 8 + m[2] * 0.9, sample: true }));
+    const eDots = econ.map(e => ({ id: e[0], group: 'econ', k: e[3], w: 9, cur: true, size: 13, sample: true })).concat(econExtra.map(e => ({ id: e[0], group: 'econ', k: e[1], w: 6, cur: true, size: 11, sample: true })));
+    const place = (list, a0, a1, rows) => { const sorted = list.slice().sort((a, b) => (rank[a.k] - rank[b.k]) || ((b.cur ? 1 : 0) - (a.cur ? 1 : 0)) || (b.w - a.w)); sorted.forEach((d, i) => { const deg = a0 + (i + 0.5) / sorted.length * (a1 - a0); const p = polar(rows[i % rows.length], deg); d.x = p.x; d.y = p.y; }); };
+    place(mDots, 6, 114, [112 * K]);
+    place(eDots, 126, 234, [112 * K]);
+    place(devDots.concat(silentDots, compDots), 246, 354, [128 * K, 110 * K, 92 * K]);
+    const all = mDots.concat(eDots, devDots, silentDots, compDots);
+    const dots = all.map(d => { const dim = s.focus && s.focus !== d.group, on = s.sel === d.id; d.size = d.size * 1.3;
+      const op = dim ? 0.12 : (!d.cur ? 0.4 : 1);
+      const nm = d.silentName || (P.find(p => p[0] === d.id) || [d.id])[0];
+      return { aria: (d.sample ? 'Sample, ' : '') + nm + ', ' + (d.k === 'silent' ? 'no stance yet' : d.k), pick: () => this.setState({ sel: d.id }),
+        style: 'position:absolute;padding:0;box-sizing:border-box;border-radius:50%;left:' + (d.x - d.size / 2).toFixed(1) + 'px;top:' + (d.y - d.size / 2).toFixed(1) + 'px;width:' + d.size.toFixed(1) + 'px;height:' + d.size.toFixed(1) + 'px;' + paint[d.k] + 'opacity:' + op + ';' + (d.sample ? 'outline:1px dashed #6A6488;outline-offset:1px;' : '') + (on ? 'box-shadow:0 0 0 2px #161619,0 0 0 4px #F2F2F3;z-index:2;opacity:1;' : '') };
+    });
+    let seed = 11; const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    const pool = []; for (let i = 0; i < 77; i++) pool.push('#5E9BFF'); for (let i = 0; i < 17; i++) pool.push('#7C8596'); for (let i = 0; i < 26; i++) pool.push('#FF8F45');
+    for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+    const tOp = s.focus === 'sentiment' ? 0.95 : (s.focus ? 0.1 : 0.4);
+    const RT = 160 * K;
+    const ticks = pool.map((c, i) => 'position:absolute;left:' + (CX - 1) + 'px;top:' + (CY - RT) + 'px;width:2px;height:' + (13 * K) + 'px;border-radius:1px;background:' + c + ';opacity:' + tOp + ';transform-origin:1px ' + RT + 'px;transform:rotate(' + (i * 3) + 'deg);');
+    const mapBox = 'position:relative;width:' + (340 * K) + 'px;height:' + (376 * K) + 'px;flex:none;';
+    const innerRing = 'position:absolute;left:' + (CX - 112 * K) + 'px;top:' + (CY - 112 * K) + 'px;width:' + (224 * K) + 'px;height:' + (224 * K) + 'px;border-radius:50%;border:1px solid #26262B;box-sizing:border-box;';
+    const core = 'position:absolute;left:' + (CX - 60) + 'px;top:' + (CY - 60) + 'px;width:120px;height:120px;border-radius:50%;background:#202024;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;';
+    const labBase = 'position:absolute;border:0;background:transparent;padding:4px 6px;min-height:32px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#A1A1AA;cursor:pointer;';
+    const lo = (k) => 'opacity:' + (s.focus && s.focus !== k ? 0.3 : 1) + ';' + (s.focus === k ? 'color:#A9C9FF;' : '');
+    const toggle = (k) => () => this.setState({ focus: s.focus === k ? null : k });
+
+    /* selection */
+    const selD = all.find(d => d.id === s.sel) || devDots[0];
+    let sel;
+    if (selD.silentName) sel = { group: 'Developer', sample: false, name: selD.silentName, label: 'No stance on the proposal yet', chipStyle: chip('silent'), hasV: false, v: '', vStyle: '', text: 'Took part in BIP 54 discussion (' + selD.n + ' claims: reviews, tasks or changes) but has not said where they stand on the proposal itself.', evidence: 'From data/bips/0054/claims', link: 'See their claims' };
+    else if (selD.group === 'signed' && !selD.sample) { const p = P.find(x => x[0] === selD.id); const stale = p[8] !== CUR;
+      sel = { group: AUTH.indexOf(p[0]) >= 0 ? 'Developer · author' : 'Developer', sample: false, name: p[0], label: SW[p[1]], chipStyle: chip(kind(p[1])), hasV: true, v: stale ? (p[8] === '0.0.0' ? 'before versions' : 'on v' + p[8]) + ' · spec changed since' : 'on v' + CUR, vStyle: 'font-size:12px;padding:3px 10px;border-radius:999px;' + (stale ? 'background:rgba(245,215,110,.14);color:#F5D76E;' : 'background:rgba(63,191,154,.16);color:#7FDDBF;'), text: p[3], evidence: 'Extracted from ' + (SRC[p[5]] || p[5]) + ' · ' + p[2] + (p[12] ? ' · quote matched' : '') + ' · not signed', link: 'Open the message' }; }
+    else { const m = miners.find(x => x[0] === selD.id), e = econ.find(x => x[0] === selD.id), c = comps.find(x => x[0] === selD.id);
+      sel = m ? { group: 'Miner · sample', sample: true, name: m[1], label: m[4], chipStyle: chip(m[3]), hasV: true, v: m[2] + '% of hashrate', vStyle: 'font-size:12px;padding:3px 10px;border-radius:999px;background:#303036;color:#D4D4D8;', text: m[5], evidence: m[6] + ' of its blocks already follow the coinbase rule', link: 'See its blocks' }
+        : e ? { group: 'Economic node · sample', sample: true, name: e[1], label: e[4], chipStyle: chip(e[3]), hasV: true, v: e[2], vStyle: 'font-size:12px;padding:3px 10px;border-radius:999px;background:#303036;color:#D4D4D8;', text: 'Commitment read from its own domain.', evidence: e[5], link: 'Open the file' }
+        : c ? { group: 'Company · sample', sample: true, name: c[1], label: c[4], chipStyle: chip(c[3]), hasV: true, v: c[2], vStyle: 'font-size:12px;padding:3px 10px;border-radius:999px;background:#303036;color:#D4D4D8;', text: c[5], evidence: 'From /.well-known/bipwatch.json on its domain', link: 'Open the file' }
+        : { group: 'Economic node · sample', sample: true, name: 'Tracked entity', label: selD.k === 'silent' ? 'No statement' : selD.k === 'ack' ? 'Enforcing' : 'Committed', chipStyle: chip(selD.k), hasV: false, v: '', vStyle: '', text: 'Sample entry.', evidence: 'Tracked', link: 'Open' }; }
+
+    /* verdict groups */
+    const nCur = P.filter(p => p[8] === CUR).length;
+    const icon = { full: 'width:14px;height:14px;border-radius:50%;flex:none;background:#5E9BFF;', half: 'width:14px;height:14px;border-radius:50%;flex:none;border:2px solid #5E9BFF;box-sizing:border-box;background:linear-gradient(90deg,#5E9BFF 50%,transparent 50%);', empty: 'width:14px;height:14px;border-radius:50%;flex:none;border:2px solid #A1A1AA;box-sizing:border-box;', dashed: 'width:14px;height:14px;border-radius:50%;flex:none;border:2px dashed #7C8596;box-sizing:border-box;' };
+    const gDefs = [
+      { key: 'miners', title: 'Miners', sub: 'Nothing to signal yet: no deployment in the spec', value: '—', status: 'Waits for gate 5', icon: 'empty', tag: 'Sample tags', strong: true },
+      { key: 'econ', title: 'Economic nodes', sub: 'Committed to enforce, from their own domains', value: '3 of 12', status: 'Partial', icon: 'half', tag: 'Sample', strong: true },
+      { key: 'signed', title: 'Devs & companies', sub: P.length + ' developers have a stance · ' + nCur + ' on v' + CUR + ' · ' + O.length + ' open objections', value: String(P.length), status: 'Not signed yet', icon: 'half', tag: 'Real', strong: true },
+      { key: 'sentiment', title: 'Public sentiment', sub: 'Unverified · not in the verdict', value: '64%', status: 'Context only', icon: 'dashed', tag: 'Sample', strong: false }
+    ];
+    const groups = gDefs.map(g => { const on = s.focus === g.key, real = g.tag === 'Real'; return { title: g.title, sub: g.sub, value: g.value, status: g.status, tag: g.tag, on, pick: toggle(g.key),
+      li: gDefs.indexOf(g) ? 'border-top:1px solid #26262B;' : '',
+      style: 'display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 8px;border-radius:10px;min-height:60px;border:0;' + (on ? 'background:#0E1A33;box-shadow:inset 0 0 0 1px #5E9BFF;' : 'background:transparent;') + (g.strong ? '' : 'opacity:.85;'),
+      iconStyle: icon[g.icon], statusStyle: 'display:block;font-size:12px;color:' + (g.strong ? '#D4D4D8' : '#8A8A93') + ';',
+      tagStyle: 'font-size:11px;padding:1px 7px;border-radius:999px;' + (real ? 'background:rgba(63,191,154,.16);color:#7FDDBF;' : 'border:1px dashed #6A6488;color:#C9C3E8;') }; });
+    const gateBar = ['pass', 'part', 'open', 'unm', 'open', 'todo', 'todo'].map(g => 'display:block;flex:1 1 0;height:6px;border-radius:3px;background:' + ({ pass: '#3FBF9A', part: 'linear-gradient(90deg,#5E9BFF 50%,#26262B 50%)', open: '#FF8F45', unm: '#5A5230', todo: '#26262B' })[g] + ';');
+
+    /* developers and companies */
+    const byK = (k) => P.filter(p => kind(p[1]) === k);
+    const stanceTiles = s.tab === 'devs' ? [
+      ['ack', 'Concept or Approach ACK', byK('ack').length + ' people · ' + byK('ack').filter(p => p[8] === CUR).length + ' on v' + CUR],
+      ['cond', 'Conditional or needs research', byK('cond').length + ' people · ' + byK('cond').filter(p => p[8] === CUR).length + ' on v' + CUR],
+      ['nack', 'NACK', byK('nack').length + ' people · ' + byK('nack').filter(p => p[8] === CUR).length + ' on v' + CUR],
+      ['silent', 'Took part, no stance yet', S.length + ' people with 2 or more claims']
+    ].map(t => ({ label: t[1], sub: t[2], dot: 'width:10px;height:10px;border-radius:50%;box-sizing:border-box;flex:none;' + paint[t[0]] })) : [['ack', 'Concept ACK', '2 companies'], ['cond', 'Conditional', '1 company'], ['nack', 'NACK', 'none'], ['silent', 'No file published', '1 tracked']].map(t => ({ label: t[1], sub: t[2] + ' · sample', dot: 'width:10px;height:10px;border-radius:50%;box-sizing:border-box;flex:none;' + paint[t[0]] }));
+    const pick4 = ['Antoine Poinsot', 'Pieter Wuille', 'Jeremy Rubin', 'Eric Voskuil'];
+    const initials = (n) => n.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+    const devCards = pick4.map(n => P.find(p => p[0] === n)).filter(Boolean).map(p => { const id = 'card:' + p[0], open = s.open === id, stale = p[8] !== CUR;
+      return { initials: initials(p[0]), name: p[0], role: (AUTH.indexOf(p[0]) >= 0 ? 'Author · ' : '') + p[11] + ' claims on BIP 54', label: SW[p[1]], chipStyle: chip(kind(p[1])), v: stale ? 'before v' + CUR : 'on v' + CUR, vStyle: 'font-size:12px;padding:3px 10px;border-radius:999px;' + (stale ? 'background:rgba(245,215,110,.14);color:#F5D76E;' : 'background:rgba(63,191,154,.16);color:#7FDDBF;'), text: p[3], hasQuote: !!p[4], quote: p[4].length > 220 ? p[4].slice(0, 217) + '…' : p[4],
+        proof: 'Extracted · not signed', proofStyle: 'font-size:12px;padding:3px 10px;border-radius:999px;background:rgba(245,215,110,.14);color:#F5D76E;', src: (SRC[p[5]] || p[5]) + ' · ' + p[2], open, btn: open ? 'Hide' : 'Ask to sign',
+        toggle: () => this.setState({ open: open ? null : id }), openColor: '#F5D76E', openHead: 'Not confirmed by ' + p[0] + ' yet', openBody: 'We read this from a public message and kept the quote. Asking sends a link with the statement pre-filled (BIP 54, spec ' + CUR + ', ' + SW[p[1]] + '); once signed, the card shows "Signed" and the key it was checked against.' }; });
+    const compCards = comps.map(c => { const id = 'card:' + c[0], open = s.open === id, has = c[3] !== 'silent';
+      return { initials: initials(c[1]), name: c[1], role: c[2] + ' · sample', label: c[4], chipStyle: chip(c[3]), v: has ? 'on v' + CUR : 'no file', vStyle: 'font-size:12px;padding:3px 10px;border-radius:999px;background:#303036;color:#D4D4D8;', text: c[5], hasQuote: false, quote: '',
+        proof: has ? 'Domain verified' : 'Nothing published', proofStyle: 'font-size:12px;padding:3px 10px;border-radius:999px;' + (has ? 'background:rgba(63,191,154,.16);color:#7FDDBF;' : 'background:#303036;color:#A1A1AA;'), src: has ? 'read 7 Dec from its domain' : 'tracked since Nov', open, btn: open ? 'Hide' : 'Verify',
+        toggle: () => this.setState({ open: open ? null : id }), openColor: has ? '#7FDDBF' : '#A1A1AA', openHead: has ? 'Served from the company\'s own domain' : 'No statement file found', openBody: has ? 'https://' + c[1].toLowerCase().replace(/[^a-z]+/g, '') + '.example/.well-known/bipwatch.json, fetched over HTTPS on 7 Dec. It names BIP 54, spec ' + CUR + ' at commit 8d36efb.' : 'BipWatch checks the domain on every build and will show a statement as soon as one is published.' }; });
+    const cards = s.tab === 'devs' ? devCards : compCards;
+    const tabOn = 'min-height:40px;padding:8px 14px;border-radius:9px;border:0;background:#303036;color:#F2F2F3;font-size:14px;font-weight:600;';
+    const tabOff = 'min-height:40px;padding:8px 14px;border-radius:9px;border:0;background:transparent;color:#A1A1AA;font-size:14px;font-weight:500;';
+
+    const objections = O.slice(0, 4).map((o, i) => ({ n: '#' + (i + 1), title: o[3], meta: 'Raised by ' + (o[2] || 'unknown') + ' · ' + o[1] }));
+
+    const pools = miners.map(m => ({ name: m[1], share: m[2].toFixed(1) + '%', label: m[4], note: m[5], comply: m[6], chipStyle: chip(m[3], 'min-width:92px;') }));
+    const econRows = econ.map(e => ({ name: e[1], kind: e[2], label: e[4], proof: e[5], chipStyle: chip(e[3], 'min-width:96px;') }));
+
+    /* miners: original Signal map visuals, sample */
+    const segs = []; for (let i = 0; i < 48; i++) { if (i < 38) { const q = Math.max(0.3, Math.min(0.95, 0.52 + 0.28 * (i / 37) + 0.12 * Math.sin(i * 1.7))); segs.push('display:block;height:22px;border-radius:3px;background:rgba(94,155,255,' + (0.12 + q * 0.88).toFixed(2) + ');'); } else if (i === 38) segs.push('display:block;height:22px;border-radius:3px;background:rgba(94,155,255,.35);box-shadow:inset 0 0 0 1.5px #F2F2F3;'); else segs.push('display:block;height:22px;border-radius:3px;border:1px dashed #303036;box-sizing:border-box;'); }
+    const periods = [['478', 21], ['479', 38], ['480', 55], ['481 · now', 68]].map((x, i, a) => { const now = i === a.length - 1; return { label: x[0] + ' · ' + x[1] + '%', barStyle: 'display:block;flex:1 1 0;border-radius:4px 4px 0 0;height:' + (x[1] / 100 * 72).toFixed(1) + 'px;background:' + (now ? '#5E9BFF' : 'rgba(94,155,255,.4)') + ';', labelStyle: 'flex:1 1 0;min-width:0;font-size:11.5px;' + mono + 'color:' + (now ? '#F2F2F3' : '#8A8A93') + ';' }; });
+    const barCol = { ack: '#5E9BFF', cond: '#B8A6FF', nack: '#FF8F45', silent: '#4A4A52' };
+    const poolsV = miners.map(m => ({ name: m[1], share: m[2].toFixed(1) + '%', label: m[4], note: m[5] + ' · ' + m[6] + ' of its blocks follow the coinbase rule', chipStyle: chip(m[3], 'min-width:92px;'), barStyle: 'display:block;height:6px;border-radius:3px;width:' + (m[2] / 22.4 * 100).toFixed(1) + '%;background:' + barCol[m[3]] + ';' }));
+    const weeks = [51, 54, 58, 57, 60, 62, 63, 64].map((w, i) => 'display:block;flex:1 1 0;border-radius:3px 3px 0 0;height:' + (w / 100 * 64).toFixed(1) + 'px;background:' + (i === 7 ? 'rgba(94,155,255,.75)' : 'rgba(94,155,255,.35)') + ';');
+
+    /* developers: stance timeline. x = date of each person's latest stance on the proposal; lane = that stance. */
+    const H = {"Antoine Poinsot": [["2024-03-24", "concept-ack"], ["2024-03-24", "concept-ack"], ["2024-04-18", "concept-ack"], ["2024-06-21", "concept-ack"], ["2024-06-27", "approach-ack"], ["2024-11-04", "approach-ack"], ["2025-02-05", "approach-ack"], ["2025-02-10", "approach-ack"], ["2025-03-26", "ack"], ["2025-03-27", "ack"], ["2025-03-31", "concept-ack"], ["2025-04-15", "concept-ack"], ["2025-07-02", "conditional"], ["2025-10-17", "approach-ack"], ["2025-10-28", "approach-ack"], ["2025-12-17", "concept-ack"], ["2025-12-30", "approach-ack"], ["2025-12-30", "approach-ack"], ["2026-02-05", "approach-ack"], ["2026-05-06", "approach-ack"], ["2026-05-22", "ack"], ["2026-05-22", "ack"], ["2026-06-01", "approach-ack"], ["2026-06-05", "approach-ack"], ["2026-11-19", "concept-ack"]], "salvatoshi": [["2025-04-19", "concept-ack"]], "Matt Corallo": [["2019-03-06", "concept-ack"], ["2019-03-07", "concept-ack"], ["2019-03-08", "approach-ack"], ["2019-03-12", "approach-ack"], ["2024-07-22", "approach-ack"]], "Mark F": [["2024-04-18", "nack"], ["2024-04-30", "nack"]], "Chris Stewart": [["2024-12-18", "concept-ack"], ["2025-02-10", "concept-ack"], ["2025-03-27", "concept-ack"]], "recent798": [["2024-04-05", "nack"]], "Russell O'Connor": [["2019-03-08", "nack"], ["2019-03-09", "nack"], ["2019-03-11", "nack"], ["2019-03-11", "nack"], ["2019-03-13", "nack"]], "Antoine Riard": [["2024-03-26", "concept-ack"], ["2024-06-05", "concept-ack"], ["2024-06-29", "needs-research"], ["2024-08-25", "concept-ack"], ["2024-11-28", "needs-research"], ["2025-04-22", "concept-ack"], ["2025-06-29", "concept-ack"], ["2025-07-03", "concept-ack"], ["2025-10-27", "needs-research"], ["2025-11-10", "approach-ack"], ["2026-01-08", "concept-ack"], ["2026-01-30", "approach-ack"], ["2026-03-31", "approach-ack"], ["2026-06-29", "concept-ack"], ["2026-10-02", "needs-research"], ["2026-10-31", "concept-ack"], ["2026-12-01", "needs-research"], ["2026-12-06", "concept-ack"]], "Eric Voskuil": [["2024-06-24", "nack"], ["2024-06-28", "nack"], ["2024-07-03", "nack"], ["2024-07-20", "nack"], ["2024-08-25", "nack"], ["2024-08-26", "nack"], ["2024-08-26", "nack"], ["2026-05-15", "needs-research"]], "Sjors Provoost": [["2024-03-25", "concept-ack"], ["2025-03-27", "concept-ack"], ["2025-03-28", "approach-ack"]], "Jacob Eliosoff": [["2019-03-12", "concept-ack"]], "josh": [["2025-12-15", "conditional"]], "Anthony Towns": [["2022-09-17", "concept-ack"], ["2022-10-03", "needs-research"], ["2024-07-23", "approach-ack"], ["2024-09-04", "approach-ack"], ["2025-05-02", "concept-ack"]], "LORD HIS EXCELLENCY JAMES HRMH": [["2019-03-10", "conditional"]], "harding": [["2024-08-26", "concept-ack"], ["2024-08-26", "concept-ack"]], "garlonicon": [["2026-09-27", "concept-ack"]], "Jeremy Rubin": [["2025-03-27", "nack"], ["2026-05-28", "nack"]], "Luke Dashjr": [["2025-04-04", "nack"]], "Pieter Wuille": [["2026-09-17", "approach-ack"]], "/dev /fd0": [["2025-03-27", "needs-research"]], "Murch": [["2025-02-11", "approach-ack"], ["2026-09-25", "concept-ack"]], "jonatack": [["2025-04-23", "nack"]]};
+    const T0 = Date.parse('2024-01-01'), T1 = Date.parse('2027-01-01'), V1 = '2026-05-22';
+    const xOf = (d) => { const t = Date.parse(d); return t < T0 ? 3.5 : 7 + (t - T0) / (T1 - T0) * 91; };
+    const laneOf = (st) => kind(st);
+    const LANES = [['ack', 'ACK', 'Concept, Approach or ACK'], ['cond', 'Conditional', 'Conditional or needs research'], ['nack', 'NACK', 'Objects to the proposal']];
+    const fill = { ack: ['#5E9BFF', 'rgba(94,155,255,.28)', '#08142B'], cond: ['#B8A6FF', 'rgba(184,166,255,.28)', '#150F2B'], nack: ['#FF8F45', 'rgba(255,143,69,.28)', '#2B1204'] };
+    const changed = (n) => { const h = H[n] || []; return new Set(h.map(x => laneOf(x[1]))).size > 1; };
+    const who = s.who || 'Antoine Poinsot';
+    const AV = 30, GAP = 3.4;
+    const lanes = LANES.map(L => {
+      const ps = P.filter(p => kind(p[1]) === L[0]).map(p => ({ p, x: xOf(p[2]) })).sort((a, b) => a.x - b.x);
+      const lv = []; ps.forEach(o => { let k = 0; while (lv.some(z => z.k === k && Math.abs(z.x - o.x) < GAP)) k++; o.k = k; lv.push(o); });
+      const levels = Math.max(1, ...ps.map(o => o.k + 1));
+      const h = 16 + levels * (AV + 6);
+      const people = ps.map(o => { const p = o.p, cur = p[8] === CUR, on = who === p[0], f = fill[L[0]];
+        return { ini: initials(p[0]), on, aria: p[0] + ', ' + SW[p[1]] + ', ' + p[2] + (cur ? ', on the current spec' : ', before v' + CUR), pick: () => this.setState({ who: p[0] }),
+          style: 'position:absolute;left:calc(' + o.x.toFixed(2) + '% - ' + AV / 2 + 'px);top:' + (8 + o.k * (AV + 6)) + 'px;width:' + AV + 'px;height:' + AV + 'px;padding:0;border:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:650;' + (cur ? 'background:' + f[0] + ';color:' + f[2] + ';' : 'background:' + f[1] + ';color:#F2F2F3;box-shadow:inset 0 0 0 1.5px ' + f[0] + ';') + (on ? 'outline:2px solid #F2F2F3;outline-offset:2px;z-index:3;' : 'z-index:2;'),
+          badge: changed(p[0]) ? 'position:absolute;right:-1px;top:-1px;width:9px;height:9px;border-radius:50%;background:#F2F2F3;box-shadow:0 0 0 2px #161619;' : 'display:none;' }; });
+      const sh = H[who] || [];
+      const trail = sh.filter(x => laneOf(x[1]) === L[0]).map(x => 'position:absolute;left:calc(' + xOf(x[0]).toFixed(2) + '% - 4px);top:' + (h / 2 - 4) + 'px;width:8px;height:8px;border-radius:50%;background:' + fill[L[0]][0] + ';opacity:.55;z-index:1;');
+      return { label: L[1], meta: ps.length + (ps.length === 1 ? ' person · ' : ' people · ') + ps.filter(o => o.p[8] === CUR).length + ' on v' + CUR, sw: 'width:10px;height:10px;border-radius:50%;background:' + fill[L[0]][0] + ';flex:none;', people, trail,
+        track: 'position:relative;height:' + h + 'px;border-radius:10px;background:#141417;overflow:visible;' };
+    });
+    const comps2 = comps.filter(c => c[3] !== 'silent');
+    lanes.push({ label: 'Companies', meta: comps2.length + ' · sample', sw: 'width:10px;height:10px;border-radius:50%;border:1.5px dashed #6A6488;box-sizing:border-box;flex:none;', trail: [],
+      people: comps2.map((c, i) => { const on = who === c[0], f = fill[c[3]]; return { ini: initials(c[1]), on, aria: c[1] + ', sample, ' + c[4], pick: () => this.setState({ who: c[0] }), badge: 'display:none;',
+        style: 'position:absolute;left:calc(' + (90 + i * 3.6).toFixed(2) + '% - 15px);top:8px;width:30px;height:30px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:650;background:' + f[1] + ';color:#F2F2F3;border:1.5px dashed ' + f[0] + ';box-sizing:border-box;' + (on ? 'outline:2px solid #F2F2F3;outline-offset:2px;' : '') }; }),
+      track: 'position:relative;height:46px;border-radius:10px;background:#141417;border:1px dashed #303036;box-sizing:border-box;' });
+    const tlTicks = [['2024-01-01', '2024'], ['2024-07-01', 'Jul'], ['2025-01-01', '2025'], ['2025-07-01', 'Jul'], ['2026-01-01', '2026'], ['2026-07-01', 'Jul']].map(t => ({ label: t[1], style: 'position:absolute;top:0;left:' + xOf(t[0]).toFixed(2) + '%;transform:translateX(-50%);font-size:11.5px;color:#8A8A93;' + mono }));
+    const v1x = xOf(V1).toFixed(2);
+    const v1Line = 'position:absolute;left:' + v1x + '%;top:-4px;bottom:-4px;width:2px;background:#3FBF9A;border-radius:1px;';
+    const v1Band = 'position:absolute;left:' + v1x + '%;right:0;top:0;bottom:0;background:rgba(63,191,154,.07);border-radius:0 10px 10px 0;';
+    const v1Label = 'position:absolute;top:0;left:calc(' + v1x + '% + 6px);font-size:11.5px;color:#7FDDBF;font-weight:600;white-space:nowrap;';
+
+    /* selected person card */
+    const cp = P.find(p => p[0] === who), cc = comps.find(c => c[0] === who);
+    const pathOf = (n) => { const h = H[n] || [], out = []; h.forEach(x => { const k = laneOf(x[1]); if (!out.length || out[out.length - 1].k !== k) out.push({ k, d: x[0], s: x[1] }); }); return out; };
+    const card = cp ? (() => { const stale = cp[8] !== CUR, f = fill[kind(cp[1])], path = pathOf(cp[0]);
+      return { ini: initials(cp[0]), name: cp[0], sample: false, role: (AUTH.indexOf(cp[0]) >= 0 ? 'Author · ' : 'Developer · ') + cp[9] + (cp[9] === 1 ? ' stance' : ' stances') + ' on the proposal · ' + cp[11] + ' claims on BIP 54', avatar: 'width:44px;height:44px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:650;font-size:14px;background:' + f[0] + ';color:' + f[2] + ';',
+        label: SW[cp[1]], chipStyle: chip(kind(cp[1])), v: stale ? (cp[8] === '0.0.0' ? 'before versions · spec changed since' : 'on v' + cp[8] + ' · spec changed since') : 'on v' + CUR, vStyle: 'font-size:12px;padding:3px 10px;border-radius:999px;' + (stale ? 'background:rgba(245,215,110,.14);color:#F5D76E;' : 'background:rgba(63,191,154,.16);color:#7FDDBF;'),
+        proof: 'Extracted · not signed', proofStyle: 'font-size:12px;padding:3px 10px;border-radius:999px;background:#303036;color:#D4D4D8;', text: cp[3], hasQuote: !!cp[4], quote: cp[4].length > 260 ? cp[4].slice(0, 257) + '…' : cp[4], src: (SRC[cp[5]] || cp[5]) + ' · ' + cp[2] + (cp[12] ? ' · quote matched' : ''),
+        hasPath: path.length > 1, path: path.map((x, i) => ({ t: (i ? '→ ' : '') + ({ ack: 'ACK', cond: 'Conditional or needs research', nack: 'NACK' })[x.k] + ' from ' + x.d.slice(0, 7), style: chip(x.k) })), cta: 'Ask ' + cp[0].split(' ')[0] + ' to sign it' }; })()
+      : { ini: initials(cc[1]), name: cc[1], sample: true, role: cc[2], avatar: 'width:44px;height:44px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:650;font-size:14px;border:1.5px dashed #6A6488;color:#F2F2F3;', label: cc[4], chipStyle: chip(cc[3]), v: 'on v' + CUR, vStyle: 'font-size:12px;padding:3px 10px;border-radius:999px;background:rgba(63,191,154,.16);color:#7FDDBF;', proof: 'Domain verified', proofStyle: 'font-size:12px;padding:3px 10px;border-radius:999px;background:rgba(63,191,154,.16);color:#7FDDBF;', text: cc[5], hasQuote: false, quote: '', src: '', hasPath: false, path: [], cta: 'Open its statement file' };
+    const silent = S.map(x => { const on = false; return { name: x[0], n: String(x[1]), on, pick: () => this.setState({ sel: 'S:' + x[0] }), style: 'display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 10px;border-radius:999px;border:1.5px solid #5A5A63;background:transparent;color:#D4D4D8;font-size:12.5px;' }; });
+    const nChanged = P.filter(p => changed(p[0])).length;
+    const timelineLead = P.length + ' developers have a stance on the proposal, placed by when they last said it. Only ' + nCur + ' spoke after the spec reached v' + CUR + ' (green band); ' + nChanged + ' have changed their stance along the way. Tap a face to see their path and the words behind it.';
+
+    /* miners panel, same sample period as the Consensus page chain view: [name, blocks this period, blocks that would fail] */
+    const MB = { 'Northwind Pool': [306, 0], 'Kestrel Hash': [225, 0], 'Other and unidentified': [235, 28], 'Basalt Pool': [147, 5], 'Ridgeline Mining': [147, 0], 'Halcyon Hash': [116, 0], 'Tern Mining': [108, 45] };
+    const mTot = Object.keys(MB).reduce((t, k) => t + MB[k][0], 0), mBad = Object.keys(MB).reduce((t, k) => t + MB[k][1], 0);
+    const mMax = Math.max(...Object.keys(MB).map(k => MB[k][0]));
+    const mRows = miners.slice().sort((a, b) => MB[b[1]][0] - MB[a[1]][0]).map(m => { const x = MB[m[1]], ok = x[0] - x[1], w = x[0] / mMax * 100;
+      return { name: m[1], blocks: x[0] + ' blocks', label: m[4], chipStyle: chip(m[3], 'min-width:92px;'), note: m[5],
+        track: 'display:flex;flex:1 1 auto;height:10px;border-radius:3px;background:#1C1C20;overflow:hidden;gap:2px;',
+        ok: 'display:block;height:100%;width:' + (ok / mMax * 100).toFixed(1) + '%;background:#3FBF9A;border-radius:3px 0 0 3px;',
+        bad: 'display:block;height:100%;width:' + (x[1] / mMax * 100).toFixed(1) + '%;background:#E0702E;' + (x[1] ? '' : 'display:none;'),
+        pct: Math.round(ok / x[0] * 100) + '% valid', pctStyle: "font-family:'Geist Mono',monospace;font-size:12.5px;flex:0 0 76px;text-align:right;color:" + (x[1] ? '#FFB88A' : '#7FDDBF') + ';' }; });
+    const merged = DV.merged;
+    return {
+      dupeLine: merged.length + ' developers appear under more than one handle (' + merged.map(m => m.join(' / ')).join(', ') + '). This view treats them as one person each, which brings ' + DV.rawCount + ' stances down to ' + P.length + '.',
+      verdictText: 'The spec is complete and runs on signet, and ' + P.length + ' developers have said where they stand, though only ' + nCur + ' on the current spec. Miners have nothing to signal on yet: the spec has no activation method.',
+      groups, gateBar, dots, ticks, sel, mapBox, innerRing, core,
+      labSigned: labBase + 'left:0;top:0;' + lo('signed'), labMiners: labBase + 'right:0;top:0;' + lo('miners'), labEcon: labBase + 'left:0;right:0;bottom:0;text-align:center;' + lo('econ'),
+      pickSigned: toggle('signed'), pickMiners: toggle('miners'), pickEcon: toggle('econ'),
+      nDevs: String(P.length), stanceTiles, cards,
+      signedLead: s.tab === 'devs' ? 'Real stances, extracted from what developers wrote in public and pinned to the spec version they read. None is signed yet: that is the step the proposal below adds.' : 'Sample. Companies publish their stance on their own domain, so the domain is the proof of who said it.',
+      devsOn: s.tab === 'devs', compsOn: s.tab === 'comps', devsTab: s.tab === 'devs' ? tabOn : tabOff, compsTab: s.tab === 'comps' ? tabOn : tabOff,
+      showDevs: () => this.setState({ tab: 'devs', open: null }), showComps: () => this.setState({ tab: 'comps', open: null }),
+      objections, nObj: String(O.length), pools: poolsV, mRows, mPct: String(Math.round((mTot - mBad) / mTot * 100)), mSub: (mTot - mBad).toLocaleString('en-US') + ' of ' + mTot.toLocaleString('en-US') + ' blocks mined this period · ' + mBad + ' would fail, most from Tern Mining', econRows, segs, periods, weeks, lanes, tlTicks, v1Line, v1Band, v1Label, card, silent, nSilent: String(S.length), timelineLead
+    };
+  }
+}
+</script>
+</body>
+</html>

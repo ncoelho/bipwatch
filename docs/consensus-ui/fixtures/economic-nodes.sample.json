@@ -1,0 +1,61 @@
+{
+  "sample": true,
+  "note": "Sample economic nodes (exchanges, custodians, payment companies). Counted, not weighted: there is no verifiable source for volume share yet.",
+  "entities": [
+    {
+      "id": "e1",
+      "name": "Ledgerly",
+      "kind": "Exchange",
+      "status": "enforcing",
+      "label": "Enforcing",
+      "proof": "Statement on its domain + signed node message"
+    },
+    {
+      "id": "e2",
+      "name": "Kiln Exchange",
+      "kind": "Exchange",
+      "status": "enforcing",
+      "label": "Enforcing",
+      "proof": "Statement on its domain + release note"
+    },
+    {
+      "id": "e3",
+      "name": "Meridian Custody",
+      "kind": "Custodian",
+      "status": "committed",
+      "label": "Committed",
+      "proof": "Statement on its domain: enforcing from activation height"
+    },
+    {
+      "id": "e4",
+      "name": "Lumen Pay",
+      "kind": "Payments",
+      "status": "committed",
+      "label": "Committed",
+      "proof": "Statement on its domain: enforcing by March 2027"
+    },
+    {
+      "id": "e5",
+      "name": "Quay Markets",
+      "kind": "Exchange",
+      "status": "silent",
+      "label": "No statement",
+      "proof": "Tracked \u00b7 nothing published"
+    },
+    {
+      "id": "e6",
+      "name": "Northgate Custody",
+      "kind": "Custodian",
+      "status": "opposed",
+      "label": "Opposed",
+      "proof": "Statement on its domain: opposed, links its reasons"
+    }
+  ],
+  "totals": {
+    "tracked": 12,
+    "enforcing": 3,
+    "committed": 3,
+    "silent": 5,
+    "opposed": 1
+  }
+}

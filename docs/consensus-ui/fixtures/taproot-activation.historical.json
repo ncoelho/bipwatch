@@ -1,0 +1,14 @@
+{
+  "sample": false,
+  "verify_before_use": true,
+  "note": "Historical activation facts for BIP 341 (Taproot), used by the 'reached' state of the BIP page widget. Not yet in data/. Check them against the chain series or a primary source before shipping.",
+  "bip": 341,
+  "method": "Speedy Trial",
+  "bit": 2,
+  "threshold": "90% of a 2,016-block period (1,815 blocks)",
+  "locked_in_height": 687284,
+  "locked_in_date": "2021-06-12",
+  "active_height": 709632,
+  "active_date": "2021-11-14",
+  "first_release": "Bitcoin Core 0.21.1"
+}

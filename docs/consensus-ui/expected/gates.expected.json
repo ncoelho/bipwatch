@@ -1,0 +1,169 @@
+{
+  "as_of_commit": "c70f0fb",
+  "note": "Expected output of the gate rules in SPEC.md section 4 for the tracked soft forks in data/ at this commit. People counts use people.yaml aliases only; handle merges not yet in people.yaml are not applied. Deployed soft forks are not ranked: they appear under \"active\" with gate 7 overriding the rest.",
+  "bips": [
+    {
+      "bip": 54,
+      "title": "Consensus Cleanup",
+      "status": "Complete",
+      "version": "1.0.0",
+      "gates": {
+        "spec_complete": "pass",
+        "runs_in_full_node": "part",
+        "objections_answered": "open",
+        "every_group_spoken": "unmeasured",
+        "activation_method": "open",
+        "signaling_lockin": "todo",
+        "active_mainnet": "todo"
+      },
+      "passed": 1,
+      "part_way": 1,
+      "open_objections": 15,
+      "people_with_proposal_stance_raw_names": 30,
+      "implementations": [
+        [
+          "Bitcoin Inquisition",
+          "shipped"
+        ],
+        [
+          "Bitcoin Core",
+          "in-review"
+        ]
+      ],
+      "rank": 1,
+      "widget_state": "consensus-mode"
+    },
+    {
+      "bip": 448,
+      "title": "Taproot-native (Re)bindable Transactions",
+      "status": "Draft",
+      "version": null,
+      "gates": {
+        "spec_complete": "open",
+        "runs_in_full_node": "todo",
+        "objections_answered": "open",
+        "every_group_spoken": "unmeasured",
+        "activation_method": "todo",
+        "signaling_lockin": "todo",
+        "active_mainnet": "todo"
+      },
+      "passed": 0,
+      "part_way": 0,
+      "open_objections": 2,
+      "people_with_proposal_stance_raw_names": 5,
+      "implementations": [],
+      "rank": 2,
+      "widget_state": "gathering-positions"
+    },
+    {
+      "bip": 460,
+      "title": "CISA for Taproot Key Path Spends in SegWit v2",
+      "status": "Draft",
+      "version": null,
+      "gates": {
+        "spec_complete": "open",
+        "runs_in_full_node": "todo",
+        "objections_answered": "open",
+        "every_group_spoken": "unmeasured",
+        "activation_method": "todo",
+        "signaling_lockin": "todo",
+        "active_mainnet": "todo"
+      },
+      "passed": 0,
+      "part_way": 0,
+      "open_objections": 2,
+      "people_with_proposal_stance_raw_names": 4,
+      "implementations": [],
+      "rank": 3,
+      "widget_state": "gathering-positions"
+    },
+    {
+      "bip": 361,
+      "title": "Post Quantum Migration and Legacy Signature Sunset",
+      "status": "Draft",
+      "version": null,
+      "gates": {
+        "spec_complete": "open",
+        "runs_in_full_node": "todo",
+        "objections_answered": "open",
+        "every_group_spoken": "unmeasured",
+        "activation_method": "todo",
+        "signaling_lockin": "todo",
+        "active_mainnet": "todo"
+      },
+      "passed": 0,
+      "part_way": 0,
+      "open_objections": 22,
+      "people_with_proposal_stance_raw_names": 20,
+      "implementations": [],
+      "rank": 4,
+      "widget_state": "gathering-positions"
+    },
+    {
+      "bip": 360,
+      "title": "Pay-to-Merkle-Root (P2MR)",
+      "status": "Draft",
+      "version": "0.12.1",
+      "gates": {
+        "spec_complete": "open",
+        "runs_in_full_node": "todo",
+        "objections_answered": "open",
+        "every_group_spoken": "unmeasured",
+        "activation_method": "todo",
+        "signaling_lockin": "todo",
+        "active_mainnet": "todo"
+      },
+      "passed": 0,
+      "part_way": 0,
+      "open_objections": 86,
+      "people_with_proposal_stance_raw_names": 33,
+      "implementations": [],
+      "rank": 5,
+      "widget_state": "gathering-positions"
+    }
+  ],
+  "active": [
+    {
+      "bip": 341,
+      "title": "Taproot: SegWit version 1 spending rules",
+      "status": "Deployed",
+      "version": null,
+      "gates": {
+        "spec_complete": "pass",
+        "runs_in_full_node": "pass",
+        "objections_answered": "history",
+        "every_group_spoken": "history",
+        "activation_method": "pass",
+        "signaling_lockin": "pass",
+        "active_mainnet": "pass"
+      },
+      "passed": 5,
+      "part_way": 0,
+      "open_objections": 3,
+      "people_with_proposal_stance_raw_names": 9,
+      "implementations": [],
+      "widget_state": "reached"
+    },
+    {
+      "bip": 141,
+      "title": "Segregated Witness (Consensus layer)",
+      "status": "Deployed",
+      "version": null,
+      "gates": {
+        "spec_complete": "pass",
+        "runs_in_full_node": "pass",
+        "objections_answered": "history",
+        "every_group_spoken": "history",
+        "activation_method": "pass",
+        "signaling_lockin": "pass",
+        "active_mainnet": "pass"
+      },
+      "passed": 5,
+      "part_way": 0,
+      "open_objections": 15,
+      "people_with_proposal_stance_raw_names": 35,
+      "implementations": [],
+      "widget_state": "reached"
+    }
+  ]
+}

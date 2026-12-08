@@ -1,0 +1,72 @@
+{
+  "sample": true,
+  "note": "Sample pools. Hashrate share is illustrative. stance uses the same vocabulary as claims; readiness_tag is what the pool puts in its coinbase.",
+  "pools": [
+    {
+      "id": "northwind",
+      "name": "Northwind Pool",
+      "hashrate_pct": 22.4,
+      "stance": "concept-ack",
+      "label": "Ready tag",
+      "readiness_tag": "/bip54:ready/",
+      "tag_since": "2026-11-02",
+      "note": "Tagging /bip54:ready/ since 2 Nov"
+    },
+    {
+      "id": "kestrel",
+      "name": "Kestrel Hash",
+      "hashrate_pct": 17.8,
+      "stance": "concept-ack",
+      "label": "Ready tag",
+      "readiness_tag": "/bip54:ready/",
+      "tag_since": "2026-11-09",
+      "note": "Tagging since 9 Nov"
+    },
+    {
+      "id": "other",
+      "name": "Other and unidentified",
+      "hashrate_pct": 18,
+      "stance": null,
+      "label": "Mixed",
+      "readiness_tag": null,
+      "note": "No tags found"
+    },
+    {
+      "id": "basalt",
+      "name": "Basalt Pool",
+      "hashrate_pct": 13.1,
+      "stance": "conditional",
+      "label": "Conditional",
+      "readiness_tag": null,
+      "note": "Signed: ready once two exchanges commit"
+    },
+    {
+      "id": "ridgeline",
+      "name": "Ridgeline Mining",
+      "hashrate_pct": 11.6,
+      "stance": null,
+      "label": "No tag",
+      "readiness_tag": null,
+      "note": "No tag; its blocks already follow the rule"
+    },
+    {
+      "id": "halcyon",
+      "name": "Halcyon Hash",
+      "hashrate_pct": 9.2,
+      "stance": "concept-ack",
+      "label": "Ready tag",
+      "readiness_tag": "/bip54:ready/",
+      "tag_since": "2026-11-20",
+      "note": "Tagging since 20 Nov"
+    },
+    {
+      "id": "tern",
+      "name": "Tern Mining",
+      "hashrate_pct": 7.9,
+      "stance": "nack",
+      "label": "Opposed",
+      "readiness_tag": null,
+      "note": "Signed statement against, see the thread"
+    }
+  ]
+}
