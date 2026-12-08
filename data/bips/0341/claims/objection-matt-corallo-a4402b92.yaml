@@ -1,0 +1,26 @@
+id: objection-matt-corallo-a4402b92
+bip: 341
+kind: objection
+status: addressed
+area: activation
+statement: Settle whether Taproot activation should ship a lockinontimeout/UASF
+  option in Bitcoin Core, given that switching consensus rules on the same
+  datadir would need complex, critical code or a separate chain and datadir.
+subject:
+  name: Matt Corallo
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/ce8925d5-d2f1-1adb-530d-36f89f5b6352@bluematt.me/
+  type: mailing-list
+  title: Yesterday's Taproot activation meeting on lockinontimeout (LOT)
+  date: 2021-02-19
+  retrieved: 2026-12-07
+  quote: Bitcoin Core does not have infrastructure to handle switching consensus
+    rules with the same datadir - after running with uasf=true for some time,
+    valid blocks will be marked as invalid
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

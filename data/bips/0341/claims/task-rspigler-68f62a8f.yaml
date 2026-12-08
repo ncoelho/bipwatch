@@ -1,0 +1,24 @@
+id: task-rspigler-68f62a8f
+bip: 341
+kind: task
+status: addressed
+area: writing
+statement: Add a Deployment section to BIP 341 describing its activation
+  parameters, as other soft fork BIPs have.
+subject:
+  name: Rspigler
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1104#issuecomment-822077047
+  type: github
+  title: "BIP341: speedy trial activation parameters"
+  date: 2021-04-18
+  retrieved: 2026-12-07
+  quote: Especially that BIP341 should have a Deployment section, like other soft
+    forks.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: task-david-a-harding-daf92088
+bip: 341
+kind: task
+status: addressed
+area: activation
+statement: Implement the Speedy Trial activation logic for taproot (short
+  signaling window with a delayed minimum activation) as a patch to Bitcoin
+  Core.
+subject:
+  name: David A. Harding
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20210306034343.fhwrxmq6gbb2os5m@ganymede/
+  type: mailing-list
+  title: Taproot activation proposal "Speedy Trial"
+  date: 2021-03-06
+  retrieved: 2026-12-07
+  quote: |-
+    If it appears Speedy Trial may have
+    traction, Russell O'Connor has offered to work on a patch against BIP8
+    implementing it.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

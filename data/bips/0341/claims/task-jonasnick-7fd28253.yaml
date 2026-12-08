@@ -1,0 +1,26 @@
+id: task-jonasnick-7fd28253
+bip: 341
+kind: task
+status: addressed
+area: testing
+statement: Make the proposed BIP 341 signature-message test vectors part of the
+  reference implementation's test harness, so they are checked against the
+  consensus code.
+subject:
+  name: jonasnick
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1191#pullrequestreview-775981060
+  type: github
+  title: Add test vectors for BIP 341 SigMsg
+  date: 2021-10-11
+  retrieved: 2026-12-07
+  quote: I think test vectors should be part of the reference code's test harness.
+    Is it already? This would be the best way to ensure correctness of the test
+    vectors.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

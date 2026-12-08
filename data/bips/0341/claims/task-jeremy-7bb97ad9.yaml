@@ -1,0 +1,26 @@
+id: task-jeremy-7bb97ad9
+bip: 341
+kind: task
+status: addressed
+area: activation
+statement: "Review Bitcoin Core PR #21377, the MTP-based Speedy Trial activation
+  code for Taproot, so it can be considered for release on the agreed schedule."
+subject:
+  name: Jeremy
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAD5xwhidWVKBDFAwiJfFh+vQj6maG6Rq3_oaSTJ9JW=OXvodzA@mail.gmail.com/
+  type: mailing-list
+  title: "Taproot Activation Meeting Notes, April 6th: The CoinFlip"
+  date: 2021-04-07
+  retrieved: 2026-12-07
+  quote: |-
+    if you want to spend your time
+    reviewing #21377, it has a very decent chance of accumulating sufficient
+    review and support from the community to be considered for a release
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

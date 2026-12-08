@@ -1,0 +1,27 @@
+id: open-question-pieter-wuille-40b5c52e
+bip: 341
+kind: open-question
+status: addressed
+area: design
+part_of: BIP 350
+statement: "Decide how witness v1+ addresses should be encoded: keep BIP173
+  bech32 and fix the spec later (option 1), or switch to a new checksum that old
+  senders reject (option 2)."
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/sYf9B0e3UaSdMfdBfChon1Vr7BRFdH_6mgzuXIt_xbtlKtdqns9JJp90dRlNfvwBoRq57YEVrKbKX-dHDWz7TE0gobU4u8dGGJTcFFz2n60=@wuille.net/
+  type: mailing-list
+  title: Progress on bech32 for future Segwit Versions (BIP-173)
+  date: 2020-10-16
+  retrieved: 2026-12-07
+  quote: |-
+    We definitely should make a decision around
+    this soon.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

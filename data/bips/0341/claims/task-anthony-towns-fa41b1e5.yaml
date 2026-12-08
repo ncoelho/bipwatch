@@ -1,0 +1,28 @@
+id: task-anthony-towns-fa41b1e5
+bip: 341
+kind: task
+status: addressed
+area: coordination
+statement: Do substantially more community outreach before merging any Taproot
+  deployment that guarantees activation by a fixed date, so the decision is not
+  left to developers and maintainers alone.
+subject:
+  name: Anthony Towns
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20210306113326.mrftlkmmloy2dsag@erisian.com.au/
+  type: mailing-list
+  title: Straight Flag Day (Height) Taproot Activation
+  date: 2021-03-06
+  retrieved: 2026-12-07
+  quote: |-
+    if people want a "taproot is guaranteed to activate no later than X"
+       PR merged, someone needs to do a *lot* more outreach to be sure that
+       that's the right outcome, and it's not just devs/maintainers making
+       the call
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

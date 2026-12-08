@@ -1,0 +1,26 @@
+id: task-adam-back-41ad5f04
+bip: 341
+kind: task
+status: addressed
+area: activation
+statement: Provide tested and reviewed Bitcoin Core code with an option to force
+  lockinontimeout=true for Taproot activation, even if the default is LOT=false,
+  so that a rushed fallback like BIP 91 is not needed.
+subject:
+  name: Adam Back
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CALqxMTFKbjg3yDPnrmL8TgtypirB_fDMMJD=AJxjYav51hmEAw@mail.gmail.com/
+  type: mailing-list
+  title: Yesterday's Taproot activation meeting on lockinontimeout (LOT)
+  date: 2021-02-19
+  retrieved: 2026-12-07
+  quote: I think it's a very good idea for safety, if there is a tested and
+    reviewed code with an option to force LOT=true, even if the bitcoin-core
+    implementation ends up defaulting to LOT=false.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

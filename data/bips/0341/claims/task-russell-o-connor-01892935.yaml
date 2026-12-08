@@ -1,0 +1,26 @@
+id: task-russell-o-connor-01892935
+bip: 341
+kind: task
+status: addressed
+area: activation
+statement: Choose and release an activation mechanism and timeline for taproot,
+  for example a short 3–4 month signaling deployment, possibly alongside or
+  followed by a flag day.
+subject:
+  name: Russell O'Connor
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAMZUoKmTL+2GMpv8Qr5uOUC2bMgyuzMPw1zjdjuD+XNE23-65A@mail.gmail.com/
+  type: mailing-list
+  title: Making the case for flag day activation of taproot
+  date: 2021-03-04
+  retrieved: 2026-12-07
+  quote: |-
+    We could also do a "Let’s see what happens" with a short 3 or 4-month
+    deployment and still do a follow up activation if that is more agreeable.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

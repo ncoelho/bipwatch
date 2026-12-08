@@ -1,0 +1,26 @@
+id: task-adam-back-4cb1e803
+bip: 341
+kind: task
+status: addressed
+area: review
+statement: Review Andrew Chow's patchset for block-height-based Speedy Trial
+  activation of Taproot.
+subject:
+  name: Adam Back
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CALqxMTE5ovk8dCQAGqqdGL3dnW2kWwQ+2hjAExe5SqVc7BtTHA@mail.gmail.com/
+  type: mailing-list
+  title: "Taproot Activation Meeting Reminder: April 6th 19:00 UTC
+    bitcoin/bitcoin-dev"
+  date: 2021-04-06
+  retrieved: 2026-12-07
+  quote: |-
+    Andrew Chow has a patchset for height based activation
+    of Speedy Trial, so that it would be great if people could review that
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: objection-michaelfolkson-cecc251f
+bip: 341
+kind: objection
+status: addressed
+area: activation
+statement: Decide whether Taproot's Speedy Trial deployment should use block
+  heights consistently instead of mixing median-time-past start/timeout with a
+  minimum activation height, given the split risk with alternative clients and
+  the timewarp concern.
+subject:
+  name: michaelfolkson
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1104#issuecomment-819924040
+  type: github
+  title: "BIP341: speedy trial activation parameters"
+  date: 2021-04-14
+  retrieved: 2026-12-07
+  quote: it also now threatens a possible split network if Core activates and the
+    alternative client doesn't or vice versa (due to block height, MTP
+    differences).
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

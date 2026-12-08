@@ -1,0 +1,26 @@
+id: task-rspigler-07d2f7ef
+bip: 341
+kind: task
+status: open
+area: writing
+statement: Move the modified BIP9 Speedy Trial state machine into its own BIP,
+  so that BIP 341's Deployment section only lists activation parameters for that
+  mechanism.
+subject:
+  name: Rspigler
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1104#issuecomment-822077047
+  type: github
+  title: "BIP341: speedy trial activation parameters"
+  date: 2021-04-18
+  retrieved: 2026-12-07
+  quote: ideally, the BIP9 changes listed here (ST proposal [state
+    machine](https://github.com/bitcoin/bitcoin/pull/21377#issuecomment-814768715))
+    should be it's own BIP.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

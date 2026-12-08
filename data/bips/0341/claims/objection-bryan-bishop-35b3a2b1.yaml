@@ -1,0 +1,25 @@
+id: objection-bryan-bishop-35b3a2b1
+bip: 341
+kind: objection
+status: addressed
+area: design
+statement: Decide whether to add a 'Public NUMS Optimization' that lets the
+  witness program be a bare script Merkle root, so outputs that need no key path
+  can skip the NUMS internal key and its cost.
+subject:
+  name: Bryan Bishop
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CABaSBawPJnoxf+9A0ocG_yec2fga+e1w2tk8_Tr6oj+FomDZZQ@mail.gmail.com/
+  type: mailing-list
+  title: Taproot (and graftroot) complexity (reflowed)
+  date: 2020-02-09
+  retrieved: 2026-12-07
+  quote: Design wise, couldn't we forego the NUMS point requirement and be able to
+    check if it's a hash root directly?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

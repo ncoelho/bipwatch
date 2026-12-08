@@ -1,0 +1,26 @@
+id: objection-ariel-lorenzo-luaces-287eb849
+bip: 341
+kind: objection
+status: addressed
+area: activation
+statement: Decide whether the final signaling threshold in Erik's proposed
+  Taproot activation mechanism should be lowered to 50% to avoid a chain split
+  with only a small minority of users.
+subject:
+  name: Ariel Lorenzo-Luaces
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/f2f36ee6-e08e-4e1a-bb07-00884dc29174@gmail.com/
+  type: mailing-list
+  title: Yesterday's Taproot activation meeting on lockinontimeout (LOT)
+  date: 2021-03-02
+  retrieved: 2026-12-07
+  quote: I recommend changing the final percentage to %50 because that's the
+    hurdle where non-upgraded users *must* activate to avoid the risk of being
+    reorged.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: objection-michael-folkson-cb758035
+bip: 341
+kind: objection
+status: addressed
+area: activation
+statement: Decide whether the Speedy Trial deployment should use block heights
+  consistently instead of mixing MTP-based start/timeout with a block-height
+  minimum activation height.
+subject:
+  name: Michael Folkson
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAFvNmHTtH=ohCY1e3nS5GVACzbBJs1MCEcYO-yxzRFOQqgULqQ@mail.gmail.com/
+  type: mailing-list
+  title: March 23rd 2021 Taproot Activation Meeting Notes
+  date: 2021-03-24
+  retrieved: 2026-12-07
+  quote: |-
+    On the choice between using block heights consistently or using a
+    weird mix of both block heights and MTP in the same activation
+    mechanism you can put me down for a NACK for the latter also.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

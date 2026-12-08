@@ -1,0 +1,26 @@
+id: task-dr-orlovsky-59b31cbe
+bip: 341
+kind: task
+status: addressed
+area: writing
+statement: Clarify in the script validation section that execution of scripts
+  with future (non-0xC0) leaf versions must succeed, so new leaf versions can be
+  added by soft fork.
+subject:
+  name: dr-orlovsky
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1230
+  type: github
+  title: "BIP-341: explicitly allow softforks with future leaf versions"
+  date: 2021-11-07
+  retrieved: 2026-12-07
+  quote: I think we need to cover signature validation of non-`0xC0` leaf version
+    scripts in this standard and (2) the only way of doing that is "always
+    succeed" rule for the future leaf version values
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

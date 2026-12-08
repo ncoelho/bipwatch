@@ -1,0 +1,23 @@
+id: task-ajtowns-e1d443b4
+bip: 341
+kind: task
+status: addressed
+area: writing
+statement: "Update the Speedy Trial deployment section so that it also activates
+  BIP 342 alongside BIP 341, by rebasing on #1091."
+subject:
+  name: ajtowns
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1081#issuecomment-807444832
+  type: github
+  title: "BIP 341: Specify Speedy Trial activation parameters"
+  date: 2021-03-25
+  retrieved: 2026-12-07
+  quote: "This misses activating BIP342 -- suggest rebasing on #1091 to fix that."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

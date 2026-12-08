@@ -1,0 +1,27 @@
+id: task-anthony-towns-a617b245
+bip: 341
+kind: task
+status: addressed
+area: design
+statement: Make the signature message commit to all spent scriptPubKeys only
+  when ANYONECANPAY is not set, and include the input's own scriptPubKey only
+  when ANYONECANPAY is set, so the extra commitment adds no bytes per signature.
+subject:
+  name: Anthony Towns
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20200502142602.rj7q2m32ew6trh6u@erisian.com.au/
+  type: mailing-list
+  title: "BIP-341: Committing to all scriptPubKeys in the signature message"
+  date: 2020-05-02
+  retrieved: 2026-12-07
+  quote: |-
+    We could possibly also make the "scriptPubKey" field dependent on
+    hash_type matching ANYONECANPAY, making this not cost any more
+    in serialised bytes per signature.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

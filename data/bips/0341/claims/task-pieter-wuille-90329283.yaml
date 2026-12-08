@@ -1,0 +1,25 @@
+id: task-pieter-wuille-90329283
+bip: 341
+kind: task
+status: addressed
+area: testing
+statement: Add test vectors for signing-code developers that give P2TR
+  scriptPubKeys derived from specific internal keys and script trees.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/NgpYOVuE_3u6zfAZI6cxpc7iB5L_cGtTUrdCJfSdRgChJxOXsY3w0veIk0ZayeEvSeu3SE4AX_E27C6-Yu3MjCFJzMO6AR9g_1CLMJYVG1o=@wuille.net/
+  type: mailing-list
+  title: Test cases for Taproot signature message
+  date: 2021-09-16
+  retrieved: 2026-12-07
+  quote: Another idea, primarily aimed at developers of signing code, is test
+    vectors for certain P2TR scriptPubKeys, derived from certain internal keys
+    and script trees.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

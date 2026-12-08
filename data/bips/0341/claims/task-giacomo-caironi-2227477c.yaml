@@ -1,0 +1,27 @@
+id: task-giacomo-caironi-2227477c
+bip: 341
+kind: task
+status: open
+area: testing
+statement: Add documented, atomic test vectors for the Taproot signature message
+  function that include intermediate values such as hash preimages, so
+  implementations can debug sighash mismatches the way BIP 143 vectors allow.
+subject:
+  name: Giacomo Caironi
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CACHAfwcJrf8kc9+=2+ekjuPTPjW8T6qJS538QQ2DJedAn-XxKA@mail.gmail.com/
+  type: mailing-list
+  title: Test cases for Taproot signature message
+  date: 2021-09-16
+  retrieved: 2026-12-07
+  quote: |-
+    The test vectors for Taproot have no documentation and, most
+    importantly, they are not atomic, in the sense that they do not target a
+    specific part of the taproot code but all of it.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

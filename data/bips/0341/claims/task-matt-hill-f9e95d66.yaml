@@ -1,0 +1,25 @@
+id: task-matt-hill-f9e95d66
+bip: 341
+kind: task
+status: addressed
+area: activation
+statement: Decide whether Bitcoin Core should ship a configurable LOT=true
+  option (defaulting to LOT=false) for Taproot activation so that users can
+  enforce activation if miners do not signal.
+subject:
+  name: Matt Hill
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CABVK+EUVw7S=oA0sLC3iQUBrUY6G8FFSPQf_NkToPSkJhLM=1w@mail.gmail.com/
+  type: mailing-list
+  title: Yesterday's Taproot activation meeting on lockinontimeout (LOT)
+  date: 2021-02-19
+  retrieved: 2026-12-07
+  quote: All that must be done is to include a LOT=true option to Bitcoin Core
+    that carries a default of LOT=false.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

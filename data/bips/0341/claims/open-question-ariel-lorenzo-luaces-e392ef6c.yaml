@@ -1,0 +1,26 @@
+id: open-question-ariel-lorenzo-luaces-e392ef6c
+bip: 341
+kind: open-question
+status: addressed
+area: activation
+statement: Weigh the tradeoffs of activating Taproot with BIP8(false, ∞),
+  meaning no timeout and no forced lock-in, to avoid coordinating a UASF against
+  a deadline.
+subject:
+  name: Ariel Lorenzo-Luaces
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/b5d23fb8-06a8-4dda-bdbb-2247a82fa1a0@gmail.com/
+  type: mailing-list
+  title: Yesterday's Taproot activation meeting on lockinontimeout (LOT)
+  date: 2021-02-20
+  retrieved: 2026-12-07
+  quote: What would be the tradeoffs of a BIP8(false, ∞) option? That would remove
+    some of the concerns of having to coordinate a UASF with an approaching
+    deadline.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

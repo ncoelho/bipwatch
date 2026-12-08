@@ -1,0 +1,27 @@
+id: objection-andrew-kozlik-28b7184e
+bip: 341
+kind: objection
+status: addressed
+area: design
+statement: Make the signature message commit to the scriptPubKeys of all spent
+  outputs (sha_scriptpubkeys), so offline signers can verify input ownership
+  without fetching full previous transactions.
+subject:
+  name: Andrew Kozlik
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CACvH2e=3s2kZWnytMySTv8U4pny3i0rEWas7NxzLxf5J7BewTg@mail.gmail.com/
+  type: mailing-list
+  title: "BIP-341: Committing to all scriptPubKeys in the signature message"
+  date: 2020-04-29
+  retrieved: 2026-12-07
+  quote: |-
+    I propose that the
+    signature message should commit to the scriptPubKeys of *all* transaction
+    inputs.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

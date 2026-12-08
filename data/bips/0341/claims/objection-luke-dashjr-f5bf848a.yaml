@@ -1,0 +1,26 @@
+id: objection-luke-dashjr-f5bf848a
+bip: 341
+kind: objection
+status: addressed
+area: activation
+statement: Decide whether Taproot's activation deployment should use
+  lockinontimeout=true instead of a LOT=false deployment that relies on miner
+  signaling.
+subject:
+  name: Luke Dashjr
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/202102281945.24039.luke@dashjr.org/
+  type: mailing-list
+  title: Taproot activation meeting 2 - Tuesday 16th February 19:00 UTC
+  date: 2021-02-28
+  retrieved: 2026-12-07
+  quote: Setting LOT=false with a threat to change it to true later is
+    antagonistic against miners. With LOT=true, expectations are simply made
+    clear
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

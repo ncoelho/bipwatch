@@ -1,0 +1,27 @@
+id: objection-david-a-harding-0da13cf9
+bip: 341
+kind: objection
+status: addressed
+area: design
+statement: Decide whether committing to all spent scriptPubKeys in the signature
+  message actually helps signers identify their own inputs, given that wallets
+  cannot practically match scriptPubKeys against every key in a BIP32 derivation
+  path, or whether an ownership-proof scheme would be better.
+subject:
+  name: David A. Harding
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20200502125312.y7y654uc4zdjh7m7@ganymede/
+  type: mailing-list
+  title: "BIP-341: Committing to all scriptPubKeys in the signature message"
+  date: 2020-05-02
+  retrieved: 2026-12-07
+  quote: I think it's impractical for most wallets to check whether a scriptPubKey
+    contains any of the possible ~two billion keys available in a specific BIP32
+    derivation path
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

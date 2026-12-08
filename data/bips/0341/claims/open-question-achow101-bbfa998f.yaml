@@ -1,0 +1,25 @@
+id: open-question-achow101-bbfa998f
+bip: 341
+kind: open-question
+status: addressed
+area: activation
+statement: Decide how Taproot should be activated on testnet3, for example
+  whether it should simply be always active rather than using Speedy Trial
+  parameters.
+subject:
+  name: achow101
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1081#discussion_r601011113
+  type: github
+  title: "BIP 341: Specify Speedy Trial activation parameters"
+  date: 2021-03-25
+  retrieved: 2026-12-07
+  quote: Maybe it should just be always active? Gonna try seeing if I can sync a
+    testnet node with that.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

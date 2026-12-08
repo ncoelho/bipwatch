@@ -1,0 +1,27 @@
+id: objection-bryan-bishop-b7ba0039
+bip: 341
+kind: objection
+status: addressed
+area: activation
+statement: Decide whether to deploy Taproot's components as separate soft forks
+  (Merkle branch witnesses, Schnorr signatures, then Taproot/Graftroot) rather
+  than as one combined deployment.
+subject:
+  name: Bryan Bishop
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CABaSBazBAfWSBYygQL4QuBbWQ5ogxhMH36pvHQBNvoJMd6RtjA@mail.gmail.com/
+  type: mailing-list
+  title: "An alternative deployment path for taproot technology (Re: Taproot (and
+    graftroot) complexity)"
+  date: 2020-02-09
+  retrieved: 2026-12-07
+  quote: 1) A separate soft-fork for Merkle Branch Witnesses based on Taproot; 2)
+    A separate soft-fork for Schnorr Signatures 3) A separate follow up
+    soft-fork which enables Taproot and Graftroot
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

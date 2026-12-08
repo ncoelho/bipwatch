@@ -1,0 +1,27 @@
+id: open-question-roconnor-blockstream-b809a3b5
+bip: 341
+kind: open-question
+status: addressed
+area: design
+part_of: BIP 350
+statement: Decide whether the segwit address encoding used for taproot should
+  guarantee that inserting or deleting characters always yields an invalid
+  address, for example by changing the checksum constant in a BIP173
+  replacement.
+subject:
+  name: roconnor-blockstream
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/945#issuecomment-660527545
+  type: github
+  title: Limit the valid segwit address lengths.
+  date: 2020-07-18
+  retrieved: 2026-12-07
+  quote: Should insertion/deletion of 1 (or more?) characters from a valid address
+    always create an invalid address?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: objection-ariel-lorenzo-luaces-d23956bc
+bip: 341
+kind: objection
+status: addressed
+area: activation
+statement: Decide whether Taproot activation should use lockinontimeout=true,
+  given the risk that a LOT=true release run by a small minority would stall at
+  the mandatory-signaling point or split off a minority chain.
+subject:
+  name: Ariel Lorenzo-Luaces
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/8231ddff-aaa4-4ee0-b25f-40ba9a540aab@gmail.com/
+  type: mailing-list
+  title: Yesterday's Taproot activation meeting on lockinontimeout (LOT)
+  date: 2021-02-18
+  retrieved: 2026-12-07
+  quote: those handful of people just become stuck at the moment of MUST_SIGNAL,
+    unable to mine new blocks?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

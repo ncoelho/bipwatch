@@ -1,0 +1,26 @@
+id: open-question-pieter-wuille-910a00e3
+bip: 341
+kind: open-question
+status: addressed
+area: design
+part_of: BIP 350
+statement: Decide whether witness v1+ addresses keep the original bech32
+  checksum (Option 1) or switch to a new checksum scheme (Option 2), given the
+  insertion bug in old sender software.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/S6FCoLsmwaQUhrtSURemcTcG8tUWTXYkBf-0Q0hxCpObfJQ0TXNcmJrQhoqy7ttWwtGnvyS-bJ5RSXJoPizAgjuMognzVnu3SM3wMujKy88=@wuille.net/
+  type: mailing-list
+  title: Progress on bech32 for future Segwit Versions (BIP-173)
+  date: 2020-10-19
+  retrieved: 2026-12-07
+  quote: You're right though that protecting old sender software from being
+    protected against the insertion bug is a good argument in favor of Option 2.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: open-question-david-a-harding-8596ad73
+bip: 341
+kind: open-question
+status: addressed
+area: activation
+statement: Decide whether the Speedy Trial taproot deployment should be built on
+  BIP9 time-based parameters or BIP8 height-based parameters.
+subject:
+  name: David A. Harding
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20210306034343.fhwrxmq6gbb2os5m@ganymede/
+  type: mailing-list
+  title: Taproot activation proposal "Speedy Trial"
+  date: 2021-03-06
+  retrieved: 2026-12-07
+  quote: |-
+    The idea can be implemented on top of either Bitcoin Core's existing
+    BIP9 code or its proposed BIP8 patchset.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: task-andrew-kozlik-7403dc37
+bip: 341
+kind: task
+status: addressed
+area: design
+statement: Make the signature message commit to the scriptPubKeys of all spent
+  outputs (sha_scriptPubKeys) when SIGHASH_ANYONECANPAY is not set, so offline
+  signers in CoinJoins cannot be tricked into signing multiple inputs of one
+  transaction.
+subject:
+  name: Andrew Kozlik
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CACvH2e=sxeJ22v6zFEftiNAyJfd5vEaqew4rTVQdhaSnnM0gSw@mail.gmail.com/
+  type: mailing-list
+  title: "BIP-341: Committing to all scriptPubKeys in the signature message"
+  date: 2020-05-04
+  retrieved: 2026-12-07
+  quote: I agree, sha_scriptPubKeys should be included only if hash_type does not
+    match SIGHASH_ANYONECANPAY.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

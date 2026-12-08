@@ -1,0 +1,25 @@
+id: objection-bryan-bishop-72a12537
+bip: 341
+kind: objection
+status: addressed
+area: design
+statement: Decide whether a Taproot output with no key path should require a
+  NUMS internal key, or whether the witness program could directly be a Merkle
+  root to make script-only spends cheaper.
+subject:
+  name: Bryan Bishop
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CABaSBaxgdfeyPrnaJD+Gs-5agV4sX+b66ZA6AfkjiHvuE0JSXA@mail.gmail.com/
+  type: mailing-list
+  title: Taproot (and graftroot) complexity
+  date: 2020-02-09
+  retrieved: 2026-12-07
+  quote: Design wise, couldn't we forego the NUMS point requirement and be able to
+    check if it's a hash root directly?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

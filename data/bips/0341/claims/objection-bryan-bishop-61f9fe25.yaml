@@ -1,0 +1,25 @@
+id: objection-bryan-bishop-61f9fe25
+bip: 341
+kind: objection
+status: addressed
+area: design
+statement: Justify Taproot's efficiency assumption that key-path spends will be
+  more common than script-path spends, compared with plain MAST plus Schnorr.
+subject:
+  name: Bryan Bishop
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CABaSBaxgdfeyPrnaJD+Gs-5agV4sX+b66ZA6AfkjiHvuE0JSXA@mail.gmail.com/
+  type: mailing-list
+  title: Taproot (and graftroot) complexity
+  date: 2020-02-09
+  retrieved: 2026-12-07
+  quote: Is Taproot just a probability assumption about the frequency and
+    likelihood of the signature case over the script case? Is this a good
+    assumption?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

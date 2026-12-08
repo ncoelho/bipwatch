@@ -1,0 +1,26 @@
+id: task-russell-o-connor-27adc397
+bip: 341
+kind: task
+status: addressed
+area: design
+statement: Commit to the spent scriptPubKeys with a hash separate from the input
+  amounts, so that verifiers who only check input values do not have to process
+  variable-length scripts.
+subject:
+  name: Russell O'Connor
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAMZUoKm9sogtKS0YqOz8JNNbiiwBdkPbdEvf67yzcJr1BZ7_wA@mail.gmail.com/
+  type: mailing-list
+  title: "BIP-341: Committing to all scriptPubKeys in the signature message"
+  date: 2020-05-01
+  retrieved: 2026-12-07
+  quote: |-
+    I personally think it would be better to keep the
+    hashes of the ScriptPubKeys separate from the hashes of the input values.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: objection-rusty-russell-b82e71ba
+bip: 341
+kind: objection
+status: addressed
+area: activation
+statement: Address the objection that Taproot's Speedy Trial deployment avoids
+  deciding what happens if miners fail to activate, making a future crisis less
+  predictable; Rusty Russell preferred LOT=false with continued work on a
+  LOT=true branch.
+subject:
+  name: Rusty Russell
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/874kgkkpji.fsf@rustcorp.com.au/
+  type: mailing-list
+  title: March 23rd 2021 Taproot Activation Meeting Notes
+  date: 2021-04-06
+  retrieved: 2026-12-07
+  quote: Speedy Trial takes the approach that "let's pretend we didn't *actually*
+    ask them".
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

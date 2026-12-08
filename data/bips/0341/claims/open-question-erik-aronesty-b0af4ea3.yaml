@@ -1,0 +1,25 @@
+id: open-question-erik-aronesty-b0af4ea3
+bip: 341
+kind: open-question
+status: addressed
+area: activation
+statement: Decide whether nodes should advertise their lockinontimeout (LOT)
+  setting to peers querying their capabilities, so support for a UASF is
+  visible.
+subject:
+  name: Erik Aronesty
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAJowKgKicnS=aLD4yk9t9GHChcoED3VBXuqFW0JuvCoZtNbTeg@mail.gmail.com/
+  type: mailing-list
+  title: Yesterday's Taproot activation meeting on lockinontimeout (LOT)
+  date: 2021-02-21
+  retrieved: 2026-12-07
+  quote: I think the most important thing is that the configuration setting is
+    advertised if somebody were to query the node for its capabilities.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,23 @@
+id: task-randy808-6615f43d
+bip: 341
+kind: task
+status: addressed
+area: writing
+statement: Fix the taproot_sign_key example code so it handles outputs with no
+  script tree by explicitly using an empty tweak hash when script_tree is None.
+subject:
+  name: Randy808
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1348#issuecomment-1210855388
+  type: github
+  title: Update bip-0341.mediawiki
+  date: 2022-08-10
+  retrieved: 2026-12-07
+  quote: Could an explicit case be added to return empty bytes
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

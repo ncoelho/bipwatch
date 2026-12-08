@@ -1,0 +1,25 @@
+id: objection-pieter-wuille-0b008ae2
+bip: 341
+kind: objection
+status: addressed
+area: testing
+statement: Make the proposed BIP 341 SigMsg test vectors use keys and
+  scriptPubKeys tweaked according to the BIP's taproot output construction
+  procedure.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1191#discussion_r732831050
+  type: github
+  title: Add test vectors for BIP 341 SigMsg
+  date: 2021-10-20
+  retrieved: 2026-12-07
+  quote: I would strongly prefer to only include test vectors that actually follow
+    the procedure listed in the BIP for constructing taproot scriptPubKeys.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

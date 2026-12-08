@@ -1,0 +1,27 @@
+id: task-russell-o-connor-40cf55f8
+bip: 341
+kind: task
+status: addressed
+area: activation
+statement: Decide whether the Speedy Trial deployment should use height-based
+  start and timeout parameters so that a fixed number of signaling retarget
+  periods is guaranteed before the minimum activation height.
+subject:
+  name: Russell O'Connor
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAMZUoKmxkHE_d2jTy-a2F9Xr7HxNNb3oyAZ4Wr=4kf8qTP5bdw@mail.gmail.com/
+  type: mailing-list
+  title: Taproot activation proposal "Speedy Trial"
+  date: 2021-03-06
+  retrieved: 2026-12-07
+  quote: |-
+    Being able to make a guarantee about how many retargeting periods we get is
+    perhaps something worth pursuing given that the signaling period is so
+    short for this trial.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

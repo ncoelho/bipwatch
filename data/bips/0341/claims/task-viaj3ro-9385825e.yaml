@@ -1,0 +1,24 @@
+id: task-viaj3ro-9385825e
+bip: 341
+kind: task
+status: addressed
+area: activation
+statement: Get the PR documenting the Speedy Trial activation parameters merged
+  into BIP 341 by a BIP editor (Luke Dashjr).
+subject:
+  name: viaj3ro
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1104#issuecomment-824105864
+  type: github
+  title: "BIP341: speedy trial activation parameters"
+  date: 2021-04-21
+  retrieved: 2026-12-07
+  quote: does this PR still need to be merged by @luke-jr and if yes, what is the
+    holdup, Luke?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

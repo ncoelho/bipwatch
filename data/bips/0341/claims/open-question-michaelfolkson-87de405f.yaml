@@ -1,0 +1,27 @@
+id: open-question-michaelfolkson-87de405f
+bip: 341
+kind: open-question
+status: addressed
+area: activation
+statement: Decide whether BIP 341's deployment section should also document the
+  activation parameters of the alternative BIP 8-based 'Bitcoin Core
+  0.21.0-based Taproot Client' release.
+subject:
+  name: michaelfolkson
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1104#issuecomment-824150478
+  type: github
+  title: "BIP341: speedy trial activation parameters"
+  date: 2021-04-21
+  retrieved: 2026-12-07
+  quote: If the BIP 341 authors (@sipa, @jonasnick, @ajtowns) would weigh in on
+    whether they would ACK or NACK (or have no opinion) including the parameters
+    of the alternative release "Bitcoin Core 0.21.0-based Taproot Client" that
+    would be helpful.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

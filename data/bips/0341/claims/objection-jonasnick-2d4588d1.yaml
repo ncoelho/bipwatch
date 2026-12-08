@@ -1,0 +1,25 @@
+id: objection-jonasnick-2d4588d1
+bip: 341
+kind: objection
+status: addressed
+area: activation
+statement: Justify why the Speedy Trial deployment changes the BIP9 state
+  transitions instead of simply moving the timeout two weeks earlier.
+subject:
+  name: jonasnick
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1104#pullrequestreview-635029541
+  type: github
+  title: "BIP341: speedy trial activation parameters"
+  date: 2021-04-13
+  retrieved: 2026-12-07
+  quote: However, one could alternatively imagine just moving the timeout two
+    weeks back if this is a concern. Am I missing the true reasons for changing
+    the state transitions?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

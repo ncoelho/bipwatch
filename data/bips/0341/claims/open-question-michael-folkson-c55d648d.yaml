@@ -1,0 +1,25 @@
+id: open-question-michael-folkson-c55d648d
+bip: 341
+kind: open-question
+status: addressed
+area: activation
+statement: Decide whether the Bitcoin Core Taproot activation code should
+  default to lockinontimeout true or false, or release no activation code at
+  all.
+subject:
+  name: Michael Folkson
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAFvNmHSXq8CLV6Su9P-sGwRc0uuwg+4cpjzh9+_gOC3q=qiSZw@mail.gmail.com/
+  type: mailing-list
+  title: Taproot activation facts on lockinontimeout (LOT)
+  date: 2021-02-27
+  retrieved: 2026-12-07
+  quote: If Core sets a default (barring an incredible transformation in views)
+    the only default that is possible at this stage is lot=false.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

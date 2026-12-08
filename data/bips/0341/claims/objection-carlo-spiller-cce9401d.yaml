@@ -1,0 +1,25 @@
+id: objection-carlo-spiller-cce9401d
+bip: 341
+kind: objection
+status: addressed
+area: activation
+statement: Settle Taproot's activation mechanism so a small minority of
+  hashpower cannot stall activation under a plain LOT=false deployment; Carlo
+  Spiller proposed an escalating threshold scheme for this.
+subject:
+  name: Carlo Spiller
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/5a779c13-8ebf-5052-5bf7-846f970c21ef@spiller.com/
+  type: mailing-list
+  title: Yet another Taproot activation logic
+  date: 2021-03-07
+  retrieved: 2026-12-07
+  quote: Having witnessed the miner's unwillingness to activate SegWit truly makes
+    me concerened for a simple LOT=false.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

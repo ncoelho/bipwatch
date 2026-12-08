@@ -1,0 +1,25 @@
+id: objection-matt-corallo-5afe1844
+bip: 341
+kind: objection
+status: addressed
+area: activation
+statement: Avoid an activation where some nodes run LOT=true and others
+  LOT=false, since that could split the chain in two and Bitcoin Core cannot
+  practically support multiple consensus rule sets for one chain.
+subject:
+  name: Matt Corallo
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/f45fbb8e-fb6d-7401-fe30-b27085f8111e@mattcorallo.com/
+  type: mailing-list
+  title: Yesterday's Taproot activation meeting on lockinontimeout (LOT)
+  date: 2021-02-19
+  retrieved: 2026-12-07
+  quote: One group running LOT=true and one running LOT=false results in two
+    Bitcoins, and the software would need to be able to handle that
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

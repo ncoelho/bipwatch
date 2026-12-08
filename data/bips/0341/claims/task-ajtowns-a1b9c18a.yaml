@@ -1,0 +1,27 @@
+id: task-ajtowns-a1b9c18a
+bip: 341
+kind: task
+status: addressed
+area: activation
+statement: Document the speedy trial activation details (modified BIP9 state
+  machine, threshold, min_activation_height) directly in BIP 341's Deployment
+  section.
+subject:
+  name: ajtowns
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1101#pullrequestreview-634682607
+  type: github
+  title: "bip9: add speedy trial"
+  date: 2021-04-13
+  retrieved: 2026-12-07
+  quote: I have an update to bip341 that documents the activation details drafted
+    at
+    https://github.com/ajtowns/bips/blob/202103-bip341-speedy-trial-mtp/bip-0341.mediawiki#Deployment
+    that I was aiming to PR today
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

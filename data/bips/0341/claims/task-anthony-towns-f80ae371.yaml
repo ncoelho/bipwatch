@@ -1,0 +1,27 @@
+id: task-anthony-towns-f80ae371
+bip: 341
+kind: task
+status: addressed
+area: activation
+statement: Choose and deploy an activation mechanism for the taproot soft fork,
+  such as BIP 8 with mandatory activation disabled in Bitcoin Core, with
+  contingency plans like a decreasing threshold or BIP 91 coordination.
+subject:
+  name: Anthony Towns
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20200714093730.myvls2jfpwyi3ap3@erisian.com.au/
+  type: mailing-list
+  title: Thoughts on soft-fork activation
+  date: 2020-07-14
+  retrieved: 2026-12-07
+  quote: |-
+    use BIP 8 with mandatory activation disabled in bitcoin core -- if
+       you want to participate in enforcing mandatory activation, you'll
+       need to recompile
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

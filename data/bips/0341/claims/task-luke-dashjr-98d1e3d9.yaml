@@ -1,0 +1,27 @@
+id: task-luke-dashjr-98d1e3d9
+bip: 341
+kind: task
+status: addressed
+area: activation
+statement: Move the main BIP8 activation startheight (and possibly
+  timeoutheight) later so it does not overlap with the Speedy Trial deployment
+  window.
+subject:
+  name: Luke Dashjr
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/202103151720.04687.luke@dashjr.org/
+  type: mailing-list
+  title: Taproot activation meeting on IRC - Tuesday 16th March 19:00 UTC
+  date: 2021-03-15
+  retrieved: 2026-12-07
+  quote: >-
+    Moving startheight (and timeoutheight?) later
+      is probably a good idea at this point, both because too little progress has
+      been made on it, and to avoid the conflict with the current ST draft.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

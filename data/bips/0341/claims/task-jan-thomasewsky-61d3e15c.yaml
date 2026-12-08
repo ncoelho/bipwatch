@@ -1,0 +1,28 @@
+id: task-jan-thomasewsky-61d3e15c
+bip: 341
+kind: task
+status: open
+area: engineering
+part_of: worst-case taproot witness weight estimation
+statement: Change Bitcoin Core's TRDescriptor max-satisfaction weight
+  calculation to take the worst case across all tapleaves, and make the wallet
+  prefer stored descriptors over inferred ones so the script tree is not lost.
+subject:
+  name: Jan Thomasewsky
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/46489794-cce9-436f-854c-33828140e218n@googlegroups.com/
+  type: mailing-list
+  title: "[BIP Draft] Worst-Case Taproot Witness Weight Estimation"
+  date: 2026-04-11
+  retrieved: 2026-12-07
+  quote: |-
+    update TRDescriptor::MaxSatisfactionWeight
+      and TRDescriptor::MaxSatisfactionElems to iterate over all tapleaves and
+      return the maximum weight.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

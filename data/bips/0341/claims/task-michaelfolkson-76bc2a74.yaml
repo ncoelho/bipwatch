@@ -1,0 +1,24 @@
+id: task-michaelfolkson-76bc2a74
+bip: 341
+kind: task
+status: addressed
+area: activation
+statement: Decide and specify how Taproot activates on testnet, either with its
+  own deployment parameters or tied to mainnet activation.
+subject:
+  name: michaelfolkson
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1081#discussion_r602214074
+  type: github
+  title: "BIP 341: Specify Speedy Trial activation parameters"
+  date: 2021-03-26
+  retrieved: 2026-12-07
+  quote: For Bitcoin testnet, Taproot will be activated if and when Taproot is
+    active on mainnet.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

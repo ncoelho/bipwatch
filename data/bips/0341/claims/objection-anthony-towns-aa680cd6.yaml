@@ -1,0 +1,28 @@
+id: objection-anthony-towns-aa680cd6
+bip: 341
+kind: objection
+status: addressed
+area: activation
+statement: Avoid deploying Taproot with lockinontimeout=true right away, because
+  that code has had little review, can cause long reorg chains and node stalls,
+  and lacks the BIP148 client's safety features. Release lockinontimeout=false
+  and reconsider later.
+subject:
+  name: Anthony Towns
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20210224071832.qhsc2fhw5cf7tybs@erisian.com.au/
+  type: mailing-list
+  title: Yesterday's Taproot activation meeting on lockinontimeout (LOT)
+  date: 2021-02-24
+  retrieved: 2026-12-07
+  quote: |-
+    lockinontimeout=true has consensus implications, and depending on
+       the response by miners can cause network interruptions like long
+       chains of reorgs.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

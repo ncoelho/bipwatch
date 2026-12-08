@@ -1,0 +1,24 @@
+id: task-jonasnick-e6d75d39
+bip: 341
+kind: task
+status: addressed
+area: testing
+statement: Add a version field to the BIP 341 wallet test vectors JSON so users
+  can tell whether they are using the latest set.
+subject:
+  name: jonasnick
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1225#pullrequestreview-799478503
+  type: github
+  title: BIP341 test vectors
+  date: 2021-11-06
+  retrieved: 2026-12-07
+  quote: how about adding a `version` field to the json object that allows users
+    to see at a glance if they're using the latest one?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

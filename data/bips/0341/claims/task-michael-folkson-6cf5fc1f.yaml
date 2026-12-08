@@ -1,0 +1,26 @@
+id: task-michael-folkson-6cf5fc1f
+bip: 341
+kind: task
+status: addressed
+area: activation
+statement: "Review Bitcoin Core PR #21377, which implements the Taproot
+  activation parameters, so it can be merged."
+subject:
+  name: Michael Folkson
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAFvNmHRW_pDarfatpUtebd9K0=LohBtRqpYSnNVc58rC5_c10w@mail.gmail.com/
+  type: mailing-list
+  title: Taproot activation meeting on IRC - Tuesday 13th April 19:00 UTC
+  date: 2021-04-10
+  retrieved: 2026-12-07
+  quote: |-
+    I will be looking at Core PR #21377 over the next
+    couple of days and I would encourage other reviewers to review that PR
+    too.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
