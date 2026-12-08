@@ -1,0 +1,26 @@
+id: task-ram-f6f26c24
+bip: 324
+kind: task
+status: open
+area: writing
+part_of: transport feature negotiation
+statement: Clarify in the draft that the Transport Phase counts toward the
+  existing handshake deadline.
+subject:
+  name: Ram
+  type: person
+applies_to_version: 1.0.2
+source:
+  url: https://gnusha.org/pi/bitcoindev/9d52ec76-9570-4d18-ab80-1fc17ccb67adn@googlegroups.com/
+  type: mailing-list
+  title: "[BIP Proposal] Transport Feature Negotiation"
+  date: 2026-12-08
+  retrieved: 2026-12-08
+  quote: |-
+    For timing, I'd just clarify that the Transport
+      Phase counts toward the existing handshake deadline.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-08
+  reviewed_by: null
