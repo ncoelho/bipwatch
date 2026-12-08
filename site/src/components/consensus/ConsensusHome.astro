@@ -18,7 +18,6 @@ const untracked = forks.filter((f) => !f.tracked && open(f.result.status)).lengt
 const byNumber = new Map(forks.map((f) => [f.result.bip, f.bundle]));
 const lead = tracked[0];
 const next = tracked.slice(1, 5);
-const built = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 // This week: claims whose source date falls in the week export's range.
@@ -55,14 +54,13 @@ const lastActive = forks.filter((f) => f.result.status === 'Deployed').map((f) =
 const monthYear = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const STEP = ['Spec complete', 'Runs in a full node', 'Objections answered', 'Every group has spoken', 'Activation method', 'Signaling, lock-in', 'Active on mainnet'];
 ---
-<section class="panel ch" aria-labelledby="h-road">
-  <div class="chh">
-    <div class="chl">
-      <div class="eyebrow">Soft forks · road to activation</div>
-      <h2 id="h-road">{headline}</h2>
-    </div>
-    <div class="chr"><span class="pill good">Live data · {built}</span><a href="/consensus/">All {tracked.length + untracked} open soft forks →</a></div>
-  </div>
+<section class="cwrap" aria-labelledby="h-road">
+<div class="shead">
+  <div class="eyebrow">Soft forks · road to activation</div>
+  <h2 id="h-road">{headline}</h2>
+  <p class="lead">Every open soft fork against the same seven gates, from a finished spec to rules enforced on mainnet.</p>
+</div>
+<div class="panel ch">
 
   {lead && (
     <div class="cols">
@@ -107,14 +105,18 @@ const STEP = ['Spec complete', 'Runs in a full node', 'Objections answered', 'Ev
     ) : <span></span>}
     <span>Ordered by gates passed, never by how many people agree.</span>
   </div>
+</div>
+<a class="more" href="/consensus/">All {tracked.length + untracked} open soft forks →</a>
 </section>
 
 <style>
-  .ch { margin-top: 48px; padding: 24px; gap: 20px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 18px; display: flex; flex-direction: column; }
-  .chh { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 24px; flex-wrap: wrap; }
-  .chl { max-width: 720px; }
-  h2 { margin: 6px 0 0; font-size: 30px; letter-spacing: -0.02em; line-height: 1.15; font-weight: 650; }
-  .chr { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 13.5px; }
+  /* The same head as the homepage's other sections. */
+  .shead { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--line); }
+  .shead h2 { margin: 6px 0 0; font-size: 34px; letter-spacing: -0.02em; line-height: 1.12; font-weight: 650; }
+  .shead .lead { margin: 10px 0 0; max-width: 720px; color: var(--muted); }
+  .cwrap { display: flex; flex-direction: column; }
+  .cwrap > .more { margin-top: 16px; font-size: 14px; padding: 0; }
+  .ch { margin-top: 24px; padding: 24px; gap: 20px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 18px; display: flex; flex-direction: column; }
   .cols { display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch; }
   .leadcard { flex: 3 1 520px; min-width: 0; background: var(--card); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 16px; text-decoration: none; color: var(--fg); }
   .leadcard:hover { background: var(--hover); }
@@ -166,7 +168,6 @@ const STEP = ['Spec complete', 'Runs in a full node', 'Objections answered', 'Ev
   .fg { color: var(--fg); }
   @media (max-width: 640px) {
     .ch { padding: 16px; }
-    h2 { font-size: 24px; }
     .track { grid-template-columns: 1fr; gap: 6px; }
     .track li { flex-direction: row; align-items: center; gap: 10px; }
     .bar { width: 28px; flex: none; }
