@@ -314,3 +314,17 @@ export function chainModel<B extends { height: number; pool: string; coinbase_lo
     states: blocks.map((b) => (rule ? (ok(b) ? 'ok' : 'bad') : 'grey') as 'ok' | 'bad' | 'grey'),
   };
 }
+
+/** One sentence on where a soft fork stands, for the road's detail panel. */
+export function leadFor(r: GateResult, people: Person[], tracked: boolean, version?: string): string {
+  if (!tracked)
+    return 'BipWatch does not track this proposal yet, so only its official status is known. Tracking it extracts positions, objections and implementations from the whole archive.';
+  if (r.widgetState === 'reached') return 'Active on mainnet. It passed every gate; how activation went shows on its page.';
+  const spoke = people.length;
+  const current = people.filter((p) => !p.stale).length;
+  const who = spoke ? `${spoke} ${spoke === 1 ? 'person has' : 'people have'} a position on the proposal${version ? `, ${current} on v${version}` : ''}.` : 'Nobody has a recorded position on the proposal yet.';
+  const blocked = r.blocking.length ? ` Held back by ${blockingLine(r)}.` : '';
+  if (r.widgetState === 'consensus-mode') return `The spec is complete.${blocked} ${who}`.trim();
+  const objections = r.openObjections ? ` ${r.openObjections} ${r.openObjections === 1 ? 'objection is' : 'objections are'} open.` : '';
+  return `A Draft: the spec has to settle first.${objections} ${who}`.trim();
+}
