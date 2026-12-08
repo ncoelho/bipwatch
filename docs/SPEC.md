@@ -38,7 +38,7 @@ These came out of the design work and should constrain every implementation deci
 
 1. **Nothing public without a source.** Every claim links to where it came from and carries a short verbatim quote as proof. The statement is BipWatch's reading; the quote is the evidence.
 2. **Code first, LLMs only for language.** Anything a program can determine on its own (status, dates, authors, signaling counts, mentions of a BIP number) is done in code. LLMs only read prose: stances, objections, summaries.
-3. **People approve, machines propose.** Automated output reaches the public record only after a person merges it, except facts that code can verify alone.
+3. **People approve, machines propose.** Automated output is marked as proposed until a person reviews it (`reviewed_by: null` shows as pending review), except facts that code can verify alone. Since 2026-12-08 the bot pull requests (claims, needs, topics, rechecks, the lead story and header sync) merge themselves once validation passes, because there is too much output to review before it lands; review happens afterwards, and a review tool is future work.
 4. **Consensus is not a vote.** Never show support percentages. Show who has spoken, what they said, how verifiable it is, and who has not spoken.
 5. **Low maintenance.** Static site, scheduled jobs, one database. No servers to babysit beyond what is strictly needed.
 6. **Open by default.** Data is CC0, the API is the same data the site uses, and anyone can fork the record.
@@ -163,7 +163,7 @@ flowchart TD
 
   subgraph Review
     AUTO[Auto-accept<br/>facts code can verify]
-    PR[Review queue<br/>bot PRs, a person merges]
+    PR[Bot PRs<br/>merge once valid, pending review]
     IN[Contribution intake<br/>signed statements]
   end
 
@@ -410,7 +410,7 @@ Re-running any collector with the same cursor must not create duplicates (`conte
 - Validator: claim schema, `source.quote` verbatim in `body_text` (whitespace normalized only), BIP is one the document mentions, no claim with the same kind, subject and quote. One retry shows the model its errors; failures are dropped and logged.
 - Bookkeeping in `002_extract.sql`: `extract_runs` (task, version, model, tokens, cursor, how it stopped) and `extract_log` (per document: outcome, attempts, claim ids, rejected proposals with errors), which is the start of the eval set. The token budget is a hard stop between documents. Only transient API errors (connection, rate limit, 5xx) skip a document; anything else stops the run.
 - Stance v1 ran once over BIP 352 (1,578 documents, 45 stances, ~$12) and was set aside: it recorded ACKs of amendment PRs as ACKs of the BIP, split people across names, and dropped a second bare "ACK" as a duplicate. v2 adds `scope`, `people.yaml`, a duplicate key that includes the source URL, and changelog-based versions; a dry run of v2 on the 45 documents v1 drew stances from scoped 32 of 46 as change or implementation.
-- **PR bot (built 2026-11-13)**, `.github/workflows/extract.yml`: daily at 05:23 UTC (and on demand, optionally for one BIP), a `plan` job lists the tracked BIPs (`npm run tracked-bips`) and a matrix job per BIP runs `extract --task stance --bip <n>` from that BIP's cursor, validates, and opens a pull request with `--summary` as its description (every claim with its source link, positions on the proposal first), labelled `claims`, from branch `bot/stance/bip-<n>/run-<run id>`. It uses `BOT_TOKEN` so `validate` runs on the PR; there is no auto-merge. Off until the repository variable `EXTRACT_ENABLED` is `true`; needs the `ANTHROPIC_API_KEY` secret; spend per BIP per run is capped by `EXTRACT_BUDGET_TOKENS` (default 300,000 input + output tokens, about $1.30 at Opus 5.5 prices) and `EXTRACT_LIMIT_DOCS` (default 200). Two BIPs run at a time. Known gap: the run moves the BIP's cursor before the PR is opened, so if validation or the PR step fails those claims are only in `extract_log` until the cursor is reset.
+- **PR bot (built 2026-11-13)**, `.github/workflows/extract.yml`: daily at 05:23 UTC (and on demand, optionally for one BIP), a `plan` job lists the tracked BIPs (`npm run tracked-bips`) and a matrix job per BIP runs `extract --task stance --bip <n>` from that BIP's cursor, validates, and opens a pull request with `--summary` as its description (every claim with its source link, positions on the proposal first), labelled `claims`, from branch `bot/stance/bip-<n>/run-<run id>`. It uses `BOT_TOKEN` so `validate` runs on the PR, and the PR merges itself once that check passes (since 2026-12-08, like every bot PR). Off until the repository variable `EXTRACT_ENABLED` is `true`; needs the `ANTHROPIC_API_KEY` secret; spend per BIP per run is capped by `EXTRACT_BUDGET_TOKENS` (default 300,000 input + output tokens, about $1.30 at Opus 5.5 prices) and `EXTRACT_LIMIT_DOCS` (default 200). Two BIPs run at a time. Known gap: the run moves the BIP's cursor before the PR is opened, so if validation or the PR step fails those claims are only in `extract_log` until the cursor is reset.
 - Not done: Batches for backfills, the other tasks, reviewer-edit tracking, embeddings.
 
 ### 6.3 Chain and network series
