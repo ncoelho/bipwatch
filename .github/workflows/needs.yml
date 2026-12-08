@@ -1,13 +1,16 @@
 name: needs
 
-# Weekly: reassess "What it needs" for every tracked BIP whose claims changed
-# since its last assessment, and open one pull request with the new
-# needs.yaml files. One model call per BIP (about 6k billed tokens each).
+# Daily: reassess "What it needs" for every tracked BIP whose claims changed
+# since its last assessment (or that has none yet), and open one pull request
+# with the new needs.yaml files. One model call per changed BIP (about 6k
+# billed tokens each); a day with no new claims merged costs nothing. The
+# pull request stays on one branch, so an unmerged one is replaced by the
+# next day's run instead of piling up.
 # Off while EXTRACT_ENABLED is not "true", like the extraction bot.
 
 on:
   schedule:
-    - cron: '41 6 * * 1'
+    - cron: '41 6 * * *'
   workflow_dispatch:
     inputs:
       all:
@@ -46,7 +49,7 @@ jobs:
         uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ secrets.BOT_TOKEN }}
-          branch: bot/needs/run-${{ github.run_id }}
+          branch: bot/needs
           add-paths: data/bips/*/needs.yaml
           commit-message: 'Reassess what tracked BIPs need, pending review'
           title: 'Reassess what tracked BIPs need, pending review'
