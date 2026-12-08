@@ -1,0 +1,25 @@
+id: stance-jeremy-f147a733
+bip: 341
+kind: stance
+stance: nack
+scope: change
+statement: Jeremy argues against the proposed amendment to make the BIP 341
+  signature message commit to all input scriptPubKeys. He says SIGHASH_ALL
+  already commits to them through the signed outpoints, and wallets can be given
+  the input transactions to check them.
+subject:
+  name: Jeremy
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAD5xwhgo0YfpOcKoBYSFYrx8bOT2RNDzM0+JiLqhZaLi_0C5RA@mail.gmail.com/
+  type: mailing-list
+  title: "BIP-341: Committing to all scriptPubKeys in the signature message"
+  date: 2020-05-01
+  retrieved: 2026-12-07
+  quote: Thus the 341 hash doesn't need to sign any additional data.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

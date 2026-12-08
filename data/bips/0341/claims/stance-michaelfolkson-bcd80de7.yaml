@@ -1,0 +1,28 @@
+id: stance-michaelfolkson-bcd80de7
+bip: 341
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1235
+  title: Mention activation heights in BIP 341 🥕
+statement: Michael Folkson approved the change adding Taproot's activation
+  height to BIP 341. He has reservations about repeating this for future soft
+  forks, because it makes BIP authors the authority on their own fork's
+  activation height.
+subject:
+  name: michaelfolkson
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1235#issuecomment-968252400
+  type: github
+  title: Mention activation heights in BIP 341 🥕
+  date: 2021-11-14
+  retrieved: 2026-12-07
+  quote: ACK (with reservations on repeating this process for any future soft forks)
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

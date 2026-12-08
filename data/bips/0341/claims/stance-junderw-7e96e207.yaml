@@ -1,0 +1,36 @@
+id: stance-junderw-7e96e207
+bip: 341
+kind: stance
+stance: conditional
+condition: The test vectors should either state that nonce generation follows
+  libsecp256k1 (described in BIP340 terms) or include a 32-byte aux_data value.
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1191
+  title: Add test vectors for BIP 341 SigMsg
+statement: junderw approved the pull request adding SigMsg test vectors to BIP
+  341, provided it documents how the signing nonce is derived or includes an
+  aux_data value. He argues that implementers who follow the reference
+  implementation, which requires aux_data, would otherwise be confused.
+subject:
+  name: junderw
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1191#discussion_r739644526
+  type: github
+  title: Add test vectors for BIP 341 SigMsg
+  date: 2021-10-30
+  retrieved: 2026-12-07
+  quote: >-
+    A simple one-liner explaining the nonce generation using terminology from
+    BIP340 to describe this behavior, OR including a 32 byte aux_data in the
+    vector (which is probably simpler) should be done in my opinion.
+
+
+    Other than that, LGTM, thanks a ton!
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

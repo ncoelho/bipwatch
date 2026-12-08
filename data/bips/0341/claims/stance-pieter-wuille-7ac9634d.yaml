@@ -1,0 +1,26 @@
+id: stance-pieter-wuille-7ac9634d
+bip: 341
+kind: stance
+stance: concept-ack
+scope: change
+statement: Pieter Wuille encourages writing additional test vectors aimed at
+  debugging, such as for the signature hash and for P2TR scriptPubKeys derived
+  from internal keys and script trees. He offers to help integrate them into
+  Bitcoin Core and the BIP(s).
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/NgpYOVuE_3u6zfAZI6cxpc7iB5L_cGtTUrdCJfSdRgChJxOXsY3w0veIk0ZayeEvSeu3SE4AX_E27C6-Yu3MjCFJzMO6AR9g_1CLMJYVG1o=@wuille.net/
+  type: mailing-list
+  title: Test cases for Taproot signature message
+  date: 2021-09-16
+  retrieved: 2026-12-07
+  quote: If you're interested in writing test vectors that are more aimed at
+    helping debugging issues, by all means, do.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

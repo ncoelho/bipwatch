@@ -1,0 +1,29 @@
+id: stance-fresheneesz-098f3d22
+bip: 341
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1104
+  title: "BIP341: speedy trial activation parameters"
+statement: fresheneesz approved the change adding Speedy Trial activation
+  parameters (pure BIP9, time-based) to BIP 341. They prefer height-based
+  landmarks, but say improvements to the deployment process should not block
+  taproot.
+subject:
+  name: fresheneesz
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1104#issuecomment-819395374
+  type: github
+  title: "BIP341: speedy trial activation parameters"
+  date: 2021-04-14
+  retrieved: 2026-12-07
+  quote: However, because we have not finalized consensus for height-based
+    landmarks, pure BIP9 ST is what I think we should go with.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

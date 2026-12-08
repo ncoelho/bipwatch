@@ -1,0 +1,25 @@
+id: stance-ariel-lorenzo-luaces-88bd9459
+bip: 341
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Ariel Lorenzo-Luaces calls Taproot amazing. He adds that if the
+  activation method is contentious, he would rather not activate it at all than
+  risk a network split.
+subject:
+  name: Ariel Lorenzo-Luaces
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/8231ddff-aaa4-4ee0-b25f-40ba9a540aab@gmail.com/
+  type: mailing-list
+  title: Yesterday's Taproot activation meeting on lockinontimeout (LOT)
+  date: 2021-02-18
+  retrieved: 2026-12-07
+  quote: Taproot is amazing but no new feature is worth a network split down the
+    middle.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

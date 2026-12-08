@@ -1,0 +1,27 @@
+id: stance-michael-folkson-3c835226
+bip: 341
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Michael Folkson supports activating Taproot. He argues that its
+  long-term benefits to the ecosystem significantly outweigh the small risk of a
+  chain split from activation.
+subject:
+  name: Michael Folkson
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAFvNmHSXq8CLV6Su9P-sGwRc0uuwg+4cpjzh9+_gOC3q=qiSZw@mail.gmail.com/
+  type: mailing-list
+  title: Taproot activation facts on lockinontimeout (LOT)
+  date: 2021-02-27
+  retrieved: 2026-12-07
+  quote: |-
+    I would argue the long term
+    benefits for the ecosystem of Taproot *significantly* outweigh that
+    non-zero downside risk.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

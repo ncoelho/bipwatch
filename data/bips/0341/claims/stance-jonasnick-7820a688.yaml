@@ -1,0 +1,27 @@
+id: stance-jonasnick-7820a688
+bip: 341
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1348
+  title: Update bip-0341.mediawiki
+statement: Jonas Nick objected to a proposed edit to the BIP 341 text, saying
+  the commit is wrong because h is meant to be a hash, not a tweaked public key.
+subject:
+  name: jonasnick
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1348#issuecomment-1210555297
+  type: github
+  title: Update bip-0341.mediawiki
+  date: 2022-08-10
+  retrieved: 2026-12-07
+  quote: the commit doesn't make sense. `h` is supposed to be a hash, not a
+    tweaked public key.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

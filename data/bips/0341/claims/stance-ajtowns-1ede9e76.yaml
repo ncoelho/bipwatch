@@ -1,0 +1,26 @@
+id: stance-ajtowns-1ede9e76
+bip: 341
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/920
+  title: "bip-341: Commit to all scriptPubKeys in SigMsg"
+statement: ajtowns approved the pull request amending BIP 341 so that the
+  signature message commits to the scriptPubKeys of all spent outputs.
+subject:
+  name: ajtowns
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/920#issuecomment-633364263
+  type: github
+  title: "bip-341: Commit to all scriptPubKeys in SigMsg"
+  date: 2020-05-25
+  retrieved: 2026-12-07
+  quote: ACK
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

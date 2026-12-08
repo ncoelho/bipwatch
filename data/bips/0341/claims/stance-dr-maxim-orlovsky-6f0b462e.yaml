@@ -1,0 +1,27 @@
+id: stance-dr-maxim-orlovsky-6f0b462e
+bip: 341
+kind: stance
+stance: concept-ack
+scope: change
+statement: Maxim Orlovsky proposes amending BIP-341 to define signature
+  validation for scripts with leaf versions other than 0xC0. He argues the
+  standard should cover this with an "always succeed" rule for future leaf
+  versions, since otherwise introducing them would require a hard fork.
+subject:
+  name: Dr. Maxim Orlovsky
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/commit/592cb6fa0c8e1484488cfc4e43fe1e4825c17132
+  type: github
+  title: "BIP-341: allow future softforks for leaf version signature verification"
+  date: 2021-11-07
+  retrieved: 2026-12-07
+  quote: I think we need to cover signature validation of non-`0xC0` leaf version
+    scripts in this standard and (2) the only way of doing that is "always
+    succeed" rule for the future leaf version values
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

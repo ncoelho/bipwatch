@@ -1,0 +1,24 @@
+id: stance-matt-corallo-14aa62f9
+bip: 341
+kind: stance
+stance: approach-ack
+scope: proposal
+statement: Matt Corallo praised Taproot's design, calling it a model of how a
+  soft fork should be designed. He separated that from the activation mechanism,
+  which he said needs its own scrutiny.
+subject:
+  name: Matt Corallo
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/a1ae49f7-049f-cda5-19af-e02a8952e5a4@mattcorallo.com/
+  type: mailing-list
+  title: Yesterday's Taproot activation meeting on lockinontimeout (LOT)
+  date: 2021-02-18
+  retrieved: 2026-12-07
+  quote: While taproot is a model of how a soft-fork should be designed
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

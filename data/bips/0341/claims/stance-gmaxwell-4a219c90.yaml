@@ -1,0 +1,26 @@
+id: stance-gmaxwell-4a219c90
+bip: 341
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/920
+  title: "bip-341: Commit to all scriptPubKeys in SigMsg"
+statement: Gregory Maxwell approved the change to BIP 341 that makes the
+  signature message commit to the scriptPubKeys of all spent outputs.
+subject:
+  name: gmaxwell
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/920#issuecomment-633802725
+  type: github
+  title: "bip-341: Commit to all scriptPubKeys in SigMsg"
+  date: 2020-05-26
+  retrieved: 2026-12-07
+  quote: ACK
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,28 @@
+id: stance-harding-2b9653fc
+bip: 341
+kind: stance
+stance: concept-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1101
+  title: "bip9: add speedy trial"
+statement: harding prefers documenting the Speedy Trial activation details as a
+  delta in BIP 341 rather than making significant changes to the final BIP 9,
+  calling that approach more in line with the normal BIP process.
+subject:
+  name: harding
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1101#issuecomment-818880713
+  type: github
+  title: "bip9: add speedy trial"
+  date: 2021-04-13
+  retrieved: 2026-12-07
+  quote: I think @ajtowns's approach of including the delta to BIP341 is much more
+    congruent with the normal BIP process.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

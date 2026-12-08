@@ -1,0 +1,26 @@
+id: stance-pieter-wuille-54aaf640
+bip: 341
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1133
+  title: Replaces Bech32 by Bech32m in BIP341
+statement: Pieter Wuille approved the pull request that updates BIP341 to
+  reference Bech32m instead of Bech32 for addresses.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1133#issuecomment-873232255
+  type: github
+  title: Replaces Bech32 by Bech32m in BIP341
+  date: 2021-07-02
+  retrieved: 2026-12-07
+  quote: ACK 5919ade31c1f55b97c438024b6250aed614514bc
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

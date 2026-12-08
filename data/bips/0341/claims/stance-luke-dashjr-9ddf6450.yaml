@@ -1,0 +1,29 @@
+id: stance-luke-dashjr-9ddf6450
+bip: 341
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1104
+  title: "BIP341: speedy trial activation parameters"
+statement: Luke Dashjr objected to the pull request adding Speedy Trial
+  activation parameters to BIP 341, which listed his Knots software as a release
+  implementation. He said, as he had many times before, that supporting this
+  activation in Knots is impractical.
+subject:
+  name: Luke Dashjr
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1104#issuecomment-826396621
+  type: github
+  title: "BIP341: speedy trial activation parameters"
+  date: 2021-04-25
+  retrieved: 2026-12-07
+  quote: As I have said many times previously, this is impractical for me to
+    support in Knots.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

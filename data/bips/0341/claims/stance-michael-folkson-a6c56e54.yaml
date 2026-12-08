@@ -1,0 +1,25 @@
+id: stance-michael-folkson-a6c56e54
+bip: 341
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Michael Folkson supported activating the Taproot soft fork in 2021.
+  He judged that its benefits outweighed the risks of disruption or chain splits
+  that come with any soft fork activation.
+subject:
+  name: Michael Folkson
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/LmX3Gnfkf1T0Eb_wUXxPe8c0Tf2DNipfIqufkRS6oOPhttr4iZIOWtjUL_7QkcWEHr8eFvehHooaM140ZBKLwi98F5NwyQKSyEhAPZDK1YQ=@protonmail.com/
+  type: mailing-list
+  title: On the regularity of soft forks
+  date: 2021-10-11
+  retrieved: 2026-12-07
+  quote: I was of the strong personal view that the upsides outweighed the
+    downside risks for Taproot activation in 2021
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

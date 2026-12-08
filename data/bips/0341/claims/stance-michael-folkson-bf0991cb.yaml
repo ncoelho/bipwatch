@@ -1,0 +1,27 @@
+id: stance-michael-folkson-bf0991cb
+bip: 341
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Michael Folkson strongly supports Taproot and wants it activated in
+  2021. He praises it as a well-designed upgrade with overwhelming community
+  consensus and warns that delays risk it never activating.
+subject:
+  name: Michael Folkson
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAFvNmHS8_5riG1FvzQvbWS_twxxTq82GFnT2gLGXirz23Q=pcw@mail.gmail.com/
+  type: mailing-list
+  title: Yesterday’s UASF (LOT=true) kick off meeting
+  date: 2021-03-03
+  retrieved: 2026-12-07
+  quote: |-
+    We need to give miners and users the ability to activate this year
+    (2021). If we fail to do that through whatever means (Core, UASF
+    release) etc I personally will assume Taproot will never activate.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

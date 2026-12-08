@@ -1,0 +1,28 @@
+id: stance-michael-folkson-2103e7e3
+bip: 341
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Michael Folkson supports deploying Taproot, arguing Bitcoin and
+  layers built on it greatly benefit from it and that its soft fork risk has
+  been minimized as far as possible.
+subject:
+  name: Michael Folkson
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAFvNmHSwRGEy-kE8OA4mcDJ+fJjO7J1ckThWY=wqv4yge-MA1Q@mail.gmail.com/
+  type: mailing-list
+  title: Yesterday's Taproot activation meeting on lockinontimeout (LOT)
+  date: 2021-02-18
+  retrieved: 2026-12-07
+  quote: |-
+    You know (better than I do in fact) that Bitcoin (and layers built on top
+    of it) greatly benefit from upgrades such as Taproot. To say we shouldn't
+    do Taproot or any future soft forks because there is a small but real risk
+    of chain splits I think is shortsighted.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
