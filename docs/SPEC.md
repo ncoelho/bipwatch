@@ -119,9 +119,9 @@ Six dimensions, each scored 0 to 5 (5 = no help needed, `null` = not enough evid
 
 ### Consensus signaling module (designed, not built)
 
-For BIPs in `needs-consensus`. Design decisions already made:
+For BIPs in `needs-consensus`. **Planned in `docs/CONSENSUS.md` (2026-12-08)**: four groups, how each one signals, and the order of work. The UI is specified in `docs/consensus-ui/SPEC.md` (four views: a Consensus tab, `/consensus/`, a widget on BIP pages and a homepage module). Design decisions already made:
 
-- Rows are stakeholder groups: protocol devs and reviewers, miners and pools, economic nodes (exchanges, custodians, processors), wallets and apps, L2 and protocol builders, node operators and users.
+- Rows are four stakeholder groups (owner, 2026-12-08; replaces the earlier six): devs & companies, miners, economic nodes, public sentiment. Sentiment is context only, never part of a verdict.
 - Vocabulary is Bitcoin Core's review language: Concept ACK, Approach ACK, ACK, NACK, conditional (condition stated), needs research, no public position. Objections get their own list with status open / addressed / disputed.
 - Signals are ranked by verifiability: (1) onchain or network data, (2) signed attestations (nostr, PGP, BIP-322), (3) sourced public statements, (4) unverified sentiment, shown separately and never counted.
 - Every signal is pinned to a spec version. When the spec changes materially, earlier signals are flagged as possibly stale.
@@ -423,7 +423,7 @@ A small Cloudflare Worker that accepts a statement signed with nostr, PGP or BIP
 
 ### Also pending
 
-- Templates `idea`, `draft`, `deployed`, `closed`, and the consensus signaling module.
+- Templates `idea`, `draft`, `deployed`, `closed`, and the consensus signaling module (plan: `docs/CONSENSUS.md`).
 - Deploy step in `build.yml` is built (Cloudflare Pages, wrangler) and on hold (owner, 2026-11-13: not ready to publish). It runs only when the repository variable `DEPLOY_ENABLED` is `true` and needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets; then the bipwatch.com custom domain.
 - Choose the remaining two BIPs, and seed 353, 54 and 448 the same way as 352.
 - Replace the aggregator sources in the 352 seed with primary ones.

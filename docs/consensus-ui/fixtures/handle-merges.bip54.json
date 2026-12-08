@@ -1,0 +1,33 @@
+{
+  "bip": 54,
+  "note": "Handles that are probably one person but are not merged in people.yaml yet. The UI shows these in the data-check banner and treats each group as one person. When people.yaml merges them, this list comes back empty and the banner disappears. Real observation from data/bips/0054 at commit c70f0fb, not sample.",
+  "groups": [
+    [
+      "Sjors Provoost",
+      "Sjors",
+      "sjors"
+    ],
+    [
+      "Eric Voskuil",
+      "evoskuil"
+    ],
+    [
+      "Anthony Towns",
+      "ajtowns"
+    ],
+    [
+      "Antoine Riard",
+      "ariard",
+      "Ariard6"
+    ],
+    [
+      "Jeremy Rubin",
+      "JeremyRubin",
+      "jeremy"
+    ],
+    [
+      "Chris Stewart",
+      "Chris_Stewart_5"
+    ]
+  ]
+}
