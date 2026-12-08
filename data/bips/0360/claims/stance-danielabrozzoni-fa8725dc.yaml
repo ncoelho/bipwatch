@@ -1,0 +1,28 @@
+id: stance-danielabrozzoni-fa8725dc
+bip: 360
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2395
+  title: "bip360: Improvement proposal - P2MR with Post-Quantum Signatures"
+statement: Daniela Brozzoni opposes this pull request proposing to extend BIP
+  360 (P2MR) with post-quantum signatures, calling it unclearly specified,
+  apparently LLM-generated, and never discussed on the mailing list or forums.
+subject:
+  name: danielabrozzoni
+  type: person
+applies_to_version: 0.12.1
+source:
+  url: https://github.com/bitcoin/bips/pull/2395#issuecomment-7500786878
+  type: github
+  title: "bip360: Improvement proposal - P2MR with Post-Quantum Signatures"
+  date: 2026-12-08
+  retrieved: 2026-12-08
+  quote: It's not clearly specified, it doesn't add anything to the discussion, it
+    was never discussed and vetted neither on the mailing list nor in any forum.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-08
+  reviewed_by: null

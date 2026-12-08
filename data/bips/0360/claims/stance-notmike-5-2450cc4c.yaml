@@ -1,0 +1,28 @@
+id: stance-notmike-5-2450cc4c
+bip: 360
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2387
+  title: "bip360: accept empty leaf scripts and bound sibling depth in p2mr.py"
+statement: notmike-5 approved a commit in the pull request that changes BIP
+  360's reference code (p2mr.py) to accept empty leaf scripts and bound sibling
+  depth. They also submitted fixups making depth a required argument.
+subject:
+  name: notmike-5
+  type: person
+applies_to_version: 0.12.1
+source:
+  url: https://github.com/bitcoin/bips/pull/2387#issuecomment-7501520890
+  type: github
+  title: "bip360: accept empty leaf scripts and bound sibling depth in p2mr.py"
+  date: 2026-12-08
+  retrieved: 2026-12-08
+  quote: https://github.com/bitcoin/bips/pull/2387/commits/10a1d59541bf33fe8e71523274d61f21fb2aa2e9
+    is solid.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-08
+  reviewed_by: null
