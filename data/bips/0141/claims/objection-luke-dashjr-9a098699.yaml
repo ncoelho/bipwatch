@@ -1,0 +1,26 @@
+id: objection-luke-dashjr-9a098699
+bip: 141
+kind: objection
+status: addressed
+area: design
+statement: Decide whether consensus should allow witness data alongside a
+  non-empty scriptSig and for any scriptPubKey, leaving those cases to
+  upgrade-safe policy for future soft forks.
+subject:
+  name: Luke Dashjr
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/201704202028.53113.luke@dashjr.org/
+  type: mailing-list
+  title: Segwit v2
+  date: 2017-04-20
+  retrieved: 2026-12-07
+  quote: Instead, I suggest we allow it (in the consensus layer only) in
+    combination with scriptSig and with any scriptPubKey, and consider these
+    cases to be "upgrade-safe" policy ignoring.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

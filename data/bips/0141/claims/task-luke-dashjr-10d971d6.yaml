@@ -1,0 +1,29 @@
+id: task-luke-dashjr-10d971d6
+bip: 141
+kind: task
+status: addressed
+area: activation
+statement: Specify the mainnet activation (deployment) parameters in BIP 141 so
+  implementations can support segwit on mainnet.
+subject:
+  name: Luke Dashjr
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/201608150413.06752.luke@dashjr.org/
+  type: mailing-list
+  title: Bitcoin Knots 0.13.0.knots20160814 released
+  date: 2016-08-15
+  retrieved: 2026-12-07
+  quote: >-
+    BIP 141 does not yet specify
+
+    activation parameters on mainnet, and so this release does not support
+    segwit
+
+    use on mainnet.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

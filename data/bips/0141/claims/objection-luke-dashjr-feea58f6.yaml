@@ -1,0 +1,26 @@
+id: objection-luke-dashjr-feea58f6
+bip: 141
+kind: objection
+status: addressed
+area: design
+statement: Decide whether to change the segwit serialization marker from 0x00 to
+  0xFF, since 0x00 is ambiguous with incomplete zero-input transactions in raw
+  transaction APIs.
+subject:
+  name: Luke Dashjr
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/201704202028.53113.luke@dashjr.org/
+  type: mailing-list
+  title: Segwit v2
+  date: 2017-04-20
+  retrieved: 2026-12-07
+  quote: Change the dummy marker to 0xFF instead of 0. Using 0 creates ambiguity
+    with incomplete zero-input transactions, which has been a source of
+    confusion for raw transaction APIs.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

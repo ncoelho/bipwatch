@@ -1,0 +1,26 @@
+id: objection-james-hilliard-77b6c0a2
+bip: 141
+kind: objection
+status: addressed
+area: activation
+part_of: BIP 91
+statement: Accelerate the BIP91 rollout so that its mandatory segwit signalling
+  can be enforced before BIP148 activates, since the segwit2x schedule as
+  published is too slow for this.
+subject:
+  name: James Hilliard
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CADvTj4poO1L+Wg5J+M71sJMz-Xcg_st3MkAcQK=bfHhTJ3i8ow@mail.gmail.com/
+  type: mailing-list
+  title: User Activated Soft Fork Split Protection
+  date: 2017-06-07
+  retrieved: 2026-12-07
+  quote: BIP91 as is takes too long to activate unless started ahead of the
+    existing segwit2x schedule
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

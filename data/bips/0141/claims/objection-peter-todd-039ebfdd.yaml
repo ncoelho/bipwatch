@@ -1,0 +1,24 @@
+id: objection-peter-todd-039ebfdd
+bip: 141
+kind: objection
+status: addressed
+area: writing
+statement: Remove the spec's suggestion that merge-mining could use the witness
+  nonce (witness reserved value), since it is unlikely to be done correctly.
+subject:
+  name: Peter Todd
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/282
+  type: github
+  title: "Remove merge-mining suggest re: witness nonce"
+  date: 2016-01-13
+  retrieved: 2026-12-07
+  quote: Very likely that this won't be done correctly; better to not suggest it
+    at all.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: task-luke-dashjr-94f18901
+bip: 141
+kind: task
+status: addressed
+area: writing
+statement: Define base transaction size in terms that remain meaningful after
+  activation, as the size of the transaction serialised with the witness data
+  stripped.
+subject:
+  name: Luke Dashjr
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/444#discussion_r79514882
+  type: github
+  title: Update BIP 141 to include definition of Virtual transaction size and
+    Transaction weight
+  date: 2016-09-20
+  retrieved: 2026-12-07
+  quote: Prefer to phrase this in terms that will make sense post-activation. In
+    other words, the size of the transaction serialised with the witness data
+    stripped.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

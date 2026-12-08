@@ -1,0 +1,27 @@
+id: task-jorge-timon-dcd849dc
+bip: 141
+kind: task
+status: open
+area: activation
+part_of: BIP 149
+statement: Add a separate p2p service bit for BIP149 nodes, because if segwit
+  activates after November 15 pre-BIP149 nodes will think it has not activated
+  while BIP149 nodes know it has.
+subject:
+  name: Jorge Timón
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CABm2gDrqrfGxB8zJNDu8B4yz8YVoD-0hs753ZexGC6=Dhybe3w@mail.gmail.com/
+  type: mailing-list
+  title: BIP149 timeout-- why so far in the future?
+  date: 2017-06-11
+  retrieved: 2026-12-07
+  quote: The problem if it activates post nov15, then you need a separate service
+    bit in the p2p network, for pre-BIP149 will think sw hasn't activated while
+    post-BIP149 would know it has activated.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

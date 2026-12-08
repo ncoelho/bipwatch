@@ -1,0 +1,31 @@
+id: open-question-pieter-wuille-435855e7
+bip: 141
+kind: open-question
+status: open
+area: design
+part_of: BIP 145
+statement: Decide whether getblocktemplate only needs a 'vbrequired' integer and
+  a 'rules' list of active deployments, or whether it must also tell clients
+  which version bits are available and what they mean.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/365#issuecomment-205853796
+  type: github
+  title: "BIP 141 and 145: GBT updates for SegWit"
+  date: 2016-04-05
+  retrieved: 2026-12-07
+  quote: >-
+    Isn't this sufficient:
+
+    - vbrequired: bits in nVersion that the server demands to be set (so an
+    integer)
+
+    - rules: list of strings of deployments whose rules are in effect
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

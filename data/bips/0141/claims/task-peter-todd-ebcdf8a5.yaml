@@ -1,0 +1,28 @@
+id: task-peter-todd-ebcdf8a5
+bip: 141
+kind: task
+status: open
+area: review
+part_of: python-bitcoinlib
+statement: Review and merge Bob McElrath's pending pull request that adds segwit
+  support to python-bitcoinlib.
+subject:
+  name: Peter Todd
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20161016214957.GA16291@fedora-21-dvm/
+  type: mailing-list
+  title: Start time for BIP141 (segwit)
+  date: 2016-10-16
+  retrieved: 2026-12-07
+  quote: >-
+    Currently python-bitcoinlib doesn't have any support for segwit, although
+    Bob
+
+    McElrath has had a pull-req open for it since July
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: objection-kekcoin-ce3eda49
+bip: 141
+kind: objection
+status: open
+area: activation
+part_of: segsignal
+statement: Decide whether segsignal should be enforced only by miners, given
+  that its lowered threshold, short timeframe and missing lock-in delay open
+  non-mining nodes to consensus-partitioning attacks through false signalling.
+subject:
+  name: Kekcoin
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/W5v1NIvVzD9MK1pTmq3ybIYadLtHyqJR58hu4_Rl_02DDDq6gIvT8dAvPFagolqKaws4Up9ywMhyXS1sWqJ4t_TBr7od5RRqIMuk9jz_4W4=@protonmail.com/
+  type: mailing-list
+  title: Reduced signalling threshold activation of existing segwit deployment
+  date: 2017-05-23
+  retrieved: 2026-12-07
+  quote: This should be for miners only; non-miners should not enforce this. It
+    severely weakens the block-signalling activation mechanism in several ways
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,28 @@
+id: objection-andrew-chow-ea5235ac
+bip: 141
+kind: objection
+status: open
+area: activation
+part_of: segsignal
+statement: Set the reduced-threshold activation proposal's timeout before the
+  BIP141 segwit deployment timeout, so that if it locks in there is still enough
+  time for segwit to lock in.
+subject:
+  name: Andrew Chow
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/cc20efe1-c5d4-0b79-48d9-65466834dbcf@achow101.com/
+  type: mailing-list
+  title: Reduced signalling threshold activation of existing segwit deployment
+  date: 2017-05-23
+  retrieved: 2026-12-07
+  quote: |-
+    shouldn't the timeout date be set for before the BIP141 timeout?
+    Otherwise this could lock in but not have enough time for Segwit to be
+    locked in.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

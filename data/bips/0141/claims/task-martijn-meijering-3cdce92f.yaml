@@ -1,0 +1,27 @@
+id: task-martijn-meijering-3cdce92f
+bip: 141
+kind: task
+status: addressed
+area: activation
+part_of: BIP 149
+statement: Make BIP 149 activate only if the BIP 141 BIP9 deployment expires
+  unsuccessfully, so BIP 149 can be deployed sooner and stays in consensus if
+  segwit activates first.
+subject:
+  name: Martijn Meijering
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAODYVYc7x-C5nLxtTHYh9iJuCgv0B7XADCS7DeSW8O8VMuGvbQ@mail.gmail.com/
+  type: mailing-list
+  title: BIP149 timeout-- why so far in the future?
+  date: 2017-06-11
+  retrieved: 2026-12-07
+  quote: |-
+    Why not just make sure BIP 149 will never activate unless BIP 141 has
+    expired unsuccessfully?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,23 @@
+id: task-anthony-towns-982abe29
+bip: 141
+kind: task
+status: addressed
+area: engineering
+statement: Implement sigop limits for operations in witness scripts in the
+  segwit reference implementation branch.
+subject:
+  name: Anthony Towns
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20151221080747.GA24839@sapphire.erisian.com.au/
+  type: mailing-list
+  title: Capacity increases for the Bitcoin system.
+  date: 2015-12-21
+  retrieved: 2026-12-07
+  quote: applying limits to sigops seen in witness signatures
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

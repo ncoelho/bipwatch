@@ -1,0 +1,27 @@
+id: task-james-hilliard-db2fe1da
+bip: 141
+kind: task
+status: open
+area: activation
+part_of: segsignal
+statement: Activate BIP141 below the 95% hashpower threshold by using
+  BIP91-style mandatory signalling on bit 4 to coordinate bit 1 signalling,
+  rather than waiting for the existing deployment to expire and redeploying.
+subject:
+  name: James Hilliard
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CADvTj4o2pFXZFHALfP-dJ10+AQxfFLVuohcpBn-tupf+CHRBYA@mail.gmail.com/
+  type: mailing-list
+  title: Barry Silbert segwit agreement
+  date: 2017-05-26
+  retrieved: 2026-12-07
+  quote: |-
+    Use BIP91 or similar to activate BIP141 via mandatory signalling
+    ASAP(likely using bit 4)
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

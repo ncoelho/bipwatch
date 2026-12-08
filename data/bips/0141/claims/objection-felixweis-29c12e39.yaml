@@ -1,0 +1,24 @@
+id: objection-felixweis-29c12e39
+bip: 141
+kind: objection
+status: addressed
+area: design
+statement: Decide whether segwit version 0 scripts should fix the CHECKMULTISIG
+  bug that pops one extra stack item.
+subject:
+  name: FelixWeis
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/265#discussion_r49077429
+  type: github
+  title: "BIP 141: Segregated Witness (Consensus layer)"
+  date: 2016-01-07
+  retrieved: 2026-12-07
+  quote: The segwit update seems like the perfect moment to get rid of that
+    CHECKMULTISIG bug where one item too many is popped off the stack.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

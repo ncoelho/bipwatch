@@ -1,0 +1,26 @@
+id: objection-martijn-meijering-973aa47a
+bip: 141
+kind: objection
+status: addressed
+area: design
+statement: Decide whether segwit should cap the witness section separately, for
+  example at 1MB for the first two years and then at 1x or 2x the base block
+  size, to address miner concerns.
+subject:
+  name: Martijn Meijering
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAODYVYeYWqJi1r94j8wUbnH9=fccsktp3N6i1+gO_kfCp3=aOQ@mail.gmail.com/
+  type: mailing-list
+  title: "Block size: It's economics & user preparation & moral hazard"
+  date: 2015-12-17
+  retrieved: 2026-12-07
+  quote: |-
+    Limited to 1MB for the witness section for the first two years after
+    deployment to take miner concerns into account
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

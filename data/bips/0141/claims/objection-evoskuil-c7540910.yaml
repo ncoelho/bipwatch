@@ -1,0 +1,25 @@
+id: objection-evoskuil-c7540910
+bip: 141
+kind: objection
+status: addressed
+area: writing
+statement: Clarify the witness program definition so it says the version is any
+  one of OP_0 through OP_16 (not a 'select subset'), and say clearly what the
+  'version byte' means for OP_0.
+subject:
+  name: evoskuil
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/487#discussion_r158994015
+  type: github
+  title: Specify which 1 byte push op codes are valid
+  date: 2017-12-28
+  retrieved: 2026-12-07
+  quote: This is incorrect as it implies *any subset* of 17 opcodes. The
+    specification is *any member* of that set.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

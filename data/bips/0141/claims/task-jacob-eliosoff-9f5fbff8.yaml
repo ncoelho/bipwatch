@@ -1,0 +1,27 @@
+id: task-jacob-eliosoff-9f5fbff8
+bip: 141
+kind: task
+status: addressed
+area: activation
+part_of: BIP 91
+statement: Agree on a split-avoidance mechanism for segwit activation (such as
+  BIP91), implement and test it, and get a majority of miners to run it and
+  signal before the BIP148 deadline.
+subject:
+  name: Jacob Eliosoff
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAAUaCyiwnspvJ9HY41GK8tMsA4ezpFPR1Ka9upik6UwsYBASnQ@mail.gmail.com/
+  type: mailing-list
+  title: The BIP148 chain split may be inevitable
+  date: 2017-06-10
+  retrieved: 2026-12-07
+  quote: |-
+    3. Convince >50% of miners to run it [2]
+    4. Miners upgrade to the new software and begin signaling
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

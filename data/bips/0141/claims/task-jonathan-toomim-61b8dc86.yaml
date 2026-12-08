@@ -1,0 +1,26 @@
+id: task-jonathan-toomim-61b8dc86
+bip: 141
+kind: task
+status: addressed
+area: activation
+statement: Set a deployment timeline that gives developers of other Bitcoin
+  software (wallets, SPV clients, block explorers) time to support the new
+  transaction and witness formats after the code is finalized.
+subject:
+  name: Jonathan Toomim
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/05E42ED2-8F04-4018-B137-74D79BD46348@toom.im/
+  type: mailing-list
+  title: Segregated Witness features wish list
+  date: 2015-12-14
+  retrieved: 2026-12-07
+  quote: After we decide to implement it, and have a final version of the code
+    that will be merged, we should give developers of other Bitcoin software
+    time to implement code that supports the new transaction/witness formats.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

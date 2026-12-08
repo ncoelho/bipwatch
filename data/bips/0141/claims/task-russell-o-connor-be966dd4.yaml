@@ -1,0 +1,28 @@
+id: task-russell-o-connor-be966dd4
+bip: 141
+kind: task
+status: open
+area: design
+part_of: BIP 173
+statement: Amend BIP 173 so that "bc" and "tb" segwit addresses only encode
+  witness programs of 20, 23, 26, 29, 32, 36 or 40 bytes, avoiding the bech32
+  insertion weakness.
+subject:
+  name: Russell O'Connor
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAMZUoKn4OmyGOMBH==2Fx2N7GYbw2RbYK98pxu_pD5QTmDw9KQ@mail.gmail.com/
+  type: mailing-list
+  title: Bech32 weakness and impact on bip-taproot addresses
+  date: 2020-07-15
+  retrieved: 2026-12-07
+  quote: |-
+    So my proposal would be to amend BIP173 in such a way to restrict "bc" and
+    "tb" segwit address formats to require witness programs be of size *20*,
+    23, 26, 29, *32*, 36, or 40.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

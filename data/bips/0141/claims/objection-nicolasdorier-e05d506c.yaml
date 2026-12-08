@@ -1,0 +1,27 @@
+id: objection-nicolasdorier-e05d506c
+bip: 141
+kind: objection
+status: addressed
+area: design
+part_of: BIP 142
+statement: Change the BIP 142 witness address version bytes so they no longer
+  collide with existing base58 prefixes such as the mainnet extended public key
+  prefix, which breaks clients that infer the network from a base58 string.
+subject:
+  name: NicolasDorier
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/283#issuecomment-172502798
+  type: github
+  title: New witness program definition in BIP141, and related revision in 142 - 144
+  date: 2016-01-18
+  retrieved: 2026-12-07
+  quote: NACK for 142. This would make a conflict between two version bytes,
+    breaking client who depended on the base58 to infer the network of a base58
+    string.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

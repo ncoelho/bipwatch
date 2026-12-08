@@ -1,0 +1,28 @@
+id: objection-peter-todd-0a182b35
+bip: 141
+kind: objection
+status: addressed
+area: design
+statement: Segwit should offer a witness program with 128-bit collision security
+  (a 256-bit script hash) rather than relying only on 160-bit hashes, to avoid
+  complex upper-layer workarounds against 80-bit collision attacks.
+subject:
+  name: Peter Todd
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20160108185254.GA18199@muck/
+  type: mailing-list
+  title: Time to worry about 80-bit collision attacks or not?
+  date: 2016-01-08
+  retrieved: 2026-12-07
+  quote: |-
+    trying to avoid the relatively
+    small amount of complexity of having two different segregated witness
+    schemes to allow for 128bit security could lead to a significant amount
+    of upper level complexity trying to regain security.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

@@ -1,0 +1,24 @@
+id: objection-ryan-grant-df3bc8bd
+bip: 141
+kind: objection
+status: open
+area: activation
+part_of: BIP 149
+statement: Revise BIP149 so that it handles BIP141 activating successfully and
+  does not take so long to activate.
+subject:
+  name: Ryan Grant
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAMnpzfrx5QA0qqOjfRn=q0_HUtcDpbhAKxRLPitU02ycxN1+kQ@mail.gmail.com/
+  type: mailing-list
+  title: extended BIP9 activation of segwit, for legacy nodes
+  date: 2017-06-11
+  retrieved: 2026-12-07
+  quote: BIP149ish debated (handles BIP141 success, unlike BIP149)
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

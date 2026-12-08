@@ -1,0 +1,25 @@
+id: objection-jorge-timon-2a58d7db
+bip: 141
+kind: objection
+status: addressed
+area: design
+statement: Decide whether segregated witness should be deployed as a hard fork,
+  with the witness root in an extensible extended-header commitment tree, rather
+  than as a soft fork with the commitment in the coinbase.
+subject:
+  name: Jorge Timón
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CABm2gDp4+V2-Gu3XTcmRxFy_KCfxrptjhmXBxjf04Kdi5Bf+2A@mail.gmail.com/
+  type: mailing-list
+  title: Capacity increases for the Bitcoin system.
+  date: 2015-12-11
+  retrieved: 2026-12-07
+  quote: I'm therefore back to the "let's better deploy segregated witness as a
+    hardfork" position.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

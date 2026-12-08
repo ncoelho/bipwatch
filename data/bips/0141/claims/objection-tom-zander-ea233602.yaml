@@ -1,0 +1,25 @@
+id: objection-tom-zander-ea233602
+bip: 141
+kind: objection
+status: addressed
+area: activation
+statement: Lengthen the period between the segwit release and its BIP9 start
+  time to at least two months so users have time to upgrade safely.
+subject:
+  name: Tom Zander
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/1782741.nelbyupFSb@strawberry/
+  type: mailing-list
+  title: Start time for BIP141 (segwit)
+  date: 2016-10-16
+  retrieved: 2026-12-07
+  quote: |-
+    The fallow period sounds waaaay to short. I suggest 2 months at minimum 
+    since anyone that wants to be safe needs to upgrade.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

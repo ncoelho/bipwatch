@@ -1,0 +1,24 @@
+id: task-btcdrak-372270f8
+bip: 141
+kind: task
+status: addressed
+area: activation
+statement: "Decide the BIP9 deployment parameters for segwit: starttime, timeout
+  and version bit."
+subject:
+  name: btcdrak
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/366
+  type: github
+  title: Clarify what remains "to be decided"
+  date: 2016-03-31
+  retrieved: 2026-12-07
+  quote: we haven't decided on the deployment variables `starttime`, `timeout`,
+    and `bit`
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

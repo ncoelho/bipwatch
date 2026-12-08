@@ -1,0 +1,26 @@
+id: objection-anthony-towns-16f39eef
+bip: 141
+kind: objection
+status: addressed
+area: design
+statement: Resolve the concern that the proposed witness discount gives only
+  about half the expected block space increase (60% vs 100% for p2pkh), by
+  settling the weight formula and limit.
+subject:
+  name: Anthony Towns
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20151208065448.GB1042@sapphire.erisian.com.au/
+  type: mailing-list
+  title: Capacity increases for the Bitcoin system.
+  date: 2015-12-08
+  retrieved: 2026-12-07
+  quote: |-
+    it just seems to be halving the increase in block space (60% versus
+    100% extra for p2pkh, 100% versus 200% for 2/2 multisig p2sh)
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

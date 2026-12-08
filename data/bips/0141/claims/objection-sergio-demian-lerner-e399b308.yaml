@@ -1,0 +1,30 @@
+id: objection-sergio-demian-lerner-e399b308
+bip: 141
+kind: objection
+status: open
+area: design
+statement: Sergio Demian Lerner objects that the segwit witness discount factor
+  makes block-bloat attacks cheaper, and proposes replacing it with a fixed
+  per-input discount to incentivize UTXO set cleanup.
+subject:
+  name: Sergio Demian Lerner
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAKzdR-pkiWXuZKH1NLR_=OD+NUGxzOgX03beJ7pc1QGVdmg3VA@mail.gmail.com/
+  type: mailing-list
+  title: A Segwit2x BIP
+  date: 2017-07-13
+  retrieved: 2026-12-07
+  quote: >-
+    I think the guilt lies more in Segwit discount factor than in the plain
+    block size increase.
+
+    I would remove the discount factor altogether, and add a fixed (40 bytes)
+
+    discount for each input with respect to outputs
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null

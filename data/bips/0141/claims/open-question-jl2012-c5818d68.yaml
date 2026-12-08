@@ -1,0 +1,25 @@
+id: open-question-jl2012-c5818d68
+bip: 141
+kind: open-question
+status: addressed
+area: ux
+part_of: BIP 173
+statement: Decide whether to define a new payment address format for native
+  segregated witness outputs or rely on the payment protocol and SW-in-P2SH
+  instead.
+subject:
+  name: jl2012
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/537b176b25a681255eee5f6c4268ab6e@xbt.hk/
+  type: mailing-list
+  title: A new payment address format for segregated witness or not?
+  date: 2015-12-21
+  retrieved: 2026-12-07
+  quote: "The question: should we have a new payment address format for native SW?"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
