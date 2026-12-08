@@ -46,6 +46,7 @@ jobs:
         run: npm run validate -- --bips ../bips
 
       - name: Open the pull request
+        id: cpr
         uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ secrets.BOT_TOKEN }}
@@ -57,4 +58,13 @@ jobs:
             Regenerated `needs.yaml` for tracked BIPs with claims newer than their last assessment (`npm run needs -- --if-changed`). Each score cites the claims it rests on; all are pending review. Check the rationales read well on the BIP pages.
 
             🤖 Opened by the needs workflow
-          labels: claims
+          labels: claims, auto-accept
+
+      # Generated claims are not reviewed before they land (decided 2026-12-08):
+      # the PR merges itself once the required validate check passes, and every
+      # claim keeps reviewed_by: null, so the site marks it pending review.
+      - name: Enable auto-merge
+        if: steps.cpr.outputs.pull-request-number && steps.cpr.outputs.pull-request-operation != 'closed'
+        env:
+          GH_TOKEN: ${{ secrets.BOT_TOKEN }}
+        run: gh pr merge "${{ steps.cpr.outputs.pull-request-number }}" --repo "$GITHUB_REPOSITORY" --auto --squash --delete-branch

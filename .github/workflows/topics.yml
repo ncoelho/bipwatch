@@ -44,6 +44,7 @@ jobs:
         run: npm run validate -- --bips ../bips
 
       - name: Open the pull request
+        id: cpr
         uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ secrets.BOT_TOKEN }}
@@ -55,4 +56,13 @@ jobs:
             Regenerated `topics.yaml` for tracked BIPs with open work newer than their last grouping (`npm run topics`). Each topic lists items that ask for the same thing; the site shows them once, as "raised N times". All are pending review: check that each group really is one request, and remove an item from a topic if it is not.
 
             🤖 Opened by the topics workflow
-          labels: claims
+          labels: claims, auto-accept
+
+      # Generated claims are not reviewed before they land (decided 2026-12-08):
+      # the PR merges itself once the required validate check passes, and every
+      # claim keeps reviewed_by: null, so the site marks it pending review.
+      - name: Enable auto-merge
+        if: steps.cpr.outputs.pull-request-number && steps.cpr.outputs.pull-request-operation != 'closed'
+        env:
+          GH_TOKEN: ${{ secrets.BOT_TOKEN }}
+        run: gh pr merge "${{ steps.cpr.outputs.pull-request-number }}" --repo "$GITHUB_REPOSITORY" --auto --squash --delete-branch
