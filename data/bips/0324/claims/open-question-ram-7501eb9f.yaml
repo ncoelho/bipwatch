@@ -1,0 +1,27 @@
+id: open-question-ram-7501eb9f
+bip: 324
+kind: open-question
+status: open
+area: design
+part_of: transport feature negotiation
+statement: Decide whether to bound the total bytes each side can be asked to
+  receive when several features are selected together.
+subject:
+  name: Ram
+  type: person
+applies_to_version: 1.0.2
+source:
+  url: https://gnusha.org/pi/bitcoindev/9d52ec76-9570-4d18-ab80-1fc17ccb67adn@googlegroups.com/
+  type: mailing-list
+  title: "[BIP Proposal] Transport Feature Negotiation"
+  date: 2026-12-08
+  retrieved: 2026-12-08
+  quote: |-
+    I'm also curious whether we want a bound on the total
+      bytes each side can be asked to receive when several features are
+      selected together.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-08
+  reviewed_by: null
