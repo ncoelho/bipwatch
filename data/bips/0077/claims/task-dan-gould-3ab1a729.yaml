@@ -1,0 +1,25 @@
+id: task-dan-gould-3ab1a729
+bip: 77
+kind: task
+status: open
+area: writing
+statement: Specify that BIP 77 senders MUST ignore unrecognized fragment
+  parameters, so that later revisions can add parameters without breaking
+  deployed senders.
+subject:
+  name: Dan Gould
+  type: person
+applies_to_version: 0.2.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2401
+  type: github
+  title: "BIP 77: senders ignore unknown fragment parameters"
+  date: 2026-12-07
+  retrieved: 2026-12-07
+  quote: This adds that senders MUST ignore them, so a later revision can add a
+    parameter without breaking deployed senders
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-07
+  reviewed_by: null
