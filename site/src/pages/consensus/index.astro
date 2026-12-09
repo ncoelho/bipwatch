@@ -71,19 +71,19 @@ const sel = closest ?? untracked[0];
       <div class="ctop">
       <div class="cmain">
       <div class="ph">
-        <div class="phl">
+        <div class="phtop">
           <div class="eyebrow">The chain, block by block</div>
-          <h2 id="h-chain"><span class="l-bip54">If BIP 54 activated now, {m54.per100} of every 100 blocks would already be valid</span><span class="l-bits">No block is signaling for a soft fork right now</span></h2>
-          <p class="l-bip54">BIP 54 needs no signal to measure readiness: its coinbase rule can be checked in every block. The orange ones show who still has to change.</p>
-          <p class="l-bits">Signaling needs a deployment: a bit, a threshold and a window. No open soft fork has one yet, so every block carries the plain version.</p>
-        </div>
-        <div class="phr">
-          <div class="lens" role="group" aria-label="What blocks are checked for">
-            <button type="button" data-lens-btn="bip54" aria-pressed="true">BIP 54 · coinbase rule</button>
-            <button type="button" data-lens-btn="bits" aria-pressed="false">Version-bit signaling</button>
+          <div class="phr">
+            <SampleBadge sample={chain.sample} text="Sample · until the chain series is collected" />
+            <div class="lens" role="group" aria-label="What blocks are checked for">
+              <button type="button" data-lens-btn="bip54" aria-pressed="true">BIP 54 · coinbase rule</button>
+              <button type="button" data-lens-btn="bits" aria-pressed="false">Version-bit signaling</button>
+            </div>
           </div>
-          <SampleBadge sample={chain.sample} text="Sample · until the chain series is collected" />
         </div>
+        <h2 id="h-chain"><span class="l-bip54">{m54.per100} of every 100 blocks are ready for BIP 54</span><span class="l-bits">No block is signaling for a soft fork</span></h2>
+        <p class="l-bip54">Its rule can be checked in every block, no signal needed. Orange blocks still have to change.</p>
+        <p class="l-bits">No open soft fork has a deployment yet, so blocks carry the plain version.</p>
       </div>
 
       <div class="stripwrap">
@@ -281,11 +281,11 @@ const sel = closest ?? untracked[0];
   .hl p { margin: 0; color: var(--muted); font-size: 16px; }
   .panel { background: var(--panel); border: 1px solid var(--panel-border); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
   .chain { padding: 24px; gap: 22px; }
-  .ph { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 24px; flex-wrap: wrap; }
-  .phl { max-width: 760px; }
-  .phl h2 { margin: 6px 0 0; font-size: 30px; letter-spacing: -0.02em; line-height: 1.15; font-weight: 650; }
-  .phl p { margin: 8px 0 0; font-size: 15px; color: var(--muted); }
-  .phr { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  .ph { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .phtop { display: flex; justify-content: space-between; align-items: center; gap: 10px 16px; flex-wrap: wrap; }
+  .ph h2 { margin: 4px 0 0; font-size: 24px; letter-spacing: -0.015em; line-height: 1.2; font-weight: 650; }
+  .ph p { margin: 0; font-size: 14.5px; color: var(--muted); }
+  .phr { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; }
   .lens { display: inline-flex; padding: 4px; background: #000; border: 1px solid var(--line); border-radius: 12px; gap: 4px; }
   .lens button { min-height: 40px; padding: 8px 14px; border-radius: 9px; border: 0; font: inherit; font-size: 13.5px; background: transparent; color: var(--muted); cursor: pointer; }
   .lens button[aria-pressed='true'] { background: var(--line-strong); color: var(--fg); font-weight: 600; }
@@ -424,5 +424,5 @@ const sel = closest ?? untracked[0];
   .an { font-size: 12px; color: var(--muted); flex: 0 0 60px; }
   .at { min-width: 0; }
   .ad { margin-left: auto; width: 8px; height: 8px; border-radius: 50%; background: #3FBF9A; flex: none; }
-  @media (max-width: 640px) { .phr { align-items: flex-start; } .chain { padding: 16px; } }
+  @media (max-width: 640px) { .chain { padding: 16px; } }
 </style>
