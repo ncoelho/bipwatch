@@ -1,0 +1,26 @@
+id: stance-danielabrozzoni-5e6da775
+bip: 77
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2400
+  title: "BIP 77: fix OH key identifier length and fragment parameter order"
+statement: Daniela Brozzoni approved both fixes in a BIP 77 pull request that
+  corrects the OHTTP key identifier length and the order of fragment parameters.
+subject:
+  name: danielabrozzoni
+  type: person
+applies_to_version: 0.2.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2400#issuecomment-7535185977
+  type: github
+  title: "BIP 77: fix OH key identifier length and fragment parameter order"
+  date: 2026-12-08
+  retrieved: 2026-12-09
+  quote: Both look good to me!
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-09
+  reviewed_by: null

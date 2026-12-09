@@ -1,0 +1,23 @@
+id: task-macgyver13-70cf8973
+bip: 375
+kind: task
+status: open
+area: review
+statement: "Review pull request #2389, which supersedes this one and carries
+  over the BIP 375 scan-key keydata length validation."
+subject:
+  name: macgyver13
+  type: person
+applies_to_version: 0.1.4
+source:
+  url: https://github.com/bitcoin/bips/pull/2318#issuecomment-7521539840
+  type: github
+  title: "BIP375: validate scan-key keydata lengths"
+  date: 2026-12-08
+  retrieved: 2026-12-09
+  quote: "Review on #2389 appreciated."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-09
+  reviewed_by: null

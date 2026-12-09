@@ -1,0 +1,23 @@
+id: task-macgyver13-fa6b11f9
+bip: 375
+kind: task
+status: open
+area: review
+statement: "Review PR #2389, which regenerates the BIP 375 test vectors from the
+  test generator to fix the P2WPKH scriptPubKeys and signatures."
+subject:
+  name: macgyver13
+  type: person
+applies_to_version: 0.1.4
+source:
+  url: https://github.com/bitcoin/bips/pull/2316#issuecomment-7521799290
+  type: github
+  title: "bip-0375: fix P2WPKH scriptPubKeys and signatures in test vectors"
+  date: 2026-12-08
+  retrieved: 2026-12-09
+  quote: "Review on #2389 appreciated."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-09
+  reviewed_by: null
