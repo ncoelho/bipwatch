@@ -169,12 +169,13 @@ const searchText = (b: (typeof all)[number]) => [`bip ${b.bip.number}`, `bip-${S
   /* Headings use the full width; only running text is capped, for line length. */
   .intro { display: flex; flex-direction: column; gap: 12px; }
   .intro h1 { font-size: clamp(30px, 4.6vw, 44px); line-height: 1.08; letter-spacing: -0.02em; }
-  .intro p { font-size: 17px; }
+  .intro p { font-size: 17px; max-width: 680px; }
   section { display: flex; flex-direction: column; gap: 14px; }
   section h2 { font-size: 18px; }
   ul { list-style: none; margin: 0; padding: 0; }
   .activehead { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 24px; flex-wrap: wrap; }
   .activehead > div { display: flex; flex-direction: column; gap: 8px; }
+  .activehead p { max-width: 680px; }
   .activehead h2 { font-size: 24px; }
   .seeall { font-size: 14px; white-space: nowrap; }
   .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
@@ -199,6 +200,7 @@ const searchText = (b: (typeof all)[number]) => [`bip ${b.bip.number}`, `bip-${S
   @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
   .all { gap: 18px; }
   .allhead { display: flex; flex-direction: column; gap: 8px; }
+  .allhead p { max-width: 760px; }
   .allhead h2 { display: flex; align-items: baseline; gap: 10px; }
   .total { font-size: 14px; color: var(--faint); font-weight: 500; }
   .pill.tiny { font-size: 11px; padding: 1px 8px; vertical-align: 2px; }

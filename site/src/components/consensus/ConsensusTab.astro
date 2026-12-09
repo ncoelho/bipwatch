@@ -442,7 +442,7 @@ const json = (v: unknown) => JSON.stringify(v).replace(/</g, '\\u003c');
   .check a { color: #FFB88A; font-size: 13px; }
   .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
   .head h2, .sechead h2 { margin: 6px 0 0; font-size: 34px; letter-spacing: -0.02em; line-height: 1.12; font-weight: 650; }
-  .head p, .sechead p { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+  .head p, .sechead p { margin: 6px 0 0; color: var(--muted); font-size: 15px; max-width: 760px; }
   .pills { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
   .panel { background: var(--panel); border: 1px solid var(--panel-border); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 20px; min-width: 0; }
   .mini-eye { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); font-weight: 600; }

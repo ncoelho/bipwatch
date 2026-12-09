@@ -242,16 +242,16 @@ const sel = closest ?? untracked[0];
 <style>
   .wrap { display: flex; flex-direction: column; gap: 20px; padding-top: 28px; padding-bottom: 64px; }
   .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 24px; flex-wrap: wrap; }
-  .hl { display: flex; flex-direction: column; gap: 12px; }
+  .hl { display: flex; flex-direction: column; gap: 12px; max-width: 780px; }
   h1 { margin: 0; font-size: clamp(38px, 6vw, 60px); font-weight: 650; letter-spacing: -0.03em; line-height: 1.02; }
   .hl p { margin: 0; color: var(--muted); font-size: 16px; }
   .panel { background: var(--panel); border: 1px solid var(--panel-border); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
   .chain { padding: 24px; gap: 22px; }
   .ph { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 24px; flex-wrap: wrap; }
-  .phl { flex: 1 1 100%; min-width: 0; }
+  .phl { max-width: 760px; }
   .phl h2 { margin: 6px 0 0; font-size: 30px; letter-spacing: -0.02em; line-height: 1.15; font-weight: 650; }
   .phl p { margin: 8px 0 0; font-size: 15px; color: var(--muted); }
-  .phr { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; }
+  .phr { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
   .lens { display: inline-flex; padding: 4px; background: #000; border: 1px solid var(--line); border-radius: 12px; gap: 4px; }
   .lens button { min-height: 40px; padding: 8px 14px; border-radius: 9px; border: 0; font: inherit; font-size: 13.5px; background: transparent; color: var(--muted); cursor: pointer; }
   .lens button[aria-pressed='true'] { background: var(--line-strong); color: var(--fg); font-weight: 600; }

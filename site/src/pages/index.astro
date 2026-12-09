@@ -341,7 +341,7 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
   .bwork:hover { background: var(--hover); }
   .att { color: var(--accent-ink); }
   /* Needs attention: its own section, cards in a grid. */
-  .section-head .lead { margin-top: 10px; color: var(--muted); }
+  .section-head .lead { margin-top: 10px; max-width: 720px; color: var(--muted); }
   .attention { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; margin-top: 24px; }
   .attention .item { background: var(--panel); }
   .attention .item:hover { background: var(--card); }
@@ -360,8 +360,8 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
   .story { flex: 1 1 100%; min-width: 0; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 18px; padding: 28px; display: flex; flex-wrap: wrap; gap: 24px 28px; }
   .schips { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .sname { font-size: 13.5px; color: var(--muted); }
-  .story h2 { font-size: 36px; line-height: 1.12; letter-spacing: -0.025em; }
-  .slead { color: var(--muted); font-size: 16px; }
+  .story h2 { font-size: 36px; line-height: 1.12; letter-spacing: -0.025em; max-width: 720px; }
+  .slead { color: var(--muted); font-size: 16px; max-width: 660px; }
   .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
   .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 12px; background: var(--card); color: var(--fg); text-decoration: none; font-size: 14px; }
   .btn.primary { background: var(--fg); color: #000; font-weight: 600; }
