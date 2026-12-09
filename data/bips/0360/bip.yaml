@@ -5,7 +5,7 @@ layer: Consensus (soft fork)
 type: Specification
 status: Draft
 status_since: 2026-02-11
-version: 0.12.1
+version: 0.13.0
 assigned: 2024-12-18
 license: BSD-3-Clause
 authors:
@@ -16,8 +16,8 @@ requires: [340, 341, 342]
 spec:
   repo: bitcoin/bips
   path: bip-0360.mediawiki
-  revision: 5fd96e901f0e92c94ed22d6f8e38222384fede09
-  synced: 2026-12-03
+  revision: 59520473c15be207f36155a0c83f0351de260436
+  synced: 2026-12-09
 
 bipwatch:
   tracked: true
