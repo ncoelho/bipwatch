@@ -103,7 +103,7 @@ const month = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-G
 
 <style>
   .hero { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 24px; flex-wrap: wrap; margin-top: 44px; }
-  .lead { max-width: 660px; }
+  .lead { flex: 1 1 100%; min-width: 0; }
   .lead h2 { margin-top: 6px; font-size: 34px; letter-spacing: -0.02em; line-height: 1.12; }
   .lead p { margin-top: 10px; color: var(--muted); font-size: 16px; }
   .answer { background: var(--info-ground); border-radius: 14px; padding: 14px 18px; max-width: 420px; }

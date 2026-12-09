@@ -1,6 +1,6 @@
 ---
 // /consensus/ (consensus-ui SPEC 5.2): which soft forks are closest to
-// activation. Four tiles, the chain block by block (sample blocks until the
+// activation. The chain block by block (sample blocks until the
 // chain series is collected), the road with seven gates per BIP, the
 // selected BIP's gates with evidence, and the soft forks already active.
 // Without JavaScript every part renders, with the first selection; the
@@ -27,15 +27,7 @@ const byNumber = new Map(forks.map((f) => [f.result.bip, f]));
 const peopleOf = new Map(forks.map((f) => [f.result.bip, positions(f.bundle, canon)]));
 const closest = tracked[0];
 const fmt = new Intl.NumberFormat('en-US');
-const built = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 const SHOW_UNTRACKED = 3;
-
-const kpis = [
-  { label: 'Open soft forks', n: String(tracked.length + untracked.length), sub: `${tracked.length} tracked · ${untracked.length} not yet` },
-  ...(closest ? [{ label: 'Closest to activation', n: `BIP ${closest.bip}`, sub: `${closest.passed} of 7 gates · ${closest.title}`, hi: true }] : []),
-  { label: 'People with a position', n: String(tracked.reduce((t, r) => t + r.people, 0)), sub: `across ${tracked.filter((r) => r.people).length} tracked soft forks · one person can count in several` },
-  { label: 'Active on mainnet', n: String(active.length), sub: 'deployed soft forks' },
-];
 
 // The chain: sample blocks, read under BIP 54's coinbase rule or for version bits.
 const chain = chainPeriod();
@@ -68,13 +60,6 @@ const sel = closest ?? untracked[0];
         <h1>Which soft forks are closest to activation</h1>
         <p>Every open consensus-layer BIP against the same seven gates, from a finished spec to rules enforced on mainnet. A gate opens on evidence, never on a count of ACKs, so this page has no support percentages.</p>
       </div>
-      <div class="pills"><span class="pill good">Live data · {built}</span><span class="pill warn">Pending review</span></div>
-    </div>
-
-    <div class="kpis">
-      {kpis.map((k) => (
-        <div class:list={['kpi', { hi: k.hi }]}><span class="kl">{k.label}</span><span class="kn">{k.n}</span><span class="ks">{k.sub}</span></div>
-      ))}
     </div>
 
     <section class="panel chain" aria-labelledby="h-chain" data-lens="bip54">
@@ -257,24 +242,16 @@ const sel = closest ?? untracked[0];
 <style>
   .wrap { display: flex; flex-direction: column; gap: 20px; padding-top: 28px; padding-bottom: 64px; }
   .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 24px; flex-wrap: wrap; }
-  .hl { display: flex; flex-direction: column; gap: 12px; max-width: 780px; }
+  .hl { display: flex; flex-direction: column; gap: 12px; }
   h1 { margin: 0; font-size: clamp(38px, 6vw, 60px); font-weight: 650; letter-spacing: -0.03em; line-height: 1.02; }
   .hl p { margin: 0; color: var(--muted); font-size: 16px; }
-  .pills { display: flex; gap: 8px; flex-wrap: wrap; }
-  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
-  .kpi { border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; background: var(--panel); border: 1px solid var(--panel-border); }
-  .kpi.hi { background: var(--info-ground); }
-  .kl { font-size: 12px; color: var(--faint); }
-  .hi .kl { color: var(--info-ink); }
-  .kn { font-family: var(--mono); font-size: 28px; font-weight: 600; }
-  .ks { font-size: 12.5px; color: var(--muted); }
   .panel { background: var(--panel); border: 1px solid var(--panel-border); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
   .chain { padding: 24px; gap: 22px; }
   .ph { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 24px; flex-wrap: wrap; }
-  .phl { max-width: 760px; }
+  .phl { flex: 1 1 100%; min-width: 0; }
   .phl h2 { margin: 6px 0 0; font-size: 30px; letter-spacing: -0.02em; line-height: 1.15; font-weight: 650; }
   .phl p { margin: 8px 0 0; font-size: 15px; color: var(--muted); }
-  .phr { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  .phr { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; }
   .lens { display: inline-flex; padding: 4px; background: #000; border: 1px solid var(--line); border-radius: 12px; gap: 4px; }
   .lens button { min-height: 40px; padding: 8px 14px; border-radius: 9px; border: 0; font: inherit; font-size: 13.5px; background: transparent; color: var(--muted); cursor: pointer; }
   .lens button[aria-pressed='true'] { background: var(--line-strong); color: var(--fg); font-weight: 600; }
