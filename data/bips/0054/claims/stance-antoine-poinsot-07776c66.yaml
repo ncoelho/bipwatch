@@ -1,0 +1,29 @@
+id: stance-antoine-poinsot-07776c66
+bip: 54
+kind: stance
+stance: conditional
+condition: Only after a migration path for Bitcoin's cryptography (post-quantum)
+  is available; until then, work on BIP 54 should be temporarily frozen.
+scope: proposal
+statement: Antoine Poinsot argues BIP 54 should not be deployed before a
+  migration path for Bitcoin's cryptography is available. Because of claimed
+  cryptanalysis breakthroughs likely affecting elliptic curve cryptography, he
+  wants efforts focused on that migration and progress on BIP 54 temporarily
+  frozen.
+subject:
+  name: Antoine Poinsot
+  type: person
+applies_to_version: 1.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/hhYJ0jye23fqvPtaIZ6eo2sEbyVETMKHnyzYJ_jduHCXY1DYuPjY_AIvdi8WG4g3ZZdXTGdeMyylPQlRFokFFV2jr-GjV3N59gQTqU1MIPw=@protonmail.com/
+  type: mailing-list
+  title: Joint statement on post-quantum signature prioritization
+  date: 2026-12-08
+  retrieved: 2026-12-09
+  quote: i don't think it's reasonable to deploy BIP 54 before a migration path
+    for Bitcoin's cryptography is available.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-09
+  reviewed_by: null
