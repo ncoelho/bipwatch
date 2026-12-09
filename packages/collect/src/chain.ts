@@ -84,7 +84,7 @@ interface ApiBlock {
   height: number;
   version: number;
   timestamp: number;
-  extras?: { pool?: { name: string; slug: string }; coinbaseRaw?: string; coinbaseBip54?: boolean };
+  extras?: { pool?: { name: string; slug: string }; coinbaseRaw?: string; coinbaseBip54?: boolean | number };
 }
 interface ApiTx { locktime: number; vin: { sequence: number; is_coinbase?: boolean }[] }
 
@@ -103,7 +103,8 @@ export async function readBlock(b: ApiBlock, fetcher: typeof fetch = fetch): Pro
     coinbase_locktime: tx.locktime,
     coinbase_sequence: tx.vin[0].sequence,
     coinbase_tag: coinbaseTag(b.extras?.coinbaseRaw),
-    api_bip54: b.extras?.coinbaseBip54 ?? null,
+    // The API sends this flag as true/false or as 1/0.
+    api_bip54: b.extras?.coinbaseBip54 == null ? null : Boolean(b.extras.coinbaseBip54),
   };
 }
 

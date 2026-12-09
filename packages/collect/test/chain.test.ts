@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { bip54Ready, coinbaseTag, heightsToRead, periodStart } from '../src/chain.ts';
+import { describe, expect, it, vi } from 'vitest';
+import { bip54Ready, coinbaseTag, heightsToRead, periodStart, readBlock } from '../src/chain.ts';
 
 describe('chain', () => {
   it('checks the BIP 54 coinbase rule', () => {
@@ -19,5 +19,27 @@ describe('chain', () => {
   it('keeps the readable text of a coinbase', () => {
     expect(coinbaseTag('034bf10e194d696e656420627920416e74506f6f6c203c01ec')).toBe('Mined by AntPool');
     expect(coinbaseTag('0001')).toBeNull();
+  });
+  it('reads the API BIP 54 flag whether it comes as a boolean or as 1/0', async () => {
+    const fake = (async (url: string) => {
+      const body = String(url).includes('/txid/0') ? 'abc' : { locktime: 977764, vin: [{ sequence: 0xfffffffe, is_coinbase: true }] };
+      return new Response(typeof body === 'string' ? body : JSON.stringify(body), { status: 200 });
+    }) as typeof fetch;
+    const base = { id: 'h', height: 977765, version: 0x20000000, timestamp: 1765000000 };
+    // getJson paces its requests; skip the waits.
+    vi.useFakeTimers();
+    const flag = async (extras: object) => {
+      const p = readBlock({ ...base, extras }, fake);
+      await vi.runAllTimersAsync();
+      return (await p).api_bip54;
+    };
+    try {
+      expect(await flag({ coinbaseBip54: 1 })).toBe(true);
+      expect(await flag({ coinbaseBip54: 0 })).toBe(false);
+      expect(await flag({ coinbaseBip54: true })).toBe(true);
+      expect(await flag({})).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
