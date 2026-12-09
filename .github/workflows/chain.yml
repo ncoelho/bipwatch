@@ -1,0 +1,41 @@
+name: chain
+
+# docs/CONSENSUS.md step 3: every 30 minutes, read new blocks of the current
+# difficulty period from the public mempool.space API into Postgres (pool,
+# version, coinbase nLockTime and nSequence), so the consensus views can
+# check rules that show in blocks, like BIP 54's coinbase rule. The site
+# build exports the period (npm run site-exports). The first runs backfill
+# the period, 200 blocks at a time.
+
+on:
+  schedule:
+    - cron: '9,39 * * * *'
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: Most blocks to read in this run
+        required: false
+        default: '200'
+
+concurrency:
+  group: chain
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - name: Read new blocks into Postgres
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          LIMIT: ${{ inputs.limit || '200' }}
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::warning::DATABASE_URL secret is not set; skipping"
+            exit 0
+          fi
+          npm run migrate
+          npm run chain --workspace @bipwatch/collect -- --limit "$LIMIT"

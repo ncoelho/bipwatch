@@ -1,0 +1,16 @@
+---
+// Where each group's way of declaring its stance will go (consensus-ui SPEC
+// 5.6). The protocol is planned in docs/CONSENSUS.md and not built yet, so
+// this is a quiet placeholder.
+interface Props { group: string }
+const { group } = Astro.props;
+---
+<div class="how">
+  <span class="ht">How {group} tell BipWatch</span>
+  <span class="hs">Coming soon</span>
+</div>
+<style>
+  .how { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; background: var(--inset); border-radius: 14px; padding: 14px 16px; }
+  .ht { font-size: 13.5px; color: var(--fg-2); }
+  .hs { font-size: 12px; color: var(--faint); }
+</style>

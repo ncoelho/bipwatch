@@ -1,0 +1,237 @@
+---
+// The consensus widget on soft-fork BIP pages, between the lifecycle bar and
+// the hero (consensus-ui SPEC 5.3). Three states from the verdict: gathering
+// positions (Draft), consensus mode (Complete) and reached (Deployed). The
+// chain row reads sample blocks until the chain series is collected.
+import { canonicalName, loadPeople, type BipBundle } from '@bipwatch/data';
+import { CHAIN_RULES, chainModel, gatesOf, positions, type GateResult } from '../../lib/consensus.ts';
+import { activation, chainPeriod, poolNames } from '../../data/consensus-sample.ts';
+import { isPending } from '../../lib/view.ts';
+import BlockCube from './BlockCube.astro';
+import GateTrack from './GateTrack.astro';
+import PeriodGrid from './PeriodGrid.astro';
+import PoolBars from './PoolBars.astro';
+import SampleBadge from './SampleBadge.astro';
+
+interface Props { bundle: BipBundle }
+const { bundle } = Astro.props;
+const { bip } = bundle;
+const r = gatesOf(bundle);
+const people = positions(bundle, canonicalName(loadPeople()));
+const current = people.filter((p) => !p.stale);
+const vShort = bip.version ? `v${bip.version.split('.').slice(0, 2).join('.')}` : '';
+const vFull = bip.version ? `v${bip.version}` : '';
+const pending = bundle.claims.some(isPending);
+const fmt = new Intl.NumberFormat('en-US');
+const day = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const monthYear = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const fullDate = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'];
+const plural = (n: number, one: string, many = `${one}s`) => `${fmt.format(n)} ${n === 1 ? one : many}`;
+const short = bip.title.split(':')[0];
+
+// The chain row: sample blocks, read under the BIP's rule when it has one.
+const chain = chainPeriod();
+const names = poolNames();
+const rule = r.widgetState === 'consensus-mode' ? CHAIN_RULES[bip.number] : undefined;
+const m = chainModel(chain.data.blocks, rule);
+const last12 = m.states.slice(-12);
+const act = r.widgetState === 'reached' ? activation(bip.number) : null;
+const a = act?.data;
+
+// What the widget says, per state.
+const evidence: GateResult['evidence'] = { ...r.evidence };
+let eyebrow: string, head: string, lead: string, big: string, bigSub = '', tags: { c: string; t: string }[] = [], facts: [string, string][], cta: string;
+const latest = people[0];
+if (r.widgetState === 'reached') {
+  eyebrow = 'Consensus reached · active on mainnet';
+  if (a) {
+    head = `Enforced on mainnet since block ${fmt.format(a.active_height)}`;
+    lead = `Activated with ${a.method}: miners signaled on bit ${a.bit} and reached the threshold of ${a.threshold}, locking in at block ${fmt.format(a.locked_in_height)} on ${fullDate(a.locked_in_date)}. The rules took effect on ${fullDate(a.active_date)}.`;
+    bigSub = `since ${monthYear(a.active_date)}`;
+    Object.assign(evidence, { runs_in_full_node: a.first_release, activation_method: `${a.method}, bit ${a.bit}`, signaling_lockin: `Locked in ${monthYear(a.locked_in_date)}`, active_mainnet: `Since ${monthYear(a.active_date)}` });
+    facts = [['Lock-in', `block ${fmt.format(a.locked_in_height)}`], ['Active', `block ${fmt.format(a.active_height)}`], ['Method', a.method]];
+  } else {
+    head = 'Active on mainnet';
+    lead = `BIP ${bip.number} is Deployed. How its activation went is not recorded in BipWatch yet.`;
+    facts = [['Status', 'Deployed'], ['Spoken', plural(people.length, 'person', 'people')]];
+  }
+  big = 'Active';
+  tags = [{ c: 'good', t: 'Active' }, ...(a ? [{ c: 'sample', t: 'Facts not yet in data/' }] : [])];
+  cta = 'See how activation went →';
+} else if (r.widgetState === 'consensus-mode') {
+  eyebrow = 'Consensus mode · soft fork';
+  const n = r.blocking.length;
+  head = n ? `Not ready to activate: ${n === 1 ? 'one gate is' : `${WORDS[n] ?? n} gates are`} blocking` : 'No gate is blocking';
+  const runs = r.gates.runs_in_full_node === 'pass' ? ' and runs in Bitcoin Core' : r.gates.runs_in_full_node === 'part' ? ` and runs in ${r.implementations.filter(([, s]) => ['shipped', 'merged'].includes(s)).map(([x]) => x).join(', ') || 'test builds'}` : '';
+  const still = [r.openObjections ? plural(r.openObjections, 'objection') : '', r.gates.activation_method === 'open' ? 'no activation method in the spec' : ''].filter(Boolean);
+  lead = `The spec is complete${runs}.${still.length ? ` Still open: ${still.join(', and ')}.` : ''}`;
+  big = String(r.passed);
+  bigSub = 'of 7 gates passed';
+  tags = [...(n ? [{ c: 'accent', t: `${n} blocking` }] : []), ...(pending ? [{ c: 'warn', t: 'Pending review' }] : [])];
+  facts = [['Spoken', plural(people.length, 'person', 'people')], ...(vFull ? [[`On ${vFull}`, String(current.length)] as [string, string]] : []), ...(latest ? [['Latest', `${day(latest.latest.source.date ?? latest.latest.provenance.extracted)}, ${latest.name}`] as [string, string]] : [])];
+  cta = 'Open the Consensus tab →';
+} else {
+  eyebrow = 'Soft fork · gathering positions';
+  head = 'Still a Draft: the spec has to settle first';
+  lead = [
+    people.length ? `${plural(people.length, 'person has', 'people have')} a position on the proposal${vShort ? `, ${fmt.format(current.length)} of them on ${vShort}` : ''}.` : 'Nobody has a recorded position on the proposal yet.',
+    r.openObjections ? `${plural(r.openObjections, 'objection is', 'objections are')} open.` : '',
+  ].filter(Boolean).join(' ');
+  big = String(r.passed);
+  bigSub = 'of 7 gates passed';
+  tags = [{ c: 'layer', t: 'Draft' }, ...(pending ? [{ c: 'warn', t: 'Pending review' }] : [])];
+  facts = [['Spoken', plural(people.length, 'person', 'people')], ...(vShort ? [[`On ${vShort}`, String(current.length)] as [string, string]] : []), ['Open objections', String(r.openObjections)]];
+  cta = 'Open the Consensus tab →';
+}
+const shown = { ...r, evidence };
+
+const reading = rule
+  ? { line: `${m.per100} of every 100 blocks would already be valid under BIP ${bip.number}`, sub: `Read from each block's coinbase, no signal needed · ${plural(m.failing, 'block')} this period would fail`, cube: (s: string) => s as 'ok' | 'bad' | 'grey' }
+  : r.widgetState === 'reached'
+    ? { line: a ? `Every block since ${fmt.format(a.active_height)} enforces ${short}` : `Every block enforces ${short}`, sub: a ? `Locked in at block ${fmt.format(a.locked_in_height)} after miners signaled on bit ${a.bit}` : 'Activation details are not recorded yet', cube: () => 'ok' as const }
+    : r.widgetState === 'consensus-mode'
+      ? { line: 'Nothing to read in blocks yet', sub: 'This rule does not show in blocks before activation, and there is no deployment to signal for.', cube: () => 'grey' as const }
+      : { line: 'Nothing to read in blocks yet', sub: 'A Draft has no rule to check and no deployment to signal for. This lights up once it does.', cube: () => 'grey' as const };
+// The lock-in period is drawn as an illustration until the chain series exists.
+const illustrative = (() => {
+  let z = 3;
+  return Array.from({ length: 2016 }, () => ((z = (z * 16807) % 2147483647), z / 2147483647 < 0.96 ? 'ok' : 'grey') as 'ok' | 'grey');
+})();
+const open = r.widgetState === 'consensus-mode';
+const id = `chain-${bip.number}`;
+---
+<section class:list={['cw', r.widgetState]} aria-label={`Consensus status: ${eyebrow}`}>
+  <div class="top">
+    <div class="intro">
+      <div class="eyebrow">{eyebrow}</div>
+      <h2>{head}</h2>
+      <p>{lead}</p>
+    </div>
+    <div class="side">
+      <div class="big"><span class:list={['n', { word: big === 'Active' }]}>{big}</span>{bigSub && <span class="bs">{bigSub}</span>}</div>
+      <div class="tags">{tags.map((t) => <span class={`pill ${t.c}`}>{t.t}</span>)}</div>
+    </div>
+  </div>
+
+  <GateTrack result={shown} />
+
+  <div class="chain" data-acc data-start={open ? 'open' : 'closed'}>
+    <div class="ch">
+      <ol class="mini" aria-label={rule ? `Latest 12 blocks: ${last12.filter((s) => s === 'ok').length} already valid under BIP ${bip.number}` : `Latest 12 blocks: ${reading.line.toLowerCase()}`}>
+        {last12.map((s, i) => (
+          <li><BlockCube kind={reading.cube(s)} w={28} /><span class:list={['link', { fade: i === last12.length - 1 }]} aria-hidden="true"></span></li>
+        ))}
+        <li><BlockCube kind="ghost" w={28} /></li>
+      </ol>
+      <div class="read"><span class="rl">{reading.line}</span><span class="rs">{reading.sub}</span></div>
+      <button type="button" class="tog" aria-expanded="true" aria-controls={id} data-acc-btn>
+        <span data-acc-label>Hide blocks</span>
+        <svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      </button>
+    </div>
+    <div class="acc" id={id} data-acc-body>
+      <div class="accin">
+        <div class="inner">
+          {r.widgetState === 'reached' ? (
+            a ? (
+              <>
+                <div class="gh"><span class="gt">The lock-in period · 2,016 blocks ending at {fmt.format(a.locked_in_height)}</span><span class="gm">Green = signaled on bit {a.bit} · lock-in needed {a.threshold}</span></div>
+                <PeriodGrid states={illustrative} label="Illustration of the lock-in period, mostly signaling" />
+                <div class="gf"><span class="pill sample">Illustrative shape · real counts come with the chain series</span></div>
+              </>
+            ) : (
+              <p class="none">Activation details for BIP {bip.number} are not recorded yet.</p>
+            )
+          ) : (
+            <>
+              <div class="gh"><span class="gt">This difficulty period · {fmt.format(m.mined)} of 2,016 blocks mined</span><span class="gm">{rule ? 'One square = one block · orange if it would fail' : 'No deployment, so no signaling window'}</span></div>
+              <PeriodGrid states={m.states} label={rule ? `${m.valid} of ${m.mined} blocks already valid under BIP ${bip.number}` : `No block carries a signal for BIP ${bip.number}`} />
+              {rule && m.worst && (
+                <div class="pools">
+                  <PoolBars pools={m.pools} names={names} rule={true} key={false} />
+                  <span class="pn">{names[m.worst.id] ?? m.worst.id} mined the most blocks that would fail ({m.worst.failing} of {m.worst.blocks}).</span>
+                </div>
+              )}
+              <div class="gf">
+                <SampleBadge sample={chain.sample} text={rule ? 'Sample · until the chain series is collected' : `Sample period · BIP ${bip.number} has nothing to measure yet`} />
+                <a href={`/consensus/?bip=${bip.number}`}>Open the chain view on the Consensus page →</a>
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="facts">{facts.map(([k, v]) => <span><span class="k">{k}</span> {v}</span>)}</div>
+    <a class="cta" href="#consensus">{cta}</a>
+  </div>
+</section>
+
+<script>
+  // Folds the chain row; without JavaScript every row stays open.
+  for (const acc of document.querySelectorAll<HTMLElement>('[data-acc]')) {
+    const btn = acc.querySelector<HTMLButtonElement>('[data-acc-btn]')!;
+    const label = acc.querySelector<HTMLElement>('[data-acc-label]')!;
+    const set = (on: boolean) => {
+      acc.classList.toggle('shut', !on);
+      btn.setAttribute('aria-expanded', String(on));
+      label.textContent = on ? 'Hide blocks' : 'Show blocks';
+    };
+    set(acc.dataset.start === 'open');
+    btn.addEventListener('click', () => set(acc.classList.contains('shut')));
+  }
+</script>
+
+<style>
+  .cw { margin-top: 12px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+  .cw.reached { background: #0B1A14; border-color: #1F4A3A; }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px 24px; flex-wrap: wrap; }
+  .intro { display: flex; flex-direction: column; gap: 6px; max-width: 640px; }
+  .gathering-positions .eyebrow { color: var(--muted); }
+  .reached .eyebrow { color: #7FDDBF; }
+  h2 { margin: 0; font-size: 24px; letter-spacing: -0.015em; line-height: 1.2; font-weight: 650; }
+  .intro p { margin: 0; font-size: 14.5px; color: var(--fg-2); }
+  .side { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  .big { display: flex; align-items: baseline; gap: 6px; }
+  .n { font-family: var(--mono); font-size: 40px; font-weight: 600; line-height: 1; }
+  .gathering-positions .n { color: var(--muted); }
+  .n.word { font-family: var(--sans); font-size: 34px; font-weight: 650; color: #7FDDBF; }
+  .bs { font-size: 14px; color: var(--muted); }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .chain { background: var(--inset); border-radius: 14px; padding: 12px 14px; }
+  .ch { display: flex; align-items: center; gap: 14px 20px; flex-wrap: wrap; }
+  .mini { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; flex: 0 1 auto; min-width: 0; overflow: hidden; }
+  .mini li { display: flex; align-items: center; flex: none; }
+  .link { display: block; width: 8px; height: 3px; border-radius: 2px; background: var(--line-strong); margin: 0 1px; }
+  .link.fade { opacity: 0.5; }
+  .read { flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .rl { font-size: 14px; font-weight: 600; }
+  .rs { font-size: 12.5px; color: var(--faint); }
+  .tog { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--panel); color: var(--fg); font: inherit; font-size: 13.5px; font-weight: 550; flex: none; cursor: pointer; }
+  .chev { transition: transform 0.3s ease; transform: rotate(180deg); }
+  .shut .chev { transform: rotate(0deg); }
+  .acc { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 0.35s ease; }
+  .shut .acc { grid-template-rows: 0fr; }
+  .accin { overflow: hidden; min-height: 0; }
+  .inner { display: flex; flex-direction: column; gap: 12px; padding-top: 14px; margin-top: 14px; border-top: 1px solid var(--line); transition: opacity 0.35s ease; }
+  .shut .inner { opacity: 0; }
+  .gh { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 16px; flex-wrap: wrap; font-size: 13px; }
+  .gt { font-weight: 600; }
+  .gm { color: var(--faint); }
+  .pools { display: flex; flex-direction: column; gap: 6px; }
+  .pn { font-size: 12.5px; color: var(--muted); }
+  .gf { display: flex; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; align-items: center; font-size: 13px; }
+  .none { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .foot { display: flex; justify-content: space-between; align-items: center; gap: 10px 20px; flex-wrap: wrap; padding-top: 12px; border-top: 1px solid var(--line); }
+  .reached .foot { border-top-color: #1F4A3A; }
+  .facts { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; font-size: 13px; color: var(--fg-2); }
+  .k { color: var(--faint); }
+  .cta { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 12px; background: var(--card); color: var(--fg); text-decoration: none; font-weight: 600; font-size: 14px; }
+  .consensus-mode .cta { background: var(--fg); color: #000; }
+  .reached .cta { background: #3FBF9A; color: #03140E; }
+  @media (max-width: 640px) { .side { align-items: flex-start; } .tags { justify-content: flex-start; } }
+  @media (prefers-reduced-motion: reduce) { .acc, .inner, .chev { transition: none; } }
+</style>

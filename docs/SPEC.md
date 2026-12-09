@@ -119,7 +119,7 @@ Six dimensions, each scored 0 to 5 (5 = no help needed, `null` = not enough evid
 
 ### Consensus signaling module (designed, not built)
 
-For BIPs in `needs-consensus`. **Planned in `docs/CONSENSUS.md` (2026-12-08)**: four groups, how each one signals, and the order of work. The UI is specified in `docs/consensus-ui/SPEC.md` (four views: a Consensus tab, `/consensus/`, a widget on BIP pages and a homepage module). Design decisions already made:
+For BIPs in `needs-consensus`. **Planned in `docs/CONSENSUS.md` (2026-12-08)**: four groups, how each one signals, and the order of work. The UI is specified in `docs/consensus-ui/SPEC.md` (four views: a Consensus tab, `/consensus/`, a widget on BIP pages and a homepage module), built 2026-12-08 in `site/src/components/consensus/` with the gates and positions in `site/src/lib/consensus.ts`; miners, economic nodes, companies and sentiment still read the sample fixtures and say so. Design decisions already made:
 
 - Rows are four stakeholder groups (owner, 2026-12-08; replaces the earlier six): devs & companies, miners, economic nodes, public sentiment. Sentiment is context only, never part of a verdict.
 - Vocabulary is Bitcoin Core's review language: Concept ACK, Approach ACK, ACK, NACK, conditional (condition stated), needs research, no public position. Objections get their own list with status open / addressed / disputed.
@@ -216,7 +216,7 @@ flowchart TD
 | GitHub reviews and issues | schedule | hourly |
 | Delving Bitcoin | schedule | 30 min |
 | Mailing list | schedule | hourly |
-| Chain headers (version bits) | schedule, only while a deployment signals | 10 min |
+| Chain blocks (coinbase rules, version bits) | schedule | 30 min |
 | Node versions | schedule | daily |
 | LLM extraction | new linked items | hourly batch |
 | Spec-change check | commit touching a tracked BIP | on event |
@@ -415,7 +415,7 @@ Re-running any collector with the same cursor must not create duplicates (`conte
 
 ### 6.3 Chain and network series
 
-Only for consensus BIPs (54, 448 and later picks). Version-bit signaling per retarget window from block headers, node client-version shares from a crawler, written to Postgres and exported as daily CSV into `data/series/`. Not needed for BIP 352, whose adoption is wallet coverage.
+Only for consensus BIPs (54, 448 and later picks). Version-bit signaling per retarget window from block headers, node client-version shares from a crawler, written to Postgres and exported as daily CSV into `data/series/`. **Blocks built 2026-12-08** (`packages/collect/src/chain.ts`, workflow `chain.yml`): every 30 minutes, each new block of the current and previous difficulty period from the public mempool.space API (pool attribution, version, coinbase nLockTime and nSequence, coinbase tag) into `chain_blocks`; code checks BIP 54's coinbase rule itself and warns when the API's own reading disagrees. The build exports the current period to `data/generated/chain-period.json` (not committed) instead of a CSV; the consensus views read it and drop the Sample badge. Node versions are not collected yet. Not needed for BIP 352, whose adoption is wallet coverage.
 
 ### 6.4 Signed contribution intake
 

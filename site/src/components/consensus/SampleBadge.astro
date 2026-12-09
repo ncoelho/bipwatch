@@ -1,0 +1,10 @@
+---
+// The dashed "Sample" pill (consensus-ui SPEC 3.5). Rendered only when the
+// data it labels is sample, so a real source removes it.
+interface Props { sample: boolean; text?: string }
+const { sample, text = 'Sample' } = Astro.props;
+---
+{sample && <span class="pill sample">{text}</span>}
+<style>
+
+</style>

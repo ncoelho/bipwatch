@@ -1,0 +1,657 @@
+---
+// The Consensus tab on soft-fork BIP pages (consensus-ui SPEC 5.1): is it
+// safe to activate? The signal map and verdict, then each group: miners and
+// economic nodes (sample), developers (real, from stance claims) with a
+// timeline and companies (sample), and public sentiment (sample, context
+// only). Without JavaScript the first selection renders; the script
+// (lib/consensus-tab.ts) adds focus and selection, kept in ?focus= and ?who=.
+import { canonicalName, loadPeople, type BipBundle, type Claim } from '@bipwatch/data';
+import { CHAIN_RULES, LANE_OF, VERDICT, blockingLine, chainModel, gatesOf, openObjections, positions, silent, type Lane, type Person } from '../../lib/consensus.ts';
+import { MAP, SECTORS, T0, TICKS, initials, path, place, sentimentTicks, stack, xOf, type Dot, type Kind } from '../../lib/consensus-map.ts';
+import { chainPeriod, companyList, economicNodes, poolList, poolNames, publicSentiment } from '../../data/consensus-sample.ts';
+import { SOURCE_LABEL } from '../../lib/view.ts';
+import BlockCube from './BlockCube.astro';
+import GateTrack from './GateTrack.astro';
+import HowTheyTellUs from './HowTheyTellUs.astro';
+import SampleBadge from './SampleBadge.astro';
+
+interface Props { bundle: BipBundle }
+const { bundle } = Astro.props;
+const { bip } = bundle;
+const canon = canonicalName(loadPeople());
+const r = gatesOf(bundle);
+const people = positions(bundle, canon);
+const quiet = silent(bundle, canon);
+const objections = openObjections(bundle);
+const ver = bip.version;
+const vLabel = ver ? `v${ver}` : 'the current spec';
+const current = people.filter((p) => !p.stale);
+const authors = new Set(bip.authors.map(canon));
+const fmt = new Intl.NumberFormat('en-US');
+const fullDate = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const month = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const dated = (c: Claim) => c.source.date ?? c.provenance.extracted;
+const STANCE: Record<string, string> = { 'concept-ack': 'Concept ACK', 'approach-ack': 'Approach ACK', ack: 'ACK', nack: 'NACK', conditional: 'Conditional', 'needs-research': 'Needs research' };
+const LANE_LABEL: Record<Lane, string> = { ack: 'ACK', conditional: 'Conditional', nack: 'NACK' };
+const claimsBy = new Map<string, number>();
+for (const c of bundle.claims) if (c.subject?.type === 'person') claimsBy.set(canon(c.subject.name), (claimsBy.get(canon(c.subject.name)) ?? 0) + 1);
+
+// Data check: names in this BIP's claims that differ only in case or punctuation.
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+const byNorm = new Map<string, Set<string>>();
+for (const c of bundle.claims) if (c.subject?.type === 'person') {
+  const n = canon(c.subject.name);
+  byNorm.set(norm(n), (byNorm.get(norm(n)) ?? new Set()).add(n));
+}
+const dupes = [...byNorm.values()].filter((s) => s.size > 1).map((s) => [...s]);
+
+// Sample groups.
+const pools = poolList();
+const econ = economicNodes();
+const companies = companyList();
+const mood = publicSentiment();
+const chain = chainPeriod();
+const rule = CHAIN_RULES[bip.number];
+const m = chainModel(chain.data.blocks, rule);
+const poolBlocks = new Map(m.pools.map((p) => [p.id, p]));
+const KIND_OF_STANCE = (s: string | null | undefined): Kind => (s && LANE_OF[s]) || 'silent';
+const ECON_KIND: Record<string, Kind> = { enforcing: 'ack', committed: 'conditional', silent: 'silent', opposed: 'nack' };
+
+// The signal map.
+const devDots = people.map((p) => ({ id: p.name, group: 'signed' as const, kind: p.lane as Kind, weight: p.history.length, current: !p.stale, sample: false, size: Math.min(13, 7 + p.history.length * 0.25) * 1.3 }));
+const quietDots = quiet.slice(0, 15).map((q) => ({ id: `silent:${q.name}`, group: 'signed' as const, kind: 'silent' as Kind, weight: q.claims, current: true, sample: false, size: 7 * 1.3 }));
+const companyDots = companies.data.map((c) => ({ id: `co:${c.id}`, group: 'signed' as const, kind: KIND_OF_STANCE(c.stance), weight: 1, current: true, sample: companies.sample, size: 8 * 1.3 }));
+const minerDots = pools.data.map((p) => ({ id: `pool:${p.id}`, group: 'miners' as const, kind: KIND_OF_STANCE(p.stance), weight: p.hashrate_pct, current: true, sample: pools.sample, size: (8 + p.hashrate_pct * 0.9) * 1.3 }));
+const extra = { ...econ.data.totals };
+for (const e of econ.data.entities) extra[e.status]--;
+const econDots = [
+  ...econ.data.entities.map((e) => ({ id: `econ:${e.id}`, group: 'econ' as const, kind: ECON_KIND[e.status], weight: 9, current: true, sample: econ.sample, size: 13 * 1.3 })),
+  ...(['enforcing', 'committed', 'silent', 'opposed'] as const).flatMap((s) => Array.from({ length: Math.max(0, extra[s]) }, (_, i) => ({ id: `econ:${s}-${i}`, group: 'econ' as const, kind: ECON_KIND[s], weight: 6, current: true, sample: econ.sample, size: 11 * 1.3 }))),
+];
+const dots: Dot[] = [
+  ...place(minerDots, SECTORS.miners.from, SECTORS.miners.to, [...SECTORS.miners.rows]),
+  ...place(econDots, SECTORS.econ.from, SECTORS.econ.to, [...SECTORS.econ.rows]),
+  ...place([...devDots, ...quietDots, ...companyDots], SECTORS.signed.from, SECTORS.signed.to, [...SECTORS.signed.rows]),
+];
+const ticks = sentimentTicks(mood.data.ring_ticks);
+
+// Who each dot is, for the selection card.
+interface Sel { group: string; name: string; label: string; kind: Kind; v?: string; stale?: boolean; text: string; evidence: string; link?: { href: string; label: string }; sample: boolean }
+const selOf: Record<string, Sel> = {};
+for (const p of people) {
+  const c = p.latest;
+  selOf[p.name] = {
+    group: authors.has(p.name) ? 'Developer · author' : 'Developer',
+    name: p.name,
+    label: STANCE[c.stance!] ?? c.stance!,
+    kind: p.lane,
+    v: p.stale ? `${c.applies_to_version && c.applies_to_version !== '0.0.0' ? `on v${c.applies_to_version}` : 'before versions'} · spec changed since` : `on ${vLabel}`,
+    stale: p.stale,
+    text: c.statement,
+    evidence: `Extracted from ${SOURCE_LABEL[c.source.type] ?? c.source.type} · ${dated(c)}${c.source.verified ? ' · quote matched' : ''} · not signed`,
+    link: { href: c.source.url, label: 'Open the message' },
+    sample: false,
+  };
+}
+for (const q of quiet.slice(0, 15))
+  selOf[`silent:${q.name}`] = { group: 'Developer', name: q.name, label: 'No stance on the proposal yet', kind: 'silent', text: `Took part in BIP ${bip.number} discussion (${q.claims} claims: reviews, tasks or changes) but has not said where they stand on the proposal itself.`, evidence: `From data/bips/${String(bip.number).padStart(4, '0')}/claims`, sample: false };
+for (const c of companies.data)
+  selOf[`co:${c.id}`] = { group: 'Company · sample', name: c.name, label: c.stance ? STANCE[c.stance] : 'No statement', kind: KIND_OF_STANCE(c.stance), v: c.kind, text: c.statement, evidence: 'Sample company', sample: true };
+for (const p of pools.data) {
+  const t = poolBlocks.get(p.id);
+  selOf[`pool:${p.id}`] = { group: 'Miner · sample', name: p.name, label: p.label, kind: KIND_OF_STANCE(p.stance), v: `${p.hashrate_pct}% of hashrate`, text: p.note, evidence: rule && t ? `${t.valid} of its ${t.blocks} blocks this period follow the coinbase rule` : 'Sample pool', sample: true };
+}
+for (const e of econ.data.entities)
+  selOf[`econ:${e.id}`] = { group: 'Economic node · sample', name: e.name, label: e.label, kind: ECON_KIND[e.status], v: e.kind, text: e.proof, evidence: 'Sample entity', sample: true };
+for (const d of econDots.filter((d) => !selOf[d.id]))
+  selOf[d.id] = { group: 'Economic node · sample', name: 'Tracked entity', label: d.kind === 'silent' ? 'No statement' : d.kind === 'ack' ? 'Enforcing' : d.kind === 'nack' ? 'Opposed' : 'Committed', kind: d.kind, text: 'Sample entry.', evidence: 'Sample entity', sample: true };
+const first = people.find((p) => authors.has(p.name) && !p.stale) ?? people[0];
+const defaultWho = first?.name ?? dots[0]?.id ?? '';
+const sel0 = selOf[defaultWho];
+
+// The verdict.
+const verdict = VERDICT[r.widgetState];
+const verdictText =
+  r.widgetState === 'reached'
+    ? `Active on mainnet. The gates passed; positions from before activation are not reconstructed.`
+    : `${r.passed} of 7 readiness gates passed${r.blocking.length ? `, and ${blockingLine(r)} ${r.blocking.length === 1 ? 'blocks' : 'block'} activation` : ''}. ${people.length} developers have a position on the proposal; miners, economic nodes and companies show sample data until their sources exist.`;
+const groups = [
+  { key: 'miners', title: 'Miners', tag: chain.sample ? 'Sample' : 'Real', sub: r.gates.activation_method === 'pass' ? 'Signaling is read from block headers' : 'Nothing to signal yet: no deployment in the spec', value: rule ? `${m.per100}%` : '—', status: rule ? 'of blocks already valid' : 'Waits for gate 5', icon: 'empty' },
+  { key: 'econ', title: 'Economic nodes', tag: 'Sample', sub: 'Committed to enforce, from their own statements', value: `${econ.data.totals.enforcing} of ${econ.data.totals.tracked}`, status: 'Enforcing', icon: 'half' },
+  { key: 'signed', title: 'Devs & companies', tag: 'Real', sub: `${people.length} developers have a stance · ${current.length} on ${vLabel} · ${objections.length} open objections`, value: String(people.length), status: 'Not signed yet', icon: 'half' },
+  { key: 'sentiment', title: 'Public sentiment', tag: 'Sample', sub: 'Unverified · not in the verdict', value: fmt.format(mood.data.responses), status: 'Responses · context only', icon: 'dashed' },
+];
+
+// The stance timeline.
+const band = r.widgetState !== 'gathering-positions' && bip.status_since ? bip.status_since : null;
+const lanes = (['ack', 'conditional', 'nack'] as Lane[]).map((lane) => {
+  const list = people.filter((p) => p.lane === lane);
+  const { faces, levels } = stack(list, (p) => dated(p.latest));
+  return { lane, label: LANE_LABEL[lane], meta: `${list.length} ${list.length === 1 ? 'person' : 'people'} · ${list.filter((p) => !p.stale).length} on ${vLabel}`, faces, height: 16 + levels * 36 };
+});
+const shownCompanies = companies.data.filter((c) => c.stance);
+const personOf: Record<string, { ini: string; name: string; role: string; label: string; kind: Kind; v: string; stale: boolean; text: string; quote?: string; src: string; url: string; path: { lane: Lane; date: string }[]; trail: { lane: Lane; x: number }[]; sample: boolean }> = {};
+for (const p of people) {
+  const c = p.latest;
+  const hist = p.history.map((h) => ({ lane: LANE_OF[h.stance!], date: dated(h) }));
+  personOf[p.name] = {
+    ini: initials(p.name),
+    name: p.name,
+    role: `${authors.has(p.name) ? 'Author' : 'Developer'} · ${p.history.length} ${p.history.length === 1 ? 'stance' : 'stances'} on the proposal · ${claimsBy.get(p.name) ?? 0} claims on BIP ${bip.number}`,
+    label: STANCE[c.stance!] ?? c.stance!,
+    kind: p.lane,
+    v: selOf[p.name].v!,
+    stale: p.stale,
+    text: c.statement,
+    quote: c.source.quote,
+    src: `${SOURCE_LABEL[c.source.type] ?? c.source.type} · ${dated(c)}${c.source.verified ? ' · quote matched' : ''}`,
+    url: c.source.url,
+    path: path(hist),
+    trail: hist.slice(0, -1).map((h) => ({ lane: h.lane, x: xOf(h.date) })),
+    sample: false,
+  };
+}
+const p0 = first ? personOf[first.name] : null;
+
+// Miners.
+const top = Math.max(1, ...m.pools.map((p) => p.blocks));
+const poolRows = m.pools.map((t) => {
+  const p = pools.data.find((x) => x.id === t.id);
+  return { name: poolNames()[t.id] ?? p?.name ?? t.id, blocks: t.blocks, label: p?.label ?? '', kind: KIND_OF_STANCE(p?.stance), note: p?.note ?? '', valid: t.valid, failing: t.failing, pct: t.blocks ? Math.round((t.valid / t.blocks) * 100) : 0, w: (t.blocks / top) * 100 };
+});
+const worst = m.worst ? (poolNames()[m.worst.id] ?? m.worst.id) : undefined;
+
+const STANCE_CLASS: Record<Kind, string> = { ack: 'k-ack', conditional: 'k-cond', nack: 'k-nack', silent: 'k-silent' };
+const json = (v: unknown) => JSON.stringify(v).replace(/</g, '\\u003c');
+---
+<div class="ctab" data-ctab data-default-who={defaultWho}>
+  {dupes.length > 0 && (
+    <div class="check">
+      <span><strong>Data check:</strong> {dupes.length} {dupes.length === 1 ? 'person appears' : 'people appear'} under more than one spelling ({dupes.map((d) => d.join(' / ')).join(', ')}). Each counts once only after they are merged.</span>
+      <a href="https://github.com/ncoelho/bipwatch/blob/main/data/people.yaml">Merge them in people.yaml</a>
+    </div>
+  )}
+
+  <div class="head">
+    <div>
+      <div class="eyebrow">Consensus · soft fork</div>
+      <h2>Is it safe to activate?</h2>
+      <p>Groups are ordered by what makes a soft fork safe. Tap a group to isolate it, or any dot to see who it is.</p>
+    </div>
+    <div class="pills"><span class="pill good">Real: developers</span><span class="pill sample">Sample: companies, miners, economic nodes, sentiment</span></div>
+  </div>
+
+  <section class="panel wheelpanel" aria-labelledby="h-wheel">
+    <div class="cols">
+      <div class="mapcol">
+        <div><div class="mini-eye">Signal map</div><h3 id="h-wheel">Who stands where</h3><p class="lead">One dot per developer, company, pool or economic node with a known position. The outer ring is public sentiment.</p></div>
+        <div class="map" role="group" aria-label="Signal map: every dot is one developer, company, miner or economic node. The outer ring is public sentiment." data-focus="">
+          <svg class="rings" viewBox={`0 0 ${MAP.w} ${MAP.h}`} aria-hidden="true">
+            <g class="ticks">
+              {ticks.map((t, i) => <rect class={`t-${t}`} x={MAP.cx - 1} y={MAP.cy - MAP.ticks} width="2" height="19" rx="1" transform={`rotate(${i * 3} ${MAP.cx} ${MAP.cy})`} />)}
+            </g>
+            <circle cx={MAP.cx} cy={MAP.cy} r={MAP.ring} fill="none" stroke="var(--line)" />
+          </svg>
+          <div class="core" aria-hidden="true"><span>Verdict</span><strong>{verdict}</strong></div>
+          <button type="button" class="lab lab-signed" data-focus-btn="signed" aria-pressed="false">Devs &amp; companies</button>
+          <button type="button" class="lab lab-miners" data-focus-btn="miners" aria-pressed="false">Miners</button>
+          <button type="button" class="lab lab-econ" data-focus-btn="econ" aria-pressed="false">Economic nodes</button>
+          {dots.map((d) => (
+            <button
+              type="button"
+              class:list={['dot', STANCE_CLASS[d.kind], { stale: !d.current, sample: d.sample }]}
+              data-dot={d.id}
+              data-group={d.group}
+              aria-pressed={d.id === defaultWho ? 'true' : 'false'}
+              aria-label={`${d.sample ? 'Sample, ' : ''}${selOf[d.id]?.name ?? d.id}, ${selOf[d.id]?.label ?? d.kind}${d.current ? '' : ', before the current spec'}`}
+              style={`left:${((d.x / MAP.w) * 100).toFixed(2)}%;top:${((d.y / MAP.h) * 100).toFixed(2)}%;width:${((d.size / MAP.w) * 100).toFixed(2)}%`}
+            ></button>
+          ))}
+        </div>
+      </div>
+
+      <div class="verdict">
+        <div class="mini-eye">Verdict</div>
+        <div class="vbig">{verdict}.</div>
+        <p>{verdictText}</p>
+        <ul class="groups">
+          {groups.map((g) => (
+            <li>
+              <button type="button" class="grp" data-focus-btn={g.key} aria-pressed="false">
+                <span class={`gico ${g.icon}`} aria-hidden="true"></span>
+                <span class="gmain"><span class="gt"><span class="gtt">{g.title}</span><span class:list={['gtag', { real: g.tag === 'Real' }]}>{g.tag}</span></span><span class="gs">{g.sub}</span></span>
+                <span class="gv"><span class="gvn">{g.value}</span><span class="gvs">{g.status}</span></span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <div class="gatestrip">
+          <div class="gsh"><span>Readiness gates</span><span><span class="mono">{r.passed} of 7</span><span class="faint">{r.blocking.length ? ` · ${r.blocking.length} blocking` : ''}</span></span></div>
+          <GateTrack result={r} compact />
+          {r.blocking.length > 0 && <span class="gsb">Blocking: {blockingLine(r)}.</span>}
+        </div>
+      </div>
+    </div>
+
+    <div class="below">
+      <div class="selcard" aria-live="polite" data-sel-card>
+        {sel0 && (
+          <>
+            <div class="sch"><span class="sg" data-f="group">{sel0.group}</span><span class="pill sample" data-f="sample" hidden={!sel0.sample ? true : undefined}>Sample</span></div>
+            <div class="sn" data-f="name">{sel0.name}</div>
+            <div class="schips"><span class={`chip ${STANCE_CLASS[sel0.kind]}`} data-f="label">{sel0.label}</span><span class:list={['chip', 'ver', { stale: sel0.stale }]} data-f="v" hidden={!sel0.v ? true : undefined}>{sel0.v}</span></div>
+            <div class="st" data-f="text">{sel0.text}</div>
+            <div class="se" data-f="evidence">{sel0.evidence}</div>
+            <a class="sl" data-f="link" href={sel0.link?.href ?? '#'} hidden={!sel0.link ? true : undefined}>{sel0.link?.label ?? ''}</a>
+          </>
+        )}
+      </div>
+      <ul class="legend" aria-label="Legend">
+        <li><span class="ld k-ack"></span>Signaling, enforcing or ACK</li>
+        <li><span class="ld k-cond"></span>Conditional, committed or needs research</li>
+        <li><span class="ld k-nack"></span>Objection or NACK</li>
+        <li><span class="ld k-silent"></span>Took part, no stance on the proposal yet</li>
+        <li><span class="ld k-ack stale"></span>Stance made before the current spec</li>
+        <li><span class="ld k-ack sample"></span>Sample data</li>
+        <li><span class="ld tick"></span>Outer ring: public sentiment, unverified</li>
+        <li class="lnote">Dot size = hashrate share; for developers, how many statements</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="sechead">
+    <div class="eyebrow">Four groups, four ways to say where they stand</div>
+    <h2>How each group tells BipWatch</h2>
+    <p>Each group answers a different question: miners whether their blocks are ready, economic nodes whether they will enforce, developers and companies where they stand on the proposal. Public sentiment is context only.</p>
+  </div>
+
+  <div class="sections">
+    <div class="pair">
+      <section class="panel grpsec" aria-labelledby="h-miners" data-sec="miners">
+        <div class="sh"><div><div class="mini-eye">Readiness</div><h3 id="h-miners">Miners</h3></div><SampleBadge sample={chain.sample} text="Sample · until the chain series is collected" /></div>
+        <p class="lead">Miners answer in the blocks they mine. {rule ? `For BIP ${bip.number} that can be read today, before any signal exists: does each block already follow the new rule?` : 'This rule does not show in blocks before activation; signaling needs a deployment first.'}</p>
+        <div class="mhead">
+          <BlockCube kind={rule ? 'ok' : 'grey'} w={46} />
+          <div class="mht">
+            {rule ? (
+              <><div><span class="big ok">{m.per100}%</span><span class="muted"> of this period's blocks already valid</span></div><div class="faint">{fmt.format(m.valid)} of {fmt.format(m.mined)} · {fmt.format(m.failing)} would fail{worst ? `, most from ${worst}` : ''}</div></>
+            ) : (
+              <><div class="mhn">Nothing to read in blocks yet</div><div class="faint">The chain view lights up once the rule or a deployment can be read.</div></>
+            )}
+          </div>
+          <a href={`/consensus/?bip=${bip.number}`}>See every block →</a>
+        </div>
+        {rule && (
+          <div>
+            <div class="rowhead"><span>Pools, by share of this period's blocks</span><span>Valid · would fail · what the pool says</span></div>
+            <ul class="pools">
+              {poolRows.map((p) => (
+                <li>
+                  <div class="pr1"><span class="pn">{p.name}</span><span class="mono pb">{p.blocks} blocks</span>{p.label && <span class={`chip ${STANCE_CLASS[p.kind]}`}>{p.label}</span>}</div>
+                  <div class="pr2"><span class="track" style={`width:${p.w.toFixed(1)}%`}><span class="ok" style={`flex:${p.valid} 1 0`}></span><span class="bad" style={`flex:${p.failing} 1 0`}></span></span><span class:list={['pp', { warn: p.failing > 0 }]}>{p.pct}% valid</span></div>
+                  {p.note && <div class="pnote">{p.note}</div>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        <div class="vbits">
+          <div class="vb1">
+            <span class="cubes" aria-hidden="true"><BlockCube kind="grey" w={22} /><span class="lk"></span><BlockCube kind="grey" w={22} /><span class="lk"></span><BlockCube kind="ghost" w={22} /></span>
+            <div class="vbt"><div class="vbh">Version-bit signaling: nothing to signal yet</div><div class="muted">Needs a deployment in the spec (gate 5). Then each 2,016-block period fills toward the lock-in line.</div></div>
+            <span class="pill accent">Waits for gate 5</span>
+          </div>
+          <div class="vbar"><span class="mark"></span><span class="ml">90%</span></div>
+        </div>
+        <HowTheyTellUs group="miners" />
+      </section>
+
+      <section class="panel grpsec" aria-labelledby="h-econ" data-sec="econ">
+        <div class="sh"><div><div class="mini-eye">Enforcement</div><h3 id="h-econ">Economic nodes</h3></div><SampleBadge sample={econ.sample} /></div>
+        <p class="lead">Exchanges, custodians and payment companies that will reject blocks breaking the new rules. Their enforcement is what makes activation safe.</p>
+        <div>
+          <div class="ebar" role="img" aria-label={`${econ.data.totals.enforcing} enforcing, ${econ.data.totals.committed} committed, ${econ.data.totals.silent} silent, ${econ.data.totals.opposed} opposed`}>
+            <span class="k-ack" style={`flex:${econ.data.totals.enforcing} 1 0`}></span><span class="k-cond" style={`flex:${econ.data.totals.committed} 1 0`}></span><span class="k-silent" style={`flex:${econ.data.totals.silent} 1 0`}></span><span class="k-nack" style={`flex:${econ.data.totals.opposed} 1 0`}></span>
+          </div>
+          <div class="ecounts">
+            {[['Enforcing', econ.data.totals.enforcing], ['Committed', econ.data.totals.committed], ['Silent', econ.data.totals.silent], ['Opposed', econ.data.totals.opposed]].map(([k, n]) => <div><div class="en mono">{n}</div><div class="muted">{k}</div></div>)}
+          </div>
+          <p class="faint enote">{econ.data.totals.tracked} tracked entities, counted, not weighted: there is no public, verifiable source for volume share yet.</p>
+        </div>
+        <ul class="erows">
+          {econ.data.entities.map((e) => (
+            <li><div class="er1"><span class="en1"><span class="enm">{e.name}</span><span class="faint">{e.kind}</span></span><span class={`chip ${STANCE_CLASS[ECON_KIND[e.status]]}`}>{e.label}</span></div><div class="faint">{e.proof}</div></li>
+          ))}
+        </ul>
+        <HowTheyTellUs group="economic nodes" />
+      </section>
+    </div>
+
+    <section class="panel grpsec" aria-labelledby="h-signed" data-sec="signed">
+      <div class="sh"><div><div class="mini-eye">Statements</div><h3 id="h-signed">Developers &amp; companies</h3></div><div class="pills"><span class="pill good">Real: developers</span><SampleBadge sample={companies.sample} text="Sample: companies" /></div></div>
+      <p class="lead">Each person's latest stance on the proposal, placed by when they made it{band ? `; the green line marks when ${vLabel} reached ${bip.status === 'Deployed' ? 'its status' : 'Complete'}` : ''}. Tap a face to see how their stance moved.</p>
+      {people.length === 0 ? (
+        <p class="none">No positions on the proposal have been extracted yet.</p>
+      ) : (
+        <div class="tlwrap"><div class="tl" data-who={p0?.name ?? ''}>
+          <div class="tlrow tlaxis">
+            <span></span>
+            <div class="axis">
+              <span class="tk first">earlier</span>
+              {TICKS.map((t) => <span class="tk mono" style={`left:${t.x.toFixed(2)}%`}>{t.label}</span>)}
+              {band && <span class="bandl" style={`left:calc(${xOf(band).toFixed(2)}% + 6px)`}>{ver ? `v${ver} · ` : ''}{bip.status === 'Deployed' ? 'Deployed' : 'Complete'}</span>}
+            </div>
+          </div>
+          {lanes.map((l) => (
+            <div class="tlrow">
+              <div class="lanel"><span class="lt"><span class={`ld ${STANCE_CLASS[l.lane]}`}></span>{l.label}</span><span class="faint">{l.meta}</span></div>
+              <div class="track" style={`height:${l.height}px`}>
+                <span class="gut" aria-hidden="true"></span>
+                {band && <span class="band" style={`left:${xOf(band).toFixed(2)}%`} aria-hidden="true"></span>}
+                {band && <span class="bline" style={`left:${xOf(band).toFixed(2)}%`} aria-hidden="true"></span>}
+                {people.flatMap((p) => personOf[p.name].trail.filter((t) => t.lane === l.lane).map((t) => <span class={`trail ${STANCE_CLASS[l.lane]}`} data-trail={p.name} style={`left:calc(${t.x.toFixed(2)}% - 4px);top:${l.height / 2 - 4}px`} hidden aria-hidden="true"></span>))}
+                {l.faces.map((f) => (
+                  <button type="button" class:list={['face', STANCE_CLASS[l.lane], { stale: f.person.stale }]} data-face={f.person.name} aria-pressed={f.person.name === p0?.name ? 'true' : 'false'} aria-label={`${f.person.name}, ${STANCE[f.person.latest.stance!]}, ${dated(f.person.latest)}${f.person.stale ? `, before ${vLabel}` : ', on the current spec'}`} style={`left:calc(${f.x.toFixed(2)}% - 15px);top:${8 + f.level * 36}px`}>
+                    {initials(f.person.name)}{f.person.changed && <span class="badge" aria-hidden="true"></span>}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
+          {shownCompanies.length > 0 && (
+            <div class="tlrow">
+              <div class="lanel"><span class="lt"><span class="ld sample k-silent"></span>Companies</span><span class="faint">{shownCompanies.length} · sample</span></div>
+              <div class="track comp" style="height:46px">
+                {shownCompanies.map((c, i) => <span class={`face co ${STANCE_CLASS[KIND_OF_STANCE(c.stance)]}`} style={`left:calc(${(90 + i * 3.6).toFixed(2)}% - 15px);top:7px`} title={`${c.name}, sample, ${STANCE[c.stance!]}`}>{initials(c.name)}</span>)}
+              </div>
+            </div>
+          )}
+        </div></div>
+      )}
+      <ul class="tlleg">
+        <li><span class="sw k-ack"></span>Latest stance, on the current spec</li>
+        <li><span class="sw k-ack stale"></span>Made before {vLabel}</li>
+        <li><span class="sw dotw"></span>Stance changed over time · tap to see the path</li>
+        <li><span class="sw samp"></span>Sample</li>
+      </ul>
+
+      <div class="pbelow">
+        {p0 && (
+          <article class="pcard" aria-live="polite" data-person-card>
+            <div class="pch"><span class={`av ${STANCE_CLASS[p0.kind]}`} data-p="ini">{p0.ini}</span><div><div class="pn2" data-p="name">{p0.name}</div><div class="muted" data-p="role">{p0.role}</div></div></div>
+            <div class="schips"><span class={`chip ${STANCE_CLASS[p0.kind]}`} data-p="label">{p0.label}</span><span class:list={['chip', 'ver', { stale: p0.stale }]} data-p="v">{p0.v}</span><span class="chip prov">Extracted · not signed</span></div>
+            <p class="ptext" data-p="text">{p0.text}</p>
+            <blockquote data-p="quote" hidden={!p0.quote ? true : undefined}><span data-p="q">“{p0.quote}”</span><span class="qsrc" data-p="src">{p0.src}</span></blockquote>
+            <div class="ppath" data-p="pathbox" hidden={p0.path.length < 2 ? true : undefined}>
+              <span class="faint">How their stance moved</span>
+              <div class="pchips" data-p="path">{p0.path.map((x, i) => <span class={`chip ${STANCE_CLASS[x.lane]}`}>{i ? '→ ' : ''}{LANE_LABEL[x.lane]} from {month(x.date)}</span>)}</div>
+            </div>
+            <div class="pact"><button type="button" class="btn" disabled title="Not available yet">Ask to sign</button><a class="btn ghost" data-p="url" href={p0.url}>Open the message</a></div>
+          </article>
+        )}
+        <div class="quiet">
+          <div class="mini-eye">Took part, no stance on the proposal yet · {quiet.length}</div>
+          <div class="qchips">{quiet.slice(0, 15).map((q) => <button type="button" class="qc" data-dot-ref={`silent:${q.name}`}>{q.name} <span class="mono faint">{q.claims}</span></button>)}</div>
+          <div class="faint">Reviewed code, raised tasks or commented on changes, but never said where they stand on the proposal itself. They are the first people to ask.</div>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="oh">Open objections <span class="faint">· {objections.length} open, newest first</span></h4>
+        <ul class="objs">
+          {objections.slice(0, 4).map((o, i) => (
+            <li><span class="mono on">#{i + 1}</span><div class="ob"><div class="obt">{o.statement}</div><div class="muted">Raised by {o.subject ? canon(o.subject.name) : 'unknown'} · {o.source.date ? fullDate(o.source.date) : 'undated'}</div></div><span class="pill accent">Open</span></li>
+          ))}
+        </ul>
+        {objections.length > 4 && <a href="#needs" class="morelink">All {objections.length} open objections in What it needs →</a>}
+      </div>
+      <HowTheyTellUs group="developers and companies" />
+    </section>
+
+    <section class="sent" aria-labelledby="h-sent" data-sec="sentiment">
+      <div class="sl1">
+        <div><div class="mini-eye">Context only</div><h3 id="h-sent">Public sentiment</h3><div class="pills"><span class="pill">Unverified · not in the verdict</span><SampleBadge sample={mood.sample} /></div></div>
+        <div>
+          <div class="sbar"><span class="k-ack" style={`flex:${mood.data.support_pct} 1 0`}></span><span class="mid" style={`flex:${mood.data.unsure_pct} 1 0`}></span><span class="k-nack" style={`flex:${mood.data.oppose_pct} 1 0`}></span></div>
+          <div class="snums"><span><span class="mono sn2">{mood.data.support_pct}%</span><span class="muted"> support</span></span><span class="muted">{mood.data.unsure_pct}% unsure</span><span><span class="mono sn2">{mood.data.oppose_pct}%</span><span class="muted"> oppose</span></span></div>
+          <div class="faint">{fmt.format(mood.data.responses)} responses in the last {mood.data.window_days} days · Nostr polls {fmt.format(mood.data.by_source.nostr_polls)} · forum polls {fmt.format(mood.data.by_source.forum_polls)}</div>
+        </div>
+        <div>
+          <div class="muted">Support, last {mood.data.support_by_week_pct.length} weeks</div>
+          <div class="weeks">{mood.data.support_by_week_pct.map((w, i, a) => <span class:list={['wk', { now: i === a.length - 1 }]} style={`height:${((w / 100) * 64).toFixed(1)}px`}></span>)}</div>
+          <div class="wl faint"><span>{mood.data.support_by_week_pct[0]}%</span><span>{mood.data.support_by_week_pct.at(-1)}%</span></div>
+        </div>
+        <p class="muted">One person can answer many times, so this shows the mood without counting it toward consensus.</p>
+        <button type="button" class="btn" disabled title="Not available yet">Add your view</button>
+      </div>
+      <div class="sl2"><HowTheyTellUs group="people" /></div>
+    </section>
+  </div>
+</div>
+<script type="application/json" id="ctab-data" set:html={json({ sel: selOf, person: personOf })} />
+
+<script>
+  import { initConsensusTab } from '../../lib/consensus-tab.ts';
+  initConsensusTab();
+</script>
+
+<style>
+  .ctab { display: flex; flex-direction: column; gap: 20px; }
+  .check { display: flex; justify-content: space-between; align-items: center; gap: 8px 16px; flex-wrap: wrap; background: var(--accent-ground); border-radius: 14px; padding: 12px 16px; font-size: 14px; color: #F2D9C4; }
+  .check strong { color: #FFB88A; }
+  .check a { color: #FFB88A; font-size: 13px; }
+  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+  .head h2, .sechead h2 { margin: 6px 0 0; font-size: 34px; letter-spacing: -0.02em; line-height: 1.12; font-weight: 650; }
+  .head p, .sechead p { margin: 6px 0 0; color: var(--muted); font-size: 15px; max-width: 760px; }
+  .pills { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .panel { background: var(--panel); border: 1px solid var(--panel-border); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+  .mini-eye { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); font-weight: 600; }
+  h3 { margin: 2px 0 0; font-size: 20px; font-weight: 650; }
+  .lead { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+  .muted { color: var(--muted); font-size: 13px; }
+  .faint { color: var(--faint); font-size: 12.5px; }
+  .cols { display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: flex-start; }
+  .mapcol { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  .map { position: relative; width: 100%; max-width: 510px; aspect-ratio: 510 / 564; margin: 0 auto; }
+  .rings { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ticks rect { opacity: 0.4; transition: opacity 200ms; }
+  .t-support { fill: #5E9BFF; }
+  .t-unsure { fill: #7C8596; }
+  .t-oppose { fill: #FF8F45; }
+  .core { position: absolute; left: 50%; top: 50%; width: 23.5%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: var(--card); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .core span { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+  .core strong { font-size: clamp(12px, 3.4vw, 18px); font-weight: 650; line-height: 1.15; }
+  .lab { position: absolute; border: 0; background: transparent; padding: 4px 6px; min-height: 44px; font: inherit; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; color: var(--muted); cursor: pointer; transition: opacity 200ms; }
+  .lab[aria-pressed='true'] { color: var(--info-ink); }
+  .lab-signed { left: 2%; top: 2%; }
+  .lab-miners { right: 2%; top: 2%; }
+  .lab-econ { left: 50%; bottom: 0; transform: translateX(-50%); white-space: nowrap; }
+  .dot { position: absolute; padding: 0; border: 0; border-radius: 50%; aspect-ratio: 1; transform: translate(-50%, -50%); cursor: pointer; transition: opacity 200ms; }
+  /* A larger hit area than the dot itself. */
+  .dot::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; }
+  .dot.stale { opacity: 0.4; }
+  .dot.sample { outline: 1px dashed #6A6488; outline-offset: 1px; }
+  .dot[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--panel), 0 0 0 4px var(--fg); z-index: 2; opacity: 1; }
+  .k-ack { background: #5E9BFF; }
+  .k-cond { background: #B8A6FF; }
+  .k-nack { background: #FF8F45; }
+  .k-silent { background: var(--panel); box-shadow: inset 0 0 0 1.5px #7C8596; }
+  /* Focus: the other groups fade. */
+  .map[data-focus='miners'] .dot:not([data-group='miners']),
+  .map[data-focus='econ'] .dot:not([data-group='econ']),
+  .map[data-focus='signed'] .dot:not([data-group='signed']),
+  .map[data-focus='sentiment'] .dot { opacity: 0.12; }
+  .map[data-focus='miners'] .lab:not(.lab-miners), .map[data-focus='econ'] .lab:not(.lab-econ), .map[data-focus='signed'] .lab:not(.lab-signed), .map[data-focus='sentiment'] .lab { opacity: 0.3; }
+  .map[data-focus='sentiment'] .ticks rect { opacity: 0.95; }
+  .map[data-focus]:not([data-focus='']):not([data-focus='sentiment']) .ticks rect { opacity: 0.1; }
+  .verdict { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding-left: 28px; border-left: 1px solid var(--line); }
+  .vbig { font-size: 44px; line-height: 1.05; font-weight: 650; letter-spacing: -0.02em; }
+  .verdict p { margin: 0; color: var(--fg-2); }
+  .groups { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; }
+  .groups li + li { border-top: 1px solid var(--line); }
+  .grp { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 12px 8px; border-radius: 10px; min-height: 60px; border: 0; background: transparent; color: var(--fg); font: inherit; cursor: pointer; }
+  .grp[aria-pressed='true'] { background: var(--info-ground); box-shadow: inset 0 0 0 1px var(--info); }
+  .gico { width: 14px; height: 14px; border-radius: 50%; flex: none; box-sizing: border-box; }
+  .gico.empty { border: 2px solid var(--muted); }
+  .gico.half { border: 2px solid #5E9BFF; background: linear-gradient(90deg, #5E9BFF 50%, transparent 50%); }
+  .gico.dashed { border: 2px dashed #7C8596; }
+  .gmain { flex: 1 1 auto; min-width: 0; }
+  .gt { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .gtt { font-weight: 600; font-size: 15px; }
+  .gtag { font-size: 11px; padding: 1px 7px; border-radius: 999px; border: 1px dashed #6A6488; color: #C9C3E8; }
+  .gtag.real { border: 0; background: var(--good-soft); color: var(--good-ink); }
+  .gs { display: block; font-size: 13px; color: var(--muted); }
+  .gv { text-align: right; flex: none; }
+  .gvn { display: block; font-weight: 600; font-size: 18px; font-family: var(--mono); }
+  .gvs { display: block; font-size: 12px; color: var(--fg-2); }
+  .gatestrip { display: flex; flex-direction: column; gap: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .gsh { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); }
+  .gsh .mono { color: var(--fg); }
+  .gsb { font-size: 12.5px; color: var(--faint); }
+  .below { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; padding-top: 20px; border-top: 1px solid var(--line); }
+  .selcard { flex: 2 1 420px; min-width: 0; background: var(--card); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+  .sch { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+  .sg { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); font-weight: 600; }
+  .sn { font-size: 20px; font-weight: 650; line-height: 1.2; }
+  .schips { display: flex; gap: 6px; flex-wrap: wrap; }
+  :global(.ctab .chip) { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; white-space: nowrap; }
+  :global(.ctab .chip[hidden]) { display: none; }
+  :global(.ctab .chip.k-ack) { background: rgba(94, 155, 255, 0.16); color: #A9C9FF; }
+  :global(.ctab .chip.k-cond) { background: rgba(184, 166, 255, 0.16); color: #D4CAFF; }
+  :global(.ctab .chip.k-nack) { background: rgba(255, 143, 69, 0.16); color: #FFB88A; }
+  :global(.ctab .chip.k-silent) { background: rgba(255, 255, 255, 0.07); color: #B4BBC8; box-shadow: none; }
+  :global(.ctab .chip.ver) { background: var(--good-soft); color: var(--good-ink); }
+  :global(.ctab .chip.ver.stale) { background: var(--warn-soft); color: var(--warn); }
+  :global(.ctab .chip.prov) { background: var(--line-strong); color: var(--fg-2); }
+  .st { font-size: 14.5px; color: var(--fg-2); }
+  .se { font-size: 12.5px; color: var(--faint); }
+  .sl { font-size: 13px; }
+  .legend { flex: 1 1 260px; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--fg-2); }
+  .legend li { display: flex; align-items: center; gap: 10px; }
+  .lnote { font-size: 12px; color: var(--faint); }
+  .ld { width: 10px; height: 10px; border-radius: 50%; flex: none; display: inline-block; box-sizing: border-box; }
+  .ld.stale { opacity: 0.4; }
+  .ld.sample { outline: 1px dashed #6A6488; outline-offset: 1px; }
+  .ld.tick { width: 2px; height: 12px; border-radius: 1px; background: #7C8596; margin: 0 4px; }
+  .sechead { margin-top: 36px; }
+  .sections { display: flex; flex-direction: column; gap: 20px; }
+  .pair { display: flex; flex-wrap: wrap; gap: 20px; }
+  .pair .grpsec { flex: 1 1 480px; }
+  .sh { display: flex; justify-content: space-between; align-items: center; gap: 8px 16px; flex-wrap: wrap; }
+  .grpsec .lead { margin-top: -8px; }
+  .mhead { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 14px 16px; border-radius: 14px; background: var(--inset); }
+  .mht { flex: 1 1 220px; min-width: 0; }
+  .big { font-family: var(--mono); font-size: 34px; font-weight: 600; letter-spacing: -0.02em; }
+  .big.ok { color: #7FDDBF; }
+  .mhn { font-size: 15px; font-weight: 600; }
+  .mhead a { font-size: 13px; flex: none; }
+  .rowhead { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--faint); margin-bottom: 4px; gap: 8px; flex-wrap: wrap; }
+  .pools, .erows, .objs { list-style: none; margin: 0; padding: 0; }
+  .pools li { padding: 10px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+  .pr1 { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; }
+  .pn { flex: 1 1 140px; min-width: 0; font-weight: 550; font-size: 14px; }
+  .pb { font-size: 12.5px; color: var(--muted); }
+  .pr2 { display: flex; align-items: center; gap: 10px; }
+  .pr2 .track { display: flex; height: 8px; border-radius: 4px; overflow: hidden; gap: 2px; min-width: 8px; }
+  .pr2 .ok { background: #3FBF9A; }
+  .pr2 .bad { background: #E0702E; }
+  .pp { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+  .pp.warn { color: #FFB88A; }
+  .pnote { font-size: 12.5px; color: var(--faint); }
+  .vbits { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: 14px; background: var(--inset); }
+  .vb1 { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .cubes { display: flex; align-items: center; flex: none; }
+  .cubes .lk { display: block; width: 6px; height: 3px; background: var(--line-strong); border-radius: 2px; }
+  .vbt { flex: 1 1 200px; min-width: 0; }
+  .vbh { font-size: 15px; font-weight: 600; }
+  .vbar { position: relative; height: 10px; border-radius: 5px; background: var(--line); margin-bottom: 14px; }
+  .vbar .mark { position: absolute; left: 90%; top: -5px; bottom: -5px; width: 2px; background: var(--faint); border-radius: 1px; }
+  .vbar .ml { position: absolute; left: 90%; top: 14px; transform: translateX(-50%); font-size: 11.5px; color: var(--faint); font-family: var(--mono); }
+  .ebar { display: flex; height: 28px; border-radius: 8px; overflow: hidden; gap: 2px; }
+  .ebar .k-silent { background: transparent; box-shadow: none; border: 1px dashed #5A5A63; box-sizing: border-box; }
+  .ecounts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+  .en { font-size: 22px; font-weight: 650; }
+  .enote { margin: 10px 0 0; }
+  .erows li { padding: 10px 0; border-top: 1px solid var(--line); }
+  .er1 { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; }
+  .en1 { flex: 1 1 150px; min-width: 0; display: flex; flex-direction: column; }
+  .enm { font-weight: 550; font-size: 14px; }
+  .tlwrap { overflow-x: auto; }
+  .tl { min-width: 900px; display: flex; flex-direction: column; gap: 6px; }
+  .tlrow { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: stretch; }
+  .axis { position: relative; height: 22px; }
+  .tk { position: absolute; top: 0; transform: translateX(-50%); font-size: 11.5px; color: var(--faint); }
+  .tk.first { left: 0; transform: none; }
+  .bandl { position: absolute; top: 0; font-size: 11.5px; color: #7FDDBF; font-weight: 600; white-space: nowrap; }
+  .lanel { display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 8px 0; }
+  .lt { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; }
+  .track { position: relative; border-radius: 10px; background: #141417; }
+  .track.comp { border: 1px dashed var(--line-strong); box-sizing: border-box; }
+  .gut { position: absolute; left: 7%; top: 0; bottom: 0; width: 1px; background: var(--line); }
+  .band { position: absolute; right: 0; top: 0; bottom: 0; background: rgba(63, 191, 154, 0.07); border-radius: 0 10px 10px 0; }
+  .bline { position: absolute; top: -4px; bottom: -4px; width: 2px; background: #3FBF9A; border-radius: 1px; }
+  .trail { position: absolute; width: 8px; height: 8px; border-radius: 50%; opacity: 0.55; z-index: 1; box-shadow: none; }
+  .trail[hidden] { display: none; }
+  .face { position: absolute; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font: inherit; font-size: 11px; font-weight: 650; color: #08142B; cursor: pointer; z-index: 2; }
+  .face::after { content: ''; position: absolute; inset: -7px; border-radius: 50%; }
+  .face.k-cond { color: #150F2B; }
+  .face.k-nack { color: #2B1204; }
+  .face.stale { color: var(--fg); }
+  .face.stale.k-ack { background: rgba(94, 155, 255, 0.28); box-shadow: inset 0 0 0 1.5px #5E9BFF; }
+  .face.stale.k-cond { background: rgba(184, 166, 255, 0.28); box-shadow: inset 0 0 0 1.5px #B8A6FF; }
+  .face.stale.k-nack { background: rgba(255, 143, 69, 0.28); box-shadow: inset 0 0 0 1.5px #FF8F45; }
+  .face[aria-pressed='true'] { outline: 2px solid var(--fg); outline-offset: 2px; z-index: 3; }
+  .face.co { cursor: default; color: var(--fg); border: 1.5px dashed #6A6488; box-sizing: border-box; opacity: 0.8; }
+  .badge { position: absolute; right: -1px; top: -1px; width: 9px; height: 9px; border-radius: 50%; background: var(--fg); box-shadow: 0 0 0 2px var(--panel); }
+  .tlleg { list-style: none; margin: 0; padding: 0; display: flex; gap: 16px; flex-wrap: wrap; font-size: 12.5px; color: var(--fg-2); }
+  .tlleg li { display: flex; align-items: center; gap: 6px; }
+  .sw { width: 18px; height: 18px; border-radius: 50%; display: inline-block; box-sizing: border-box; }
+  .sw.stale { background: rgba(94, 155, 255, 0.28); box-shadow: inset 0 0 0 1.5px #5E9BFF; }
+  .sw.dotw { width: 8px; height: 8px; background: var(--fg); }
+  .sw.samp { border: 1.5px dashed #6A6488; }
+  .pbelow { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; padding-top: 18px; border-top: 1px solid var(--line); }
+  .pcard { flex: 3 1 440px; min-width: 0; background: var(--card); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+  .pch { display: flex; align-items: center; gap: 12px; }
+  .av { width: 44px; height: 44px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; font-weight: 650; font-size: 14px; color: #08142B; }
+  .pn2 { font-weight: 650; font-size: 17px; }
+  .ptext { margin: 0; font-size: 14.5px; }
+  blockquote { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--panel); font-size: 13px; color: var(--fg-2); }
+  blockquote[hidden] { display: none; }
+  .qsrc { display: block; margin-top: 4px; font-size: 12px; color: #7FDDBF; }
+  .ppath { display: flex; flex-direction: column; gap: 6px; }
+  .ppath[hidden] { display: none; }
+  .pchips { display: flex; gap: 4px; flex-wrap: wrap; }
+  .pact { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 0; background: var(--fg); color: #000; font: inherit; font-size: 14px; font-weight: 600; text-decoration: none; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn.ghost { background: var(--line-strong); color: var(--fg); }
+  .quiet { flex: 2 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+  .qchips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .qc { min-height: 36px; padding: 4px 12px; border-radius: 999px; border: 0; background: var(--card); color: var(--fg-2); font: inherit; font-size: 13px; cursor: pointer; }
+  .oh { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
+  .objs li { display: flex; gap: 8px 12px; padding: 12px 0; border-top: 1px solid var(--line); align-items: flex-start; flex-wrap: wrap; }
+  .on { color: var(--faint); font-size: 13px; flex: none; width: 28px; padding-top: 2px; }
+  .ob { flex: 1 1 220px; min-width: 0; }
+  .obt { font-weight: 550; font-size: 14.5px; }
+  .morelink { font-size: 13.5px; }
+  .none { margin: 0; color: var(--muted); }
+  .sent { background: #0B0B0D; border: 1px dashed var(--line-strong); border-radius: 18px; padding: 24px; display: flex; flex-wrap: wrap; gap: 24px 40px; }
+  .sl1 { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+  .sl2 { flex: 1 1 300px; min-width: 0; }
+  .sl1 .pills { margin-top: 8px; }
+  .sbar { display: flex; height: 12px; border-radius: 6px; overflow: hidden; gap: 2px; }
+  .sbar span { opacity: 0.8; }
+  .sbar .mid { background: #5A5A63; }
+  .snums { display: flex; justify-content: space-between; margin-top: 10px; font-size: 13px; gap: 8px; }
+  .sn2 { font-weight: 600; font-size: 18px; }
+  .weeks { height: 64px; display: flex; align-items: flex-end; gap: 6px; border-bottom: 1px solid var(--line-strong); margin-top: 8px; }
+  .wk { display: block; flex: 1 1 0; border-radius: 3px 3px 0 0; background: rgba(94, 155, 255, 0.35); }
+  .wk.now { background: rgba(94, 155, 255, 0.75); }
+  .wl { display: flex; justify-content: space-between; margin-top: 4px; }
+  .sl1 p { margin: 0; }
+  .sl1 .btn { align-self: flex-start; }
+  @media (max-width: 960px) {
+    .verdict { padding-left: 0; border-left: 0; padding-top: 20px; border-top: 1px solid var(--line); }
+  }
+  @media (prefers-reduced-motion: reduce) { .dot, .lab, .ticks rect { transition: none; } }
+</style>

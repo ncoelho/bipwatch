@@ -1,0 +1,31 @@
+---
+// One block as an isometric cube (consensus-ui SPEC 3.3). kind: ok (valid
+// under the rule, or signaling), bad (would be invalid), grey (nothing to
+// check), ghost (not mined yet). Colour is never the only carrier: large
+// cubes carry a ✓ or ✕, and every cube has a label.
+interface Props { kind: 'ok' | 'bad' | 'grey' | 'ghost'; w: number; glyph?: boolean; label?: string }
+const { kind, w, glyph = false, label } = Astro.props;
+const F = { ok: ['#6FE0BE', '#2FA383', '#1D6F58'], bad: ['#FFB07A', '#E0702E', '#8F4419'], grey: ['#3A3A42', '#2A2A30', '#1E1E22'] } as const;
+const f = kind === 'ghost' ? null : F[kind];
+const h = Math.round((w * 92) / 84);
+---
+<svg class="cube" width={w} height={h} viewBox="0 0 84 92" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
+  {f ? (
+    <>
+      <polygon points="42,4 80,23 42,42 4,23" fill={f[0]} />
+      <polygon points="4,23 42,42 42,88 4,69" fill={f[1]} />
+      <polygon points="42,42 80,23 80,69 42,88" fill={f[2]} />
+      {glyph && kind === 'ok' && <path d="M31 23 l8 6 l14 -11" fill="none" stroke="#03140E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />}
+      {glyph && kind === 'bad' && <path d="M34 16 l16 14 M50 16 l-16 14" fill="none" stroke="#2A1205" stroke-width="4" stroke-linecap="round" />}
+    </>
+  ) : (
+    <g fill="none" stroke="#5A5A63" stroke-width="2" stroke-dasharray="5 4">
+      <polygon points="42,4 80,23 42,42 4,23" />
+      <polygon points="4,23 42,42 42,88 4,69" />
+      <polygon points="42,42 80,23 80,69 42,88" />
+    </g>
+  )}
+</svg>
+<style>
+  .cube { display: block; flex: none; }
+</style>

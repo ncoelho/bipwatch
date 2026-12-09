@@ -1,0 +1,178 @@
+---
+// The homepage's soft-fork module (consensus-ui SPEC 5.4), below Needs
+// attention (owner, 2026-12-08): which soft fork
+// is closest to activation and what blocks it, the next four in line, and
+// the last soft fork activated. Ordered by gates, never by agreement.
+import { canonicalName, loadAll, loadPeople, type Claim } from '@bipwatch/data';
+import { BLOCKER_WORDS, GATES, GATE_CHIP, blockingLine, rank, softForks } from '../../lib/consensus.ts';
+import { activation } from '../../data/consensus-sample.ts';
+import { bipHref } from '../../lib/view.ts';
+
+interface Props { from?: string; to?: string }
+const { from, to } = Astro.props;
+const canon = canonicalName(loadPeople());
+const forks = softForks(loadAll(), canon);
+const open = (s: string) => s === 'Draft' || s === 'Complete';
+const tracked = rank(forks.filter((f) => f.tracked && open(f.result.status)).map((f) => f.result));
+const untracked = forks.filter((f) => !f.tracked && open(f.result.status)).length;
+const byNumber = new Map(forks.map((f) => [f.result.bip, f.bundle]));
+const lead = tracked[0];
+const next = tracked.slice(1, 5);
+const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
+// This week: claims whose source date falls in the week export's range.
+const inWeek = (c: Claim) => !!from && !!to && !!c.source.date && c.source.date >= from && c.source.date <= to;
+const weekOf = (bip: number) => (byNumber.get(bip)?.claims ?? []).filter(inWeek);
+const KIND: Record<string, [string, string]> = { stance: ['stance', 'stances'], objection: ['objection', 'objections'], task: ['task', 'tasks'], 'open-question': ['open question', 'open questions'], implementation: ['implementation update', 'implementation updates'] };
+const summary = (claims: Claim[]) => {
+  if (!claims.length) return '';
+  const kinds = Object.entries(claims.reduce<Record<string, number>>((a, c) => ((a[c.kind] = (a[c.kind] ?? 0) + 1), a), {}))
+    .sort((a, b) => b[1] - a[1])
+    .filter(([k]) => KIND[k])
+    .slice(0, 3)
+    .map(([k, n]) => `${n} ${KIND[k][n === 1 ? 0 : 1]}`);
+  const who = Object.entries(claims.reduce<Record<string, number>>((a, c) => (c.subject?.type === 'person' ? ((a[canon(c.subject.name)] = (a[canon(c.subject.name)] ?? 0) + 1), a) : a), {}))
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 2)
+    .map(([n]) => n);
+  return `${plural(claims.length, 'new claim')}${kinds.length ? `: ${kinds.join(', ')}` : ''}${who.length ? `. Most from ${who.join(' and ')}` : ''}.`;
+};
+const leadWeek = lead ? summary(weekOf(lead.bip)) : '';
+const busiest = next.map((r) => ({ r, n: weekOf(r.bip).length })).sort((a, b) => b.n - a.n)[0];
+const why = (r: (typeof tracked)[number]) => {
+  const b = byNumber.get(r.bip)!;
+  const people = forks.find((f) => f.result.bip === r.bip)!.result.people;
+  return [
+    `${r.status}${b.bip.version ? ` v${b.bip.version}` : ', not versioned'}`,
+    b.claims.length ? plural(r.openObjections, 'open objection') : 'nothing extracted yet',
+    people ? `${plural(people, 'person has', 'people have')} spoken` : '',
+  ].filter(Boolean).join(' · ');
+};
+const headline = lead ? (lead.blocking.length ? `BIP ${lead.bip} is closest to activation, but ${BLOCKER_WORDS[lead.blocking[0]]}` : `BIP ${lead.bip} is closest to activation`) : 'No open soft fork is tracked yet';
+// The last soft fork activated, when its facts are known.
+const lastActive = forks.filter((f) => f.result.status === 'Deployed').map((f) => activation(f.result.bip)).find(Boolean)?.data;
+const monthYear = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const STEP = ['Spec complete', 'Runs in a full node', 'Objections answered', 'Every group has spoken', 'Activation method', 'Signaling, lock-in', 'Active on mainnet'];
+---
+<section class="cwrap" aria-labelledby="h-road">
+<div class="shead">
+  <div class="eyebrow">Across soft forks</div>
+  <h2 id="h-road">Road to activation</h2>
+  <p class="lead">Every open soft fork against the same seven gates, from a finished spec to rules enforced on mainnet.</p>
+</div>
+<div class="panel ch">
+  <h3 class="ph3">{headline}</h3>
+
+  {lead && (
+    <div class="cols">
+      <a class="leadcard" href={`${bipHref(lead.bip)}#consensus`}>
+        <div class="lh">
+          <div class="lt">
+            <div class="lchips"><span class="pill info">Closest</span><span class="pill mono">BIP {lead.bip}</span><span class={`pill ${lead.status === 'Complete' ? 'info' : 'layer'}`}>{lead.status}</span></div>
+            <span class="ltitle">{lead.title}</span>
+          </div>
+          <div class="lscore"><span class="mono n">{lead.passed}</span><span class="muted"> of 7 gates</span></div>
+        </div>
+        <ol class="track" aria-label={`Readiness gates for BIP ${lead.bip}`}>
+          {GATES.map((g, i) => (
+            <li class={`s-${lead.gates[g.key]}`}><span class="bar" aria-hidden="true"></span><span class="lab">{STEP[i]}<span class="sr">: {GATE_CHIP[lead.gates[g.key]]}</span></span></li>
+          ))}
+        </ol>
+        <div class="lnotes">
+          {lead.blocking.length > 0 && <div><span class="blk">Blocked by </span><span class="fg2">{blockingLine(lead)}.</span></div>}
+          {leadWeek && <div class="week"><span class="wd" aria-hidden="true"></span><span class="fg2"><strong>This week:</strong> {leadWeek}</span></div>}
+        </div>
+        <span class="go">Open BIP {lead.bip}'s Consensus tab →</span>
+      </a>
+
+      <div class="next">
+        <div class="nh">Next in line</div>
+        {next.map((r, i) => (
+          <a class:list={['nrow', { near: i < 2 }]} href={`${bipHref(r.bip)}#consensus`}>
+            <span class="n1"><span class="nt"><span class="mono num">BIP {r.bip}</span><span class="title">{r.title}</span></span><span class="mono num">{r.passed} of 7</span></span>
+            <span class="bars" role="img" aria-label={`Gates: ${GATES.map((g) => `${g.label} ${GATE_CHIP[r.gates[g.key]].toLowerCase()}`).join(', ')}`}>{GATES.map((g) => <span class={`b s-${r.gates[g.key]}`}></span>)}</span>
+            <span class="why">{why(r)}</span>
+            {busiest && busiest.r.bip === r.bip && busiest.n > 0 && <span class="wk">Busiest this week: {summary(weekOf(r.bip))}</span>}
+          </a>
+        ))}
+        {untracked > 0 && <a class="more" href="/consensus/">{untracked} more open soft forks not tracked yet →</a>}
+      </div>
+    </div>
+  )}
+
+  <div class="foot">
+    {lastActive ? (
+      <span class="last"><span class="gd" aria-hidden="true"></span><span>Last soft fork activated: <span class="fg">{byNumber.get(lastActive.bip)?.bip.title.split(':')[0]} (BIP {lastActive.bip})</span>, {monthYear(lastActive.active_date)}</span></span>
+    ) : <span></span>}
+    <span>Ordered by gates passed, never by how many people agree.</span>
+  </div>
+</div>
+<a class="more" href="/consensus/">All {tracked.length + untracked} open soft forks →</a>
+</section>
+
+<style>
+  /* The same head as the homepage's other sections. */
+  .shead { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--line); }
+  .shead h2 { margin: 6px 0 0; font-size: 34px; letter-spacing: -0.02em; line-height: 1.12; font-weight: 650; }
+  .shead .lead { margin: 10px 0 0; max-width: 720px; color: var(--muted); }
+  .cwrap { display: flex; flex-direction: column; }
+  .ph3 { margin: 0; font-size: 26px; letter-spacing: -0.015em; line-height: 1.2; font-weight: 650; max-width: 760px; }
+  .cwrap > .more { margin-top: 16px; font-size: 14px; padding: 0; }
+  .ch { margin-top: 24px; padding: 24px; gap: 20px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 18px; display: flex; flex-direction: column; }
+  .cols { display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch; }
+  .leadcard { flex: 3 1 520px; min-width: 0; background: var(--card); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 16px; text-decoration: none; color: var(--fg); }
+  .leadcard:hover { background: var(--hover); }
+  .lh { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; flex-wrap: wrap; }
+  .lt { display: flex; flex-direction: column; gap: 6px; }
+  .lchips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .ltitle { font-size: 22px; font-weight: 650; letter-spacing: -0.01em; }
+  .lscore { text-align: right; }
+  .n { font-size: 38px; font-weight: 600; line-height: 1; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .track { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+  .track li { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+  .bar { display: block; height: 8px; border-radius: 4px; background: #303036; }
+  .lab { font-size: 12px; line-height: 1.3; color: var(--faint); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .s-pass .bar, .b.s-pass { background: #3FBF9A; }
+  .s-pass .lab { color: #7FDDBF; }
+  .s-part .bar, .b.s-part { background: linear-gradient(90deg, #5E9BFF 50%, #303036 50%); }
+  .s-part .lab { color: #A9C9FF; }
+  .s-open .bar, .b.s-open { background: #FF8F45; }
+  .s-open .lab { color: #FFB88A; font-weight: 600; }
+  .s-unmeasured .bar, .b.s-unmeasured { background: #5A5230; }
+  .s-unmeasured .lab { color: #F5D76E; }
+  .s-nodata .bar, .b.s-nodata { background: repeating-linear-gradient(135deg, #303036 0 3px, transparent 3px 6px); }
+  .lnotes { display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+  .blk { color: #FFB88A; font-weight: 600; }
+  .fg2 { color: var(--fg-2); }
+  .fg2 strong { color: var(--fg); }
+  .week { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; background: var(--panel); }
+  .wd { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #FF8F45; margin-top: 7px; }
+  .go { font-size: 13.5px; color: var(--link); }
+  .next { flex: 2 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+  .nh { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); font-weight: 600; padding: 0 4px; }
+  .nrow { display: flex; flex-direction: column; gap: 7px; padding: 12px 14px; border-radius: 14px; text-decoration: none; color: var(--fg); box-shadow: inset 0 0 0 1px var(--line); }
+  .nrow.near { background: var(--inset); box-shadow: none; }
+  .nrow:hover { background: var(--card); }
+  .n1 { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .nt { display: flex; gap: 8px; align-items: baseline; min-width: 0; }
+  .num { font-size: 12.5px; color: var(--muted); flex: none; }
+  .title { font-size: 14.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bars { display: flex; gap: 3px; }
+  .b { display: block; flex: 1 1 0; height: 5px; border-radius: 3px; background: #303036; }
+  .why { font-size: 12.5px; color: var(--muted); }
+  .wk { font-size: 12.5px; color: #FFB88A; }
+  .more { font-size: 13px; padding: 6px 4px; }
+  .foot { display: flex; justify-content: space-between; gap: 10px 20px; flex-wrap: wrap; align-items: center; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+  .last { display: flex; gap: 8px; align-items: center; }
+  .gd { width: 8px; height: 8px; border-radius: 50%; background: #3FBF9A; }
+  .fg { color: var(--fg); }
+  @media (max-width: 640px) {
+    .ch { padding: 16px; }
+    .ph3 { font-size: 22px; }
+    .track { grid-template-columns: 1fr; gap: 6px; }
+    .track li { flex-direction: row; align-items: center; gap: 10px; }
+    .bar { width: 28px; flex: none; }
+  }
+</style>

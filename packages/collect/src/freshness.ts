@@ -15,12 +15,13 @@ import type { SourceId } from './types.ts';
  */
 
 /** `unit` says what a source's document count counts; they differ per source. */
-export const SOURCES: { source: SourceId; label: string; unit: string; cadence_minutes: number }[] = [
+export const SOURCES: { source: SourceId | 'chain'; label: string; unit: string; cadence_minutes: number }[] = [
   // Only commits that touch a BIP with a record under data/bips, not the whole repository.
   { source: 'bips-repo', label: 'BIP repository', unit: 'commits to BIPs we follow', cadence_minutes: 30 },
   { source: 'github', label: 'GitHub', unit: 'pull requests, reviews and comments', cadence_minutes: 60 },
   { source: 'delving', label: 'Delving Bitcoin', unit: 'posts', cadence_minutes: 30 },
   { source: 'mailing-list', label: 'bitcoin-dev mailing list', unit: 'messages', cadence_minutes: 60 },
+  { source: 'chain', label: 'Bitcoin blocks', unit: 'blocks this period and the last', cadence_minutes: 30 },
 ];
 
 export interface SourceRow {
@@ -74,7 +75,15 @@ export async function readSourceRows(db: pg.Pool): Promise<SourceRow[]> {
       FROM unnest($1::text[]) AS s(source)`,
     [SOURCES.map((s) => s.source)],
   );
-  return rows.map((r) => ({ ...r, documents: Number(r.documents) }));
+  // Blocks are not documents: count them from their own table, which exists
+  // once the chain workflow has run its migration.
+  let blocks = 0;
+  try {
+    blocks = Number((await db.query<{ n: string }>('SELECT count(*) AS n FROM chain_blocks')).rows[0].n);
+  } catch {
+    // Not created yet: the chain workflow runs its migration.
+  }
+  return rows.map((r) => ({ ...r, documents: r.source === 'chain' ? blocks : Number(r.documents) }));
 }
 
 /** The exported shape: the report without CLI-only detail. */

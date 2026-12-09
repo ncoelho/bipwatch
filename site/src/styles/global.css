@@ -42,6 +42,10 @@
 /* The hidden attribute wins over any display a component sets (tab panels, filtered rows). */
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
+/* Feature flags (see Base.astro): a flagged part shows only when <html> has
+   ff-<flag>. .flag is a layout-neutral wrapper for flagged components. */
+.flag { display: contents; }
+html:not(.ff-consensus) [data-flag="consensus"] { display: none !important; }
 /* Page to page, a short cross-fade instead of a hard cut (browsers without
    cross-document view transitions just navigate). */
 @view-transition { navigation: auto; }
@@ -102,5 +106,7 @@ p { margin: 0; }
 .pill.st-complete { color: var(--info-ink); background: var(--info-ground); }
 .pill.st-deployed { color: #08142B; background: var(--info); font-weight: 600; }
 .pill.st-closed { color: var(--muted); background: transparent; border: 1px dashed #5A5A63; padding: 2px 9px; }
+/* Fed by sample fixtures until a real source exists (consensus-ui SPEC 3.5). */
+.pill.sample { color: #C9C3E8; background: transparent; border: 1px dashed #6A6488; padding: 2px 9px; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

@@ -20,6 +20,9 @@ import DataChecks from '../components/frame/DataChecks.astro';
 import Discussed from '../components/frame/Discussed.astro';
 import FactRail from '../components/frame/FactRail.astro';
 import Lifecycle from '../components/frame/Lifecycle.astro';
+import ConsensusWidget from '../components/consensus/ConsensusWidget.astro';
+import ConsensusTab from '../components/consensus/ConsensusTab.astro';
+import { VERDICT, gatesOf, isSoftFork } from '../lib/consensus.ts';
 import SpecHistory from '../components/frame/SpecHistory.astro';
 import Implementations from '../components/Implementations.astro';
 import PositionsExplorer from '../components/explorer/PositionsExplorer.astro';
@@ -45,7 +48,8 @@ const pending = claims.filter(isPending).length;
 const TABS = [
   { id: 'overview', label: 'Overview' },
   { id: 'needs', label: 'What it needs', count: tracked ? openWork : undefined, hot: true },
-  { id: 'positions', label: 'Positions', count: stances },
+  { id: 'positions', label: 'Positions', count: stances as number | string | undefined },
+  ...(isSoftFork(bundle) ? [{ id: 'consensus', label: 'Consensus', count: VERDICT[gatesOf(bundle).widgetState] as number | string | undefined, verdict: true, flag: 'consensus' }] : []),
 ];
 // Every BIP opens on the overview; #needs or #positions opens the others.
 const first = 'overview';
@@ -70,6 +74,7 @@ const sections = [
   </header>
 
   <Lifecycle bip={bip} />
+  {isSoftFork(bundle) && <div class="flag" data-flag="consensus" data-pagefind-ignore="all"><ConsensusWidget bundle={bundle} /></div>}
   <DataChecks checks={checks} />
   {page === 'applications' ? (
     <ApplicationsHero bundle={bundle} checks={checks} />
@@ -84,9 +89,9 @@ const sections = [
     <h2>BIP Details</h2>
     <div class="tabs" role="tablist" aria-label="BIP details" data-first={first}>
       {TABS.map((t) => (
-        <a href={`#${t.id}`} role="tab" id={`tab-${t.id}`} aria-controls={t.id} aria-selected={t.id === first ? 'true' : 'false'} data-tab={t.id}>
+        <a href={`#${t.id}`} role="tab" id={`tab-${t.id}`} aria-controls={t.id} aria-selected={t.id === first ? 'true' : 'false'} data-tab={t.id} data-flag={'flag' in t ? t.flag : undefined}>
           <span>{t.label}</span>
-          {t.count !== undefined && <span class:list={['count', { hot: t.hot && t.count > 0 }]}>{t.count}</span>}
+          {t.count !== undefined && <span class:list={['count', { hot: t.hot && typeof t.count === 'number' && t.count > 0, verdict: 'verdict' in t }]}>{t.count}</span>}
         </a>
       ))}
     </div>
@@ -123,6 +128,12 @@ const sections = [
         <h2 class="nojs">Positions</h2>
         {page === 'consensus' ? <ConsensusPositions bundle={bundle} history={history} /> : stances ? <PositionsExplorer bundle={bundle} /> : <p class="empty">No positions recorded yet.</p>}
       </section>
+      {isSoftFork(bundle) && (
+        <section id="consensus" role="tabpanel" aria-labelledby="tab-consensus" class="tabpanel" data-flag="consensus" data-pagefind-ignore="all">
+          <h2 class="nojs">Consensus</h2>
+          <ConsensusTab bundle={bundle} />
+        </section>
+      )}
     </div>
   </div>
 </article>
@@ -132,7 +143,9 @@ const sections = [
 
   const bar = document.querySelector<HTMLElement>('.tabs[role="tablist"]');
   if (bar) {
-    const tabs = [...bar.querySelectorAll<HTMLAnchorElement>('[role="tab"]')];
+    // A flagged tab (data-flag) only takes part when this browser has its flag.
+    const on = (el: HTMLElement) => !el.dataset.flag || document.documentElement.classList.contains(`ff-${el.dataset.flag}`);
+    const tabs = [...bar.querySelectorAll<HTMLAnchorElement>('[role="tab"]')].filter(on);
     const panels = tabs.map((t) => document.getElementById(t.dataset.tab!)!);
     // The fact rail belongs to the overview; the other tabs use the full width.
     const rail = document.querySelector<HTMLElement>('.body > .rail');
@@ -154,7 +167,7 @@ const sections = [
       const id = decodeURIComponent(location.hash.slice(1).split('?')[0]);
       if (!id) return show(bar.dataset.first!);
       const panel = panels.find((p) => p.id === id) ?? document.getElementById(id)?.closest<HTMLElement>('[role="tabpanel"]');
-      show(panel?.id ?? bar.dataset.first!);
+      show(panel && panels.includes(panel) ? panel.id : bar.dataset.first!);
       const target = document.getElementById(id);
       if (target && !panels.includes(target)) {
         for (let p = target.parentElement; p; p = p.parentElement) if (p instanceof HTMLDetailsElement) p.open = true;
@@ -204,6 +217,7 @@ const sections = [
   .tabs [role='tab'][aria-selected='true'] { background: var(--card); color: var(--fg); font-weight: 600; }
   .count { font-family: var(--mono); font-size: 12px; padding: 1px 7px; border-radius: 999px; background: var(--inset); color: var(--faint); }
   .count.hot { background: var(--accent-soft); color: var(--accent-ink); }
+  .count.verdict { font-family: var(--sans); background: var(--info-ground); color: var(--info-ink); }
   .body { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 24px; align-items: flex-start; }
   .panels { flex: 999 1 660px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
   .tabpanel { display: flex; flex-direction: column; gap: 20px; min-width: 0; scroll-margin-top: 16px; }
