@@ -1,37 +1,43 @@
 ---
-// Blocks of the period by pool: a valid segment then a would-fail segment
-// for each pool, largest first, and a key sorted by most failing.
+// Blocks of the period by pool: one segment per pool, largest first, split
+// into its valid and would-fail blocks. Names and counts show on hover,
+// focus or tap, so the bar carries no key of its own.
 import type { PoolTally } from '../../lib/consensus.ts';
-interface Props { pools: PoolTally[]; names: Record<string, string>; rule: boolean; key?: boolean }
-const { pools, names, rule, key = true } = Astro.props;
-const top = Math.max(1, ...pools.map((p) => p.blocks));
+interface Props { pools: PoolTally[]; names: Record<string, string>; rule: boolean }
+const { pools, names, rule } = Astro.props;
+const plural = (n: number) => `${n} ${n === 1 ? 'block' : 'blocks'}`;
+const tip = (p: PoolTally) => `${names[p.id] ?? p.id} · ${plural(p.blocks)}${rule && p.failing > 0 ? ` · ${p.failing} would fail` : ''}`;
+const last = pools.length - 1;
 ---
-<div class="bar" role="img" aria-label={pools.map((p) => `${names[p.id] ?? p.id}: ${p.blocks} blocks${rule ? `, ${p.failing} would fail` : ''}`).join('; ')}>
-  {pools.map((p) =>
-    rule ? (
-      <>
-        {p.valid > 0 && <span class="ok" style={`flex:${p.valid} 1 0;opacity:${(0.55 + 0.45 * (p.blocks / top)).toFixed(2)}`} title={`${names[p.id] ?? p.id}: ${p.valid} valid`}></span>}
-        {p.failing > 0 && <span class="bad" style={`flex:${p.failing} 1 0`} title={`${names[p.id] ?? p.id}: ${p.failing} would fail`}></span>}
-      </>
-    ) : (
-      <span class="grey" style={`flex:${p.blocks} 1 0`} title={`${names[p.id] ?? p.id}: ${p.blocks} blocks`}></span>
-    ),
-  )}
-</div>
-{key && (
-  <ul class="key">
-    {[...pools].sort((a, b) => b.failing - a.failing || b.blocks - a.blocks).map((p) => (
-      <li><span class="nm">{names[p.id] ?? p.id}</span> <span class="mono">{p.blocks}</span>{rule && p.failing > 0 && <span class="f"> · {p.failing} would fail</span>}</li>
-    ))}
-  </ul>
-)}
+<ul class="bar" aria-label="Blocks this period by pool">
+  {pools.map((p, i) => (
+    <li style={`flex:${p.blocks} 1 0`} class:list={{ edge: i > last / 2 }} data-tip={tip(p)}>
+      <button type="button" class="pool" aria-label={tip(p)}>
+        {rule ? (
+          <>
+            {p.valid > 0 && <span class="ok" style={`flex:${p.valid} 1 0`}></span>}
+            {p.failing > 0 && <span class="bad" style={`flex:${p.failing} 1 0`}></span>}
+          </>
+        ) : (
+          <span class="grey" style="flex:1 1 0"></span>
+        )}
+      </button>
+    </li>
+  ))}
+</ul>
 <style>
-  .bar { display: flex; height: 14px; border-radius: 5px; overflow: hidden; gap: 2px; }
-  .bar span { display: block; }
+  .bar { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; }
+  li { position: relative; min-width: 3px; display: flex; }
+  .pool { flex: 1 1 auto; display: flex; height: 14px; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 3px; overflow: hidden; }
+  li:first-child .pool { border-radius: 5px 3px 3px 5px; }
+  li:last-child .pool { border-radius: 3px 5px 5px 3px; }
+  .pool span { display: block; min-width: 0; }
   .ok { background: #3FBF9A; }
   .bad { background: #E0702E; }
   .grey { background: #3A3A42; }
-  .key { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12.5px; color: var(--muted); }
-  .key .nm { color: var(--fg-2); }
-  .f { color: #FFB88A; }
+  .pool:hover, .pool:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--fg); }
+  /* The pool's name and blocks, on hover, focus or tap. */
+  li::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 8px); left: 0; white-space: nowrap; background: #000; color: var(--fg); border: 1px solid var(--line-strong); border-radius: 8px; padding: 5px 9px; font-size: 12px; pointer-events: none; opacity: 0; transition: opacity 120ms ease; z-index: 2; }
+  .edge::after { left: auto; right: 0; }
+  li:hover::after, li:focus-within::after { opacity: 1; }
 </style>

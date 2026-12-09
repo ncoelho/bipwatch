@@ -167,7 +167,7 @@ const searchText = (b: (typeof all)[number]) => [`bip ${b.bip.number}`, `bip-${S
 <style>
   .home { display: flex; flex-direction: column; gap: 44px; }
   /* Headings use the full width; only running text is capped, for line length. */
-  .intro { display: flex; flex-direction: column; gap: 12px; }
+  .intro { display: flex; flex-direction: column; gap: 12px; max-width: 780px; }
   .intro h1 { font-size: clamp(30px, 4.6vw, 44px); line-height: 1.08; letter-spacing: -0.02em; }
   .intro p { font-size: 17px; max-width: 680px; }
   section { display: flex; flex-direction: column; gap: 14px; }
