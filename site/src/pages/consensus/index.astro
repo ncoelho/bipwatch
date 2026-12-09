@@ -14,7 +14,8 @@ import PoolBars from '../../components/consensus/PoolBars.astro';
 import SampleBadge from '../../components/consensus/SampleBadge.astro';
 import { CHAIN_RULES, GATES, GATE_CHIP, blockingLine, chainModel, leadFor, positions, rank, softForks, type GateState } from '../../lib/consensus.ts';
 import { chainPeriod, poolNames } from '../../data/consensus-sample.ts';
-import { bipHref } from '../../lib/view.ts';
+import StatusPill from '../../components/StatusPill.astro';
+import { CATEGORY_LABEL, bipHref } from '../../lib/view.ts';
 
 const canon = canonicalName(loadPeople());
 const all = loadAll();
@@ -115,11 +116,10 @@ const sel = closest ?? untracked[0];
       <aside class="side" aria-live="polite" data-side="bip">
         {onChain && (
           <div class="cbip" aria-labelledby="h-cbip">
-            <div class="eyebrow">Read on the chain</div>
             <h3 id="h-cbip"><a href={bipHref(54)}><span class="mono num">BIP 54</span> {onChain.bundle.bip.title}</a></h3>
             <div class="cchips">
-              <span class="pill">{onChain.bundle.bip.status}</span>
-              {onChain.bundle.bip.layer && <span class="pill">{onChain.bundle.bip.layer}</span>}
+              <StatusPill status={onChain.bundle.bip.status} />
+              {onChain.bundle.bip.bipwatch.category && <span class="pill layer">{CATEGORY_LABEL[onChain.bundle.bip.bipwatch.category]}</span>}
             </div>
             {onChain.bundle.bip.bipwatch.summary && <p>{onChain.bundle.bip.bipwatch.summary}</p>}
             <div class="gsum">
