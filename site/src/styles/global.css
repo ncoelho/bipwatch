@@ -42,6 +42,10 @@
 /* The hidden attribute wins over any display a component sets (tab panels, filtered rows). */
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
+/* Feature flags (see Base.astro): a flagged part shows only when <html> has
+   ff-<flag>. .flag is a layout-neutral wrapper for flagged components. */
+.flag { display: contents; }
+html:not(.ff-consensus) [data-flag="consensus"] { display: none !important; }
 /* Page to page, a short cross-fade instead of a hard cut (browsers without
    cross-document view transitions just navigate). */
 @view-transition { navigation: auto; }

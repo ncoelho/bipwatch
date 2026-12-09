@@ -111,7 +111,7 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
     {!week ? (
       <>
         <p class="empty">This build has no week export (it needs the archive and a bitcoin/bips clone at build time). <a href="/proposals/">See the proposals</a>.</p>
-        <ConsensusHome />
+        <div class="flag" data-flag="consensus"><ConsensusHome /></div>
       </>
     ) : (
       <>
@@ -247,7 +247,7 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
         </div>
         <a class="more-link" href="/work/">See all {attention.length} that need attention, and the rest of the open work →</a>
 
-        <ConsensusHome from={week.from} to={week.to} />
+        <div class="flag" data-flag="consensus"><ConsensusHome from={week.from} to={week.to} /></div>
 
         <div class="section-head">
           <div class="eyebrow">Everything this week</div>

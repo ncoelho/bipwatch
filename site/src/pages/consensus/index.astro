@@ -60,8 +60,8 @@ const tip = blockData.at(-1)!;
 const MARK: Record<GateState, string> = { pass: '✓', part: '½', open: '!', unmeasured: '?', todo: '', nodata: '', history: '' };
 const sel = closest ?? untracked[0];
 ---
-<Base title="Consensus · BipWatch" current="consensus" description="Which soft forks are closest to activation: every open consensus-layer BIP against the same seven gates, with the chain block by block.">
-  <div class="shell wrap" data-consensus>
+<Base title="Consensus · BipWatch" current="consensus" noindex description="Which soft forks are closest to activation: every open consensus-layer BIP against the same seven gates, with the chain block by block.">
+  <div class="shell wrap" data-consensus data-pagefind-ignore="all">
     <div class="head">
       <div class="hl">
         <div class="eyebrow">Consensus · soft forks</div>

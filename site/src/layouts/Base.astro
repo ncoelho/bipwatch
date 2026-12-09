@@ -12,13 +12,15 @@ interface Props {
   description?: string;
   /** Which nav item is the current page. */
   current?: 'week' | 'proposals' | 'consensus' | 'work';
+  /** Keep the page out of search engines (unlisted, feature-flagged pages). */
+  noindex?: boolean;
 }
-const { title, description = 'An open layer of data, metadata and evidence on top of the Bitcoin BIP repository.', current } = Astro.props;
+const { title, description = 'An open layer of data, metadata and evidence on top of the Bitcoin BIP repository.', current, noindex = false } = Astro.props;
 const logo = logoSvg.replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
 const NAV = [
-  { key: 'proposals', label: 'Proposals', href: '/proposals/' },
-  { key: 'consensus', label: 'Consensus', href: '/consensus/' },
-  { key: 'work', label: 'What needs doing', href: '/work/' },
+  { key: 'proposals', label: 'Proposals', href: '/proposals/', flag: undefined },
+  { key: 'consensus', label: 'Consensus', href: '/consensus/', flag: 'consensus' },
+  { key: 'work', label: 'What needs doing', href: '/work/', flag: undefined },
 ] as const;
 ---
 <!doctype html>
@@ -29,6 +31,7 @@ const NAV = [
     <meta name="color-scheme" content="dark" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400;500;600&display=swap" />
@@ -36,6 +39,20 @@ const NAV = [
     <!-- Before first paint: pages style their scripted state under html.js, so
          the first frame already looks like the page after its script runs. -->
     <script is:inline>document.documentElement.classList.add('js');</script>
+    <!-- Feature flags: parts marked data-flag="x" stay hidden until this
+         browser opts in with ?preview=x (?preview=off clears every flag).
+         It hides unfinished work; it does not secure it. -->
+    <script is:inline>
+      (function () {
+        var KEY = 'bipwatch:flags', flags = [];
+        try { flags = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
+        var p = new URLSearchParams(location.search).get('preview');
+        if (p === 'off') flags = [];
+        else if (p && /^[a-z-]+$/.test(p) && flags.indexOf(p) < 0) flags.push(p);
+        if (p) try { localStorage.setItem(KEY, JSON.stringify(flags)); } catch (e) {}
+        for (var i = 0; i < flags.length; i++) document.documentElement.classList.add('ff-' + flags[i]);
+      })();
+    </script>
   </head>
   <body>
     <header class="top" data-pagefind-ignore="all">
@@ -44,7 +61,7 @@ const NAV = [
         <nav aria-label="Main">
           <ul>
             {NAV.map((n) => (
-              <li><a href={n.href} aria-current={current === n.key ? 'page' : undefined}>{n.label}</a></li>
+              <li data-flag={n.flag}><a href={n.href} aria-current={current === n.key ? 'page' : undefined}>{n.label}</a></li>
             ))}
           </ul>
         </nav>
