@@ -65,6 +65,7 @@ const sel = closest ?? untracked[0];
         <h1>Which soft forks are closest to activation</h1>
         <p>Every open consensus-layer BIP against the same seven gates, from a finished spec to rules enforced on mainnet.</p>
       </div>
+      <SampleBadge sample={chain.sample} text="Sample chain data · until the chain series is collected" />
     </div>
 
     <section class="panel chain" aria-labelledby="h-chain" data-lens="bip54">
@@ -74,7 +75,6 @@ const sel = closest ?? untracked[0];
         <div class="phtop">
           <div class="eyebrow">The chain, block by block</div>
           <div class="phr">
-            <SampleBadge sample={chain.sample} text="Sample · until the chain series is collected" />
             <div class="lens" role="group" aria-label="What blocks are checked for">
               <button type="button" data-lens-btn="bip54" aria-pressed="true">BIP 54 · coinbase rule</button>
               <button type="button" data-lens-btn="bits" aria-pressed="false">Version-bit signaling</button>
