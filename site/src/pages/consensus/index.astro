@@ -167,7 +167,7 @@ const sel = closest ?? untracked[0];
 
       <div class="poolsec">
         <div class="l-bip54">
-          {m54.worst && <p class="poolh">Who mined them: {names[m54.worst.id] ?? m54.worst.id} has the most blocks that would fail ({m54.worst.failing} of {m54.worst.blocks}).</p>}
+          <p class="poolh">Who mined them, by pool</p>
           <PoolBars pools={m54.pools} names={names} rule={true} />
         </div>
         <div class="l-bits">
