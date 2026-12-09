@@ -81,4 +81,15 @@ export function initConsensus() {
     more.querySelector('[data-more-label]')!.textContent = open ? 'Show fewer' : `Show ${moreRows.length} more open soft forks not tracked yet`;
   });
   render();
+
+  // The strip scrolls sideways: open it at the right end, so the next block
+  // shows, unless the query string picked an older block that would be off screen.
+  const wrap = root.querySelector<HTMLElement>('.stripwrap');
+  if (wrap) {
+    wrap.scrollLeft = wrap.scrollWidth;
+    const picked = blkBtns.find((b) => Number(b.dataset.blk) === st.blk);
+    if (picked && picked.getBoundingClientRect().left < wrap.getBoundingClientRect().left) {
+      wrap.scrollLeft += picked.getBoundingClientRect().left - wrap.getBoundingClientRect().left - 16;
+    }
+  }
 }
