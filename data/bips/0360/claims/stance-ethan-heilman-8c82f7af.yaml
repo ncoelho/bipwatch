@@ -1,0 +1,29 @@
+id: stance-ethan-heilman-8c82f7af
+bip: 360
+kind: stance
+stance: concept-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2388
+  title: "BIP 360: restore depth-zero Script execution"
+statement: Ethan Heilman mildly prefers the change restoring depth-zero Script
+  execution in BIP 360, because allowing zero-depth spends is conceptually
+  simpler. He says he has no strong opinion and would rather encourage multiple
+  leaves through relay policy than through consensus.
+subject:
+  name: Ethan Heilman
+  type: person
+applies_to_version: 0.12.1
+source:
+  url: https://github.com/bitcoin/bips/pull/2388#issuecomment-7526509678
+  type: github
+  title: "BIP 360: restore depth-zero Script execution"
+  date: 2026-12-08
+  retrieved: 2026-12-09
+  quote: I don't have a strong opinion here. Allowing zero-depth spends is
+    conceptually more simple so I prefer it.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-09
+  reviewed_by: null
