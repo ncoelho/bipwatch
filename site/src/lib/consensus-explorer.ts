@@ -19,6 +19,9 @@ export function initConsensus() {
   const more = root.querySelector<HTMLButtonElement>('[data-more]');
   const moreRows = [...root.querySelectorAll<HTMLElement>('[data-more-row]')];
   const card = root.querySelector<HTMLElement>('[data-blk-card]')!;
+  // The right column: BIP 54, or the selected block in its place.
+  const side = root.querySelector<HTMLElement>('[data-side]')!;
+  const close = root.querySelector<HTMLButtonElement>('[data-blk-close]');
   const data: Blk[] = JSON.parse(document.getElementById('blk-data')?.textContent ?? '[]');
   const fmt = new Intl.NumberFormat('en-US');
   const f = (k: string) => card.querySelector<HTMLElement>(`[data-f="${k}"]`)!;
@@ -26,16 +29,17 @@ export function initConsensus() {
   const q = new URLSearchParams(location.search);
   const st = {
     lens: q.get('lens') === 'bits' ? 'bits' : 'bip54',
-    blk: Number(q.get('blk')) || data.at(-1)?.h || 0,
+    // No block is selected until someone picks one.
+    blk: Number(q.get('blk')) || 0,
     bip: Number(q.get('bip')) || Number(rows.find((r) => r.getAttribute('aria-pressed') === 'true')?.dataset.pickBip) || 0,
   };
-  if (!data.some((b) => b.h === st.blk)) st.blk = data.at(-1)?.h ?? 0;
+  if (!data.some((b) => b.h === st.blk)) st.blk = 0;
   if (!rows.some((r) => Number(r.dataset.pickBip) === st.bip)) st.bip = Number(rows[0]?.dataset.pickBip ?? 0);
 
   const write = () => {
     const p = new URLSearchParams(location.search);
     st.lens === 'bits' ? p.set('lens', 'bits') : p.delete('lens');
-    st.blk && st.blk !== data.at(-1)?.h ? p.set('blk', String(st.blk)) : p.delete('blk');
+    st.blk ? p.set('blk', String(st.blk)) : p.delete('blk');
     st.bip && st.bip !== Number(rows[0]?.dataset.pickBip) ? p.set('bip', String(st.bip)) : p.delete('bip');
     const s = p.toString();
     history.replaceState(null, '', `${location.pathname}${s ? `?${s}` : ''}${location.hash}`);
@@ -46,6 +50,7 @@ export function initConsensus() {
     for (const b of lensBtns) b.setAttribute('aria-pressed', String(b.dataset.lensBtn === st.lens));
     for (const b of blkBtns) b.setAttribute('aria-pressed', String(Number(b.dataset.blk) === st.blk));
     const b = data.find((x) => x.h === st.blk);
+    side.dataset.side = b ? 'blk' : 'bip';
     if (b) {
       f('title').textContent = `Block ${fmt.format(b.h)} · ${b.pool}`;
       const v = f('verdict');
@@ -72,7 +77,14 @@ export function initConsensus() {
   };
 
   for (const b of lensBtns) b.addEventListener('click', () => { st.lens = b.dataset.lensBtn!; render(); });
-  for (const b of blkBtns) b.addEventListener('click', () => { st.blk = Number(b.dataset.blk); render(); });
+  // Picking the selected block again, or the close button, shows BIP 54 again.
+  for (const b of blkBtns) b.addEventListener('click', () => { st.blk = st.blk === Number(b.dataset.blk) ? 0 : Number(b.dataset.blk); render(); });
+  close?.addEventListener('click', () => {
+    const was = blkBtns.find((b) => Number(b.dataset.blk) === st.blk);
+    st.blk = 0;
+    render();
+    was?.focus();
+  });
   for (const r of rows) r.addEventListener('click', () => { st.bip = Number(r.dataset.pickBip); render(); });
   more?.addEventListener('click', () => {
     const open = more.getAttribute('aria-expanded') !== 'true';

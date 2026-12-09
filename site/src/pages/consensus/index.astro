@@ -53,7 +53,6 @@ const tip = blockData.at(-1)!;
 // The BIP the chain view reads blocks for: BIP 54, the only open soft fork
 // whose readiness shows in blocks before any deployment.
 const onChain = byNumber.get(54);
-const onChainPeople = peopleOf.get(54)?.length ?? 0;
 
 const MARK: Record<GateState, string> = { pass: '✓', part: '½', open: '!', unmeasured: '?', todo: '', nodata: '', history: '' };
 const sel = closest ?? untracked[0];
@@ -91,7 +90,7 @@ const sel = closest ?? untracked[0];
         <ol class="strip" aria-label="Latest blocks, newest on the right">
           {blockData.map((b, i) => (
             <li>
-              <button type="button" class="blk" data-blk={b.h} aria-pressed={b.h === tip.h ? 'true' : 'false'} aria-label={`Block ${b.h}, ${b.pool}, ${b.ok ? 'valid' : 'would fail'} under BIP 54`}>
+              <button type="button" class="blk" data-blk={b.h} aria-pressed="false" aria-label={`Block ${b.h}, ${b.pool}, ${b.ok ? 'valid' : 'would fail'} under BIP 54`}>
                 <span class="l-bip54"><BlockCube kind={b.ok ? 'ok' : 'bad'} w={84} glyph /></span>
                 <span class="l-bits"><BlockCube kind="grey" w={84} /></span>
                 <span class="bh mono">{fmt.format(b.h)}</span>
@@ -102,17 +101,49 @@ const sel = closest ?? untracked[0];
             </li>
           ))}
           <li class="next">
-            <BlockCube kind="ghost" w={84} />
-            <span class="bh mono">{fmt.format(tip.h + 1)}</span>
-            <span class="bp">next block</span>
-            <span class="ba">~10 min</span>
+            <span class="blk ghost">
+              <span><BlockCube kind="ghost" w={84} /></span>
+              <span class="bh mono">{fmt.format(tip.h + 1)}</span>
+              <span class="bp">next block</span>
+              <span class="ba">~10 min</span>
+            </span>
           </li>
         </ol>
       </div>
 
-      <div class="selrow">
-        <div class="card" aria-live="polite" data-blk-card>
-          <div class="cardh"><span class="ct" data-f="title">Block {fmt.format(tip.h)} · {tip.pool}</span><span class:list={['chip', tip.ok ? 'ok' : 'bad']} data-f="verdict">{tip.ok ? 'Valid under BIP 54' : 'Would fail under BIP 54'}</span></div>
+      </div>
+      <aside class="side" aria-live="polite" data-side="bip">
+        {onChain && (
+          <div class="cbip" aria-labelledby="h-cbip">
+            <div class="eyebrow">Read on the chain</div>
+            <h3 id="h-cbip"><a href={bipHref(54)}><span class="mono num">BIP 54</span> {onChain.bundle.bip.title}</a></h3>
+            <div class="cchips">
+              <span class="pill">{onChain.bundle.bip.status}</span>
+              {onChain.bundle.bip.layer && <span class="pill">{onChain.bundle.bip.layer}</span>}
+            </div>
+            {onChain.bundle.bip.bipwatch.summary && <p>{onChain.bundle.bip.bipwatch.summary}</p>}
+            <div class="gsum">
+              <div class="gsh"><span>Gates</span><span><span class="mono">{onChain.result.passed}</span> of 7 passed</span></div>
+              <ol class="gbars" aria-label="Readiness gates">
+              {GATES.map((g) => (
+                <li class={`gb s-${onChain.result.gates[g.key]}`} tabindex="0" data-tip={`${g.label}: ${GATE_CHIP[onChain.result.gates[g.key]]}`}>
+                  <span class="sr">{g.label}: {GATE_CHIP[onChain.result.gates[g.key]]}</span>
+                </li>
+              ))}
+            </ol>
+            </div>
+            <div class="cstat l-bip54"><span>Blocks ready this period</span><span><span class="mono">{m54.per100}</span> of 100</span></div>
+            <a class="cmore" href={`${bipHref(54)}#consensus`}>Its gates and positions →</a>
+          </div>
+        )}
+        <div class="cblk" data-blk-card>
+          <div class="cbh">
+            <span class="eyebrow">Selected block</span>
+            <button type="button" class="close" data-blk-close aria-label="Close the block and show BIP 54 again">✕</button>
+          </div>
+          <h3 data-f="title">Block {fmt.format(tip.h)} · {tip.pool}</h3>
+          <span class:list={['chip', tip.ok ? 'ok' : 'bad']} data-f="verdict">{tip.ok ? 'Valid under BIP 54' : 'Would fail under BIP 54'}</span>
+
           <div class="checks l-bip54">
             <div class="chk"><span class="ck">Coinbase nLockTime</span><span class="cv mono" data-f="lock">{fmt.format(tip.locktime)}</span><span class="cn" data-f="lockNote">{tip.lockOk ? 'Height minus one: passes' : 'Not height minus one: fails'}</span></div>
             <div class="chk"><span class="ck">Coinbase nSequence</span><span class="cv mono" data-f="seq">{tip.seqFinal ? '0xffffffff' : 'not final'}</span><span class="cn" data-f="seqNote">{tip.seqFinal ? 'Final: fails' : 'Not final: passes'}</span></div>
@@ -124,27 +155,7 @@ const sel = closest ?? untracked[0];
             <div class="chk"><span class="ck">Closest to one</span><span class="cv">BIP 54</span><span class="cn">Needs an activation method in the spec</span></div>
           </div>
         </div>
-      </div>
-      </div>
-      {onChain && (
-        <aside class="cbip" aria-labelledby="h-cbip">
-          <div class="eyebrow">Read on the chain</div>
-          <h3 id="h-cbip"><a href={bipHref(54)}><span class="mono num">BIP 54</span> {onChain.bundle.bip.title}</a></h3>
-          <div class="cchips">
-            <span class="pill">{onChain.bundle.bip.status}</span>
-            {onChain.bundle.bip.layer && <span class="pill">{onChain.bundle.bip.layer}</span>}
-            {onChain.tracked && <span class="pill accent">Tracked</span>}
-          </div>
-          <p class="l-bip54">Every block is checked for its coinbase rule: nLockTime is the height minus one and nSequence is not final. No signal is needed to see who is ready.</p>
-          <p class="l-bits">It has no deployment yet: no bit, threshold or window. Blocks can only signal once the spec names an activation method.</p>
-          <dl class="cstats">
-            <div class="l-bip54"><dt>Blocks ready this period</dt><dd><span class="mono">{m54.per100}</span> of 100</dd></div>
-            <div><dt>Gates passed</dt><dd><span class="mono">{onChain.result.passed}</span> of 7</dd></div>
-            <div><dt>People with a position</dt><dd class="mono">{onChainPeople}</dd></div>
-          </dl>
-          <a class="cmore" href={`${bipHref(54)}#consensus`}>Its gates and positions →</a>
-        </aside>
-      )}
+      </aside>
       </div>
 
       <div class="period">
@@ -283,17 +294,40 @@ const sel = closest ?? untracked[0];
   /* Top of the chain panel: the chain on the left, its BIP on the right. */
   .ctop { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 22px 28px; align-items: start; }
   .cmain { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
-  .cbip { background: var(--card); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
-  .cbip h3 { margin: 0; font-size: 19px; line-height: 1.25; font-weight: 650; letter-spacing: -0.01em; }
+  /* The right column shows BIP 54, or the selected block in its place. */
+  .side { background: var(--card); border-radius: 14px; padding: 18px; min-width: 0; }
+  .side[data-side='bip'] .cblk, .side[data-side='blk'] .cbip { display: none; }
+  .cbip, .cblk { display: flex; flex-direction: column; gap: 12px; }
+  .side h3 { margin: 0; font-size: 19px; line-height: 1.25; font-weight: 650; letter-spacing: -0.01em; }
   .cbip h3 a { color: var(--fg); text-decoration: none; }
   .cbip h3 a:hover { text-decoration: underline; }
   .cbip h3 .num { color: var(--accent-ink); margin-right: 6px; }
   .cchips { display: flex; gap: 6px; flex-wrap: wrap; }
-  .cbip p { margin: 0; font-size: 13.5px; color: var(--fg-2); }
-  .cstats { margin: 0; display: flex; flex-direction: column; gap: 8px; }
-  .cstats > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 8px; border-top: 1px solid var(--line); }
-  .cstats dt { font-size: 12.5px; color: var(--muted); }
-  .cstats dd { margin: 0; font-size: 14px; font-weight: 600; }
+  .cbip p { margin: 0; font-size: 13.5px; color: var(--fg-2); line-height: 1.45; }
+  .gsum { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
+  .gsh, .cstat { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 12.5px; color: var(--muted); }
+  .gsh > span:last-child, .cstat > span:last-child { color: var(--fg); font-weight: 600; font-size: 13.5px; }
+  .cstat { padding-top: 10px; border-top: 1px solid var(--line); }
+  .gbars { list-style: none; margin: 0; padding: 0; display: flex; gap: 3px; }
+  .gb { position: relative; flex: 1 1 0; height: 8px; border-radius: 3px; background: #303036; cursor: help; outline: none; }
+  .gb.s-pass { background: #3FBF9A; }
+  .gb.s-part { background: linear-gradient(90deg, #5E9BFF 50%, #303036 50%); }
+  .gb.s-open { background: #FF8F45; }
+  .gb.s-unmeasured { background: #5A5230; }
+  .gb.s-nodata { background: repeating-linear-gradient(135deg, #303036 0 3px, transparent 3px 6px); }
+  .gb:focus-visible { box-shadow: 0 0 0 2px var(--info); }
+  /* The gate's name on hover or focus. */
+  .gb::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); white-space: nowrap; background: #000; color: var(--fg); border: 1px solid var(--line-strong); border-radius: 8px; padding: 5px 9px; font-size: 12px; pointer-events: none; opacity: 0; transition: opacity 120ms ease; z-index: 2; }
+  .gb:first-child::after { left: 0; transform: none; }
+  .gb:last-child::after { left: auto; right: 0; transform: none; }
+  .gb:hover::after, .gb:focus-visible::after { opacity: 1; }
+  .gb .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .cbh { display: flex; justify-content: space-between; align-items: center; }
+  .close { width: 32px; height: 32px; border-radius: 8px; border: 0; background: var(--panel); color: var(--fg-2); font: inherit; cursor: pointer; }
+  .close:hover { background: var(--hover); color: var(--fg); }
+  .cblk .chip { align-self: flex-start; }
+  .checks { display: flex; flex-direction: column; gap: 8px; }
+  .blk.ghost { cursor: default; }
   .cmore { font-size: 13.5px; color: var(--info-ink); text-decoration: none; }
   .cmore:hover { text-decoration: underline; }
   @media (max-width: 980px) { .ctop { grid-template-columns: minmax(0, 1fr); } }
@@ -302,21 +336,15 @@ const sel = closest ?? untracked[0];
   .strip { list-style: none; margin: 0; padding: 8px 0 0; display: flex; align-items: flex-start; width: max-content; }
   .strip li { display: flex; align-items: flex-start; flex: none; width: 122px; }
   .strip li.next { width: 108px; }
-  .strip li.next { flex-direction: column; align-items: center; }
   .blk { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 6px; border: 0; border-radius: 12px; background: transparent; color: var(--fg); font: inherit; cursor: pointer; min-width: 0; flex: 1 1 auto; }
   .blk[aria-pressed='true'] { background: var(--card); box-shadow: inset 0 0 0 1px var(--info); }
   .bh { font-size: 12px; color: var(--fg-2); margin-top: 6px; }
   .bp { font-size: 11.5px; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 92px; }
   .ba { font-size: 11px; color: #5A5A63; }
   .lk { display: block; width: 14px; height: 4px; border-radius: 2px; background: var(--line-strong); margin-top: 48px; flex: none; }
-  .selrow { display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch; }
-  .card { flex: 1 1 100%; min-width: 0; background: var(--card); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
-  .cardh { display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; }
-  .ct { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); font-weight: 600; }
   .chip { font-size: 12px; padding: 3px 10px; border-radius: 999px; }
   .chip.ok { background: rgba(63, 191, 154, 0.16); color: #7FDDBF; }
   .chip.bad { background: rgba(255, 143, 69, 0.16); color: #FFB88A; }
-  .checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
   .chk { background: var(--panel); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
   .ck { font-size: 12px; color: var(--faint); }
   .cv { font-size: 14px; font-weight: 600; }
