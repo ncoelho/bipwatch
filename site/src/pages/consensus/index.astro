@@ -132,17 +132,15 @@ const sel = closest ?? untracked[0];
               ))}
             </ol>
             </div>
-            <div class="cstat l-bip54"><span>Blocks ready this period</span><span><span class="mono">{m54.per100}</span> of 100</span></div>
             <a class="cmore" href={`${bipHref(54)}#consensus`}>Its gates and positions →</a>
           </div>
         )}
         <div class="cblk" data-blk-card>
           <div class="cbh">
-            <span class="eyebrow">Selected block</span>
+            <span class:list={['chip', tip.ok ? 'ok' : 'bad']} data-f="verdict">{tip.ok ? 'Valid under BIP 54' : 'Would fail under BIP 54'}</span>
             <button type="button" class="close" data-blk-close aria-label="Close the block and show BIP 54 again">✕</button>
           </div>
           <h3 data-f="title">Block {fmt.format(tip.h)} · {tip.pool}</h3>
-          <span class:list={['chip', tip.ok ? 'ok' : 'bad']} data-f="verdict">{tip.ok ? 'Valid under BIP 54' : 'Would fail under BIP 54'}</span>
 
           <div class="checks l-bip54">
             <div class="chk"><span class="ck">Coinbase nLockTime</span><span class="cv mono" data-f="lock">{fmt.format(tip.locktime)}</span><span class="cn" data-f="lockNote">{tip.lockOk ? 'Height minus one: passes' : 'Not height minus one: fails'}</span></div>
@@ -305,9 +303,8 @@ const sel = closest ?? untracked[0];
   .cchips { display: flex; gap: 6px; flex-wrap: wrap; }
   .cbip p { margin: 0; font-size: 13.5px; color: var(--fg-2); line-height: 1.45; }
   .gsum { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
-  .gsh, .cstat { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 12.5px; color: var(--muted); }
-  .gsh > span:last-child, .cstat > span:last-child { color: var(--fg); font-weight: 600; font-size: 13.5px; }
-  .cstat { padding-top: 10px; border-top: 1px solid var(--line); }
+  .gsh { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 12.5px; color: var(--muted); }
+  .gsh > span:last-child { color: var(--fg); font-weight: 600; font-size: 13.5px; }
   .gbars { list-style: none; margin: 0; padding: 0; display: flex; gap: 3px; }
   .gb { position: relative; flex: 1 1 0; height: 8px; border-radius: 3px; background: #303036; cursor: help; outline: none; }
   .gb.s-pass { background: #3FBF9A; }
@@ -325,7 +322,6 @@ const sel = closest ?? untracked[0];
   .cbh { display: flex; justify-content: space-between; align-items: center; }
   .close { width: 32px; height: 32px; border-radius: 8px; border: 0; background: var(--panel); color: var(--fg-2); font: inherit; cursor: pointer; }
   .close:hover { background: var(--hover); color: var(--fg); }
-  .cblk .chip { align-self: flex-start; }
   .checks { display: flex; flex-direction: column; gap: 8px; }
   .blk.ghost { cursor: default; }
   .cmore { font-size: 13.5px; color: var(--info-ink); text-decoration: none; }
