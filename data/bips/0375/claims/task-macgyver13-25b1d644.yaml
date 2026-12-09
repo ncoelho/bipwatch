@@ -1,0 +1,29 @@
+id: task-macgyver13-25b1d644
+bip: 375
+kind: task
+status: open
+area: review
+statement: "Review PR #2389, which deprecates the test vectors' `checks` field
+  and removes the unknown check-name lookup that let unknown checks count as a
+  pass."
+subject:
+  name: macgyver13
+  type: person
+applies_to_version: 0.1.4
+source:
+  url: https://github.com/bitcoin/bips/pull/2399#issuecomment-7520851945
+  type: github
+  title: "BIP375: distinguish test configuration errors from validation failures"
+  date: 2026-12-08
+  retrieved: 2026-12-09
+  quote: >-
+    #2389 deprecates the `checks` field and removes the unknown check lookup in
+    29de30138.
+
+
+    Review on #2389 is welcome.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-09
+  reviewed_by: null
