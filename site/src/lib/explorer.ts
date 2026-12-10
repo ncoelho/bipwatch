@@ -52,11 +52,14 @@ function workExplorer(root: HTMLElement) {
   const doneBtn = root.querySelector<HTMLButtonElement>('[data-done]');
   const clear = root.querySelector<HTMLButtonElement>('[data-clear]')!;
   const nothing = root.querySelector<HTMLElement>('[data-nothing]')!;
-  const filters = $$<HTMLElement>(root, '.achip, .barrow');
+  const list = root.querySelector<HTMLElement>('[data-list]');
+  const areaSelect = root.querySelector<HTMLSelectElement>('[data-area-select]');
+  const optionName = (o: HTMLOptionElement) => o.textContent!.replace(/ · \d+ open$/, '');
+  const areaOptions = areaSelect ? [...areaSelect.options].map((o) => ({ o, name: optionName(o) })) : [];
   const pieceSelect = root.querySelector<HTMLSelectElement>('[data-piece-select]');
+  const pieceOptions = pieceSelect ? [...pieceSelect.options].map((o) => ({ o, name: optionName(o) })) : [];
   const kindBtns = $$<HTMLButtonElement>(root, '[data-kind-filter]');
   const tierBtns = $$<HTMLButtonElement>(root, '[data-tier-filter]');
-  const tierHint = root.querySelector<HTMLElement>('[data-tier-hint]');
   const firstTier = root.querySelector<HTMLElement>('[data-first-tier]')?.dataset.firstTier ?? 'all';
   const st: WorkState = { tier: firstTier, dim: '', area: '', piece: '', kind: '', item: '', done: false };
 
@@ -65,11 +68,13 @@ function workExplorer(root: HTMLElement) {
   const cardOf = (dim: string) => cards.find((c) => c.dataset.card === dim);
   // Addressed items have no group; they show whenever "Show addressed" is on.
   const inTier = (r: HTMLElement) => st.tier === 'all' || r.dataset.open === '0' || r.dataset.tier === st.tier;
-  const matches = (r: HTMLElement, skipTier = false) => {
-    if (!skipTier && !inTier(r)) return false;
-    if (st.area && r.dataset.area !== st.area) return false;
-    if (st.piece && r.dataset.piece !== st.piece) return false;
-    if (st.kind && r.dataset.kind !== st.kind) return false;
+  type Dim = 'tier' | 'area' | 'piece' | 'kind';
+  // Every filter but the one named in skip, so each control can count its own options.
+  const matches = (r: HTMLElement, skip?: Dim) => {
+    if (skip !== 'tier' && !inTier(r)) return false;
+    if (skip !== 'area' && st.area && r.dataset.area !== st.area) return false;
+    if (skip !== 'piece' && st.piece && r.dataset.piece !== st.piece) return false;
+    if (skip !== 'kind' && st.kind && r.dataset.kind !== st.kind) return false;
     if (st.dim) {
       const c = cardOf(st.dim);
       const areas = (c?.dataset.areas ?? '').split(' ').filter(Boolean);
@@ -78,6 +83,16 @@ function workExplorer(root: HTMLElement) {
     }
     return true;
   };
+
+  // Fade the list's top or bottom edge while there is more to scroll that way.
+  const fades = () => {
+    if (!list) return;
+    list.classList.toggle('fade-top', list.scrollTop > 1);
+    list.classList.toggle('fade-bottom', list.scrollTop + list.clientHeight < list.scrollHeight - 1);
+  };
+  list?.addEventListener('scroll', fades, { passive: true });
+  if (list) new ResizeObserver(fades).observe(list);
+  const openCount = (skip: Dim, test: (r: HTMLElement) => boolean) => rows.filter((r) => r.dataset.open === '1' && matches(r, skip) && test(r)).length;
 
   const render = (scroll = false) => {
     const visible = rows.filter((r) => matches(r) && (st.done || r.dataset.open === '1'));
@@ -90,26 +105,29 @@ function workExplorer(root: HTMLElement) {
     showInPanel(panel, sel);
     const nOpen = visible.filter((r) => r.dataset.open === '1').length;
     const nDone = visible.length - nOpen;
-    if (count) count.textContent = `${nOpen} open${st.done && nDone ? ` · ${nDone} addressed` : ''}${st.area || st.piece || st.kind || st.dim || st.tier !== 'all' ? ' in this view' : ' items'}`;
+    if (count) count.textContent = `${nOpen} open${st.done && nDone ? ` · ${nDone} addressed` : ''}`;
     if (doneBtn) {
       doneBtn.setAttribute('aria-pressed', String(st.done));
       doneBtn.querySelector('[data-done-label]')!.textContent = st.done ? 'Hide addressed' : `Show ${rows.filter((r) => r.dataset.open === '0' && matches(r)).length} addressed`;
     }
     nothing.hidden = visible.length > 0;
-    const dimAreas = st.dim ? (cardOf(st.dim)?.dataset.areas ?? '').split(' ') : null;
-    for (const f of filters) {
-      const on = f.dataset.area === st.area;
-      f.setAttribute('aria-pressed', String(on));
-      f.classList.toggle('dim', !!dimAreas && f.dataset.area !== undefined && !dimAreas.includes(f.dataset.area));
+    for (const { o, name } of areaOptions) o.textContent = `${name} · ${openCount('area', (r) => !o.value || r.dataset.area === o.value)} open`;
+    if (areaSelect) {
+      areaSelect.value = st.area;
+      areaSelect.classList.toggle('on', !!st.area);
     }
     for (const b of tierBtns) {
       const key = b.dataset.tierFilter!;
       b.setAttribute('aria-pressed', String(key === st.tier));
-      const n = rows.filter((r) => r.dataset.open === '1' && matches(r, true) && (key === 'all' || r.dataset.tier === key)).length;
-      b.querySelector('[data-tier-count]')!.textContent = String(n);
-      if (key === st.tier && tierHint) tierHint.textContent = b.title || 'Every open item, in priority order';
+      b.querySelector('[data-tier-count]')!.textContent = String(openCount('tier', (r) => key === 'all' || r.dataset.tier === key));
     }
-    for (const b of kindBtns) b.setAttribute('aria-pressed', String(b.dataset.kindFilter === st.kind));
+    for (const b of kindBtns) {
+      const key = b.dataset.kindFilter!;
+      b.setAttribute('aria-pressed', String(key === st.kind));
+      const c = b.querySelector('[data-kind-count]');
+      if (c) c.textContent = String(openCount('kind', (r) => !key || r.dataset.kind === key));
+    }
+    for (const { o, name } of pieceOptions) o.textContent = `${name} · ${openCount('piece', (r) => !o.value || r.dataset.piece === o.value)} open`;
     if (pieceSelect) {
       pieceSelect.value = st.piece;
       pieceSelect.classList.toggle('on', !!st.piece);
@@ -119,10 +137,11 @@ function workExplorer(root: HTMLElement) {
       c.classList.toggle('on', on);
       c.querySelector('[data-dim]')?.setAttribute('aria-pressed', String(on));
     }
-    const parts = [st.dim && cardOf(st.dim)?.dataset.label, st.piece, st.kind && kindBtns.find((b) => b.dataset.kindFilter === st.kind)?.firstChild?.nextSibling?.textContent?.trim(), st.area && root.querySelector<HTMLElement>(`[data-area="${st.area}"] .bt, .achip[data-area="${st.area}"]`)?.firstChild?.textContent?.trim()].filter(Boolean);
+    const parts = [st.dim && cardOf(st.dim)?.dataset.label, st.piece, st.kind && kindBtns.find((b) => b.dataset.kindFilter === st.kind)?.dataset.label, st.area && areaOptions.find((x) => x.o.value === st.area)?.name].filter(Boolean);
     clear.hidden = !parts.length;
     clear.textContent = `${parts.join(' · ')} · Show all ✕`;
     if (scroll && sel) sel.scrollIntoView({ block: 'nearest' });
+    fades();
   };
 
   const commit = () => {
@@ -137,14 +156,12 @@ function workExplorer(root: HTMLElement) {
       commit();
     });
   }
-  for (const f of filters) {
-    f.addEventListener('click', () => {
-      // Type of work and piece (the select) combine.
-      st.area = st.area === f.dataset.area ? '' : (f.dataset.area ?? '');
-      st.item = '';
-      commit();
-    });
-  }
+  // Type of work and piece combine.
+  areaSelect?.addEventListener('change', () => {
+    st.area = areaSelect.value;
+    st.item = '';
+    commit();
+  });
   for (const b of tierBtns)
     b.addEventListener('click', () => {
       st.tier = b.dataset.tierFilter!;
@@ -153,7 +170,7 @@ function workExplorer(root: HTMLElement) {
     });
   for (const b of kindBtns)
     b.addEventListener('click', () => {
-      st.kind = st.kind === b.dataset.kindFilter ? '' : b.dataset.kindFilter!;
+      st.kind = b.dataset.kindFilter!;
       st.item = '';
       commit();
     });
@@ -190,6 +207,9 @@ function workExplorer(root: HTMLElement) {
         st.kind = p.get('kind') ?? '';
         st.item = p.get('item') ?? '';
         st.done = p.get('done') === '1';
+        // An area or piece this BIP has no item in would empty the list: drop it.
+        if (st.area && areaSelect && !areaOptions.some((x) => x.o.value === st.area)) st.area = '';
+        if (st.piece && pieceSelect && !pieceOptions.some((x) => x.o.value === st.piece)) st.piece = '';
       } else if (rowOf(tab)) {
         st.item = tab;
       }
