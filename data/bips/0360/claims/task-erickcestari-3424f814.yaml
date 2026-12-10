@@ -1,0 +1,27 @@
+id: task-erickcestari-3424f814
+bip: 360
+kind: task
+status: open
+area: writing
+part_of: wallet support
+statement: Write a wallet BIP defining standard P2MR tree templates with a PQ
+  fallback leaf (e.g. a P-521+secp256k1 everyday leaf, a SHRINCS fallback leaf,
+  and the tripwire on by default).
+subject:
+  name: erickcestari
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/122
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-09
+  retrieved: 2026-12-10
+  quote: "define standard templates in a wallet BIP than hardcode one custody
+    model in consensus. For example: a P-521+secp256k1 everyday leaf, a SHRINCS
+    fallback leaf, and the tripwire on by default."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-10
+  reviewed_by: null

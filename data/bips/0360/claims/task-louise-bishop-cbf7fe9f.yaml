@@ -1,0 +1,25 @@
+id: task-louise-bishop-cbf7fe9f
+bip: 360
+kind: task
+status: open
+area: testing
+part_of: pq signature bip
+statement: Add a recovery leaf with a CSV relative-timelock condition, and a
+  test vector for it, to the ML-DSA-65 P2MR authorization spec.
+subject:
+  name: Louise Bishop
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/9d1411ee-763e-4b74-bb14-abe847cab92an@googlegroups.com/
+  type: mailing-list
+  title: "[Proposal] P2MR ML-DSA-65 Transaction Authorization"
+  date: 2026-12-07
+  retrieved: 2026-12-10
+  quote: Does your spec include a recovery leaf with a CSV condition, or a test
+    vector for one?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-10
+  reviewed_by: null
