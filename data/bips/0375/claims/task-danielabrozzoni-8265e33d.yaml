@@ -1,0 +1,26 @@
+id: task-danielabrozzoni-8265e33d
+bip: 375
+kind: task
+status: addressed
+area: writing
+statement: Move the clarification that a sighash type counts as provided when it
+  is set in PSBT_IN_SIGHASH_TYPE or carried by an existing signature out of the
+  footnote and into the Signer rule text.
+subject:
+  name: danielabrozzoni
+  type: person
+applies_to_version: 0.1.4
+source:
+  url: https://github.com/bitcoin/bips/pull/2389#discussion_r4858641673
+  type: github
+  title: "BIP-375: allow SIGHASH_DEFAULT, harden validator, regenerate vectors"
+  date: 2026-12-09
+  retrieved: 2026-12-10
+  quote: I don't think the clarification that a sighash type can be provided in
+    PSBT_IN_SIGHASH_TYPE or in a signature should sit in a footnote; putting it
+    in the text would make it more explicit.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-10
+  reviewed_by: null
