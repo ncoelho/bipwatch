@@ -1,7 +1,8 @@
 /**
  * The /work/ island (work page spec). The page is complete without it: every
- * row and its detail are rendered, newest first, and the tiles and piece
- * rows are links to the filtered URL. This script only filters,
+ * row and its detail are rendered, newest first, and the promoted area tiles
+ * are links to the filtered URL. A tile toggles its area; the Area select
+ * holds every area. This script only filters,
  * re-sorts by moving the rendered rows, selects an item into the side panel,
  * keeps the counts that depend on other filters current, and mirrors the
  * state in the query string:
@@ -32,21 +33,26 @@ export function initWorkExplorer() {
   const select = root.querySelector<HTMLSelectElement>('[data-bip-select]')!;
   const options = [...select.options];
   const optionLabel = new Map(options.map((o) => [o.value, o.textContent!.replace(/ · \d+ open$/, '')]));
+  const areaSelect = root.querySelector<HTMLSelectElement>('[data-area-select]')!;
+  const areaOptions = [...areaSelect.options];
+  const areaName = new Map(areaOptions.map((o) => [o.value, o.textContent!.replace(/ · \d+ open$/, '')]));
   const tiles = $$<HTMLAnchorElement>('[data-area-tile]');
-  const tileLabel = new Map(tiles.map((t) => [t.dataset.areaTile!, t.querySelector('.rl')!.textContent!]));
+  const more = root.querySelector<HTMLAnchorElement>('[data-more-areas]');
+  const extras = tiles.filter((t) => t.hasAttribute('data-extra'));
+  const moreHint = more?.querySelector<HTMLElement>('[data-more-hint]')?.textContent ?? '';
+  let expanded = false;
   const kindPills = $$<HTMLButtonElement>('[data-kind-pill]');
   const tierPills = $$<HTMLButtonElement>('[data-tier-pill]');
   const tierHint = root.querySelector<HTMLElement>('[data-tier-hint]');
   const firstTier = root.querySelector<HTMLElement>('[data-first-tier]')?.dataset.firstTier ?? 'all';
   const sorts = $$<HTMLButtonElement>('[data-sort]');
-  const pieceRows = $$<HTMLAnchorElement>('[data-piece-row]');
-  const clear = root.querySelector<HTMLButtonElement>('[data-clear]')!;
+    const clear = root.querySelector<HTMLButtonElement>('[data-clear]')!;
   const nothing = root.querySelector<HTMLElement>('[data-nothing]')!;
   const title = root.querySelector<HTMLElement>('[data-list-title]')!;
   const count = root.querySelector<HTMLElement>('[data-list-count]')!;
 
   // Links become toggle buttons once the script runs.
-  for (const el of [...tiles, ...pieceRows]) {
+  for (const el of tiles) {
     el.setAttribute('role', 'button');
     el.setAttribute('aria-pressed', 'false');
   }
@@ -99,6 +105,14 @@ export function initWorkExplorer() {
     history.replaceState(null, '', `${location.pathname}${qs ? `?${qs}` : ''}`);
   };
 
+  // Fade the list's top or bottom edge while there is more to scroll that way.
+  const fades = () => {
+    list.classList.toggle('fade-top', list.scrollTop > 1);
+    list.classList.toggle('fade-bottom', list.scrollTop + list.clientHeight < list.scrollHeight - 1);
+  };
+  list.addEventListener('scroll', fades, { passive: true });
+  new ResizeObserver(fades).observe(list);
+
   const render = () => {
     // Order, then visibility.
     for (const r of sorted()) list.appendChild(r);
@@ -120,7 +134,7 @@ export function initWorkExplorer() {
     panel.innerHTML = detail ? detail.outerHTML : '';
     nothing.hidden = visible.length > 0;
     count.textContent = String(visible.length);
-    title.textContent = st.area ? tileLabel.get(st.area) ?? 'Open work' : 'Open work';
+    title.textContent = st.area ? areaName.get(st.area) ?? 'Open work' : 'Open work';
 
     // Counts that respect every filter but their own.
     for (const t of tiles) {
@@ -135,6 +149,20 @@ export function initWorkExplorer() {
       else t.removeAttribute('aria-disabled');
       t.setAttribute('aria-pressed', String(st.area === key));
     }
+    // An area picked in the select that has no promoted tile opens the rest.
+    if (extras.some((t) => t.dataset.areaTile === st.area)) expanded = true;
+    for (const t of extras) t.hidden = !expanded;
+    if (more) {
+      more.setAttribute('aria-expanded', String(expanded));
+      more.querySelector('[data-more-label]')!.textContent = expanded ? 'See fewer areas' : 'See more areas';
+      more.querySelector('[data-more-hint]')!.textContent = expanded ? 'Show only the first four' : moreHint;
+    }
+    for (const o of areaOptions) {
+      const n = rows.filter((r) => matches(r, 'area') && (!o.value || r.dataset.area === o.value)).length;
+      o.textContent = `${areaName.get(o.value)} · ${n} open`;
+    }
+    areaSelect.value = st.area;
+    areaSelect.classList.toggle('on', !!st.area);
     for (const o of options) {
       const n = rows.filter((r) => (st.tier === 'all' || r.dataset.tier === st.tier) && (!st.area || r.dataset.area === st.area) && (!st.kind || r.dataset.kind === st.kind) && (!o.value || r.dataset.bip === o.value)).length;
       o.textContent = `${optionLabel.get(o.value)} · ${n} open`;
@@ -154,12 +182,9 @@ export function initWorkExplorer() {
     }
     for (const s of sorts) s.setAttribute('aria-pressed', String(s.dataset.sort === st.sort));
 
-    // Pieces.
-    for (const p of pieceRows) p.setAttribute('aria-pressed', String(p.dataset.pieceRow === st.piece));
-
     // What is filtered, for the clear button.
     const parts = [
-      st.area && tileLabel.get(st.area),
+      st.area && areaName.get(st.area),
       st.bip && `BIP ${st.bip}`,
       st.kind && KIND_LABEL[st.kind],
       st.piece && (st.piece.split('|')[1] || `BIP ${st.piece.split('|')[0]} itself`),
@@ -167,6 +192,7 @@ export function initWorkExplorer() {
     clear.hidden = !parts.length;
     clear.textContent = `${parts.join(' · ')} · Show all ✕`;
     write();
+    fades();
   };
 
   const setPiece = (key: string) => {
@@ -181,10 +207,22 @@ export function initWorkExplorer() {
     t.addEventListener('click', (e) => {
       e.preventDefault();
       if (t.getAttribute('aria-disabled') === 'true') return;
-      st.area = t.dataset.areaTile!;
+      const key = t.dataset.areaTile!;
+      st.area = st.area === key ? '' : key;
       st.item = '';
       render();
     });
+  areaSelect.addEventListener('change', () => {
+    st.area = areaSelect.value;
+    st.item = '';
+    render();
+  });
+  // "See more areas" shows the other area tiles in the same grid, and hides them again.
+  more?.addEventListener('click', (e) => {
+    e.preventDefault();
+    expanded = !expanded;
+    render();
+  });
   select.addEventListener('change', () => {
     st.bip = select.value;
     st.piece = '';
@@ -227,17 +265,6 @@ export function initWorkExplorer() {
     setPiece(a.dataset.pieceLink!);
     render();
   });
-  for (const p of pieceRows)
-    p.addEventListener('click', (e) => {
-      e.preventDefault();
-      if (st.piece === p.dataset.pieceRow) {
-        st.piece = '';
-        st.item = '';
-      } else setPiece(p.dataset.pieceRow!);
-      render();
-      root.querySelector('#list')!.scrollIntoView({ block: 'start' });
-    });
-
   render();
   // The script now decides what shows; the first-frame rule can go.
   document.documentElement.classList.remove('work-default');
