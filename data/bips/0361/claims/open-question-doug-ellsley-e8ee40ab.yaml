@@ -1,0 +1,27 @@
+id: open-question-doug-ellsley-e8ee40ab
+bip: 361
+kind: open-question
+status: open
+area: research
+part_of: pwlr
+statement: Identify whether any output types besides P2PK have no possible
+  rescue path and should be covered by PWLR redemption, since widening scope
+  later would need a hard fork.
+subject:
+  name: Doug Ellsley
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/400FA1BF-2EC4-491A-A165-C89DC30A0D0A@sunval.com/
+  type: mailing-list
+  title: "[BIP Draft] Proof-of-Work Restricted Legacy Redemption (PWLR)"
+  date: 2026-12-07
+  retrieved: 2026-12-10
+  quote: |-
+    Are there other output types with no possible rescue path that
+       should be included? Widening the scope later would be a hard fork.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-10
+  reviewed_by: null

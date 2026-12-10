@@ -1,0 +1,27 @@
+id: open-question-doug-ellsley-626db6d9
+bip: 361
+kind: open-question
+status: open
+area: design
+part_of: pwlr
+statement: Decide whether a finder share capped at a quarter of the redeemed
+  P2PK amount is enough to attract finders while leaving most of the value to
+  fund security.
+subject:
+  name: Doug Ellsley
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/400FA1BF-2EC4-491A-A165-C89DC30A0D0A@sunval.com/
+  type: mailing-list
+  title: "[BIP Draft] Proof-of-Work Restricted Legacy Redemption (PWLR)"
+  date: 2026-12-07
+  retrieved: 2026-12-10
+  quote: |-
+    Is a quarter enough to attract finders, and small enough that most
+       of the value funds security?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-10
+  reviewed_by: null

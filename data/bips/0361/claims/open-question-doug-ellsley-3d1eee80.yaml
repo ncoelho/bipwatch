@@ -1,0 +1,24 @@
+id: open-question-doug-ellsley-3d1eee80
+bip: 361
+kind: open-question
+status: open
+area: design
+part_of: pwlr
+statement: Determine whether the on-chain reserve output released at 1/2,016 per
+  block is the simplest way to spread redeemed P2PK value across miners.
+subject:
+  name: Doug Ellsley
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/400FA1BF-2EC4-491A-A165-C89DC30A0D0A@sunval.com/
+  type: mailing-list
+  title: "[BIP Draft] Proof-of-Work Restricted Legacy Redemption (PWLR)"
+  date: 2026-12-07
+  retrieved: 2026-12-10
+  quote: Is the reserve the simplest way to spread the value across miners?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-10
+  reviewed_by: null

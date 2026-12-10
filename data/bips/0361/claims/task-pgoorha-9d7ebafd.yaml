@@ -1,0 +1,30 @@
+id: task-pgoorha-9d7ebafd
+bip: 361
+kind: task
+status: open
+area: design
+part_of: rescue protocol
+statement: Specify a reviewed proof system for post-cutoff claims that proves
+  knowledge of an independent secret tied to the exact output (such as a seed
+  under a vetted derivation rule), keeps that secret private, and binds the
+  authorization to the claimant's chosen destination so a copied proof cannot
+  redirect the payment.
+subject:
+  name: pgoorha
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/91
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-09
+  retrieved: 2026-12-10
+  quote: The proof must keep the secret private and bind authorization to the
+    claimant’s chosen destination, so copying the proof cannot redirect the
+    payment. We would need to concede that this route requires a reviewed proof
+    system
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-10
+  reviewed_by: null

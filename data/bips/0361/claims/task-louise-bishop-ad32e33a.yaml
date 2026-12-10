@@ -1,0 +1,26 @@
+id: task-louise-bishop-ad32e33a
+bip: 361
+kind: task
+status: open
+area: writing
+part_of: pwlr
+statement: State in the PWLR draft that the share of value returned to holders
+  will differ sharply by exposure level, since owners and quantum attackers
+  compete for exposed-at-rest outputs.
+subject:
+  name: Louise Bishop
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/803112e8-046c-4d9e-94b5-8c4ac64ff1d3n@googlegroups.com/
+  type: mailing-list
+  title: "[BIP Draft] Proof-of-Work Restricted Legacy Redemption (PWLR)"
+  date: 2026-12-07
+  retrieved: 2026-12-10
+  quote: That suggests the share returned will differ sharply by exposure level,
+    and it may be worth saying so in the BIP.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-10
+  reviewed_by: null
