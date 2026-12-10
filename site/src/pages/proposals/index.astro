@@ -2,7 +2,7 @@
 import { loadAll, loadWeek } from '@bipwatch/data';
 import Base from '../../layouts/Base.astro';
 import StatusPill from '../../components/StatusPill.astro';
-import { WORK_KINDS, bipHref, isPending } from '../../lib/view.ts';
+import { WORK_KINDS, bipHref } from '../../lib/view.ts';
 
 const all = loadAll();
 const tracked = all.filter((b) => b.bip.bipwatch.tracked);
@@ -51,28 +51,20 @@ const spark = (days: number[]) => {
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const searchText = (b: (typeof all)[number]) => [`bip ${b.bip.number}`, `bip-${String(b.bip.number).padStart(4, '0')}`, b.bip.title, ...b.bip.authors].join(' ').toLowerCase();
 ---
-<Base title="Proposals · BipWatch" current="proposals">
+<Base title="BIPs · BipWatch" current="proposals">
   <div class="shell home">
-    <header class="intro">
-      <span class="eyebrow">Bitcoin Improvement Proposals</span>
-      <h1>What each proposal needs, with the evidence</h1>
-      <p class="muted">BipWatch keeps an open, sourced record on top of the BIP repository: what problem a proposal solves, who is building it, and what is still missing.</p>
-    </header>
-
     <section class="active" aria-labelledby="active-h">
       <header class="activehead">
         <div>
-          <span class="eyebrow">Most active now</span>
-          <h2 id="active-h">Where the discussion is</h2>
+          <span class="eyebrow">Most active BIPs</span>
+          <h1 id="active-h">Where the discussion is</h1>
           <p class="muted">{week?.activity ? <>The tracked proposals the most people posted about in the last 7 days, across the mailing list, Delving Bitcoin and GitHub.</> : <>The tracked proposals with the most open work.</>}</p>
         </div>
-        <a class="seeall" href="?tracked=1#all-h">All {tracked.length} tracked proposals ↓</a>
       </header>
       <ol class="cards">
         {active.map((b, i) => {
           const a = activity.get(b.bip.number);
           const open = openWork(b);
-          const pending = b.claims.filter(isPending).length;
           return (
             <li>
               <a href={bipHref(b.bip.number)} class="card">
@@ -81,6 +73,10 @@ const searchText = (b: (typeof all)[number]) => [`bip ${b.bip.number}`, `bip-${S
                   <StatusPill status={b.bip.status} />
                 </div>
                 <h3>{b.bip.title}</h3>
+                {b.bip.bipwatch.summary && <p class="muted sum">{b.bip.bipwatch.summary}</p>}
+                {a?.top && (
+                  <p class="topthread"><span class="faint">Busiest thread</span> {a.top.title} <span class="faint">· {a.top.source} · {plural(a.top.posts, 'post')}</span></p>
+                )}
                 {a && (
                   <div class="act">
                     <div class="actnums tnum">
@@ -92,13 +88,8 @@ const searchText = (b: (typeof all)[number]) => [`bip ${b.bip.number}`, `bip-${S
                     </svg>
                   </div>
                 )}
-                {a?.top && (
-                  <p class="topthread"><span class="faint">Busiest thread</span> {a.top.title} <span class="faint">· {a.top.source} · {plural(a.top.posts, 'post')}</span></p>
-                )}
-                {b.bip.bipwatch.summary && <p class="muted sum">{b.bip.bipwatch.summary}</p>}
                 <div class="stats tnum">
                   <span><b>{open}</b> open {open === 1 ? 'item' : 'items'} of work</span>
-                  {pending > 0 && <span class="pend">{pending} claims pending review</span>}
                 </div>
               </a>
             </li>
@@ -166,36 +157,31 @@ const searchText = (b: (typeof all)[number]) => [`bip ${b.bip.number}`, `bip-${S
 
 <style>
   .home { display: flex; flex-direction: column; gap: 44px; }
-  /* Headings use the full width; only running text is capped, for line length. */
-  .intro { display: flex; flex-direction: column; gap: 12px; max-width: 780px; }
-  .intro h1 { font-size: clamp(30px, 4.6vw, 44px); line-height: 1.08; letter-spacing: -0.02em; }
-  .intro p { font-size: 17px; max-width: 680px; }
   section { display: flex; flex-direction: column; gap: 14px; }
   section h2 { font-size: 18px; }
   ul { list-style: none; margin: 0; padding: 0; }
   .activehead { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 24px; flex-wrap: wrap; }
   .activehead > div { display: flex; flex-direction: column; gap: 8px; }
   .activehead p { max-width: 680px; }
-  .activehead h2 { font-size: 24px; }
-  .seeall { font-size: 14px; white-space: nowrap; }
+  .activehead h1 { font-size: clamp(30px, 4.6vw, 44px); line-height: 1.08; letter-spacing: -0.02em; }
   .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
   .card { display: flex; flex-direction: column; gap: 12px; padding: 20px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px; text-decoration: none; color: inherit; height: 100%; transition: background-color 160ms ease, border-color 160ms ease; }
   .card:hover, .card:focus-visible { background: var(--card); border-color: var(--line-strong); }
   .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .num { font-size: 13px; color: var(--faint); }
   .card h3 { font-size: 20px; line-height: 1.2; color: var(--fg); }
-  .act { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 12px 14px; background: var(--inset); border-radius: 10px; }
+  .act { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 12px 14px; background: var(--inset); border-radius: 10px; }
   .actnums { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 13px; color: var(--muted); }
   .actnums b { color: var(--fg); font-size: 20px; font-weight: 650; margin-right: 3px; }
   .spark { display: block; flex: none; }
   .spark rect { fill: #47506A; }
   .spark rect.peak { fill: var(--info); }
-  .topthread { font-size: 13.5px; line-height: 1.45; color: var(--fg-2); margin: 0; }
+  .topthread { font-size: 13.5px; line-height: 1.45; color: var(--fg-2); margin: 0; padding: 10px 14px; background: color-mix(in srgb, var(--bg) 40%, var(--panel)); border-radius: 10px; }
   .topthread .faint:first-child { display: block; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 2px; }
   .sum { font-size: 14px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin: 0; }
-  .stats { margin-top: auto; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--muted); }
+  .stats { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--muted); }
+  :not(.act) + .stats { margin-top: auto; }
   .stats b { color: var(--fg); font-weight: 600; }
-  .pend { color: var(--warn); }
   @media (max-width: 960px) { .cards { grid-template-columns: 1fr; } }
   @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
   .all { gap: 18px; }
