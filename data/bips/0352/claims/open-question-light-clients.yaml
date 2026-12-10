@@ -2,6 +2,7 @@ id: open-question-light-clients
 bip: 352
 kind: open-question
 status: open
+area: research
 statement: >-
   How light clients should receive silent payments is left out of scope. The
   spec sketches ideas in Appendix A and calls it open research.

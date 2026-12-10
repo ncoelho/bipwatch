@@ -2,6 +2,7 @@ id: open-question-collaborative-security
 bip: 352
 kind: open-question
 status: open
+area: research
 statement: >-
   The design keeps CoinJoin and MuSig or FROST inputs in mind, but using it
   when inputs belong to different parties has no formal security proof, so the

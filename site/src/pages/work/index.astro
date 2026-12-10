@@ -2,7 +2,7 @@
 // What needs doing (work page spec): every open task, open question and
 // objection across tracked BIPs, by type of work, BIP and piece. Everything
 // is derived at build time in lib/work.ts and rendered complete; without
-// JavaScript every row shows its detail and the tiles and pieces are links
+// JavaScript every row shows its detail and the area tiles are links
 // to the filtered URL. lib/work-explorer.ts only filters, sorts,
 // selects and mirrors the state in the query string.
 //
@@ -15,7 +15,7 @@ import KindIcon from '../../components/KindIcon.astro';
 import { TIERS, TIER_HINT, TIER_LABEL, withoutAge } from '../../lib/triage.ts';
 import { raisedLabel } from '../../lib/topics.ts';
 import {
-  AREA_HINT, age, areaLabel, pieceName, piecesLead, topPieces, usedAreas, workItems, workRows, workStats,
+  AREA_HINT, age, areaLabel, pieceName, usedAreas, workItems, workRows, workStats,
   type Area,
 } from '../../lib/work.ts';
 
@@ -24,13 +24,12 @@ const all = loadAll();
 const items = workItems(all, canonicalName(loadPeople()), today);
 const stats = workStats(items, all, today);
 const areas = usedAreas(items);
-const pieces = topPieces(items, 10);
-const maxPiece = Math.max(1, ...pieces.map((p) => p.open));
 const bipsWithOpen = [...new Set(items.map((i) => i.bip))].sort((a, b) => a - b);
 const titleOf = new Map(all.map((b) => [b.bip.number, b.bip.title]));
-const built = today.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 const short = (d?: string) => (d ? new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : 'in the spec');
 const aKey = (a: Area) => a || 'none';
+// The types of work the page asks for help with first; the rest are in the list's Area select.
+const PROMOTED = ['testing', 'ux', 'research', 'review'] as const;
 const siblings = (key: string) => listRows.filter((r) => r.lead.pieceKey === key).length;
 // One row per request: items in a topic (topics.yaml) show once.
 const listRows = workRows(items, all);
@@ -49,17 +48,162 @@ const firstLeads = listRows.filter((r) => r.lead.tier === firstTier).map((r) => 
 <Base title="What needs doing · BipWatch" current="work" description="Every open task, open question and objection across the BIPs BipWatch tracks, by type of work, BIP and piece. Each links to where it was raised.">
   <div class="shell page" data-work>
     <script is:inline>if (!location.search) document.documentElement.classList.add('work-default');</script>
-    <header class="top">
-      <div class="tt">
-        <div class="eyebrow">What needs doing · {stats.tracked} tracked BIPs</div>
-        <h1><span class="num mono">{stats.open}</span> open items that would move a BIP forward</h1>
-        <p class="lead">Tasks, open questions and objections raised in public discussion, sorted by the kind of contributor who could pick them up. Each one links to where it was raised.</p>
+    <section class="skills" aria-labelledby="h-skills">
+      <div class="eyebrow">Start from your skills</div>
+      <h1 id="h-skills">What can you help with?</h1>
+      <div class="roles" role="group" aria-label="Type of work">
+        {PROMOTED.map((a) => {
+          const n = firstLeads.filter((i) => i.area === a).length;
+          return (
+            <a href={`?area=${a}#list`} class="role" data-area-tile={a} data-ar={a}>
+              <span class="rh"><span class="rl"><span class="ard" aria-hidden="true"></span>{areaLabel(a)}</span><span class:list={['rc', 'mono', { hot: n > 0 }]} data-count>{n}</span></span>
+              <span class="rhint">{AREA_HINT[a]}</span>
+            </a>
+          );
+        })}
+        {areas.filter((a) => !(PROMOTED as readonly Area[]).includes(a)).map((a) => {
+          const n = firstLeads.filter((i) => i.area === a).length;
+          return (
+            <a href={`?area=${aKey(a)}#list`} class="role" data-area-tile={aKey(a)} data-extra hidden data-ar={a || undefined}>
+              <span class="rh"><span class="rl"><span class="ard" aria-hidden="true"></span>{areaLabel(a)}</span><span class:list={['rc', 'mono', { hot: n > 0 }]} data-count>{n}</span></span>
+              <span class="rhint">{AREA_HINT[aKey(a) as keyof typeof AREA_HINT]}</span>
+            </a>
+          );
+        })}
+        <a href="#list" class="role more" data-more-areas aria-expanded="false">
+          <span class="rh"><span class="rl" data-more-label>See more areas</span><span class="mchev" aria-hidden="true">↓</span></span>
+          <span class="rhint" data-more-hint>{areas.length - PROMOTED.length} more types of work</span>
+        </a>
       </div>
-      <div class="chips">
-        <span class="pill good">Live data · {built}</span>
-        {stats.pending && <span class="pill warn">Pending review</span>}
+    </section>
+
+    <section class="results" id="list" aria-labelledby="h-list">
+      <header class="rhead">
+        <div class="lh">
+          <h2 id="h-list"><span data-list-title>Open work</span> <span class="sub">· <span data-list-count>{firstLeads.length}</span> open</span></h2>
+          <button type="button" class="clear" data-clear hidden>Show all ✕</button>
+        </div>
+        <div class="left">
+            <label class="bipsel">
+              <span>BIP</span>
+              <span class="selwrap">
+                <select data-bip-select>
+                  <option value="">All BIPs · {firstLeads.length} open</option>
+                  {bipsWithOpen.map((b) => <option value={String(b)}>BIP {b} · {titleOf.get(b)} · {firstLeads.filter((i) => i.bip === b).length} open</option>)}
+                </select>
+                <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+              </span>
+            </label>
+            <label class="bipsel">
+              <span>Area</span>
+              <span class="selwrap">
+                <select data-area-select>
+                  <option value="">All areas · {firstLeads.length} open</option>
+                  {areas.map((a) => <option value={aKey(a)}>{areaLabel(a)} · {firstLeads.filter((i) => i.area === a).length} open</option>)}
+                </select>
+                <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+              </span>
+            </label>
+            <div class="kinds" role="group" aria-label="Filter by kind">
+              {KINDS.map((k) => (
+                <button type="button" class="kpill" data-kind-pill={k.key} aria-pressed={k.key === '' ? 'true' : 'false'}>
+                  {k.key && <KindIcon kind={k.key} size="sm" />}
+                  {k.label} <span class="mono kn" data-count>{k.key ? firstLeads.filter((i) => i.kind === k.key).length : firstLeads.length}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+      </header>
+
+      <div class="panel">
+        <div class="sortbar">
+          <div class="tiers" role="group" aria-label="Priority" data-first-tier={firstTier}>
+            {TIERS.map((t) => (
+              <button type="button" class:list={['tbtn', t]} data-tier-pill={t} aria-pressed={t === firstTier ? 'true' : 'false'} title={TIER_HINT[t]}>{TIER_LABEL[t]} <span class="mono tn" data-count>{items.filter((i) => i.tier === t).length}</span></button>
+            ))}
+            <button type="button" class="tbtn" data-tier-pill="all" aria-pressed="false">All <span class="mono tn" data-count>{items.length}</span></button>
+          </div>
+          <div class="sort" role="group" aria-label="Sort">
+            <button type="button" data-sort="new" aria-pressed="true">Newest</button>
+            <button type="button" data-sort="old" aria-pressed="false">Oldest</button>
+            <button type="button" data-sort="bip" aria-pressed="false">By BIP</button>
+          </div>
+        </div>
+
+        <div class="split">
+          <div class="listcol">
+            <ol class="list" data-list>
+              {listRows.map((r) => {
+                const i = r.lead;
+                const raised = raisedLabel(r);
+                const title = r.topic?.title ?? i.statement;
+                return (
+                <li id={`w-${i.id}`} data-row data-off={i.tier !== firstTier ? '' : undefined} data-id={i.id} data-members={r.others.map((o) => o.id).join(' ') || undefined} data-bip={i.bip} data-area={aKey(i.area)} data-piece={i.pieceKey} data-piece-name={i.piece} data-kind={i.kind} data-tier={i.tier} data-date={i.date ?? ''}>
+                  <button type="button" class="rowbtn" data-select aria-pressed="false">
+                    <KindIcon kind={i.kind} />
+                    <span class="rt">
+                      <span class="rmeta">
+                        <span class="bchip mono">BIP {i.bip}</span>
+                        <span class="pc">{i.piece || 'the BIP itself'}</span>
+                        <span class:list={['age', 'mono', { oldage: i.old }]}>{age(i.date, today)}</span>
+                      </span>
+                      <span class="st">{title}</span>
+                      <span class="why"><span class:list={['tchip', i.tier, { chosen: i.chosen }]}>{TIER_LABEL[i.tier]}</span><span class="area" data-ar={i.area || undefined}>{i.areaLabel}</span>{raised && <span class="times">{raised}</span>}{withoutAge(i.reasons).map((x) => <span class="reason">{x}</span>)}{i.status === 'unknown' && <span class="reason">status unknown</span>}</span>
+                    </span>
+                  </button>
+                  <div class="detail">
+                    <div class="dbip"><span class="mono">BIP {i.bip}</span><span>{i.bipTitle}</span></div>
+                    <div class="eyebrow2">{pieceName(i.piece, i.bip)}</div>
+                    <div class="dchips">
+                      <span class="pill">{i.kindLabel}</span>
+                      <span class="pill" data-ar={i.area || undefined}>{i.areaLabel}</span>
+                      <span class:list={['pill', { warn: i.status === 'unknown' }]}>{i.status === 'unknown' ? 'Status unknown' : 'Open'}</span>
+                      {i.pending && <span class="pill warn">pending review</span>}
+                    </div>
+                    <div class="dt">{title}</div>
+                    <div class="dwhy"><span class:list={['tchip', i.tier]}>{TIER_LABEL[i.tier]}</span> {[raised, ...i.reasons].filter(Boolean).join(' · ')}</div>
+                    {r.others.length > 0 ? (
+                      <>
+                        <div class="mhead">Grouped as one request by BipWatch, not yet reviewed. Each message:</div>
+                        <ol class="mentions">
+                          {[i, ...r.others].map((x) => (
+                            <li>
+                              <p>{x.statement}</p>
+                              {x.quote && <blockquote>“{x.quote}”<span class:list={['q', { ok: x.quoteMatched }]}>{x.quoteMatched ? 'quote matched' : 'quote not matched yet'}</span></blockquote>}
+                              <div class="who"><strong>{x.who}</strong> · {short(x.date)} · {x.venue}{x.venueTitle ? ` · ${x.venueTitle}` : ''} · <a href={x.url} rel="noopener">Open the message</a></div>
+                            </li>
+                          ))}
+                        </ol>
+                      </>
+                    ) : (
+                      <>
+                        {i.quote && (
+                          <blockquote>“{i.quote}”<span class:list={['q', { ok: i.quoteMatched }]}>{i.quoteMatched ? 'quote matched' : 'quote not matched yet'}</span></blockquote>
+                        )}
+                        <div class="who">Raised by <strong>{i.who}</strong> · {short(i.date)} · {i.venue}{i.venueTitle ? ` · ${i.venueTitle}` : ''}</div>
+                      </>
+                    )}
+                    {i.old && <div class="warnbox">Raised {age(i.date, today)} ago on a BIP that is now {i.bipStatus}, with no later discussion recorded. It may be settled or obsolete: check the thread before picking it up.</div>}
+                    {i.stale && <div class="warnbox">Raised against {i.staleLabel}; the spec is now at v{i.bipVersion}. Check it still applies.</div>}
+                    <div class="actions">
+                      <a class="btn primary" href={i.url} rel="noopener">Join the discussion</a>
+                      <a class="btn" href={i.bipHref}>See it on BIP {i.bip}</a>
+                    </div>
+                    {siblings(i.pieceKey) > 1 && (
+                      <a class="sib" href={`?piece=${encodeURIComponent(i.pieceKey)}#list`} data-piece-link={i.pieceKey}>{siblings(i.pieceKey) - 1} more open on {pieceName(i.piece, i.bip)} →</a>
+                    )}
+                    <div class="foot">Nobody is assigned to items here. Reply where it was raised so the authors know someone is on it.</div>
+                  </div>
+                </li>
+                );
+              })}
+            </ol>
+            <div class="nothing" data-nothing hidden>Nothing open matches these filters. <button type="button" class="linkbtn" data-clear-inline>Show everything</button></div>
+          </div>
+          <div class="side" role="region" aria-label="Selected item" aria-live="polite" data-panel></div>
+        </div>
       </div>
-    </header>
+    </section>
 
     <div class="tiles">
       <div class="tile hot"><span class="k">Open items</span><span class="v mono">{stats.open}</span><span class="s">{stats.tasks} tasks · {stats.questions} questions · {stats.objections} objections</span></div>
@@ -68,160 +212,6 @@ const firstLeads = listRows.filter((r) => r.lead.tier === firstTier).map((r) => 
       <div class="tile old"><span class="k">Raised over 2 years ago</span><span class="v mono">{stats.old}</span><span class="s">{stats.old ? `${stats.oldByBip.slice(0, 3).map(([b, n]) => `BIP ${b} ${n}`).join(' · ')}${stats.oldByBip.length > 3 ? ' …' : ''} · may be settled or obsolete` : 'none'}</span></div>
       <div class="tile"><span class="k">Already addressed</span><span class="v mono">{stats.addressed}</span><span class="s">across the same BIPs</span></div>
     </div>
-
-    <section class="skills" aria-labelledby="h-skills">
-      <div class="eyebrow">Start from your skills</div>
-      <h2 id="h-skills">What can you help with?</h2>
-      <div class="roles" role="group" aria-label="Type of work">
-        <a href="?#list" class="role" data-area-tile="">
-          <span class="rh"><span class="rl">Everything</span><span class="rc mono hot" data-count>{firstLeads.length}</span></span>
-          <span class="rhint">All types of work</span>
-        </a>
-        {areas.map((a) => {
-          const n = firstLeads.filter((i) => i.area === a).length;
-          return (
-            <a href={`?area=${aKey(a)}#list`} class="role" data-area-tile={aKey(a)} data-ar={a || undefined}>
-              <span class="rh"><span class="rl"><span class="ard" aria-hidden="true"></span>{areaLabel(a)}</span><span class:list={['rc', 'mono', { hot: n > 0 }]} data-count>{n}</span></span>
-              <span class="rhint">{AREA_HINT[aKey(a) as keyof typeof AREA_HINT]}</span>
-            </a>
-          );
-        })}
-      </div>
-    </section>
-
-    <section class="panel" id="list" aria-labelledby="h-list">
-      <div class="lh">
-        <h2 id="h-list"><span data-list-title>Open work</span> <span class="sub">· <span data-list-count>{firstLeads.length}</span> open</span></h2>
-        <button type="button" class="clear" data-clear hidden>Show all ✕</button>
-      </div>
-      <div class="tiers-wrap">
-        <div class="tiers" role="group" aria-label="Priority" data-first-tier={firstTier}>
-          {TIERS.map((t) => (
-            <button type="button" class:list={['tbtn', t]} data-tier-pill={t} aria-pressed={t === firstTier ? 'true' : 'false'} title={TIER_HINT[t]}>{TIER_LABEL[t]} <span class="mono tn" data-count>{items.filter((i) => i.tier === t).length}</span></button>
-          ))}
-          <button type="button" class="tbtn" data-tier-pill="all" aria-pressed="false">All <span class="mono tn" data-count>{items.length}</span></button>
-        </div>
-        <p class="tier-hint"><span data-tier-hint>{TIER_HINT[firstTier]}</span>. Grouped by BipWatch from the type of work, each BIP's needs scores and status, and the item's age, unless a person set the group; nobody has reviewed these items yet.</p>
-      </div>
-      <div class="controls">
-        <div class="left">
-          <label class="bipsel">
-            <span>BIP</span>
-            <span class="selwrap">
-              <select data-bip-select>
-                <option value="">All BIPs · {firstLeads.length} open</option>
-                {bipsWithOpen.map((b) => <option value={String(b)}>BIP {b} · {titleOf.get(b)} · {firstLeads.filter((i) => i.bip === b).length} open</option>)}
-              </select>
-              <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
-            </span>
-          </label>
-          <div class="kinds" role="group" aria-label="Filter by kind">
-            {KINDS.map((k) => (
-              <button type="button" class="kpill" data-kind-pill={k.key} aria-pressed={k.key === '' ? 'true' : 'false'}>
-                {k.key && <KindIcon kind={k.key} size="sm" />}
-                {k.label} <span class="mono kn" data-count>{k.key ? firstLeads.filter((i) => i.kind === k.key).length : firstLeads.length}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-        <div class="sort" role="group" aria-label="Sort">
-          <button type="button" data-sort="new" aria-pressed="true">Newest</button>
-          <button type="button" data-sort="old" aria-pressed="false">Oldest</button>
-          <button type="button" data-sort="bip" aria-pressed="false">By BIP</button>
-        </div>
-      </div>
-
-      <div class="split">
-        <div class="listcol">
-          <ol class="list" data-list>
-            {listRows.map((r) => {
-              const i = r.lead;
-              const raised = raisedLabel(r);
-              const title = r.topic?.title ?? i.statement;
-              return (
-              <li id={`w-${i.id}`} data-row data-off={i.tier !== firstTier ? '' : undefined} data-id={i.id} data-members={r.others.map((o) => o.id).join(' ') || undefined} data-bip={i.bip} data-area={aKey(i.area)} data-piece={i.pieceKey} data-piece-name={i.piece} data-kind={i.kind} data-tier={i.tier} data-date={i.date ?? ''}>
-                <button type="button" class="rowbtn" data-select aria-pressed="false">
-                  <KindIcon kind={i.kind} />
-                  <span class="rt">
-                    <span class="rmeta">
-                      <span class="bchip mono">BIP {i.bip}</span>
-                      <span class="pc">{i.piece || 'the BIP itself'}</span>
-                      <span class:list={['age', 'mono', { oldage: i.old }]}>{age(i.date, today)}</span>
-                    </span>
-                    <span class="st">{title}</span>
-                    <span class="why"><span class:list={['tchip', i.tier, { chosen: i.chosen }]}>{TIER_LABEL[i.tier]}</span><span class="area" data-ar={i.area || undefined}>{i.areaLabel}</span>{raised && <span class="times">{raised}</span>}{withoutAge(i.reasons).map((x) => <span class="reason">{x}</span>)}{i.status === 'unknown' && <span class="reason">status unknown</span>}</span>
-                  </span>
-                </button>
-                <div class="detail">
-                  <div class="dbip"><span class="mono">BIP {i.bip}</span><span>{i.bipTitle}</span></div>
-                  <div class="eyebrow2">{pieceName(i.piece, i.bip)}</div>
-                  <div class="dchips">
-                    <span class="pill">{i.kindLabel}</span>
-                    <span class="pill" data-ar={i.area || undefined}>{i.areaLabel}</span>
-                    <span class:list={['pill', { warn: i.status === 'unknown' }]}>{i.status === 'unknown' ? 'Status unknown' : 'Open'}</span>
-                    {i.pending && <span class="pill warn">pending review</span>}
-                  </div>
-                  <div class="dt">{title}</div>
-                  <div class="dwhy"><span class:list={['tchip', i.tier]}>{TIER_LABEL[i.tier]}</span> {[raised, ...i.reasons].filter(Boolean).join(' · ')}</div>
-                  {r.others.length > 0 ? (
-                    <>
-                      <div class="mhead">Grouped as one request by BipWatch, not yet reviewed. Each message:</div>
-                      <ol class="mentions">
-                        {[i, ...r.others].map((x) => (
-                          <li>
-                            <p>{x.statement}</p>
-                            {x.quote && <blockquote>“{x.quote}”<span class:list={['q', { ok: x.quoteMatched }]}>{x.quoteMatched ? 'quote matched' : 'quote not matched yet'}</span></blockquote>}
-                            <div class="who"><strong>{x.who}</strong> · {short(x.date)} · {x.venue}{x.venueTitle ? ` · ${x.venueTitle}` : ''} · <a href={x.url} rel="noopener">Open the message</a></div>
-                          </li>
-                        ))}
-                      </ol>
-                    </>
-                  ) : (
-                    <>
-                      {i.quote && (
-                        <blockquote>“{i.quote}”<span class:list={['q', { ok: i.quoteMatched }]}>{i.quoteMatched ? 'quote matched' : 'quote not matched yet'}</span></blockquote>
-                      )}
-                      <div class="who">Raised by <strong>{i.who}</strong> · {short(i.date)} · {i.venue}{i.venueTitle ? ` · ${i.venueTitle}` : ''}</div>
-                    </>
-                  )}
-                  {i.old && <div class="warnbox">Raised {age(i.date, today)} ago on a BIP that is now {i.bipStatus}, with no later discussion recorded. It may be settled or obsolete: check the thread before picking it up.</div>}
-                  {i.stale && <div class="warnbox">Raised against {i.staleLabel}; the spec is now at v{i.bipVersion}. Check it still applies.</div>}
-                  <div class="actions">
-                    <a class="btn primary" href={i.url} rel="noopener">Join the discussion</a>
-                    <a class="btn" href={i.bipHref}>See it on BIP {i.bip}</a>
-                  </div>
-                  {siblings(i.pieceKey) > 1 && (
-                    <a class="sib" href={`?piece=${encodeURIComponent(i.pieceKey)}#list`} data-piece-link={i.pieceKey}>{siblings(i.pieceKey) - 1} more open on {pieceName(i.piece, i.bip)} →</a>
-                  )}
-                  <div class="foot">Nobody is assigned to items here. Reply where it was raised so the authors know someone is on it.</div>
-                </div>
-              </li>
-              );
-            })}
-          </ol>
-          <div class="nothing" data-nothing hidden>Nothing open matches these filters. <button type="button" class="linkbtn" data-clear-inline>Show everything</button></div>
-        </div>
-        <div class="side" role="region" aria-label="Selected item" aria-live="polite" data-panel></div>
-      </div>
-    </section>
-
-    <div class="section-head">
-      <div class="eyebrow">Across all tracked BIPs</div>
-      <h2 id="h-pieces">Biggest open pieces</h2>
-      <p class="lead">{piecesLead(items)} Pick one to filter the list above.</p>
-    </div>
-
-    <section class="panel" aria-labelledby="h-pieces">
-      <div class="pieces">
-        {pieces.map((p) => (
-          <a href={`?piece=${encodeURIComponent(p.key)}#list`} class="prow" data-piece-row={p.key} data-bip={p.bip}>
-            <span class="pl"><span class="pt">{pieceName(p.piece, p.bip)}</span><span class="pm">BIP {p.bip} · {p.topAreas.map(([a, n]) => `${areaLabel(a)} ${n}`).join(' · ')}</span></span>
-            <span class="pbar"><span style={`width:${((p.open / maxPiece) * 100).toFixed(1)}%`}></span></span>
-            <span class="pn mono">{p.open}</span>
-          </a>
-        ))}
-      </div>
-    </section>
   </div>
 </Base>
 
@@ -232,13 +222,7 @@ const firstLeads = listRows.filter((r) => r.lead.tier === firstTier).map((r) => 
 
 <style>
   .page { display: flex; flex-direction: column; }
-  .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 24px; flex-wrap: wrap; }
-  .tt { display: flex; flex-direction: column; gap: 12px; min-width: 0; max-width: 820px; }
-  h1 { font-size: clamp(38px, 6vw, 60px); font-weight: 650; letter-spacing: -0.03em; line-height: 1.02; }
-  h1 .num { font-weight: 500; color: var(--accent-ink); letter-spacing: -0.04em; }
-  .lead { color: var(--muted); font-size: 16px; max-width: 680px; }
-  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
-  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 24px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 56px; }
   .tile { background: var(--panel); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; }
   .tile.hot { background: var(--accent-ground); }
   .tile.old { background: #1A1709; }
@@ -248,15 +232,20 @@ const firstLeads = listRows.filter((r) => r.lead.tier === firstTier).map((r) => 
   .v { font-size: 28px; font-weight: 600; }
   .s { font-size: 12.5px; color: var(--muted); }
   .hot .s { color: #F2D9C4; }
-  .skills { margin-top: 56px; }
-  .skills h2, .section-head h2 { margin-top: 6px; font-size: 34px; letter-spacing: -0.02em; line-height: 1.12; }
-  .roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(176px, 1fr)); gap: 8px; margin-top: 20px; }
+  .skills h1 { margin-top: 6px; font-size: 34px; letter-spacing: -0.02em; line-height: 1.12; }
+  /* Five a row: the four promoted areas and "See more areas", then the rest under them. */
+  .roles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 20px; }
+  @media (max-width: 960px) { .roles { grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); } }
   .role { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px 16px; border-radius: 14px; min-height: 80px; background: var(--panel); color: var(--fg); text-decoration: none; }
   .role[aria-pressed='true'] { background: var(--info-ground); box-shadow: inset 0 0 0 1.5px var(--info); }
   /* Empty: dimmed by colour, not opacity, so the text keeps 4.5:1. */
   .role.zero { background: transparent; box-shadow: inset 0 0 0 1px var(--card); color: var(--faint); }
   .role.zero .rl { font-weight: 500; }
   .role.zero[aria-disabled='true'] { cursor: default; }
+  .role.more { background: transparent; box-shadow: inset 0 0 0 1px var(--line-strong); }
+  .role.more:hover { background: var(--panel); }
+  .role.more[aria-expanded='true'] .mchev { transform: rotate(180deg); }
+  .role[hidden] { display: none; }
   .rh { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; }
   .rl { font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
   .rc { font-size: 14px; padding: 1px 9px; border-radius: 999px; background: var(--card); color: var(--faint); }
@@ -264,12 +253,14 @@ const firstLeads = listRows.filter((r) => r.lead.tier === firstTier).map((r) => 
   .role[aria-pressed='true'] .rc { background: var(--info); color: #06101F; font-weight: 600; }
   .rhint { font-size: 12.5px; color: var(--faint); }
   .role[aria-pressed='true'] .rhint { color: var(--info-ink); }
-  .panel { margin-top: 20px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 24px; scroll-margin-top: 16px; }
-  .panel h2 { font-size: 17px; }
+  .results { margin-top: 48px; display: flex; flex-direction: column; gap: 20px; scroll-margin-top: 16px; }
+  .rhead { display: flex; flex-direction: column; gap: 16px; }
+  .rhead h2 { font-size: 22px; letter-spacing: -0.01em; }
+  .sortbar { display: flex; justify-content: space-between; align-items: center; gap: 12px 16px; flex-wrap: wrap; }
+  .panel { background: var(--panel); border: 1px solid var(--panel-border); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 20px; }
   .sub { font-weight: 400; color: var(--faint); font-size: 14px; }
   .lh { display: flex; justify-content: space-between; align-items: center; gap: 10px 16px; flex-wrap: wrap; }
   .clear { min-height: 32px; padding: 4px 12px; border-radius: 999px; border: 0; font-size: 13px; background: var(--info-ground); color: var(--info-ink); }
-  .controls { display: flex; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; align-items: center; }
   .left { display: flex; gap: 12px 20px; flex-wrap: wrap; align-items: center; min-width: 0; }
   .bipsel { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--faint); max-width: 100%; }
   .selwrap { position: relative; display: inline-flex; align-items: center; max-width: 100%; }
@@ -283,7 +274,6 @@ const firstLeads = listRows.filter((r) => r.lead.tier === firstTier).map((r) => 
   .kpill { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 4px 12px; border-radius: 999px; border: 0; font-size: 13px; background: var(--card); color: var(--fg-2); }
   .kpill[aria-pressed='true'] { background: var(--fg); color: #000; font-weight: 600; }
   /* Priority groups (lib/triage.ts). */
-  .tiers-wrap { display: flex; flex-direction: column; gap: 12px; }
   .tiers { display: flex; flex-wrap: wrap; gap: 8px; }
   .tbtn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 12px; background: var(--card); color: var(--fg-2); font: inherit; font-size: 14px; cursor: pointer; }
   .tbtn:hover { color: var(--fg); }
@@ -291,7 +281,6 @@ const firstLeads = listRows.filter((r) => r.lead.tier === firstTier).map((r) => 
   .tbtn.attention .tn { color: var(--accent-ink); }
   .tbtn[aria-pressed='true'] { background: var(--info-ground); color: var(--info-ink); box-shadow: inset 0 0 0 1.5px var(--info); font-weight: 600; }
   .tbtn[aria-pressed='true'] .tn { color: var(--info-ink); }
-  .tier-hint { font-size: 12.5px; color: var(--muted); }
   .why { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
   .reason { font-size: 12px; color: var(--muted); }
   .reason + .reason::before { content: '· '; color: var(--faint); }
@@ -314,6 +303,10 @@ const firstLeads = listRows.filter((r) => r.lead.tier === firstTier).map((r) => 
   .listcol { flex: 3 1 460px; min-width: 0; }
   .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
   :global(html.js) .list { max-height: 720px; overflow-y: auto; }
+  /* Fades at the edges the list can still scroll to (work-explorer.ts sets the classes). */
+  :global(html.js) .list { --ft: 0px; --fb: 0px; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--ft), #000 calc(100% - var(--fb)), transparent); mask-image: linear-gradient(to bottom, transparent, #000 var(--ft), #000 calc(100% - var(--fb)), transparent); }
+  :global(html.js) .list.fade-top { --ft: 32px; }
+  :global(html.js) .list.fade-bottom { --fb: 32px; }
   /* Opening with no query, only the first group shows, before the script runs too. */
   :global(html.work-default) [data-row][data-off] { display: none; }
   .list li { scroll-margin-top: 16px; }
@@ -352,18 +345,6 @@ const firstLeads = listRows.filter((r) => r.lead.tier === firstTier).map((r) => 
   .foot { font-size: 12px; color: var(--faint); padding-top: 10px; border-top: 1px solid var(--line-strong); }
   .nothing { padding: 14px; border-radius: 10px; background: var(--inset); font-size: 14px; color: var(--muted); }
   .linkbtn { border: 0; background: transparent; padding: 0; color: var(--link); text-decoration: underline; font-size: 14px; }
-  .section-head { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--line); }
-  .section-head .lead { margin-top: 10px; max-width: 720px; }
-  .pieces { display: flex; flex-direction: column; gap: 4px; }
-  .prow { display: grid; grid-template-columns: minmax(200px, 280px) 1fr 40px; gap: 14px; align-items: center; width: 100%; min-height: 44px; padding: 8px 10px; border-radius: 10px; color: var(--fg); text-decoration: none; }
-  .prow:hover { background: var(--inset); }
-  .prow[aria-pressed='true'] { background: var(--card); box-shadow: inset 0 0 0 1px var(--info); }
-  .pl { display: flex; flex-direction: column; min-width: 0; }
-  .pt { font-weight: 600; font-size: 14px; }
-  .pm { font-size: 12px; color: var(--faint); }
-  .pbar { display: block; height: 14px; border-radius: 4px; background: var(--inset); position: relative; overflow: hidden; }
-  .pbar span { display: block; height: 100%; border-radius: 4px; background: var(--accent); }
-  .pn { font-size: 13px; text-align: right; color: var(--accent-ink); }
   @media (max-width: 640px) {
     select { width: 100%; }
     .kinds { flex-wrap: wrap; }
