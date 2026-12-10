@@ -2,6 +2,7 @@ id: open-question-trustless-tweak-data
 bip: 352
 kind: open-question
 status: open
+area: design
 statement: >-
   A light client needs about 33 bytes of tweak data per eligible transaction,
   and there is no agreed way to get it without trusting whoever serves it.

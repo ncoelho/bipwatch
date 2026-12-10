@@ -2,6 +2,7 @@ id: objection-address-expiration
 bip: 352
 kind: objection
 status: unknown
+area: design
 statement: >-
   A mailing list thread argued that silent payment addresses should carry an
   expiration time. BipWatch has not yet traced whether or how this was
