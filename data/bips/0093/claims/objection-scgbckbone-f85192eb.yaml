@@ -1,7 +1,7 @@
 id: objection-scgbckbone-f85192eb
 bip: 93
 kind: objection
-status: open
+status: addressed
 area: design
 part_of: bip 85 codex32 application
 statement: Resolve whether the BIP85 codex32 application should derive a full
@@ -22,6 +22,15 @@ source:
     understand it, BIP85 generates "a thing" from "a thing". Your application is
     generating "multiple things" from "a thing".
   verified: true
+resolution:
+  url: https://github.com/bitcoin/bips/pull/1958#issuecomment-3519069608
+  quote: After Heavy thinking, I concur the best solution is to generate single
+    codex32 strings in a manner very similar to what @scgbckbone proposed. I
+    have rewritten the BIP text to match this design, it is a fraction of the
+    original's length so that's another win.
+  date: 2025-11-11
+  found_by: model:claude-opus-5-5
+  found: 2026-12-10
 provenance:
   extracted_by: model:claude-opus-5-5
   extracted: 2026-12-07

@@ -1,7 +1,7 @@
 id: task-benwestgate-a5f0ffd5
 bip: 93
 kind: task
-status: open
+status: addressed
 area: design
 part_of: bip 85 codex32 application
 statement: Choose the fixed share indices the BIP85 codex32 application outputs
@@ -21,6 +21,15 @@ source:
     recover different seeds, which is unexpected bip85 behavior and less
     interoperable.
   verified: true
+resolution:
+  url: https://github.com/bitcoin/bips/pull/1958#issuecomment-3519069608
+  quote: By limiting the shares to the first threshold indicies and including the
+    identifier in share entropy derivation, it avoids the issue of there being
+    multiple seeds recoverable at a given threshold and identifier, at least
+    from a single bip85 root key.
+  date: 2025-11-11
+  found_by: model:claude-opus-5-5
+  found: 2026-12-10
 provenance:
   extracted_by: model:claude-opus-5-5
   extracted: 2026-12-07

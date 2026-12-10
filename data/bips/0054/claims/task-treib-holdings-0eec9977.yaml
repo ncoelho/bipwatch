@@ -1,7 +1,7 @@
 id: task-treib-holdings-0eec9977
 bip: 54
 kind: task
-status: open
+status: addressed
 area: writing
 statement: Correct footnote 4 so the expected block interval reduction under a
   timewarp attack with a two-hour grace period reads ~3.3 seconds instead of
@@ -19,6 +19,12 @@ source:
   quote: "This changes ~2.2 to ~3.3. The rationale is unaffected: the two-hour
     grace still only trivially worsens the block rate under attack."
   verified: true
+resolution:
+  url: https://github.com/bitcoin/bips/blob/8d36efb3e056bce8ad90fa2e792645ac764e979e/bip-0054.md
+  quote: Using a grace period of 2 hours instead of 10 minutes only reduces the
+    expected block interval time under attack by ~3.3 seconds.
+  found_by: model:claude-opus-5-5
+  found: 2026-12-10
 provenance:
   extracted_by: model:claude-opus-5-5
   extracted: 2026-11-19

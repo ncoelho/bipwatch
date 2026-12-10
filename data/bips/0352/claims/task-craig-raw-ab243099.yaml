@@ -1,7 +1,7 @@
 id: task-craig-raw-ab243099
 bip: 352
 kind: task
-status: open
+status: addressed
 area: design
 statement: Decide whether to make the scan key derivation path
   m/352'/coin_type'/account'/1'/0 mandatory for wallets that derive the scan key
@@ -19,6 +19,14 @@ source:
   quote: Wallet software deriving the scan key from a BIP32 master key MUST use
     `m/352'/coin_type'/account'/1'/0`.
   verified: true
+resolution:
+  url: https://github.com/bitcoin/bips/pull/2372#discussion_r4824174539
+  quote: The paragraph now says wallets MAY use BIP32 derivation, with hardened
+    derivation when they do, followed by separate sentences for the scan key
+    (MUST use the scan path) and the spend key (MAY use the spend path).
+  date: 2026-12-07
+  found_by: model:claude-opus-5-5
+  found: 2026-12-10
 provenance:
   extracted_by: model:claude-opus-5-5
   extracted: 2026-12-07

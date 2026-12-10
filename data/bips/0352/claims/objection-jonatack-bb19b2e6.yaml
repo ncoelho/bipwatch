@@ -1,7 +1,7 @@
 id: objection-jonatack-bb19b2e6
 bip: 352
 kind: objection
-status: open
+status: addressed
 area: writing
 statement: Correct the claim that the scan key derivation path is hardened,
   since its final /0 step is unhardened. Exporting b_scan together with a known
@@ -21,6 +21,14 @@ source:
     b_scan can expose the /1' parent and other keys under it if the
     corresponding xpub is known.
   verified: true
+resolution:
+  url: https://github.com/bitcoin/bips/pull/2372#discussion_r4824174539
+  quote: Good catch, the wording overclaimed. The footnote now says the scan key
+    is derived within the hardened 1' branch, which is reserved for this
+    purpose, so exporting it exposes no key outside that branch.
+  date: 2026-12-07
+  found_by: model:claude-opus-5-5
+  found: 2026-12-10
 provenance:
   extracted_by: model:claude-opus-5-5
   extracted: 2026-12-07

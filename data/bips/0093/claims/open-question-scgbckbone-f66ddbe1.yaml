@@ -1,7 +1,7 @@
 id: open-question-scgbckbone-f66ddbe1
 bip: 93
 kind: open-question
-status: open
+status: addressed
 area: design
 part_of: bip 85 codex32 application
 statement: Justify why a dedicated BIP85 codex32 application is needed rather
@@ -21,6 +21,12 @@ source:
   quote: why not just use m/83696968'/128169'/{num_bytes}'/{index}' to generate
     deterministic bytes from BIP-32 root seed for any share ?
   verified: true
+resolution:
+  url: https://github.com/bitcoin/bips/pull/1958#issuecomment-3449193897
+  quote: agreed, rest my case here...
+  date: 2025-10-27
+  found_by: model:claude-opus-5-5
+  found: 2026-12-10
 provenance:
   extracted_by: model:claude-opus-5-5
   extracted: 2026-12-07

@@ -1,7 +1,7 @@
 id: task-jonatack-cbcb0aed
 bip: 352
 kind: task
-status: open
+status: addressed
 area: writing
 statement: In the proposed scan-key-path requirement, state explicitly which
   private keys a signing device may export (the leaf scan key at
@@ -20,6 +20,15 @@ source:
   quote: Maybe make explicit which private key(s) a device may export (the leaf
     b_scan, the xprv at .../1', or both) and which it must refuse.
   verified: true
+resolution:
+  url: https://github.com/bitcoin/bips/pull/2372#discussion_r4824183035
+  quote: "The sentence now permits exporting private keys at or under the branch
+    and names both explicitly: the scan private key at m / 352' / coin_type' /
+    account' / 1' / 0, and the extended private key at m / 352' / coin_type' /
+    account' / 1' as used in BIP392 descriptors."
+  date: 2026-12-07
+  found_by: model:claude-opus-5-5
+  found: 2026-12-10
 provenance:
   extracted_by: model:claude-opus-5-5
   extracted: 2026-12-07

@@ -1,7 +1,7 @@
 id: task-hunter-beast-e34efcc6
 bip: 360
 kind: task
-status: open
+status: addressed
 area: review
 statement: Review the change to the reference implementation p2mr.py that
   accepts empty leaf scripts and bounds sibling depth; the change is blocked on
@@ -18,6 +18,13 @@ source:
   retrieved: 2026-12-06
   quote: I'll make sure he knows that this is blocked on his review.
   verified: true
+resolution:
+  url: https://github.com/bitcoin/bips/pull/2387#issuecomment-7503742124
+  quote: "@notmike-5 Thank you for your time and review. Let's get this merged,
+    @jonatack"
+  date: 2026-12-08
+  found_by: model:claude-opus-5-5
+  found: 2026-12-10
 provenance:
   extracted_by: model:claude-opus-5-5
   extracted: 2026-12-06

@@ -1,7 +1,7 @@
 id: task-jonatack-03fe9eab
 bip: 352
 kind: task
-status: open
+status: addressed
 area: writing
 statement: Restructure the key-derivation paragraph in the proposed scan-path
   change so that it is clear BIP32 derivation is optional, but wallets using it
@@ -19,6 +19,14 @@ source:
   quote: This paragraph says wallets MAY use the listed paths for both keys, then
     adds a MUST only for the scan path. Seems confusing.
   verified: true
+resolution:
+  url: https://github.com/bitcoin/bips/pull/2372#discussion_r4824174539
+  quote: The paragraph now says wallets MAY use BIP32 derivation, with hardened
+    derivation when they do, followed by separate sentences for the scan key
+    (MUST use the scan path) and the spend key (MAY use the spend path).
+  date: 2026-12-07
+  found_by: model:claude-opus-5-5
+  found: 2026-12-10
 provenance:
   extracted_by: model:claude-opus-5-5
   extracted: 2026-12-07
