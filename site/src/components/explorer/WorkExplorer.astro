@@ -25,7 +25,6 @@ const byId = new Map(bundle.claims.map((c) => [c.id, c]));
 const openPieces = m.pieces.filter((p) => p.open > 0);
 const itself = `BIP ${bip.number} itself`;
 const onlyItself = m.pieces.length === 1 && m.pieces[0].name === itself;
-const maxArea = Math.max(1, ...m.areas.map((a) => a.open + a.addressed));
 const top = openPieces[0];
 const lede = onlyItself
   ? `All ${m.items.length} items are about BIP ${bip.number} itself.`
@@ -112,141 +111,128 @@ const msgLink = (url: string) => url;
 )}
 
 {m.items.length > 0 && (
-  <section class="panel" id="work" aria-labelledby="h-work" data-explorer="work" data-default-tab="needs">
-    <div class="head">
-      <h2 id="h-work">What needs doing <span class="sub">· {m.open} open · {m.addressed} already addressed</span></h2>
-    </div>
-    <div class="row">
-      <p class="lede">Raised in public discussion, by type of work{m.useGrid ? ' and by the piece it belongs to' : ''}. <strong>{lede}</strong></p>
-      <button type="button" class="clear" data-clear hidden>Show all ✕</button>
-    </div>
-
-    {m.useGrid ? (
-      <>
-        <div class="filters">
-          <span class="fk" id="fk-area">Type of work</span>
-          <div class="area-chips" role="group" aria-labelledby="fk-area">
-            {m.areas.filter((a) => a.open > 0).map((a) => (
-              <button type="button" class="achip" data-area={a.area} data-ar={a.area} aria-pressed="false"><span class="ard" aria-hidden="true"></span>{AREA_LABEL[a.area]} <span class="mono">{a.open}</span></button>
-            ))}
-          </div>
-          <label class="fk" for="piece-select">Piece</label>
-          <div class="sel-wrap">
-            <select id="piece-select" class="psel" data-piece-select>
-              <option value="">All pieces · {m.open} open</option>
-              {openPieces.map((p) => <option value={p.name}>{p.name} · {p.open} open</option>)}
+  <section class="results" id="work" aria-labelledby="h-work" data-explorer="work" data-default-tab="needs">
+    <header class="rhead">
+      <div class="lh">
+        <h2 id="h-work">What needs doing <span class="sub">· <span data-count>{m.open} open</span></span></h2>
+        <button type="button" class="clear" data-clear hidden>Show all ✕</button>
+      </div>
+      <p class="lede"><strong>{lede}</strong></p>
+      <div class="left">
+        <label class="fsel">
+          <span>Area</span>
+          <span class="selwrap">
+            <select data-area-select>
+              <option value="">All areas · {m.open} open</option>
+              {m.areas.map((a) => <option value={a.area}>{AREA_LABEL[a.area]} · {a.open} open</option>)}
             </select>
-            <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          </div>
-        </div>
-      </>
-    ) : (
-      <>
-        <div class="bars" role="group" aria-label="Types of work">
-          {m.areas.map((a) => (
-            <button type="button" class="barrow" data-area={a.area} data-ar={a.area} aria-pressed="false">
-              <span class="bl"><span class="bt"><span class="ard" aria-hidden="true"></span>{AREA_LABEL[a.area]}</span><span class="bm">{a.open} open · {a.addressed} addressed</span></span>
-              <span class="track" aria-hidden="true">
-                <span class="o" style={`flex-basis:${((a.open / maxArea) * 100).toFixed(1)}%`}></span>
-                <span class="d" style={`flex-basis:${((a.addressed / maxArea) * 100).toFixed(1)}%`}></span>
-              </span>
-              <span class:list={['bn', 'mono', { hot: a.open > 0 }]}>{a.open}</span>
-            </button>
+            <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+          </span>
+        </label>
+        {m.useGrid && (
+          <label class="fsel">
+            <span>Piece</span>
+            <span class="selwrap">
+              <select data-piece-select>
+                <option value="">All pieces · {m.open} open</option>
+                {openPieces.map((p) => <option value={p.name}>{p.name} · {p.open} open</option>)}
+              </select>
+              <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </span>
+          </label>
+        )}
+        <div class="kinds" role="group" aria-label="Filter by kind">
+          <button type="button" class="kpill" data-kind-filter="" data-label="" aria-pressed="true">All <span class="mono kn" data-kind-count>{openRows.length}</span></button>
+          {kinds.map((k) => (
+            <button type="button" class="kpill" data-kind-filter={k.key} data-label={k.label + 's'} aria-pressed="false"><KindIcon kind={k.key} size="sm" />{k.label}s <span class="mono kn" data-kind-count>{k.open}</span></button>
           ))}
         </div>
-        <div class="legend"><span class="sw o"></span>Open<span class="sw d"></span>Addressed{onlyItself && <span class="faint">All work belongs to BIP {bip.number} itself, so this shows types of work.</span>}</div>
-      </>
-    )}
-
-    <div class="tiers-wrap">
-      <div class="tiers" role="group" aria-label="Priority" data-first-tier={firstTier}>
-        {TIERS.map((t) => (
-          <button type="button" class:list={['tbtn', t]} data-tier-filter={t} aria-pressed="false" title={TIER_HINT[t]}>{TIER_LABEL[t]} <span class="mono tn" data-tier-count>{tierCount(t)}</span></button>
-        ))}
-        <button type="button" class="tbtn" data-tier-filter="all" aria-pressed="false">All <span class="mono tn" data-tier-count>{openRows.length}</span></button>
       </div>
-      <p class="tier-hint"><span data-tier-hint>{TIER_HINT[firstTier]}</span>. Grouped by BipWatch from the type of work, the needs scores, the BIP's status and the item's age, unless a person set the group; nobody has reviewed these items yet.</p>
-    </div>
+    </header>
 
-    <div class="split">
-      <div class="listcol">
-        <div class="listhead">
-          <span class="count" data-count>{m.open} open items</span>
-          <span class="key" role="group" aria-label="Filter by kind">
-            {kinds.map((k) => (
-              <button type="button" class="kbtn" data-kind-filter={k.key} aria-pressed="false"><KindIcon kind={k.key} size="sm" />{k.label} <span class="mono kn">{k.open}</span></button>
-            ))}
-          </span>
-          {m.addressed > 0 && <button type="button" class="done" data-done aria-pressed="false"><KindIcon kind="addressed" size="sm" /><span data-done-label>Show {m.addressed} addressed</span></button>}
+    <div class="panel wpanel">
+      <div class="topbar">
+        <div class="tiers" role="group" aria-label="Priority" data-first-tier={firstTier}>
+          {TIERS.map((t) => (
+            <button type="button" class:list={['tbtn', t]} data-tier-filter={t} aria-pressed={t === firstTier ? 'true' : 'false'} title={TIER_HINT[t]}>{TIER_LABEL[t]} <span class="mono tn" data-tier-count>{tierCount(t)}</span></button>
+          ))}
+          <button type="button" class="tbtn" data-tier-filter="all" aria-pressed="false">All <span class="mono tn" data-tier-count>{openRows.length}</span></button>
         </div>
-        <ol class="list">
-          {rows.map((r) => {
-            const c = r.lead;
-            const open = c.status !== 'addressed';
-            const t = tierOf.get(c.id);
-            const piece = m.pieceOf(c);
-            const stale = open && !c.part_of && isStale(c.applies_to_version, bip.version);
-            const raised = raisedLabel(r);
-            const mentions = [c, ...r.others];
-            return (
-              <li id={c.id} data-row data-members={r.others.map((o) => o.id).join(' ') || undefined} data-tier={t?.tier ?? ''} data-kind={c.kind} data-area={c.area ?? ''} data-piece={piece} data-open={open ? '1' : '0'}>
-                {r.others.map((o) => <span id={o.id} class="anchor"></span>)}
-                <button type="button" class="rowbtn" data-select={c.id}>
-                  <KindIcon kind={c.kind} closed={!open} />
-                  <span class="rt">
-                    <span class="st">{r.topic?.title ?? c.statement}</span>
-                    {t && <span class="why"><span class:list={['tchip', t.tier, { chosen: t.chosen }]}>{TIER_LABEL[t.tier]}</span>{c.area && <span class="area" data-ar={c.area}>{AREA_LABEL[c.area]}</span>}{raised && <span class="times">{raised}</span>}{withoutAge(t.reasons).map((x) => <span class="reason">{x}</span>)}</span>}
-                    <span class="meta">{[!t && (c.area ? AREA_LABEL[c.area] : ''), m.useGrid ? piece : '', c.source.date ?? 'undated', open ? '' : 'addressed'].filter(Boolean).join(' · ')}</span>
-                  </span>
-                </button>
-                <div class="detail">
-                  <div class="eyebrow2">{piece}</div>
-                  <div class="dchips">
-                    <span class="pill">{WORK_KIND_LABEL[c.kind]}</span>
-                    {c.area && <span class="pill" data-ar={c.area}>{AREA_LABEL[c.area]}</span>}
-                    <span class:list={['pill', open ? 'accent' : 'good']}>{c.status}</span>
-                    {(isPending(c) || (r.others.length > 0 && bundle.topics && isPending(bundle.topics))) && <span class="pill warn">pending review</span>}
-                  </div>
-                  <div class="dt">{r.topic?.title ?? c.statement}</div>
-                  {t && <div class="dwhy"><span class:list={['tchip', t.tier]}>{TIER_LABEL[t.tier]}</span> {[raised, ...t.reasons].filter(Boolean).join(' · ')}</div>}
-                  {r.others.length > 0 ? (
-                    <>
-                      <div class="mhead">Grouped as one request by BipWatch, not yet reviewed. Each message:</div>
-                      <ol class="mentions">
-                        {mentions.map((x) => (
-                          <li>
-                            <p>{x.statement}</p>
-                            {x.source.quote && <blockquote>“{x.source.quote}”{x.source.verified && <span class="matched">quote matched</span>}</blockquote>}
-                            <div class="who"><strong>{x.subject?.name}</strong> · {x.source.date ?? 'undated'} · {SOURCE_LABEL[x.source.type]}{x.source.title ? ` · ${x.source.title}` : ''} · <a href={msgLink(x.source.url)} rel="noopener">Open the message</a></div>
-                          </li>
-                        ))}
-                      </ol>
-                    </>
-                  ) : (
-                    <>
-                      {c.source.quote && (
-                        <blockquote>“{c.source.quote}”{c.source.verified && <span class="matched">quote matched</span>}</blockquote>
-                      )}
-                      <div class="who">Raised by <strong>{c.subject?.name}</strong> · {c.source.date ?? 'undated'} · {SOURCE_LABEL[c.source.type]}{c.source.title ? ` · ${c.source.title}` : ''}</div>
-                    </>
-                  )}
-                  {!open && c.resolution && (
-                    <div class="resolved">
-                      <div class="rk">Addressed{c.resolution.date ? ` on ${c.resolution.date}` : ''}{/^(model|bot):/.test(c.resolution.found_by) ? ' · found by BipWatch, not yet reviewed' : ''}</div>
-                      <blockquote>“{c.resolution.quote}”</blockquote>
-                      <a href={c.resolution.url} rel="noopener">{/\/blob\//.test(c.resolution.url) ? 'Read the spec' : 'Open the reply'}</a>
-                    </div>
-                  )}
-                  {stale && <div class="stale">Raised on {versionLabel(c.applies_to_version)}. The spec is now at v{bip.version}; check it still applies.</div>}
-                  {r.others.length === 0 && <a href={msgLink(c.source.url)} rel="noopener">Open the message</a>}
-                </div>
-              </li>
-            );
-          })}
-        </ol>
-        <div class="nothing" data-nothing hidden>Nothing open here. <button type="button" class="linkbtn" data-done-inline>Show what was addressed</button></div>
+        {m.addressed > 0 && <button type="button" class="done" data-done aria-pressed="false"><KindIcon kind="addressed" size="sm" /><span data-done-label>Show {m.addressed} addressed</span></button>}
       </div>
-      <div class="side" role="region" aria-label="Selected item" aria-live="polite" data-panel hidden></div>
+
+      <div class="split">
+        <div class="listcol">
+          <ol class="list" data-list>
+            {rows.map((r) => {
+              const c = r.lead;
+              const open = c.status !== 'addressed';
+              const t = tierOf.get(c.id);
+              const piece = m.pieceOf(c);
+              const stale = open && !c.part_of && isStale(c.applies_to_version, bip.version);
+              const raised = raisedLabel(r);
+              const mentions = [c, ...r.others];
+              return (
+                <li id={c.id} data-row data-members={r.others.map((o) => o.id).join(' ') || undefined} data-tier={t?.tier ?? ''} data-kind={c.kind} data-area={c.area ?? ''} data-piece={piece} data-open={open ? '1' : '0'}>
+                  {r.others.map((o) => <span id={o.id} class="anchor"></span>)}
+                  <button type="button" class="rowbtn" data-select={c.id}>
+                    <KindIcon kind={c.kind} closed={!open} />
+                    <span class="rt">
+                      <span class="rmeta">{m.useGrid && <span class="pc">{piece}</span>}<span class="age">{c.source.date ?? 'undated'}</span></span>
+                      <span class="st">{r.topic?.title ?? c.statement}</span>
+                      {t && <span class="why"><span class:list={['tchip', t.tier, { chosen: t.chosen }]}>{TIER_LABEL[t.tier]}</span>{c.area && <span class="area" data-ar={c.area}>{AREA_LABEL[c.area]}</span>}{raised && <span class="times">{raised}</span>}{withoutAge(t.reasons).map((x) => <span class="reason">{x}</span>)}</span>}
+                      {!t && <span class="why">{!open && <span class="tchip done">Addressed</span>}{c.area && <span class="area" data-ar={c.area}>{AREA_LABEL[c.area]}</span>}</span>}
+                    </span>
+                  </button>
+                  <div class="detail">
+                    <div class="eyebrow2">{piece}</div>
+                    <div class="dchips">
+                      <span class="pill">{WORK_KIND_LABEL[c.kind]}</span>
+                      {c.area && <span class="pill" data-ar={c.area}>{AREA_LABEL[c.area]}</span>}
+                      <span class:list={['pill', open ? 'accent' : 'good']}>{c.status}</span>
+                      {(isPending(c) || (r.others.length > 0 && bundle.topics && isPending(bundle.topics))) && <span class="pill warn">pending review</span>}
+                    </div>
+                    <div class="dt">{r.topic?.title ?? c.statement}</div>
+                    {t && <div class="dwhy"><span class:list={['tchip', t.tier]}>{TIER_LABEL[t.tier]}</span> {[raised, ...t.reasons].filter(Boolean).join(' · ')}</div>}
+                    {r.others.length > 0 ? (
+                      <>
+                        <div class="mhead">Grouped as one request by BipWatch, not yet reviewed. Each message:</div>
+                        <ol class="mentions">
+                          {mentions.map((x) => (
+                            <li>
+                              <p>{x.statement}</p>
+                              {x.source.quote && <blockquote>“{x.source.quote}”{x.source.verified && <span class="matched">quote matched</span>}</blockquote>}
+                              <div class="who"><strong>{x.subject?.name}</strong> · {x.source.date ?? 'undated'} · {SOURCE_LABEL[x.source.type]}{x.source.title ? ` · ${x.source.title}` : ''} · <a href={msgLink(x.source.url)} rel="noopener">Open the message</a></div>
+                            </li>
+                          ))}
+                        </ol>
+                      </>
+                    ) : (
+                      <>
+                        {c.source.quote && (
+                          <blockquote>“{c.source.quote}”{c.source.verified && <span class="matched">quote matched</span>}</blockquote>
+                        )}
+                        <div class="who">Raised by <strong>{c.subject?.name}</strong> · {c.source.date ?? 'undated'} · {SOURCE_LABEL[c.source.type]}{c.source.title ? ` · ${c.source.title}` : ''}</div>
+                      </>
+                    )}
+                    {!open && c.resolution && (
+                      <div class="resolved">
+                        <div class="rk">Addressed{c.resolution.date ? ` on ${c.resolution.date}` : ''}{/^(model|bot):/.test(c.resolution.found_by) ? ' · found by BipWatch, not yet reviewed' : ''}</div>
+                        <blockquote>“{c.resolution.quote}”</blockquote>
+                        <a href={c.resolution.url} rel="noopener">{/\/blob\//.test(c.resolution.url) ? 'Read the spec' : 'Open the reply'}</a>
+                      </div>
+                    )}
+                    {stale && <div class="stale">Raised on {versionLabel(c.applies_to_version)}. The spec is now at v{bip.version}; check it still applies.</div>}
+                    {r.others.length === 0 && <div class="actions"><a class="btn primary" href={msgLink(c.source.url)} rel="noopener">{open ? 'Join the discussion' : 'Open the message'}</a></div>}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+          <div class="nothing" data-nothing hidden>Nothing open here. <button type="button" class="linkbtn" data-done-inline>Show what was addressed</button></div>
+        </div>
+        <div class="side" role="region" aria-label="Selected item" aria-live="polite" data-panel hidden></div>
+      </div>
     </div>
   </section>
 )}
@@ -258,7 +244,6 @@ const msgLink = (url: string) => url;
   .sub { font-weight: 400; color: var(--faint); font-size: 14px; }
   .lede { font-size: 14px; color: var(--muted); max-width: 640px; }
   .lede strong { color: var(--fg); }
-  .row { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px 24px; flex-wrap: wrap; }
   .clear { min-height: 32px; padding: 4px 12px; border-radius: 999px; border: 0; font-size: 13px; background: var(--info-ground); color: var(--info-ink); }
   .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 4px; }
   @media (max-width: 980px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -279,47 +264,6 @@ const msgLink = (url: string) => url;
   .ev { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 6px; background: var(--inset); color: var(--fg-2); font-family: var(--mono); font-size: 11.5px; text-decoration: none; }
   .ev:hover { background: var(--line-strong); }
   .none { font-size: 12px; color: var(--faint); }
-  .filters { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 14px; align-items: start; }
-  .fk { font-size: 12px; color: var(--faint); padding-top: 9px; }
-  @media (max-width: 620px) { .filters { grid-template-columns: minmax(0, 1fr); } .fk { padding-top: 4px; } }
-  .area-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .sel-wrap { position: relative; max-width: 100%; width: fit-content; }
-  .psel { appearance: none; min-height: 40px; max-width: 100%; padding: 0 36px 0 14px; border-radius: 10px; border: 0; background: var(--card); color: var(--fg); font: inherit; font-size: 13.5px; text-overflow: ellipsis; cursor: pointer; }
-  .psel.on { background: var(--info-ground); color: var(--info-ink); box-shadow: inset 0 0 0 1.5px var(--info); }
-  .psel:focus-visible { outline: 2px solid var(--info); outline-offset: 2px; }
-  .chev { position: absolute; right: 12px; top: 50%; width: 12px; height: 12px; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
-  .achip { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 12px; border-radius: 999px; border: 0; font-size: 13px; background: var(--card); color: var(--fg-2); }
-  .achip[aria-pressed='true'], .barrow[aria-pressed='true'] { background: var(--info-ground); color: var(--info-ink); box-shadow: inset 0 0 0 1.5px var(--info); }
-  .barrow.dim, .achip.dim { opacity: 0.35; }
-  .legend { display: flex; gap: 8px 10px; align-items: center; flex-wrap: wrap; font-size: 12px; color: var(--fg-2); }
-  .faint { color: var(--faint); }
-  .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
-  .sw.o { background: var(--accent); } .sw.d { background: #3A3A40; }
-  .bars { display: flex; flex-direction: column; gap: 6px; }
-  .barrow { display: grid; grid-template-columns: 200px minmax(0, 1fr) 40px; gap: 14px; align-items: center; min-height: 44px; padding: 8px 12px; border: 0; border-radius: 10px; background: var(--card); text-align: left; }
-  .bl { display: flex; flex-direction: column; min-width: 0; }
-  .bt { font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; }
-  .bm { font-size: 12px; color: var(--faint); }
-  .track { display: flex; height: 22px; border-radius: 6px; overflow: hidden; gap: 2px; background: var(--inset); }
-  .track .o { background: var(--accent); flex-grow: 0; flex-shrink: 0; }
-  .track .d { background: #3A3A40; flex-grow: 0; flex-shrink: 0; }
-  .bn { font-size: 12.5px; text-align: right; color: var(--faint); }
-  .bn.hot { color: var(--accent-ink); }
-  .split { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 6px; align-items: flex-start; }
-  .listcol { flex: 3 1 400px; min-width: 0; }
-  .listhead { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; font-size: 13px; color: var(--fg-2); }
-  .done { min-height: 36px; padding: 4px 12px; border-radius: 999px; border: 0; font-size: 13px; background: var(--card); color: var(--fg-2); }
-  .done[aria-pressed='true'] { background: var(--good-soft); color: var(--good-ink); }
-  /* Priority groups. */
-  .tiers-wrap { display: flex; flex-direction: column; gap: 8px; padding-top: 4px; border-top: 1px solid var(--line); }
-  .tiers { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 12px; }
-  .tbtn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 0; border-radius: 10px; background: var(--card); color: var(--fg-2); font: inherit; font-size: 13.5px; cursor: pointer; }
-  .tbtn:hover { color: var(--fg); }
-  .tn { font-size: 12px; color: var(--faint); }
-  .tbtn[aria-pressed='true'] { background: var(--info-ground); color: var(--info-ink); box-shadow: inset 0 0 0 1.5px var(--info); font-weight: 600; }
-  .tbtn[aria-pressed='true'] .tn { color: var(--info-ink); }
-  .tbtn.attention .tn { color: var(--accent-ink); }
-  .tier-hint { font-size: 12.5px; color: var(--muted); }
   .why { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
   .reason { font-size: 12px; color: var(--muted); }
   .reason + .reason::before { content: '· '; color: var(--faint); }
@@ -338,29 +282,12 @@ const msgLink = (url: string) => url;
   .mentions { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
   .mentions > li { background: var(--inset); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; }
   .dwhy { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-  .list li { scroll-margin-top: 16px; border-radius: 10px; }
-  .rowbtn { display: flex; gap: 10px; align-items: flex-start; width: 100%; min-height: 44px; text-align: left; padding: 9px 10px; border: 0; border-radius: 10px; background: var(--inset); color: var(--fg-2); font-size: 13.5px; transition: background-color 0.12s; }
-  .rowbtn:hover { background: var(--hover); }
-  li.sel > .rowbtn { background: var(--card); color: var(--fg); }
-  .rt { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-  .st { font-weight: 600; color: var(--fg); line-height: 1.4; }
-  .meta { font-size: 12px; color: var(--faint); }
-  /* Key for the marks, in the list header. */
-  .key { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-right: auto; font-size: 12px; color: var(--muted); }
-  .kbtn { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: 12.5px; cursor: pointer; }
-  .kbtn:hover { background: var(--card); color: var(--fg); }
-  .kbtn[aria-pressed='true'] { background: var(--info-ground); color: var(--info-ink); box-shadow: inset 0 0 0 1.5px var(--info); }
-  .kn { color: var(--faint); font-size: 11.5px; }
-  .kbtn[aria-pressed='true'] .kn { color: var(--info-ink); }
-  .done { display: inline-flex; align-items: center; gap: 7px; }
-  .detail { margin: 2px 0 10px 24px; padding: 14px 16px; border-radius: 12px; background: var(--card); display: flex; flex-direction: column; gap: 10px; }
   :global(html.js-explore) .list .detail { display: none; }
   .side { flex: 2 1 280px; min-width: 0; position: sticky; top: 16px; }
   .side :global(.detail) { margin: 0; padding: 18px; border-radius: 14px; }
   .eyebrow2 { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); font-weight: 600; }
   .dchips { display: flex; gap: 6px; flex-wrap: wrap; }
-  .dt { font-size: 15.5px; font-weight: 600; line-height: 1.4; color: var(--fg); }
+  .dt { font-size: 17px; font-weight: 600; line-height: 1.4; color: var(--fg); }
   blockquote { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--panel); font-size: 13.5px; color: var(--fg-2); }
   .matched { display: block; margin-top: 4px; font-size: 12px; color: var(--good-ink); }
   .who { font-size: 13px; color: var(--muted); }
@@ -370,5 +297,54 @@ const msgLink = (url: string) => url;
   .nothing { padding: 14px; border-radius: 10px; background: var(--inset); font-size: 14px; color: var(--muted); }
   .linkbtn { border: 0; background: transparent; padding: 0; color: var(--link); text-decoration: underline; font-size: 14px; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  @media (max-width: 640px) { .barrow { grid-template-columns: 1fr 40px; } .track { grid-column: 1 / -1; grid-row: 2; } .side { position: static; } }
+  /* "What needs doing": filters above the box, priority groups and the list inside (as on /work/). */
+  .results { display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 16px; }
+  .rhead { display: flex; flex-direction: column; gap: 12px; }
+  .lh { display: flex; justify-content: space-between; align-items: center; gap: 10px 16px; flex-wrap: wrap; }
+  .rhead h2 { font-size: 20px; letter-spacing: -0.01em; }
+  .left { display: flex; gap: 12px 20px; flex-wrap: wrap; align-items: center; min-width: 0; }
+  .fsel { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--faint); max-width: 100%; }
+  .selwrap { position: relative; display: inline-flex; align-items: center; max-width: 100%; }
+  select { appearance: none; -webkit-appearance: none; height: 36px; padding: 0 32px 0 12px; border-radius: 10px; border: 0; font: inherit; font-size: 13px; width: 190px; max-width: 100%; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; cursor: pointer; background: var(--card); color: var(--fg); }
+  select.on { background: var(--info-ground); color: var(--info-ink); font-weight: 600; }
+  select option { background: var(--card); color: var(--fg); }
+  .chev { position: absolute; right: 12px; pointer-events: none; color: var(--muted); }
+  .kinds { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .kpill { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 4px 12px; border-radius: 999px; border: 0; font-size: 13px; white-space: nowrap; background: var(--card); color: var(--fg-2); }
+  .kpill[aria-pressed='true'] { background: var(--fg); color: #000; font-weight: 600; }
+  .kn { font-size: 11.5px; opacity: 0.8; }
+  .wpanel { padding: 24px; gap: 20px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px 16px; flex-wrap: wrap; }
+  .tiers { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tbtn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 12px; background: var(--card); color: var(--fg-2); font: inherit; font-size: 14px; cursor: pointer; }
+  .tbtn:hover { color: var(--fg); }
+  .tn { font-size: 12px; color: var(--faint); }
+  .tbtn.attention .tn { color: var(--accent-ink); }
+  .tbtn[aria-pressed='true'] { background: var(--info-ground); color: var(--info-ink); box-shadow: inset 0 0 0 1.5px var(--info); font-weight: 600; }
+  .tbtn[aria-pressed='true'] .tn { color: var(--info-ink); }
+  .done { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 14px; border-radius: 999px; border: 0; font-size: 13px; background: var(--card); color: var(--fg-2); }
+  .done[aria-pressed='true'] { background: var(--good-soft); color: var(--good-ink); font-weight: 600; }
+  .split { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+  .listcol { flex: 3 1 420px; min-width: 0; }
+  .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  :global(html.js-explore) .list { max-height: 720px; overflow-y: auto; }
+  /* Fades at the edges the list can still scroll to (explorer.ts sets the classes). */
+  :global(html.js-explore) .list { --ft: 0px; --fb: 0px; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--ft), #000 calc(100% - var(--fb)), transparent); mask-image: linear-gradient(to bottom, transparent, #000 var(--ft), #000 calc(100% - var(--fb)), transparent); }
+  :global(html.js-explore) .list.fade-top { --ft: 32px; }
+  :global(html.js-explore) .list.fade-bottom { --fb: 32px; }
+  .list li { scroll-margin-top: 16px; border-radius: 12px; }
+  .rowbtn { display: flex; gap: 12px; align-items: flex-start; width: 100%; min-height: 44px; text-align: left; padding: 12px 14px; border-radius: 12px; border: 0; background: var(--inset); color: var(--fg-2); font-size: 13.5px; transition: background-color 0.12s; }
+  .rowbtn:hover { background: var(--hover); }
+  li.sel > .rowbtn { background: var(--card); color: var(--fg); box-shadow: inset 0 0 0 1px var(--info); }
+  .rt { display: flex; flex-direction: column; gap: 8px; min-width: 0; flex: 1 1 auto; }
+  .rmeta { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .pc { font-size: 12px; color: var(--muted); }
+  .age { font-size: 11.5px; margin-left: auto; color: var(--faint); }
+  .st { font-size: 14px; line-height: 1.4; font-weight: 600; color: var(--fg); }
+  .tchip.done { background: var(--good-soft); color: var(--good-ink); }
+  .detail { margin: 2px 0 12px 26px; padding: 16px 18px; border-radius: 14px; background: var(--card); display: flex; flex-direction: column; gap: 12px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+  .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 12px; background: var(--line-strong); color: var(--fg); text-decoration: none; font-size: 14px; }
+  .btn.primary { background: var(--fg); color: #000; font-weight: 600; }
+  @media (max-width: 640px) { .side { position: static; } select { width: 100%; } .fsel, .selwrap { width: 100%; } }
 </style>
