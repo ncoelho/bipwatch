@@ -1,0 +1,27 @@
+id: objection-darioanongba-2d9facb8
+bip: 360
+kind: objection
+status: open
+area: design
+part_of: ec disabling tripwire
+statement: Answer the objection that a consensus tripwire, which outside events
+  could trigger to disable spending paths, hands external actors a lever over
+  protocol rules, or drop the tripwire.
+subject:
+  name: darioAnongba
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/80
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-09
+  retrieved: 2026-12-10
+  quote: The Tripwire is a non-starter by design. Embedding a consensus
+    kill-switch that can be triggered by outside forces to disable spending
+    paths is the same paternalistic mindset.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-10
+  reviewed_by: null

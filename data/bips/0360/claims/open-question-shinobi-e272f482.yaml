@@ -1,0 +1,26 @@
+id: open-question-shinobi-e272f482
+bip: 360
+kind: open-question
+status: open
+area: design
+part_of: ec disabling tripwire
+statement: Decide whether a freeze plus zero-knowledge-proof recovery mechanism
+  could replace a tripwire for P2MR outputs that contain only secp256k1 spend
+  paths.
+subject:
+  name: shinobi
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/133
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-10
+  retrieved: 2026-12-10
+  quote: wouldn't a freeze + ZKP recovery mechanism be a potential way to address
+    that concern of yours?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-10
+  reviewed_by: null

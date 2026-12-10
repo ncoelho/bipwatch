@@ -1,0 +1,27 @@
+id: task-josuetrindade-ce78cae1
+bip: 360
+kind: task
+status: open
+area: design
+part_of: pq signature bip
+statement: Remove the extra 16 MiB per-block/transaction message-byte consensus
+  limit from the ML-DSA-65 draft once it uses the fixed-size SHA-384 transcript,
+  because block weight already keeps message bytes about 74 times below that
+  cap.
+subject:
+  name: josuetrindade
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2398#issuecomment-7567169445
+  type: github
+  title: "BIP draft: P2MR ML-DSA-65 Transaction Authorization"
+  date: 2026-12-09
+  retrieved: 2026-12-10
+  quote: Once the draft switches to the SHA-384 transcript format, you can drop
+    the extra 16 MiB block/tx consensus limit altogether.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-10
+  reviewed_by: null
