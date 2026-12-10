@@ -10,7 +10,6 @@
 // the overview, and the fact rail shows only there.
 import { dataChecks, loadPrStates, loadSpecHistory, type BipBundle } from '@bipwatch/data';
 import AtAGlance from '../components/frame/AtAGlance.astro';
-import StatusPill from '../components/StatusPill.astro';
 import ApplicationsHero from '../components/layer/ApplicationsHero.astro';
 import CoreTrack from '../components/layer/CoreTrack.astro';
 import ConsensusHero from '../components/layer/ConsensusHero.astro';
@@ -28,7 +27,7 @@ import Implementations from '../components/Implementations.astro';
 import PositionsExplorer from '../components/explorer/PositionsExplorer.astro';
 import WorkExplorer from '../components/explorer/WorkExplorer.astro';
 import Source from '../components/Source.astro';
-import { CATEGORY_LABEL, WORK_KINDS, byKind, isPending } from '../lib/view.ts';
+import { CATEGORY_LABEL, WORK_KINDS, byKind } from '../lib/view.ts';
 
 /** known: every BIP with a page. trackedSet: the ones BipWatch tracks in depth. */
 interface Props { bundle: BipBundle; known: Set<number>; trackedSet: Set<number>; }
@@ -43,8 +42,6 @@ const prs = loadPrStates();
 const checks = dataChecks(bundle, history, prs);
 const openWork = claims.filter((c) => WORK_KINDS.includes(c.kind) && c.status !== 'addressed').length;
 const stances = claims.filter((c) => c.kind === 'stance').length;
-const built = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
-const pending = claims.filter(isPending).length;
 const TABS = [
   { id: 'overview', label: 'Overview' },
   { id: 'needs', label: 'What it needs', count: tracked ? openWork : undefined, hot: true },
@@ -65,11 +62,8 @@ const sections = [
     <div class="chips">
       {tracked && <span class="pill accent" title="BipWatch tracks this proposal in depth" data-pagefind-meta="tracked:yes">Tracked</span>}
       {bip.layer && <span class="pill">{bip.layer}</span>}
-      <StatusPill status={bip.status} prefix="Official status:" />
       {bip.bipwatch.category && <span class="pill layer">{CATEGORY_LABEL[bip.bipwatch.category]}</span>}
       {bip.version && <span class="pill mono">v{bip.version}</span>}
-      <span class="pill good">Live data · {built}</span>
-      {pending > 0 && <span class="pill warn">{pending} of {claims.length} claims pending review</span>}
     </div>
   </header>
 
