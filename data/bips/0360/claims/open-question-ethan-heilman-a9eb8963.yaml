@@ -1,7 +1,7 @@
 id: open-question-ethan-heilman-a9eb8963
 bip: 360
 kind: open-question
-status: open
+status: addressed
 area: engineering
 statement: Decide whether the Python reference implementation should make depth
   a required parameter of compute_merkle_root to prevent the sibling-depth bug
@@ -19,6 +19,15 @@ source:
   quote: Do we want to require depth as a required parameter to
     compute_merkle_root to avoid this bug in the future?
   verified: true
+resolution:
+  url: https://github.com/bitcoin/bips/pull/2387#issuecomment-7501520890
+  quote: Good call on making `depth` a required parameter @EthanHeilman and
+    @wijehyeon. Fixups submitted to you @Rovart in
+    https://github.com/Rovart/bips/pull/1 making `depth` required argument in
+    `compute_merkle_root.
+  date: 2026-12-08
+  found_by: model:claude-opus-5-5
+  found: 2026-12-10
 provenance:
   extracted_by: model:claude-opus-5-5
   extracted: 2026-12-05

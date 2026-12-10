@@ -1,7 +1,7 @@
 id: open-question-benwestgate-03ecaaca
 bip: 93
 kind: open-question
-status: open
+status: addressed
 area: design
 part_of: bip 85 codex32 application
 statement: Decide whether the BIP85 codex32 application should only output k=0
@@ -20,6 +20,12 @@ source:
   quote: I can break this into two PRs one for codex32 secrets and another for `k
     >= 2` which output a codex32 secret and `k-1` codex32 shares.
   verified: true
+resolution:
+  url: https://github.com/bitcoin/bips/pull/1958#issuecomment-3494507181
+  quote: I updated this PR to generate single codex32 strings per BIP85 `{index}`.
+  date: 2025-11-06
+  found_by: model:claude-opus-5-5
+  found: 2026-12-10
 provenance:
   extracted_by: model:claude-opus-5-5
   extracted: 2026-12-07

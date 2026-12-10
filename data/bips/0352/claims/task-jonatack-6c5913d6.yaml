@@ -1,7 +1,7 @@
 id: task-jonatack-6c5913d6
 bip: 352
 kind: task
-status: open
+status: addressed
 area: writing
 statement: In the proposed scan-key-path change, clarify that requiring a single
   scan key path is necessary but not sufficient for full seed-only recovery when
@@ -20,6 +20,13 @@ source:
     seed-only recovery if the spend key uses an unknown derivation, can tighten
     the wording.
   verified: true
+resolution:
+  url: https://github.com/bitcoin/bips/pull/2372#discussion_r4824174539
+  quote: says a single scan key path "helps" keep funds recoverable from a seed
+    alone, provided the spend key derivation is also known.
+  date: 2026-12-07
+  found_by: model:claude-opus-5-5
+  found: 2026-12-10
 provenance:
   extracted_by: model:claude-opus-5-5
   extracted: 2026-12-07

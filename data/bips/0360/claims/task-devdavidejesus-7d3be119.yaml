@@ -1,7 +1,7 @@
 id: task-devdavidejesus-7d3be119
 bip: 360
 kind: task
-status: open
+status: addressed
 area: testing
 statement: "Reconcile PR #2388's p2mr_spend_depth_zero_missing_signature vector
   with the reference implementation, which follows the current spec and skips
@@ -20,6 +20,13 @@ source:
     implementation follows the current BIP text and skips script execution at
     depth zero
   verified: true
+resolution:
+  url: https://github.com/bitcoin/bips/pull/2396#issuecomment-7566971383
+  quote: '@devdavidejesus rebased after #2388: the branch for depth zero is gone,
+    and an empty stack fails with "missing signature".'
+  date: 2026-12-09
+  found_by: model:claude-opus-5-5
+  found: 2026-12-10
 provenance:
   extracted_by: model:claude-opus-5-5
   extracted: 2026-12-07
