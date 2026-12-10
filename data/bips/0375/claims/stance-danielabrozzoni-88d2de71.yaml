@@ -1,0 +1,29 @@
+id: stance-danielabrozzoni-88d2de71
+bip: 375
+kind: stance
+stance: concept-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2389
+  title: "BIP-375: allow SIGHASH_DEFAULT, harden validator, regenerate vectors"
+statement: danielabrozzoni gave a first-pass review of the change to BIP 375
+  that allows SIGHASH_DEFAULT, hardens the validator and regenerates the test
+  vectors, and said it looks good apart from two nits. They noted they still
+  need to review the code.
+subject:
+  name: danielabrozzoni
+  type: person
+applies_to_version: 0.1.4
+source:
+  url: https://github.com/bitcoin/bips/pull/2389#pullrequestreview-6262968038
+  type: github
+  title: "BIP-375: allow SIGHASH_DEFAULT, harden validator, regenerate vectors"
+  date: 2026-12-09
+  retrieved: 2026-12-10
+  quote: I gave a first pass at this, it looks good to me, I only left two nits. I
+    still need to look into the code though.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-10
+  reviewed_by: null
