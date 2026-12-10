@@ -186,6 +186,20 @@ export function specBatches(bip: BipRecord, items: Claim[], isStale: (v: string 
   return out;
 }
 
+/**
+ * Open items to check against a spec that changed: when the spec last moved
+ * (spec.synced, the day a new commit reached BipWatch) is after `since`, the
+ * items raised before that day. Empty when the spec has not moved since.
+ */
+export function raisedBeforeChange(items: Claim[], synced: string | undefined, since: string): Claim[] {
+  if (!synced || synced <= since) return [];
+  return items.filter((c) => !c.part_of && (c.source.date ?? '') < synced);
+}
+
+/** A day as a whole number, for the bigint run cursor, and back. */
+export const dayNumber = (day: string) => Math.floor(Date.parse(`${day}T00:00:00Z`) / 86_400_000);
+export const dayOf = (n: number) => new Date(n * 86_400_000).toISOString().slice(0, 10);
+
 const minor = (v: string) => v.split('.').slice(0, 2).map(Number);
 /** Raised against an older MAJOR.MINOR than the current spec (the site's isStale). */
 export function olderSpec(madeAgainst: string | undefined, current: string | undefined): boolean {

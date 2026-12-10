@@ -1,5 +1,5 @@
 /**
- * npm run recheck -- [--bip <n>]... [--spec] [--budget <tokens>] [--max-threads <n>] [--dry-run] [--summary <file>]
+ * npm run recheck -- [--bip <n>]... [--spec] [--spec-changed] [--no-threads] [--budget <tokens>] [--max-threads <n>] [--dry-run] [--summary <file>]
  *
  * Triage step 4: closes open work that later messages or the current spec
  * show settled (see recheck.ts). Thread batches carry no spec text, which
@@ -12,6 +12,14 @@
  * recorded in extract_runs (task "recheck"), whose cursor is the newest
  * archived document at the start of the run; a run stopped by the budget
  * keeps the old cursor, so nothing is skipped.
+ *
+ * --spec-changed checks, against the current text, the open items raised
+ * before the spec last changed (spec.synced), for BIPs whose spec changed
+ * since the last such check: that is how a merged pull request closes the
+ * work it settled. Its runs are recorded as task "recheck-spec", with the day
+ * of the spec change as cursor; the first run looks back 8 days.
+ * --no-threads skips the thread batches (and leaves their cursor alone), for
+ * the daily spec-only run.
  */
 import type Anthropic from '@anthropic-ai/sdk';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -22,7 +30,7 @@ import { canonicalName, findDataDir, folderFor, loadAll, loadPeople, noBacklink,
 import { parse } from 'yaml';
 import { claudeClient } from './model.ts';
 import {
-  checkRecheck, closeClaim, olderSpec, RECHECK_MODEL, RECHECK_VERSION, recheckable, recheckMessage, RecheckOutput, recheckSystem,
+  checkRecheck, closeClaim, dayNumber, dayOf, olderSpec, raisedBeforeChange, RECHECK_MODEL, RECHECK_VERSION, recheckable, recheckMessage, RecheckOutput, recheckSystem,
   resolved, specBatches, type Batch, type Resolved,
 } from './recheck.ts';
 import { claimYaml, finishRun, lastCursor, startRun } from './store.ts';
@@ -32,6 +40,8 @@ const { values } = parseArgs({
   options: {
     bip: { type: 'string', multiple: true, default: [] },
     spec: { type: 'boolean', default: false },
+    'spec-changed': { type: 'boolean', default: false },
+    'no-threads': { type: 'boolean', default: false },
     budget: { type: 'string', default: '400000' },
     'max-threads': { type: 'string', default: '80' },
     'dry-run': { type: 'boolean', default: false },
@@ -44,6 +54,8 @@ const bundles = loadAll(dataDir).filter((b) => b.bip.bipwatch.tracked && (!only.
 const budget = Number(values.budget);
 const maxThreads = Number(values['max-threads']);
 const dryRun = values['dry-run'];
+const noThreads = values['no-threads']!;
+const specChanged = values['spec-changed']!;
 const today = new Date().toISOString().slice(0, 10);
 const canonical = canonicalName(loadPeople());
 
@@ -69,6 +81,12 @@ let failed = false;
 for (const b of bundles) {
   const items = b.claims.filter(recheckable);
   if (!items.length) continue;
+  // The spec moved since the last spec-change check (or in the last 8 days, before the first).
+  const specCursor = specChanged ? await lastCursor(db, 'recheck-spec', RECHECK_VERSION, b.bip.number) : 0;
+  const specSince = specCursor ? dayOf(specCursor) : dayOf(dayNumber(today) - 8);
+  const specMoved = specChanged && !!b.bip.spec.synced && b.bip.spec.synced > specSince;
+  const changed = specMoved ? raisedBeforeChange(items, b.bip.spec.synced, specSince) : [];
+  if (noThreads && !values.spec && !specMoved) continue;
   const cursor = await lastCursor(db, 'recheck', RECHECK_VERSION, b.bip.number);
   const runId = await startRun(db, { task: 'recheck', version: RECHECK_VERSION, model: RECHECK_MODEL, dryRun, cursor, bip: b.bip.number });
   let threads = 0;
@@ -91,7 +109,7 @@ for (const b of bundles) {
       if (t) byThread.set(t, [...(byThread.get(t) ?? []), c]);
     }
     const batches: Batch[] = [];
-    for (const [key, list] of byThread) {
+    for (const [key, list] of noThreads ? [] : byThread) {
       const [source, thread] = key.split('\0');
       const since = list.map((c) => c.source.date ?? '').sort()[0] || '1970-01-01';
       const { rows } = await db.query<{ url: string; author: string | null; posted_at: Date | null; body_text: string }>(
@@ -116,6 +134,8 @@ for (const b of bundles) {
     }
     batches.splice(maxThreads);
     if (values.spec) batches.push(...specBatches(b.bip, items.filter((c) => !batches.some((x) => x.items.includes(c))), (v) => olderSpec(v, b.bip.version)));
+    // Items raised before the spec last changed, against the new text.
+    if (changed.length) batches.push(...specBatches(b.bip, changed.filter((c) => !batches.some((x) => x.items.includes(c))), () => true));
 
     for (const batch of batches) {
       if (billedTokens(usage) > budget) {
@@ -148,15 +168,21 @@ for (const b of bundles) {
         }
       }
     }
-    console.log(`BIP ${b.bip.number}: ${items.length} open items, ${batches.length} batches, ${threads} checked, ${written} now addressed${stopped === 'budget' ? ' · stopped by the budget' : ''}`);
+    console.log(`BIP ${b.bip.number}: ${items.length} open items${specMoved ? `, spec changed ${b.bip.spec.synced} (${changed.length} raised before)` : ''}, ${batches.length} batches, ${threads} checked, ${written} now addressed${stopped === 'budget' ? ' · stopped by the budget' : ''}`);
     await finishRun(db, runId, {
       docs_seen: threads,
       claims_written: written,
       usage,
       stopped_by: stopped,
-      // A run cut short keeps the old cursor so its threads are checked next time.
-      last_document_id: stopped === 'budget' || dryRun ? cursor : newest,
+      // A run cut short keeps the old cursor so its threads are checked next time;
+      // a spec-only run read no threads, so it leaves the cursor too.
+      last_document_id: stopped === 'budget' || dryRun || noThreads ? cursor : newest,
     }, cursor);
+    // This spec change is checked: the next spec-change run starts after it.
+    if (specMoved && stopped === 'done' && !dryRun) {
+      const specRun = await startRun(db, { task: 'recheck-spec', version: RECHECK_VERSION, model: RECHECK_MODEL, dryRun, cursor: specCursor, bip: b.bip.number });
+      await finishRun(db, specRun, { docs_seen: 0, claims_written: 0, usage: { input_tokens: 0, output_tokens: 0 }, stopped_by: 'done', last_document_id: dayNumber(b.bip.spec.synced) }, specCursor);
+    }
   } catch (err) {
     failed = true;
     console.error(`BIP ${b.bip.number}: ${(err as Error).message}`);
@@ -167,7 +193,7 @@ await db.end();
 
 if (values.summary && closed.length) {
   const lines = [
-    `Rechecked open work against later messages${values.spec ? ' and the current spec text' : ''} (\`npm run recheck\`). ${closed.length} ${closed.length === 1 ? 'item is' : 'items are'} now addressed, each with the quote that shows it. Check each quote really settles the item; to keep one open, revert its file.`,
+    `Rechecked open work against ${noThreads ? 'the current spec text' : `later messages${values.spec || specChanged ? ' and the current spec text' : ''}`} (\`npm run recheck\`). ${closed.length} ${closed.length === 1 ? 'item is' : 'items are'} now addressed, each with the quote that shows it. Check each quote really settles the item; to keep one open, revert its file.`,
     '',
   ];
   for (const n of [...new Set(closed.map((c) => c.bip))]) {
