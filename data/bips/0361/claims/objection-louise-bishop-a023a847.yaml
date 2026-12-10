@@ -1,0 +1,28 @@
+id: objection-louise-bishop-a023a847
+bip: 361
+kind: objection
+status: open
+area: activation
+statement: Raise the miner signalling threshold for activating the BIP 361
+  restrictions from 51% to roughly 90–95%, as used by BIP 9 and Speedy Trial, to
+  avoid a long chain split.
+subject:
+  name: Louise Bishop
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/4af5d513-902a-471f-a14d-2680d1930ee5n@googlegroups.com/
+  type: mailing-list
+  title: "[RFC] Miner-Triggered Post-Quantum Activation with a Minimum Migration
+    Period"
+  date: 2026-12-07
+  retrieved: 2026-12-10
+  quote: |-
+    I agree with Erik that 51% is too low. With a bare majority, 
+    close to half of the hash rate can still be mining blocks that upgraded 
+    nodes reject, which is the condition for a long chain split.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-10
+  reviewed_by: null

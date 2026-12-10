@@ -1,0 +1,27 @@
+id: task-louise-bishop-f6d45e52
+bip: 361
+kind: task
+status: addressed
+area: writing
+part_of: pwlr
+statement: Specify explicitly in PWLR that coins with a valid BIP 361 recovery
+  claim are spent under that path first and PWLR applies only to coins without
+  one, so redemptions cannot race an heir's claim.
+subject:
+  name: Louise Bishop
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/803112e8-046c-4d9e-94b5-8c4ac64ff1d3n@googlegroups.com/
+  type: mailing-list
+  title: "[BIP Draft] Proof-of-Work Restricted Legacy Redemption (PWLR)"
+  date: 2026-12-07
+  retrieved: 2026-12-10
+  quote: "It would help if the draft stated the order explicitly: a coin with a
+    valid recovery claim is spent under that path first, and PWLR applies only
+    to coins with none."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-10
+  reviewed_by: null

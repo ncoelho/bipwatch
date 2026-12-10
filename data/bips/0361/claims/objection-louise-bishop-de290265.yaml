@@ -1,0 +1,27 @@
+id: objection-louise-bishop-de290265
+bip: 361
+kind: objection
+status: open
+area: design
+part_of: pwlr
+statement: Address how PWLR handles inheritance plans (pre-signed legacy
+  transactions or timelocked backup-key outputs), which cannot become
+  redemptions and leave heirs negotiating with a miner.
+subject:
+  name: Louise Bishop
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/803112e8-046c-4d9e-94b5-8c4ac64ff1d3n@googlegroups.com/
+  type: mailing-list
+  title: "[BIP Draft] Proof-of-Work Restricted Legacy Redemption (PWLR)"
+  date: 2026-12-07
+  retrieved: 2026-12-10
+  quote: After the sunset, under PWLR, the pre-signed transaction can't become a
+    redemption, because it wasn't built as one input, fee only, with an
+    OP_RETURN payee.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-10
+  reviewed_by: null

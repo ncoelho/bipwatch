@@ -1,0 +1,28 @@
+id: task-louise-bishop-98a46b3d
+bip: 361
+kind: task
+status: open
+area: activation
+statement: Align the activation signalling window with the 2,016-block
+  difficulty period, and add a fixed delay between lock-in and enforcement so
+  wallets can warn users.
+subject:
+  name: Louise Bishop
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/4af5d513-902a-471f-a14d-2680d1930ee5n@googlegroups.com/
+  type: mailing-list
+  title: "[RFC] Miner-Triggered Post-Quantum Activation with a Minimum Migration
+    Period"
+  date: 2026-12-07
+  retrieved: 2026-12-10
+  quote: |-
+    I would align the signalling window with the 2,016-block 
+    difficulty period, as BIP 9 and Speedy Trial did, so every node counts the 
+    same blocks.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-10
+  reviewed_by: null

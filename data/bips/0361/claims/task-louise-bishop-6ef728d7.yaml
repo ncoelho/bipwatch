@@ -1,0 +1,27 @@
+id: task-louise-bishop-6ef728d7
+bip: 361
+kind: task
+status: open
+area: design
+statement: Specify what happens at the cutoff to outputs that cannot migrate in
+  time, such as those of heirs, timelocked inheritance plans and pre-signed
+  transactions.
+subject:
+  name: Louise Bishop
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/4af5d513-902a-471f-a14d-2680d1930ee5n@googlegroups.com/
+  type: mailing-list
+  title: "[RFC] Miner-Triggered Post-Quantum Activation with a Minimum Migration
+    Period"
+  date: 2026-12-07
+  retrieved: 2026-12-10
+  quote: |-
+    However activation is decided, it would help if the proposal said what 
+    happens to these outputs.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-10
+  reviewed_by: null
