@@ -166,8 +166,15 @@ export async function weekData(db: pg.Pool, bipsDir: string, to = new Date(), tr
         [tracked, since30, to.toISOString()],
       )
     : { rows: [] };
+  // A post counts for a BIP only when its thread is about it: a thread whose
+  // title names BIPs is about those alone, so "bip360: ..." citing BIP 341 as
+  // background does not count as talk about BIP 341.
+  const aboutBip = (r: { bip: number; title: string | null }) => {
+    const named = titleBips(r.title ?? '');
+    return !named.length || named.includes(r.bip);
+  };
   const activity: NonNullable<WeekData['activity']> = tracked.map((bip) => {
-    const all = recent.filter((r) => r.bip === bip);
+    const all = recent.filter((r) => r.bip === bip && aboutBip(r));
     const week = all.filter((r) => r.posted_at >= start);
     const threads = new Map<string, { title: string; url: string; source: string; posts: number }>();
     for (const r of week) {

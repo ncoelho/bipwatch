@@ -28,11 +28,15 @@ const monthYear = (d?: string) => (d ? `${MONTHS[Number(d.slice(5, 7)) - 1]} ${d
 // about them in the last 7 days, then the most posts, then the last 30 days
 // (data/generated/week.json). People first, so one busy two-person thread
 // does not outrank a proposal many are weighing in on. Without the export,
-// the ones with the most open work.
+// the ones with the most open work. Deployed BIPs whose adoption is settled
+// (standard everywhere, or fading) are left out: later proposals cite them
+// as background. Live ones with patchy adoption still count.
 const week = loadWeek();
 const activity = new Map((week?.activity ?? []).map((a) => [a.bip, a]));
 const openWork = (b: (typeof all)[number]) => b.claims.filter((c) => WORK_KINDS.includes(c.kind) && c.status !== 'addressed').length;
+const settled = (b: (typeof all)[number]) => b.bip.bipwatch.category === 'standard-everywhere' || b.bip.bipwatch.category === 'fading';
 const active = [...tracked]
+  .filter((b) => !settled(b))
   .sort((a, b) => {
     const x = activity.get(a.bip.number), y = activity.get(b.bip.number);
     return (y?.people7 ?? 0) - (x?.people7 ?? 0) || (y?.posts7 ?? 0) - (x?.posts7 ?? 0) || (y?.people30 ?? 0) - (x?.people30 ?? 0) || openWork(b) - openWork(a);
