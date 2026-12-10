@@ -39,7 +39,7 @@ const pick = pickThread(data.hot, tracked);
 const current = loadLead(new Date(`${today}T12:00:00Z`), 7, dataDir);
 const pickBip = pick ? loadBip(folderFor(pick.bips[0]), dataDir) : undefined;
 const merged = pick ? mergedOn(data, pick.url) : null;
-const now = { status: pickBip?.bip.status ?? '', merged: merged !== null };
+const now = { status: pickBip?.bip.status ?? '', merged: merged !== null, mergedOn: merged };
 const reason = values.force && pick ? 'asked to (--force)' : outOfDate(current, pick, now, today);
 if (!pick) console.log('lead-story: no thread in the last 7 days is about one tracked BIP.');
 if (!reason) {

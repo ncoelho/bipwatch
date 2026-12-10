@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Claim } from '@bipwatch/data';
-import { checkRecheck, closeClaim, olderSpec, recheckable, recheckMessage, recheckSystem, resolved, specBatches, type Batch } from '../src/recheck.ts';
+import { checkRecheck, closeClaim, dayNumber, dayOf, olderSpec, raisedBeforeChange, recheckable, recheckMessage, recheckSystem, resolved, specBatches, type Batch } from '../src/recheck.ts';
 import { BIP352 } from './helpers.ts';
 
 const claim = (id: string, over: Partial<Claim> = {}): Claim => ({
@@ -103,5 +103,22 @@ describe('recheck', () => {
     const b = specBatches(BIP352, items, (v) => olderSpec(v, '1.1.0'));
     expect(b.map((x) => x.items.length)).toEqual([12, 2]);
     expect(b[0]).toMatchObject({ thread: 'spec', messages: [] });
+  });
+});
+
+describe('raisedBeforeChange', () => {
+  const at = (id: string, date: string) => claim(id, { source: { ...claim(id).source, date } });
+  const items = [at('old', '2026-12-01'), at('same-day', '2026-12-09'), at('new', '2026-12-10'), at('part', '2026-11-01')];
+  items[3] = { ...items[3], part_of: 'x' } as Claim;
+  it('takes the items raised before the spec changed, when it changed after the last check', () => {
+    expect(raisedBeforeChange(items, '2026-12-09', '2026-12-02').map((c) => c.id)).toEqual(['old']);
+  });
+  it('takes nothing when the spec has not moved since the last check', () => {
+    expect(raisedBeforeChange(items, '2026-12-09', '2026-12-09')).toEqual([]);
+    expect(raisedBeforeChange(items, undefined, '2026-12-01')).toEqual([]);
+  });
+  it('round-trips a day through the run cursor', () => {
+    expect(dayOf(dayNumber('2026-12-09'))).toBe('2026-12-09');
+    expect(dayOf(dayNumber('2026-12-09') - 8)).toBe('2026-12-01');
   });
 });

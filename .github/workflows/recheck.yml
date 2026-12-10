@@ -1,16 +1,20 @@
 name: recheck
 
-# Weekly: close open work that later messages or the current spec show
-# settled (npm run recheck, triage step 4). For each tracked BIP, the threads
-# of its open items with messages archived since the last recheck; with
-# "spec", also items raised on an older spec version. An item is closed only
-# with a verbatim quote that code finds in the message or spec. One pull
-# request lists every closed item with its quote. Off while EXTRACT_ENABLED
-# is not "true", like the other model jobs.
+# Close open work that later messages or the current spec show settled
+# (npm run recheck, triage step 4). Weekly (Monday): for each tracked BIP, the
+# threads of its open items with messages archived since the last recheck.
+# Daily: for each BIP whose spec changed since the last check (a merged pull
+# request moves spec.synced), its items raised before the change, against the
+# new text; the weekly run does that too. With "spec", also items raised on an
+# older spec version. An item is closed only with a verbatim quote that code
+# finds in the message or spec. One pull request lists every closed item with
+# its quote. Off while EXTRACT_ENABLED is not "true", like the other model jobs.
 
 on:
   schedule:
     - cron: '11 6 * * 1'
+    # Daily, spec changes only. Keep in step with DAILY below.
+    - cron: '31 6 * * *'
   workflow_dispatch:
     inputs:
       bip:
@@ -46,11 +50,14 @@ jobs:
           BUDGET: ${{ vars.RECHECK_BUDGET_TOKENS || '400000' }}
           ONLY: ${{ inputs.bip }}
           SPEC: ${{ inputs.spec }}
+          SCHEDULE: ${{ github.event.schedule }}
+          DAILY: '31 6 * * *'
         run: |
           if [ -z "$ANTHROPIC_API_KEY" ] || [ -z "$DATABASE_URL" ]; then
             echo "::error::EXTRACT_ENABLED is true but ANTHROPIC_API_KEY or DATABASE_URL is not set"; exit 1
           fi
-          args=(--budget "$BUDGET" --summary "$RUNNER_TEMP/summary.md")
+          args=(--budget "$BUDGET" --summary "$RUNNER_TEMP/summary.md" --spec-changed)
+          if [ "$SCHEDULE" = "$DAILY" ]; then args+=(--no-threads); fi
           if [ -n "$ONLY" ]; then args+=(--bip "$ONLY"); fi
           if [ "$SPEC" = "true" ]; then args+=(--spec); fi
           npm run recheck -- "${args[@]}"
@@ -68,8 +75,8 @@ jobs:
           token: ${{ secrets.BOT_TOKEN }}
           branch: bot/recheck/run-${{ github.run_id }}
           add-paths: data/bips/*/claims/*.yaml
-          commit-message: 'Close open work that later messages show settled, pending review'
-          title: 'Close open work that later messages show settled, pending review'
+          commit-message: 'Close open work that later messages or the spec show settled, pending review'
+          title: 'Close open work that later messages or the spec show settled, pending review'
           body-path: ${{ runner.temp }}/summary.md
           labels: claims, auto-accept
 

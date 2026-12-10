@@ -57,6 +57,12 @@ describe('outOfDate', () => {
   it('compares only what an older story recorded', () => {
     expect(outOfDate(story({ basis: undefined }), hot(pr, [360]), { status: 'Complete', merged: true }, '2026-12-09')).toBeNull();
   });
+  it('replaces an older story when its pull request was merged after its date', () => {
+    const older = story({ basis: undefined });
+    expect(outOfDate(older, hot(pr, [360]), { status: 'Draft', merged: true, mergedOn: '2026-12-09' }, '2026-12-10')).toMatch(/merged/);
+    expect(outOfDate(older, hot(pr, [360]), { status: 'Draft', merged: true, mergedOn: '2026-12-07' }, '2026-12-10')).toBeNull();
+    expect(outOfDate(older, hot(pr, [360]), { status: 'Draft', merged: true, mergedOn: '2026-12-05' }, '2026-12-10')).toBeNull();
+  });
 });
 
 describe('mergedOn', () => {
