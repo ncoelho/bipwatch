@@ -1,0 +1,27 @@
+id: stance-pgoorha-05da8389
+bip: 361
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: pgoorha argues for a legacy signature sunset in which old-signature
+  spends of exposed outputs are frozen after a generous deadline. Coins could
+  later be recovered with a zero-knowledge proof of an independent secret such
+  as a seed, which is the approach BIP 361 takes.
+subject:
+  name: pgoorha
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/91
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-09
+  retrieved: 2026-12-10
+  quote: Are you guys considering a a legacy signature sunset with a permanent
+    recovery path here? Seems logical to have the deadline apply to spending
+    with the old signature alone.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-10
+  reviewed_by: null
