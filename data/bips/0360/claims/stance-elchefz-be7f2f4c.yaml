@@ -1,0 +1,28 @@
+id: stance-elchefz-be7f2f4c
+bip: 360
+kind: stance
+stance: concept-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2382
+  title: "bip360: follow-ups to the spend-path test vectors"
+statement: ElChefZ supports the change making the c[0] low-bit check an explicit
+  failure step in BIP 360's Script Validation list, citing consistency with the
+  footnote's rationale and the wtxid-malleability argument as making it a real
+  fix rather than a stylistic one.
+subject:
+  name: ElChefZ
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2382#issuecomment-7562989177
+  type: github
+  title: "bip360: follow-ups to the spend-path test vectors"
+  date: 2026-12-09
+  retrieved: 2026-12-10
+  quote: Concept ACK.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-10
+  reviewed_by: null

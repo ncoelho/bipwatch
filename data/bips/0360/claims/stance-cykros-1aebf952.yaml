@@ -1,0 +1,23 @@
+id: stance-cykros-1aebf952
+bip: 360
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: cykros considers P2MR a worthwhile upgrade on its own, even without
+  any new signature type.
+subject:
+  name: cykros
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/simply-modernized-bitcoin-cryptography/3459/3
+  type: forum
+  title: Simply Modernized Bitcoin Cryptography
+  date: 2026-12-10
+  retrieved: 2026-12-10
+  quote: P2MR even without any new signature type would be a worthwhile upgrade
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-10
+  reviewed_by: null
