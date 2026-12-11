@@ -18,7 +18,10 @@ import { z } from 'zod';
  * NEED_AREAS, so the assessment only has to say where the BIP stands.
  */
 
-export const NEEDS_VERSION = 1;
+// v2 (2026-12-11): problem, evidence and trade-off lines say whether they are
+// the spec's own case or outside evidence, wallet-issue evidence is summed up
+// by product, and the prompt says what outside evidence counts per layer.
+export const NEEDS_VERSION = 2;
 export const NEEDS_MODEL = 'claude-opus-5-5';
 
 const LABEL: Record<NeedDimension, string> = {
@@ -42,6 +45,8 @@ For each dimension:
 - rationale: two short plain sentences (under 400 characters) saying where it stands and what is missing, specific to this BIP. Name the pieces where the open work is, such as "the light-client index", when that is where it sits. Say only what the claims show. Write for a visitor of the BIP's page: do not mention the digest, claim ids, BipWatch or how the assessment was made; when there is no evidence, say what is not known ("Nothing recorded yet shows…").
 - evidence: the ids of the claims the score rests on, copied exactly from the digest, at most 8, the most telling first. Empty only when the score is null.
 
+Problem evidence: lines marked [spec] are the proposal's own case, which shows its authors think the problem is real but is not outside evidence; lines marked [outside] come from elsewhere. What counts depends on the layer. For applications and wallets, users and products asking for it (demand) or running into the problem it solves (friction) count most, and how many independent products ask matters more than any single request. For consensus and protocol changes, demonstrations, benchmarks and chain data count, and open work or objections that test whether the problem is real bear on it too. Evidence that people want the proposal is not evidence that it is built or known: friction and demand from wallets can also inform ux_exploration and ecosystem_awareness, but implementations are scored from implementation claims.
+
 Weigh open items by what they ask, not by how many there are: one unresolved security objection outweighs many small tasks. Addressed items count as progress. Work on a companion or a project built for the BIP counts toward this BIP's needs only as far as the BIP depends on it to be used.`;
 
 const Dim = z.object({ score: z.number().int().min(0).max(5).nullable(), rationale: z.string(), evidence: z.array(z.string()) });
@@ -57,6 +62,21 @@ export type NeedsOutput = z.infer<typeof NeedsOutput>;
 
 const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1)}…` : s).replace(/\s+/g, ' ').trim();
 
+const isWalletIssue = (c: Claim) => c.tags?.includes('wallet-issue') ?? false;
+
+/**
+ * A problem, evidence or trade-off line: [spec] for the proposal's own case,
+ * [outside] for anything else, plus the finding and product for evidence
+ * from wallet issues.
+ */
+export function caseLine(c: Claim): string {
+  const origin = c.source.type === 'spec' ? 'spec' : 'outside';
+  const issue = isWalletIssue(c)
+    ? ` (wallet issue · ${(c.tags ?? []).filter((t) => t !== 'wallet-issue').join(', ')} · ${c.subject?.name ?? 'unknown'}${c.subject?.type ? `, ${c.subject.type}` : ''})`
+    : '';
+  return `[${c.id}] ${c.kind} [${origin}]${issue}: ${clip(c.statement, 240)}`;
+}
+
 /** One line per claim, grouped by kind, for the model to read. */
 export function needsDigest(bundle: BipBundle): string {
   const { bip, claims } = bundle;
@@ -70,7 +90,15 @@ export function needsDigest(bundle: BipBundle): string {
   const section = (title: string, items: string[]) => {
     lines.push('', `## ${title} (${items.length})`, ...(items.length ? items : ['(none)']));
   };
-  section('Problem, evidence and trade-off claims', of('problem', 'evidence', 'tradeoff', 'adoption').map((c) => `[${c.id}] ${c.kind}: ${clip(c.statement, 240)}`));
+  section('Problem, evidence and trade-off claims', of('problem', 'evidence', 'tradeoff', 'adoption').map(caseLine));
+  const issues = of('evidence').filter(isWalletIssue);
+  if (issues.length) {
+    const products = new Set(issues.map((c) => c.subject?.name ?? c.source.url));
+    const n = (t: string) => issues.filter((c) => c.tags?.includes(t)).length;
+    lines.push(
+      `Wallet and library issues: ${issues.length} from ${products.size} ${products.size === 1 ? 'product' : 'products'} (${n('demand')} demand, ${n('friction')} friction, ${n('confusion')} confusion).`,
+    );
+  }
   section(
     'Implementations',
     of('implementation').map((c) => {

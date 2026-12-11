@@ -8,78 +8,88 @@ provenance:
   reviewed_by: null
 dimensions:
   problem_evidence:
-    score: null
-    rationale: Nothing recorded yet shows outside evidence of how many coins are
-      exposed today, or of how soon long-exposure quantum attacks become
-      practical. Whether P2MR's protection matters in practice is itself
-      questioned, given widespread address reuse, and no data has been gathered
-      on it.
-    evidence: []
+    score: 1
+    rationale: No outside evidence, such as demonstrations or chain data, is
+      recorded showing that long-exposure quantum risk to taproot-style outputs
+      is felt today. Reviewers dispute whether P2MR addresses the real problem
+      given widespread address reuse, and the share of P2MR coins that would
+      still expose keys on Q-day is unmeasured.
+    evidence:
+      - open-question-conduition-7131a1a4
+      - objection-matt-corallo-49c59868
+      - objection-leishman-d29f3893
+      - stance-leishman-637a3fda
+      - objection-pieter-wuille-a0bdb257
+      - objection-matt-corallo-4706c1a7
   technical_maturity:
     score: 1
-    rationale: "The output format has been reworked many times, but core design
-      objections from Pieter Wuille, Matt Corallo and Antoine Poinsot remain
-      open: fee cost versus P2TRv2, address reuse, and the lack of EC disabling.
-      The companion post-quantum signature BIP, the EC-disabling tripwire and
-      the control-byte validation rule are all still unsettled, and spend-path
-      test vectors are incomplete."
+    rationale: Early design questions are settled, such as dropping bundled PQ
+      signatures, the SegWit version and depth-zero handling. Core objections
+      remain open on cost versus a P2TRv2 alternative, lost key-path privacy and
+      having no PQ path, alongside the control-byte rule, spend-path test
+      vectors, the EC-disabling tripwire and the PQ signature companion.
     evidence:
       - objection-pieter-wuille-669b59ca
+      - objection-antoine-poinsot-ccb1adde
       - objection-matt-corallo-8710e321
-      - objection-antoine-poinsot-f58252b1
-      - task-conduition-7d7cd291
-      - objection-darioanongba-51ec705f
-      - open-question-jeanpablojp-68d04f67
-      - task-jeanpablojp-9e686122
-      - task-conduition-3740a0f3
+      - objection-jonatack-c16a2062
+      - task-jeanpablojp-9b65c2e6
+      - objection-darioanongba-b19b1402
+      - task-ethan-heilman-6ca96c39
+      - task-murch-31561932
   ux_exploration:
     score: 2
     rationale: "The naming question is settled as Pay-to-Merkle-Root. Still open:
-      the risk that wallets mis-send funds to P2TR, the loss of xpub and
-      watch-only workflows, and wallet warnings against key reuse.
-      Address-expiry ideas also remain undecided."
+      the risk that wallets send to a P2TR output by mistake and burn funds, and
+      the fact that EC leaves stay safe only if users never share xpubs. Wallet
+      warnings about exposed keys and a possible expiring address format are
+      unexplored."
     evidence:
       - objection-conduition-ebe56505
       - objection-pieter-wuille-21ed62e0
-      - task-conduition-dd0a4361
-      - task-ethan-heilman-0c7f46f4
       - open-question-matt-corallo-1675c4bf
+      - task-ethan-heilman-0c7f46f4
+      - task-conduition-dd0a4361
       - open-question-hunter-beast-86f255e8
   implementations:
     score: 1
-    rationale: There is a Python reference implementation, which still needs fixes,
-      and an unaudited regtest prototype of P2MR with post-quantum opcodes
-      against Bitcoin Core. Wallet, descriptor and PSBT support do not exist
-      yet, and nothing has been tested beyond x86-64 Linux.
+    rationale: Only a Python reference implementation exists, with open fixes, plus
+      an unaudited regtest prototype patched against Bitcoin Core. Wallet,
+      descriptor and PSBT support for P2MR spends and PQ key generation is not
+      built yet.
     evidence:
       - task-darky-61edb5cd
       - task-darky-6dcafdfa
       - task-conduition-1c5779cd
-      - task-matt-james-69b708d7
+      - task-josuetrindade-7e2e38eb
       - task-ethan-heilman-ca23666e
       - task-conduition-5c3fe9cb
+      - task-matt-james-69b708d7
   ecosystem_awareness:
     score: 1
-    rationale: There is broad conceptual interest, but leading reviewers have issued
-      many nacks. They argue that wallets would offer it only as opt-in and that
-      its extra cost would deter adoption. Nothing shows merchants, exchanges or
-      wallets asking for it.
+    rationale: Developers widely know the proposal and many give concept support,
+      and some wallet contributors are working on a backup format. Nothing
+      recorded shows merchants, exchanges or services asking for it. Reviewers
+      expect mainstream wallets to offer it only as an opt-in setting because of
+      its cost.
     evidence:
-      - stance-matt-corallo-cbbf0f6f
       - objection-matt-corallo-304246f3
-      - stance-pieter-wuille-7324bf1a
+      - objection-pieter-wuille-5729a2ac
+      - objection-anzus-gemwallet-880b2713
+      - task-ethan-heilman-d757c301
       - objection-sjors-provoost-f6200986
-      - stance-antoine-poinsot-5e16ad40
   coordination:
     score: 1
-    rationale: BIP 360 collides with BIP 460 (CISA) over SegWit version 2, which is
-      still unresolved. Whether to activate together with the post-quantum
-      signature BIP is undecided, and how a tripwire or EC disabling would be
-      enacted remains open.
+    rationale: The SegWit version 2 collision with BIP 460 is unresolved. The
+      companion PQ signature BIP, which several reviewers say must activate
+      together with P2MR, is not yet written. How the EC-disabling tripwire
+      would be enacted, and whether it is included at all, is contested, and
+      activation is doubted.
     evidence:
       - open-question-fjahr-8a092902
       - task-jonatack-c4a8d494
       - task-conduition-929aa357
       - open-question-darky-5f5f18aa
-      - open-question-conduition-328754e9
       - objection-sjors-provoost-f6200986
+      - open-question-conduition-328754e9
+      - task-coldtest-berlin-4bb6c6b9

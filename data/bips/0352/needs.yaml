@@ -8,93 +8,94 @@ provenance:
   reviewed_by: null
 dimensions:
   problem_evidence:
-    score: 3
-    rationale: The spec lays out why reusable addresses without interaction or
-      notification transactions are wanted, and measures light-client bandwidth
-      costs from real chain data. Outside evidence of demand is thin, and some
-      reviewers argue the motivation is weak because fresh addresses are already
-      easy to generate.
+    score: 4
+    rationale: Ten independent products, including Sparrow, Wasabi, Blockstream
+      Green, BDK, Krux and SeedSigner, have issues asking for silent payments,
+      two with outside bounties, and a Cake Wallet user hit real friction. A
+      couple of reviewers still dispute that the problem needs solving, and
+      there is little direct evidence of users suffering from address
+      interaction today.
     evidence:
-      - problem-interaction-required
-      - problem-notification-footprint
-      - problem-sender-linkability
-      - evidence-light-client-bandwidth
+      - evidence-sparrow-wallet-bb0ba363
+      - evidence-seedsigner-a54277ba
+      - evidence-wasabi-wallet-305562e6
+      - evidence-blockstream-green-fe563f4c
+      - evidence-bitcoin-dev-kit-4f147abf
+      - evidence-krux-8fb343f4
+      - evidence-cake-wallet-b8371c3a
       - stance-kruw-d0e0e438
-      - tradeoff-receiver-scanning
   technical_maturity:
     score: 3
-    rationale: "The core protocol is largely settled: input hash, key parity, K_max,
-      labels and edge cases were all resolved, and most remaining BIP 352 items
-      are wording fixes to the sender grouping rule and to consensus-invalid
-      test vectors. The light-client index is still open research, with
-      unresolved privacy attacks from malicious servers, and collaborative and
-      multi-owner input use has no security proof."
+    rationale: "The core spec is settled: input hash, parity, K_max and labels were
+      all resolved through extensive review, and test vectors exist. Still open
+      are a sender grouping clarification so K_max counts outputs,
+      consensus-invalid test vectors, and unsolved light-client receiving, where
+      the light-client index faces deanonymization objections and lacks
+      trustless tweak data."
     evidence:
-      - objection-edilmedeiros-b1faf880
-      - task-sebastian-falbesoner-2beca277
-      - objection-harding-df38e2c3
-      - objection-harding-5c0f1380
-      - open-question-light-clients
+      - task-sebastian-falbesoner-7e82262a
+      - objection-edilmedeiros-7eac44e5
+      - task-jonatack-e54d0b40
       - open-question-trustless-tweak-data
+      - objection-harding-df38e2c3
+      - objection-harding-e5391057
+      - open-question-light-clients
       - open-question-collaborative-security
-      - objection-jonasnick-834da414
   ux_exploration:
     score: 2
-    rationale: "How silent payment addresses travel in payment URIs and QR codes is
-      still unsettled: an sp= parameter, a URI body or a generic fallback key
-      are all proposed, and the BIP21 update has not been written. Wallets also
-      lack guidance on warning users near label scanning limits, and address
-      expiration remains a recurring request."
+    rationale: "How silent payment addresses travel in bitcoin: URIs and QR codes is
+      still unsettled. The choice is between an sp= parameter beside a fallback
+      address, a URI body, or a generic BIP21 rewrite. Wallets also lack
+      guidance on warning users near the label scanning limit, and one user lost
+      track of funds sent again to a reused silent payment output."
     evidence:
       - task-matt-corallo-ba639b81
       - open-question-josibake-29cb6ac8
       - open-question-mattcorallo-91b000ad
       - task-ruben-somsen-16687c48
       - task-ruben-somsen-754a41e1
-      - task-dan-gould-bc30b2aa
-      - task-josibake-f921e8f0
+      - evidence-cake-wallet-b8371c3a
   implementations:
     score: 3
     rationale: Cake Wallet, Sparrow and the reference implementation send and
-      receive, Bitcoin Core support is merged, and several wallets (BlueWallet,
-      Wasabi, BitBox02, Nunchuk) only send. Receiving remains hard without a
-      performant tweak index. Core follow-ups (labels, the libsecp256k1 module
-      review) and Electrum support are still being built.
+      receive, and BitBox02, BlueWallet, Nunchuk and Wasabi send only. Bitcoin
+      Core's wallet support still waits on the libsecp256k1 silentpayments
+      module and has many fixes pending, while Electrum support exists only as a
+      plugin and receiving in light wallets lacks a performant tweak index.
     evidence:
       - impl-cake-wallet
       - impl-sparrow
       - impl-bitcoin-core
-      - impl-bluewallet
-      - task-bluewallet-receive
-      - task-sosthene00-1249f991
       - task-sebastian-falbesoner-af9dd6d1
-      - task-eunovo-3d4f08e3
+      - task-bluewallet-receive
+      - task-isaquefranklin-b2e31e1e
+      - task-sosthene00-1249f991
+      - impl-electrum
   ecosystem_awareness:
     score: 3
-    rationale: Several consumer and hardware wallets have adopted at least sending,
-      and reviewers broadly give concept acknowledgement, with a few explicit
-      objections. Nothing recorded shows merchants, exchanges or payment
-      services asking for it.
+    rationale: Awareness is broad among wallets, hardware wallets, libraries and
+      server software, with requests from ten products and bounties offered.
+      Nothing recorded yet shows merchants, exchanges or payment processors
+      asking for it.
     evidence:
-      - impl-wasabi
-      - impl-bitbox02
-      - impl-nunchuk
-      - stance-kruw-d0e0e438
-      - stance-conduition-fd10b9d0
-      - stance-peter-todd-0927bc68
+      - evidence-fulcrum-d905a3d2
+      - evidence-bull-bitcoin-mobile-bc2d853a
+      - evidence-rust-bitcoin-213026e8
+      - evidence-sparrow-wallet-bb0ba363
+      - evidence-krux-8fb343f4
   coordination:
     score: 2
-    rationale: "Moving to Final needs more than one complete wallet implementation,
-      and the companion pieces it relies on are not agreed: index servers have
-      not settled on a canonical tweak set, and the payment-URI carriage is
-      undefined. The descriptor BIP 392 still carries open objections about its
-      key encodings, and the PSBT specs (BIP 375, BIP 376) are still being
-      reviewed."
+    rationale: Moving to Final needs more than one complete wallet implementation,
+      and the companion pieces are unsettled. The descriptor BIP 392 has open
+      checksum and form objections, BIP 375 and 376 need test vector fixes and
+      review, and index servers have not agreed on a common tweak format.
+      Positions include two nacks and a condition on address expiration.
     evidence:
       - task-murch-12844b06
       - task-rob-segers-1dfe5713
-      - task-josibake-5047818d
-      - task-securitybrahh-0cbe2023
       - objection-achow101-4da49320
+      - task-fametrano-a3c67d14
       - task-murch-0a305615
-      - task-nottanveer-41f7a6e6
+      - task-josibake-5047818d
+      - stance-peter-todd-0927bc68
+      - stance-conduition-fd10b9d0
