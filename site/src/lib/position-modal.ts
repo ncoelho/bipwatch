@@ -34,10 +34,20 @@ export function initPositionMap(root: HTMLElement) {
       l.querySelector('[data-lane-toggle]')?.setAttribute('aria-expanded', String(on));
     }
     for (const c of new Set(lanes.map((l) => l.parentElement))) c?.classList.toggle('focus', !!key);
-    // A zoomed lane opens on its latest claims.
+    // A zoomed lane opens on its busiest stretch: the view-wide window with
+    // the most marks (latest first on a tie), once the transitions are done.
     const view = lanes.find((l) => l.classList.contains('open'))?.querySelector<HTMLElement>('[data-lane-view]');
-    // After the height and width transitions have laid it out.
-    if (view) setTimeout(() => (view.scrollLeft = view.scrollWidth), 300);
+    if (view)
+      setTimeout(() => {
+        const xs = [...view.querySelectorAll<HTMLElement>('[data-item]')].map((m) => m.offsetLeft).sort((a, b) => a - b);
+        const w = view.clientWidth - 48;
+        let best = 0, bestN = -1;
+        for (let i = 0, j = 0; i < xs.length; i++) {
+          while (xs[j] < xs[i] - w) j++;
+          if (i - j + 1 >= bestN) { bestN = i - j + 1; best = xs[i] - w; }
+        }
+        view.scrollLeft = Math.max(0, best);
+      }, 300);
   };
   const toggleLane = (l: HTMLElement) => {
     const key = l.classList.contains('open') ? '' : l.dataset.lane!;
