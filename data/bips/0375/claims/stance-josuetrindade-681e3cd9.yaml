@@ -1,0 +1,33 @@
+id: stance-josuetrindade-681e3cd9
+bip: 375
+kind: stance
+stance: conditional
+condition: The reference validator's validate_output_scripts should skip outputs
+  without PSBT_OUT_SCRIPT set (while still advancing k), so it does not reject
+  valid in-progress PSBTs with partial ECDH shares.
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2389
+  title: "BIP-375: allow SIGHASH_DEFAULT, harden validator, regenerate vectors"
+statement: josuetrindade ran the test vectors on the pull request that allows
+  SIGHASH_DEFAULT, hardens the validator and regenerates vectors for BIP 375,
+  and judged the validator hardening and the 0.2.0 text solid. The one exception
+  is an edge case where the validator wrongly rejects in-progress PSBTs, which
+  he proposed fixing.
+subject:
+  name: josuetrindade
+  type: person
+applies_to_version: 0.1.4
+source:
+  url: https://github.com/bitcoin/bips/pull/2389#issuecomment-7595384061
+  type: github
+  title: "BIP-375: allow SIGHASH_DEFAULT, harden validator, regenerate vectors"
+  date: 2026-12-10
+  retrieved: 2026-12-11
+  quote: Aside from that, the validator hardening and the BIP-0375 0.2.0 text look
+    solid.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-11
+  reviewed_by: null
