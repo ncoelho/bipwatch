@@ -1,0 +1,27 @@
+id: stance-macgyver13-77e3537f
+bip: 352
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2372
+  title: "BIP352: require the scan key path"
+statement: macgyver13 approved a change to BIP 352 that requires the scan key
+  derivation path and reserves the 1' branch, saying it gives hardware signers a
+  narrow boundary for exporting scan key material.
+subject:
+  name: macgyver13
+  type: person
+applies_to_version: 1.1.3
+source:
+  url: https://github.com/bitcoin/bips/pull/2372#issuecomment-7593533006
+  type: github
+  title: "BIP352: require the scan key path"
+  date: 2026-12-10
+  retrieved: 2026-12-11
+  quote: ACK 527550c3
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-11
+  reviewed_by: null
