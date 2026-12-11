@@ -231,6 +231,26 @@ export const LANES = [
   { scope: 'implementation', label: 'On implementations' },
 ] as const;
 
+/**
+ * Rows for marks on a time track, so neighbours don't sit on each other:
+ * in date order, each mark takes the first row whose last mark is at least
+ * `gap` (percent of the track) to its left. Past `maxRows` it takes the row
+ * that frees up first, and may overlap there. Rows come back in input order,
+ * with the number of rows used.
+ */
+export function trackRows(xs: number[], gap: number, maxRows: number): { rows: number[]; used: number } {
+  const order = xs.map((x, i) => [x, i] as const).sort((a, b) => a[0] - b[0]);
+  const last: number[] = [];
+  const rows = new Array<number>(xs.length);
+  for (const [x, i] of order) {
+    let r = last.findIndex((l) => x - l >= gap);
+    if (r < 0) r = last.length < maxRows ? last.length : last.indexOf(Math.min(...last));
+    last[r] = x;
+    rows[i] = r;
+  }
+  return { rows, used: last.length };
+}
+
 /** Position of an ISO date on [from, to], as a percentage. */
 export function datePct(date: string | undefined, from: number, to: number): number {
   if (!date) return 0;

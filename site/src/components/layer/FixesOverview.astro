@@ -3,8 +3,14 @@
 // in fixes.yaml, saying who has to act, with its rule, threat, spec quote,
 // where it is already safe and how it changed in discussion) and "Will pools
 // be ready?", the readiness checklist from road.yaml for the fix that needs
-// others to act. Claim counts come from the fix:<key> tags.
+// others to act. Claim counts come from the fix:<key> tags. A readiness row
+// with measure: chain is filled from the real blocks of the current
+// difficulty period (data/generated/chain-period.json), checked in code
+// against the BIP's rule; with only the sample period it stays as written.
 import type { BipBundle } from '@bipwatch/data';
+import { CHAIN_RULES, chainModel } from '../../lib/consensus.ts';
+import { chainPeriod, poolNames } from '../../data/consensus-sample.ts';
+import PoolBars from '../consensus/PoolBars.astro';
 
 interface Props { bundle: BipBundle; }
 const { bundle } = Astro.props;
@@ -15,6 +21,20 @@ const anchor = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 const READY = { done: 'Done', open: 'Open', unknown: 'Unknown', addressed: 'Addressed', 'not-measured': 'Not measured' } as const;
 const words = ['One', 'Two', 'Three', 'Four', 'Five', 'Six'];
 const actFix = fixes?.fixes.find((f) => f.key === road?.readiness?.fix);
+
+// The chain measure: only from real blocks, never the sample period.
+const rule = CHAIN_RULES[bip.number];
+const chain = chainPeriod();
+const m = rule && !chain.sample && chain.data.blocks.length ? chainModel(chain.data.blocks, rule) : null;
+const names = poolNames();
+const poolName = (id: string) => names[id] ?? id;
+const { period } = chain.data;
+const tipDate = (period as { tip_time?: string }).tip_time?.slice(0, 10);
+const fmt = (n: number) => n.toLocaleString('en-US');
+const worst = m?.worst;
+const rows = (road?.readiness?.rows ?? []).map((r) =>
+  r.measure === 'chain' && m ? { ...r, state: (m.valid === m.mined ? 'done' : 'open') as typeof r.state, measured: true } : { ...r, measured: false },
+);
 ---
 {fixes && (
   <section class="panel" id="fixes" aria-labelledby="h-fixes" data-fixes>
@@ -60,15 +80,28 @@ const actFix = fixes?.fixes.find((f) => f.key === road?.readiness?.fix);
   <section class="panel" id="pools" aria-labelledby="h-pools">
     <h2 id="h-pools">Will pools be ready{actFix ? ` for the ${actFix.name.toLowerCase()} rule` : ''}? <span class="sub">· a checklist for the one fix that needs others to act</span></h2>
     <ul class="ready">
-      {road.readiness.rows.map((r) => (
+      {rows.map((r) => (
         <li>
           <span class:list={['icon', r.state]} aria-hidden="true"></span>
-          <div class="rb">
-            <div class="rt"><span class:list={['pill', { info: r.state === 'done', accent: r.state === 'open', warn: r.state === 'unknown' }]}>{READY[r.state]}</span><b>{r.title}</b></div>
-            <p>{r.text}</p>
-            {r.quote && <blockquote>“{r.quote}”</blockquote>}
-            <div class="rs">{r.source.url ? <a href={r.source.url} rel="noopener">{r.source.label}</a> : r.source.label}{r.source.claim && <> · <a href={`#needs?item=${r.source.claim}`}>the claim</a></>}</div>
-          </div>
+          {r.measured && m ? (
+            <div class="rb">
+              <div class="rt"><span class:list={['pill', { info: r.state === 'done', accent: r.state === 'open' }]}>{READY[r.state]}</span><b>{r.title}</b><span class="pill good">Measured</span></div>
+              <p><b class="big">{m.per100}%</b> {fmt(m.valid)} of the {fmt(m.mined)} blocks mined so far in this difficulty period already follow the {rule!.name}: the coinbase nLockTime is the block height minus one, and its nSequence isn’t final.</p>
+              <div class="rowhead"><span>Blocks this period by pool, largest first · tap a pool for its name</span><span><i class="lg ok"></i>valid · <i class="lg bad"></i>would fail</span></div>
+              <PoolBars pools={m.pools} names={names} rule={true} />
+              {worst && worst.failing > 0 && <p class="worst">{poolName(worst.id)} mined the most blocks that would fail ({fmt(worst.failing)} of {fmt(worst.blocks)}).</p>}
+              <div class="rs">
+                Checked in code from each block’s coinbase · blocks {fmt(period.first_height)}–{fmt(period.tip_height)}{tipDate ? `, to ${tipDate}` : ''} · pools as <a href="https://mempool.space/mining" rel="noopener">mempool.space</a> attributes them
+              </div>
+            </div>
+          ) : (
+            <div class="rb">
+              <div class="rt"><span class:list={['pill', { info: r.state === 'done', accent: r.state === 'open', warn: r.state === 'unknown' }]}>{READY[r.state]}</span><b>{r.title}</b></div>
+              <p>{r.text}</p>
+              {r.quote && <blockquote>“{r.quote}”</blockquote>}
+              <div class="rs">{r.source.url ? <a href={r.source.url} rel="noopener">{r.source.label}</a> : r.source.label}{r.source.claim && <> · <a href={`#needs?item=${r.source.claim}`}>the claim</a></>}</div>
+            </div>
+          )}
         </li>
       ))}
     </ul>
@@ -138,5 +171,11 @@ const actFix = fixes?.fixes.find((f) => f.key === road?.readiness?.fix);
   .rt { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 14.5px; }
   .rb p { font-size: 13.5px; color: var(--fg-2); }
   .rs { font-size: 12.5px; color: var(--faint); }
+  .big { font-size: 20px; font-weight: 650; color: var(--fg); margin-right: 4px; }
+  .worst { font-size: 13px; color: var(--muted); }
+  .rowhead { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 6px; font-size: 12.5px; color: var(--faint); }
+  .lg { display: inline-block; width: 10px; height: 8px; border-radius: 2px; margin: 0 5px 0 4px; vertical-align: 0; }
+  .lg.ok { background: #3FBF9A; }
+  .lg.bad { background: #E0702E; }
   @media (max-width: 640px) { dl { grid-template-columns: 1fr; } }
 </style>

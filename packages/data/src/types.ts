@@ -275,7 +275,8 @@ export interface Road {
   steps: RoadStep[];
   readiness?: {
     fix: string;
-    rows: { state: 'done' | 'open' | 'unknown' | 'addressed' | 'not-measured'; title: string; text: string; quote?: string; source: RoadSource }[];
+    /** measure: filled at build time from collected data when it exists (chain: blocks of the current period checked against the BIP's rule). */
+    rows: { state: 'done' | 'open' | 'unknown' | 'addressed' | 'not-measured'; title: string; text: string; quote?: string; source: RoadSource; measure?: 'chain' }[];
   };
 }
 

@@ -7,11 +7,14 @@
  * Old links keep working: the map's section has id="positions", so the frame
  * opens the Overview for #positions, and here
  *   #positions?item=<id>   opens that claim
- *   #positions?lane=<key>  dims the other lanes (consensus layer)
+ *   #positions?lane=<key>  opens that lane (consensus layer)
  *   #<claim id>            opens that claim, if the map holds it
  *
- * Markup: [data-posmap] wraps marks with data-item=<id> (and optional
- * [data-lane] rows), details with data-detail=<id>, and one <dialog>.
+ * Markup: [data-posmap] wraps marks with data-item=<id>, details with
+ * data-detail=<id>, and one <dialog>. Optional [data-lane] rows open on a tap
+ * of their [data-lane-toggle] label or the empty part of their
+ * [data-lane-track]: the lane gets .open (taller, marks spread out) and its
+ * container .focus (the other lanes shrink). A second tap closes it.
  */
 
 export function initPositionMap(root: HTMLElement) {
@@ -23,6 +26,32 @@ export function initPositionMap(root: HTMLElement) {
   if (!dialog || !body || typeof dialog.showModal !== 'function') return;
   root.classList.add('js');
   let last: HTMLElement | null = null;
+
+  const openLane = (key: string) => {
+    for (const l of lanes) {
+      const on = !!key && l.dataset.lane === key;
+      l.classList.toggle('open', on);
+      l.querySelector('[data-lane-toggle]')?.setAttribute('aria-expanded', String(on));
+    }
+    for (const c of new Set(lanes.map((l) => l.parentElement))) c?.classList.toggle('focus', !!key);
+    // A zoomed lane opens on its latest claims.
+    const view = lanes.find((l) => l.classList.contains('open'))?.querySelector<HTMLElement>('[data-lane-view]');
+    // After the height and width transitions have laid it out.
+    if (view) setTimeout(() => (view.scrollLeft = view.scrollWidth), 300);
+  };
+  const toggleLane = (l: HTMLElement) => {
+    const key = l.classList.contains('open') ? '' : l.dataset.lane!;
+    history.replaceState(null, '', key ? `#positions?lane=${encodeURIComponent(key)}` : '#positions');
+    openLane(key);
+  };
+  for (const l of lanes) {
+    l.querySelector('[data-lane-toggle]')?.addEventListener('click', () => toggleLane(l));
+    const track = l.querySelector<HTMLElement>('[data-lane-track]');
+    // Only the empty part of the track: a mark opens its claim instead.
+    track?.addEventListener('click', (e) => {
+      if (e.target === track) toggleLane(l);
+    });
+  }
 
   const mark = (item: string) => {
     for (const m of marks) {
@@ -50,7 +79,10 @@ export function initPositionMap(root: HTMLElement) {
     });
   dialog.addEventListener('close', () => {
     mark('');
-    if (location.hash.startsWith('#positions?item=')) history.replaceState(null, '', '#positions');
+    if (location.hash.startsWith('#positions?item=')) {
+      const lane = lanes.find((l) => l.classList.contains('open'))?.dataset.lane;
+      history.replaceState(null, '', lane ? `#positions?lane=${encodeURIComponent(lane)}` : '#positions');
+    }
     last?.focus();
   });
   // A click on the backdrop (the dialog element itself, outside its card) closes it.
@@ -63,7 +95,7 @@ export function initPositionMap(root: HTMLElement) {
     const [tab, query = ''] = raw.split('?');
     const q = new URLSearchParams(query);
     const lane = tab === 'positions' ? q.get('lane') ?? '' : '';
-    for (const l of lanes) l.classList.toggle('dim', !!lane && l.dataset.lane !== lane);
+    if (lane || tab !== 'positions' || !q.get('item')) openLane(lane);
     const item = tab === 'positions' ? q.get('item') ?? '' : details.has(tab) ? tab : '';
     if (item && open(item)) return;
     if (dialog.open) dialog.close();

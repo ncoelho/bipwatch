@@ -132,3 +132,14 @@ describe('consensus map', () => {
     expect(t.filter((x) => x === 'oppose')).toHaveLength(26);
   });
 });
+
+describe('trackRows', () => {
+  it('stacks close marks in new rows and reuses a row once it is clear', async () => {
+    const { trackRows } = await import('../src/lib/view.ts');
+    expect(trackRows([10, 11, 12, 20], 2.5, 5)).toEqual({ rows: [0, 1, 2, 0], used: 3 });
+  });
+  it('shares the row that frees up first past maxRows', async () => {
+    const { trackRows } = await import('../src/lib/view.ts');
+    expect(trackRows([10, 10.5, 11], 2.5, 2).rows).toEqual([0, 1, 0]);
+  });
+});

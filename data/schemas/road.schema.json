@@ -59,7 +59,8 @@
               "title": { "type": "string" },
               "text": { "type": "string" },
               "quote": { "type": "string" },
-              "source": { "$ref": "#/$defs/source" }
+              "source": { "$ref": "#/$defs/source" },
+              "measure": { "description": "Filled at build time from collected data, replacing state, text and source when the data exists. chain: the blocks of the current difficulty period checked against the BIP's rule (CHAIN_RULES in site/src/lib/consensus.ts).", "enum": ["chain"] }
             }
           }
         }
