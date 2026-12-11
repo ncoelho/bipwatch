@@ -45,17 +45,23 @@ export function prSummary(opts: {
   const tokensIn = runs.reduce((n, r) => n + r.inputTokens, 0);
   const tokensOut = runs.reduce((n, r) => n + r.outputTokens, 0);
   const proposal = claims.filter((c) => c.scope === 'proposal').length;
+  const evidence = claims.length > 0 && claims.every((c) => c.kind === 'evidence');
+  const finding = (f: string) => claims.filter((c) => c.tags?.includes(f)).length;
 
   const head = [
     `${claims.length} ${claims.length === 1 ? 'claim' : 'claims'} proposed by the \`${task.id}\` extractor (v${task.version}, \`model:${task.model}\`) from ${docs} newly archived ${docs === 1 ? 'document' : 'documents'}. **All have \`reviewed_by: null\`.** Merging adds them to the record as pending; edit or delete any file here first if it is wrong.`,
     '',
-    claims.every((c) => c.kind !== 'stance')
+    evidence
+      ? `Evidence from wallet and library issues: ${finding('demand')} demand, ${finding('friction')} friction, ${finding('confusion')} confusion. Check each issue shows people wanting or struggling with what the BIP offers, not work by its own implementers.`
+      : claims.every((c) => c.kind !== 'stance')
       ? `Open work: ${claims.filter((c) => c.status === 'open').length} open, ${claims.filter((c) => c.status === 'addressed').length} already addressed. Check each statement is a real, specific piece of work the quote supports.`
       : proposal
         ? `**${proposal} ${proposal === 1 ? 'is a position' : 'are positions'} on the proposal itself**: check ${proposal === 1 ? 'it' : 'those'} first; the BIP page shows them under "On the proposal".`
         : 'None is a position on the proposal itself: all are reviews of a change or an implementation.',
     '',
-    'Checked by code before writing: the quote matches the archived document; the subject is the document\'s author (mapped through `people.yaml`); the spec version is the one in force on that date.',
+    evidence
+      ? 'Checked by code before writing: the quote matches the archived issue; the subject is the product the issue was filed against, with its repository.'
+      : 'Checked by code before writing: the quote matches the archived document; the subject is the document\'s author (mapped through `people.yaml`); the spec version is the one in force on that date.',
     '',
     `| ${claims.every((c) => c.kind !== 'stance') ? 'Item' : 'Stance'} | Who | Statement and quote | Source | Claim file |`,
     '|---|---|---|---|---|',
@@ -86,7 +92,7 @@ export function prSummary(opts: {
     ? [
         '',
         `…and ${left.length} more not listed here (a PR description is limited in length)${
-          left.every((c) => c.kind !== 'stance')
+          left.every((c) => c.kind !== 'stance' && c.kind !== 'evidence')
             ? `: ${left.filter((c) => c.status === 'open').length} open, ${left.filter((c) => c.status === 'addressed').length} addressed`
             : ''
         }. They are in the changed files.`,

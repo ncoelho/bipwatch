@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import type { Claim } from '@bipwatch/data';
 import { MAX_BODY_CHARS, prSummary } from '../src/summary.ts';
 import { workTask } from '../src/tasks/work/index.ts';
 import { stanceTask } from '../src/tasks/stance/index.ts';
@@ -96,5 +97,23 @@ describe('prSummary', () => {
     // No github.com link to another repository's pull request.
     expect(out).not.toMatch(/\]\(https:\/\/github\.com\/bitcoin\//);
     expect(out).toContain('https://redirect.github.com/bitcoin/bips/pull/1405');
+  });
+});
+
+describe('prSummary for evidence claims', () => {
+  it('counts findings and describes the subject as the product, not an author', () => {
+    const c = {
+      id: 'evidence-electrum-12345678', bip: 352, kind: 'evidence', statement: 'An Electrum issue asks for silent payments.',
+      subject: { name: 'Electrum', type: 'wallet', url: 'https://github.com/spesmilo/electrum' },
+      source: { url: 'https://github.com/spesmilo/electrum/issues/8847', type: 'github', date: '2024-01-01', retrieved: '2026-12-11', quote: 'Implement BIP352 sending', verified: true },
+      provenance: { extracted_by: 'model:claude-opus-5-5', extracted: '2026-12-11', reviewed_by: null },
+      tags: ['wallet-issue', 'demand'],
+    } as Claim;
+    const s = prSummary({ claims: [c], runs: [{ bip: 352, runId: 1, docs: 30, inputTokens: 1, outputTokens: 1 }], task: { id: 'evidence', version: 1, model: 'm' } });
+    expect(s).toContain('1 demand, 0 friction, 0 confusion');
+    expect(s).toContain('the product the issue was filed against');
+    expect(s).not.toContain('Open work');
+    expect(s).toContain('| `evidence` · demand | Electrum |');
+    expect(s).toContain('https://redirect.github.com/spesmilo/electrum/issues/8847');
   });
 });
