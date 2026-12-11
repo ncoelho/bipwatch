@@ -18,7 +18,8 @@
     "reindex-mentions": "tsx --env-file-if-exists=../../.env.local --env-file-if-exists=../../.env src/reindex.ts",
     "chain": "tsx --env-file-if-exists=../../.env.local --env-file-if-exists=../../.env src/chain.ts",
     "site-exports": "tsx --env-file-if-exists=../../.env.local --env-file-if-exists=../../.env src/site-exports.ts",
-    "evidence-scan": "tsx --env-file-if-exists=../../.env.local --env-file-if-exists=../../.env src/evidence-scan.ts"
+    "evidence-scan": "tsx --env-file-if-exists=../../.env.local --env-file-if-exists=../../.env src/evidence-scan.ts",
+    "wallet-issue-scan": "tsx src/wallet-issue-scan.ts"
   },
   "dependencies": {
     "@bipwatch/data": "*",
