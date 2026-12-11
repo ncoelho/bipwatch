@@ -1,0 +1,25 @@
+id: stance-flashforest749-7a4dc9d4
+bip: 54
+kind: stance
+stance: concept-ack
+scope: implementation
+statement: flashforest749 argues that the no-activation part of the BIP 54
+  implementation (#35793) should not be abandoned. They cite the research,
+  review and acks it has already received.
+subject:
+  name: flashforest749
+  type: person
+applies_to_version: 1.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20261210050332.CC90756ABC3@mail.lnemail.net/
+  type: mailing-list
+  title: Joint statement on post-quantum signature prioritization
+  date: 2026-12-10
+  retrieved: 2026-12-11
+  quote: "I think that it would be a pity to waste all the effort and momentum
+    that went into the no-activation part of BIP54 #35793"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-11
+  reviewed_by: null
