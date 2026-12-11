@@ -16,6 +16,23 @@ const LATEST_DRAFTS = 6;
 /** How many recent merges and status changes the export keeps, whatever the week. */
 const LATEST_REPO = 12;
 const day = (d: Date | string) => new Date(d).toISOString().slice(0, 10);
+/** A spec file at the top of the repo: bip-0352.mediawiki, or a draft's bip-XXXX.md. */
+const SPEC_FILE = /^bip-([^/]+)\.(?:mediawiki|md)$/;
+
+/**
+ * Whether a pull request proposes a new BIP by its files: it adds a top-level
+ * spec file under a placeholder name (bip-XXXX.md) or under a number the repo
+ * has no spec for yet. Maintainers add the "New BIP" label by hand, often
+ * days later; this catches the pull request from the day it opens. Renaming
+ * an existing BIP's file (.mediawiki to .md) keeps its number, so it is not new.
+ */
+export function addsNewBip(files: string[], existing: Set<number>): boolean {
+  return (files ?? []).some((f) => {
+    const name = f.match(SPEC_FILE)?.[1];
+    if (!name) return false;
+    return /^\d+$/.test(name) ? !existing.has(Number(name)) : true;
+  });
+}
 
 export async function weekData(db: pg.Pool, bipsDir: string, to = new Date(), tracked: number[] = []): Promise<WeekData> {
   const start = new Date(to.getTime() - 7 * 86_400_000);
@@ -74,7 +91,14 @@ export async function weekData(db: pg.Pool, bipsDir: string, to = new Date(), tr
     .sort((x, y) => y.b.merged_at!.localeCompare(x.b.merged_at!))
     .slice(0, LATEST_REPO)
     .map(({ b }) => ({ number: b.number, title: b.title, url: b.url, date: day(b.merged_at!), labels: b.labels ?? [], bips: bipsOf(b) }));
-  const isNew = (b: { labels: string[] }) => (b.labels ?? []).includes('New BIP');
+  // Every BIP number with a spec file on master, for addsNewBip.
+  const existing = new Set(
+    (await git(bipsDir, 'ls-tree', '--name-only', 'origin/master'))
+      .split('\n')
+      .flatMap((f) => f.match(BIP_FILE)?.[1] ?? [])
+      .map(Number),
+  );
+  const isNew = (b: { labels: string[]; files: string[] }) => (b.labels ?? []).includes('New BIP') || addsNewBip(b.files, existing);
   const newPrs = prs.filter(({ b }) => isNew(b) && b.created_at >= since).map(({ b }) => b);
   const open = prs.filter(({ b }) => b.state === 'OPEN').map(({ b }) => b);
   const ages = open.map((b) => (to.getTime() - Date.parse(b.created_at)) / 86_400_000).sort((x, y) => x - y);
