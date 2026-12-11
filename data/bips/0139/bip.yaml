@@ -16,4 +16,15 @@ spec:
   revision: 100ba872c808946155b1eeb8c4568058f2eea0a7
   synced: 2026-12-07
 bipwatch:
-  tracked: false
+  tracked: true
+  category: in-development
+  # Adoption is wallets that can write and read the format.
+  adoption_measure: wallet-coverage
+  summary: >-
+    A common file format for a wallet's metadata: its accounts, descriptors,
+    signers, labels, transactions, coins and unsigned transactions (PSBTs), so
+    what one wallet app exports another can import. Fields beyond a few
+    required ones are optional and listed in a shared registry.
+  # Matched by the mention index; "BIP <n>" and spec links are found without them.
+  aliases:
+    - wallet metadata export

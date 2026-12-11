@@ -67,10 +67,18 @@ Chosen by the owner on 2026-11-13: three consensus proposals and three applicati
 | 460 | CISA for Taproot Key Path Spends in SegWit v2 | Consensus (soft fork) | Draft | tracked 2026-12-07 |
 | 141 | Segregated Witness (Consensus layer) | Consensus (soft fork) | Deployed | tracked 2026-12-07 |
 | 341 | Taproot: SegWit version 1 spending rules | Consensus (soft fork) | Deployed | tracked 2026-12-07 |
+| 139 | Wallet Metadata Export Format | Applications | Draft | tracked 2026-12-11 |
+| 138 | Compact Encryption Scheme for Non-seed Wallet Data | Applications | Draft | tracked 2026-12-11 |
+| 329 | Wallet Labels Export Format | Applications | Draft | tracked 2026-12-11 |
+| 392 | Silent Payment Output Script Descriptors | Applications | Draft | tracked 2026-12-11 |
+| 39 | Mnemonic code for generating deterministic keys | Applications | Deployed | tracked 2026-12-11 |
+| 32 | Hierarchical Deterministic Wallets | Applications | Deployed | tracked 2026-12-11 |
 
 Added by the owner on 2026-12-07, ranked by archive activity in the last 90 days and the last year (Deployed BIPs and numbers without a spec left out): 375 (BIP 352's PSBT companion), 361 (the migration that pairs with 360), 322 (Complete; adoption is the question), then 93, 458 and 460. Summaries come from each spec's abstract and, with the aliases, are pending owner review. Until the needs job has run, their pages say tracking has just started.
 
 Also added by the owner on 2026-12-07: 141 (SegWit) and 341 (Taproot), the two most recent soft forks, so the consensus page has finished activations to learn from: who spoke, which objections came up, and how activation was settled. Their aliases name the activation debates rather than the bare words "segwit" and "taproot", which appear in thousands of threads about other proposals (about 1,850 and 2,270 archive documents).
+
+Added by the owner on 2026-12-11, for user-facing wallet work, chosen from the untracked Applications BIPs with the most people posting in threads about them over the last 90 days: 139 (wallet metadata export), 138 (encrypted wallet backups) and 329 (labels export), which together cover moving a wallet between apps; 392 (silent payment descriptors, next to 352 and 375); and 39 (seed phrases) and 32 (HD wallets), the base every wallet builds on, which are discussed again around post-quantum migration. 39 and 32 are `standard-everywhere`, so they stay out of the proposals page's most active ranking, and they have no aliases: "mnemonic", "seed phrase" and "HD wallet" appear in hundreds of threads about other proposals. Summaries come from each spec's abstract and, with the aliases, are pending owner review.
 
 **One BIP per layer** (owner, 2026-11-13), because each layer will get its own page design: what a proposal needs, and what "adopted" means, differ by layer. Consensus (soft fork) has 54, 448 and 360; Applications has 352, 77 and 353 + 321; Peer Services has 324; API/RPC has 22. Consensus (hard fork) has no open BIPs, so none is tracked. The examples also cover the stages: Draft (448, 360, 77), Complete (54, 352, 353, 321) and Deployed (324, 22).
 

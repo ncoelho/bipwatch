@@ -14,4 +14,13 @@ spec:
   revision: c0644a054fd1568ecbfc9c2b656ad5200b16ff74
   synced: 2026-12-07
 bipwatch:
-  tracked: false
+  tracked: true
+  category: standard-everywhere
+  # Adoption is wallets that derive keys this way.
+  adoption_measure: wallet-coverage
+  summary: >-
+    Hierarchical deterministic (HD) wallets: a tree of keys derived from one
+    seed, so one backup covers every address, and branches can be shared to
+    let another system make receiving addresses without being able to spend.
+  # No aliases: "HD wallet" appears in hundreds of threads about other
+  # proposals; "BIP32" and spec links are found without them.

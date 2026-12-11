@@ -17,5 +17,16 @@ spec:
   revision: bba6223aa1575de3519275d13409a46eb6a2f1c6
   synced: 2026-11-14
 bipwatch:
-  tracked: false
+  tracked: true
   category: in-development
+  # Adoption is wallets that back up and restore silent payment wallets with sp() descriptors.
+  adoption_measure: wallet-coverage
+  summary: >-
+    Adds sp() descriptors for silent payments (BIP 352), so a silent payment
+    wallet can be described, backed up and restored with the same descriptor
+    tools wallets already use, and moved between wallet apps.
+  # Matched by the mention index; "BIP <n>" and spec links are found without them.
+  aliases:
+    - sp() descriptor
+    - silent payment descriptor
+    - silent payments descriptor

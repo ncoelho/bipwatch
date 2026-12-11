@@ -17,4 +17,14 @@ spec:
   revision: 0d1b892ddb21c22def4af4541bfed7a2a3480e4a
   synced: 2026-12-07
 bipwatch:
-  tracked: false
+  tracked: true
+  category: standard-everywhere
+  # Adoption is wallets that create and restore from mnemonic seed phrases.
+  adoption_measure: wallet-coverage
+  summary: >-
+    The seed phrase: a group of easy-to-remember words that encodes a
+    wallet's random seed, so it can be written on paper and used to restore
+    the wallet. Nearly every wallet uses it today, with BIP 32 deriving the
+    keys from the seed.
+  # No aliases: "mnemonic" and "seed phrase" appear in hundreds of threads
+  # about other proposals; "BIP39" and spec links are found without them.
