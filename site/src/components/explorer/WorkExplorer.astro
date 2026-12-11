@@ -93,7 +93,7 @@ const msgLink = (url: string) => url;
                 <span class="k">Based on</span>
                 {x.evidence.map((id, i) => {
                   const c = byId.get(id);
-                  // Stances live in Positions, work items here; anything else
+                  // Stances open in the Overview's positions map, work items here; anything else
                   // (implementations, problems, evidence) by its own anchor.
                   const tab = c?.kind === 'stance' ? 'positions' : c && ['task', 'open-question', 'objection'].includes(c.kind) ? 'needs' : '';
                   const href = tab ? `#${tab}?item=${encodeURIComponent(id)}` : `#${encodeURIComponent(id)}`;

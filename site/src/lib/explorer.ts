@@ -1,17 +1,16 @@
 /**
- * Filtering, selection and URL state for the "What it needs" and Positions
- * explorers (page templates spec). The pages are complete without it; this
+ * Filtering, selection and URL state for the "What it needs" explorer (page templates spec). The pages are complete without it; this
  * only hides what a filter excludes, shows the selected item in the side
  * panel, and mirrors the state in the hash so every view can be shared:
  *
  *   #needs?tier=important&dim=technical_maturity&area=design&piece=BIP%20375&kind=task&item=<id>&done=1
  *
  * tier is the priority group (lib/triage.ts); without it the list opens on the
- * first group that has items, and tier=all shows every group.
- *   #positions?item=<id>
+ * first group that has items, and tier=all shows every group. Positions
+ * are a map on the Overview (lib/position-modal.ts).
  *
  * A bare claim id (#task-…), as evidence links and old anchors use, selects
- * that claim in whichever explorer holds it. The frame's tab script picks the
+ * that claim if the explorer holds it. The frame's tab script picks the
  * tab from the same hash.
  */
 
@@ -224,50 +223,14 @@ function workExplorer(root: HTMLElement) {
   };
 }
 
-function positionsExplorer(root: HTMLElement) {
-  const rows = $$<HTMLElement>(root, '[data-row]');
-  const dots = $$<HTMLElement>(root, '.dot');
-  const panel = root.querySelector<HTMLElement>('[data-panel]')!;
-  let item = '';
-  const render = (scroll = false) => {
-    const sel = rows.find((r) => r.id === item) ?? rows[0];
-    for (const r of rows) r.classList.toggle('sel', r === sel);
-    for (const d of dots) {
-      const on = d.dataset.select === sel?.id;
-      d.classList.toggle('on', on);
-      d.setAttribute('aria-pressed', String(on));
-    }
-    showInPanel(panel, sel);
-    if (scroll && sel) sel.scrollIntoView({ block: 'nearest' });
-  };
-  for (const el of $$<HTMLElement>(root, '[data-select]')) {
-    el.addEventListener('click', () => {
-      item = el.dataset.select!;
-      writeHash('positions', { item });
-      render();
-    });
-  }
-  return {
-    has: (id: string) => rows.some((r) => r.id === id),
-    fromHash(tab: string, p: URLSearchParams) {
-      if (tab === 'positions') item = p.get('item') ?? '';
-      else if (rows.some((r) => r.id === tab)) item = tab;
-      render(!!item);
-    },
-  };
-}
-
 export function initExplorers() {
   const work = document.querySelector<HTMLElement>('[data-explorer="work"]');
-  const pos = document.querySelector<HTMLElement>('[data-explorer="positions"]');
-  if (!work && !pos) return;
+  if (!work) return;
   document.documentElement.classList.add('js-explore');
-  const w = work ? workExplorer(work) : null;
-  const p = pos ? positionsExplorer(pos) : null;
+  const w = workExplorer(work);
   const sync = () => {
     const { tab, params } = parseHash();
-    w?.fromHash(tab, params);
-    p?.fromHash(tab, params);
+    w.fromHash(tab, params);
   };
   window.addEventListener('hashchange', sync);
   sync();
