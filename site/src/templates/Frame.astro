@@ -1,11 +1,11 @@
 ---
 // The shared BIP frame (page templates spec): title block, lifecycle bar,
-// hero, then "BIP Details" with a fact rail and three tabs. Every BIP uses it;
+// hero, then "BIP Details" with a fact rail and its tabs. Every BIP uses it;
 // bipwatch.page adds layer modules (Applications, Consensus) in later PRs.
 //
 // Without JavaScript every panel renders, one after another, and the tab bar
 // is a row of in-page links. The script turns it into ARIA tabs: one panel at
-// a time, chosen by the URL hash (#overview, #needs, #positions, or the id of
+// a time, chosen by the URL hash (#overview, #case, #needs, #positions, or the id of
 // anything inside a panel), with arrow keys between tabs. The page opens on
 // the overview, and the fact rail shows only there.
 import { dataChecks, loadPrStates, loadSpecHistory, type BipBundle } from '@bipwatch/data';
@@ -42,19 +42,22 @@ const prs = loadPrStates();
 const checks = dataChecks(bundle, history, prs);
 const openWork = claims.filter((c) => WORK_KINDS.includes(c.kind) && c.status !== 'addressed').length;
 const stances = claims.filter((c) => c.kind === 'stance').length;
+// The case for the proposal: the problem, what backs it, what it costs.
+const sections = [
+  { id: 'problem', title: 'Why it exists', items: byKind(bundle, 'problem') },
+  { id: 'evidence', title: 'Evidence', items: byKind(bundle, 'evidence') },
+  { id: 'tradeoffs', title: 'Trade-offs', items: byKind(bundle, 'tradeoff') },
+].filter((s) => s.items.length);
+const evidence = byKind(bundle, 'evidence').length;
 const TABS = [
   { id: 'overview', label: 'Overview' },
+  { id: 'case', label: 'The case', count: evidence ? (evidence as number | string | undefined) : undefined },
   { id: 'needs', label: 'What it needs', count: tracked ? openWork : undefined, hot: true },
   { id: 'positions', label: 'Positions', count: stances as number | string | undefined },
   ...(isSoftFork(bundle) ? [{ id: 'consensus', label: 'Consensus', count: VERDICT[gatesOf(bundle).widgetState] as number | string | undefined, verdict: true, flag: 'consensus' }] : []),
 ];
-// Every BIP opens on the overview; #needs or #positions opens the others.
+// Every BIP opens on the overview; #case, #needs or #positions opens the others.
 const first = 'overview';
-const sections = [
-  { id: 'problem', title: 'Why it exists', items: byKind(bundle, 'problem') },
-  { id: 'tradeoffs', title: 'Trade-offs', items: byKind(bundle, 'tradeoff') },
-  { id: 'evidence', title: 'Evidence', items: byKind(bundle, 'evidence') },
-].filter((s) => s.items.length);
 ---
 <article class="shell">
   <header class="title">
@@ -101,14 +104,19 @@ const sections = [
         {page !== 'applications' && <Implementations bundle={bundle} />}
         {page === 'applications' && <CoreTrack bundle={bundle} prs={prs} />}
         <Discussed bundle={bundle} />
-        {sections.map((s) => (
+      </section>
+      <section id="case" role="tabpanel" aria-labelledby="tab-case" class="tabpanel">
+        <h2 class="nojs">The case</h2>
+        {sections.length ? sections.map((s) => (
           <section class="panel" id={s.id} aria-labelledby={`h-${s.id}`}>
             <h2 id={`h-${s.id}`}>{s.title}</h2>
             <ul class="claims">
               {s.items.map((c) => <li id={c.id}><p>{c.statement}</p><Source claim={c} /></li>)}
             </ul>
           </section>
-        ))}
+        )) : (
+          <p class="empty">Nothing recorded yet about the problem this proposal solves, the evidence for it, or its trade-offs.</p>
+        )}
       </section>
       <section id="needs" role="tabpanel" aria-labelledby="tab-needs" class="tabpanel">
         {!tracked && <h2 class="nojs">What it needs</h2>}
