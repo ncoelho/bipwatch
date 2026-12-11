@@ -20,4 +20,16 @@ spec:
   revision: 346008db8943cb90c1e091eaac8277066d4dbee7
   synced: 2026-12-07
 bipwatch:
-  tracked: false
+  tracked: true
+  category: in-development
+  # Adoption is wallets that write and restore encrypted backups in this scheme.
+  adoption_measure: wallet-coverage
+  summary: >-
+    A compact way to encrypt a wallet's descriptors, wallet policies and other
+    non-secret metadata, so backups can sit on untrusted media or a cloud
+    service without revealing addresses, script structure or how many
+    cosigners there are. Anyone holding one of the wallet's keys can decrypt
+    it without an extra password.
+  # Matched by the mention index; "BIP <n>" and spec links are found without them.
+  aliases:
+    - encrypted descriptor

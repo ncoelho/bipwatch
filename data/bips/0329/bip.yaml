@@ -14,4 +14,16 @@ spec:
   revision: 5253e9a294cd46bd94b505ec544992dacc0f2b98
   synced: 2026-12-07
 bipwatch:
-  tracked: false
+  tracked: true
+  category: in-development
+  # Adoption is wallets that import and export labels in this format.
+  adoption_measure: wallet-coverage
+  summary: >-
+    A standard file format for the labels a user attaches in their wallet
+    (to transactions, addresses, inputs, outputs and keys) and for coins
+    they have frozen, so switching wallet apps does not lose them. Labels
+    matter for privacy: they show where coins came from when choosing what
+    to spend.
+  # Matched by the mention index; "BIP <n>" and spec links are found without them.
+  aliases:
+    - labels export
