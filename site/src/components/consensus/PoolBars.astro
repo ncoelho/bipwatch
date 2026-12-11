@@ -7,11 +7,14 @@ interface Props { pools: PoolTally[]; names: Record<string, string>; rule: boole
 const { pools, names, rule } = Astro.props;
 const plural = (n: number) => `${n} ${n === 1 ? 'block' : 'blocks'}`;
 const tip = (p: PoolTally) => `${names[p.id] ?? p.id} · ${plural(p.blocks)}${rule && p.failing > 0 ? ` · ${p.failing} would fail` : ''}`;
-const last = pools.length - 1;
+// A pool whose segment starts past the middle of the bar opens its label to
+// the left, so the label stays inside the page.
+const total = Math.max(1, pools.reduce((n, p) => n + p.blocks, 0));
+const starts = pools.map((_, i) => pools.slice(0, i).reduce((n, p) => n + p.blocks, 0) / total);
 ---
 <ul class="bar" aria-label="Blocks this period by pool">
   {pools.map((p, i) => (
-    <li style={`flex:${p.blocks} 1 0`} class:list={{ edge: i > last / 2 }} data-tip={tip(p)}>
+    <li style={`flex:${p.blocks} 1 0`} class:list={{ edge: starts[i] > 0.5 }} data-tip={tip(p)}>
       <button type="button" class="pool" aria-label={tip(p)}>
         {rule ? (
           <>
@@ -37,7 +40,8 @@ const last = pools.length - 1;
   .grey { background: #3A3A42; }
   .pool:hover, .pool:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--fg); }
   /* The pool's name and blocks, on hover, focus or tap. */
-  li::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 8px); left: 0; white-space: nowrap; background: #000; color: var(--fg); border: 1px solid var(--line-strong); border-radius: 8px; padding: 5px 9px; font-size: 12px; pointer-events: none; opacity: 0; transition: opacity 120ms ease; z-index: 2; }
+  /* Not rendered until shown: a hidden label would still widen the page. */
+  li::after { content: attr(data-tip); display: none; position: absolute; bottom: calc(100% + 8px); left: 0; white-space: nowrap; background: #000; color: var(--fg); border: 1px solid var(--line-strong); border-radius: 8px; padding: 5px 9px; font-size: 12px; pointer-events: none; z-index: 2; }
   .edge::after { left: auto; right: 0; }
-  li:hover::after, li:focus-within::after { opacity: 1; }
+  li:hover::after, li:focus-within::after { display: block; }
 </style>

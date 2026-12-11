@@ -121,3 +121,4 @@ readiness:
       title: Share of recent blocks that already comply
       text: Can be checked in code from every block's coinbase, per pool. Needs the chain series.
       source: { label: Not collected yet }
+      measure: chain
