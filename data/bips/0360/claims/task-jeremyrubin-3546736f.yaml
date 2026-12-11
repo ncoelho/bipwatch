@@ -1,7 +1,7 @@
 id: task-jeremyrubin-3546736f
 bip: 360
 kind: task
-status: open
+status: addressed
 area: writing
 statement: Correct the witness-size comparison so it no longer claims every P2MR
   spend is larger than a P2TR key-path spend, since short P2MR leaves can be
@@ -19,6 +19,12 @@ source:
   quote: "Correct witness-size comparisons: short P2MR leaves can be smaller than
     P2TR key-path spends"
   verified: true
+resolution:
+  url: https://github.com/bitcoin/bips/blob/59520473c15be207f36155a0c83f0351de260436/bip-0360.mediawiki
+  quote: It may be smaller or larger than a P2TR key path witness, depending on
+    the leaf script and its required arguments.
+  found_by: model:claude-opus-5-5
+  found: 2026-12-11
 provenance:
   extracted_by: model:claude-opus-5-5
   extracted: 2026-12-05
