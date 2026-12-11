@@ -1,0 +1,28 @@
+id: evidence-tactical-advantage-trading-walle-6bec4561
+bip: 321
+kind: evidence
+statement: A user of the Tactical Advantage Trading wallet asks to be able to
+  pay on-chain instead of over Lightning when scanning a combined bitcoin URI
+  that includes a Lightning invoice fallback, because the payment button is
+  otherwise greyed out.
+subject:
+  name: Tactical Advantage Trading wallet
+  type: wallet
+  url: https://github.com/Tactical-Advantage-Trading/wallet
+source:
+  url: https://github.com/Tactical-Advantage-Trading/wallet/issues/150
+  type: github
+  title: "[Feature request] Allow user to choose on-chain payment on BIP21
+    fallback (including Bolt11 invoice) payment URLs"
+  date: 2022-05-22
+  retrieved: 2026-12-11
+  quote: As a user I would like to choose between on-chain or lightning payment
+    when presented with a combined QR code.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-11
+  reviewed_by: null
+tags:
+  - wallet-issue
+  - demand

@@ -1,0 +1,25 @@
+id: evidence-bitbanana-4c67c6b5
+bip: 353
+kind: evidence
+statement: A BitBanana user trying to pay a self-hosted BIP 353 address on a
+  custom domain gets a resolution error, even though other resolvers handle the
+  address and the demo address works.
+subject:
+  name: BitBanana
+  type: wallet
+  url: https://github.com/michaelWuensch/BitBanana
+source:
+  url: https://github.com/michaelWuensch/BitBanana/issues/154
+  type: github
+  title: BIP353 DNS payment address fails to resolve while reference address works
+  date: 2025-11-27
+  retrieved: 2026-12-11
+  quote: BIP353 DNS payment address fails to resolve while reference address works
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-11
+  reviewed_by: null
+tags:
+  - wallet-issue
+  - friction

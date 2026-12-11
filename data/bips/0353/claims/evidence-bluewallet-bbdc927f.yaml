@@ -1,0 +1,26 @@
+id: evidence-bluewallet-bbdc927f
+bip: 353
+kind: evidence
+statement: A BlueWallet issue asks for the send flow to accept BIP-353 payment
+  names and resolve them to Silent Payment addresses, so users need not copy
+  long addresses.
+subject:
+  name: BlueWallet
+  type: wallet
+  url: https://github.com/BlueWallet/BlueWallet
+source:
+  url: https://github.com/BlueWallet/BlueWallet/issues/8975
+  type: github
+  title: Support BIP-353 payment names for Silent Payments
+  date: 2026-10-01
+  retrieved: 2026-12-11
+  quote: Could the send flow also accept BIP-353 payment names, such as
+    `user@example.com`, and resolve their Silent Payment instruction?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-11
+  reviewed_by: null
+tags:
+  - wallet-issue
+  - demand

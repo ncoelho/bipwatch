@@ -1,0 +1,25 @@
+id: evidence-sparrow-9cac9134
+bip: 322
+kind: evidence
+statement: A Sparrow issue asks for BIP322 message signing so users can sign
+  messages proving control of multisig (P2WSH) addresses, which the current
+  sign/verify feature does not support.
+subject:
+  name: Sparrow
+  type: wallet
+  url: https://github.com/sparrowwallet/sparrow
+source:
+  url: https://github.com/sparrowwallet/sparrow/issues/1715
+  type: github
+  title: "Feature Request: BIP322 message signing for multisig addresses"
+  date: 2025-05-11
+  retrieved: 2026-12-11
+  quote: "Feature Request: BIP322 message signing for multisig addresses"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-11
+  reviewed_by: null
+tags:
+  - wallet-issue
+  - demand

@@ -1,0 +1,24 @@
+id: evidence-fedimint-3adb83b2
+bip: 353
+kind: evidence
+statement: A Fedimint issue proposes adding BIP 353 support, noting that it can
+  be done without first supporting BOLT12.
+subject:
+  name: Fedimint
+  type: service
+  url: https://github.com/fedimint/fedimint
+source:
+  url: https://github.com/fedimint/fedimint/issues/7274
+  type: github
+  title: BIP353 support
+  date: 2025-04-20
+  retrieved: 2026-12-11
+  quote: Turns out we don't need to support BOLT12 to already support BIP353.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-11
+  reviewed_by: null
+tags:
+  - wallet-issue
+  - demand

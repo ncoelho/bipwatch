@@ -1,0 +1,24 @@
+id: evidence-lnbits-324d8332
+bip: 353
+kind: evidence
+statement: An LNbits issue asks for support for sending payments to BIP-353 DNS
+  payment instructions.
+subject:
+  name: LNbits
+  type: service
+  url: https://github.com/lnbits/lnbits
+source:
+  url: https://github.com/lnbits/lnbits/issues/2582
+  type: github
+  title: Support sending to BIP-353 (DNS Payment Instructions)
+  date: 2024-07-12
+  retrieved: 2026-12-11
+  quote: Support sending to BIP-353 (DNS Payment Instructions)
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-11
+  reviewed_by: null
+tags:
+  - wallet-issue
+  - demand

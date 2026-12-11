@@ -1,0 +1,27 @@
+id: evidence-keys-7933ca0c
+bip: 322
+kind: evidence
+statement: An issue in the keys project asks for verifying BIP322 signatures,
+  because SegWit and Taproot wallets produce them and puzzle participants use
+  them to prove they hold an address.
+subject:
+  name: keys
+  type: library
+  url: https://github.com/agntn/keys
+source:
+  url: https://github.com/agntn/keys/issues/198
+  type: github
+  title: Verify BIP322 signatures
+  date: 2026-10-01
+  retrieved: 2026-12-11
+  quote: BIP322 signatures, which SegWit and Taproot wallets (Sparrow, newer
+    Electrum and others) produce for addresses that the old format can't handle,
+    can't be verified.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-11
+  reviewed_by: null
+tags:
+  - wallet-issue
+  - demand

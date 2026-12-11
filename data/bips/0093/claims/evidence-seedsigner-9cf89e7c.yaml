@@ -1,0 +1,24 @@
+id: evidence-seedsigner-9cf89e7c
+bip: 93
+kind: evidence
+statement: A SeedSigner issue asks for support for codex32 seeds that can be
+  split with Shamir Secret Sharing.
+subject:
+  name: SeedSigner
+  type: hardware-wallet
+  url: https://github.com/SeedSigner/seedsigner
+source:
+  url: https://github.com/SeedSigner/seedsigner/issues/689
+  type: github
+  title: Add Codex32 Support (Please)
+  date: 2025-03-06
+  retrieved: 2026-12-11
+  quote: Add Codex32 Support (Please)
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-11
+  reviewed_by: null
+tags:
+  - wallet-issue
+  - demand

@@ -1,0 +1,25 @@
+id: evidence-bolt12tips-aadc994b
+bip: 353
+kind: evidence
+statement: A bolt12tips issue relays a user's request to support and display a
+  BIP 353 human-readable bitcoin address on screen while streaming.
+subject:
+  name: bolt12tips
+  type: service
+  url: https://github.com/bolt12tips/bolt12tips
+source:
+  url: https://github.com/bolt12tips/bolt12tips/issues/3
+  type: github
+  title: Display BIP353 bitcoin addresses
+  date: 2025-01-31
+  retrieved: 2026-12-11
+  quote: can it be updated to support a BIP353 bitcoin address and display that on
+    screen while streaming too
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-11
+  reviewed_by: null
+tags:
+  - wallet-issue
+  - demand
