@@ -1,0 +1,27 @@
+id: objection-josuetrindade-f46b7a59
+bip: 375
+kind: objection
+status: open
+area: engineering
+statement: Fix validate_output_scripts in the BIP 375 reference validator so it
+  skips (while still advancing k) outputs without PSBT_OUT_SCRIPT, instead of
+  summing partial per-input ECDH shares and wrongly rejecting valid in-progress
+  PSBTs whose partial key sum is the point at infinity.
+subject:
+  name: josuetrindade
+  type: person
+applies_to_version: 0.1.4
+source:
+  url: https://github.com/bitcoin/bips/pull/2389#issuecomment-7595384061
+  type: github
+  title: "BIP-375: allow SIGHASH_DEFAULT, harden validator, regenerate vectors"
+  date: 2026-12-10
+  retrieved: 2026-12-11
+  quote: it calls `collect_input_ecdh_and_pubkey` and
+    `compute_silent_payment_output_script` even when `PSBT_OUT_SCRIPT` is not
+    set on the output.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-11
+  reviewed_by: null
