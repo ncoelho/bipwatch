@@ -1,0 +1,25 @@
+id: evidence-blockstream-green-c8931698
+bip: 321
+kind: evidence
+statement: A Blockstream Green Android user reports that opening a bitcoin
+  payment URI link launches the app and asks for the PIN but then does not
+  process the payment request.
+subject:
+  name: Blockstream Green
+  type: wallet
+  url: https://github.com/Blockstream/green_android
+source:
+  url: https://github.com/Blockstream/green_android/issues/94
+  type: github
+  title: BIP21 URI links not working.
+  date: 2020-07-02
+  retrieved: 2026-12-11
+  quote: BIP21 URI links not working.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-11
+  reviewed_by: null
+tags:
+  - wallet-issue
+  - friction

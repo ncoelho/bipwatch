@@ -1,0 +1,25 @@
+id: evidence-blockstream-jade-014e64d3
+bip: 93
+kind: evidence
+statement: A Blockstream Jade issue from a team planning a manual-entropy seed
+  product asks whether Jade will support codex32 seeds, citing its small
+  alphabet as a better fit than BIP39.
+subject:
+  name: Blockstream Jade
+  type: hardware-wallet
+  url: https://github.com/Blockstream/Jade
+source:
+  url: https://github.com/Blockstream/Jade/issues/129
+  type: github
+  title: Wen codex32?
+  date: 2024-04-04
+  retrieved: 2026-12-11
+  quote: So, as the issue title asks, is codex32 planned for Jade?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-11
+  reviewed_by: null
+tags:
+  - wallet-issue
+  - demand

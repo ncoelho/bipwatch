@@ -1,0 +1,25 @@
+id: evidence-alby-42c17f32
+bip: 321
+kind: evidence
+statement: "An Alby browser extension issue asks for bitcoin: payment URIs, both
+  in the QR codes it shows and in the links it recognises on web pages, in place
+  of lightning: only."
+subject:
+  name: Alby
+  type: wallet
+  url: https://github.com/getAlby/lightning-browser-extension
+source:
+  url: https://github.com/getAlby/lightning-browser-extension/issues/2728
+  type: github
+  title: "[Feature] Implement BIP21"
+  date: 2023-09-06
+  retrieved: 2026-12-11
+  quote: Prefix QR codes with `bitcoin:` instead of `lightning:`
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-11
+  reviewed_by: null
+tags:
+  - wallet-issue
+  - demand

@@ -1,0 +1,25 @@
+id: evidence-silent-payments-faucet-907658d2
+bip: 353
+kind: evidence
+statement: An issue on the Silent Payments Faucet asks to let users paste a BIP
+  353 address instead of a silent payment code when sending.
+subject:
+  name: Silent Payments Faucet
+  type: service
+  url: https://github.com/silent-payments/sp-faucet
+source:
+  url: https://github.com/silent-payments/sp-faucet/issues/3
+  type: github
+  title: Allow sending to bip353 addresses
+  date: 2026-02-18
+  retrieved: 2026-12-11
+  quote: Allow a user to paste a bip353 address into the address field, rather
+    than the silent payment code.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-11
+  reviewed_by: null
+tags:
+  - wallet-issue
+  - demand

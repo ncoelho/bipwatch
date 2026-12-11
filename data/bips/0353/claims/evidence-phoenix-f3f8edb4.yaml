@@ -1,0 +1,26 @@
+id: evidence-phoenix-f3f8edb4
+bip: 353
+kind: evidence
+statement: A Phoenix user asks for an option to show their own self-hosted BIP
+  353 address on their own domain instead of the auto-generated phoenixwallet.me
+  address.
+subject:
+  name: Phoenix
+  type: wallet
+  url: https://github.com/ACINQ/phoenix
+source:
+  url: https://github.com/ACINQ/phoenix/issues/597
+  type: github
+  title: add option to override phoenixwallet.me bip353 address
+  date: 2024-07-22
+  retrieved: 2026-12-11
+  quote: I'm hoping that we can add an option to override the @phoenixwallet.me
+    address if we have our our domain that we added a valid DNS entry for.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-11
+  reviewed_by: null
+tags:
+  - wallet-issue
+  - demand

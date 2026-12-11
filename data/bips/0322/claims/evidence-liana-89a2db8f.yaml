@@ -1,0 +1,27 @@
+id: evidence-liana-89a2db8f
+bip: 322
+kind: evidence
+statement: A Liana issue reports that the wallet cannot sign messages, because
+  the legacy format only covers P2PKH and Liana's addresses are P2WSH or P2TR
+  scripts, and asks for BIP322 signing, verification and proof of funds.
+subject:
+  name: Liana
+  type: wallet
+  url: https://github.com/wizardsardine/liana
+source:
+  url: https://github.com/wizardsardine/liana/issues/2205
+  type: github
+  title: "Feature request: BIP322 generic message signing (and proof of funds)"
+  date: 2026-07-17
+  retrieved: 2026-12-11
+  quote: The old signmessage format only handles P2PKH addresses, and every Liana
+    address is a P2WSH or P2TR miniscript script, so there's simply no path to
+    proving you control one of your addresses or coins to someone else.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-11
+  reviewed_by: null
+tags:
+  - wallet-issue
+  - friction

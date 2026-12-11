@@ -1,0 +1,27 @@
+id: evidence-sparrow-b33d62b5
+bip: 353
+kind: evidence
+statement: "A Sparrow user reports that paying a BIP 353 human-readable name
+  fails, both from a bitcoin: link on a web page and when the name's DNS record
+  resolves to a silent payment address."
+subject:
+  name: Sparrow
+  type: wallet
+  url: https://github.com/sparrowwallet/sparrow
+source:
+  url: https://github.com/sparrowwallet/sparrow/issues/2095
+  type: github
+  title: Sparrow won't accept silent payment address from website link or BIP353
+    email address
+  date: 2026-10-22
+  retrieved: 2026-12-11
+  quote: Sparrow won't accept silent payment address from website link or BIP353
+    email address
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-11
+  reviewed_by: null
+tags:
+  - wallet-issue
+  - friction

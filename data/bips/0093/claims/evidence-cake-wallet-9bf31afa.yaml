@@ -1,0 +1,24 @@
+id: evidence-cake-wallet-9bf31afa
+bip: 93
+kind: evidence
+statement: A Cake Wallet issue asks for support for importing codex32 (BIP93)
+  seed shares to enable hand-verifiable, long-term secret-shared backups.
+subject:
+  name: Cake Wallet
+  type: wallet
+  url: https://github.com/cake-tech/cake_wallet
+source:
+  url: https://github.com/cake-tech/cake_wallet/issues/2658
+  type: github
+  title: "[BTC] Feature request: Support BIP93 (codex32)"
+  date: 2025-11-18
+  retrieved: 2026-12-11
+  quote: "[BTC] Feature request: Support BIP93 (codex32)"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-11
+  reviewed_by: null
+tags:
+  - wallet-issue
+  - demand

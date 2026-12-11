@@ -1,0 +1,25 @@
+id: evidence-specter-desktop-59d33d05
+bip: 321
+kind: evidence
+statement: "A Specter Desktop issue asks for clicking a bitcoin: payment link in
+  a browser to open Specter with a prefilled transaction."
+subject:
+  name: Specter Desktop
+  type: wallet
+  url: https://github.com/cryptoadvance/specter-desktop
+source:
+  url: https://github.com/cryptoadvance/specter-desktop/issues/1105
+  type: github
+  title: Handle 'bitcoin:<address>' links (BIP21)
+  date: 2021-04-09
+  retrieved: 2026-12-11
+  quote: It would be neat that, when clicking (in a browser) on a BIP21 link,
+    Specter would pop up with a prefilled transaction.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-11
+  reviewed_by: null
+tags:
+  - wallet-issue
+  - demand

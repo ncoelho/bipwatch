@@ -1,0 +1,30 @@
+id: evidence-bip21-rust-crate-a6d0a5e6
+bip: 321
+kind: evidence
+statement: An issue on the Rust bip21 crate reports that payment URIs now carry
+  many extra parameters that the BIP 21 spec does not define, such as Lightning,
+  Payjoin and Silent Payments, which makes decoders hard to support and
+  maintain.
+subject:
+  name: bip21 (Rust crate)
+  type: library
+  url: https://github.com/Kixunil/bip21
+source:
+  url: https://github.com/Kixunil/bip21/issues/22
+  type: github
+  title: How can a BIP21 implementation support composable `Extras` params defined
+    in multiple places?
+  date: 2024-05-19
+  retrieved: 2026-12-11
+  quote: Modern use of bip21 depends on an unbounded and undefined list of
+    additional parameters beyond those defined by the bip21 spec and implemented
+    in this crate. Supporting and maintaining them all is an increasingly
+    difficult task.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-11
+  reviewed_by: null
+tags:
+  - wallet-issue
+  - friction
