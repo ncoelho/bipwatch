@@ -1,0 +1,26 @@
+id: objection-specter1-ab1f7c92
+bip: 360
+kind: objection
+status: open
+area: design
+part_of: ec disabling tripwire
+statement: Establish an explicit expectation, such as a tripwire, that ECC
+  leaves in P2MR outputs will be disabled once an ECC break is proven, so
+  wallets include a post-quantum (SHRINCS) leaf in every tree.
+subject:
+  name: Specter1
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/56
+  type: forum
+  title: The need for an expectation of ECC disabling in new output types
+  date: 2026-12-10
+  retrieved: 2026-12-11
+  quote: if ECC leaves are expected to be cut, no serious wallet will skip it.
+    Without that expectation, many wallets won't bother
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-11
+  reviewed_by: null
