@@ -1,0 +1,25 @@
+id: open-question-zmnscpxj-51964bc1
+bip: 360
+kind: open-question
+status: open
+area: design
+part_of: pq signature bip
+statement: Decide whether to add a tripwire mechanism for disabling SHRINCS if
+  it is broken, analogous to the proposed ECC tripwire.
+subject:
+  name: ZmnSCPxj
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/167
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-10
+  retrieved: 2026-12-11
+  quote: we should expect the *specific* cryptosystem SHRINCS to eventually be
+    broken, and thus, we should consider also a tripwire for SHRINCS.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-11
+  reviewed_by: null

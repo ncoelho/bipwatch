@@ -1,0 +1,26 @@
+id: objection-vnprc-02dbae20
+bip: 360
+kind: objection
+status: open
+area: design
+part_of: pq signature bip
+statement: Decide whether to allow a secp256k1-only OP_CHECKSIG leaf alongside a
+  SHRINCS leaf, so everyday spends stay cheap without requiring P-521 hybrid
+  signatures.
+subject:
+  name: vnprc
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/183
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-10
+  retrieved: 2026-12-11
+  quote: Users who want to keep secp256k1 must also pay for P-521 signatures.
+    Users who want cheap everyday spends have no option at all.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-11
+  reviewed_by: null

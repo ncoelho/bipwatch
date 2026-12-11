@@ -1,0 +1,26 @@
+id: task-zmnscpxj-3f88cb1b
+bip: 360
+kind: task
+status: open
+area: design
+part_of: pq signature bip
+statement: Support P2MR leaf combinations that do not depend on SHRINCS, such as
+  lattice+ECC and SHRINCS+lattice, so that a SHRINCS break does not leave users
+  without a fallback.
+subject:
+  name: ZmnSCPxj
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/167
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-10
+  retrieved: 2026-12-11
+  quote: We should allow for further leaves that ***do not include SHRINCS***.  We
+    thus need lattice+ECC support as well as SHRINCS+lattice support.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-11
+  reviewed_by: null

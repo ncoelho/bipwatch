@@ -1,0 +1,25 @@
+id: open-question-fjahr-51189d73
+bip: 360
+kind: open-question
+status: open
+area: design
+part_of: pq signature bip
+statement: Decide whether to allow only one mandatory hybrid PQC leaf variant
+  (SHRINCS + secp521r1 + secp256k1) instead of several leaf variants.
+subject:
+  name: fjahr
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/144
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-10
+  retrieved: 2026-12-11
+  quote: If we think hybrid gives more security, we should enforce its usage, and
+    having just one canonical variant also simplifies implementation.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-11
+  reviewed_by: null
