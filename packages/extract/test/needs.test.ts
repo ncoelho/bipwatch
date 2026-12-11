@@ -68,3 +68,33 @@ describe('needs', () => {
     expect(a.dimensions.coordination.evidence).toEqual(['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']);
   });
 });
+
+describe('needs digest: the case', () => {
+  const spec = claim('problem-p', { kind: 'problem', statement: 'Senders must interact.', source: { url: 'https://x.test/spec', type: 'spec', retrieved: '2026-11-05', quote: 'q' } });
+  const issue = (id: string, name: string, finding: string) =>
+    claim(id, {
+      kind: 'evidence',
+      statement: `A ${name} issue asks for it.`,
+      subject: { name, type: 'wallet' },
+      source: { url: `https://github.com/x/${id}/issues/1`, type: 'github', retrieved: '2026-12-11', quote: 'q' },
+      tags: ['wallet-issue', finding],
+    });
+  const b: BipBundle = { ...bundle, claims: [spec, issue('evidence-a', 'Electrum', 'demand'), issue('evidence-b', 'Electrum', 'friction'), issue('evidence-c', 'Sparrow', 'demand')] };
+
+  it('marks the spec case apart from outside evidence and names the product and finding', () => {
+    const d = needsDigest(b);
+    expect(d).toContain('[problem-p] problem [spec]: Senders must interact.');
+    expect(d).toContain('[evidence-a] evidence [outside] (wallet issue · demand · Electrum, wallet): A Electrum issue asks for it.');
+  });
+
+  it('sums wallet-issue evidence by product', () => {
+    expect(needsDigest(b)).toContain('Wallet and library issues: 3 from 2 products (2 demand, 1 friction, 0 confusion).');
+    expect(needsDigest(bundle)).not.toContain('Wallet and library issues');
+  });
+
+  it('tells the model what outside evidence counts per layer', () => {
+    expect(NEEDS_SYSTEM).toContain('lines marked [spec] are the proposal\'s own case');
+    expect(NEEDS_SYSTEM).toContain('how many independent products ask matters more');
+    expect(NEEDS_SYSTEM).toContain('demonstrations, benchmarks and chain data');
+  });
+});
