@@ -1,0 +1,15 @@
+---
+// Key to the stance colours (styles/global.css), listing only the stances
+// that appear.
+import type { Claim } from '@bipwatch/data';
+import { STANCE_LABEL, STANCE_ORDER, stanceClass } from '../lib/view.ts';
+
+interface Props { claims: Claim[]; }
+const present = new Set(Astro.props.claims.map((c) => c.stance));
+const shown = STANCE_ORDER.filter((s) => present.has(s));
+---
+{shown.length > 0 && (
+  <ul class="stance-legend" aria-label="Colour key">
+    {shown.map((s) => <li><span class:list={['sc-swatch', stanceClass(s)]}></span>{STANCE_LABEL[s]}</li>)}
+  </ul>
+)}

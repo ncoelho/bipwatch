@@ -87,6 +87,11 @@ export const STANCE_LABEL: Record<NonNullable<Claim['stance']>, string> = {
   'needs-research': 'Needs research',
 };
 
+/** Stances from support to objection, for legends. */
+export const STANCE_ORDER = ['concept-ack', 'approach-ack', 'ack', 'conditional', 'needs-research', 'nack'] as const;
+/** The global class that colours a stance (styles/global.css). */
+export const stanceClass = (s: Claim['stance']) => (s ? `sc-${s}` : '');
+
 const minor = (v: string) => v.split('.').slice(0, 2).map(Number);
 
 /**
@@ -225,9 +230,6 @@ export const LANES = [
   { scope: 'change', label: 'On changes to the text' },
   { scope: 'implementation', label: 'On implementations' },
 ] as const;
-
-/** Objections and conditions are drawn as rings, everything else filled. */
-export const isRing = (c: Claim) => c.stance === 'nack' || c.stance === 'conditional';
 
 /** Position of an ISO date on [from, to], as a percentage. */
 export function datePct(date: string | undefined, from: number, to: number): number {
