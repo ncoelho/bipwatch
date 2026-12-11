@@ -1,0 +1,27 @@
+id: stance-shinobi-b8615eb7
+bip: 360
+kind: stance
+stance: approach-ack
+scope: proposal
+statement: Shinobi supports P2MR's design of allowing secp256k1 spending paths
+  alongside a post-quantum (SHRINCS) spending path. He argues that the cost of
+  breaking a key will change over time, and this optionality gives protection
+  that existing output types cannot provide.
+subject:
+  name: shinobi
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/18
+  type: forum
+  title: The need for an expectation of ECC disabling in new output types
+  date: 2026-12-10
+  retrieved: 2026-12-11
+  quote: Having the optionality to use secp256k1 but still retain a SHRINCS
+    spending path is a way to have protection in such a dynamic environment that
+    is fundamentally not possible with pre-existing output types.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-11
+  reviewed_by: null
