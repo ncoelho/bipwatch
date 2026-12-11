@@ -1,15 +1,17 @@
 ---
 // Positions on the Overview (page templates spec): one lane per scope (the
 // proposal, changes to the text, implementations), one circle per statement
-// placed by date and coloured by stance, with a key. Tapping a circle opens
-// the statement in a modal (lib/position-modal.ts); there is no list. No
-// tallies or percentages. Without JavaScript the statements show in a
+// placed by date and coloured by stance, with a key. The chart is LaneMap,
+// the same as BIP 54's: tap a circle for the statement in a modal
+// (lib/position-modal.ts), a lane to open it; there is no list. No tallies
+// or percentages. Without JavaScript the statements show in a
 // disclosure under the map.
 import type { BipBundle } from '@bipwatch/data';
 import PositionDialog from './PositionDialog.astro';
+import LaneMap from './LaneMap.astro';
 import StanceLegend from '../StanceLegend.astro';
 import {
-  LANES, SOURCE_LABEL, STANCE_LABEL, datePct, isPending, isStale, stanceClass, versionLabel,
+  LANES, SOURCE_LABEL, STANCE_LABEL, isPending, isStale, stanceClass, versionLabel,
 } from '../../lib/view.ts';
 
 interface Props { bundle: BipBundle; }
@@ -22,9 +24,15 @@ const people = new Set(stances.map((c) => c.subject?.name)).size;
 const dates = stances.map((c) => c.source.date).filter((d): d is string => !!d).sort();
 const from = Date.parse(`${dates[0] ?? '2020-01-01'}T00:00:00Z`) - 15 * 86_400_000;
 const to = Date.now();
-const years: number[] = [];
-for (let y = new Date(from).getUTCFullYear() + 1; y <= new Date(to).getUTCFullYear(); y++) years.push(y);
-const lanes = LANES.map((l) => ({ ...l, items: stances.filter((c) => c.scope === l.scope) })).filter((l) => l.items.length);
+const lanes = LANES.map((l) => {
+  const items = stances.filter((c) => c.scope === l.scope);
+  return {
+    key: l.scope,
+    label: l.label,
+    meta: `${items.length} statements · ${new Set(items.map((c) => c.subject?.name)).size} people`,
+    marks: items.map((c) => ({ id: c.id, date: c.source.date, cls: ['dot', stanceClass(c.stance)], label: `${c.source.date ?? 'undated'}, ${c.subject?.name}, ${STANCE_LABEL[c.stance!]}` })),
+  };
+}).filter((l) => l.marks.length);
 const onChanges = stances.filter((c) => c.scope !== 'proposal').length;
 const SCOPE_WORD = { proposal: 'On the proposal', change: 'On a change to the text', implementation: 'On an implementation' } as const;
 ---
@@ -35,37 +43,10 @@ const SCOPE_WORD = { proposal: 'On the proposal', change: 'On a change to the te
     {stances.every(isPending) && <span class="pill warn">All pending review</span>}
   </div>
       <p class="lede">
-        {onChanges > stances.length / 2 ? 'Most statements review changes to the text or code, which isn’t the same as backing the proposal. ' : ''}Tap a circle to read the statement. No tallies, by design.
+        {onChanges > stances.length / 2 ? 'Most statements review changes to the text or code, which isn’t the same as backing the proposal. ' : ''}Tap a circle to read the statement, or a lane to open it up. No tallies, by design.
       </p>
 
-      <div class="scroll">
-        <div class="lanes">
-          {lanes.map((l) => (
-            <div class="lane">
-              <span class="ll"><span class="lt">{l.label}</span><span class="lm">{l.items.length} statements · {new Set(l.items.map((c) => c.subject?.name)).size} people</span></span>
-              <span class="track">
-                {l.items.map((c, j) => (
-                  <button
-                    type="button"
-                    class:list={['dot', stanceClass(c.stance)]}
-                    data-item={c.id}
-                    aria-haspopup="dialog"
-                    aria-label={`${c.source.date ?? 'undated'}, ${c.subject?.name}, ${STANCE_LABEL[c.stance!]}`}
-                    title={`${c.subject?.name} · ${STANCE_LABEL[c.stance!]}`}
-                    style={`left:${datePct(c.source.date, from, to).toFixed(2)}%;top:${11 + (((j * 7) % 3) - 1) * 6}px`}
-                  ></button>
-                ))}
-              </span>
-            </div>
-          ))}
-          <div class="lane ticks" aria-hidden="true">
-            <span></span>
-            <span class="track">
-              {years.map((y) => <span class="tick" style={`left:${datePct(`${y}-01-01`, from, to).toFixed(2)}%`}>{y}</span>)}
-            </span>
-          </div>
-        </div>
-      </div>
+      <LaneMap lanes={lanes} from={from} to={to} />
 
       <details class="all">
         <summary>Every statement</summary>
@@ -103,21 +84,6 @@ const SCOPE_WORD = { proposal: 'On the proposal', change: 'On a change to the te
   h2 { font-size: 17px; }
   .sub { font-weight: 400; color: var(--faint); font-size: 14px; }
   .lede { font-size: 14px; color: var(--muted); }
-  .scroll { overflow-x: auto; }
-  .lanes { min-width: 600px; display: flex; flex-direction: column; gap: 4px; }
-  .lane { display: grid; grid-template-columns: 170px 1fr; gap: 12px; align-items: center; padding: 6px 10px; border-radius: 12px; background: var(--inset); }
-  .lane.ticks { background: transparent; padding-block: 0; }
-  .ll { display: flex; flex-direction: column; }
-  .lt { font-weight: 600; font-size: 14px; }
-  .lm { font-size: 12px; color: var(--faint); }
-  .track { position: relative; display: block; height: 34px; }
-  .ticks .track { height: 16px; }
-  .tick { position: absolute; top: 0; transform: translateX(-50%); font-family: var(--mono); font-size: 11.5px; color: var(--faint); }
-  /* 12 px mark, 44 px hit area. */
-  .dot { position: absolute; width: 12px; height: 12px; margin-left: -6px; padding: 0; border: 0; border-radius: 50%; background: var(--st, var(--fg)); box-shadow: 0 0 0 1.5px var(--inset); cursor: pointer; }
-  .dot::before { content: ''; position: absolute; inset: -16px; }
-  .dot:hover { transform: scale(1.3); }
-  .dot.on { outline: 2px solid var(--info); outline-offset: 2px; }
   .all summary { cursor: pointer; font-size: 13.5px; color: var(--muted); min-height: 44px; display: flex; align-items: center; }
   .all .detail { margin-top: 8px; }
   .panel.js .all { display: none; }

@@ -4,13 +4,15 @@
 // whole proposal and activation, with every claim kind plotted by date: a
 // statement is a dot, an objection a square, an open question a diamond, a
 // task a bar; a statement is coloured by its stance, other open work is orange. A line
-// marks the first spec version. No tallies, no percentages. Tapping a mark
-// opens it in a modal (lib/position-modal.ts); without JavaScript the details show
-// in a disclosure instead.
+// marks the first spec version. No tallies, no percentages. The chart is
+// LaneMap, the same as every BIP's Positions map: tap a mark for the modal
+// (lib/position-modal.ts), a lane to open it. Without JavaScript the details
+// show in a disclosure instead.
 import PositionDialog from '../explorer/PositionDialog.astro';
+import LaneMap from '../explorer/LaneMap.astro';
 import { type BipBundle, type Claim, type SpecHistory } from '@bipwatch/data';
 import StanceLegend from '../StanceLegend.astro';
-import { SOURCE_LABEL, STANCE_LABEL, WORK_KIND_LABEL, datePct, stanceClass, trackRows } from '../../lib/view.ts';
+import { SOURCE_LABEL, STANCE_LABEL, WORK_KIND_LABEL, stanceClass } from '../../lib/view.ts';
 
 interface Props { bundle: BipBundle; history: SpecHistory | null; }
 const { bundle, history } = Astro.props;
@@ -26,8 +28,6 @@ const dates = claims.map((c) => c.source.date!).sort();
 const from = Date.parse(`${dates[0]}T00:00:00Z`) - 20 * 86_400_000;
 const to = Date.now();
 const v1 = history?.versions[0];
-const years: number[] = [];
-for (let y = new Date(from).getUTCFullYear() + 1; y <= new Date(to).getUTCFullYear(); y++) years.push(y);
 const shape = (c: Claim) => (c.kind === 'stance' ? 'dot' : c.kind === 'objection' ? 'sq' : c.kind === 'open-question' ? 'dia' : 'bar');
 const open = (c: Claim) => c.kind !== 'stance' && c.status === 'open';
 const did = (c: Claim) => (c.kind === 'stance' ? c.id : `arg-${c.id}`);
@@ -35,63 +35,23 @@ const kindWord = (c: Claim) => (c.kind === 'stance' ? STANCE_LABEL[c.stance!] : 
 const laneLabel = (k: string) => LANES.find((l) => l.key === k)?.label ?? k;
 const sorted = [...claims].sort((a, b) => (b.source.date ?? '').localeCompare(a.source.date ?? ''));
 
-// Mark layout: rows so marks a few pixels apart don't cover each other.
-// Closed, a lane fits 3 rows in 40 px. Opened (tap the lane) it grows to as
-// many rows as its marks need, up to OPEN_ROWS, and if that isn't enough its
-// timeline widens by the smallest ZOOMS step that fits (the lane then
-// scrolls sideways, with its own year ticks). GAP is the least distance
-// between marks in a row, as a percent of a track about 480 px wide.
-const GAP = 2.4;
-const OPEN_ROWS = 20;
-const ZOOMS = [1, 1.5, 2, 3, 4, 6, 8];
-const CLOSED = { pitch: 11, height: 40 };
-const OPEN = { pitch: 15, pad: 8 };
-const layout = (cs: Claim[]) => {
-  const xs = cs.map((c) => datePct(c.source.date, from, to));
-  const closed = trackRows(xs, GAP, 3);
-  const zoom = ZOOMS.find((z) => trackRows(xs, GAP / z, Infinity).used <= OPEN_ROWS) ?? ZOOMS.at(-1)!;
-  const opened = trackRows(xs, GAP / zoom, OPEN_ROWS);
-  const off = (CLOSED.height - ((closed.used - 1) * CLOSED.pitch + 10)) / 2;
+const lanes = LANES.map((l) => {
+  const cs = claims.filter((c) => laneOf(c) === l.key);
+  const o = cs.filter(open).length;
   return {
-    xs,
-    y: closed.rows.map((r) => off + r * CLOSED.pitch),
-    yo: opened.rows.map((r) => OPEN.pad + r * OPEN.pitch),
-    zoom,
-    ho: Math.max(CLOSED.height, OPEN.pad * 2 + (opened.used - 1) * OPEN.pitch + 10),
+    key: l.key,
+    label: l.label,
+    meta: `${cs.length} claims · ${new Set(cs.map((c) => c.subject?.name)).size} people${o ? ` · ${o} open` : ''}`,
+    marks: cs.map((c) => ({ id: c.id, date: c.source.date, cls: [shape(c), stanceClass(c.stance), open(c) && 'open'], label: `${c.source.date}, ${c.subject?.name}, ${kindWord(c)}` })),
   };
-};
+});
 
 ---
 <div class="cpos" id="positions" data-posmap>
 <section class="panel" id="argued" aria-labelledby="h-arg">
   <h2 id="h-arg">How it was argued out <span class="sub">· {claims.length} claims by fix, as raised</span></h2>
   <p class="lede">Tap a mark to read it, or a lane to open it up. A dot is a statement, a square an objection, a diamond an open question, a bar a task. A statement is coloured by its stance; orange is still open. No tallies, by design.</p>
-  <div class="scroll">
-    <div class="lanes">
-      {v1 && <span class="vline" style={`left:calc(192px + (100% - 192px) * ${(datePct(v1.date, from, to) / 100).toFixed(4)})`}><span class="mono">{v1.version}</span></span>}
-      {LANES.map((l) => {
-        const cs = claims.filter((c) => laneOf(c) === l.key);
-        const ppl2 = new Set(cs.map((c) => c.subject?.name)).size;
-        const o = cs.filter(open).length;
-        const lay = layout(cs);
-        return (
-          <div class="lane" id={`lane-${l.key}`} data-lane={l.key} style={`--ho:${lay.ho}px;--z:${lay.zoom}`}>
-            <button type="button" class="ll" data-lane-toggle aria-expanded="false" aria-controls={`lane-${l.key}`} title="Open this lane"><span class="lt">{l.label}</span><span class="lm">{cs.length} claims · {ppl2} people{o ? ` · ${o} open` : ''}</span></button>
-            <span class="tview" data-lane-view>
-            <span class="track" data-lane-track>
-              {years.map((y) => <span class="ytick mono" aria-hidden="true" style={`left:${datePct(`${y}-01-01`, from, to).toFixed(2)}%`}>{y}</span>)}
-              {v1 && <span class="tvline" aria-hidden="true" style={`left:${datePct(v1.date, from, to).toFixed(2)}%`}></span>}
-              {cs.map((c, j) => (
-                <button type="button" class:list={['mk', shape(c), stanceClass(c.stance), { open: open(c) }]} data-item={c.id} aria-haspopup="dialog" style={`left:${lay.xs[j].toFixed(2)}%;--y:${lay.y[j]}px;--yo:${lay.yo[j]}px`} aria-label={`${c.source.date}, ${c.subject?.name}, ${kindWord(c)}`}></button>
-              ))}
-            </span>
-            </span>
-          </div>
-        );
-      })}
-      <div class="lane ticks" aria-hidden="true"><span></span><span class="track">{years.map((y) => <span class="tick mono" style={`left:${datePct(`${y}-01-01`, from, to).toFixed(2)}%`}>{y}</span>)}</span></div>
-    </div>
-  </div>
+  <LaneMap lanes={lanes} from={from} to={to} line={v1 && { date: v1.date, label: v1.version }} />
   <details class="all">
     <summary>Every claim</summary>
     {sorted.map((c) => (
@@ -126,47 +86,6 @@ const layout = (cs: Claim[]) => {
   h2 { font-size: 17px; }
   .sub { font-weight: 400; color: var(--faint); font-size: 14px; }
   .lede { font-size: 14px; color: var(--muted); }
-  .scroll { overflow-x: auto; }
-  .lanes { position: relative; min-width: 700px; display: flex; flex-direction: column; gap: 4px; padding-top: 18px; }
-  .vline { position: absolute; top: 0; bottom: 20px; width: 1px; background: var(--good); opacity: 0.8; pointer-events: none; z-index: 1; }
-  .vline span { position: absolute; top: 0; transform: translateX(-50%); font-size: 11px; padding: 1px 6px; border-radius: 5px; background: var(--good-soft); color: var(--good-ink); white-space: nowrap; }
-  .lane { display: grid; grid-template-columns: 180px 1fr; gap: 12px; align-items: center; padding: 6px 0 6px 12px; border-radius: 12px; background: var(--inset); scroll-margin-top: 16px; }
-  .lane { transition: opacity 0.2s; }
-  .lanes.focus .lane:not(.open):not(.ticks) { opacity: 0.45; }
-  .lane.open { background: var(--card); }
-  .lane.ticks { background: transparent; padding-block: 0; }
-  .ll { display: flex; flex-direction: column; align-items: flex-start; min-height: 40px; justify-content: center; padding: 0; border: 0; background: none; color: inherit; text-align: left; font: inherit; cursor: pointer; }
-  .ll:hover .lt { text-decoration: underline; text-underline-offset: 3px; }
-  .lane.open .lt::after { content: ' ·  close'; font-weight: 400; color: var(--faint); font-size: 12px; }
-  .lt { font-weight: 600; font-size: 14px; }
-  .lm { font-size: 12px; color: var(--faint); }
-  .track { position: relative; display: block; height: 40px; margin-right: 12px; cursor: zoom-in; transition: height 0.25s ease; }
-  .tview { display: block; min-width: 0; margin-right: 12px; }
-  .tview .track { margin-right: 0; }
-  .lane.open .tview { overflow-x: auto; overscroll-behavior-x: contain; }
-  .lane.open .track { height: calc(var(--ho) + 18px); width: calc(var(--z) * 100%); cursor: zoom-out; }
-  /* The open lane's own year ticks and first-version line; the shared ones
-     don't line up once it is zoomed. */
-  .ytick, .tvline { display: none; position: absolute; pointer-events: none; }
-  .lane.open .ytick { display: block; bottom: 0; transform: translateX(-50%); font-size: 11px; color: var(--faint); }
-  .lane.open .tvline { display: block; top: 0; bottom: 16px; width: 1px; background: var(--good); opacity: 0.6; }
-  .lanes.focus > .vline { display: none; }
-  .lanes.focus .lane:not(.open) .track { height: 18px; }
-  .ticks .track { height: 16px; }
-  .tick { position: absolute; top: 0; transform: translateX(-50%); font-size: 11.5px; color: var(--faint); }
-  .mk { position: absolute; top: var(--y); padding: 0; border: 0; background: var(--fg); opacity: 0.75; transition: top 0.25s ease; }
-  .lane.open .mk { top: var(--yo); }
-  .lanes.focus .lane:not(.open) .mk { top: 4px; }
-  /* A few px of slack only: wider click areas overlap in a crowded lane. */
-  .mk::before { content: ''; position: absolute; inset: -3px; }
-  .mk.open { background: var(--accent); opacity: 1; }
-  .mk.dot { width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; }
-  .mk.dot[class*='sc-'] { background: var(--st); opacity: 1; box-shadow: 0 0 0 1.5px var(--inset); }
-  .mk.sq { width: 10px; height: 10px; margin-left: -5px; border-radius: 2px; }
-  .mk.dia { width: 9px; height: 9px; margin-left: -4px; transform: rotate(45deg); }
-  .mk.bar { width: 14px; height: 5px; margin-left: -7px; margin-top: 2px; border-radius: 2px; }
-  .mk { cursor: pointer; }
-  .mk.on { opacity: 1; outline: 2px solid var(--info); outline-offset: 2px; }
   .cpos { display: flex; flex-direction: column; gap: 20px; scroll-margin-top: 16px; }
   .all summary { cursor: pointer; font-size: 13.5px; color: var(--muted); min-height: 44px; display: flex; align-items: center; }
   .all > div { margin-top: 8px; }

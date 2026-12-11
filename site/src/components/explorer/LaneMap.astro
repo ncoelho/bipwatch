@@ -1,0 +1,141 @@
+---
+// A lane chart of marks by date, the same on every BIP (the Positions map
+// and BIP 54's "How it was argued out"). Each lane is a row of marks; a
+// mark is a button with data-item=<id>, so lib/position-modal.ts opens it in
+// the modal. Shapes: dot, sq (square), dia (diamond), bar; a stance class
+// (sc-*) colours a dot, `open` makes a mark orange.
+//
+// Layout: marks sit in rows (trackRows) so close ones don't cover each
+// other, with a click area of a few px, not more: wider areas overlap in a
+// crowded lane. Closed, a lane fits 3 rows in 40 px. Tapping its name or
+// its empty track opens it (position-modal.ts): its timeline spans only its
+// own first to last mark, and it grows to as many rows as
+// its marks need, up to OPEN_ROWS, and if that isn't enough its timeline
+// widens by the smallest ZOOMS step that fits, scrolling sideways with its
+// own year ticks. Marks on the same day stack whatever the zoom, so a lane
+// zooms only as far as zooming still saves rows, and gets up to MAX_ROWS
+// for such stacks. The other lanes shrink. GAP is the least distance between
+// marks in a row, as a percent of a track about 480 px wide.
+import { datePct, trackRows } from '../../lib/view.ts';
+
+export interface LaneMark { id: string; date?: string; cls: (string | false | undefined)[]; label: string }
+export interface Lane { key: string; label: string; meta: string; marks: LaneMark[] }
+interface Props {
+  lanes: Lane[];
+  from: number;
+  to: number;
+  /** A dated line across the lanes, such as the first spec version. */
+  line?: { date: string; label: string };
+}
+const { lanes, from, to, line } = Astro.props;
+
+const GAP = 2.4;
+const OPEN_ROWS = 20;
+const MAX_ROWS = 30;
+const ZOOMS = [1, 1.5, 2, 3, 4, 6, 8];
+const CLOSED = { pitch: 11, height: 40, rows: 3 };
+const OPEN = { pitch: 15, pad: 8 };
+const MARK = 10;
+const DAY = 86_400_000;
+const at = (d: string | undefined) => (d ? Date.parse(`${d}T00:00:00Z`) : from);
+const layout = (marks: LaneMark[]) => {
+  const xs = marks.map((m) => datePct(m.date, from, to));
+  const closed = trackRows(xs, GAP, CLOSED.rows);
+  // Opened: the lane's own span, padded, so empty years don't take room.
+  const ts = marks.map((m) => at(m.date));
+  const lo = Math.min(...ts), hi = Math.max(...ts);
+  const pad = Math.max(30 * DAY, (hi - lo) * 0.04);
+  const ofrom = Math.max(from, lo - pad), oto = Math.min(to, hi + pad);
+  const xo = marks.map((m) => datePct(m.date, ofrom, oto));
+  const need = (z: number) => trackRows(xo, GAP / z, Infinity).used;
+  // Rows the lane needs however far it zooms: same-day stacks.
+  const floor = need(ZOOMS.at(-1)!);
+  const target = Math.max(OPEN_ROWS, Math.min(floor, MAX_ROWS));
+  const zoom = ZOOMS.find((z) => need(z) <= target) ?? ZOOMS.at(-1)!;
+  const opened = trackRows(xo, GAP / zoom, target);
+  const oyears: number[] = [];
+  for (let y = new Date(ofrom).getUTCFullYear() + 1; y <= new Date(oto).getUTCFullYear(); y++) oyears.push(y);
+  const off = (CLOSED.height - ((closed.used - 1) * CLOSED.pitch + MARK)) / 2;
+  return {
+    xs,
+    xo,
+    opct: (d: string) => datePct(d, ofrom, oto),
+    oyears,
+    inOpen: (d: string) => { const t = at(d); return t >= ofrom && t <= oto; },
+    y: closed.rows.map((r) => off + r * CLOSED.pitch),
+    yo: opened.rows.map((r) => OPEN.pad + r * OPEN.pitch),
+    zoom,
+    ho: Math.max(CLOSED.height, OPEN.pad * 2 + (opened.used - 1) * OPEN.pitch + MARK),
+  };
+};
+const years: number[] = [];
+for (let y = new Date(from).getUTCFullYear() + 1; y <= new Date(to).getUTCFullYear(); y++) years.push(y);
+const pct = (d: string) => datePct(d, from, to);
+---
+<div class="scroll">
+  <div class="lanes">
+    {line && <span class="vline" style={`left:calc(204px + (100% - 216px) * ${(pct(line.date) / 100).toFixed(4)})`}><span class="mono">{line.label}</span></span>}
+    {lanes.map((l) => {
+      const lay = layout(l.marks);
+      return (
+        <div class="lane" id={`lane-${l.key}`} data-lane={l.key} style={`--ho:${lay.ho}px;--z:${lay.zoom}`}>
+          <button type="button" class="ll" data-lane-toggle aria-expanded="false" aria-controls={`lane-${l.key}`} title="Open this lane"><span class="lt">{l.label}</span><span class="lm">{l.meta}</span></button>
+          <span class="tview" data-lane-view data-zoomed={lay.zoom > 1 ? '' : undefined}>
+            <span class="track" data-lane-track>
+              {lay.oyears.map((y) => <span class="ytick mono" aria-hidden="true" style={`left:${lay.opct(`${y}-01-01`).toFixed(2)}%`}>{y}</span>)}
+              {line && lay.inOpen(line.date) && <span class="tvline" aria-hidden="true" style={`left:${lay.opct(line.date).toFixed(2)}%`}></span>}
+              {l.marks.map((m, j) => (
+                <button type="button" class:list={['mk', ...m.cls]} data-item={m.id} aria-haspopup="dialog" aria-label={m.label} title={m.label} style={`--x:${lay.xs[j].toFixed(2)}%;--xo:${lay.xo[j].toFixed(2)}%;--y:${lay.y[j]}px;--yo:${lay.yo[j]}px`}></button>
+              ))}
+            </span>
+          </span>
+        </div>
+      );
+    })}
+    <div class="lane ticks" aria-hidden="true"><span></span><span class="tview"><span class="track">{years.map((y) => <span class="tick mono" style={`left:${pct(`${y}-01-01`).toFixed(2)}%`}>{y}</span>)}</span></span></div>
+  </div>
+</div>
+
+<style>
+  .scroll { overflow-x: auto; }
+  .lanes { position: relative; min-width: 640px; display: flex; flex-direction: column; gap: 4px; }
+  .lanes:has(> .vline) { padding-top: 18px; }
+  .vline { position: absolute; top: 0; bottom: 20px; width: 1px; background: var(--good); opacity: 0.8; pointer-events: none; z-index: 1; }
+  .vline span { position: absolute; top: 0; transform: translateX(-50%); font-size: 11px; padding: 1px 6px; border-radius: 5px; background: var(--good-soft); color: var(--good-ink); white-space: nowrap; }
+  .lane { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 12px; align-items: center; padding: 6px 0 6px 12px; border-radius: 12px; background: var(--inset); scroll-margin-top: 16px; transition: opacity 0.2s; }
+  .lanes.focus .lane:not(.open):not(.ticks) { opacity: 0.45; }
+  .lane.open { background: var(--card); }
+  .lane.ticks { background: transparent; padding-block: 0; }
+  .ll { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: 40px; padding: 0; border: 0; background: none; color: inherit; text-align: left; font: inherit; cursor: pointer; }
+  .ll:hover .lt { text-decoration: underline; text-underline-offset: 3px; }
+  .lane.open .lm::after { content: ' · close'; color: var(--muted); }
+  .lt { font-weight: 600; font-size: 14px; }
+  .lm { font-size: 12px; color: var(--faint); }
+  .tview { display: block; min-width: 0; margin-right: 12px; }
+  .track { position: relative; display: block; height: 40px; cursor: zoom-in; transition: height 0.25s ease; }
+  .lane.open .tview { overflow: hidden; }
+  .lane.open .tview[data-zoomed] { overflow-x: auto; overscroll-behavior-x: contain; }
+  .lane.open .track { height: calc(var(--ho) + 18px); width: calc(var(--z) * 100%); cursor: zoom-out; }
+  .lanes.focus .lane:not(.open) .track { height: 18px; }
+  /* The open lane's own year ticks and dated line; the shared ones don't
+     line up once it is zoomed. */
+  .ytick, .tvline { display: none; position: absolute; pointer-events: none; }
+  .lane.open .ytick { display: block; bottom: 0; transform: translateX(-50%); font-size: 11px; color: var(--faint); }
+  .lane.open .tvline { display: block; top: 0; bottom: 16px; width: 1px; background: var(--good); opacity: 0.6; }
+  .lanes.focus > .vline, .lanes.focus > .ticks { display: none; }
+  .ticks .track { height: 16px; cursor: default; }
+  .tick { position: absolute; top: 0; transform: translateX(-50%); font-size: 11.5px; color: var(--faint); }
+  .mk { position: absolute; left: var(--x); top: var(--y); padding: 0; border: 0; background: var(--fg); opacity: 0.75; cursor: pointer; transition: top 0.25s ease, left 0.25s ease; }
+  .lane.open .mk { left: var(--xo); top: var(--yo); }
+  .lanes.focus .lane:not(.open) .mk { top: 4px; }
+  /* A few px of slack only: wider click areas overlap in a crowded lane. */
+  .mk::before { content: ''; position: absolute; inset: -3px; }
+  .mk:hover { opacity: 1; box-shadow: 0 0 0 2px var(--fg); }
+  .mk.open { background: var(--accent); opacity: 1; }
+  .mk.dot { width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; }
+  .mk.dot[class*='sc-'] { background: var(--st); opacity: 1; }
+  .mk.sq { width: 10px; height: 10px; margin-left: -5px; border-radius: 2px; }
+  .mk.dia { width: 9px; height: 9px; margin-left: -4px; transform: rotate(45deg); }
+  .mk.bar { width: 14px; height: 5px; margin-left: -7px; margin-top: 2px; border-radius: 2px; }
+  .mk.on { opacity: 1; outline: 2px solid var(--info); outline-offset: 2px; }
+</style>
