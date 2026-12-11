@@ -1,0 +1,26 @@
+id: stance-joostjager-a2d94bc4
+bip: 360
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Joost Jager argues for starting the cryptography upgrade with P2MR
+  combined with stateless SHRINCS, calling it uncontroversial. He says it could
+  move a large share of Bitcoin's value to safety using little block space,
+  while cheaper options are still debated.
+subject:
+  name: joostjager
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/140
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-10
+  retrieved: 2026-12-11
+  quote: So this alone could move a large share of total value to safety, using
+    little block space, while the cheap path is debated.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-11
+  reviewed_by: null
