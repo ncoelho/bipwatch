@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import type pg from 'pg';
-import { detectMentions, type MentionContext } from './mentions.ts';
+import { documentMentions, type MentionContext } from './mentions.ts';
 import type { Collector, DocumentInput, RawItem, RawItemInput } from './types.ts';
 
 export interface RunResult {
@@ -228,7 +228,7 @@ async function storeBatch(
         [...docIds.values()],
       ]);
       const mentions = docList.flatMap(({ doc }) =>
-        detectMentions({ title: doc.title, body: doc.body_text, thread_title: doc.thread_title }, ctx).map(
+        documentMentions(doc, ctx).map(
           (m) => [docIds.get(doc.external_id)!, m.bip, m.method, m.snippet],
         ),
       );

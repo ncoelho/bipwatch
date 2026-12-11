@@ -60,7 +60,11 @@ export function titleKind(title: string): 'problem' | 'request' | 'other' {
 }
 
 export interface SearchItem {
+  number: number;
   title: string;
+  body?: string | null;
+  user?: { login: string } | null;
+  created_at: string;
   html_url: string;
   repository_url: string;
   state: string;
@@ -111,9 +115,9 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
  * One search page, spaced out and retried: the search API also has a
  * secondary rate limit, which answers 403 without the usual headers.
  */
-async function searchPage(api: GithubApi, url: string): Promise<{ data: unknown; next?: string }> {
+export async function searchPage(api: GithubApi, url: string, pauseMs = 2500): Promise<{ data: unknown; next?: string }> {
   for (let attempt = 0; ; attempt++) {
-    await sleep(attempt ? 60_000 * attempt : 2500);
+    await sleep(attempt ? 60_000 * attempt : pauseMs);
     try {
       return await api.rest(url);
     } catch (err) {

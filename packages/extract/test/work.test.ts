@@ -108,7 +108,7 @@ describe('work task context', () => {
     expect(text).toContain('Current text of companion BIP 375, for judging the status of work that belongs to it:\n<spec bip="375">\nPSBT fields.\n</spec>');
     expect(workTask.version).toBe(5);
     expect(workTask.continuesFrom).toEqual([3, 4]);
-    expect(workTask.skipSources).toEqual(['bips-repo']);
+    expect(workTask.skipSources).toEqual(['bips-repo', 'wallet-issues']);
     expect(workTask.system).toContain('A design question the current spec settles');
   });
 });

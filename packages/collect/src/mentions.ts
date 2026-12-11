@@ -114,3 +114,22 @@ export function detectMentions(input: MentionInput, ctx: MentionContext): Mentio
   }
   return [...seen.values()].sort((a, b) => a.bip - b.bip || a.method.localeCompare(b.method));
 }
+
+/**
+ * A document's mentions: the ones its collector gives plus the ones
+ * detection finds, one per BIP and method (the table's key).
+ */
+export function documentMentions(
+  doc: { title?: string; body_text: string; thread_title?: string; mentions?: Mention[] },
+  ctx: MentionContext,
+): Mention[] {
+  const seen = new Map<string, Mention>();
+  for (const m of [
+    ...(doc.mentions ?? []),
+    ...detectMentions({ title: doc.title, body: doc.body_text, thread_title: doc.thread_title }, ctx),
+  ]) {
+    const key = `${m.bip}:${m.method}`;
+    if (!seen.has(key)) seen.set(key, m);
+  }
+  return [...seen.values()].sort((a, b) => a.bip - b.bip || a.method.localeCompare(b.method));
+}

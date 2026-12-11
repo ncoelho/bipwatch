@@ -68,7 +68,7 @@ export function prSummary(opts: {
   ];
   const row = (c: Claim) => {
     const src = `[${c.source.type} ${c.source.date ?? ''}](${noBacklink(c.source.url)})${c.change ? ` · [PR](${noBacklink(c.change.url)})` : ''}`;
-    const what = c.kind === 'stance' ? `\`${c.stance}\` (${c.scope})` : `\`${c.kind}\` · ${c.area}${c.part_of ? ` (${c.part_of})` : ''} · ${c.status}`;
+    const what = c.kind === 'stance' ? `\`${c.stance}\` (${c.scope})` : c.kind === 'evidence' ? `\`evidence\` · ${(c.tags ?? []).filter((t) => t !== 'wallet-issue').join(', ')}` : `\`${c.kind}\` · ${c.area}${c.part_of ? ` (${c.part_of})` : ''} · ${c.status}`;
     return `| ${what} | ${cell(c.subject?.name ?? '')} | ${cell(cut(c.statement, 200))}<br>“${cell(cut(c.source.quote ?? '', 140))}” | ${src} | \`data/bips/${String(c.bip).padStart(4, '0')}/claims/${c.id}.yaml\` |`;
   };
 
