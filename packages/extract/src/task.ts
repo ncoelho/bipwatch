@@ -37,6 +37,8 @@ export interface Task<Out> {
    * them (e.g. commit messages record work already done).
    */
   skipSources?: string[];
+  /** The only sources this task reads, when it is made for one (e.g. wallet issues). */
+  sources?: string[];
   /** Documents longer than this are logged as too_long and skipped. */
   maxDocChars: number;
   userMessage(doc: InputDoc, bips: BipContext[]): string;
@@ -86,6 +88,7 @@ export const SOURCE_TYPE: Record<InputDoc['source'], Claim['source']['type']> = 
   github: 'github',
   delving: 'forum',
   'mailing-list': 'mailing-list',
+  'wallet-issues': 'github',
 };
 
 export const SOURCE_LABEL: Record<InputDoc['source'], string> = {
@@ -93,4 +96,5 @@ export const SOURCE_LABEL: Record<InputDoc['source'], string> = {
   github: 'GitHub',
   delving: 'Delving Bitcoin post',
   'mailing-list': 'bitcoin-dev mailing list message',
+  'wallet-issues': 'GitHub issue in a wallet, library or service repository',
 };

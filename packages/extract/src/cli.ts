@@ -22,7 +22,8 @@ const USAGE = `Usage: npm run extract -- --task <id> [--bip <n>] [--limit <docs>
              (cache reads at 0.1x, cache writes at 1.25x) plus output
   --dry-run  call the model and validate, but write no files and keep the cursor;
              prints each proposed claim and each rejection in full
-  --source   with --dry-run only: sample one source (bips-repo, github, delving, mailing-list);
+  --source   with --dry-run only: sample one source (bips-repo, github, delving, mailing-list,
+             wallet-issues; the evidence task reads only wallet-issues);
              may be repeated
   --doc      with --dry-run only: run on these document ids (repeat, or comma-separated),
              e.g. to compare a new prompt version on documents an older one handled
@@ -125,7 +126,7 @@ for (const ctx of bips.values()) {
         // A document list is a fixed sample: ignore the cursor.
         afterId: ids.length ? 0 : cursor,
         limit: ids.length ? ids.length : limit,
-        sources: values.source,
+        sources: values.source ?? task.sources,
         skipSources: task.skipSources,
         ids,
       }),
@@ -139,13 +140,13 @@ for (const ctx of bips.values()) {
         for (const c of r.claims) {
           const where = dryRun ? '(dry run)' : writeClaim(dataDir, c).replace(`${dataDir}/`, 'data/');
           if (!dryRun) written.push(c);
-          const detail = c.kind === 'stance' ? `${c.stance}${c.scope ? ` (${c.scope})` : ''}` : `${c.area}${c.part_of ? ` [${c.part_of}]` : ''} · ${c.status}`;
+          const detail = c.kind === 'stance' ? `${c.stance}${c.scope ? ` (${c.scope})` : ''}` : c.kind === 'evidence' ? (c.tags ?? []).join(', ') : `${c.area}${c.part_of ? ` [${c.part_of}]` : ''} · ${c.status}`;
           console.log(`+ ${c.kind} ${detail} BIP ${c.bip} · ${c.subject?.name} · ${where}`);
           if (dryRun) {
             console.log(`    statement: ${c.statement}`);
             if (c.condition) console.log(`    condition: ${c.condition}`);
             console.log(`    quote:     ${JSON.stringify(c.source.quote)}`);
-            console.log(`    source:    ${c.source.url} (${c.source.date ?? 'no date'}, spec ${c.applies_to_version})`);
+            console.log(`    source:    ${c.source.url} (${c.source.date ?? 'no date'}${c.applies_to_version ? `, spec ${c.applies_to_version}` : ''})`);
             if (c.change) console.log(`    change:    ${c.change.url}${c.change.title ? ` (${c.change.title})` : ''}`);
           }
         }

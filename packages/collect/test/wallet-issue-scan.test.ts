@@ -19,6 +19,8 @@ describe('titleKind', () => {
 
 describe('summarise', () => {
   const item = (title: string, repo: string, reactions = 0, extra: Partial<SearchItem> = {}): SearchItem => ({
+    number: 1,
+    created_at: '2026-01-01T00:00:00Z',
     title,
     html_url: `https://github.com/${repo}/issues/1`,
     repository_url: `https://api.github.com/repos/${repo}`,

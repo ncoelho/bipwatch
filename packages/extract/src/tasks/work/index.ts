@@ -83,7 +83,8 @@ export const workTask: Task<WorkOutput> = {
   maxDocChars: 60_000,
   // Commit messages in the BIPs repo say what was changed, never what is
   // left to do; the current spec text already reflects them.
-  skipSources: ['bips-repo'],
+  // Wallet issues are read by the evidence task only.
+  skipSources: ['bips-repo', 'wallet-issues'],
 
   context(bips) {
     return bips

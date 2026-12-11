@@ -4,7 +4,7 @@ import { parseArgs } from 'node:util';
 import type pg from 'pg';
 import { ALL_SOURCES, COLLECTORS } from './collectors/index.ts';
 import { connect } from './db.ts';
-import { buildMentionContext, detectMentions, type MentionContext } from './mentions.ts';
+import { buildMentionContext, documentMentions, type MentionContext } from './mentions.ts';
 import type { Collector, RawItem, SourceId } from './types.ts';
 
 /**
@@ -146,10 +146,7 @@ export async function reindexSource(
           now.title, now.body_text, now.url,
         ]);
       }
-      for (const m of detectMentions(
-        { title: input.title, body: input.body_text, thread_title: input.thread_title },
-        ctx,
-      )) {
+      for (const m of documentMentions(input, ctx)) {
         values.push(Number(d.id), m.bip, m.method, m.snippet);
       }
     }

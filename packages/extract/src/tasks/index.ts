@@ -1,4 +1,5 @@
 import type { Task } from '../task.ts';
+import { evidenceTask } from './evidence/index.ts';
 import { stanceTask } from './stance/index.ts';
 import { workTask } from './work/index.ts';
 
@@ -7,4 +8,5 @@ import { workTask } from './work/index.ts';
 export const TASKS: Record<string, Task<any>> = {
   stance: stanceTask,
   work: workTask,
+  evidence: evidenceTask,
 };

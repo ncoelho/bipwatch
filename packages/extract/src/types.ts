@@ -3,7 +3,7 @@ import type { BipRecord, Claim } from '@bipwatch/data';
 /** One archived document offered to a task, with the tracked BIPs it mentions. */
 export interface InputDoc {
   id: number;
-  source: 'bips-repo' | 'github' | 'delving' | 'mailing-list';
+  source: 'bips-repo' | 'github' | 'delving' | 'mailing-list' | 'wallet-issues';
   external_id: string;
   /** Source thread id; for GitHub "owner/repo#123". */
   thread_key: string | null;

@@ -1,4 +1,4 @@
-export type SourceId = 'bips-repo' | 'github' | 'delving' | 'mailing-list';
+export type SourceId = 'bips-repo' | 'github' | 'delving' | 'mailing-list' | 'wallet-issues';
 
 export interface RawItemInput {
   /** The source's own id for this item (commit sha, post id, Message-ID). */
@@ -28,6 +28,11 @@ export interface DocumentInput {
   title?: string;
   body_text: string;
   url?: string;
+  /**
+   * BIPs the collector already knows the document is about (e.g. the search
+   * that found it), stored with the mentions detection finds.
+   */
+  mentions?: Mention[];
 }
 
 /** SPEC 6.1 collector contract. */

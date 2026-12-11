@@ -52,6 +52,8 @@ export const stanceTask: Task<StanceOutput> = {
   system,
   schema: StanceOutput,
   maxDocChars: 60_000,
+  // Wallet issues are read by the evidence task only.
+  skipSources: ['wallet-issues'],
 
   userMessage(doc, bips) {
     const lines = [
