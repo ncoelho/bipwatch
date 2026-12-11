@@ -1,0 +1,26 @@
+id: evidence-bull-bitcoin-mobile-5cf9e854
+bip: 341
+kind: evidence
+statement: A Bull Bitcoin Mobile issue asks for support for receiving to Taproot
+  addresses, including importing Taproot wallets.
+subject:
+  name: Bull Bitcoin Mobile
+  type: wallet
+  url: https://github.com/SatoshiPortal/bullbitcoin-mobile
+source:
+  url: https://github.com/SatoshiPortal/bullbitcoin-mobile/issues/772
+  type: github
+  title: Receive to Taproot Addresses
+  date: 2025-05-07
+  retrieved: 2026-12-11
+  quote: Support receiving Bitcoin to Taproot (SegWit v1, bc1q) addresses. This
+    requires full wallet support for Taproot, including importing Taproot
+    wallets.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-11
+  reviewed_by: null
+tags:
+  - wallet-issue
+  - demand

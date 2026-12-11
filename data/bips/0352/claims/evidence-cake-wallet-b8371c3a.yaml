@@ -1,0 +1,27 @@
+id: evidence-cake-wallet-b8371c3a
+bip: 352
+kind: evidence
+statement: A Cake Wallet user reports that funds sent again to a taproot address
+  that was created by an earlier silent payment did not show up in the wallet,
+  leaving them effectively lost.
+subject:
+  name: Cake Wallet
+  type: wallet
+  url: https://github.com/cake-tech/cake_wallet
+source:
+  url: https://github.com/cake-tech/cake_wallet/issues/3234
+  type: github
+  title: Silentpayment created taproot address (accidental) re-use results in lost
+    funds.
+  date: 2026-05-14
+  retrieved: 2026-12-11
+  quote: I accidentally lost funds after I re-used the receiving address that was
+    generated from a silent payment, again to receive funds.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-11
+  reviewed_by: null
+tags:
+  - wallet-issue
+  - friction

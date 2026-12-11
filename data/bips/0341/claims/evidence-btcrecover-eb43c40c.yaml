@@ -1,0 +1,24 @@
+id: evidence-btcrecover-eb43c40c
+bip: 341
+kind: evidence
+statement: A BTCRecover issue asks for support for Bitcoin Taproot addresses in
+  the recovery tool.
+subject:
+  name: BTCRecover
+  type: library
+  url: https://github.com/3rdIteration/btcrecover
+source:
+  url: https://github.com/3rdIteration/btcrecover/issues/288
+  type: github
+  title: Add Bitcoin Taproot address support
+  date: 2021-11-22
+  retrieved: 2026-12-11
+  quote: Add Bitcoin Taproot address support
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-11
+  reviewed_by: null
+tags:
+  - wallet-issue
+  - demand

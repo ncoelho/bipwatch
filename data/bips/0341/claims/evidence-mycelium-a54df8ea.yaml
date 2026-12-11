@@ -1,0 +1,24 @@
+id: evidence-mycelium-a54df8ea
+bip: 341
+kind: evidence
+statement: A Mycelium issue asks for support for sending to Taproot (bech32m)
+  addresses so other wallets can eventually default to Taproot.
+subject:
+  name: Mycelium
+  type: wallet
+  url: https://github.com/mycelium-com/wallet-android
+source:
+  url: https://github.com/mycelium-com/wallet-android/issues/655
+  type: github
+  title: Taproot (bech32m) sending support
+  date: 2023-04-08
+  retrieved: 2026-12-11
+  quote: Taproot (bech32m) sending support
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-11
+  reviewed_by: null
+tags:
+  - wallet-issue
+  - demand

@@ -1,0 +1,24 @@
+id: evidence-wasabi-wallet-305562e6
+bip: 352
+kind: evidence
+statement: A Wasabi Wallet issue asks for support for silent payments as a
+  reusable payment code.
+subject:
+  name: Wasabi Wallet
+  type: wallet
+  url: https://github.com/WalletWasabi/WalletWasabi
+source:
+  url: https://github.com/WalletWasabi/WalletWasabi/issues/11413
+  type: github
+  title: "Silent Payments, reusable payment code "
+  date: 2023-09-02
+  retrieved: 2026-12-11
+  quote: Silent Payments, reusable payment code
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-11
+  reviewed_by: null
+tags:
+  - wallet-issue
+  - demand

@@ -1,0 +1,25 @@
+id: evidence-wasabi-wallet-8d7d0da3
+bip: 341
+kind: evidence
+statement: A Wasabi Wallet issue asks for taproot addresses to be generated as
+  external receive addresses, citing privacy.
+subject:
+  name: Wasabi Wallet
+  type: wallet
+  url: https://github.com/WalletWasabi/WalletWasabi
+source:
+  url: https://github.com/WalletWasabi/WalletWasabi/issues/12088
+  type: github
+  title: "External taproot addresses "
+  date: 2023-12-17
+  retrieved: 2026-12-11
+  quote: It's a privacy improvement to also generate taproot addresses for
+    external receive addresses.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-11
+  reviewed_by: null
+tags:
+  - wallet-issue
+  - demand
