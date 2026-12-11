@@ -9,65 +9,60 @@ provenance:
 dimensions:
   problem_evidence:
     score: null
-    rationale: Nothing recorded yet shows outside evidence that wallets are
-      struggling today to send silent payments from multi-party or
-      hardware-signed transactions. Demand is only implied by the BIP's own
-      motivation.
+    rationale: Nothing recorded yet shows outside evidence that wallets or users are
+      running into the problem of sending silent payments through PSBT
+      workflows. The proposal's own motivation is not on record either.
     evidence: []
   technical_maturity:
     score: 2
-    rationale: "Major design questions are settled: per-input ECDH shares, k
-      ordering by sorted codes, input public keys via derivation fields, and
-      output field rules. Still open are a security objection that signers act
-      as a static Diffie-Hellman oracle, a privacy objection to multi-input DLEQ
-      proofs, test vectors whose signatures fail to verify, reviews of PR #2389,
-      and several Updater wording fixes."
+    rationale: "Many design questions have been settled, including per-input ECDH
+      shares, k ordering by sorted silent payment codes and how input public
+      keys are supplied. Still open are a static Diffie-Hellman oracle concern
+      for signers and the privacy cost of DLEQ proofs covering several inputs.
+      The reference validator and test vectors also need fixes, plus
+      Updater-section wording and review of PR #2389."
     evidence:
       - objection-olkurbatov-142e4a65
       - objection-yuval-kogman-63940636
+      - objection-josuetrindade-f46b7a59
       - task-fametrano-1fd233e0
       - task-macgyver13-7a5a9c90
-      - task-gophersg-33530c44
-      - task-andrew-toth-d45cce82
-      - objection-macgyver13-43639260
+      - task-nymius-e5321131
+      - open-question-fametrano-f0e1bbb2
       - objection-murch-ac355f3a
   ux_exploration:
     score: null
-    rationale: Nothing recorded yet shows how wallets or users would meet this flow,
-      such as how signing devices present silent payment outputs. No UX work is
-      open or recorded.
+    rationale: Nothing recorded yet shows how wallets or users meet silent payment
+      PSBT flows. No user-facing open work has been raised.
     evidence: []
   implementations:
     score: 2
-    rationale: There is a reference validator, but it still wrongly rejects valid
-      in-progress PSBTs, crashes on some invalid ones, and misses checks for
-      missing DLEQ proofs and malformed scan keys. btclib's silent payment PSBT
-      code also still assigns k by output index instead of by sorted codes. No
-      other implementations are recorded beyond mentions of Bitcoin Core and
-      rust-psbt.
+    rationale: "A Python reference validator exists but still has bugs: it wrongly
+      rejects valid in-progress PSBTs, crashes on some invalid PSBTs and is
+      missing key checks. btclib has silent payment PSBT code that does not yet
+      match the corrected k ordering, and Bitcoin Core and rust-psbt are
+      mentioned only for their key validation, with no implementation claims for
+      either."
     evidence:
       - objection-josuetrindade-f46b7a59
       - task-fametrano-07e534b3
-      - task-gophersg-b5dc25cd
       - task-macgyver13-75a402b0
       - task-fametrano-acbe1d3d
       - task-fametrano-886c8daf
       - task-nymius-d6413640
   ecosystem_awareness:
-    score: 1
-    rationale: "A few developers have taken positions on the proposal, mostly
-      supportive: two acks, one concept-ack and one conditional. Nothing shows
-      wallets, signing-device makers or services asking for it."
-    evidence:
-      - stance-yuval-kogman-17b13671
+    score: null
+    rationale: Nothing recorded yet shows whether wallets, exchanges or services
+      know about or want silent payment sending through PSBTs. Only a few
+      reviewer positions are on record.
+    evidence: []
   coordination:
     score: 3
-    rationale: An earlier backwards-compatibility concern about ECDH shares on
-      ineligible inputs has been resolved. Still open is getting the BIP 374
-      authors to agree that changes to their reference code or secp256k1lab
-      subtree should first run BIP 375's tests.
+    rationale: The earlier backwards-compatibility concern about ECDH shares on
+      ineligible inputs has been addressed. What remains is getting the BIP 374
+      authors to agree that BIP 374 changes should run BIP 375's tests, and the
+      companion spending-side field PSBT_IN_SP_TWEAK still needs test vectors.
     evidence:
       - open-question-macgyver13-e48ac0cc
       - objection-andrew-toth-522322f9
-      - task-jonatack-bf0c2e67
-      - task-fametrano-8126845e
+      - task-nymius-fac931c2

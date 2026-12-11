@@ -9,89 +9,87 @@ provenance:
 dimensions:
   problem_evidence:
     score: 3
-    rationale: A public slow-block demonstration on signet has shown that expensive
-      blocks can actually be crafted, which supports the validation-time fix. A
-      live demonstration of the Murch–Zawy timestamp attack is still missing,
-      and some reviewers argue the timewarp attack is unlikely in practice.
+    rationale: A slow-but-not-worst-case block was publicly crafted on signet and
+      shown invalid under the new rules, giving outside proof that the
+      validation-time problem is real. The benefit of banning 64-byte
+      transactions is still disputed and unquantified, and no one has yet
+      demonstrated the Murch–Zawy timestamp attack on testnet4.
     evidence:
-      - task-antoine-poinsot-e4398b9b
       - task-antoine-poinsot-02d6f05b
-      - task-antoine-poinsot-d4ad0b5b
+      - task-antoine-poinsot-e4398b9b
       - task-antoine-riard-48387799
-      - stance-mark-f-fe228464
+      - objection-antoine-riard-26e3aa7b
+      - task-antoine-riard-621f2e80
+      - task-antoine-poinsot-d4ad0b5b
+      - stance-evoskuil-f06e752b
   technical_maturity:
     score: 3
-    rationale: Most early design disputes have been settled, including the coinbase
-      uniqueness mechanism, the sigop counting and the timewarp grace period.
-      Still open are the contested 64-byte transaction ban (confiscation of
-      presigned transactions, layer-2 effects, unproven benefit), the sigops
-      confiscation concern, a spec that hardcodes 2016-block periods, and many
-      test-vector gaps.
+    rationale: "The spec is Complete and many design questions are settled,
+      including the coinbase uniqueness rule, the sigop counting and the
+      timewarp grace period. Still open: confiscation concerns about the 64-byte
+      ban and the sigop limit, test vectors that no longer match the Bitcoin
+      Core implementation, and requests for wider review and
+      cross-implementation testing."
     evidence:
       - objection-sjors-provoost-fd8eedfd
       - objection-portlandhodl-14e02f6d
-      - task-antoine-riard-621f2e80
-      - stance-evoskuil-f06e752b
-      - stance-jeremyrubin-e7efb880
-      - task-l0rinc-3ee6ab2f
-      - task-antoine-riard-2db8f024
-      - task-pieter-wuille-bcf4b9bc
-  ux_exploration:
-    score: 3
-    rationale: "The user-facing effects are narrow: wallet and multi-party protocols
-      must avoid exactly 64-byte transactions and stay under 2500 legacy sigops.
-      Guidance for wallet, coinjoin and off-chain developers on these limits has
-      not been written yet."
-    evidence:
-      - task-antoine-riard-f68a3759
-      - task-antoine-riard-0ef7f54f
-      - task-antoine-riard-115810b0
       - objection-ariard-00932f59
-      - objection-ariard-6d9fa633
+      - task-sjors-09444759
+      - task-sebastian-falbesoner-b7a7ee85
+      - task-antoine-riard-9197a51b
+      - task-antoine-riard-3d6c8f34
+      - task-antoine-poinsot-6eb9806e
+  ux_exploration:
+    score: null
+    rationale: Nothing recorded yet shows work on how users or wallets meet these
+      rules. Whether that matters depends on how much wallet and off-chain
+      tooling must change to avoid 64-byte transactions and legacy sigop limits.
+    evidence: []
   implementations:
     score: 3
-    rationale: "Bitcoin Inquisition ships the rules, and the Bitcoin Core
-      implementation is open and under active review, with libbitcoin and btcd
-      implementations also referenced. The Core work still has open items: how
-      errors are reported before activation, getblocktemplate breakage on
-      regtest, the template timestamp rule and tests at the exact activation
-      boundary."
+    rationale: "Bitcoin Inquisition ships it for signet, and the Bitcoin Core
+      implementation is in review; libbitcoin and btcd implementations are also
+      mentioned. Core still has open engineering work: error reporting, a
+      getblocktemplate break on regtest, and test gaps. Mining pool and other
+      template software must still be updated to build compliant coinbases."
     evidence:
       - impl-bitcoin-inquisition
       - impl-bitcoin-core
-      - task-ariard-a58508d5
+      - objection-optout21-b154b750
       - open-question-antoine-poinsot-2363f219
-      - task-optout21-3c6ec030
       - task-fjahr-efcbeddc
-      - task-viniciuscestarii-d9cf076a
+      - task-sjors-0a36e8de
+      - task-antoine-riard-12d831c6
       - task-ariard-07a5b82a
   ecosystem_awareness:
     score: 2
-    rationale: Developer support is broad, with many concept and approach acks, and
-      mining stakeholders were consulted on the coinbase rule. Mining pools and
-      other block template software have not yet updated their coinbase
-      nLockTime and nSequence handling, and no tracking yet shows miner
-      readiness.
+    rationale: Developer support is broad, though a sizeable group opposes specific
+      parts, mainly the 64-byte ban; miners were consulted on the coinbase
+      uniqueness options. Mining pools still need to update their coinbase
+      software, and coinjoin and other multi-party protocol maintainers have not
+      yet been told about the sigop limit.
     evidence:
       - task-antoine-poinsot-48a1d5c7
-      - task-sjors-0a36e8de
-      - task-antoine-riard-12d831c6
-      - task-ajtowns-f894f238
+      - task-sjors-a3d62a7d
+      - task-antoine-riard-0ef7f54f
+      - task-antoine-riard-f68a3759
       - task-antoine-poinsot-7126d9e2
       - objection-jeremy-fbcdde1a
+      - stance-jeremyrubin-e7efb880
   coordination:
     score: 1
-    rationale: The 2500-sigop rule has been made non-standard in Bitcoin Core as
-      groundwork, but activation is largely unsettled. Open questions remain
-      over where deployment parameters live, whether to split or bundle the
-      fixes, and how long to delay, and one author has proposed freezing the
-      work until a post-quantum migration exists.
+    rationale: "Activation is undecided: there are no deployment parameters, no
+      agreement on where they belong, and no decision on whether to split the
+      fixes, bundle them with other changes or delay activation. Its author has
+      proposed freezing the work until a post-quantum migration path exists, the
+      64-byte disagreement is unresolved, and the getblocktemplate fields for
+      pools are not yet specified."
     evidence:
+      - stance-antoine-poinsot-07776c66
       - objection-jeremyrubin-8a0795af
       - open-question-ajtowns-be168c31
       - objection-antoine-riard-be97141a
-      - open-question-sjors-23a967e4
-      - stance-antoine-poinsot-07776c66
-      - task-antoine-poinsot-f7d77e5d
+      - open-question-cmp-ancp-6f51f8a2
       - task-antoine-riard-5a93cbb6
-      - task-antoine-poinsot-89325753
+      - task-antoine-poinsot-f7d77e5d
+      - task-sjors-provoost-7969e9f6
