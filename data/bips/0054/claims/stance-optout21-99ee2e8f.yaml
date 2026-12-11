@@ -1,0 +1,29 @@
+id: stance-optout21-99ee2e8f
+bip: 54
+kind: stance
+stance: concept-ack
+scope: implementation
+change:
+  url: https://github.com/bitcoin/bitcoin/pull/35793
+  title: Implement BIP 54 (Consensus Cleanup) without mainnet activation
+statement: optout21 agrees that post-quantum work should take priority, but
+  argues the Bitcoin Core pull request implementing BIP 54 without mainnet
+  activation should keep moving, so the research, review and roughly 14 ACKs
+  behind it are not wasted.
+subject:
+  name: optout21
+  type: person
+applies_to_version: 1.0.0
+source:
+  url: https://github.com/bitcoin/bitcoin/pull/35793#issuecomment-7587642361
+  type: github
+  title: Implement BIP 54 (Consensus Cleanup) without mainnet activation
+  date: 2026-12-10
+  retrieved: 2026-12-11
+  quote: I think that it would be a pity to waste the momentum and all the effort
+    that went into the present non-activation PR
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-11
+  reviewed_by: null
