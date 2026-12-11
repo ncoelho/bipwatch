@@ -204,7 +204,8 @@ const first = 'overview';
 </script>
 
 <style>
-  .title h1 { font-size: clamp(38px, 6vw, 60px); font-weight: 650; letter-spacing: -0.03em; line-height: 1.02; }
+  /* Long one-word names (CHECKTEMPLATEVERIFY) break rather than widen the page. */
+  .title h1 { font-size: clamp(38px, 6vw, 60px); font-weight: 650; letter-spacing: -0.03em; line-height: 1.02; overflow-wrap: break-word; hyphens: manual; }
   .num { font-family: var(--mono); font-weight: 500; color: var(--faint); font-size: 0.82em; letter-spacing: -0.04em; }
   .chips { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
   .details-head { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--line); }
