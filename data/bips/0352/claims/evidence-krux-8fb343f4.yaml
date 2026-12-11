@@ -1,0 +1,23 @@
+id: evidence-krux-8fb343f4
+bip: 352
+kind: evidence
+statement: A Krux issue asks for support for silent payments.
+subject:
+  name: Krux
+  type: hardware-wallet
+  url: https://github.com/selfcustody/krux
+source:
+  url: https://github.com/selfcustody/krux/issues/688
+  type: github
+  title: "[Enhancement] Silent Payments support"
+  date: 2025-09-02
+  retrieved: 2026-12-11
+  quote: "[Enhancement] Silent Payments support"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-11
+  reviewed_by: null
+tags:
+  - wallet-issue
+  - demand

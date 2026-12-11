@@ -1,0 +1,26 @@
+id: evidence-fulcrum-d905a3d2
+bip: 352
+kind: evidence
+statement: A Fulcrum issue asks for silent payment scanning support so a user
+  could connect their Cake Wallet to their own Fulcrum server.
+subject:
+  name: Fulcrum
+  type: service
+  url: https://github.com/cculianu/Fulcrum
+source:
+  url: https://github.com/cculianu/Fulcrum/issues/257
+  type: github
+  title: Silent Payment scanning [suggestion]
+  date: 2024-08-24
+  retrieved: 2026-12-11
+  quote: Is there any plans for Fulcrum to provide this scanning? it would be
+    really useful, I could connect my cake wallet to my Fulcrum for this purpose
+    then!
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-11
+  reviewed_by: null
+tags:
+  - wallet-issue
+  - demand

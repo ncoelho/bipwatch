@@ -1,0 +1,25 @@
+id: evidence-bull-bitcoin-mobile-bc2d853a
+bip: 352
+kind: evidence
+statement: A Bull Bitcoin Mobile issue asks for the ability to send to silent
+  payment addresses.
+subject:
+  name: Bull Bitcoin Mobile
+  type: wallet
+  url: https://github.com/SatoshiPortal/bullbitcoin-mobile
+source:
+  url: https://github.com/SatoshiPortal/bullbitcoin-mobile/issues/308
+  type: github
+  title: Silent Payment send support
+  date: 2024-06-06
+  retrieved: 2026-12-11
+  quote: being able to send to a Silent Payment address sounds doable and would
+    help adoption in the ecosystem
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-11
+  reviewed_by: null
+tags:
+  - wallet-issue
+  - demand
