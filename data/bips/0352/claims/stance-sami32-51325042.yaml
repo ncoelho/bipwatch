@@ -1,0 +1,25 @@
+id: stance-sami32-51325042
+bip: 352
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Sami32 would like Green Wallet to support Silent Payments,
+  interoperating with Cake Wallet and BitBox02, and calls it a great feature to
+  have in 2025.
+subject:
+  name: Sami32
+  type: person
+applies_to_version: 1.0.1
+source:
+  url: https://github.com/Blockstream/green_android/issues/209#issuecomment-2459267728
+  type: github
+  title: "Feature Request [privacy]: Add support for BIP-352 Silent Payments"
+  date: 2024-11-06
+  retrieved: 2026-12-12
+  quote: If we could finally use Green Wallet for Silent Payment with Cake Wallet
+    and BitBox02 it will be great feature support for 2025
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

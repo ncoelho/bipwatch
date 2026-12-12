@@ -1,0 +1,26 @@
+id: stance-bullishnode-6b2bbfdb
+bip: 352
+kind: stance
+stance: concept-ack
+scope: implementation
+change:
+  url: https://github.com/SatoshiPortal/bullbitcoin-mobile/pull/308
+  title: Silent Payment send support
+statement: BullishNode supports adding Silent Payments send support to the
+  software under discussion, with receive support to follow later.
+subject:
+  name: BullishNode
+  type: person
+applies_to_version: 1.0.0
+source:
+  url: https://github.com/SatoshiPortal/bullbitcoin-mobile/issues/308#issuecomment-2153041366
+  type: github
+  title: Silent Payment send support
+  date: 2024-06-06
+  retrieved: 2026-12-12
+  quote: Ack for Send Support.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
