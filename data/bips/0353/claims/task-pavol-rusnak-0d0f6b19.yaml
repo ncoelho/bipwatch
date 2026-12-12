@@ -1,0 +1,26 @@
+id: task-pavol-rusnak-0d0f6b19
+bip: 353
+kind: task
+status: open
+area: engineering
+part_of: wallet support
+statement: Implement server-side code in the wallet that resolves BIP 353 DNS
+  TXT records, since browser JavaScript cannot query DNS directly, so the wallet
+  can send to BIP 353 names.
+subject:
+  name: Pavol Rusnak
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/lnbits/lnbits/issues/2582#issuecomment-2225557616
+  type: github
+  title: Support sending to BIP-353 (DNS Payment Instructions)
+  date: 2024-07-12
+  retrieved: 2026-12-12
+  quote: It is not possible to access DNS from Javascript, so this would require a
+    server-side code that reads the DNS TXT record.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

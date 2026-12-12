@@ -1,0 +1,24 @@
+id: task-pavol-rusnak-6809bbd2
+bip: 353
+kind: task
+status: open
+area: engineering
+part_of: wallet support
+statement: Implement sending to BIP 353 human-readable names in the wallet,
+  which first requires support for sending to BOLT12 offers.
+subject:
+  name: Pavol Rusnak
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/lnbits/lnbits/issues/2582
+  type: github
+  title: Support sending to BIP-353 (DNS Payment Instructions)
+  date: 2024-07-12
+  retrieved: 2026-12-12
+  quote: "We need to implement #2581 first (sending to Bolt12 offers)"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

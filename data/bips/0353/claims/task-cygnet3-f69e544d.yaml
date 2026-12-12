@@ -1,0 +1,27 @@
+id: task-cygnet3-f69e544d
+bip: 353
+kind: task
+status: open
+area: engineering
+part_of: wallet support
+statement: Give Dana wallet users a way to request deletion of the BIP 353 DNS
+  records registered for them through danawallet.app, so unused names can be
+  invalidated.
+subject:
+  name: cygnet3
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/cygnet3/dana/issues/235#issuecomment-3777804931
+  type: github
+  title: Let user delete BIP353 registered with danawallet.app
+  date: 2026-01-21
+  retrieved: 2026-12-12
+  quote: we need to think about a way to invalidate unused Dana addresses. For now
+    I can manually delete the DNS records, but users need a way to request
+    deletion I think
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
