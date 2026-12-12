@@ -1,0 +1,24 @@
+id: stance-andrew-poelstra-cef042d9
+bip: 352
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Andrew Poelstra says he likes the Silent Payments protocol, citing
+  this as enough reason to add first-class support for silent payment address
+  prefixes to rust-bech32.
+subject:
+  name: Andrew Poelstra
+  type: person
+applies_to_version: 1.0.0
+source:
+  url: https://github.com/rust-bitcoin/rust-bitcoin/issues/2778#issuecomment-2118839781
+  type: github
+  title: Silent payments addresses (BIP352)
+  date: 2024-05-18
+  retrieved: 2026-12-12
+  quote: maybe "Andrew likes this protocol and Clark agrees" is sufficient
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

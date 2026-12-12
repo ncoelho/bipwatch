@@ -1,0 +1,28 @@
+id: stance-michael1011-bc2d853a
+bip: 352
+kind: stance
+stance: concept-ack
+scope: implementation
+change:
+  url: https://github.com/SatoshiPortal/bullbitcoin-mobile/pull/308
+  title: Silent Payment send support
+statement: michael1011 asks for the wallet to add support for sending to Silent
+  Payment addresses. They argue that send support is doable and would help
+  adoption of Silent Payments in the ecosystem.
+subject:
+  name: michael1011
+  type: person
+applies_to_version: 1.0.0
+source:
+  url: https://github.com/SatoshiPortal/bullbitcoin-mobile/issues/308
+  type: github
+  title: Silent Payment send support
+  date: 2024-06-06
+  retrieved: 2026-12-12
+  quote: being able to send to a Silent Payment address sounds doable and would
+    help adoption in the ecosystem
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

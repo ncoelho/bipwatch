@@ -1,0 +1,30 @@
+id: stance-tcharding-37c506af
+bip: 352
+kind: stance
+stance: conditional
+condition: His review questions are answered first, including how the crate
+  relates to the other Rust BIP 352 crates.
+scope: implementation
+change:
+  url: https://github.com/rust-bitcoin/rust-bitcoin/pull/2778
+  title: Silent payments addresses (BIP352)
+statement: tcharding reviewed the bdk-sp silent payments crate, which implements
+  BIP 352, and judged the code fit to be brought into the organization once his
+  open questions are addressed.
+subject:
+  name: tcharding
+  type: person
+applies_to_version: 1.0.2
+source:
+  url: https://github.com/rust-bitcoin/rust-bitcoin/issues/2778#issuecomment-3931145568
+  type: github
+  title: Silent payments addresses (BIP352)
+  date: 2026-02-20
+  retrieved: 2026-12-12
+  quote: From 30 minutes looking around IMO the code is in a fit state to be
+    brought into the org. After questions above are addressed.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

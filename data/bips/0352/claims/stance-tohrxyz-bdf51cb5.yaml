@@ -1,0 +1,24 @@
+id: stance-tohrxyz-bdf51cb5
+bip: 352
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: tohrxyz supports Silent Payments as a needed privacy improvement and
+  asked the Green wallet to adopt it to widen its use.
+subject:
+  name: tohrxyz
+  type: person
+applies_to_version: 1.0.0
+source:
+  url: https://github.com/Blockstream/green_android/issues/209
+  type: github
+  title: "Feature Request [privacy]: Add support for BIP-352 Silent Payments"
+  date: 2024-05-31
+  retrieved: 2026-12-12
+  quote: I'm requesting adding support for this feature, to widen the adoption of
+    privacy option on bitcoin.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

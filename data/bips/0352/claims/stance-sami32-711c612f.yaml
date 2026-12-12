@@ -1,0 +1,26 @@
+id: stance-sami32-711c612f
+bip: 352
+kind: stance
+stance: concept-ack
+scope: implementation
+change:
+  url: https://github.com/SatoshiPortal/bullbitcoin-mobile/pull/308
+  title: Silent Payment send support
+statement: Sami32 asked for Silent Payments (BIP 352) send support to be added
+  to the wallet discussed in the thread, calling it a nice feature to add.
+subject:
+  name: Sami32
+  type: person
+applies_to_version: 1.0.1
+source:
+  url: https://github.com/SatoshiPortal/bullbitcoin-mobile/issues/308#issuecomment-2564280919
+  type: github
+  title: Silent Payment send support
+  date: 2024-12-28
+  retrieved: 2026-12-12
+  quote: "**Silent Payments** would be a nice feature add IMHO."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
