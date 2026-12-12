@@ -1,0 +1,26 @@
+id: stance-pythcoiner-53947be7
+bip: 138
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2300
+  title: "bip138: clarify key selection and apply exclusions across expressions"
+statement: pythcoiner approved the pull request amending BIP 138 to clarify key
+  selection and apply key exclusions across expressions.
+subject:
+  name: pythcoiner
+  type: person
+applies_to_version: 0.1.2
+source:
+  url: https://github.com/bitcoin/bips/pull/2300#issuecomment-5813734528
+  type: github
+  title: "bip138: clarify key selection and apply exclusions across expressions"
+  date: 2026-09-24
+  retrieved: 2026-12-12
+  quote: ACK bf63b1d9
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
