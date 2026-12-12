@@ -1,0 +1,26 @@
+id: task-ikmckenz-5e023bd6
+bip: 93
+kind: task
+status: addressed
+area: engineering
+part_of: wallet support
+statement: "Add minimal codex32 support to Sparrow wallet: import a single
+  codex32 secret share and use it to generate addresses and sign transactions."
+subject:
+  name: ikmckenz
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/sparrowwallet/sparrow/issues/1525
+  type: github
+  title: "Feature request: Support BIP93 (codex32)"
+  date: 2024-10-25
+  retrieved: 2026-12-12
+  quote: Minimal support for BIP93 would include the ability to load the single
+    secret share in the codex32 format, and then generate addresses and sign
+    transactions from there.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

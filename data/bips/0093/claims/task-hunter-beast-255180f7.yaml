@@ -1,0 +1,26 @@
+id: task-hunter-beast-255180f7
+bip: 93
+kind: task
+status: open
+area: engineering
+part_of: wallet support
+statement: Add codex32 seed backup and restore support to the wallet, including
+  QR code support for codex32 strings.
+subject:
+  name: Hunter Beast
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitmask-stack/bitmask-core/issues/451
+  type: github
+  title: Codex32
+  date: 2024-02-23
+  retrieved: 2026-12-12
+  quote: Support
+    [Codex32](https://blog.blockstream.com/codex32-a-shamir-secret-sharing-scheme/)
+    within the wallet. Also include QR support.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

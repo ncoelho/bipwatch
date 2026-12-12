@@ -1,0 +1,24 @@
+id: task-ikmckenz-619df748
+bip: 93
+kind: task
+status: open
+area: engineering
+part_of: wallet support
+statement: Add support in Sparrow wallet for recovering a seed by importing
+  k-of-n codex32 shares.
+subject:
+  name: ikmckenz
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/sparrowwallet/sparrow/issues/1525#issuecomment-3633818384
+  type: github
+  title: "Feature request: Support BIP93 (codex32)"
+  date: 2025-12-09
+  retrieved: 2026-12-12
+  quote: What is still missing is importing from k-of-n (non-secret) shares
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
