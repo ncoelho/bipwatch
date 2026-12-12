@@ -1,0 +1,28 @@
+id: stance-craig-raw-1d73139c
+bip: 392
+kind: stance
+stance: approach-ack
+scope: proposal
+statement: Craig Raw defends the BIP's design choices, including a dedicated
+  spscan/spspend key expression, a wallet birthday and explicit labels. He
+  argues the new key expression gives a better user experience than WIF and hex
+  keys, that a birthday is needed to make scanning-based recovery practical, and
+  that labels must be listed because BIP352 defines no gap limit.
+subject:
+  name: Craig Raw
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2047#issuecomment-3738145017
+  type: github
+  title: "BIP392: Silent Payment Output Script Descriptors"
+  date: 2026-01-12
+  retrieved: 2026-12-12
+  quote: If silent payments wallets are to be a major new type of wallet
+    (alongside BIP32-style HD wallets), I believe the benefits listed above
+    warrant a new key expression for a better user experience.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
