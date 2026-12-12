@@ -1,0 +1,27 @@
+id: stance-shinobi-57fe37e9
+bip: 360
+kind: stance
+stance: nack
+scope: proposal
+statement: shinobi opposes deploying P2MR as a standalone first phase without a
+  post-quantum (SHRINCS) spending path. He argues it offers no protection beyond
+  existing hashed ECC address types and does not get users to real safety.
+subject:
+  name: shinobi
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/a-two-phases-approach-to-the-potential-cryptography-upgrade/3495/7
+  type: forum
+  title: A two phases approach to the potential cryptography upgrade
+  date: 2026-12-11
+  retrieved: 2026-12-12
+  quote: It just makes no logical sense from the perspective of providing a short
+    term protective method that already exists now, without doing anything to
+    help get people to a place that is ACTUALLY robustly safe by including a
+    SHRINCS spending path.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
