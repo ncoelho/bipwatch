@@ -1,0 +1,27 @@
+id: open-question-reardencode-400c1b1e
+bip: 360
+kind: open-question
+status: open
+area: design
+part_of: pq signature bip
+statement: Decide whether the rule that witness elements may be oversized but
+  never copied or created ('consume, never produce') is the right way to admit
+  large SHRINCS signatures into tapscript alongside P2MR.
+subject:
+  name: reardencode
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/hashcover-and-beyond-a-three-tier-path-with-shrincs-bigger-curves-and-tripwires/3567/1
+  type: forum
+  title: "Hashcover and beyond: a three-tier path with SHRINCS, bigger curves, and
+    tripwires"
+  date: 2026-12-11
+  retrieved: 2026-12-12
+  quote: the consume-but-never-produce rule for large elements, and whether it is
+    the right way to admit large signatures into tapscript
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

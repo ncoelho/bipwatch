@@ -1,0 +1,26 @@
+id: objection-devdavidejesus-3cd49510
+bip: 360
+kind: objection
+status: open
+area: engineering
+statement: Remove the empty-script rejection in tapleaf_hash() of the Python
+  reference implementation so the empty-leaf test vector, which is valid under
+  BIP 341, is accepted.
+subject:
+  name: devdavidejesus
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2394#issuecomment-7618787339
+  type: github
+  title: "bip360: validate leafVersion and path bounds in p2mr.py"
+  date: 2026-12-11
+  retrieved: 2026-12-12
+  quote: "keeping the existing `if not script: raise` check in `tapleaf_hash()`
+    would reject `p2mr_empty_leaf_script`, the empty-leaf vector added by #2387
+    and #2408, which is valid under BIP 341."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
