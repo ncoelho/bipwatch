@@ -1,0 +1,27 @@
+id: task-optout-df2389c2
+bip: 39
+kind: task
+status: open
+area: writing
+part_of: native-language display wordlists
+statement: Submit the display-wordlist scheme as a BIP draft that limits legacy
+  BIP 39 non-English lists to import-only use and freezes the wordlists after
+  submission.
+subject:
+  name: optout
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/bip39-native-language-display-wordlists-mapped-to-canonical-english/2637/2
+  type: forum
+  title: BIP39 native-language display wordlists mapped to canonical English
+  date: 2026-06-23
+  retrieved: 2026-12-12
+  quote: this should be submitted as a BIP. It should also mandate that BIP39
+    non-English support should not be used, or at most as import-only (but never
+    display/export in that format).
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

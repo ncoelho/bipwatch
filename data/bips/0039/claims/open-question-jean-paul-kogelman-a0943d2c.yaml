@@ -1,0 +1,25 @@
+id: open-question-jean-paul-kogelman-a0943d2c
+bip: 39
+kind: open-question
+status: addressed
+area: design
+statement: Decide whether a wallet creation timestamp, like the one MultiBit HD
+  records alongside the mnemonic to reduce blockchain scanning on restore,
+  should be part of BIP 39.
+subject:
+  name: Jean-Paul Kogelman
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/8349e85f-838a-4d93-9302-48b12af03940@me.com/
+  type: mailing-list
+  title: "[RFC] Proposal: Base58 encoded HD Wallet root key with optional encryption"
+  date: 2014-03-12
+  retrieved: 2026-12-12
+  quote: So this is specific to MultiBit HD? Wouldn't it be better to include this
+    into the BIP?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

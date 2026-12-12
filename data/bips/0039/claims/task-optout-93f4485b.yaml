@@ -1,0 +1,26 @@
+id: task-optout-93f4485b
+bip: 39
+kind: task
+status: open
+area: research
+part_of: native-language display wordlists
+statement: Measure how many seedphrases composed of shared words produce a valid
+  checksum under both the display-list scheme and the existing BIP 39
+  non-English lists.
+subject:
+  name: optout
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/bip39-native-language-display-wordlists-mapped-to-canonical-english/2637/2
+  type: forum
+  title: BIP39 native-language display wordlists mapped to canonical English
+  date: 2026-06-23
+  retrieved: 2026-12-12
+  quote: It would be an interesting exercise, to see how many combinations exists
+    that produce a valid checksum in both schemes
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

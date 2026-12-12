@@ -1,0 +1,26 @@
+id: objection-thomas-voegtlin-78f77ce7
+bip: 39
+kind: objection
+status: addressed
+area: design
+statement: Decide whether the mnemonic checksum should be independent of the
+  wordlist (for example a brute-force hash condition) rather than tied to a
+  standard wordlist, to avoid collisions as wordlists in many languages are
+  added.
+subject:
+  name: Thomas Voegtlin
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/52DDB8AB.4010103@gmx.de/
+  type: mailing-list
+  title: "BIP0039: Final call"
+  date: 2014-01-21
+  retrieved: 2026-12-12
+  quote: IMO the right approach is to implement checksums that do not depend on
+    the wordlist (eg the 'brute force' method, Hash(mnemonic||1) mod 2^k == 0 )
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

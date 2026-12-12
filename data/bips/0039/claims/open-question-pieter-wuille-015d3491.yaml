@@ -1,0 +1,27 @@
+id: open-question-pieter-wuille-015d3491
+bip: 39
+kind: open-question
+status: addressed
+area: design
+statement: Decide whether the mnemonic-to-seed transformation needs to be
+  bidirectional or can be one-way, which allows better security properties.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAPg+sBiuLJJV3pB-EF3O9sgB_Z3tuLhEg9k=A9mcxJvgy3UQSw@mail.gmail.com/
+  type: mailing-list
+  title: Proposal to replace BIP0039
+  date: 2013-10-26
+  retrieved: 2026-12-12
+  quote: |-
+    I wonder why we want the transformation
+    to be bidirectional? If it is just about generating master seeds, one
+    direction should be enough, and allows far nicer properties w.r.t.
+    security.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

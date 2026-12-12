@@ -1,0 +1,23 @@
+id: task-gregory-maxwell-8aaa6945
+bip: 39
+kind: task
+status: addressed
+area: design
+statement: Choose wordlist words so that mnemonics do not trip censorware or
+  content filters, avoiding potentially offensive or sensitive words.
+subject:
+  name: Gregory Maxwell
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAAS2fgSc=k-vKk=1xfCeohtTspmjqx9VT3C6nu_OqKVtecbyJg@mail.gmail.com/
+  type: mailing-list
+  title: BIP0039 Mnemonic code for generating deterministic keys
+  date: 2013-09-10
+  retrieved: 2026-12-12
+  quote: Not running afoul of various censorware filters should be a design target too
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

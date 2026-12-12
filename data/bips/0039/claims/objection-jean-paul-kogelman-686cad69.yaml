@@ -1,0 +1,26 @@
+id: objection-jean-paul-kogelman-686cad69
+bip: 39
+kind: objection
+status: addressed
+area: design
+statement: Decide whether BIP 39 should detect passphrase typos, since a
+  mistyped passphrase silently produces a different, empty wallet instead of an
+  error.
+subject:
+  name: Jean-Paul Kogelman
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/44fcb02b-3784-45a6-816a-312c78d940cd@me.com/
+  type: mailing-list
+  title: "[RFC] Proposal: Base58 encoded HD Wallet root key with optional encryption"
+  date: 2014-03-12
+  retrieved: 2026-12-12
+  quote: So upon entering a password with a typo, the user will not be notified of
+    an error, but be presented with a wallet balance of 0, after the blockchain
+    has been scanned.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

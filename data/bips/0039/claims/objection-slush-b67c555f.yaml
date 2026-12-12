@@ -1,0 +1,26 @@
+id: objection-slush-b67c555f
+bip: 39
+kind: objection
+status: addressed
+area: design
+statement: Decide whether the mnemonic should carry wallet metadata, or whether
+  wallets should instead find used BIP32 addresses with a generic gap-limit scan
+  on import.
+subject:
+  name: slush
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAJna-Hj+q7oyTj8SWiVESPt5Web-mLuDhv7yA8zF5wRD81aBXA@mail.gmail.com/
+  type: mailing-list
+  title: Proposal to replace BIP0039
+  date: 2013-10-31
+  retrieved: 2026-12-12
+  quote: |-
+    For the reason that I think this is the only sane algorithm of general use
+    of bip32 space, I still don't see why we do need some extra metadata.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

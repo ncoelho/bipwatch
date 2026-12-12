@@ -1,0 +1,27 @@
+id: objection-optout-be8150b6
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: native-language display wordlists
+statement: Resolve the ambiguity from display-list words that also appear in
+  existing BIP 39 non-English wordlists, where a seedphrase made only of shared
+  words cannot be attributed to one scheme.
+subject:
+  name: optout
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/bip39-native-language-display-wordlists-mapped-to-canonical-english/2637/2
+  type: forum
+  title: BIP39 native-language display wordlists mapped to canonical English
+  date: 2026-06-23
+  retrieved: 2026-12-12
+  quote: Having some of the same words as in the BIP39 lists is unfortunate,
+    because a seedphrase can be composed of words that are all present in both
+    lists, making it impossible to decide which scheme is used.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

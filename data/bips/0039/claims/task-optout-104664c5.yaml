@@ -1,0 +1,26 @@
+id: task-optout-104664c5
+bip: 39
+kind: task
+status: open
+area: engineering
+part_of: wallet support
+statement: Add BIP 39 checksum-correction functionality to hardware signing
+  devices, so manually generated seed phrases can be completed with a warning
+  and a confirmation step.
+subject:
+  name: optout
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/towards-new-self-custody-best-practices/2768/2
+  type: forum
+  title: Towards New Self-Custody Best Practices
+  date: 2026-08-07
+  retrieved: 2026-12-12
+  quote: A potential beneficial effect on the industry would be if any (most)
+    hardware devices would offer the checksum correction functionality.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

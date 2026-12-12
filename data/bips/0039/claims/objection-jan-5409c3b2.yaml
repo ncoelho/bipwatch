@@ -1,0 +1,25 @@
+id: objection-jan-5409c3b2
+bip: 39
+kind: objection
+status: open
+area: design
+statement: Consider removing the words 'public', 'private' and 'secret' from the
+  wordlist, since they could confuse users when encoding keys.
+subject:
+  name: jan
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/87iowuuof9.fsf@gmail.com/
+  type: mailing-list
+  title: BIP39 word list
+  date: 2013-10-18
+  retrieved: 2026-12-12
+  quote: |-
+    The words 'public', 'private' and 'secret' could be confusing when
+    encoding public and private keys.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

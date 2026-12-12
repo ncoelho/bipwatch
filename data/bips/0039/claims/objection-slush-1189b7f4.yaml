@@ -1,0 +1,26 @@
+id: objection-slush-1189b7f4
+bip: 39
+kind: objection
+status: addressed
+area: design
+statement: Avoid a mnemonic scheme that requires 'mining' valid mnemonics, as
+  proposed by Thomas Voegtlin, because generating them is too costly for
+  embedded microcontrollers such as hardware wallets.
+subject:
+  name: slush
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAJna-Hj-jjcVB6jSXyy2Epy=ojKsZCo0Dor+5-=RTG4RtC4LSw@mail.gmail.com/
+  type: mailing-list
+  title: Proposal to replace BIP0039
+  date: 2013-10-31
+  retrieved: 2026-12-12
+  quote: the way how the mnemonic is "mined" in Thomas proposal prevents usage in
+    embedded devices, because difficulty of generating proper mnemonic is simply
+    too high for embedded microcontrollers.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

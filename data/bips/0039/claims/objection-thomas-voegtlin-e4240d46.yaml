@@ -1,0 +1,26 @@
+id: objection-thomas-voegtlin-e4240d46
+bip: 39
+kind: objection
+status: open
+area: design
+statement: Resolve the inconsistency that BIP 39 derives keys from a hash of the
+  phrase but computes its checksum from word indices, which forces a fixed
+  wordlist and gives neither wordlist flexibility nor a bidirectional mapping.
+subject:
+  name: Thomas Voegtlin
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/550057FD.6030402@electrum.org/
+  type: mailing-list
+  title: Electrum 2.0 has been tagged
+  date: 2015-03-11
+  retrieved: 2026-12-12
+  quote: |-
+    The BIP39 checksum uses (1), and it does requires a fixed
+    wordlist. This is just plainly inconsistent.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

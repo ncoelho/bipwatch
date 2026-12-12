@@ -1,0 +1,24 @@
+id: task-slush-22353cb3
+bip: 39
+kind: task
+status: addressed
+area: design
+statement: Update the BIP 39 wordlist to remove the roughly 90 visually similar
+  word pairs flagged by the new similarity unit test.
+subject:
+  name: slush
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAJna-Hh_MMfW3W4tKHnAL3xd8Pbvkv6MGfOArFfxGzwcjDis1w@mail.gmail.com/
+  type: mailing-list
+  title: BIP39 word list
+  date: 2013-10-23
+  retrieved: 2026-12-12
+  quote: Right now it identifies ~90 similar pairs in current wordlist, I'll
+    update wordlist tomorrow to pass this test.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

@@ -1,0 +1,24 @@
+id: objection-peter-todd-d6e47820
+bip: 39
+kind: objection
+status: addressed
+area: design
+statement: Consider having the device grind the seed generation (e.g. requiring
+  8 hash bits to be zero) so mnemonics carry a checksum that can be verified
+  without the wordlist.
+subject:
+  name: Peter Todd
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20140124090532.GB15398@savin/
+  type: mailing-list
+  title: "BIP0039: Final call"
+  date: 2014-01-24
+  retrieved: 2026-12-12
+  quote: Surely the trezor can bruteforce, say, 8 bits == 0.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: objection-thomas-voegtlin-68e13e62
+bip: 39
+kind: objection
+status: addressed
+area: design
+statement: Decide whether the mnemonic should encode a version number so wallets
+  know which BIP32 tree structure or derivation scheme the seed uses.
+subject:
+  name: Thomas Voegtlin
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/52721F47.30206@gmx.de/
+  type: mailing-list
+  title: Proposal to replace BIP0039
+  date: 2013-10-31
+  retrieved: 2026-12-12
+  quote: |-
+    I want to include a version number in the seed phrase because there are
+    multiple ways to define the tree structure used with BIP32.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

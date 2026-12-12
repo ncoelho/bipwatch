@@ -1,0 +1,23 @@
+id: objection-mark-friedenbach-acf36ab0
+bip: 39
+kind: objection
+status: addressed
+area: ux
+statement: Sanitize the BIP 39 English wordlist so it contains no words that
+  could form offensive phrases in generated mnemonics.
+subject:
+  name: Mark Friedenbach
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/522F9EC9.7020008@monetize.io/
+  type: mailing-list
+  title: BIP0039 Mnemonic code for generating deterministic keys
+  date: 2013-09-10
+  retrieved: 2026-12-12
+  quote: obligatory link about the failures of unsanitized word lists
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
