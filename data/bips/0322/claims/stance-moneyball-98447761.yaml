@@ -1,0 +1,28 @@
+id: stance-moneyball-98447761
+bip: 322
+kind: stance
+stance: needs-research
+scope: implementation
+change:
+  url: https://github.com/bitcoindevkit/bdk_wallet/pull/150
+  title: "Feature Proposal: BIP322 message signing"
+statement: moneyball thinks the BDK project should study the controversy around
+  message signing first, citing Trezor's and Blue Wallet's reversal over AOPP,
+  before deciding whether to add BIP 322 message signing support.
+subject:
+  name: moneyball
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoindevkit/bdk_wallet/issues/150#issuecomment-2784711264
+  type: github
+  title: "Feature Proposal: BIP322 message signing"
+  date: 2023-05-23
+  retrieved: 2026-12-12
+  quote: It seems the BDK project should study this to make sure there is comfort
+    in supporting it.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

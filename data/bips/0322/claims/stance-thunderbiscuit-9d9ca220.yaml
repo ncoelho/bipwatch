@@ -1,0 +1,25 @@
+id: stance-thunderbiscuit-9d9ca220
+bip: 322
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: thunderbiscuit considers general-purpose message signing useful and
+  sees BIP 322 as the current standard for achieving it, supporting its adoption
+  in BDK.
+subject:
+  name: thunderbiscuit
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoindevkit/bdk_wallet/issues/150#issuecomment-2784711313
+  type: github
+  title: "Feature Proposal: BIP322 message signing"
+  date: 2023-05-29
+  retrieved: 2026-12-12
+  quote: General-purpose message signing is a useful feature IMO, and BIP-322
+    looks like the current standard for achieving that.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

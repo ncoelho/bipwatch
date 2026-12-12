@@ -1,0 +1,26 @@
+id: stance-tomunchained-f23a0269
+bip: 322
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: tomunchained supports BIP 322 as the standard for signing messages
+  with multisig addresses. He calls it an important feature for users and says
+  it has no competing proposal.
+subject:
+  name: tomunchained
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/sparrowwallet/sparrow/issues/1715#issuecomment-2873594044
+  type: github
+  title: "Feature Request: BIP322 message signing for multisig addresses"
+  date: 2025-05-12
+  retrieved: 2026-12-12
+  quote: I believe it's well recognized as being the way to go for signing
+    messages for multisig addresses, as the proposal stands alone without any
+    competition.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

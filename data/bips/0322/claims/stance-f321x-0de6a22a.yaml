@@ -1,0 +1,29 @@
+id: stance-f321x-0de6a22a
+bip: 322
+kind: stance
+stance: concept-ack
+scope: implementation
+change:
+  url: https://github.com/bitcoindevkit/bdk_wallet/pull/150
+  title: "Feature Proposal: BIP322 message signing"
+statement: f321x asked for BIP 322 message signing to be added to BDK. They
+  argue it would make it easier for exchanges to build wallets that verify
+  address ownership, as Swiss exchange services are legally required to do, and
+  would let BDK-based wallets sign messages manually.
+subject:
+  name: f321x
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoindevkit/bdk_wallet/issues/150
+  type: github
+  title: "Feature Proposal: BIP322 message signing"
+  date: 2023-05-23
+  retrieved: 2026-12-12
+  quote: It would probably be much easier for the exchanges to build good wallets
+    with simple ux with bdk if it supported message signing.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
