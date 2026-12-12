@@ -1,0 +1,26 @@
+id: task-christopher-allen-dd715dfa
+bip: 329
+kind: task
+status: addressed
+area: design
+statement: Extend the label export so it can carry accounting-relevant
+  transaction details that can be merged with chain and price data in plain-text
+  accounting tools.
+subject:
+  name: Christopher Allen
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CACrqygDR4sGX8oY=BT9K_RSYCjsG0P-YBpi-sY5cuM8LBvsQtQ@mail.gmail.com/
+  type: mailing-list
+  title: "BIP Proposal: Wallet Labels Export Format"
+  date: 2022-08-29
+  retrieved: 2026-12-12
+  quote: More ideally, if there were additional details that I could merge in from
+    my wallet export, such as payer and payee, notes, etc. it would make my
+    accounting much easier.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

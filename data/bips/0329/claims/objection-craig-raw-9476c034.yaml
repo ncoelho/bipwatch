@@ -1,0 +1,30 @@
+id: objection-craig-raw-9476c034
+bip: 329
+kind: objection
+status: open
+area: design
+part_of: wallet label synchronization
+statement: Reconsider Nostr as the reference transport for label synchronization
+  in favour of a transport that puts privacy first, for example with ephemeral
+  storage or OHTTP.
+subject:
+  name: Craig Raw
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAPR5oBMgNRJQbnkj1-bV7AVpDYB+JKQ2M5_3aKUUJ=zjH9XWzw@mail.gmail.com/
+  type: mailing-list
+  title: "[BIP Proposal] Wallet label synchronization (BIP-329 records over
+    encrypted stores)"
+  date: 2026-09-14
+  retrieved: 2026-12-12
+  quote: |-
+    However, I'm unconvinced Nostr should be the
+    reference transport. Nostr optimizes for censorship resistance over
+    everything else; IMO financial data sharing should optimize for privacy
+    over everything else
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: open-question-jakub-183e1d4d
+bip: 329
+kind: open-question
+status: open
+area: design
+part_of: wallet label synchronization
+statement: Decide whether label sync encryption keys should by default be
+  derived from the descriptor itself or from an independent random sync secret.
+subject:
+  name: Jakub
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/afe6b286-427b-4bae-b7ba-b0c29623ea41n@googlegroups.com/
+  type: mailing-list
+  title: "[BIP Proposal] Wallet label synchronization (BIP-329 records over
+    encrypted stores)"
+  date: 2026-09-13
+  retrieved: 2026-12-12
+  quote: Which should be the mandated default?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

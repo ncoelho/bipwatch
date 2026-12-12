@@ -1,0 +1,26 @@
+id: task-craig-raw-35b7181b
+bip: 329
+kind: task
+status: open
+area: writing
+statement: Correct the transaction `value` field description, which says the
+  value could be zero for a consolidation transaction, when in fact it reflects
+  the (non-zero) transaction fee.
+subject:
+  name: Craig Raw
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1750#discussion_r1944820633
+  type: github
+  title: "BIP329: add optional data fields, fix a JSON type"
+  date: 2025-02-06
+  retrieved: 2026-12-12
+  quote: in the case of a consolidation transaction this will reflect the
+    transaction fee, which is unlikely to be zero, so this should be amended to
+    be clearer.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

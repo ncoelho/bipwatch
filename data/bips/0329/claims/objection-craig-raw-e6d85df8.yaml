@@ -1,0 +1,24 @@
+id: objection-craig-raw-e6d85df8
+bip: 329
+kind: objection
+status: addressed
+area: design
+statement: Decide between CSV and JSON for the label export format, weighing
+  whether users can edit labels in tools like Excel against parsing robustness
+  and adoption by wallets.
+subject:
+  name: Craig Raw
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAPR5oBORj5pzuBvksCfpT8V_6D=s21TVQHyCET4+GdcxLuHPUw@mail.gmail.com/
+  type: mailing-list
+  title: "BIP Proposal: Wallet Labels Export Format"
+  date: 2022-08-25
+  retrieved: 2026-12-12
+  quote: If this is to be achieved, it immediately rules out JSON as a data format.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

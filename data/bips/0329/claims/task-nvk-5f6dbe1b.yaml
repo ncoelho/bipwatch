@@ -1,0 +1,24 @@
+id: task-nvk-5f6dbe1b
+bip: 329
+kind: task
+status: open
+area: design
+statement: Consider adding an optional weighted average cost (WAC) field, and
+  other common accounting fields, to the additional fields section.
+subject:
+  name: nvk
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1750#issuecomment-2612749547
+  type: github
+  title: "BIP329: add optional data fields, fix a JSON type"
+  date: 2025-01-24
+  retrieved: 2026-12-12
+  quote: would go even further with added WAC optional field and attempt to cover
+    as much common accounting needs
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

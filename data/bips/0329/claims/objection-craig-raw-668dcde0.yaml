@@ -1,0 +1,30 @@
+id: objection-craig-raw-668dcde0
+bip: 329
+kind: objection
+status: open
+area: design
+part_of: wallet label synchronization
+statement: Decide whether label synchronization should instead be scoped as part
+  of a general inter-wallet communication specification that also covers PSBT
+  sharing, multisig setup and payment confirmations, since scope affects every
+  other design decision.
+subject:
+  name: Craig Raw
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAPR5oBMgNRJQbnkj1-bV7AVpDYB+JKQ2M5_3aKUUJ=zjH9XWzw@mail.gmail.com/
+  type: mailing-list
+  title: "[BIP Proposal] Wallet label synchronization (BIP-329 records over
+    encrypted stores)"
+  date: 2026-09-14
+  retrieved: 2026-12-12
+  quote: |-
+    In my opinion this use case should be addressed as part of a general
+    specification for inter-wallet communication, including similar use cases
+    for PSBT sharing, multisig setup and payment confirmations.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

@@ -1,0 +1,24 @@
+id: objection-ali-sherief-e4bb2e1f
+bip: 329
+kind: objection
+status: open
+area: design
+statement: Add a version identifier, possibly with reserved flag bits, so the
+  export format can be extended later without compatibility problems.
+subject:
+  name: Ali Sherief
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20220824190958.gklg3riadci3ttgm@artanis/
+  type: mailing-list
+  title: "BIP Proposal: Wallet Labels Export Format"
+  date: 2022-08-24
+  retrieved: 2026-12-12
+  quote: Convert the header into a version line with optional flags, otherwise
+    nobody can extend this format without compatibility issues (!)
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

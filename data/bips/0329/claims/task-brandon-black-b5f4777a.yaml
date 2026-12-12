@@ -1,0 +1,26 @@
+id: task-brandon-black-b5f4777a
+bip: 329
+kind: task
+status: addressed
+area: design
+statement: Decide whether the label export format should carry wallet
+  descriptors, so one file can identify or transfer a wallet and tell apart
+  labels from several sub-accounts.
+subject:
+  name: Brandon Black
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/YwZKdVhhA2iTpHsn@console/
+  type: mailing-list
+  title: "BIP Proposal: Wallet Labels Export Format"
+  date: 2022-08-24
+  retrieved: 2026-12-12
+  quote: |-
+    It seems like the format would be more useful if it also included
+    descriptors so that a single file could be used to transfer a wallet.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

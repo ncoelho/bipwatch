@@ -1,0 +1,24 @@
+id: objection-ali-sherief-dd25463e
+bip: 329
+kind: objection
+status: addressed
+area: design
+statement: Add an explicit item type field to each record so importers can
+  identify record types unambiguously.
+subject:
+  name: Ali Sherief
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20220824190958.gklg3riadci3ttgm@artanis/
+  type: mailing-list
+  title: "BIP Proposal: Wallet Labels Export Format"
+  date: 2022-08-24
+  retrieved: 2026-12-12
+  quote: Add a 3rd column for item type (address, transaction etc.) preferably as
+    numeric constants
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

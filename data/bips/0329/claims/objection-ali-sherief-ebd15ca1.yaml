@@ -1,0 +1,25 @@
+id: objection-ali-sherief-ebd15ca1
+bip: 329
+kind: objection
+status: addressed
+area: design
+statement: Stop using the xpub as the ZIP password, because some wallets have no
+  xpub, and let the parties agree on their own password instead.
+subject:
+  name: Ali Sherief
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20220829154603.fec7mlm526vdfo2i@artanis/
+  type: mailing-list
+  title: "BIP Proposal: Wallet Labels Export Format"
+  date: 2022-08-29
+  retrieved: 2026-12-12
+  quote: I still believe that making the xpub the ZIP password is a bad design,
+    because some wallets that are made from a random list of private keys do not
+    have xpubs at all.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

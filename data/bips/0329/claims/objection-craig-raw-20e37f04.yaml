@@ -1,0 +1,25 @@
+id: objection-craig-raw-20e37f04
+bip: 329
+kind: objection
+status: addressed
+area: design
+statement: Change the import rule so that a missing spendable property leaves
+  the wallet's existing spendable state untouched instead of defaulting to true,
+  to avoid unfreezing UTXOs unintentionally.
+subject:
+  name: Craig Raw
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1452#issuecomment-1568374860
+  type: github
+  title: "BIP 329: Add `spendable` state to outputs"
+  date: 2023-05-30
+  retrieved: 2026-12-12
+  quote: Would it not be better for the importing wallet to simply not try to
+    change the spendable status if no `spendable` property is found?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

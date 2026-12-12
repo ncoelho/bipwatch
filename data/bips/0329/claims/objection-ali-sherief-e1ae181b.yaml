@@ -1,0 +1,25 @@
+id: objection-ali-sherief-e1ae181b
+bip: 329
+kind: objection
+status: addressed
+area: writing
+statement: Replace the naive example importer with a robust import procedure
+  that relies on an explicit type field.
+subject:
+  name: Ali Sherief
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20220824190958.gklg3riadci3ttgm@artanis/
+  type: mailing-list
+  title: "BIP Proposal: Wallet Labels Export Format"
+  date: 2022-08-24
+  retrieved: 2026-12-12
+  quote: please write a more robust importer algorithm in the example given by the
+    BIP, because code in BIPs are frequently used as references for software.
+    (!!!)
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

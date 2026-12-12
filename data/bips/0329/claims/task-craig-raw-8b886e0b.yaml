@@ -1,0 +1,26 @@
+id: task-craig-raw-8b886e0b
+bip: 329
+kind: task
+status: addressed
+area: writing
+statement: Amend the spec sentence restricting the origin property to tx records
+  so that only the spendable restriction to output records remains, since origin
+  can now be used on all types.
+subject:
+  name: Craig Raw
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1750#pullrequestreview-2598822811
+  type: github
+  title: "BIP329: add optional data fields, fix a JSON type"
+  date: 2025-02-06
+  retrieved: 2026-12-12
+  quote: should be amended to just "The <tt>spendable</tt> property should only
+    appear where type is <tt>output</tt>" since `origin` can now be used on all
+    types.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

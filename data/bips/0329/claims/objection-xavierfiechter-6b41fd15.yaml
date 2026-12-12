@@ -1,0 +1,26 @@
+id: objection-xavierfiechter-6b41fd15
+bip: 329
+kind: objection
+status: addressed
+area: design
+statement: Decide whether the address heights field should be included, given
+  that it mainly serves address reuse, which is bad practice.
+subject:
+  name: xavierfiechter
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1750#issuecomment-2613431565
+  type: github
+  title: "BIP329: add optional data fields, fix a JSON type"
+  date: 2025-01-24
+  retrieved: 2026-12-12
+  quote: |-
+    **Heights for Addresses** 
+
+    Nah. Address reuse is a bad practice.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
