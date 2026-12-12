@@ -1,0 +1,26 @@
+id: task-craig-raw-42de0b98
+bip: 392
+kind: task
+status: open
+area: design
+part_of: wallet descriptors
+statement: Specify a superset of output descriptors that appends recovery
+  metadata (scan start height, silent payment labels, derivation range) as
+  key/value pairs covered by the checksum.
+subject:
+  name: Craig Raw
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2047#issuecomment-3765104801
+  type: github
+  title: "BIP392: Silent Payment Output Script Descriptors"
+  date: 2026-01-18
+  retrieved: 2026-12-12
+  quote: As you have suggested I am considering specifying a new standard which is
+    a superset of output descriptors.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

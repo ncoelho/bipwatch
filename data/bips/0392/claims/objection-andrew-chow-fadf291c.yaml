@@ -1,0 +1,23 @@
+id: objection-andrew-chow-fadf291c
+bip: 392
+kind: objection
+status: addressed
+area: design
+statement: Replace or supplement the concatenated spscan/spspend encodings with
+  a form where the scan and spend keys are two separate arguments to sp().
+subject:
+  name: Andrew Chow
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2047#issuecomment-3741330405
+  type: github
+  title: "BIP392: Silent Payment Output Script Descriptors"
+  date: 2026-01-13
+  retrieved: 2026-12-12
+  quote: when they can really just be 2 arguments to a single `sp()`
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
