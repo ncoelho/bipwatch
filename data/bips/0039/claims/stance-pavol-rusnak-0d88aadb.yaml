@@ -1,0 +1,26 @@
+id: stance-pavol-rusnak-0d88aadb
+bip: 39
+kind: stance
+stance: approach-ack
+scope: proposal
+statement: Pavol Rusnak defends BIP 39's mnemonic word approach over a
+  Base58-encoded root key. He argues that people won't write down long Base58
+  strings and that a few solid options are better than many.
+subject:
+  name: Pavol Rusnak
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/53208356.7010209@gk2.sk/
+  type: mailing-list
+  title: "[RFC] Proposal: Base58 encoded HD Wallet root key with optional encryption"
+  date: 2014-03-12
+  retrieved: 2026-12-12
+  quote: |-
+    Which is better IMO. I can't imagine anyone writing down a long Base58
+    encoded string.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

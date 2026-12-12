@@ -1,0 +1,25 @@
+id: stance-matthew-mitchell-86dea20e
+bip: 39
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Matthew Mitchell expressed support for the BIP 39 mnemonic code
+  proposal, noting only a minor concern that rude word combinations might
+  sometimes be generated.
+subject:
+  name: Matthew Mitchell
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/796AC330-56EF-43D2-9935-5409824A4F33@godofgod.co.uk/
+  type: mailing-list
+  title: BIP0039 Mnemonic code for generating deterministic keys
+  date: 2013-09-10
+  retrieved: 2026-12-12
+  quote: I like this, though maybe sometimes you'll get rude word combinations
+    come out.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

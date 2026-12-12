@@ -1,0 +1,28 @@
+id: stance-matthew-clancy-0327b87e
+bip: 39
+kind: stance
+stance: concept-ack
+scope: change
+statement: Matthew Clancy disputes an objection to removing 'satoshi' from the
+  BIP39 English wordlist. He argues it would be simple to pick a replacement
+  word not already on the list and agree by convention that both words map to
+  the same index.
+subject:
+  name: Matthew Clancy
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAJoTrhbeVFdW+-zhVYi3vQqmsmi0aFNmcvvcJk7WYnWNYg4UTQ@mail.gmail.com/
+  type: mailing-list
+  title: Suggestion to remove word from BIP39 English wordlist
+  date: 2018-01-18
+  retrieved: 2026-12-12
+  quote: |-
+    All that really would need to be done is select another word that is not on
+    the 2048 list, and then agree that by convention,  the words 'satoshi' or
+    the alternative word will represent the same number on the list.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

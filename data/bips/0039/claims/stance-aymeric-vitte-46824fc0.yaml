@@ -1,0 +1,27 @@
+id: stance-aymeric-vitte-46824fc0
+bip: 39
+kind: stance
+stance: nack
+scope: proposal
+statement: Aymeric Vitte dislikes BIP39, finding it misleading and messy. He
+  complains that it ends up with an xpriv rather than the 32-byte seed, which
+  confuses users trying to recover their private keys, and he argues that
+  writing down a 64-character hex seed is simpler than a mnemonic.
+subject:
+  name: Aymeric Vitte
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/122d7820-3968-0c53-0156-23bf94a54ce2@gmail.com/
+  type: mailing-list
+  title: "BIP 39: Add language identifier strings for wordlists"
+  date: 2018-01-06
+  retrieved: 2026-12-12
+  quote: |-
+    That's another thing I completely dislike with BIP39, it ends up with
+    xpriv, not the 32B seed
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

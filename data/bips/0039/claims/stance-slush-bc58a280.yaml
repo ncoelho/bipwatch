@@ -1,0 +1,29 @@
+id: stance-slush-bc58a280
+bip: 39
+kind: stance
+stance: approach-ack
+scope: proposal
+statement: slush, a BIP 39 author, defends splitting the proposal into a
+  required part (converting the mnemonic to a BIP 32 node) and an optional part
+  (the proposed wordlist with checksums). He says community-wide agreement on a
+  wordlist is impossible, and notes that Trezor and bitcoinj are adopting the
+  full specification.
+subject:
+  name: slush
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAJna-HgStwQQUiNZfJrFS1SduuzEEVrF=qmVe23uqZUNhHkOHA@mail.gmail.com/
+  type: mailing-list
+  title: "BIP0039: Final call"
+  date: 2014-01-20
+  retrieved: 2026-12-12
+  quote: |-
+    We realized that have a community-wide
+    agreement on the wordlist itself is simply imposible, so to reach at least
+    some consensus we split the proposal to two parts
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

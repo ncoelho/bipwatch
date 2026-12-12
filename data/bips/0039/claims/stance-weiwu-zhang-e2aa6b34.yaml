@@ -1,0 +1,24 @@
+id: stance-weiwu-zhang-e2aa6b34
+bip: 39
+kind: stance
+stance: concept-ack
+scope: change
+statement: Weiwu Zhang supports the suggested amendment to remove the word
+  'satoshi' from the BIP39 English wordlist. He argues that attackers could
+  search found data for that word to locate seeds.
+subject:
+  name: Weiwu Zhang
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAEvpD62pd_s17VoGw8B+=3_cmMq2cWneAR0MZ_CT_7DqooBnLQ@mail.gmail.com/
+  type: mailing-list
+  title: Suggestion to remove word from BIP39 English wordlist
+  date: 2018-01-18
+  retrieved: 2026-12-12
+  quote: So I see this as a reasonable improvement:)
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

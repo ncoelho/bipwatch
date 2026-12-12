@@ -1,0 +1,25 @@
+id: stance-ronald-van-der-meer-42607c36
+bip: 39
+kind: stance
+stance: concept-ack
+scope: change
+statement: Ronald van der Meer proposed removing the word "satoshi" from the
+  BIP39 English wordlist, arguing that it makes a seed found by a malicious
+  third party obviously recognizable as a bitcoin seed.
+subject:
+  name: Ronald van der Meer
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/31430A55-57AD-4648-8D6D-DE2A45CC013C@vandermeer.frl/
+  type: mailing-list
+  title: Suggestion to remove word from BIP39 English wordlist
+  date: 2018-01-09
+  retrieved: 2026-12-12
+  quote: I suggest removing this word from the list so it’s less obvious that it’s
+    a bitcoin seed when found by a malicious third party.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

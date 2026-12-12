@@ -1,0 +1,26 @@
+id: stance-mike-hearn-a02c3a27
+bip: 39
+kind: stance
+stance: ack
+scope: proposal
+statement: Mike Hearn reports that bitcoinj has implemented the latest BIP 39
+  spec with the provided wordlist and that it works fine, so he signs off on the
+  BIP in its final call.
+subject:
+  name: Mike Hearn
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CANEZrP3sMu1Zp+xhr-D2Nr2Hb+6n0MUkvxvRt64GiAmNzu26Tg@mail.gmail.com/
+  type: mailing-list
+  title: "BIP0039: Final call"
+  date: 2014-01-20
+  retrieved: 2026-12-12
+  quote: |-
+    As far as I can see it's all working fine so LGTM
+    from us.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

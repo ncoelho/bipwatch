@@ -1,0 +1,26 @@
+id: stance-alan-evans-4edb0af7
+bip: 39
+kind: stance
+stance: nack
+scope: change
+statement: Alan Evans opposes the suggestion to remove the word "satoshi" from
+  the BIP39 English wordlist. He argues that changing the list is impossible
+  because verifying existing mnemonics depends on it, and that the privacy
+  concern is weak.
+subject:
+  name: Alan Evans
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CALPhJaxVOyxjXQUj5oMrrsXH94H4Qkw7GL24TCoZ6HoE6fa=+Q@mail.gmail.com/
+  type: mailing-list
+  title: Suggestion to remove word from BIP39 English wordlist
+  date: 2018-01-18
+  retrieved: 2026-12-12
+  quote: Removing a word or changing a list *is impossible* as verification of an
+    existing mnemonic requires the list.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

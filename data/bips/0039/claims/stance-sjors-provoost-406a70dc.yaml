@@ -1,0 +1,26 @@
+id: stance-sjors-provoost-406a70dc
+bip: 39
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Sjors Provoost believes BIP39 does an excellent job of reducing the
+  amount of bitcoin permanently lost. He notes a trade-off between backup
+  security and usability, and thinks the choice is best left to individual
+  wallets.
+subject:
+  name: Sjors Provoost
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/2B95B25F-F47C-4867-A1A6-144200F7B2D4@sprovoost.nl/
+  type: mailing-list
+  title: Paper Wallet support in bitcoin-core
+  date: 2017-09-30
+  retrieved: 2026-12-12
+  quote: I believe BIP39 does an excellent job at reducing the amount of bitcoin
+    permanently lost.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

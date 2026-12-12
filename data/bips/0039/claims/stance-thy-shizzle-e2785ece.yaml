@@ -1,0 +1,24 @@
+id: stance-thy-shizzle-e2785ece
+bip: 39
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Thy Shizzle supports BIP39 and urges Electrum to adopt it, arguing
+  that a BIP39 mnemonic always derives the same seed regardless of the wordlist,
+  so seeds stay recoverable by other BIP39 wallets.
+subject:
+  name: Thy Shizzle
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/COL130-W392A86DB8E091762032107C2060@phx.gbl/
+  type: mailing-list
+  title: Electrum 2.0 has been tagged
+  date: 2015-03-12
+  retrieved: 2026-12-12
+  quote: I really think you need to rethink the use of BIP39 with Electrum Thomas!
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: stance-slush-ef82e378
+bip: 39
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: slush, presenting the finalized BIP39 draft and reference
+  implementation for comment, argues that it standardizes mnemonic seeds across
+  clients and fixes design problems in Electrum's existing scheme. He calls it a
+  good complement to BIP32 for paper backups and moving wallets between clients.
+subject:
+  name: slush
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAJna-HgXPNa2UCO_edBzK=oY5-F=6LQVHap1Vk9XtGr09chy9Q@mail.gmail.com/
+  type: mailing-list
+  title: BIP0039 Mnemonic code for generating deterministic keys
+  date: 2013-09-10
+  retrieved: 2026-12-12
+  quote: |-
+    BIP39 is a nice complement to BIP32, which allow users to (paper) backup
+    and share their wallet accross multiple clients easily.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

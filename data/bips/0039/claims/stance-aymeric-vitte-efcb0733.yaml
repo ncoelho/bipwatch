@@ -1,0 +1,29 @@
+id: stance-aymeric-vitte-efcb0733
+bip: 39
+kind: stance
+stance: nack
+scope: proposal
+statement: Aymeric Vitte is skeptical of BIP 39. He calls its specification
+  unclear and misleading, doubts that mnemonic schemes are actually useful or
+  easier for people than writing down a seed, and says they are a pain for
+  everybody.
+subject:
+  name: Aymeric Vitte
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/44d2accb-b0c6-069b-f8ac-421977ea792d@gmail.com/
+  type: mailing-list
+  title: "BIP 39: Add language identifier strings for wordlists"
+  date: 2018-01-06
+  retrieved: 2026-12-12
+  quote: |-
+    if you can convince that BIP39 & co are
+    really usefull for people (and easier than writing a seed): what
+    feedback do you have, don't you see how it's a pain in the xss for
+    everybody?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

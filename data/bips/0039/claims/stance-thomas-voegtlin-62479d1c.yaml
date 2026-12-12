@@ -1,0 +1,27 @@
+id: stance-thomas-voegtlin-62479d1c
+bip: 39
+kind: stance
+stance: nack
+scope: proposal
+statement: Thomas Voegtlin explains he chose not to use BIP39 in Electrum,
+  partly because BIP39 seed phrases lack a version number, which he considers
+  necessary for backward compatibility whenever address derivation changes.
+subject:
+  name: Thomas Voegtlin
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/573838F2.4030604@electrum.org/
+  type: mailing-list
+  title: Bip44 extension for P2SH/P2WSH/...
+  date: 2016-05-15
+  retrieved: 2026-12-12
+  quote: |-
+    There are several reasons why I decided not to use
+    BIP39 in Electrum. One of them was that BIP39 seed phrases do not
+    include a version number.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

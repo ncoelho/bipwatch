@@ -1,0 +1,28 @@
+id: stance-x-2c4d72d0
+bip: 39
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: 木ノ下じょな defends BIP 39's support for non-English wordlists. He argues
+  that English-only mnemonics cause frequent recovery failures for Japanese
+  users, and that a key storage format without multi-language support is more
+  dangerous than supporting it.
+subject:
+  name: 木ノ下じょな
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CACvEmnGcN+VtgK0MeRPBevRoMkyJrMOBQKLZP4NnLBc5+q8Cyg@mail.gmail.com/
+  type: mailing-list
+  title: "BIP 39: Add language identifier strings for wordlists"
+  date: 2018-01-08
+  retrieved: 2026-12-12
+  quote: |-
+    To be honest, a key storage format that doesn't support multiple languages
+    is much more dangerous than any doomsday situation you can think of for
+    supporting them.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

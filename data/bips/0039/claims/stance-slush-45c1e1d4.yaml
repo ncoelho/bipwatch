@@ -1,0 +1,28 @@
+id: stance-slush-45c1e1d4
+bip: 39
+kind: stance
+stance: approach-ack
+scope: proposal
+statement: slush, a BIP39 author, says the revised wordlist and the added
+  password protection and seed hardening make a good solution that meets the
+  strict requirements. He asks for a possibly final round of comments so Trezor
+  and other wallets can adopt it.
+subject:
+  name: slush
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAJna-HiE8YgKOuAHubRKbJYQviMz8Ws9E+eMDwcgV1pWpDBijg@mail.gmail.com/
+  type: mailing-list
+  title: BIP0039 Mnemonic code for generating deterministic keys
+  date: 2013-10-24
+  retrieved: 2026-12-12
+  quote: |-
+    There were quite strict requirements
+    for such algorithm (like the possibility to convert mnemonic to seed as
+    well as seed to mnemonic) and I think we found a good solution.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
