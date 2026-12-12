@@ -1,0 +1,26 @@
+id: stance-troy-benjegerdes-80ed878f
+bip: 32
+kind: stance
+stance: concept-ack
+scope: change
+statement: Troy Benjegerdes supports including a cointype level in the proposed
+  new BIP32 wallet structure. He argues that reusing the same keys across
+  altcoins is bad operational security, and that coins need a predictable,
+  deterministic mapping to cointype values.
+subject:
+  name: Troy Benjegerdes
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20140327053446.GB3180@nl.grid.coop/
+  type: mailing-list
+  title: New BIP32 structure
+  date: 2014-03-27
+  retrieved: 2026-12-12
+  quote: Using the same keys across different altcoins seems like an exceedingly
+    bad opsec practice. Cointype is critical
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

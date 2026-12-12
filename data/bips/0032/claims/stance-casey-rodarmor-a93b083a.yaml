@@ -1,0 +1,27 @@
+id: stance-casey-rodarmor-a93b083a
+bip: 32
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Casey Rodarmor suggests that bitcoin-qt adopt BIP 32-style
+  deterministic key derivation from a single seed. He argues it would remove
+  problems such as multiple versions of the same wallet and the need for
+  periodic backups.
+subject:
+  name: Casey Rodarmor
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CANLPe+Ox4zsQQ2nYshtzOHj9biK=YK3C+dcGZ3L_+Tj_HAQv3A@mail.gmail.com/
+  type: mailing-list
+  title: "Suggestion: easy way to restore wallet.dat backup"
+  date: 2013-12-04
+  retrieved: 2026-12-12
+  quote: if at the same time bitcoin-qt were to adopt BIP 32 style
+    deterministically derived private keys from a single seed, a bunch of the
+    issues above would also go away
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

@@ -1,0 +1,28 @@
+id: stance-gary-rowe-d6837df0
+bip: 32
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Gary Rowe says MultiBit will move all future development to an HD
+  wallet, and that wallet developers are converging on HD through BIP32/39. He
+  expects this to bring a large migration away from random private keys.
+subject:
+  name: Gary Rowe
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAKm8k+3Eohr9OtA+tSp9nXuQpxfiAwC6R61zZWSB3WMAxCZ=Vw@mail.gmail.com/
+  type: mailing-list
+  title: Multisign payment protocol?
+  date: 2014-03-11
+  retrieved: 2026-12-12
+  quote: |-
+    there is a lot of work going on between
+    wallet developers to harmonise on HD implementation through BIP32/39. The
+    result of that work should see a significant migration away from random
+    private keys.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
