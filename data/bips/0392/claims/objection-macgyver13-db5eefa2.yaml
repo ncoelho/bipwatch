@@ -1,0 +1,24 @@
+id: objection-macgyver13-db5eefa2
+bip: 392
+kind: objection
+status: addressed
+area: design
+statement: Remove labels from the sp() descriptor and keep them in a wallet
+  backup format that can also store per-label metadata such as names or
+  categories.
+subject:
+  name: macgyver13
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2047#issuecomment-3872264043
+  type: github
+  title: "BIP392: Silent Payment Output Script Descriptors"
+  date: 2026-02-09
+  retrieved: 2026-12-12
+  quote: For that reason I would think wallet backup is the better location.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

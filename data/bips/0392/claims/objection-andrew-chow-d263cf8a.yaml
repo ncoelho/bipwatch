@@ -1,0 +1,27 @@
+id: objection-andrew-chow-d263cf8a
+bip: 392
+kind: objection
+status: open
+area: design
+statement: Address that spscan and spspend Bech32m strings exceed the BIP 173
+  89-character limit and so lose the stated error-detection guarantees, or
+  justify the encoding given the descriptor checksum already provides error
+  detection.
+subject:
+  name: Andrew Chow
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2047#issuecomment-3746183031
+  type: github
+  title: "BIP392: Silent Payment Output Script Descriptors"
+  date: 2026-01-13
+  retrieved: 2026-12-12
+  quote: I believe the proposed `spscan` and `spspend` exceed the 89 character
+    limit specified in BIP 173 so it does not have all of the same error
+    detection properties.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

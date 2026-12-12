@@ -1,0 +1,23 @@
+id: open-question-craig-raw-75c204f5
+bip: 392
+kind: open-question
+status: addressed
+area: design
+statement: Decide whether a wallet birthday belongs in the sp() descriptor or
+  should be left to a generic wallet backup format.
+subject:
+  name: Craig Raw
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2047#issuecomment-3748870815
+  type: github
+  title: "BIP392: Silent Payment Output Script Descriptors"
+  date: 2026-01-14
+  retrieved: 2026-12-12
+  quote: if there is no support for adding a birthday I will remove it.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
