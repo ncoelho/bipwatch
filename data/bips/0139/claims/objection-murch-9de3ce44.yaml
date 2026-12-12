@@ -1,0 +1,24 @@
+id: objection-murch-9de3ce44
+bip: 139
+kind: objection
+status: addressed
+area: design
+statement: Define which fields are mandatory (or at least an "A or B is
+  required" rule) instead of leaving all fields of an object optional.
+subject:
+  name: Murch
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2130#discussion_r3469339344
+  type: github
+  title: "BIP139: Wallet Metadata Backup Format"
+  date: 2026-06-24
+  retrieved: 2026-12-12
+  quote: It strikes me as odd that all fields here are optional. Is that intended?
+    Perhaps there should be at least an "A or B is required"?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

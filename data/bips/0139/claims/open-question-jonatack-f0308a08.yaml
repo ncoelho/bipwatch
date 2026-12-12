@@ -1,0 +1,25 @@
+id: open-question-jonatack-f0308a08
+bip: 139
+kind: open-question
+status: open
+area: design
+statement: Define whether the signer/device `descriptor_checksum` field is
+  computed over the expanded BIP380 descriptor or is unused for bip388
+  wallet-policy accounts, since BIP388 defines no checksum.
+subject:
+  name: jonatack
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2367#discussion_r4777523445
+  type: github
+  title: "BIP-139: define the bip388 account descriptor as [keys, policy]"
+  date: 2026-12-02
+  retrieved: 2026-12-12
+  quote: Since BIP388 does not define a checksum on wallet policies, is this
+    computed over the compiled BIP380 descriptor, or unused for BIP388?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

@@ -1,0 +1,24 @@
+id: task-jonatack-9eeb574b
+bip: 139
+kind: task
+status: open
+area: testing
+statement: Provide a test vector or implementation link for the field-registry
+  entry recording BIP-377 device capabilities in signer objects.
+subject:
+  name: jonatack
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2369#pullrequestreview-6155048296
+  type: github
+  title: "BIP-139: record the BIP-377 capabilities of a device"
+  date: 2026-12-02
+  retrieved: 2026-12-12
+  quote: Note that this BIP (Field Registry) says a registration should link a
+    test vector or an implementation using it, when available.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

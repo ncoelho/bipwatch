@@ -1,0 +1,23 @@
+id: task-murch-4f0134eb
+bip: 139
+kind: task
+status: addressed
+area: writing
+statement: "Explain in the spec how the wallet metadata format relates to the
+  encryption proposal in PR #1951 (BIP-138)."
+subject:
+  name: Murch
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2130#issuecomment-4142613121
+  type: github
+  title: "BIP139: Wallet Metadata Backup Format"
+  date: 2026-03-27
+  retrieved: 2026-12-12
+  quote: "Could you perhaps expound the relationship to #1951?"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

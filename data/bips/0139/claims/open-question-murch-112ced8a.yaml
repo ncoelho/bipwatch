@@ -1,0 +1,24 @@
+id: open-question-murch-112ced8a
+bip: 139
+kind: open-question
+status: open
+area: design
+statement: Decide how the fixed list of allowed `network` values should handle
+  networks introduced later, such as a proposed testnet5.
+subject:
+  name: Murch
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2130#discussion_r4097008161
+  type: github
+  title: "BIP139: Wallet Metadata Backup Format"
+  date: 2026-09-24
+  retrieved: 2026-12-12
+  quote: Given that there is an open proposal for testnet5, how would it work when
+    more networks are introduced in the future?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

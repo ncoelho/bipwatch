@@ -1,0 +1,25 @@
+id: open-question-jonatack-7c53fd2f
+bip: 139
+kind: open-question
+status: open
+area: design
+statement: Decide whether the descriptor in a key's `proof_of_registration`
+  pairs must be the compiled BIP380 multipath descriptor for BIP388 accounts, or
+  may also be given as [keys, policy].
+subject:
+  name: jonatack
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2367#discussion_r4777504607
+  type: github
+  title: "BIP-139: define the bip388 account descriptor as [keys, policy]"
+  date: 2026-12-02
+  retrieved: 2026-12-12
+  quote: For a BIP388 account, should the first element be the compiled BIP380
+    multipath descriptor string, or should it also allow [keys, policy]?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

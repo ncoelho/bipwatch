@@ -1,0 +1,25 @@
+id: objection-seedhammer-0f3a9058
+bip: 139
+kind: objection
+status: addressed
+area: design
+statement: Resolve the contradiction of specifying a secret mnemonic/key field
+  while strongly discouraging its use, by either dropping it or clearly
+  restricting when it may be included.
+subject:
+  name: seedhammer
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2130#discussion_r3032533038
+  type: github
+  title: "BIP139: Wallet Metadata Backup Format"
+  date: 2026-04-03
+  retrieved: 2026-12-12
+  quote: It feels wrong to specify a field which is immediately "strongly
+    discouraged".
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
