@@ -1,0 +1,28 @@
+id: stance-jonatack-0c0f9ee5
+bip: 329
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1750
+  title: "BIP329: add optional data fields, fix a JSON type"
+statement: jonatack approved the pull request that adds optional data fields to
+  BIP 329 and fixes a JSON type, leaving a few editorial changes for a
+  follow-up.
+subject:
+  name: jonatack
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1750#pullrequestreview-2642357481
+  type: github
+  title: "BIP329: add optional data fields, fix a JSON type"
+  date: 2025-02-25
+  retrieved: 2026-12-12
+  quote: ACK 795255ba5bc3abf509ca0d211d3fb5f2e2e0fc5f modulo a few editorial
+    changes for a follow-up
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

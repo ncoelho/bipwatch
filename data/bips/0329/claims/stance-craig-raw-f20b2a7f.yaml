@@ -1,0 +1,26 @@
+id: stance-craig-raw-f20b2a7f
+bip: 329
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1750
+  title: "BIP329: add optional data fields, fix a JSON type"
+statement: Craig Raw approved the pull request adding optional data fields to
+  BIP 329 and fixing a JSON type, saying he is happy for it to be merged.
+subject:
+  name: Craig Raw
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1750#issuecomment-2680922324
+  type: github
+  title: "BIP329: add optional data fields, fix a JSON type"
+  date: 2025-02-25
+  retrieved: 2026-12-12
+  quote: LGTM, happy to merge.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

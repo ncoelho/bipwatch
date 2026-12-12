@@ -1,0 +1,32 @@
+id: stance-xavierfiechter-67306542
+bip: 329
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1750
+  title: "BIP329: add optional data fields, fix a JSON type"
+statement: Xavier Fiechter leans against the change adding optional data fields
+  to BIP 329. He finds some fields useful, such as block height, fair market
+  value and value in sats, but thinks the BIP should stay minimal for simplicity
+  and broad compatibility, with extra metadata kept in the label text or handled
+  by external tools.
+subject:
+  name: xavierfiechter
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1750#issuecomment-2613431565
+  type: github
+  title: "BIP329: add optional data fields, fix a JSON type"
+  date: 2025-01-24
+  retrieved: 2026-12-12
+  quote: While it’s tempting to include some additional fields (mainly
+    confirmation block height, MFV and value in sats) for richer metadata, I
+    believe the BIP should stick to the smallest common denominator for
+    simplicity and broad compatibility.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

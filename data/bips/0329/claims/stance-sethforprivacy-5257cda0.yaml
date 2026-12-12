@@ -1,0 +1,28 @@
+id: stance-sethforprivacy-5257cda0
+bip: 329
+kind: stance
+stance: concept-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1452
+  title: "BIP 329: Add `spendable` state to outputs"
+statement: sethforprivacy proposes amending BIP 329 to add a `spendable` state
+  to outputs. The aim is to let wallets export and import whether an output is
+  spendable, so users do not accidentally spend coins they marked unspendable.
+subject:
+  name: sethforprivacy
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1452
+  type: github
+  title: "BIP 329: Add `spendable` state to outputs"
+  date: 2023-05-15
+  retrieved: 2026-12-12
+  quote: This PR adds a `spendable` state to outputs in BIP 329, allowing wallets
+    to properly export and import the spendable state of outputs.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
