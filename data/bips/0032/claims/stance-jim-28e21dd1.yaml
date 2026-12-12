@@ -1,0 +1,27 @@
+id: stance-jim-28e21dd1
+bip: 32
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Jim supports BIP32 hierarchical deterministic wallets, saying BIP32
+  support is on MultiBit's roadmap and that widespread adoption would let users
+  restore their wallet in any compliant software from a passphrase.
+subject:
+  name: Jim
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/1354650998.21742.140661161849669.1371855A@webmail.messagingengine.com/
+  type: mailing-list
+  title: Roadmap to getting users onto SPV clients
+  date: 2012-12-04
+  retrieved: 2026-12-12
+  quote: |-
+    as BIP32 support is added to clients and codebases then the actual
+    variant of software to use to access your wallet will become relatively
+    less important.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

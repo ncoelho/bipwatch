@@ -1,0 +1,26 @@
+id: stance-slush-d8415aca
+bip: 32
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Marek (slush) supports adopting BIP 32 and hopes it will not be
+  superseded, urging wallet developers to converge on it rather than build
+  incompatible schemes. He does note that it is perhaps too flexible.
+subject:
+  name: slush
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAJna-HgD-Vgd_n8x=cD4dAoARMy0LoZJ29_y=tBoX4XYG03XqA@mail.gmail.com/
+  type: mailing-list
+  title: Proposal to replace BIP0039
+  date: 2013-10-31
+  retrieved: 2026-12-12
+  quote: |-
+    as we're the first pioneers of bip32, let's start using it in some
+    sane way and I'm sure the others will join.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: stance-mike-hearn-c23271c1
+bip: 32
+kind: stance
+stance: concept-ack
+scope: change
+statement: Mike Hearn backs a new shared BIP32 wallet structure
+  (/m/cointype/reserved'/account'/change/n) in place of the default one, worked
+  out with Electrum and Trezor developers. He says interoperability between
+  wallets matters more than finding the perfect arrangement.
+subject:
+  name: Mike Hearn
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CANEZrP2hbBVGqytmXR1rAcVama4ONnR586Se-Ch=dsxOzy2O4w@mail.gmail.com/
+  type: mailing-list
+  title: New BIP32 structure
+  date: 2014-03-26
+  retrieved: 2026-12-12
+  quote: I feel interop between wallets is more important than arriving at the
+    most perfect possible arrangement, which feels a little like bikeshedding,
+    so I'm happy to just go with the flow on this one.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

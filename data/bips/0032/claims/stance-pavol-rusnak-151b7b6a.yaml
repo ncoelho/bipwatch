@@ -1,0 +1,27 @@
+id: stance-pavol-rusnak-151b7b6a
+bip: 32
+kind: stance
+stance: concept-ack
+scope: change
+statement: Pavol Rusnak supports amending BIP32 to drop the per-coin version
+  'magic number' and always use the xpub/xprv bytes 0x0488B21E/0x0488ADE4. He
+  considers the magic number superfluous once several altcoins are stored in the
+  same tree under the proposed cointype path scheme.
+subject:
+  name: Pavol Rusnak
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/53344C7C.7020407@gk2.sk/
+  type: mailing-list
+  title: New BIP32 structure
+  date: 2014-03-27
+  retrieved: 2026-12-12
+  quote: |-
+    I would love to see that removed from BIP-32 and use always
+    0x0488B21E/0x0488ADE4 (xpub/xpriv)
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

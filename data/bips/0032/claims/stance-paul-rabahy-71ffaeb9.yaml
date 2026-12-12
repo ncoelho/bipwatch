@@ -1,0 +1,27 @@
+id: stance-paul-rabahy-71ffaeb9
+bip: 32
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Paul Rabahy wants wallets to encourage BIP32's recurrent
+  business-to-business (extended public key) addresses, which he calls "super
+  addresses". He argues they would improve privacy because users would never
+  need to merge coins.
+subject:
+  name: Paul Rabahy
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CADu7o8MXuUVrRP0vsvEkPLJ4f=2pC6V7W3hYE0jCVDRKmvqu8A@mail.gmail.com/
+  type: mailing-list
+  title: Merge avoidance and P2P connection encryption
+  date: 2013-12-12
+  retrieved: 2026-12-12
+  quote: |-
+    As more wallets implement BIP32, I believe that bitcoin wallets should
+    begin to encourage people to use
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

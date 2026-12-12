@@ -1,0 +1,26 @@
+id: stance-gavin-andresen-4898c626
+bip: 32
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Gavin Andresen argued that multisig wallet participants should all be
+  assumed to use BIP32 HD public keys, so that the wallets get privacy from the
+  start.
+subject:
+  name: Gavin Andresen
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CABsx9T3eViYDsEmLm7ceimJNwci3mCOxWoVnVZHrqp7pDmm0+g@mail.gmail.com/
+  type: mailing-list
+  title: Multisign payment protocol?
+  date: 2014-03-11
+  retrieved: 2026-12-12
+  quote: |-
+    we should just assume everybody uses BIP32 HD
+    public keys so we get privacy from the start
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

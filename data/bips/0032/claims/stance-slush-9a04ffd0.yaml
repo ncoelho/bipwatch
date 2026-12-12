@@ -1,0 +1,28 @@
+id: stance-slush-9a04ffd0
+bip: 32
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: slush backs BIP32 as a basis for cross-client wallet compatibility.
+  He suggests that a proposed wallet-compatibility logo should cover BIP32
+  together with a mnemonic scheme, so wallets can be moved easily between
+  clients.
+subject:
+  name: slush
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAJna-HjuHMDr4sO7FRGGfhncvQsUXygRp6v1D_BVbbZ+3zmcSQ@mail.gmail.com/
+  type: mailing-list
+  title: Roadmap to getting users onto SPV clients
+  date: 2012-12-04
+  retrieved: 2026-12-12
+  quote: |-
+    This
+    should cover BIP32 + some mnemonic algorithm for easy transferring of
+    wallets across various clients.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

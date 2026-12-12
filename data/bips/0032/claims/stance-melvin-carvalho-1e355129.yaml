@@ -1,0 +1,23 @@
+id: stance-melvin-carvalho-1e355129
+bip: 32
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Melvin Carvalho says he is generally in favour of hierarchical
+  deterministic wallets, though he finds the BIP 32 text hard to read.
+subject:
+  name: Melvin Carvalho
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAKaEYhJh4ArCqxf+wFobNzMbyd8TDPWEDw_n7_mm78d_41oFbA@mail.gmail.com/
+  type: mailing-list
+  title: Optional "wallet-linkable" address format - Payment Protocol
+  date: 2013-06-19
+  retrieved: 2026-12-12
+  quote: Generally in favour of hierarchical deterministic wallets.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
