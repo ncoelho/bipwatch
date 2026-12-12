@@ -1,0 +1,29 @@
+id: stance-craig-raw-312b9793
+bip: 329
+kind: stance
+stance: concept-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1750
+  title: "BIP329: add optional data fields, fix a JSON type"
+statement: Craig Raw is generally fine with the proposed optional data fields
+  being added to BIP 329, because they reference information that is, or should
+  be, publicly available.
+subject:
+  name: Craig Raw
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1750#issuecomment-2640159377
+  type: github
+  title: "BIP329: add optional data fields, fix a JSON type"
+  date: 2025-02-06
+  retrieved: 2026-12-12
+  quote: I'm generally ok with all the proposed fields, since they reference
+    publicly available information, or at least information that should be
+    publicly available.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

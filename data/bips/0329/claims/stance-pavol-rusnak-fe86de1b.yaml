@@ -1,0 +1,27 @@
+id: stance-pavol-rusnak-fe86de1b
+bip: 329
+kind: stance
+stance: nack
+scope: proposal
+statement: Pavol Rusnak opposes creating a new wallet label export standard. He
+  argues that SLIP-0015, a JSON standard already used in the wild for seven
+  years, covers this need.
+subject:
+  name: Pavol Rusnak
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAF90AvknWwhtP01x2xJxeqkVd7zge4dv6DD0yR3+pSvTPWPJPQ@mail.gmail.com/
+  type: mailing-list
+  title: "BIP Proposal: Wallet Labels Export Format"
+  date: 2022-08-24
+  retrieved: 2026-12-12
+  quote: |-
+    There is already a JSON standard that has been already used in the wild for
+    the last 7 years described in SLIP-0015 (mentioned by Clark in this
+    thread). No need to reinventing the wheel again.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

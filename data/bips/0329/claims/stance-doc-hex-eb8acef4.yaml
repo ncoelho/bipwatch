@@ -1,0 +1,26 @@
+id: stance-doc-hex-eb8acef4
+bip: 329
+kind: stance
+stance: concept-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1750
+  title: "BIP329: add optional data fields, fix a JSON type"
+statement: doc-hex expressed approval of the pull request amending BIP 329 to
+  add optional data fields and fix a JSON type.
+subject:
+  name: doc-hex
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1750#discussion_r1970540064
+  type: github
+  title: "BIP329: add optional data fields, fix a JSON type"
+  date: 2025-02-25
+  retrieved: 2026-12-12
+  quote: yes, I like
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

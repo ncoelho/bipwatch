@@ -1,0 +1,26 @@
+id: stance-brandon-black-8b4700d2
+bip: 329
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Brandon Black supports the idea of standardizing how wallet label
+  information is transferred. He also suggests that adding descriptors to the
+  format would make it more useful.
+subject:
+  name: Brandon Black
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/YwZKdVhhA2iTpHsn@console/
+  type: mailing-list
+  title: "BIP Proposal: Wallet Labels Export Format"
+  date: 2022-08-24
+  retrieved: 2026-12-12
+  quote: |-
+    I like the idea of standardizing the transfer of this valuable
+    information.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: stance-craig-raw-f6f5e27f
+bip: 329
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Craig Raw, who drafted the wallet labels export format, submits it as
+  a BIP. He says the revised JSON-based proposal was well received and believes
+  it is ready for consideration as a BIP.
+subject:
+  name: Craig Raw
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1383
+  type: github
+  title: Wallet Labels Export Format
+  date: 2022-10-17
+  retrieved: 2026-12-12
+  quote: The revised proposal has been well received, and I believe is ready for
+    consideration as a BIP.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

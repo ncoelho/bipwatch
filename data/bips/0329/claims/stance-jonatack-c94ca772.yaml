@@ -1,0 +1,26 @@
+id: stance-jonatack-c94ca772
+bip: 329
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2149
+  title: "BIP-0329: Add spscan label type for labelling silent payments wallets"
+statement: jonatack said the pull request adding an spscan label type to BIP
+  329, for labelling silent payments wallets, looks good to him.
+subject:
+  name: jonatack
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2149#pullrequestreview-4172912885
+  type: github
+  title: "BIP-0329: Add spscan label type for labelling silent payments wallets"
+  date: 2026-04-24
+  retrieved: 2026-12-12
+  quote: LGTM
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

@@ -1,0 +1,28 @@
+id: stance-craig-raw-ce781041
+bip: 329
+kind: stance
+stance: approach-ack
+scope: proposal
+statement: Craig Raw, the proposal's author, defends using CSV rather than JSON
+  for the wallet label export format. He argues that non-developer users need to
+  edit labels in business tools like Excel, that CSV is more forgiving than
+  JSON, and that wallets already commonly export labels as CSV.
+subject:
+  name: Craig Raw
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAPR5oBORj5pzuBvksCfpT8V_6D=s21TVQHyCET4+GdcxLuHPUw@mail.gmail.com/
+  type: mailing-list
+  title: "BIP Proposal: Wallet Labels Export Format"
+  date: 2022-08-25
+  retrieved: 2026-12-12
+  quote: |-
+    I would rather propose
+    a format that is generally usable, even if occasionally a label is escaped
+    incorrectly.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
