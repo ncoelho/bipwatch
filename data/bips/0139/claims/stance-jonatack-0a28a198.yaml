@@ -1,0 +1,26 @@
+id: stance-jonatack-0a28a198
+bip: 139
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2368
+  title: "BIP-139: allow a number after the firmware_version prerelease"
+statement: jonatack approved the change to BIP 139 that allows a number after
+  the prerelease part of the firmware_version field.
+subject:
+  name: jonatack
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2368#pullrequestreview-6155606202
+  type: github
+  title: "BIP-139: allow a number after the firmware_version prerelease"
+  date: 2026-12-02
+  retrieved: 2026-12-12
+  quote: LGTM
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
