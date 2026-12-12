@@ -1,0 +1,26 @@
+id: task-matt-corallo-2c1668c1
+bip: 352
+kind: task
+status: open
+area: engineering
+part_of: rust-bitcoin support
+statement: Add a BIP 21 URI parser to the Rust Bitcoin ecosystem that handles
+  silent payment addresses, returning the list of payment addresses, the
+  description and the amount.
+subject:
+  name: Matt Corallo
+  type: person
+applies_to_version: 1.0.0
+source:
+  url: https://github.com/rust-bitcoin/rust-bitcoin/issues/2778#issuecomment-2118484507
+  type: github
+  title: Silent payments addresses (BIP352)
+  date: 2024-05-17
+  retrieved: 2026-12-12
+  quote: We should probably also consider adding a BIP 21 URI parser, since I
+    imagine that's how most folks will use silent payments
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

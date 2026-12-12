@@ -1,0 +1,25 @@
+id: task-notmandatory-7ffc04e7
+bip: 352
+kind: task
+status: open
+area: engineering
+part_of: wallet support
+statement: "Add silent payment support to the BDK wallet: creating a silent
+  payment address, detecting UTXOs sent to it, and spending those UTXOs."
+subject:
+  name: notmandatory
+  type: person
+applies_to_version: 1.0.1
+source:
+  url: https://github.com/bitcoindevkit/bdk_wallet/issues/78
+  type: github
+  title: Support for receiving and spending silent payments
+  date: 2024-08-13
+  retrieved: 2026-12-12
+  quote: Enable BDK wallet support for creating a silent payment (SP) address,
+    detecting UTXOs sent to that address, and spending those UTXOs.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

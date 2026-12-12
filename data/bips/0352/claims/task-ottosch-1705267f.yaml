@@ -1,0 +1,26 @@
+id: task-ottosch-1705267f
+bip: 352
+kind: task
+status: open
+area: engineering
+part_of: fulcrum silent payments support
+statement: Add silent payment scanning to the Fulcrum Electrum server, so that a
+  personal server given the wallet's scan key can do the tweak calculations and
+  scanning for the wallet.
+subject:
+  name: ottosch
+  type: person
+applies_to_version: 1.0.1
+source:
+  url: https://github.com/cculianu/Fulcrum/issues/257#issuecomment-2372599704
+  type: github
+  title: Silent Payment scanning [suggestion]
+  date: 2024-09-25
+  retrieved: 2026-12-12
+  quote: It seems to me Fulcrum could do all the calculation for the wallet, if
+    the keys are added to it.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

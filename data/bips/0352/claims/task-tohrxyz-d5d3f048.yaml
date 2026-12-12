@@ -1,0 +1,23 @@
+id: task-tohrxyz-d5d3f048
+bip: 352
+kind: task
+status: open
+area: engineering
+part_of: wallet support
+statement: Add BIP 352 silent payments support to the Blockstream Green wallet.
+subject:
+  name: tohrxyz
+  type: person
+applies_to_version: 1.0.0
+source:
+  url: https://github.com/Blockstream/green_android/issues/209
+  type: github
+  title: "Feature Request [privacy]: Add support for BIP-352 Silent Payments"
+  date: 2024-05-31
+  retrieved: 2026-12-12
+  quote: I would like for Green, as a standard for many, to adopt this too.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: task-freeonlineuser-59000778
+bip: 352
+kind: task
+status: open
+area: engineering
+part_of: wallet support
+statement: Add an 'export selected UTXOs' QR feature (txid:vout:path) to
+  coordinator wallets such as Sparrow and BlueWallet, so air-gapped signers like
+  SeedSigner can derive silent payment outputs for coordinators that do not
+  implement BIP 352.
+subject:
+  name: FreeOnlineUser
+  type: person
+applies_to_version: 1.0.2
+source:
+  url: https://github.com/SeedSigner/seedsigner/issues/569#issuecomment-3708115744
+  type: github
+  title: "[Bounty] Implement sending to Silent Payment addresses - 0.01 BTC"
+  date: 2026-01-04
+  retrieved: 2026-12-12
+  quote: "The missing piece is small: coordinators need to export UTXO info as a
+    QR code."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

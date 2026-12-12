@@ -1,0 +1,27 @@
+id: task-fraktaldefidao-c7229e7d
+bip: 352
+kind: task
+status: open
+area: testing
+part_of: wallet support
+statement: Add negative-path tests to the signer's silent payment sending
+  support, covering tampered BIP 375 proofs, malformed or missing silent payment
+  fields, fallback re-derivation mismatches and output-substitution attempts.
+subject:
+  name: FraktalDeFiDAO
+  type: person
+applies_to_version: 1.1.0
+source:
+  url: https://github.com/SeedSigner/seedsigner/issues/569#issuecomment-4009925166
+  type: github
+  title: "[Bounty] Implement sending to Silent Payment addresses - 0.01 BTC"
+  date: 2026-03-06
+  retrieved: 2026-12-12
+  quote: "negative-path hardening tests: tampered BIP-375 proof payloads,
+    malformed/missing SP fields, fallback re-derivation mismatch, and
+    output-substitution attempts"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
