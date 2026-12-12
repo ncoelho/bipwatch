@@ -1,0 +1,26 @@
+id: stance-matheybtc-caa982b4
+bip: 77
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: "MatheyBTC supports Payjoin v2 (BIP 77) and asks Sparrow Wallet to
+  implement it. They call the protocol mature and cite its advantages over v1:
+  no receiver server, asynchronous operation and end-to-end encryption via
+  OHTTP."
+subject:
+  name: MatheyBTC
+  type: person
+applies_to_version: 0.2.0
+source:
+  url: https://github.com/sparrowwallet/sparrow/issues/1980
+  type: github
+  title: PayJoin v2 (BIP77)
+  date: 2026-03-30
+  retrieved: 2026-12-12
+  quote: This means the hard work is done. The library exists, it works in
+    production, and the protocol is mature.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
