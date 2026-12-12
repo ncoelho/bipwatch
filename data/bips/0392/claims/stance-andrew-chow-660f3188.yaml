@@ -1,0 +1,25 @@
+id: stance-andrew-chow-660f3188
+bip: 392
+kind: stance
+stance: nack
+scope: proposal
+statement: Andrew Chow objects to the BIP's approach. He says it lacks
+  composability, because sp() cannot take other KEY expressions such as musig().
+  He also says wallet birthdays do not belong in output script descriptors and
+  should be handled generically in a separate wallet-backup BIP.
+subject:
+  name: Andrew Chow
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2047#issuecomment-3746183031
+  type: github
+  title: "BIP392: Silent Payment Output Script Descriptors"
+  date: 2026-01-13
+  retrieved: 2026-12-12
+  quote: The main thing that is missing here is composability.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

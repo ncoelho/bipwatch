@@ -1,0 +1,26 @@
+id: stance-craig-raw-6fccc9ae
+bip: 392
+kind: stance
+stance: approach-ack
+scope: proposal
+statement: Craig Raw argues that defining silent payment outputs as output
+  script descriptors is appropriate, saying they fit well within the motivation
+  of BIP380 despite its implicit reference to the blockchain, and agreeing with
+  Pieter Wuille's reasoning.
+subject:
+  name: Craig Raw
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2047#issuecomment-3869713836
+  type: github
+  title: "BIP392: Silent Payment Output Script Descriptors"
+  date: 2026-02-09
+  retrieved: 2026-12-12
+  quote: Silent payments output descriptors fit well within the motivation of
+    BIP380, despite the implicit reference to the Bitcoin blockchain.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

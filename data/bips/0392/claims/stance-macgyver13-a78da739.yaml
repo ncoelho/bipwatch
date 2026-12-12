@@ -1,0 +1,26 @@
+id: stance-macgyver13-a78da739
+bip: 392
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2047
+  title: "BIP392: Silent Payment Output Script Descriptors"
+statement: macgyver13 approved the pull request that adds the BIP 392 draft
+  (Silent Payment Output Script Descriptors) at commit 60532c9.
+subject:
+  name: macgyver13
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2047#issuecomment-3998317514
+  type: github
+  title: "BIP392: Silent Payment Output Script Descriptors"
+  date: 2026-03-04
+  retrieved: 2026-12-12
+  quote: ACK 60532c990ced6f6d04c838107f40e2f89d7376a1
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: stance-andrew-chow-b1e04086
+bip: 392
+kind: stance
+stance: nack
+scope: proposal
+statement: Andrew Chow objects to BIP 392's design of encoding the spend and
+  scan keys as a single concatenated Bech32m element, and to putting the
+  birthday and labels in the descriptor. He argues these go against the purpose
+  of descriptors, and that the keys should simply be two arguments to sp().
+subject:
+  name: Andrew Chow
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2047#issuecomment-3741330405
+  type: github
+  title: "BIP392: Silent Payment Output Script Descriptors"
+  date: 2026-01-13
+  retrieved: 2026-12-12
+  quote: Concatenating multiple fields together to be encoded as a single element
+    is antithetical to that.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
