@@ -1,0 +1,24 @@
+id: open-question-craig-raw-58f6b44d
+bip: 329
+kind: open-question
+status: addressed
+area: design
+statement: Decide whether the format should also be easy to edit in
+  spreadsheets, or should focus only on moving labels between wallets.
+subject:
+  name: Craig Raw
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAPR5oBPER9-WHdpzJ3MW2hjPJxj3ZuEouFUsu89Lb=8m5h2t-w@mail.gmail.com/
+  type: mailing-list
+  title: "BIP Proposal: Wallet Labels Export Format"
+  date: 2022-08-29
+  retrieved: 2026-12-12
+  quote: "it may be that it is too difficult to achieve both, in which case Goal
+    #1 is the most important."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

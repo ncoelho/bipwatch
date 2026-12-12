@@ -1,0 +1,27 @@
+id: objection-ali-sherief-4f84bfaa
+bip: 329
+kind: objection
+status: addressed
+area: design
+statement: Define the export format strictly, with a versioned header, quoted
+  labels and an explicit record-type column, so importers can reject unknown
+  versions and stay simple.
+subject:
+  name: Ali Sherief
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20220826060620.mgpbmnpw7cwea3az@artanis/
+  type: mailing-list
+  title: "BIP Proposal: Wallet Labels Export Format"
+  date: 2022-08-26
+  retrieved: 2026-12-12
+  quote: the parser has to recognize only one specific header line that has a
+    version number somewhere, or abort - and I still insist on quoting the
+    labels with double-quote and introducing a 3rd column with specific string
+    or numeric types
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

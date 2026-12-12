@@ -1,0 +1,26 @@
+id: objection-hugo-nguyen-1fe657d5
+bip: 329
+kind: objection
+status: addressed
+area: design
+statement: Resolve the conflict between the engineering goal (a robust,
+  lock-in-free wallet label export) and the UX goal (manual or bulk label
+  editing by non-technical users), possibly by splitting them into two separate
+  BIPs.
+subject:
+  name: Hugo Nguyen
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAPKmR9tmNLZumQHuJ58kgu1F8V-dcdACNBZenxZnpMV0TeCYyg@mail.gmail.com/
+  type: mailing-list
+  title: "BIP Proposal: Wallet Labels Export Format"
+  date: 2022-09-21
+  retrieved: 2026-12-12
+  quote: this proposal seems to have some inherent conflicts between the 2 goals
+    it tries to achieve.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

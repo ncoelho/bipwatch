@@ -1,0 +1,25 @@
+id: objection-craig-raw-c4e4bf4f
+bip: 329
+kind: objection
+status: addressed
+area: design
+statement: Decide whether the optional transaction height field should require
+  six block confirmations before being included, given that label exports are
+  point-in-time or event streams that can re-send records after a reorg.
+subject:
+  name: Craig Raw
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1750#discussion_r1944809975
+  type: github
+  title: "BIP329: add optional data fields, fix a JSON type"
+  date: 2025-02-06
+  retrieved: 2026-12-12
+  quote: Is 6 block confirmation requirement really necessary? It makes the
+    addition of this field more complicated, and seems overly defensive.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

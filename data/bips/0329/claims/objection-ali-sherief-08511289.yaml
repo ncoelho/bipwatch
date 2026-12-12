@@ -1,0 +1,26 @@
+id: objection-ali-sherief-08511289
+bip: 329
+kind: objection
+status: addressed
+area: design
+statement: Mark each record's entity type explicitly instead of making importers
+  infer it from length and character heuristics, so new types can be added in a
+  backward-compatible way.
+subject:
+  name: Ali Sherief
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20220829154603.fec7mlm526vdfo2i@artanis/
+  type: mailing-list
+  title: "BIP Proposal: Wallet Labels Export Format"
+  date: 2022-08-29
+  retrieved: 2026-12-12
+  quote: 'Add prefixes before each entity, so in other words:
+    "adddress:bc1q23456...", "transaction:432abd874d...",
+    "input:432abd874d...<DELIMITER>1", "output:432abd874d...<DELIMITER>1".'
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

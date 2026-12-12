@@ -1,0 +1,26 @@
+id: objection-doc-hex-85a927ad
+bip: 329
+kind: objection
+status: open
+area: writing
+statement: Remove or correct the claim that a transaction's value field could be
+  zero for a consolidation, since a consolidation that pays a fee has a net
+  negative value.
+subject:
+  name: doc-hex
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1750#discussion_r1970542336
+  type: github
+  title: "BIP329: add optional data fields, fix a JSON type"
+  date: 2025-02-25
+  retrieved: 2026-12-12
+  quote: if a fee is paid in a consolidation, then it cannot be zero value; it
+    would be net negative... might be better to delete the zero case here as
+    it's just confusing.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

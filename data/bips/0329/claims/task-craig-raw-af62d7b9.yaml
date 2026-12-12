@@ -1,0 +1,23 @@
+id: task-craig-raw-af62d7b9
+bip: 329
+kind: task
+status: open
+area: design
+statement: Require an ISO-8601 time zone designator whenever the optional time
+  field is present in a label export.
+subject:
+  name: Craig Raw
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1750#discussion_r1944816248
+  type: github
+  title: "BIP329: add optional data fields, fix a JSON type"
+  date: 2025-02-06
+  retrieved: 2026-12-12
+  quote: The ISO-8601 defined time zone should be required if this field is present.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

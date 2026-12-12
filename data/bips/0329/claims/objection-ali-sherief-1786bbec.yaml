@@ -1,0 +1,25 @@
+id: objection-ali-sherief-1786bbec
+bip: 329
+kind: objection
+status: addressed
+area: design
+statement: Drop the mandated password-based encryption scheme, which is insecure
+  because anyone with wallet access can unlock it, and leave storage protection
+  to users.
+subject:
+  name: Ali Sherief
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20220824190958.gklg3riadci3ttgm@artanis/
+  type: mailing-list
+  title: "BIP Proposal: Wallet Labels Export Format"
+  date: 2022-08-24
+  retrieved: 2026-12-12
+  quote: the password you propose is insecure - anybody with access to the wallet
+    can unlock it
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

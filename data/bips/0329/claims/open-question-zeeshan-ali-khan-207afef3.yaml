@@ -1,0 +1,26 @@
+id: open-question-zeeshan-ali-khan-207afef3
+bip: 329
+kind: open-question
+status: open
+area: design
+statement: Decide whether BIP 329 label records should be able to carry wallet
+  disclosure metadata (which keys, xpubs or descriptors have left the trust
+  boundary) across backup and sync, or whether separate metadata is needed.
+subject:
+  name: Zeeshan Ali Khan
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAAa3hFNACEoE4KXi06SaqGM0qsOTrgT3HB6X2oiocp--r6-rmg@mail.gmail.com/
+  type: mailing-list
+  title: Exposure-aware transaction construction for wallets
+  date: 2026-10-19
+  retrieved: 2026-12-12
+  quote: |-
+    Could BIP 329 label records [12] carry disclosure metadata across
+    backup/sync, or is separate metadata needed?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

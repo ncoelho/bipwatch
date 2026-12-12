@@ -1,0 +1,27 @@
+id: task-billy-tetrud-41ce2272
+bip: 329
+kind: task
+status: addressed
+area: design
+statement: Include information in the label export that links it to the wallet
+  it belongs to (such as a hash of the wallet descriptor), so that forgotten
+  backups can be matched to the right wallet.
+subject:
+  name: Billy Tetrud
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAGpPWDbni6oCUjPoJYdeGTOKw6A_ow6s-fQfVdt14mhQE+9ipQ@mail.gmail.com/
+  type: mailing-list
+  title: "BIP Proposal: Wallet Labels Export Format"
+  date: 2022-08-27
+  retrieved: 2026-12-12
+  quote: |-
+    It might be useful to include a
+    hash of the wallet descriptor (hash for privacy) that can be compared
+    against potential matching wallet descriptors.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: task-craig-raw-3172d6dc
+bip: 329
+kind: task
+status: addressed
+area: writing
+statement: Clarify the address `heights` field to cover blocks with outputs
+  depositing to the address and blocks with transactions spending from it, and
+  note that an empty array means the address is unused.
+subject:
+  name: Craig Raw
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1750#discussion_r1944898929
+  type: github
+  title: "BIP329: add optional data fields, fix a JSON type"
+  date: 2025-02-06
+  retrieved: 2026-12-12
+  quote: Should also include the block heights of transactions with inputs that
+    spend from the address. It should be noted that it can be an empty array to
+    indicate the address is unused.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: open-question-sethforprivacy-c32d1e63
+bip: 329
+kind: open-question
+status: addressed
+area: writing
+statement: Decide whether to update BIP 329's title and text to reflect the
+  wider scope that comes from including spendable (frozen) output state
+  alongside labels.
+subject:
+  name: sethforprivacy
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1452
+  type: github
+  title: "BIP 329: Add `spendable` state to outputs"
+  date: 2023-05-15
+  retrieved: 2026-12-12
+  quote: I'm happy to expand the PR accordingly by updating the title and copy to
+    reflect that slight scope shift if desired
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

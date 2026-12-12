@@ -1,0 +1,24 @@
+id: open-question-clark-moody-434c81b4
+bip: 329
+kind: open-question
+status: addressed
+area: design
+statement: Compare the label export format with SLIP-0015, which encrypts by
+  default, and decide whether to merge the two approaches.
+subject:
+  name: Clark Moody
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/VtNrPzpaNh8DFSFOR9fvaWaxoJBmNn7mEnTnsIx5AJD1YhU-VR9TmUELZvVaSS1K1TclB7jitPM3Gc5zTz0bIFOw1bjil49VPwNRxVy4G14=@clarkmoody.com/
+  type: mailing-list
+  title: "BIP Proposal: Wallet Labels Export Format"
+  date: 2022-08-24
+  retrieved: 2026-12-12
+  quote: How does this proposal compare with SLIP-0015, which provides encryption
+    by default? Would it be worth exploring a merge of the two approaches?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

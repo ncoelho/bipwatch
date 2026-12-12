@@ -1,0 +1,24 @@
+id: objection-ali-sherief-7b051dd8
+bip: 329
+kind: objection
+status: open
+area: design
+statement: Decide whether to require records to be grouped by type and sorted in
+  wallet storage order so imports can run in linear time.
+subject:
+  name: Ali Sherief
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20220824190958.gklg3riadci3ttgm@artanis/
+  type: mailing-list
+  title: "BIP Proposal: Wallet Labels Export Format"
+  date: 2022-08-24
+  retrieved: 2026-12-12
+  quote: Require sorting the records according to the order they are stored in the
+    wallet implementation. (!)
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
