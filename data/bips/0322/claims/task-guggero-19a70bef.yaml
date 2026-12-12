@@ -1,0 +1,25 @@
+id: task-guggero-19a70bef
+bip: 322
+kind: task
+status: open
+area: coordination
+part_of: wallet support
+statement: Open feature request issues with Trezor, Ledger, Coldcard and other
+  hardware wallet projects asking for BIP 322 PSBT signing support.
+subject:
+  name: guggero
+  type: person
+applies_to_version: 2.0.0
+source:
+  url: https://github.com/sparrowwallet/sparrow/issues/1715#issuecomment-4719187413
+  type: github
+  title: "Feature Request: BIP322 message signing for multisig addresses"
+  date: 2026-06-16
+  retrieved: 2026-12-12
+  quote: I'll create feature request issues in other repositories (for Trezor,
+    Ledger, Coldcard, etc., etc.) soon.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

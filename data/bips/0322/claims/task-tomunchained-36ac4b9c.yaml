@@ -1,0 +1,26 @@
+id: task-tomunchained-36ac4b9c
+bip: 322
+kind: task
+status: open
+area: engineering
+part_of: wallet support
+statement: Add BIP 322 message signing and verification for P2WSH multisig
+  addresses in the wallet, with a UI that collects a threshold of signatures
+  from the cosigners.
+subject:
+  name: tomunchained
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/sparrowwallet/sparrow/issues/1715
+  type: github
+  title: "Feature Request: BIP322 message signing for multisig addresses"
+  date: 2025-05-11
+  retrieved: 2026-12-12
+  quote: If I'm not mistaken, the sign/verify feature is not usable for p2wsh
+    addresses.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

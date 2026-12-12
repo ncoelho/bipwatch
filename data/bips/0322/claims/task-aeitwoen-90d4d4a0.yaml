@@ -1,0 +1,26 @@
+id: task-aeitwoen-90d4d4a0
+bip: 322
+kind: task
+status: open
+area: engineering
+part_of: message verification tool support
+statement: 'Add BIP322 signature verification to the tool: "simple" signatures
+  for P2WPKH, P2TR and P2SH-P2WPKH, and "full" signatures where practical, while
+  legacy P2PKH keeps using the existing path.'
+subject:
+  name: aeitwoen
+  type: person
+applies_to_version: 2.0.0
+source:
+  url: https://github.com/agntn/keys/issues/198
+  type: github
+  title: Verify BIP322 signatures
+  date: 2026-10-01
+  retrieved: 2026-12-12
+  quote: Verify BIP322 "simple" signatures for P2WPKH, P2TR and P2SH-P2WPKH, and
+    "full" ones where practical.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

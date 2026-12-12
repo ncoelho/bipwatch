@@ -1,0 +1,23 @@
+id: task-angrymouse-69d4d885
+bip: 322
+kind: task
+status: open
+area: engineering
+part_of: wallet support
+statement: Implement BIP 322 message signing and verification in bcoin.
+subject:
+  name: angrymouse
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bcoin-org/bcoin/issues/1175
+  type: github
+  title: bip322 support
+  date: 2023-12-26
+  retrieved: 2026-12-12
+  quote: Would be cool to see bcoin supporting bip322 signing/verifying.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: task-bumi-5ecda065
+bip: 322
+kind: task
+status: open
+area: engineering
+part_of: wallet support
+statement: Implement BIP 322 message signing in the wallet library so wallet
+  apps can support onramp flows that require signed messages.
+subject:
+  name: bumi
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoindevkit/bdk_wallet/issues/150#issuecomment-2784711350
+  type: github
+  title: "Feature Proposal: BIP322 message signing"
+  date: 2024-03-28
+  retrieved: 2026-12-12
+  quote: will this become possible? it would allow wallet apps to implement those
+    onramp solutions.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

@@ -1,0 +1,24 @@
+id: open-question-moneyball-a6ad5bc2
+bip: 322
+kind: open-question
+status: addressed
+area: design
+statement: Settle on an agreed approach for signing messages across multiple
+  address types, including how legacy single-sig formats relate to the generic
+  format.
+subject:
+  name: moneyball
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoindevkit/bdk_wallet/issues/150#issuecomment-2784711322
+  type: github
+  title: "Feature Proposal: BIP322 message signing"
+  date: 2023-05-29
+  retrieved: 2026-12-12
+  quote: Is there developer consensus on the approach to sign multiple address types?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

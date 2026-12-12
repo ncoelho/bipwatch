@@ -1,0 +1,26 @@
+id: task-thunderbiscuit-cb6e559e
+bip: 322
+kind: task
+status: open
+area: engineering
+part_of: wallet support
+statement: Add BIP 322 message signing support to the BDK libraries (including
+  bdk-android) so wallets such as Ibis Wallet no longer need bitcoinj for
+  message signing.
+subject:
+  name: thunderbiscuit
+  type: person
+applies_to_version: 2.0.0
+source:
+  url: https://github.com/bitcoindevkit/bdk_wallet/issues/150#issuecomment-4671250703
+  type: github
+  title: "Feature Proposal: BIP322 message signing"
+  date: 2026-06-10
+  retrieved: 2026-12-12
+  quote: Anyway just using this thread to mention that bip322 is indeed a
+    requested and required feature of some of our users.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
