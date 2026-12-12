@@ -1,0 +1,28 @@
+id: stance-zenentreadwell-1df1e50f
+bip: 353
+kind: stance
+stance: concept-ack
+scope: implementation
+change:
+  url: https://github.com/lnbits/lnbits/pull/2582
+  title: Support sending to BIP-353 (DNS Payment Instructions)
+statement: ZenenTreadwell supports adding the ability to send to BIP 353 DNS
+  payment instructions, noting BOLT12 is becoming more standard and other
+  wallets like Zeus already use human-readable names.
+subject:
+  name: ZenenTreadwell
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/lnbits/lnbits/issues/2582#issuecomment-2799049402
+  type: github
+  title: Support sending to BIP-353 (DNS Payment Instructions)
+  date: 2025-04-12
+  retrieved: 2026-12-12
+  quote: It would be great to have this, BOLT12 is becoming more standard and
+    other wallets like Zeus make use of human-readable names
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: stance-yashrajd-cd57a1af
+bip: 353
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: yashrajd supports using BIP 353 human-readable addresses, arguing
+  that users could keep a stable BIP 353 name in their contacts while updating
+  the silent payment address behind it, matching how people already use email
+  addresses, though he shares some concern about over-dependence on DNS.
+subject:
+  name: yashrajd
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/WalletWasabi/WalletWasabi/issues/14119#issuecomment-5122029514
+  type: github
+  title: "[Feature] BIP353 - DNS Payment Instructions"
+  date: 2026-07-29
+  retrieved: 2026-12-12
+  quote: Even better use bip-353 and users could update the sp addr specified
+    inside those whenever they wanted. The bip353 addr could be stored in
+    Contacts. That IS the mental model people have for everything else
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
