@@ -1,0 +1,26 @@
+id: task-vindard-73ce9073
+bip: 352
+kind: task
+status: open
+area: engineering
+part_of: BlueWallet
+statement: Make BlueWallet's send flow accept BIP-353 payment names, validate
+  DNSSEC locally, and pass any resolved `sp` Silent Payment instruction into the
+  existing Silent Payment send path, preferring `sp` over on-chain fallbacks.
+subject:
+  name: vindard
+  type: person
+applies_to_version: 1.1.1
+source:
+  url: https://github.com/BlueWallet/BlueWallet/issues/8975
+  type: github
+  title: Support BIP-353 payment names for Silent Payments
+  date: 2026-10-01
+  retrieved: 2026-12-12
+  quote: Could the send flow also accept BIP-353 payment names, such as
+    `user@example.com`, and resolve their Silent Payment instruction?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

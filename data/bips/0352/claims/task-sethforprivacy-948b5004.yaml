@@ -1,0 +1,24 @@
+id: task-sethforprivacy-948b5004
+bip: 352
+kind: task
+status: open
+area: engineering
+part_of: wallet support
+statement: Implement sending to Silent Payment addresses in the SeedSigner
+  signing device (open bounty).
+subject:
+  name: sethforprivacy
+  type: person
+applies_to_version: 1.0.1
+source:
+  url: https://github.com/SeedSigner/seedsigner/issues/569
+  type: github
+  title: "[Bounty] Implement sending to Silent Payment addresses - 0.01 BTC"
+  date: 2024-07-12
+  retrieved: 2026-12-12
+  quote: implement sending support in SeedSigner to Silent Payment addresses
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

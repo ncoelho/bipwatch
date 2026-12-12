@@ -1,0 +1,27 @@
+id: task-smiggel-a19d76d2
+bip: 352
+kind: task
+status: addressed
+area: engineering
+part_of: wallet support
+statement: Make silent payment wallets (Cake Wallet) keep watching previously
+  derived silent payment output addresses, so that later funds sent to a reused
+  address are detected and spendable.
+subject:
+  name: Smiggel
+  type: person
+applies_to_version: 1.1.1
+source:
+  url: https://github.com/cake-tech/cake_wallet/issues/3234
+  type: github
+  title: Silentpayment created taproot address (accidental) re-use results in lost
+    funds.
+  date: 2026-05-14
+  retrieved: 2026-12-12
+  quote: I think that if you re-use a Taproot address that was created using a
+    silent payment, the fonds will not be visible or accessible.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
