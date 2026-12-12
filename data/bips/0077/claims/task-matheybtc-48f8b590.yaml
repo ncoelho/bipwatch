@@ -1,0 +1,24 @@
+id: task-matheybtc-48f8b590
+bip: 77
+kind: task
+status: open
+area: engineering
+part_of: wallet support
+statement: Implement native BIP 77 (Payjoin v2) sending and receiving support in
+  Sparrow Wallet.
+subject:
+  name: MatheyBTC
+  type: person
+applies_to_version: 0.2.0
+source:
+  url: https://github.com/sparrowwallet/sparrow/issues/1980
+  type: github
+  title: PayJoin v2 (BIP77)
+  date: 2026-03-30
+  retrieved: 2026-12-12
+  quote: implement native **PayJoin v2 (BIP77)** support in Sparrow Wallet
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
