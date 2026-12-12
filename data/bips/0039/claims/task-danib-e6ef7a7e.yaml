@@ -1,0 +1,26 @@
+id: task-danib-e6ef7a7e
+bip: 39
+kind: task
+status: open
+area: writing
+part_of: native-language display wordlists
+statement: Formalize the native-language display wordlist convention, which maps
+  localized words to canonical English BIP39 indexes, as a BIP so that multiple
+  wallets can support it interoperably.
+subject:
+  name: DaniB
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/bip39-native-language-display-wordlists-mapped-to-canonical-english/2637/3
+  type: forum
+  title: BIP39 native-language display wordlists mapped to canonical English
+  date: 2026-06-23
+  retrieved: 2026-12-12
+  quote: I agree with your point that if the goal is interoperable support across
+    more than one wallet, this should be formalized as a BIP.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: task-optout-a2f6ce0f
+bip: 39
+kind: task
+status: addressed
+area: writing
+part_of: native-language display wordlists
+statement: Explain in the proposal that BIP 39 already has non-English
+  wordlists, that they are rarely implemented, and why they fall short (no easy
+  translation, incomplete).
+subject:
+  name: optout
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/bip39-native-language-display-wordlists-mapped-to-canonical-english/2637/2
+  type: forum
+  title: BIP39 native-language display wordlists mapped to canonical English
+  date: 2026-06-23
+  retrieved: 2026-12-12
+  quote: Any description of this idea (no matter how succint) should mention that
+    BIP39 has non-English language support, but it's not widely implemented, and
+    how it's broken
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

@@ -1,0 +1,23 @@
+id: objection-matthew-mitchell-b9aa8dbd
+bip: 39
+kind: objection
+status: addressed
+area: design
+statement: Remove aggressive or potentially offensive words from the English
+  wordlist so generated mnemonics cannot form offensive phrases.
+subject:
+  name: Matthew Mitchell
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/0F445FFE-FA1A-4A64-9A28-C734E744B5F7@godofgod.co.uk/
+  type: mailing-list
+  title: BIP0039 Mnemonic code for generating deterministic keys
+  date: 2013-09-10
+  retrieved: 2026-12-12
+  quote: Maybe it would have been better without the aggressive words?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

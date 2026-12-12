@@ -1,0 +1,24 @@
+id: open-question-slush-d26c9147
+bip: 39
+kind: open-question
+status: addressed
+area: design
+statement: Decide whether the mnemonic-to-seed transformation should be
+  bidirectional, allowing a seed to be converted back into a mnemonic.
+subject:
+  name: slush
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAJna-HgD-Vgd_n8x=cD4dAoARMy0LoZJ29_y=tBoX4XYG03XqA@mail.gmail.com/
+  type: mailing-list
+  title: Proposal to replace BIP0039
+  date: 2013-10-31
+  retrieved: 2026-12-12
+  quote: there's quite easy way how to make the algorithm bi-directional, so I
+    don't see a necessity to drop potentially useful feature for no good reason.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

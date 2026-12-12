@@ -1,0 +1,29 @@
+id: objection-brooks-boyd-685cdc0b
+bip: 39
+kind: objection
+status: addressed
+area: design
+statement: Resolve the problem that, because the mnemonic is hashed directly
+  into the seed, only a client with the same wordlist can verify the checksum
+  and help catch typos; this was handled by publishing standard wordlists and
+  strongly recommending English.
+subject:
+  name: Brooks Boyd
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CANg-TZCrpT-YJ0WV9VY6w-PtCiz2YRMBCMvmjneDz13j2namkw@mail.gmail.com/
+  type: mailing-list
+  title: "BIP0039: Final call"
+  date: 2014-01-20
+  retrieved: 2026-12-12
+  quote: |-
+    only the client that
+    created the mnemonic can verify the mnemonic passes its checksum (assuming
+    all clients use different wordlists, the only client that can help you if
+    you fat-finger the sentence is the client that created it)
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

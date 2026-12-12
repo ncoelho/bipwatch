@@ -1,0 +1,27 @@
+id: objection-mark-friedenbach-808a8ac7
+bip: 39
+kind: objection
+status: addressed
+area: design
+statement: Specify a single Unicode normalization form for mnemonic and
+  passphrase input, so that switching input methods or machines cannot change
+  the derived seed and lock users out of their coins.
+subject:
+  name: Mark Friedenbach
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/52DDAECC.9010107@monetize.io/
+  type: mailing-list
+  title: "BIP0039: Final call"
+  date: 2014-01-20
+  retrieved: 2026-12-12
+  quote: Proper Unicode handling is a serious issue however. You don't want
+    someone to move from one input method / machine to another and suddenly find
+    that their coins are inaccessible, because of an issue of decomposed vs.
+    compatibility forms or whatever.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: open-question-brooks-boyd-088b879a
+bip: 39
+kind: open-question
+status: addressed
+area: design
+statement: Decide whether the BIP 39 wordlist should list culled similar-looking
+  words as alternates mapping to the same index, so software can correct
+  mistyped words.
+subject:
+  name: Brooks Boyd
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CANg-TZC2NHfGR3mfm4VuuZMbwxkJzP69OmWhLvOD2Zq8GWejnw@mail.gmail.com/
+  type: mailing-list
+  title: BIP39 word list
+  date: 2013-11-01
+  retrieved: 2026-12-12
+  quote: I propose the wordlist have the possibility of multiple words on a single
+    line, with the first word on the line being the "primary" or "real" word to
+    be used
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

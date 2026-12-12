@@ -1,0 +1,26 @@
+id: open-question-danib-74be3d63
+bip: 39
+kind: open-question
+status: open
+area: design
+part_of: native-language display wordlists
+statement: Decide whether explicit recovery-mode selection, plus wordlist
+  metadata, is enough to keep mapped display phrases from being confused with
+  existing non-English BIP39 mnemonics.
+subject:
+  name: DaniB
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/bip39-native-language-display-wordlists-mapped-to-canonical-english/2637/1
+  type: forum
+  title: BIP39 native-language display wordlists mapped to canonical English
+  date: 2026-06-22
+  retrieved: 2026-12-12
+  quote: Whether explicit mode selection is sufficient to avoid confusion with
+    existing non-English BIP39 wordlists.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

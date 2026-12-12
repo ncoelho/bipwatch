@@ -1,0 +1,27 @@
+id: task-christophe-biocca-2ec5579f
+bip: 39
+kind: task
+status: addressed
+area: design
+statement: Include the wordlist in the standard as a recommendation so compliant
+  implementations can correct user typos regardless of which tool generated the
+  mnemonic.
+subject:
+  name: Christophe Biocca
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CANOOu=_pVCPiDtbqc3EwToZWzjLw4UqOvpsu2Wrt4eDKC7g_2g@mail.gmail.com/
+  type: mailing-list
+  title: "BIP0039: Final call"
+  date: 2014-01-20
+  retrieved: 2026-12-12
+  quote: |-
+    I would just include the wordlist as part of the standard (as a
+    recommendation) so that fully compliant implementations can correct a
+    user's typos regardless of the original generator.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: objection-mike-hearn-ab92d5c9
+bip: 39
+kind: objection
+status: open
+area: design
+statement: BIP 39 mnemonics carry no wallet birth time, so SPV wallets must ask
+  users to write down a separate timestamp to know where to start rescanning the
+  chain; a common way to convey it is needed.
+subject:
+  name: Mike Hearn
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CANEZrP2UrRYG2wh3DHHj9B3Sp1X=n+gPCRcoj1Fouu4Lg157UA@mail.gmail.com/
+  type: mailing-list
+  title: Electrum 2.0 has been tagged
+  date: 2015-03-11
+  retrieved: 2026-12-12
+  quote: The main problem regular SPV wallets have with BIP39 is that there is no
+    birth time included in the data. Therefore we must ask users to write down a
+    timestamp as well, so we know where to start rescanning the chain.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

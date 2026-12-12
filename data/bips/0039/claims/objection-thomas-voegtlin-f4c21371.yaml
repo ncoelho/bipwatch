@@ -1,0 +1,24 @@
+id: objection-thomas-voegtlin-f4c21371
+bip: 39
+kind: objection
+status: open
+area: design
+statement: Address the objection that BIP 39 forces wallets to use its own fixed
+  wordlist, which makes Thomas Voegtlin reluctant to adopt it as Electrum's
+  default seed scheme.
+subject:
+  name: Thomas Voegtlin
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/52E29919.7030404@gmx.de/
+  type: mailing-list
+  title: "BIP0039: Final call"
+  date: 2014-01-24
+  retrieved: 2026-12-12
+  quote: I am reluctant to make it default, because it imposes its own dictionary.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: objection-thy-shizzle-87badfd7
+bip: 39
+kind: objection
+status: addressed
+area: design
+statement: Address the objection that BIP 39 seed phrases carry no version
+  number to indicate how wallet addresses should be derived.
+subject:
+  name: Thy Shizzle
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/1301469616.4369014.1426126598899.JavaMail.yahoo@mail.yahoo.com/
+  type: mailing-list
+  title: Electrum 2.0 has been tagged
+  date: 2015-03-12
+  retrieved: 2026-12-12
+  quote: |-
+    The first problem I have with BIP39 is that the seed phrase does not
+    include a version number.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

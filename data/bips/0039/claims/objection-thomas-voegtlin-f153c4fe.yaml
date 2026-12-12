@@ -1,0 +1,24 @@
+id: objection-thomas-voegtlin-f153c4fe
+bip: 39
+kind: objection
+status: addressed
+area: design
+statement: Resolve the objection that the mnemonic carries no version metadata
+  to tell recovering wallets which BIP32 branch structure to scan.
+subject:
+  name: Thomas Voegtlin
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/526A397C.2080006@gmx.de/
+  type: mailing-list
+  title: Proposal to replace BIP0039
+  date: 2013-10-25
+  retrieved: 2026-12-12
+  quote: In addition, I realize now that metadata (ie a "version number") is
+    crucially needed, for the reasons mentioned in my previous post.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
