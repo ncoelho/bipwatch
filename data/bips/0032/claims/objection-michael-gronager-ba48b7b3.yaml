@@ -1,0 +1,26 @@
+id: objection-michael-gronager-ba48b7b3
+bip: 32
+kind: objection
+status: addressed
+area: writing
+statement: "Correct the Audits use case, which wrongly claims that sharing the
+  master public key M lets an auditor see all transactions: accounts derived
+  with hardened (private) derivation cannot be reached from M."
+subject:
+  name: Michael Gronager
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/51A36207.90307@ceptacle.com/
+  type: mailing-list
+  title: BIP0032
+  date: 2013-05-27
+  retrieved: 2026-12-12
+  quote: the statement regarding Audits through the Master Public key, M, is wrong
+    - only incoming and outgoing transaction of _publicly_ derived wallets will
+    be part of the audit
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
