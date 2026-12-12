@@ -1,0 +1,24 @@
+id: stance-josh-f1d7c967
+bip: 138
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: "Josh agrees that backing up multisig wallet descriptors is a problem
+  worth solving, and says the proposed scheme looks workable. He notes a privacy
+  drawback: anyone holding one secret learns that the multisig exists."
+subject:
+  name: josh
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/a-simple-backup-scheme-for-wallet-accounts/1607/3
+  type: forum
+  title: A simple backup scheme for wallet accounts
+  date: 2025-04-16
+  retrieved: 2026-12-12
+  quote: I agree that this is a problem that needs to be solved.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

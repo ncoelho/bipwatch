@@ -1,0 +1,26 @@
+id: stance-sjors-provoost-393e7187
+bip: 138
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1951
+  title: "BIP138: Compact Encryption Scheme for Non-seed Wallet Data"
+statement: Sjors Provoost approved the pull request that proposes BIP 138 (the
+  Compact Encryption Scheme for Non-seed Wallet Data), at a specific commit.
+subject:
+  name: Sjors Provoost
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1951#pullrequestreview-4713593381
+  type: github
+  title: "BIP138: Compact Encryption Scheme for Non-seed Wallet Data"
+  date: 2026-07-16
+  retrieved: 2026-12-12
+  quote: ACK 5d441163be8a62212de11697866adb7d961a48f4
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

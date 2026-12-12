@@ -1,0 +1,29 @@
+id: stance-pythcoiner-3861aa5a
+bip: 138
+kind: stance
+stance: conditional
+condition: Compatibility with the format currently used in Liana is being broken anyway.
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1951
+  title: "BIP138: Compact Encryption Scheme for Non-seed Wallet Data"
+statement: pythcoiner is fine with switching the encryption scheme to x-only
+  keys, provided the BIP is already departing from the format currently
+  implemented in Liana.
+subject:
+  name: pythcoiner
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1951#discussion_r2678459620
+  type: github
+  title: "BIP138: Compact Encryption Scheme for Non-seed Wallet Data"
+  date: 2026-01-10
+  retrieved: 2026-12-12
+  quote: yeah if we're gonna "break" things from what we have actually in Liana,
+    I'm happy with x-only also
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

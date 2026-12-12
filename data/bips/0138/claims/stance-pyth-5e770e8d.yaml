@@ -1,0 +1,27 @@
+id: stance-pyth-5e770e8d
+bip: 138
+kind: stance
+stance: nack
+scope: change
+statement: pyth opposes the proposed amendment that would replace BIP 138's
+  xpub-based decryption key with a signature, calling it a major footgun because
+  signatures are unlikely to be deterministic across signing devices or
+  versions. pyth notes that BIP 138 already allows using a dedicated xpub (e.g.
+  from an m/138' path) to get the same properties.
+subject:
+  name: pyth
+  type: person
+applies_to_version: 0.1.2
+source:
+  url: https://delvingbitcoin.org/t/a-simple-backup-scheme-for-wallet-accounts/1607/38
+  type: forum
+  title: A simple backup scheme for wallet accounts
+  date: 2026-10-01
+  retrieved: 2026-12-12
+  quote: I think this is a major footgun, I really doubt your signature will be
+    deterministic between signing devices/versions
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

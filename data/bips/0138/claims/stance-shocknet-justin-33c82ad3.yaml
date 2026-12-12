@@ -1,0 +1,27 @@
+id: stance-shocknet-justin-33c82ad3
+bip: 138
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: shocknet-justin supports the idea of the compact encryption scheme
+  for wallet data, noting it resembles how lightning tools let users recover
+  static channel backups with just their seed and arguing descriptors should
+  have something similar.
+subject:
+  name: shocknet-justin
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1951#issuecomment-3254653055
+  type: github
+  title: "BIP138: Compact Encryption Scheme for Non-seed Wallet Data"
+  date: 2025-09-04
+  retrieved: 2026-12-12
+  quote: Concept ACK, seems adjacent to how some lightning tools enable users to
+    recover SCB's with just their seed to identify and decrypt the backup. Makes
+    sense for descriptors to have something similar.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
