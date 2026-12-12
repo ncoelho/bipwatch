@@ -1,0 +1,26 @@
+id: objection-dan-gould-6ac85504
+bip: 360
+kind: objection
+status: open
+area: design
+part_of: pq single-address backup
+statement: "Avoid reusing one static SHRINCS backup leaf across P2MR outputs:
+  every ECC spend reveals the same sibling leaf hash and links the outputs, and
+  a per-address nonce still links spends made through the backup key."
+subject:
+  name: Dan Gould
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/203
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-11
+  retrieved: 2026-12-12
+  quote: Using static SHRINCS keys breaks this property for every ECC spend
+    through the shared leaf hash.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

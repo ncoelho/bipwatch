@@ -1,0 +1,25 @@
+id: task-shehzanmaredia-ad691592
+bip: 360
+kind: task
+status: open
+area: design
+part_of: ec disabling tripwire
+statement: Design a separate Tripwire for each curve, so that a break of
+  secp256k1 disables only standalone secp256k1 leaves and a break of P-521
+  disables only P-521 leaves, while SHRINCS hybrid leaves are never disabled.
+subject:
+  name: shehzanmaredia
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/195
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-11
+  retrieved: 2026-12-12
+  quote: For shutting down a path, I'd use one Tripwire per curve.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

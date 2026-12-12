@@ -1,0 +1,26 @@
+id: task-devdavidejesus-0f3d28f7
+bip: 360
+kind: task
+status: open
+area: engineering
+statement: "When rebasing the p2mr.py leafVersion validation change onto #2408,
+  pass a depth of 0 to compute_merkle_root in negative_structure_tests so it
+  does not raise an uncaught TypeError."
+subject:
+  name: devdavidejesus
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2394#issuecomment-7618787339
+  type: github
+  title: "bip360: validate leafVersion and path bounds in p2mr.py"
+  date: 2026-12-11
+  retrieved: 2026-12-12
+  quote: "Once #2408 lands, `compute_merkle_root(bl)` will raise a `TypeError`
+    because `depth` becomes required, but the current `except ValueError` won't
+    catch it. Passing `0` as the depth should address this."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
