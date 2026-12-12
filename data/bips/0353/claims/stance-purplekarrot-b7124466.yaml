@@ -1,0 +1,27 @@
+id: stance-purplekarrot-b7124466
+bip: 353
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: purpleKarrot proposes that CLINK adopt BIP 353 as a discovery
+  mechanism for offers. They argue it removes the need for an HTTP server, gives
+  authenticated discovery through DNSSEC, and lets several payment methods share
+  one human-readable address.
+subject:
+  name: purpleKarrot
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/shocknet/CLINK/issues/22
+  type: github
+  title: Support BIP353 payment instruction discovery
+  date: 2026-12-06
+  retrieved: 2026-12-12
+  quote: I propose supporting
+    [BIP353](https://github.com/bitcoin/bips/blob/master/bip-0353.mediawiki) as
+    an additional discovery mechanism
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
