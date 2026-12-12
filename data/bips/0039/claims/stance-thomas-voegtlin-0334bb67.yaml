@@ -1,0 +1,26 @@
+id: stance-thomas-voegtlin-0334bb67
+bip: 39
+kind: stance
+stance: nack
+scope: proposal
+statement: Thomas Voegtlin considers BIP39 a bad design and will not use it for
+  default Electrum wallets. He cites its wordlist-dependent checksum, which
+  undercuts its hash-based seed derivation, a fixed wordlist baked into the
+  spec, and the lack of a version number in seed phrases.
+subject:
+  name: Thomas Voegtlin
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/90bf12f2-e109-28b4-e93e-54bbc8002cb4@electrum.org/
+  type: mailing-list
+  title: BIP Status updates (including to Active/Final Status) - BIP 39, BIP 43,
+    BIP 44, BIP 67, BIP 111, BIP 125, BIP 130
+  date: 2016-08-24
+  retrieved: 2026-12-12
+  quote: I personally believe that BIP39/BIP44 is a bad design.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

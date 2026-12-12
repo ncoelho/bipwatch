@@ -1,0 +1,24 @@
+id: stance-jonathan-sterling-ee123bc2
+bip: 39
+kind: stance
+stance: ack
+scope: change
+statement: Jonathan Sterling supports the suggested change to remove the word
+  "satoshi" from the BIP39 English wordlist, calling it an unnecessary security
+  risk and arguing the list should use only the most common words.
+subject:
+  name: Jonathan Sterling
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAH01uEu5gu_4z-6r3MbqsjboHuZ87yOxAZq6QxtA-3iUZvoXZw@mail.gmail.com/
+  type: mailing-list
+  title: Suggestion to remove word from BIP39 English wordlist
+  date: 2018-01-18
+  retrieved: 2026-12-12
+  quote: I agree - keeping "satoshi" in there is an unnecessary security risk.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

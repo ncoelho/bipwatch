@@ -1,0 +1,28 @@
+id: stance-nullius-ba14310a
+bip: 39
+kind: stance
+stance: approach-ack
+scope: proposal
+statement: nullius defends BIP 39's support for multiple non-English wordlists
+  against calls for an English-only mnemonic standard. Their reasoning is that a
+  phrase in a foreign writing system is no mnemonic at all and puts non-English
+  speakers' funds at risk.
+subject:
+  name: nullius
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/eb643e5734bceeb918d116fb75c0d4b3@nym.zone/
+  type: mailing-list
+  title: "BIP 39: Add language identifier strings for wordlists"
+  date: 2018-01-08
+  retrieved: 2026-12-12
+  quote: I am uninterested in ever implementing any standard of this nature which
+    is artificially restricted to English.  I am fortunate; for as of this
+    moment, we have a standard called “BIP 39” which has seven non-English
+    wordlists
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

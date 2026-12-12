@@ -1,0 +1,29 @@
+id: stance-pieter-wuille-119b7b8d
+bip: 39
+kind: stance
+stance: conditional
+condition: The mnemonic standard should include key strengthening (stretching)
+  and need not be bidirectional.
+scope: proposal
+statement: Pieter Wuille questions why the mnemonic-to-seed transformation needs
+  to be bidirectional and says that if a brainwallet-style standard is adopted,
+  he would strongly prefer it to include built-in key strengthening, to limit
+  the damage in worst-case situations.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAPg+sBiuLJJV3pB-EF3O9sgB_Z3tuLhEg9k=A9mcxJvgy3UQSw@mail.gmail.com/
+  type: mailing-list
+  title: Proposal to replace BIP0039
+  date: 2013-10-26
+  retrieved: 2026-12-12
+  quote: If we do settle on a standard for 'brainwallets', I would strongly prefer
+    if it had at least some strengthening built-in, to decrease the impact of
+    worst-case situations.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

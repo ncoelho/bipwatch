@@ -1,0 +1,26 @@
+id: stance-gary-rowe-026a232a
+bip: 39
+kind: stance
+stance: approach-ack
+scope: proposal
+statement: Gary Rowe says that he and Jim chose to support BIP39 in their
+  wallet. He calls it a good standard word list because its words do not look
+  alike, it fixes spellings, and it allows expert-provided foreign-language
+  variants.
+subject:
+  name: Gary Rowe
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAKm8k+0MrwU-M0sZ0_LD8hYgWiGzoGj6ELb2wdp5Phq-zO1CPA@mail.gmail.com/
+  type: mailing-list
+  title: Electrum 2.0 has been tagged
+  date: 2015-03-12
+  retrieved: 2026-12-12
+  quote: BIP39 is a good standard list to select from that mandates words that do
+    not look similar to each other
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

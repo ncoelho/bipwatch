@@ -1,0 +1,27 @@
+id: stance-slush-c6ada5fc
+bip: 39
+kind: stance
+stance: ack
+scope: proposal
+statement: slush (Marek) considers BIP39 to do a perfect job and sees no need
+  for alternative mnemonic schemes such as Electrum 2.0's, noting it was made
+  one-way so any wordlist works. He also rejects adding version flags or
+  creation dates to the mnemonic.
+subject:
+  name: slush
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAJna-HhHkmOTqNW2R6=Cih+tM_Eeu5o1LBxA4ZNzp-6vm1p6fg@mail.gmail.com/
+  type: mailing-list
+  title: Electrum 2.0 has been tagged
+  date: 2015-03-12
+  retrieved: 2026-12-12
+  quote: |-
+    Shortly said, I think BIP39 does perfect job and there's no need to use
+    anything else.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

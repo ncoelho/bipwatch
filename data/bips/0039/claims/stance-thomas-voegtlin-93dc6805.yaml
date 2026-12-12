@@ -1,0 +1,27 @@
+id: stance-thomas-voegtlin-93dc6805
+bip: 39
+kind: stance
+stance: nack
+scope: proposal
+statement: Thomas Voegtlin argues that wallets should move away from BIP 39 and
+  use mnemonic seeds that carry a version number. Without one, he says, new
+  wallets will eventually stop recognizing old UTXOs because they drop support
+  for old standards.
+subject:
+  name: Thomas Voegtlin
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/cb022f27-93ce-b61d-097b-8ccc2ef3e288@electrum.org/
+  type: mailing-list
+  title: BIP proposal for Lightning-oriented multiaccount multisig HD wallets
+  date: 2017-08-30
+  retrieved: 2026-12-12
+  quote: |-
+    The only way to address this is to get out of bip39 and bip43, and to
+    include a version number in the mnemonic seed.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: stance-aymeric-vitte-b558839a
+bip: 39
+kind: stance
+stance: nack
+scope: proposal
+statement: Aymeric Vitte questions BIP 39's wordlist approach itself. He sees no
+  advantage over backing up a 32-byte hex string, especially when the wordlist
+  is in a language users may not understand.
+subject:
+  name: Aymeric Vitte
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/a1572b86-a7ea-8c4e-21ec-f31c25614cde@gmail.com/
+  type: mailing-list
+  title: "BIP 39: Add language identifier strings for wordlists"
+  date: 2018-01-08
+  retrieved: 2026-12-12
+  quote: |-
+    I don't see the point of wordlist (in addition in a language
+    that they don't understand) compared to backing up a 32B hex string
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

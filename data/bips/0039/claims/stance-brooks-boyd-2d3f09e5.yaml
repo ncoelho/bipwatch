@@ -1,0 +1,27 @@
+id: stance-brooks-boyd-2d3f09e5
+bip: 39
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Brooks Boyd supports the idea behind BIP 39, expecting it to be
+  widely useful in Bitcoin and beyond as a way to transcribe binary data. He
+  also floats an amendment letting the wordlist list similar-looking words so
+  software can correct user input.
+subject:
+  name: Brooks Boyd
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CANg-TZC2NHfGR3mfm4VuuZMbwxkJzP69OmWhLvOD2Zq8GWejnw@mail.gmail.com/
+  type: mailing-list
+  title: BIP39 word list
+  date: 2013-11-01
+  retrieved: 2026-12-12
+  quote: |-
+    BIP39, which I think will have great use in the Bitcoin
+    community and outside it as a way to transcribe binary data.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

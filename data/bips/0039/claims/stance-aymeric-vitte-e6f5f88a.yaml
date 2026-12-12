@@ -1,0 +1,24 @@
+id: stance-aymeric-vitte-e6f5f88a
+bip: 39
+kind: stance
+stance: nack
+scope: proposal
+statement: "Aymeric Vitte is skeptical of BIP 39: he does not see what proposals
+  like it offer over simply backing up a seed."
+subject:
+  name: Aymeric Vitte
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/f83df1e7-9a90-64e4-e644-f10262408791@gmail.com/
+  type: mailing-list
+  title: Paper Wallet support in bitcoin-core
+  date: 2017-09-30
+  retrieved: 2026-12-12
+  quote: Personnaly I don't see also the advantage of proposals such as BIP39
+    versus backing up a seed
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

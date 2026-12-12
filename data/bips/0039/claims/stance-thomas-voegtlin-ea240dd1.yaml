@@ -1,0 +1,27 @@
+id: stance-thomas-voegtlin-ea240dd1
+bip: 39
+kind: stance
+stance: nack
+scope: proposal
+statement: Thomas Voegtlin argues BIP39 should not be followed. He objects that
+  its seed phrases carry no version number, which hampers future wallet
+  innovation, and that it requires a fixed wordlist for its checksum.
+subject:
+  name: Thomas Voegtlin
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/550057FD.6030402@electrum.org/
+  type: mailing-list
+  title: Electrum 2.0 has been tagged
+  date: 2015-03-11
+  retrieved: 2026-12-12
+  quote: |-
+    I believe BIP39 should not be
+    followed, because it reproduces two mistakes I did when I designed the
+    older Electrum seed system.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

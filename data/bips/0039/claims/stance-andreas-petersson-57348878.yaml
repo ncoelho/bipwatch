@@ -1,0 +1,24 @@
+id: stance-andreas-petersson-57348878
+bip: 39
+kind: stance
+stance: nack
+scope: proposal
+statement: Andreas Petersson criticizes the BIP 39 mnemonic approach, finding
+  the resulting word lists too hard to remember. He favors generating
+  grammatically correct sentences from the random bits instead.
+subject:
+  name: Andreas Petersson
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/523066EB.5070302@petersson.at/
+  type: mailing-list
+  title: BIP0039 Mnemonic code for generating deterministic keys
+  date: 2013-09-11
+  retrieved: 2026-12-12
+  quote: these bip 39 mnemonics are IMO too hard to remember.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

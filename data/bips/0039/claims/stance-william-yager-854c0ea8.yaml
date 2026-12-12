@@ -1,0 +1,26 @@
+id: stance-william-yager-854c0ea8
+bip: 39
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: William Yager calls BIP 39 perfectly good for its intended use case
+  of key import and export. He argues it serves a different purpose from the
+  encrypted root key proposal he is supporting.
+subject:
+  name: William Yager
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAG8oi1OURpch-FBAgDcO-W-JxOaTk7CE98VtM+kuheXZk5rfTw@mail.gmail.com/
+  type: mailing-list
+  title: "[RFC] Proposal: Base58 encoded HD Wallet root key with optional encryption"
+  date: 2014-03-12
+  retrieved: 2026-12-12
+  quote: |-
+    BIP 0039 (which is perfectly good for its
+    intended use case)
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

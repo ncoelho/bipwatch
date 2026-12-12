@@ -1,0 +1,27 @@
+id: stance-thomas-voegtlin-ceee7487
+bip: 39
+kind: stance
+stance: nack
+scope: proposal
+statement: Thomas Voegtlin objects to BIP 39 making its checksum depend on a
+  standardized wordlist. He argues this will cause collisions as wordlists are
+  added for more languages, and prefers a wordlist-independent checksum,
+  treating constrained devices like Trezor as a nonstandard case.
+subject:
+  name: Thomas Voegtlin
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/52DDB8AB.4010103@gmx.de/
+  type: mailing-list
+  title: "BIP0039: Final call"
+  date: 2014-01-21
+  retrieved: 2026-12-12
+  quote: |-
+    IMO the right approach is to implement checksums that do not depend
+    on the wordlist
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: stance-thy-shizzle-a49de8db
+bip: 39
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Thy Shizzle supports BIP 39 as a standard and urges Electrum 2.0 to
+  adopt it, arguing that the fixed-wordlist and versioning concerns are not real
+  problems because seed derivation is decoupled from the wordlist.
+subject:
+  name: Thy Shizzle
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/1301469616.4369014.1426126598899.JavaMail.yahoo@mail.yahoo.com/
+  type: mailing-list
+  title: Electrum 2.0 has been tagged
+  date: 2015-03-12
+  retrieved: 2026-12-12
+  quote: From what I'm reading, Electrum 2.0 really should have BIP39, it would
+    take almost no effort to put it in and I think you should do that :)
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
