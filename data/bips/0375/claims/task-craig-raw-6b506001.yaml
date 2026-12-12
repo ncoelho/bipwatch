@@ -1,0 +1,26 @@
+id: task-craig-raw-6b506001
+bip: 375
+kind: task
+status: open
+area: engineering
+part_of: wallet support
+statement: Implement DLEQ proof validation in Sparrow so it can send to silent
+  payment addresses from wallets other than singlesig hot wallets.
+subject:
+  name: Craig Raw
+  type: person
+applies_to_version: 0.1.0
+source:
+  url: https://github.com/sparrowwallet/sparrow/issues/1434#issuecomment-3345317202
+  type: github
+  title: "[Bounty] Implement sending to Silent Payment addresses - 0.01 BTC"
+  date: 2025-09-29
+  retrieved: 2026-12-12
+  quote: this initial support restricts sending to silent payment addresses from
+    singlesig software (hot) wallets, as DLEQ validation has not yet been
+    implemented
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
