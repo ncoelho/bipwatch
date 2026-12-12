@@ -1,0 +1,24 @@
+id: task-purchase73-18819107
+bip: 322
+kind: task
+status: open
+area: engineering
+part_of: wallet support
+statement: Add BIP 322 message signing for multisig addresses to wallets such as
+  Sparrow, which do not support it yet.
+subject:
+  name: Purchase73
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/sparrowwallet/sparrow/issues/1715#issuecomment-2873503045
+  type: github
+  title: "Feature Request: BIP322 message signing for multisig addresses"
+  date: 2025-05-12
+  retrieved: 2026-12-12
+  quote: This came up in a previous issue, apparently it's unsupported
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
