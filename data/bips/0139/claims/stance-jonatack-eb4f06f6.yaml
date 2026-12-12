@@ -1,0 +1,27 @@
+id: stance-jonatack-eb4f06f6
+bip: 139
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2367
+  title: "BIP-139: define the bip388 account descriptor as [keys, policy]"
+statement: jonatack approved the pull request that defines the BIP 388 account
+  descriptor in BIP 139 as a [keys, policy] pair. He had two open questions that
+  could be handled in the PR or in a follow-up.
+subject:
+  name: jonatack
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2367#pullrequestreview-6160766595
+  type: github
+  title: "BIP-139: define the bip388 account descriptor as [keys, policy]"
+  date: 2026-12-02
+  retrieved: 2026-12-12
+  quote: LGTM with two questions for here or a follow-up
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
