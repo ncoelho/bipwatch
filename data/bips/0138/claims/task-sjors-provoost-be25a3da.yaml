@@ -1,0 +1,24 @@
+id: task-sjors-provoost-be25a3da
+bip: 138
+kind: task
+status: addressed
+area: testing
+statement: Add test vectors for BIP380 descriptor backup documents.
+subject:
+  name: Sjors Provoost
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1951#issuecomment-4544401731
+  type: github
+  title: "BIP138: Compact Encryption Scheme for Non-seed Wallet Data"
+  date: 2026-05-26
+  retrieved: 2026-12-12
+  quote: |-
+    Test vectors are in
+    [`bip380_descriptor_backup.txt`](./bip-0138/test_vectors/bip380_descriptor_backup.txt)
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

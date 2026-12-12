@@ -1,0 +1,24 @@
+id: task-sjors-provoost-7069e600
+bip: 138
+kind: task
+status: addressed
+area: design
+statement: Specify in BIP 138 how BIP380 descriptors are encoded as backup
+  content, including a JSON descriptor-set document with change, archived, range
+  and birth_time fields.
+subject:
+  name: Sjors Provoost
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1951#issuecomment-4544401731
+  type: github
+  title: "BIP138: Compact Encryption Scheme for Non-seed Wallet Data"
+  date: 2026-05-26
+  retrieved: 2026-12-12
+  quote: I think we should have this BIP specify how descriptors are stored.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

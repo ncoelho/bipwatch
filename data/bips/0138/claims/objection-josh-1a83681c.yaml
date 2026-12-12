@@ -1,0 +1,27 @@
+id: objection-josh-1a83681c
+bip: 138
+kind: objection
+status: addressed
+area: design
+statement: Decide whether a single keyholder should be able to decrypt the
+  backup, or whether decryption should require k of n xpubs (e.g. via Shamir
+  secret sharing), since one key reveals that the multisig exists and undermines
+  decoy single-sig wallets.
+subject:
+  name: josh
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/a-simple-backup-scheme-for-wallet-accounts/1607/3
+  type: forum
+  title: A simple backup scheme for wallet accounts
+  date: 2025-04-16
+  retrieved: 2026-12-12
+  quote: an attacker who gains access to one secret gains knowledge of the
+    existence of the multisig. This is not ideal if a user wants to protect
+    themselves with a decoy single-sig wallet.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

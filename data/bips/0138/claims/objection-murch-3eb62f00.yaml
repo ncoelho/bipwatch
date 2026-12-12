@@ -1,0 +1,25 @@
+id: objection-murch-3eb62f00
+bip: 138
+kind: objection
+status: addressed
+area: design
+statement: Prevent the decryption secret from being revealed to third parties
+  when the descriptor is used on chain, e.g. by disallowing key expressions
+  without trailing derivation.
+subject:
+  name: Murch
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1951#pullrequestreview-4192855800
+  type: github
+  title: "BIP138: Compact Encryption Scheme for Non-seed Wallet Data"
+  date: 2026-04-28
+  retrieved: 2026-12-12
+  quote: It’s also not obvious to me how initial use of the descriptor would not
+    reveal the decryption secret to third parties.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

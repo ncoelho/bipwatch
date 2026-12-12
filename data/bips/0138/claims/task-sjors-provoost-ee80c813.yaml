@@ -1,0 +1,24 @@
+id: task-sjors-provoost-ee80c813
+bip: 138
+kind: task
+status: addressed
+area: design
+statement: Allow the single encrypted payload's plaintext to contain multiple
+  content items rather than one piece of data.
+subject:
+  name: Sjors Provoost
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1951#issuecomment-4593022550
+  type: github
+  title: "BIP138: Compact Encryption Scheme for Non-seed Wallet Data"
+  date: 2026-06-01
+  retrieved: 2026-12-12
+  quote: There should be one encrypted blob, but the plaintext should be able to
+    contain multiple pieces of data.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
