@@ -1,0 +1,26 @@
+id: stance-benjamin-jarvie-1e4b031a
+bip: 93
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: benjamin-jarvie asks SeedSigner to add codex32 support. He argues
+  that codex32 key generation suits SeedSigner's DIY users, who want to verify
+  as much as they can themselves.
+subject:
+  name: benjamin-jarvie
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/SeedSigner/seedsigner/issues/689
+  type: github
+  title: Add Codex32 Support (Please)
+  date: 2025-03-06
+  retrieved: 2026-12-12
+  quote: I believe, due to SeedSigners DIY fashion, where it's users want to
+    verify as much as they can, this style of key generations is idealistically
+    compatible.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: stance-ikmckenz-e6d0cb69
+bip: 93
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: ikmckenz, requesting codex32 support in a wallet, views BIP 93
+  favorably. They say it has many advantages over BIP39, notably hand-verifiable
+  checksums that make it attractive for very long-term backup of secret shares.
+subject:
+  name: ikmckenz
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/spesmilo/electrum/issues/10337
+  type: github
+  title: "Feature request: Support BIP93 (codex32)"
+  date: 2025-12-02
+  retrieved: 2026-12-12
+  quote: The scheme has many advantages over BIP39 words, and enables (among other
+    things) the ability to hand verify checksums to verify data integrity, and
+    is thus interesting for very long term backup of secret shares
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

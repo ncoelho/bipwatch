@@ -1,0 +1,25 @@
+id: stance-ikmckenz-7e9565b2
+bip: 93
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: ikmckenz favors codex32 (BIP 93) and asks a wallet to support it. He
+  says the scheme has many advantages over BIP39 words, notably checksums that
+  can be verified by hand, which suits very long-term backup of Shamir shares.
+subject:
+  name: ikmckenz
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/sparrowwallet/sparrow/issues/1525
+  type: github
+  title: "Feature request: Support BIP93 (codex32)"
+  date: 2024-10-25
+  retrieved: 2026-12-12
+  quote: The scheme has many advantages over BIP39 words, and enables (among other
+    things) the ability to hand verify checksums to verify data integrity
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

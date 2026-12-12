@@ -1,0 +1,25 @@
+id: stance-seedhammer-0f8409c5
+bip: 93
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: seedhammer supports codex32, saying its small 32-character alphabet
+  suits manual entropy seed generation much better than BIP39's 2048-word list,
+  and notes codex32's other advantages. They want to help drive its adoption.
+subject:
+  name: seedhammer
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/Blockstream/Jade/issues/129
+  type: github
+  title: Wen codex32?
+  date: 2024-04-04
+  retrieved: 2026-12-12
+  quote: the small 32 character alphabet of codex32 is a much better fit than the
+    2048 alphabet of BIP39, on top of the other advantages of codex32.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

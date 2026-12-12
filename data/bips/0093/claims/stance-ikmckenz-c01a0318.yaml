@@ -1,0 +1,26 @@
+id: stance-ikmckenz-c01a0318
+bip: 93
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: ikmckenz supports codex32 (BIP 93), saying it has many advantages
+  over BIP39 words, notably hand-verifiable checksums that suit very long-term
+  backup of secret shares. They asked for the wallet to support it.
+subject:
+  name: ikmckenz
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/cake-tech/cake_wallet/issues/2658
+  type: github
+  title: "[BTC] Feature request: Support BIP93 (codex32)"
+  date: 2025-11-18
+  retrieved: 2026-12-12
+  quote: The scheme has many advantages over BIP39 words, and enables (among other
+    things) the ability to hand verify checksums to verify data integrity, and
+    is thus interesting for very long term backup of secret shares
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
