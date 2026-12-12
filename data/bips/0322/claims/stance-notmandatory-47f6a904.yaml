@@ -1,0 +1,27 @@
+id: stance-notmandatory-47f6a904
+bip: 322
+kind: stance
+stance: nack
+scope: implementation
+change:
+  url: https://github.com/bitcoindevkit/bdk_wallet/pull/150
+  title: "Feature Proposal: BIP322 message signing"
+statement: notmandatory does not support adding BIP 322 message signing as a
+  feature to BDK, citing arguments in previously linked discussions.
+subject:
+  name: notmandatory
+  type: person
+applies_to_version: 0.0.1
+source:
+  url: https://github.com/bitcoindevkit/bdk_wallet/issues/150#issuecomment-2784711267
+  type: github
+  title: "Feature Proposal: BIP322 message signing"
+  date: 2023-05-23
+  retrieved: 2026-12-12
+  quote: Based on the arguments in above links I don't support adding this as a
+    feature to BDK.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
