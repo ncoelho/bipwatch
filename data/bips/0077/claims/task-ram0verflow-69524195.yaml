@@ -1,0 +1,26 @@
+id: task-ram0verflow-69524195
+bip: 77
+kind: task
+status: open
+area: engineering
+part_of: wallet support
+statement: Build production BIP 77 support in Sparrow wallet, including UI,
+  receiver support and durable session persistence across restarts, beyond the
+  sender-only proof of concept.
+subject:
+  name: ram0verflow
+  type: person
+applies_to_version: 0.2.0
+source:
+  url: https://github.com/sparrowwallet/sparrow/issues/1980#issuecomment-5683463767
+  type: github
+  title: PayJoin v2 (BIP77)
+  date: 2026-09-15
+  retrieved: 2026-12-12
+  quote: "The spike is intentionally incomplete: no UI, receiver support, durable
+    restart persistence, or production native-library packaging yet."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
