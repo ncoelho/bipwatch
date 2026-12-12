@@ -1,0 +1,24 @@
+id: task-benjamin-jarvie-2ef92aa8
+bip: 93
+kind: task
+status: open
+area: engineering
+part_of: wallet support
+statement: Add codex32 share import, generation and recovery support to the
+  SeedSigner signing device.
+subject:
+  name: benjamin-jarvie
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/SeedSigner/seedsigner/issues/689
+  type: github
+  title: Add Codex32 Support (Please)
+  date: 2025-03-06
+  retrieved: 2026-12-12
+  quote: There is currently one wallet that has support for these keys
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

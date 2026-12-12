@@ -1,0 +1,27 @@
+id: task-ikmckenz-be86b90c
+bip: 93
+kind: task
+status: open
+area: engineering
+part_of: wallet support
+statement: "Add codex32 support to Cake Wallet: at minimum import an unshared
+  codex32 secret to derive addresses and sign, and ideally recover from k-of-n
+  shares and generate shares for new seeds."
+subject:
+  name: ikmckenz
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/cake-tech/cake_wallet/issues/2658
+  type: github
+  title: "[BTC] Feature request: Support BIP93 (codex32)"
+  date: 2025-11-18
+  retrieved: 2026-12-12
+  quote: Minimal support for BIP93 would include the ability to load the single
+    secret share in the codex32 format, and then generate addresses and sign
+    transactions from there.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

@@ -1,0 +1,24 @@
+id: task-ikmckenz-7ee9873c
+bip: 93
+kind: task
+status: addressed
+area: review
+part_of: wallet support
+statement: Review and merge the basic codex32 implementation PR in the drongo
+  library used by Sparrow wallet.
+subject:
+  name: ikmckenz
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/sparrowwallet/sparrow/issues/1525#issuecomment-3573491789
+  type: github
+  title: "Feature request: Support BIP93 (codex32)"
+  date: 2025-11-25
+  retrieved: 2026-12-12
+  quote: Now I've released a PR for my (basic) Codex32 implementation
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

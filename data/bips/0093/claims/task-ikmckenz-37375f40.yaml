@@ -1,0 +1,26 @@
+id: task-ikmckenz-37375f40
+bip: 93
+kind: task
+status: open
+area: engineering
+part_of: wallet support
+statement: "Add fuller codex32 support to Sparrow wallet: recover the secret
+  from k-of-n shares and generate shares from a newly generated seed."
+subject:
+  name: ikmckenz
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/sparrowwallet/sparrow/issues/1525
+  type: github
+  title: "Feature request: Support BIP93 (codex32)"
+  date: 2024-10-25
+  retrieved: 2026-12-12
+  quote: More complete support would include the ability to calculate the secret
+    and import from k-of-n shares, and to compute shares from a newly generated
+    seed.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

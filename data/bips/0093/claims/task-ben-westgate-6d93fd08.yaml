@@ -1,0 +1,27 @@
+id: task-ben-westgate-6d93fd08
+bip: 93
+kind: task
+status: open
+area: ux
+part_of: codexqr
+statement: Write a specification for a compact 21x21 CodexQR format for codex32
+  shares, similar to Compact SeedQR. It should decide whether share indices are
+  derived from the payload, which thresholds are supported, and how identifier
+  bits are encoded.
+subject:
+  name: Ben Westgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/SeedSigner/seedsigner/issues/689#issuecomment-5557455627
+  type: github
+  title: Add Codex32 Support (Please)
+  date: 2026-09-06
+  retrieved: 2026-12-12
+  quote: Its on my schedule to spec it out like Compact SeedQR but after the CLI
+    and GUI for the reference is done.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

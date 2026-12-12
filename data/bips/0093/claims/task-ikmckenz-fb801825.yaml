@@ -1,0 +1,26 @@
+id: task-ikmckenz-fb801825
+bip: 93
+kind: task
+status: open
+area: engineering
+part_of: wallet support
+statement: Implement generation of codex32 shares from a newly generated seed in
+  Sparrow wallet, after upstream wallet-generation recommendations are settled.
+subject:
+  name: ikmckenz
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/sparrowwallet/sparrow/issues/1525#issuecomment-3633818384
+  type: github
+  title: "Feature request: Support BIP93 (codex32)"
+  date: 2025-12-09
+  retrieved: 2026-12-12
+  quote: computing shares from a newly generated seed. It may be good to wait
+    until some draft upstream recommendations for wallet generation are resolved
+    before implementing the generation part
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

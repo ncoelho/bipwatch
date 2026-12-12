@@ -1,0 +1,25 @@
+id: task-alvroble-2e047ee3
+bip: 93
+kind: task
+status: open
+area: engineering
+part_of: wallet support
+statement: "Build codex32 import and/or export support in SeedSigner, possibly
+  building on the draft Shamir secret sharing PR #636."
+subject:
+  name: alvroble
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/SeedSigner/seedsigner/issues/689#issuecomment-2704904596
+  type: github
+  title: Add Codex32 Support (Please)
+  date: 2025-03-06
+  retrieved: 2026-12-12
+  quote: Maybe I could set up something up to try and build also Codex32 import
+    and/or export.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

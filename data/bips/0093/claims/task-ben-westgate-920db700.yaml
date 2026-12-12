@@ -1,0 +1,24 @@
+id: task-ben-westgate-920db700
+bip: 93
+kind: task
+status: open
+area: writing
+part_of: wallet support
+statement: Specify codex32 backup creation for wallets, alongside the existing
+  import specification, so hardware wallets such as Jade can implement both.
+subject:
+  name: Ben Westgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/Blockstream/Jade/issues/129#issuecomment-2370137781
+  type: github
+  title: Wen codex32?
+  date: 2024-09-24
+  retrieved: 2026-12-12
+  quote: They probably want both creation and import specified before doing it.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
