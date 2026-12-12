@@ -1,0 +1,23 @@
+id: objection-murch-ae0d705a
+bip: 139
+kind: objection
+status: addressed
+area: design
+statement: Move field definitions out of the BIP text into a central auxiliary
+  registry, as BIP 174 does, so that new fields do not require amending the BIP.
+subject:
+  name: Murch
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2130#discussion_r3469240179
+  type: github
+  title: "BIP139: Wallet Metadata Backup Format"
+  date: 2026-06-24
+  retrieved: 2026-12-12
+  quote: I would advise against collecting fields in the BIP directly.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

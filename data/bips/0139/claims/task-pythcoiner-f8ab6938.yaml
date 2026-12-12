@@ -1,0 +1,26 @@
+id: task-pythcoiner-f8ab6938
+bip: 139
+kind: task
+status: addressed
+area: writing
+statement: Add to the abstract that the BIP serves as a central repository where
+  wallet implementers can register their field usage and share it through a test
+  vector.
+subject:
+  name: pythcoiner
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2130#issuecomment-4197645858
+  type: github
+  title: "BIP139: Wallet Metadata Backup Format"
+  date: 2026-04-07
+  retrieved: 2026-12-12
+  quote: Something that I should add in the bip abstract is, that I see this bip
+    as a "central repository" where a wallet implementer can "register" a field
+    usage & share it's usage of the format in a test vector.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

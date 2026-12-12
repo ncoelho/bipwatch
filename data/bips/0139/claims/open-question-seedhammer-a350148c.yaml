@@ -1,0 +1,23 @@
+id: open-question-seedhammer-a350148c
+bip: 139
+kind: open-question
+status: addressed
+area: design
+statement: Define the process and criteria for adding new fields to the wallet
+  metadata export format.
+subject:
+  name: seedhammer
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2130#discussion_r3032530773
+  type: github
+  title: "BIP139: Wallet Metadata Backup Format"
+  date: 2026-04-03
+  retrieved: 2026-12-12
+  quote: what is the standard for adding new fields to this standard?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

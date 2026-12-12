@@ -1,0 +1,23 @@
+id: task-jonatack-9af0acaa
+bip: 139
+kind: task
+status: addressed
+area: writing
+statement: Add an inline JSON example for bip377_capabilities so implementers
+  encode JSON numbers rather than hex strings.
+subject:
+  name: jonatack
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2369#discussion_r4772921174
+  type: github
+  title: "BIP-139: record the BIP-377 capabilities of a device"
+  date: 2026-12-02
+  retrieved: 2026-12-12
+  quote: maybe add an inline example (e.g., `[7]` or `[255]`
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

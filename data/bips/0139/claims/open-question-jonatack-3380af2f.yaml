@@ -1,0 +1,26 @@
+id: open-question-jonatack-3380af2f
+bip: 139
+kind: open-question
+status: addressed
+area: design
+statement: Confirm whether the bip377_capabilities registry field should be an
+  array of uint32, which assumes BIP-377 will extend capabilities in 32-bit
+  words, and align BIP-377 accordingly.
+subject:
+  name: jonatack
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2369#discussion_r4772921174
+  type: github
+  title: "BIP-139: record the BIP-377 capabilities of a device"
+  date: 2026-12-02
+  retrieved: 2026-12-12
+  quote: Pre-committing bip377_capabilities to uint32[] works if BIP-377 v2+ adds
+    32-bit capability words, perhaps it's worth confirming if you intend that
+    coupling.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

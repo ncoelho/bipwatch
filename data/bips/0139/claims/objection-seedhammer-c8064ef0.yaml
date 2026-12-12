@@ -1,0 +1,25 @@
+id: objection-seedhammer-c8064ef0
+bip: 139
+kind: objection
+status: addressed
+area: coordination
+statement: Address the overlap between BIP 139 and the wallet metadata proposal
+  in bitcoin/bips PR 2099, either by converging on a single encoding or by
+  explaining why both are needed.
+subject:
+  name: seedhammer
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2130#pullrequestreview-4055344596
+  type: github
+  title: "BIP139: Wallet Metadata Backup Format"
+  date: 2026-04-03
+  retrieved: 2026-12-12
+  quote: This BIP seems to overlap https://github.com/bitcoin/bips/pull/2099. It
+    would be ideal to have a single way of encoding wallet metadata.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

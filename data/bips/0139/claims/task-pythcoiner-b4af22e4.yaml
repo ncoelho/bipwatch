@@ -1,0 +1,24 @@
+id: task-pythcoiner-b4af22e4
+bip: 139
+kind: task
+status: addressed
+area: design
+statement: Add an `exporter` field to the field registry so an importer knows
+  which software produced the export and can interpret fields that
+  implementations use slightly differently.
+subject:
+  name: pythcoiner
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2130#issuecomment-6310037947
+  type: github
+  title: "BIP139: Wallet Metadata Backup Format"
+  date: 2026-10-21
+  retrieved: 2026-12-12
+  quote: I'll add an `exporter` field so an importer could have more context.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
