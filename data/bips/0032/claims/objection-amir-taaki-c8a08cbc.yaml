@@ -1,0 +1,27 @@
+id: objection-amir-taaki-c8a08cbc
+bip: 32
+kind: objection
+status: addressed
+area: writing
+statement: Correct the Audits use case, which claimed sharing the master public
+  key reveals all transactions, since hardened (privately derived) accounts
+  cannot be derived from it.
+subject:
+  name: Amir Taaki
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/1369675264.58806.YahooMailNeo@web121706.mail.ne1.yahoo.com/
+  type: mailing-list
+  title: BIP0032
+  date: 2013-05-27
+  retrieved: 2026-12-12
+  quote: |-
+    the statement regarding Audits through the Master
+    Public key, M, is wrong - only incoming and outgoing transaction of
+    _publicly_ derived wallets will be part of the audit
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

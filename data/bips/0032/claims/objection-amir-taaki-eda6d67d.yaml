@@ -1,0 +1,24 @@
+id: objection-amir-taaki-eda6d67d
+bip: 32
+kind: objection
+status: addressed
+area: design
+statement: Decide whether wallet accounts should be identified by human-readable
+  labels instead of incrementing numbers in the default wallet layout.
+subject:
+  name: Amir Taaki
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/1354542572.51243.YahooMailNeo@web121001.mail.ne1.yahoo.com/
+  type: mailing-list
+  title: BIP 32 HD wallets, accounts should be labels not numbers
+  date: 2012-12-03
+  retrieved: 2026-12-12
+  quote: I think it makes much more sense to allow people to input labels not
+    numbers at this level.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

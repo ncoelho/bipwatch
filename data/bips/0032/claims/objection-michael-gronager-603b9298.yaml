@@ -1,0 +1,27 @@
+id: objection-michael-gronager-603b9298
+bip: 32
+kind: objection
+status: addressed
+area: writing
+statement: Warn that knowing a parent extended public key plus any non-hardened
+  child private key reveals the parent private key, a trap implementers are
+  likely to fall into.
+subject:
+  name: Michael Gronager
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/51A35B2C.7060802@ceptacle.com/
+  type: mailing-list
+  title: BIP0032
+  date: 2013-05-27
+  retrieved: 2026-12-12
+  quote: |-
+    So, the motivation for the private derivation is to avoid the known (K,
+    c) and known k_i => k known too! I fear that many will fall in this
+    trap, though...
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

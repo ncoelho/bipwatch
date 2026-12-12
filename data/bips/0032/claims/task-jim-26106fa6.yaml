@@ -1,0 +1,27 @@
+id: task-jim-26106fa6
+bip: 32
+kind: task
+status: open
+area: design
+part_of: BIP 39
+statement: Standardise an algorithm for turning a BIP32 seed into a passphrase,
+  so users can restore the same wallet in any BIP32-compliant software.
+subject:
+  name: Jim
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/1354650998.21742.140661161849669.1371855A@webmail.messagingengine.com/
+  type: mailing-list
+  title: Roadmap to getting users onto SPV clients
+  date: 2012-12-04
+  retrieved: 2026-12-12
+  quote: |-
+    Combined with a standardised seed -> passphrase
+    algorithm the user can just type in their long passphrase into any BIP32
+    compliant software
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: task-pieter-wuille-16f541ed
+bip: 32
+kind: task
+status: open
+area: engineering
+part_of: wallet support
+statement: Build a BIP 32 implementation that integrates with Bitcoin's key
+  abstraction, going beyond the existing test-vector generation code, so it can
+  be used for actual deterministic wallets.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20130527204529.GA10743@vps7135.xlshosting.net/
+  type: mailing-list
+  title: BIP0032
+  date: 2013-05-27
+  retrieved: 2026-12-12
+  quote: |-
+    I'm working on having an implementation that nicely integrates with the key
+    abstraction.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
