@@ -1,0 +1,23 @@
+id: task-murch-1dc9ba1c
+bip: 138
+kind: task
+status: addressed
+area: writing
+statement: Add a dedicated Backward Compatibility section to the BIP.
+subject:
+  name: Murch
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1951#pullrequestreview-4283649393
+  type: github
+  title: "BIP138: Compact Encryption Scheme for Non-seed Wallet Data"
+  date: 2026-05-13
+  retrieved: 2026-12-12
+  quote: I notice that there isn’t a dedicated backwards compatibility section and
+    would like to ask for one to be added.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

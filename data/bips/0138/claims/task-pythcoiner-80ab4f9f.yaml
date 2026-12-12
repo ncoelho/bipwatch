@@ -1,0 +1,23 @@
+id: task-pythcoiner-80ab4f9f
+bip: 138
+kind: task
+status: addressed
+area: design
+statement: Add optional payload padding (or minimum size) to the format,
+  recommended only for backups that are updated over time.
+subject:
+  name: pythcoiner
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1951#issuecomment-4518086210
+  type: github
+  title: "BIP138: Compact Encryption Scheme for Non-seed Wallet Data"
+  date: 2026-05-22
+  retrieved: 2026-12-12
+  quote: I agree on this, I'll have a look next week also for the padding
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

@@ -1,0 +1,22 @@
+id: task-sjors-provoost-4647b57f
+bip: 138
+kind: task
+status: addressed
+area: testing
+statement: Add test vectors checking that parsers reject a backup with an all-zero nonce.
+subject:
+  name: Sjors Provoost
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1951#issuecomment-4753753355
+  type: github
+  title: "BIP138: Compact Encryption Scheme for Non-seed Wallet Data"
+  date: 2026-06-19
+  retrieved: 2026-12-12
+  quote: I think the test vectors lack coverage for rejecting an all-zero nonce.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

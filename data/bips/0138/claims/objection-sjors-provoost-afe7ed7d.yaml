@@ -1,0 +1,24 @@
+id: objection-sjors-provoost-afe7ed7d
+bip: 138
+kind: objection
+status: addressed
+area: design
+statement: Replace the confusing VARIANT field with a type-length-value
+  content-type encoding in which unknown types below 0x80 are skipped and types
+  at or above 0x80 stop parsing.
+subject:
+  name: Sjors Provoost
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1951#issuecomment-3727805733
+  type: github
+  title: "BIP138: Compact Encryption Scheme for Non-seed Wallet Data"
+  date: 2026-01-09
+  retrieved: 2026-12-12
+  quote: the `VARIANT` stuff is confusing
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

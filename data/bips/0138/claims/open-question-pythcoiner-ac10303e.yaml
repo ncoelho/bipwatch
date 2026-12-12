@@ -1,0 +1,26 @@
+id: open-question-pythcoiner-ac10303e
+bip: 138
+kind: open-question
+status: addressed
+area: design
+statement: Decide whether to use ChaCha20 (already used in Bitcoin Core) instead
+  of AES-GCM-256 as the default encryption algorithm, since Bitcoin Core has no
+  AES-GCM-256 dependency.
+subject:
+  name: pythcoiner
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1951#issuecomment-3728822946
+  type: github
+  title: "BIP138: Compact Encryption Scheme for Non-seed Wallet Data"
+  date: 2026-01-09
+  retrieved: 2026-12-12
+  quote: it seems there is actually no dependency in core for AES-GCM-256, while
+    there is already usage of CHACHA20 so i'm wondering if we should not use
+    CHACHA20 as default encryption algo?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

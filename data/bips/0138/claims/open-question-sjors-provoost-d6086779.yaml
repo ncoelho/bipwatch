@@ -1,0 +1,26 @@
+id: open-question-sjors-provoost-d6086779
+bip: 138
+kind: open-question
+status: addressed
+area: design
+statement: Decide whether the encryption nonce should be derived
+  deterministically from the plaintext and keys or kept random, weighing the
+  small size saving against the risk of departing from cryptographic standards.
+subject:
+  name: Sjors Provoost
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1951#issuecomment-3253560385
+  type: github
+  title: "BIP138: Compact Encryption Scheme for Non-seed Wallet Data"
+  date: 2025-09-04
+  retrieved: 2026-12-12
+  quote: However it still seems unwise to mess with cryptographic standards. It
+    doesn't seem worth the risk for saving 32 bytes on something that's going to
+    be at least a few hundred bytes for a typical multisig.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null

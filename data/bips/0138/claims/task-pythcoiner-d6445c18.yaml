@@ -1,0 +1,24 @@
+id: task-pythcoiner-d6445c18
+bip: 138
+kind: task
+status: addressed
+area: design
+statement: Finalize payload padding for BIP 138 and add it to the spec, together
+  with a matching implementation.
+subject:
+  name: pythcoiner
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1951#issuecomment-4703715962
+  type: github
+  title: "BIP138: Compact Encryption Scheme for Non-seed Wallet Data"
+  date: 2026-06-15
+  retrieved: 2026-12-12
+  quote: I've started looking ito the padding, I have a draft implem of it that I
+    want finalize
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-12
+  reviewed_by: null
