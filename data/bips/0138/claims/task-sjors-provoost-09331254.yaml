@@ -1,0 +1,25 @@
+id: task-sjors-provoost-09331254
+bip: 138
+kind: task
+status: addressed
+area: design
+statement: Use the assigned BIP number as the magic bytes so the format is
+  distinguishable from Liana's early incompatible version without bumping the
+  version field.
+subject:
+  name: Sjors Provoost
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1951#discussion_r2324258695
+  type: github
+  title: "BIP138: Compact Encryption Scheme for Non-seed Wallet Data"
+  date: 2025-09-05
+  retrieved: 2026-12-13
+  quote: Liana could switch to the BIP number once assigned. When reading it could
+    first check BEP and then BIP_XXXX.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

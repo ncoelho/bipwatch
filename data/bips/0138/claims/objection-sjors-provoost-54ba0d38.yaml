@@ -1,0 +1,25 @@
+id: objection-sjors-provoost-54ba0d38
+bip: 138
+kind: objection
+status: addressed
+area: ux
+statement: Drop the word "bitcoin" and any marketing name from the scheme's name
+  in favor of a plain BIP-numbered name such as "BIP_XXX encrypted backup".
+subject:
+  name: Sjors Provoost
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1951#discussion_r2321193456
+  type: github
+  title: "BIP138: Compact Encryption Scheme for Non-seed Wallet Data"
+  date: 2025-09-04
+  retrieved: 2026-12-13
+  quote: This scheme is generic enough that I don't think it needs the word
+    "bitcoin" in it. I also don't think we need to pick a "marketing name",
+    something more boring like "BIP_XXX encrypted backup" should be fine.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

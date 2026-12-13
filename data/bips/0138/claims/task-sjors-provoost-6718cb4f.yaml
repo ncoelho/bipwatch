@@ -1,0 +1,22 @@
+id: task-sjors-provoost-6718cb4f
+bip: 138
+kind: task
+status: addressed
+area: writing
+statement: Add a footnote explaining the choice of key normalization format.
+subject:
+  name: Sjors Provoost
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1951#discussion_r2675426803
+  type: github
+  title: "BIP138: Compact Encryption Scheme for Non-seed Wallet Data"
+  date: 2026-01-09
+  retrieved: 2026-12-13
+  quote: In any case, it's good to add a footnote to explain this choice.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

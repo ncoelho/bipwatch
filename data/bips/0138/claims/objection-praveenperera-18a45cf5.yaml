@@ -1,0 +1,27 @@
+id: objection-praveenperera-18a45cf5
+bip: 138
+kind: objection
+status: open
+area: design
+statement: Assess whether a random 96-bit nonce under a fixed key is safe for
+  frequently re-encrypted mutable backups (e.g. labels), and consider deriving a
+  fresh key per encryption (e.g. HKDF with a stored salt) to remove
+  nonce-collision risk.
+subject:
+  name: praveenperera
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1951#issuecomment-4916233919
+  type: github
+  title: "BIP138: Compact Encryption Scheme for Non-seed Wallet Data"
+  date: 2026-07-08
+  retrieved: 2026-12-13
+  quote: since it needed to be re-encrypted after each user change (anytime a user
+    changed a label or locked/unlocked a utxo) I was a bit more worried about
+    the 96-bit nonce.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

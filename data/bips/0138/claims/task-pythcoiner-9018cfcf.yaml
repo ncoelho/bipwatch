@@ -1,0 +1,23 @@
+id: task-pythcoiner-9018cfcf
+bip: 138
+kind: task
+status: addressed
+area: writing
+statement: Specify that the BIP341 NUMS point must be excluded from the set of
+  keys used to derive the encryption secret.
+subject:
+  name: pythcoiner
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1951#discussion_r2349440313
+  type: github
+  title: "BIP138: Compact Encryption Scheme for Non-seed Wallet Data"
+  date: 2025-09-15
+  retrieved: 2026-12-13
+  quote: right, we also need to specify that BIP0341 NUMS MUST be sorted out
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

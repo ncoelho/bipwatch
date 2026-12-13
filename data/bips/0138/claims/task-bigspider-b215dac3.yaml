@@ -1,0 +1,26 @@
+id: task-bigspider-b215dac3
+bip: 138
+kind: task
+status: open
+area: engineering
+part_of: wallet support
+statement: Update the Ledger Bitcoin app so it can export xpubs for the BIP 138
+  recovery paths (such as m/87h) without requiring an explicit on-device display
+  prompt.
+subject:
+  name: bigspider
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1951#issuecomment-4903504686
+  type: github
+  title: "BIP138: Compact Encryption Scheme for Non-seed Wallet Data"
+  date: 2026-07-07
+  retrieved: 2026-12-13
+  quote: Currently only allowed with explicit prompt (`display` argument set), but
+    it makes sense to support it for consistency.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

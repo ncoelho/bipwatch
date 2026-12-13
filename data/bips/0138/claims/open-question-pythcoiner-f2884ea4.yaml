@@ -1,0 +1,26 @@
+id: open-question-pythcoiner-f2884ea4
+bip: 138
+kind: open-question
+status: addressed
+area: design
+statement: Decide whether to prepend a small encrypted dummy payload (e.g. a
+  hash of the real payload) so QR-based air-gapped signers can find their
+  matching key without receiving the full payload.
+subject:
+  name: pythcoiner
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1951#issuecomment-4914529315
+  type: github
+  title: "BIP138: Compact Encryption Scheme for Non-seed Wallet Data"
+  date: 2026-07-08
+  retrieved: 2026-12-13
+  quote: we could encrypt a dummy payload (like the hash of the "real" payload)
+    and place it before the "real" payload, this way a coordinator could
+    truncate after the first payload and send the "light" envelope via QR
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

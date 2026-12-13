@@ -1,0 +1,24 @@
+id: objection-pythcoiner-7bcd515b
+bip: 138
+kind: objection
+status: addressed
+area: design
+statement: Disallow key expressions without a trailing derivation from the
+  encryption key set, since their root key is exposed on chain and would let
+  anyone recompute the decryption secret.
+subject:
+  name: pythcoiner
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1951#discussion_r3158985199
+  type: github
+  title: "BIP138: Compact Encryption Scheme for Non-seed Wallet Data"
+  date: 2026-04-29
+  retrieved: 2026-12-13
+  quote: we must disallow key expressions w/o a trailing derivation!
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null
