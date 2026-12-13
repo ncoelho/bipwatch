@@ -1,0 +1,27 @@
+id: task-andrew-poelstra-f6260068
+bip: 352
+kind: task
+status: open
+area: review
+part_of: libsecp256k1 silentpayments module
+statement: Review and merge the libsecp256k1 silent payments PR so that Rust
+  libraries can use audited constant-time crypto instead of variable-time
+  workarounds.
+subject:
+  name: Andrew Poelstra
+  type: person
+applies_to_version: 1.0.0
+source:
+  url: https://github.com/rust-bitcoin/rust-bitcoin/issues/2778#issuecomment-2118839781
+  type: github
+  title: Silent payments addresses (BIP352)
+  date: 2024-05-18
+  retrieved: 2026-12-13
+  quote: furthermore it requires that libsecp PR to be merged. The linked crate
+    hacks together support using the existing rust-secp API but the result is
+    dangerously insecure
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: open-question-nymius-98255e4c
+bip: 352
+kind: open-question
+status: open
+area: engineering
+part_of: rust-bitcoin support
+statement: Decide which methods the Rust silent payment address crate should
+  provide for exposing the raw bytes and keys of a silent payment address.
+subject:
+  name: nymius
+  type: person
+applies_to_version: 1.0.2
+source:
+  url: https://github.com/rust-bitcoin/rust-bitcoin/issues/2778#issuecomment-3781309264
+  type: github
+  title: Silent payments addresses (BIP352)
+  date: 2026-01-21
+  retrieved: 2026-12-13
+  quote: "Expose raw bytes/keys: I'm not sure what to do with this one. What kind
+    of methods are you looking here?"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

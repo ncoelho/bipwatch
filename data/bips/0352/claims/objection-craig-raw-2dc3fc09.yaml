@@ -1,0 +1,28 @@
+id: objection-craig-raw-2dc3fc09
+bip: 352
+kind: objection
+status: open
+area: design
+part_of: light-client index
+statement: Design a server or network model that lets light clients receive
+  silent payments, since the Electrum server protocol and general address
+  indexes cannot support them and compact block filters cost privacy and
+  performance.
+subject:
+  name: Craig Raw
+  type: person
+applies_to_version: 1.0.0
+source:
+  url: https://github.com/sparrowwallet/sparrow/issues/1434#issuecomment-2157812176
+  type: github
+  title: "[Bounty] Implement sending to Silent Payment addresses - 0.01 BTC"
+  date: 2024-06-10
+  retrieved: 2026-12-13
+  quote: it is incompatible with the Electrum server protocol (or any general
+    address index). This will necessitate a different network/server model for
+    light clients using this protocol.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

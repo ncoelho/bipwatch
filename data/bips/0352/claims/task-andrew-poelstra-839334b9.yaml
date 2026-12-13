@@ -1,0 +1,28 @@
+id: task-andrew-poelstra-839334b9
+bip: 352
+kind: task
+status: open
+area: engineering
+part_of: rust-bitcoin support
+statement: Create a silent payments crate under the rust-bitcoin org, built on
+  the libsecp256k1 silent payments module via rust-secp256k1 rather than custom
+  crypto, with feature-gated BIP21 URI integration, and expose it through
+  rust-bitcoin.
+subject:
+  name: Andrew Poelstra
+  type: person
+applies_to_version: 1.0.0
+source:
+  url: https://github.com/rust-bitcoin/rust-bitcoin/issues/2778#issuecomment-2118840384
+  type: github
+  title: Silent payments addresses (BIP352)
+  date: 2024-05-18
+  retrieved: 2026-12-13
+  quote: We have a SP crate, which can also live in the org (once it is free of
+    roll-your-own-crypto, which I guess, means, once the libsecp PR is merged
+    and propagated to rust-secp). It depends on bip21, in a feature-gated way.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

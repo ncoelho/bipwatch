@@ -1,0 +1,27 @@
+id: objection-matt-corallo-22b06ecf
+bip: 352
+kind: objection
+status: open
+area: engineering
+part_of: rust-bitcoin support
+statement: Reverse the Rust crate dependency so that the BIP 21 crate depends on
+  the silent payments crate and returns silent payment address structs, instead
+  of the silent payments crate depending on bip21.
+subject:
+  name: Matt Corallo
+  type: person
+applies_to_version: 1.0.0
+source:
+  url: https://github.com/rust-bitcoin/rust-bitcoin/issues/2778#issuecomment-2118851326
+  type: github
+  title: Silent payments addresses (BIP352)
+  date: 2024-05-18
+  retrieved: 2026-12-13
+  quote: Shouldn't it be the other way around? BIP 21 should depend on the
+    relevant crates so that it can spit out a list of address structs from the
+    other crates.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

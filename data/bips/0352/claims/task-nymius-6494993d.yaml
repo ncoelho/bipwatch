@@ -1,0 +1,28 @@
+id: task-nymius-6494993d
+bip: 352
+kind: task
+status: open
+area: engineering
+part_of: rust-bitcoin support
+statement: Create a small, low-dependency Rust crate for silent payment
+  addresses that handles encoding, decoding, parsing and validation, plus
+  non-cryptographic helper types (scan/spend key material, labels, spend
+  metadata, smallest-outpoint helper), so Rust projects only need it plus
+  rust-secp256k1 with silent payment support.
+subject:
+  name: nymius
+  type: person
+applies_to_version: 1.0.2
+source:
+  url: https://github.com/rust-bitcoin/rust-bitcoin/issues/2778#issuecomment-3760616834
+  type: github
+  title: Silent payments addresses (BIP352)
+  date: 2026-01-16
+  retrieved: 2026-12-13
+  quote: I will start by moving the referenced address parser to a separate
+    crate/project.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null
