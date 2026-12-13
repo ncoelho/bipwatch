@@ -1,0 +1,26 @@
+id: task-slush-f7a8f830
+bip: 32
+kind: task
+status: open
+area: coordination
+statement: Agree on a common, good-enough algorithm (e.g. a gap-limit scan over
+  the wallet tree) for discovering already-used addresses when importing a BIP
+  32 seed into different software.
+subject:
+  name: slush
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAJna-Hj+q7oyTj8SWiVESPt5Web-mLuDhv7yA8zF5wRD81aBXA@mail.gmail.com/
+  type: mailing-list
+  title: Proposal to replace BIP0039
+  date: 2013-10-31
+  retrieved: 2026-12-13
+  quote: |-
+    we may (should?) agree on some "good enough" way how to
+    discover already used addresses in bip32 space
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: open-question-alan-reiner-c51e391c
+bip: 32
+kind: open-question
+status: open
+area: design
+part_of: wallet-linkable address format
+statement: Decide whether the wallet-linkable address format should adopt Timo's
+  suggestion, which closes the remaining verification gaps but deviates from
+  standard BIP 32, or stay a simple, non-disruptive alternative encoding of BIP
+  32 keys.
+subject:
+  name: Alan Reiner
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/51C32926.10904@gmail.com/
+  type: mailing-list
+  title: Optional "wallet-linkable" address format - Payment Protocol
+  date: 2013-06-20
+  retrieved: 2026-12-13
+  quote: If I modify my request to match Timo's recommendation, then it loses the
+    benefit of being a simple, non-disruptive extension of BIP 32.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

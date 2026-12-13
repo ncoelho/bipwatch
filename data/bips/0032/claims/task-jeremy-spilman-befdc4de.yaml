@@ -1,0 +1,26 @@
+id: task-jeremy-spilman-befdc4de
+bip: 32
+kind: task
+status: open
+area: design
+part_of: contact request protocol
+statement: Specify a payment-protocol 'Contact Request' message that lets two
+  parties exchange a BIP 32 child public key and chain code to set up a
+  persistent payment relationship without address reuse.
+subject:
+  name: Jeremy Spilman
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/5AC3FA1D9B1F4FA0A2FE9A67333642B5@LAPTOPAIR/
+  type: mailing-list
+  title: Optional "wallet-linkable" address format - Payment Protocol
+  date: 2013-06-19
+  retrieved: 2026-12-13
+  quote: What might be nice is a ‘Contact Request’ protocol, basically the same as
+    a PaymentRequest but no actual payments are sent, just child wallets created
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

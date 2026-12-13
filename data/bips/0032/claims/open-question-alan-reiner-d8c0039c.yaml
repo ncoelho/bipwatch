@@ -1,0 +1,27 @@
+id: open-question-alan-reiner-d8c0039c
+bip: 32
+kind: open-question
+status: open
+area: design
+part_of: wallet support
+statement: Decide whether wallets should associate a contact's incoming and
+  outgoing per-relationship BIP 32 chains (j>=2), and how to handle it when they
+  are associated incorrectly.
+subject:
+  name: Alan Reiner
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/51CB08EE.1050403@gmail.com/
+  type: mailing-list
+  title: Optional "wallet-linkable" address format - Payment Protocol
+  date: 2013-06-26
+  retrieved: 2026-12-13
+  quote: |-
+    Should we try associating
+    incoming and outgoing chains?  What happens if they do it wrong?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

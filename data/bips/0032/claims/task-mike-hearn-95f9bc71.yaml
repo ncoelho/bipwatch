@@ -1,0 +1,26 @@
+id: task-mike-hearn-95f9bc71
+bip: 32
+kind: task
+status: open
+area: design
+part_of: BIP 70
+statement: Decide how BIP70 payment requests should carry a BIP32 xpubkey and
+  iteration count per output, including whether to add an unsigned data field so
+  the iteration count can be changed without breaking the signature.
+subject:
+  name: Mike Hearn
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CANEZrP33bRx6abbXcf6nQYiPXFOOWSsZJqiFZY+A08x6O3X+pg@mail.gmail.com/
+  type: mailing-list
+  title: Merge avoidance and P2P connection encryption
+  date: 2013-12-12
+  retrieved: 2026-12-13
+  quote: allow each output to have an additional xpubkey and iteration count
+    field. The iteration counts could be unsigned.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

@@ -1,0 +1,28 @@
+id: task-alan-reiner-5626a619
+bip: 32
+kind: task
+status: open
+area: design
+part_of: wallet-linkable address format
+statement: Define an optional wallet-linkable address encoding, built on a BIP
+  32 parent public key, so that a single wallet can give out addresses that act
+  as a linkable identity without needing separate wallet chains.
+subject:
+  name: Alan Reiner
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/51C234FA.5030909@gmail.com/
+  type: mailing-list
+  title: Optional "wallet-linkable" address format - Payment Protocol
+  date: 2013-06-19
+  retrieved: 2026-12-13
+  quote: |-
+    All that complexity just to support this identity mechanism that can be
+    included purely as an alternative address encoding with a single
+    wallet.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

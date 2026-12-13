@@ -1,0 +1,27 @@
+id: task-mike-hearn-f3c86559
+bip: 32
+kind: task
+status: open
+area: engineering
+part_of: wallet support
+statement: Integrate bitcoinj's low-level BIP 32 classes into the rest of the
+  library so that it offers full deterministic wallet support.
+subject:
+  name: Mike Hearn
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CANEZrP25861JnOX-5zzZhRJJWAgUKoJsskGyUfw6XTKqE8qfdg@mail.gmail.com/
+  type: mailing-list
+  title: bitcoinj 0.10
+  date: 2013-08-14
+  retrieved: 2026-12-13
+  quote: |-
+    Note that these classes are not
+       yet used elsewhere in the system and full deterministic wallet support is
+       therefore not available
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

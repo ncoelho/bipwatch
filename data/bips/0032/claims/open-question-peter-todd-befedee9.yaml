@@ -1,0 +1,26 @@
+id: open-question-peter-todd-befedee9
+bip: 32
+kind: open-question
+status: open
+area: design
+part_of: wallet-linkable address format
+statement: Define what an address built from a BIP 32 extended public key and
+  chain code would look like, including how it works for multisig-protected
+  wallets.
+subject:
+  name: Peter Todd
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20140114141517.GA29950@savin/
+  type: mailing-list
+  title: Stealth Addresses
+  date: 2014-01-14
+  retrieved: 2026-12-13
+  quote: "Along those lines: what would a BIP32 chain code address look like? What
+    happens when you want to use that with a multisig-protected wallet?"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null
