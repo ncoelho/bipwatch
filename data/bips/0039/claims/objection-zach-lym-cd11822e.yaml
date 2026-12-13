@@ -1,0 +1,28 @@
+id: objection-zach-lym-cd11822e
+bip: 39
+kind: objection
+status: open
+area: design
+statement: Prohibit (or otherwise handle) unassigned Unicode code points in BIP
+  39 passphrases, since normalization of unassigned code points can change
+  between Unicode versions and make a passphrase produce a different seed after
+  a wallet update.
+subject:
+  name: Zach Lym
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CABWuLVf6zUhyTSDkXv26WqUE43q7PHqtOtfm5SNs_LkbmGt9dQ@mail.gmail.com/
+  type: mailing-list
+  title: BIP39 (mnemonic seeds) Unicode normalization compatibility issue
+  date: 2017-05-17
+  retrieved: 2026-12-13
+  quote: |-
+    the password
+    section mandates a Unicode normalization pass but does not prohibit
+    unassigned character points.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

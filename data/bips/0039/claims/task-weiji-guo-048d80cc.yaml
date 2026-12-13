@@ -1,0 +1,26 @@
+id: task-weiji-guo-048d80cc
+bip: 39
+kind: task
+status: open
+area: ux
+statement: Decide whether to allow representing the mnemonic as decimal word
+  indices (0 to 2047) for users with no supported native-language wordlist.
+subject:
+  name: Weiji Guo
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CA+ydi=LM+q-9WKewb=65tWCqM1cPMoWEeWq5XAxdqg4rz=ZJ6g@mail.gmail.com/
+  type: mailing-list
+  title: BIP- & SLIP-0039 -- better multi-language support
+  date: 2018-11-06
+  retrieved: 2026-12-13
+  quote: |-
+    we should allow
+    the seed/secret to be represented in decimal numbers, each ranging from 0
+    to 2047.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

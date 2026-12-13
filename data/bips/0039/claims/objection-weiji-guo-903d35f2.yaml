@@ -1,0 +1,26 @@
+id: objection-weiji-guo-903d35f2
+bip: 39
+kind: objection
+status: addressed
+area: design
+statement: Resolve the objection that BIP 39 derives the seed from the mnemonic
+  sentence, so the seed depends on the wordlist language, instead of deriving it
+  from the entropy so one seed can be written in any language.
+subject:
+  name: Weiji Guo
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CA+ydi=+=v5X8Q3PTuULQO6+JUYQ3PXy8-aJkxrBwfxTS+ZEpvQ@mail.gmail.com/
+  type: mailing-list
+  title: bitcoin-dev Digest, Vol 42, Issue 4
+  date: 2018-11-09
+  retrieved: 2026-12-13
+  quote: |-
+    However, the current BIP-39
+    makes the seed dependent on the language. And I'd like to see it changed.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

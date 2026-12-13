@@ -1,0 +1,26 @@
+id: task-steven-hatzakis-36d8b127
+bip: 39
+kind: task
+status: open
+area: engineering
+part_of: wallet support
+statement: Have wallets detect a mnemonic's language, show its word indexes,
+  recover the entropy and re-map it to the user's chosen language.
+subject:
+  name: Steven Hatzakis
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CABsxsG1QZ7h9Cxs=rzuBEOsMY+oJ1n4q5zhRxVE1JsS1e-hgew@mail.gmail.com/
+  type: mailing-list
+  title: BIP- & SLIP-0039 -- better multi-language support
+  date: 2018-11-19
+  retrieved: 2026-12-13
+  quote: the wallet/client-side software would ideally recognize the language and
+    show the corresponding index value per wordlist, and reverse-calculate the
+    entropy and then re-map it to the language selected.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null
