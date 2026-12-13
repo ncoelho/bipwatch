@@ -1,0 +1,25 @@
+id: stance-billy-tetrud-9968ffaa
+bip: 39
+kind: stance
+stance: concept-ack
+scope: change
+statement: Billy Tetrud supports amending the BIP 39 wordlist to remove
+  ambiguous words, and would also remove words that are prefixes of other words.
+  He argues that the entropy lost by shrinking the list is not a concern.
+subject:
+  name: Billy Tetrud
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAGpPWDbMH5VbLPVfrySvJLJjxWUvbphtCJFQUYvCOw++hvwDCw@mail.gmail.com/
+  type: mailing-list
+  title: bip39
+  date: 2022-01-18
+  retrieved: 2026-12-13
+  quote: I agree removing any ambiguity would be good. I'd also like to see
+    removal of words that are a strict subset of another word.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

@@ -1,0 +1,28 @@
+id: stance-aymeric-vitte-f4575f0b
+bip: 39
+kind: stance
+stance: nack
+scope: proposal
+statement: Aymeric Vitte says he still dislikes BIP39 because he doesn't see why
+  writing unchosen words is easier than a 32-byte hex BIP32 seed, and has seen
+  many people lost with their wallets because of it, though he says he could
+  change his mind.
+subject:
+  name: Aymeric Vitte
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/db184306-7ec0-322e-5637-7889b51f50bf@gmail.com/
+  type: mailing-list
+  title: BIP39 seeds
+  date: 2018-12-23
+  retrieved: 2026-12-13
+  quote: |-
+    For now I still dislike BIP39 and alike (because I don't see very well
+    why it's easier to write n words that you cannot choose rather than a
+    32B BIP32 hex seed
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

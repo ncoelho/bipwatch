@@ -1,0 +1,27 @@
+id: stance-andrew-poelstra-d68c8921
+bip: 39
+kind: stance
+stance: nack
+scope: proposal
+statement: Andrew Poelstra considers SLIP-0039 an objectively far better
+  standard than BIP 39. He regrets that nothing exists that could be said to
+  supersede or be recommended instead of BIP 39.
+subject:
+  name: Andrew Poelstra
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/Y+40gVnMpj0prfQk@camus/
+  type: mailing-list
+  title: Codex32
+  date: 2023-02-16
+  retrieved: 2026-12-13
+  quote: |-
+    SLIP-0039 is not nearly as
+        widespread as BIP-0039, even though it is objectively a far better
+        standard.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null
