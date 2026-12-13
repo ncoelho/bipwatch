@@ -1,0 +1,26 @@
+id: objection-das-fda-a8616723
+bip: 361
+kind: objection
+status: open
+area: design
+part_of: rescue protocol
+statement: Specify where recovery credentials go for legacy P2PKH/P2PK/P2SH and
+  P2WPKH inputs, since these reject extra witness data and have no in-place
+  soft-fork witness field.
+subject:
+  name: das fda
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/1caf9ec6-47eb-4c8a-91c5-746a346f4cafn@googlegroups.com/
+  type: mailing-list
+  title: "[RFC] BIP-UQM: Layered Causal Post-Quantum Recovery via Witness v2
+    Companion Inputs"
+  date: 2026-12-06
+  retrieved: 2026-12-13
+  quote: leaving no in-place soft-fork witness field for recovery credentials
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null
