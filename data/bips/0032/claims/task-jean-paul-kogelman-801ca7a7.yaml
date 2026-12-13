@@ -1,0 +1,27 @@
+id: task-jean-paul-kogelman-801ca7a7
+bip: 32
+kind: task
+status: open
+area: engineering
+part_of: encrypted master seed format
+statement: Publish a reference implementation, at least the encoding and
+  decoding functions, for the proposed Base58-encoded HD wallet master seed
+  format with optional encryption.
+subject:
+  name: Jean-Paul Kogelman
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/e8d5c7be-16d9-40c5-b163-28f689804e57@me.com/
+  type: mailing-list
+  title: "[RFC] Proposal: Base58 encoded HD Wallet master seed with optional
+    encryption"
+  date: 2013-07-19
+  retrieved: 2026-12-13
+  quote: I do, but it's currently not in shippable form. Would the encoding /
+    decoding functions suffice?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

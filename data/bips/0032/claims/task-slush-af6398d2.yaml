@@ -1,0 +1,26 @@
+id: task-slush-af6398d2
+bip: 32
+kind: task
+status: open
+area: coordination
+statement: Agree across wallet developers on a common best-practice discovery
+  algorithm for BIP 32 wallets, so that any software can find all used addresses
+  from a seed without extra metadata.
+subject:
+  name: slush
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAJna-HgD-Vgd_n8x=cD4dAoARMy0LoZJ29_y=tBoX4XYG03XqA@mail.gmail.com/
+  type: mailing-list
+  title: Proposal to replace BIP0039
+  date: 2013-10-31
+  retrieved: 2026-12-13
+  quote: I think we can agree on generic discover algorithm which maybe won't be
+    optimal, but will find all used addresses and won't need any additional
+    information directly in mnemonic.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

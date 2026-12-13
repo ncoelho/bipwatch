@@ -1,0 +1,26 @@
+id: objection-thomas-voegtlin-1b37ba13
+bip: 32
+kind: objection
+status: open
+area: design
+part_of: BIP 39
+statement: Decide whether the mnemonic seed encoding should carry version
+  metadata that says which BIP 32 tree branches a wallet uses, so that wallets
+  restored from a mnemonic know which branches to scan.
+subject:
+  name: Thomas Voegtlin
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/526A397C.2080006@gmx.de/
+  type: mailing-list
+  title: Proposal to replace BIP0039
+  date: 2013-10-25
+  retrieved: 2026-12-13
+  quote: However, if you want to recover a wallet from its mnemonic (a requirement
+    for Electrum), then you need to know which branches to explore.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

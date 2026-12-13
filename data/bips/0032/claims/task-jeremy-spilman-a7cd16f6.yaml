@@ -1,0 +1,26 @@
+id: task-jeremy-spilman-a7cd16f6
+bip: 32
+kind: task
+status: open
+area: writing
+statement: Add minimum expectations to BIP 32's Compatibility section for how an
+  imported wallet should be probed for transactions, including chains with index
+  j > 1, so implementations do not assume only the internal and external chains
+  exist.
+subject:
+  name: Jeremy Spilman
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/9600E3D1DDC24D1391C1E4433F71684D@LAPTOPAIR/
+  type: mailing-list
+  title: Optional "wallet-linkable" address format - Payment Protocol
+  date: 2013-06-20
+  retrieved: 2026-12-13
+  quote: It might be helpful to add to the 'Compatibility' section some minimum
+    expectations about how a wallet should be 'probed' when imported.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: task-jeremy-spilman-c0afa147
+bip: 32
+kind: task
+status: open
+area: design
+part_of: wallet-linkable address format
+statement: Consider defining the wallet-linkable address data structure as {
+  ParentPubKey, Addend, ChainCode } so a receiver can generate a
+  per-relationship address chain [m/i'/j/k] without further communication.
+subject:
+  name: Jeremy Spilman
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/9600E3D1DDC24D1391C1E4433F71684D@LAPTOPAIR/
+  type: mailing-list
+  title: Optional "wallet-linkable" address format - Payment Protocol
+  date: 2013-06-20
+  retrieved: 2026-12-13
+  quote: we could just combine both ideas and get all the benefits, by making the
+    data structure { ParentPubKey, Addend, ChainCode }
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

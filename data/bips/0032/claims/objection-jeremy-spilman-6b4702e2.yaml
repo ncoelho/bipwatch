@@ -1,0 +1,28 @@
+id: objection-jeremy-spilman-6b4702e2
+bip: 32
+kind: objection
+status: open
+area: design
+part_of: wallet-linkable address format
+statement: Decide whether the wallet-linkable address format should derive
+  payment keys as ParentPubKey * HMAC(Multiplier, ParentPubKey), so a payer can
+  prove to a third party that a payment is spendable by the parent key; sharing
+  {ParentPubKey, Addend} alone leaves the payee room to deny receipt.
+subject:
+  name: Jeremy Spilman
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/66577F722D29461D8651DF1D0684AAE1@LAPTOPAIR/
+  type: mailing-list
+  title: Optional "wallet-linkable" address format - Payment Protocol
+  date: 2013-06-20
+  retrieved: 2026-12-13
+  quote: If you give {PubKey, ChainCode} you do get this feature. If you give
+    {ParentPubKey, Addend} or {ParentPubKey, Addend, ChainCode} you're back to
+    having plausible deniability.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

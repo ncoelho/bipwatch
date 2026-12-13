@@ -1,0 +1,27 @@
+id: objection-eric-lombrozo-8603167e
+bip: 32
+kind: objection
+status: open
+area: design
+statement: Resolve that BIP 32 does not separate signing keys from hierarchical
+  branch nodes, so the two cannot be told apart from the extended key format;
+  consider limiting BIP 32 to the organizational hierarchy and using a distinct
+  mechanism for generating signing-key sequences.
+subject:
+  name: Eric Lombrozo
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/B837A283-4B5B-4753-A4A2-1AA27F1A2175@gmail.com/
+  type: mailing-list
+  title: Making the H in HD keychains useful
+  date: 2014-03-01
+  retrieved: 2026-12-13
+  quote: A significant problem I'm runnign into in trying to build applications
+    around the BIP0032 standard is the lack of a clear separation between
+    signing keys and hierarchical nodes.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

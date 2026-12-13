@@ -1,0 +1,28 @@
+id: objection-alan-reiner-d2d42306
+bip: 32
+kind: objection
+status: open
+area: ux
+part_of: wallet support
+statement: Address the risk that a sender keeps paying automatically to a
+  per-contact chain whose wallet was lost, retired or compromised, for example
+  by having wallets warn the sender to confirm the recipient still controls that
+  wallet.
+subject:
+  name: Alan Reiner
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/51CB08EE.1050403@gmail.com/
+  type: mailing-list
+  title: Optional "wallet-linkable" address format - Payment Protocol
+  date: 2013-06-26
+  retrieved: 2026-12-13
+  quote: |-
+    We can add a warning to "check with
+    the recipient that they still have access to wallet 3cQ398x", etc.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null
