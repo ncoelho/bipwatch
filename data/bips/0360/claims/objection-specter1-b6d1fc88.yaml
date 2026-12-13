@@ -1,0 +1,26 @@
+id: objection-specter1-b6d1fc88
+bip: 360
+kind: objection
+status: open
+area: design
+part_of: p-521 leaf support
+statement: Decide whether to drop the standalone secp256k1-only leaf from the
+  P2MR migration option and make a P-521 or hybrid secp256k1+P-521 leaf the
+  minimum, since a secp256k1-only leaf adds no protection against an EC break
+  while users may think they have migrated.
+subject:
+  name: Specter1
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/22
+  type: forum
+  title: Why Bitcoin needs to move off secp256k1 quickly
+  date: 2026-12-12
+  retrieved: 2026-12-13
+  quote: Would it make sense to drop it and make P-521 or the hybrid the minimum?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

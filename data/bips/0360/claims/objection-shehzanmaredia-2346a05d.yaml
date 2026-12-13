@@ -1,0 +1,26 @@
+id: objection-shehzanmaredia-2346a05d
+bip: 360
+kind: objection
+status: open
+area: design
+part_of: p-521 leaf support
+statement: Address the concern that P-521 was generated from an unexplained NSA
+  seed and so should be an optional leaf rather than the default.
+subject:
+  name: shehzanmaredia
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/26
+  type: forum
+  title: Why Bitcoin needs to move off secp256k1 quickly
+  date: 2026-12-12
+  retrieved: 2026-12-13
+  quote: I'm fine keeping P-521 as an optional leaf. Anyone securing funds with it
+    should seriously consider that risk, though, and it shouldn't be the default
+    everyone gets pushed onto.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

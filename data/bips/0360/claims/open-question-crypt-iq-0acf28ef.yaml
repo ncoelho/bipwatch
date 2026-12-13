@@ -1,0 +1,27 @@
+id: open-question-crypt-iq-0acf28ef
+bip: 360
+kind: open-question
+status: addressed
+area: design
+part_of: wallet support
+statement: Decide how P2MR wallets should derive keys for secp256k1, P-521 and
+  SHRINCS leaves so that leaking the secp256k1 key does not expose the
+  post-quantum path, whether through separate mnemonics or a single seed with
+  per-scheme hashing.
+subject:
+  name: Crypt-iQ
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/214
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-12
+  retrieved: 2026-12-13
+  quote: I think this means 2 (or 3) mnemonics should be used -- one for each of
+    secp256k1, P-521, SHRINCS...?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

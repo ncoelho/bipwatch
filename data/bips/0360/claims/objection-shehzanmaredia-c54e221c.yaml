@@ -1,0 +1,24 @@
+id: objection-shehzanmaredia-c54e221c
+bip: 360
+kind: objection
+status: open
+area: design
+part_of: ec disabling tripwire
+statement: Decide whether the curve-disabling tripwire should be opt-in per
+  output, with a separate tripwire for each curve, instead of mandatory.
+subject:
+  name: shehzanmaredia
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/26
+  type: forum
+  title: Why Bitcoin needs to move off secp256k1 quickly
+  date: 2026-12-12
+  retrieved: 2026-12-13
+  quote: On the Tripwire, it should be opt-in, and it needs a better name.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: open-question-sjors-provoost-e8a1976e
+bip: 360
+kind: open-question
+status: open
+area: design
+part_of: pq signature bip
+statement: Decide whether SHRINCS signatures should be included in the same soft
+  fork as P2MR or deferred to a follow-up soft fork.
+subject:
+  name: Sjors Provoost
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/20
+  type: forum
+  title: Why Bitcoin needs to move off secp256k1 quickly
+  date: 2026-12-12
+  retrieved: 2026-12-13
+  quote: It fits in this design right away, but it can also be a followup
+    soft-fork, just like future post-quantum schemes would be.I'm not sure what
+    the right call is
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null
