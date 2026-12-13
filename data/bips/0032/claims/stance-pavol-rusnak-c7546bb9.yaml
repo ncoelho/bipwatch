@@ -1,0 +1,26 @@
+id: stance-pavol-rusnak-c7546bb9
+bip: 32
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Pavol Rusnak argues for BIP32 hierarchical deterministic wallets. He
+  says that without them a backup covers only one private key, which he calls
+  useless and dangerous, and he recommends wallets that support it.
+subject:
+  name: Pavol Rusnak
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/54C0C6F2.7070300@gk2.sk/
+  type: mailing-list
+  title: Securing wallet on paper
+  date: 2015-01-22
+  retrieved: 2026-12-13
+  quote: |-
+    Without them it is possible to backup just one private key per
+    backup, which is rather useless and in fact dangerous.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

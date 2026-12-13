@@ -1,0 +1,26 @@
+id: stance-marek-palatinus-8ff1a9c7
+bip: 32
+kind: stance
+stance: concept-ack
+scope: change
+statement: Marek Palatinus supports the proposed update to BIP 32, calling it a
+  straightforward, backward-compatible fix that he likes, though he is unsure
+  about the process for changing a Final BIP.
+subject:
+  name: Marek Palatinus
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAJna-HiG5Nq_c0nZ28bTV4ZQKaU-zY1YiSEEaRK9ZvFO7LH-EA@mail.gmail.com/
+  type: mailing-list
+  title: Proposal to update BIP-32
+  date: 2016-04-21
+  retrieved: 2026-12-13
+  quote: |-
+    For me, this is straightforward, backward compatible
+    fix and I like it a lot.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

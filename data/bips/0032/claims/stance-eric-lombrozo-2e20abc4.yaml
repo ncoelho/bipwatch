@@ -1,0 +1,29 @@
+id: stance-eric-lombrozo-2e20abc4
+bip: 32
+kind: stance
+stance: conditional
+condition: The handling of the invalid-key case must be simple to implement and
+  easy to isolate in the program flow.
+scope: change
+statement: Eric Lombrozo supports the proposed update to BIP 32's handling of
+  the astronomically rare invalid-key case, provided the handling is simple and
+  easy to isolate. He notes many developers feel the extra complexity isn't
+  worth it given the tiny probability.
+subject:
+  name: Eric Lombrozo
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CF7E1C6B-F52F-4658-AB24-553AC3493A86@gmail.com/
+  type: mailing-list
+  title: Proposal to update BIP-32
+  date: 2016-04-21
+  retrieved: 2026-12-13
+  quote: if the handling of this case is simple to implement and easy to isolate
+    in the program flow, I am in favor of doing something along the lines of
+    what you propose.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: stance-jochen-hoenicke-a4db9886
+bip: 32
+kind: stance
+stance: concept-ack
+scope: change
+statement: Jochen Hoenicke proposes amending BIP 32 so that, when a derived key
+  is invalid, derivation repeats the hashing with modified input instead of
+  skipping the node. He argues that the current skip requirement pushes error
+  handling onto application developers and is rarely handled correctly.
+subject:
+  name: Jochen Hoenicke
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/5717AF19.1030102@gmail.com/
+  type: mailing-list
+  title: Proposal to update BIP-32
+  date: 2016-04-20
+  retrieved: 2026-12-13
+  quote: I think the first point alone is reason enough to change this.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: stance-andreas-schildbach-6b474b52
+bip: 32
+kind: stance
+stance: concept-ack
+scope: change
+statement: Andreas Schildbach proposes removing the "wallet structure" section
+  from BIP 32 and pointing to BIP 43 instead, arguing that a standard should
+  evolve naturally rather than be imposed top-down.
+subject:
+  name: Andreas Schildbach
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/ljdd29$522$1@ger.gmane.org/
+  type: mailing-list
+  title: BIP32 "wallet structure" in use? Remove it?
+  date: 2014-04-25
+  retrieved: 2026-12-13
+  quote: |-
+    I suggest removing it from the document and maybe instead point at
+    BIP43.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null
