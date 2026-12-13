@@ -1,0 +1,26 @@
+id: open-question-tcharding-f9434a82
+bip: 352
+kind: open-question
+status: open
+area: coordination
+part_of: rust-bitcoin support
+statement: Decide how the bdk-sp silent payments crate relates to the other Rust
+  BIP352 crates (rust-silentpayments, jirijakes' rust-bip352), and coordinate
+  with their authors on which one should be brought into the rust-bitcoin org.
+subject:
+  name: tcharding
+  type: person
+applies_to_version: 1.0.2
+source:
+  url: https://github.com/rust-bitcoin/rust-bitcoin/issues/2778#issuecomment-3931145568
+  type: github
+  title: Silent payments addresses (BIP352)
+  date: 2026-02-20
+  retrieved: 2026-12-13
+  quote: What is the difference between this crate and these two and why does this
+    crate deserve to be in the org and not the other ones?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

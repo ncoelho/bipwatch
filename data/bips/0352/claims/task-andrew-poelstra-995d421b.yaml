@@ -1,0 +1,26 @@
+id: task-andrew-poelstra-995d421b
+bip: 352
+kind: task
+status: open
+area: engineering
+part_of: rust-bitcoin support
+statement: Add bech32 HRP constants for silent payment addresses (sp, tsp) to
+  rust-bech32, so silent payment addresses can be parsed without the
+  90-character segwit limit.
+subject:
+  name: Andrew Poelstra
+  type: person
+applies_to_version: 1.0.0
+source:
+  url: https://github.com/rust-bitcoin/rust-bitcoin/issues/2778#issuecomment-2118839781
+  type: github
+  title: Silent payments addresses (BIP352)
+  date: 2024-05-18
+  retrieved: 2026-12-13
+  quote: We could add "first class support" simply by defining a couple of new
+    `bech32::Hrp` consts as we do for the current Bitcoin segwit addresses.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

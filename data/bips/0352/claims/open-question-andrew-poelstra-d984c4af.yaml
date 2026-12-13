@@ -1,0 +1,25 @@
+id: open-question-andrew-poelstra-d984c4af
+bip: 352
+kind: open-question
+status: open
+area: coordination
+part_of: rust-bitcoin support
+statement: Decide which Rust crate should host silent payment address parsing
+  (rust-bitcoin, the silentpayments crate, rust-bech32 or an addresses crate),
+  given the dependency constraints between them.
+subject:
+  name: Andrew Poelstra
+  type: person
+applies_to_version: 1.0.0
+source:
+  url: https://github.com/rust-bitcoin/rust-bitcoin/issues/2778#issuecomment-2118841880
+  type: github
+  title: Silent payments addresses (BIP352)
+  date: 2024-05-18
+  retrieved: 2026-12-13
+  quote: None of these are hard, but choosing where to put the functionality is.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

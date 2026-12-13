@@ -1,0 +1,26 @@
+id: task-junderw-8621e0cd
+bip: 352
+kind: task
+status: addressed
+area: design
+part_of: BIP 375
+statement: Define a PSBT output field that carries the silent payment address
+  data, so that a participant who adds or removes inputs knows to invalidate and
+  recompute the output's scriptPubKey.
+subject:
+  name: junderw
+  type: person
+applies_to_version: 1.0.0
+source:
+  url: https://github.com/rust-bitcoin/rust-bitcoin/issues/2778#issuecomment-2118539582
+  type: github
+  title: Silent payments addresses (BIP352)
+  date: 2024-05-18
+  retrieved: 2026-12-13
+  quote: There should probably be a new Psbt output data field to store the sp
+    information...
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null
