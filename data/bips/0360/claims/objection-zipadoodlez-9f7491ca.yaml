@@ -1,0 +1,27 @@
+id: objection-zipadoodlez-9f7491ca
+bip: 360
+kind: objection
+status: open
+area: design
+part_of: pq signature bip
+statement: Decide whether the first deployment tier should pair P2MR with
+  SLH-DSA/SPHINCS+ instead of SHRINCS, given that SHRINCS's security analysis is
+  recent and its parameters are not yet settled.
+subject:
+  name: zipadoodlez
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/hashcover-and-beyond-a-three-tier-path-with-shrincs-bigger-curves-and-tripwires/3567/2
+  type: forum
+  title: "Hashcover and beyond: a three-tier path with SHRINCS, bigger curves, and
+    tripwires"
+  date: 2026-12-12
+  retrieved: 2026-12-13
+  quote: "I am wary however about bundling SHRINCS in with tier 1: the security
+    analysis is only 3 weeks old and the parameters are still not settled."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

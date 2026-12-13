@@ -1,0 +1,28 @@
+id: objection-kloaec-e80a6bbb
+bip: 360
+kind: objection
+status: open
+area: design
+part_of: ec disabling tripwire
+statement: Address the concern that the ECC-disabling tripwire may never trip,
+  leaving disabling to a contentious soft fork while users wrongly believe P2MR
+  (bc1z) addresses are safe; an alternative is a separate address type that
+  enforces post-quantum signatures on every path.
+subject:
+  name: kloaec
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/67
+  type: forum
+  title: The need for an expectation of ECC disabling in new output types
+  date: 2026-12-12
+  retrieved: 2026-12-13
+  quote: It seems clear to me that the tripwire won't be tripped, and the
+    disabling will be a political soft fork again, likely contentious (because
+    of the need to agree on the definition of "broken").
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null
