@@ -1,0 +1,25 @@
+id: stance-gary-rowe-6038891c
+bip: 32
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Gary Rowe says he and Jim chose to support BIP32 derivation in their
+  wallet because it gives maximum compatibility with other wallets.
+subject:
+  name: Gary Rowe
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAKm8k+0MrwU-M0sZ0_LD8hYgWiGzoGj6ELb2wdp5Phq-zO1CPA@mail.gmail.com/
+  type: mailing-list
+  title: Electrum 2.0 has been tagged
+  date: 2015-03-12
+  retrieved: 2026-12-13
+  quote: |-
+    BIP32 (m/0h/0/0) and BIP44 (m/44h/0h/0h/0/0) allow for maximum
+    compatibility with other wallets
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

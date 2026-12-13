@@ -1,0 +1,29 @@
+id: stance-thomas-voegtlin-17b8a0c9
+bip: 32
+kind: stance
+stance: concept-ack
+scope: change
+statement: Thomas Voegtlin agrees with Gregory Maxwell's case for dropping
+  BIP32's default "wallet structure" as an interoperability target. He argues
+  that the cost of wallet interoperability is too high, since it would freeze
+  features and require broad consensus for every addition. He adds that partial
+  compatibility could leave users unable to recover all their funds.
+subject:
+  name: Thomas Voegtlin
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/535B8C43.8030502@gmx.de/
+  type: mailing-list
+  title: BIP32 "wallet structure" in use? Remove it?
+  date: 2014-04-26
+  retrieved: 2026-12-13
+  quote: |-
+    I totally agree with gmaxwell here. The cost of interoperability is too
+    high. It would force us to freeze all features, and to require a broad
+    consensus everytime we want to add something new.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null
