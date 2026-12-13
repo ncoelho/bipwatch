@@ -1,0 +1,24 @@
+id: open-question-elia-04d1d03a
+bip: 39
+kind: open-question
+status: addressed
+area: writing
+statement: State the license under which the BIP 39 wordlists are published so
+  other projects know they may reuse them.
+subject:
+  name: Elia
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/hiMtqbeiSVlUZNbhq34FyJT9uJ-LyDNBsdX1IjK94ZCeTl6mvQaeGYrr9Vu_f3-H0fFLoTsBiJRiG1aVoV1n__nSSWDjjN1ZpwjxbaoUTmc=@dl1ye.com/
+  type: mailing-list
+  title: License for BIP39 word lists
+  date: 2019-04-03
+  retrieved: 2026-12-13
+  quote: Unfortunately there is no license associated with the lists provided on
+    Github so I am not sure whether usage for other projects is permitted.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

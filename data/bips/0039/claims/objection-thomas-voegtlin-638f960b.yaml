@@ -1,0 +1,26 @@
+id: objection-thomas-voegtlin-638f960b
+bip: 39
+kind: objection
+status: addressed
+area: design
+statement: Resolve the lack of a version number in BIP39 seed phrases (for
+  example by repurposing checksum bits) so wallets can tell which address
+  derivation, such as segwit, to use.
+subject:
+  name: Thomas Voegtlin
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/573838F2.4030604@electrum.org/
+  type: mailing-list
+  title: Bip44 extension for P2SH/P2WSH/...
+  date: 2016-05-15
+  retrieved: 2026-12-13
+  quote: BIP39 seed phrases do not include a version number. A version number is
+    needed in order to maintain backward compatibility, everytime you change the
+    address derivation.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

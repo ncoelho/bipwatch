@@ -1,0 +1,25 @@
+id: open-question-nullius-5c15d7be
+bip: 39
+kind: open-question
+status: open
+area: ux
+statement: Settle which native-language strings (such as "日本語" for Japanese)
+  should identify each BIP 39 wordlist to users, with input from speakers of
+  each language.
+subject:
+  name: nullius
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/eb643e5734bceeb918d116fb75c0d4b3@nym.zone/
+  type: mailing-list
+  title: "BIP 39: Add language identifier strings for wordlists"
+  date: 2018-01-08
+  retrieved: 2026-12-13
+  quote: I request discussion of language identification strings appropriate for
+    use with that standard.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

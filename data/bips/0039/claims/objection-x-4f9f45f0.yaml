@@ -1,0 +1,27 @@
+id: objection-x-4f9f45f0
+bip: 39
+kind: objection
+status: addressed
+area: design
+statement: Decide whether BIP 39 should keep supporting non-English wordlists
+  rather than steering users to English-only mnemonics, given that non-English
+  speakers often miscopy English words.
+subject:
+  name: 木ノ下じょな
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CACvEmnGcN+VtgK0MeRPBevRoMkyJrMOBQKLZP4NnLBc5+q8Cyg@mail.gmail.com/
+  type: mailing-list
+  title: "BIP 39: Add language identifier strings for wordlists"
+  date: 2018-01-08
+  retrieved: 2026-12-13
+  quote: |-
+    To be honest, a key storage format that doesn't support multiple languages
+    is much more dangerous than any doomsday situation you can think of for
+    supporting them.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

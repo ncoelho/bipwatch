@@ -1,0 +1,26 @@
+id: objection-jonathan-underwood-f4022ec8
+bip: 39
+kind: objection
+status: open
+area: writing
+statement: Clarify the apparent contradiction between allowing free sentence
+  generators or custom wordlists and requiring a checksum check with a warning,
+  and state whether an invalid or unverifiable checksum should only warn rather
+  than block seed generation.
+subject:
+  name: Jonathan Underwood
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAMpN3m+Zo6LG1wCkW7tLZy7VzpF8YpjHQqq7StO78C0P-8y0Ew@mail.gmail.com/
+  type: mailing-list
+  title: BIP- & SLIP-0039 -- better multi-language support
+  date: 2018-11-09
+  retrieved: 2026-12-13
+  quote: since reality is no one follows the spec (/the spec is way too open to
+    interpretation)
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

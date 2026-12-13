@@ -1,0 +1,25 @@
+id: objection-weiwu-zhang-bf5cdd63
+bip: 39
+kind: objection
+status: open
+area: design
+statement: Address the concern that the word 'satoshi' in the English wordlist
+  lets attackers search recovered disks or hacked accounts for that word to
+  locate seeds, possibly by removing it.
+subject:
+  name: Weiwu Zhang
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAEvpD62pd_s17VoGw8B+=3_cmMq2cWneAR0MZ_CT_7DqooBnLQ@mail.gmail.com/
+  type: mailing-list
+  title: Suggestion to remove word from BIP39 English wordlist
+  date: 2018-01-18
+  retrieved: 2026-12-13
+  quote: The security threat is that a malicious third party may index what they
+    found and test every occurrence of 'satoshi' for a lead to a seed.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null
