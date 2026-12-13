@@ -1,0 +1,27 @@
+id: stance-leslie-5d7964a5
+bip: 39
+kind: stance
+stance: concept-ack
+scope: change
+statement: Leslie supports her proposed amendment to BIP 39 adding a version
+  field to mnemonic phrases. She argues it would give a more structured way to
+  handle wallet variations and future KDF changes, while keeping BIP 39's core
+  strengths.
+subject:
+  name: Leslie
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/qasgf9QSlEKnsWipYSu7ABTqKQbqa7kHwSQl7yM8ihEO9Kivk9pMtnx9tsl6q1frnmCijbmr5w6TDMadip8PFd_6GoLGipbCSwymhlMBwU4=@protonmail.com/
+  type: mailing-list
+  title: Introducing a version field to BIP39 mnemonic phrases
+  date: 2024-01-13
+  retrieved: 2026-12-13
+  quote: I firmly believe that exploring the potential of versioned mnemonics can
+    effectively address the dynamic nature of user practices and application
+    demands, all while preserving the core strengths of the BIP39 standard.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

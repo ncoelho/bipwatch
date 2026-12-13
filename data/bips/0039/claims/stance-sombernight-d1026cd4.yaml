@@ -1,0 +1,27 @@
+id: stance-sombernight-d1026cd4
+bip: 39
+kind: stance
+stance: nack
+scope: proposal
+statement: SomberNight considers BIP39's design flawed because its checksum
+  depends on a fixed wordlist, so every supported language adds a wordlist that
+  must be maintained as part of the specification. He suggests wordlist-agnostic
+  Electrum seeds instead.
+subject:
+  name: SomberNight
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/bANNM0nNJ1cJdrNjvBZfx6O-zwAQ_bg4qPgoYCQGGNQxc0I4AHF0nQCqPYGqYQzLMP07URApaPCOBBPC4whZ77M8amvUdfIo3TFhQjpzNpY=@protonmail.com/
+  type: mailing-list
+  title: BIP- & SLIP-0039 -- better multi-language support
+  date: 2018-11-08
+  retrieved: 2026-12-13
+  quote: |-
+    it seems bad design to have to fix and
+    maintain a wordlist for every language as the checksum depends on it.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null
