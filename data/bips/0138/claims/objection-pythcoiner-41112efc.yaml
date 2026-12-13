@@ -1,0 +1,25 @@
+id: objection-pythcoiner-41112efc
+bip: 138
+kind: objection
+status: addressed
+area: writing
+statement: Address compatibility with backups made by Liana's early pre-standard
+  version, which other implementations would not be able to decrypt, for example
+  by documenting that version and how it differs.
+subject:
+  name: pythcoiner
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1951#discussion_r2324677845
+  type: github
+  title: "BIP138: Compact Encryption Scheme for Non-seed Wallet Data"
+  date: 2025-09-05
+  retrieved: 2026-12-13
+  quote: my concern is more about other implementations that will not be able to
+    decrypt early version generated w/ Liana
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

@@ -1,0 +1,24 @@
+id: objection-murch-c3de014a
+bip: 138
+kind: objection
+status: addressed
+area: writing
+statement: Clarify that single-signature descriptors are eligible and explain
+  why the individual secret c_i is never all-zero for a single key.
+subject:
+  name: Murch
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1951#discussion_r3157601092
+  type: github
+  title: "BIP138: Compact Encryption Scheme for Non-seed Wallet Data"
+  date: 2026-04-28
+  retrieved: 2026-12-13
+  quote: It seems to me that for a single-sig policy this would always result in
+    $c_i$ = 0x0…0.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

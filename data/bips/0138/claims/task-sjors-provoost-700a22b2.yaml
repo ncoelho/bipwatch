@@ -1,0 +1,24 @@
+id: task-sjors-provoost-700a22b2
+bip: 138
+kind: task
+status: addressed
+area: writing
+statement: State as a MUST requirement that private keys and seeds be removed
+  from descriptors before they are encrypted with this scheme.
+subject:
+  name: Sjors Provoost
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1951#discussion_r2321180524
+  type: github
+  title: "BIP138: Compact Encryption Scheme for Non-seed Wallet Data"
+  date: 2025-09-04
+  retrieved: 2026-12-13
+  quote: private keys and seeds MUST be removed (neutered) from descriptors before
+    storing them in this scheme.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

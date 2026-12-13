@@ -1,0 +1,24 @@
+id: task-sjors-provoost-04887961
+bip: 138
+kind: task
+status: addressed
+area: design
+statement: Define a padding content type for payloads that carry multiple pieces
+  of content.
+subject:
+  name: Sjors Provoost
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1951#discussion_r2321220248
+  type: github
+  title: "BIP138: Compact Encryption Scheme for Non-seed Wallet Data"
+  date: 2025-09-04
+  retrieved: 2026-12-13
+  quote: if you allow multiple pieces of content in a single encrypted blob, it's
+    useful to have a padding type.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null

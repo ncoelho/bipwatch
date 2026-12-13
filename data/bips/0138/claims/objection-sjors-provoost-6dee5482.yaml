@@ -1,0 +1,24 @@
+id: objection-sjors-provoost-6dee5482
+bip: 138
+kind: objection
+status: addressed
+area: design
+statement: Avoid supporting two encryption formats (which forces decoders to
+  implement both) by dropping AES_256_GCM or making it optional relative to
+  CHACHA20_POLY1305.
+subject:
+  name: Sjors Provoost
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1951#discussion_r2689321042
+  type: github
+  title: "BIP138: Compact Encryption Scheme for Non-seed Wallet Data"
+  date: 2026-01-14
+  retrieved: 2026-12-13
+  quote: My preference would be to drop AES_256_GCM entirely.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-13
+  reviewed_by: null
