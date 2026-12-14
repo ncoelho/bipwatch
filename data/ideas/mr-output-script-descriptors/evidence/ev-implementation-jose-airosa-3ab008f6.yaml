@@ -1,0 +1,16 @@
+id: ev-implementation-jose-airosa-3ab008f6
+idea: mr-output-script-descriptors
+kind: implementation
+note: José Airosa reports their own mr() implementation in a regtest P2MR
+  prototype, whose unit tests write the BIP 360 vectors as mr() and get matching
+  scriptPubKeys.
+by: José Airosa
+source:
+  url: https://gnusha.org/pi/bitcoindev/d3c78cb2-d435-4c6f-91cb-923bb7b53e36n@googlegroups.com/
+  date: 2026-12-05
+  quote: My unit tests also write the same three BIP 360 vectors as mr() and get
+    the same scriptPubKeys, and they refuse the single-leaf one.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

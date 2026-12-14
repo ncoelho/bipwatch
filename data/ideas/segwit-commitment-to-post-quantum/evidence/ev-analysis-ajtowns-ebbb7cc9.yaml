@@ -1,0 +1,18 @@
+id: ev-analysis-ajtowns-ebbb7cc9
+idea: segwit-commitment-to-post-quantum
+kind: analysis
+note: Anthony Towns argues that if transactions with an undefined witness style
+  are mined before it activates, every node discards the data and those blocks
+  stay collapsed.
+by: ajtowns
+source:
+  url: https://delvingbitcoin.org/t/segwit-commitment-to-post-quantum-witness-data/2702/4
+  date: 2026-07-13
+  quote: That also means that if anyone mines transactions with future/undefined
+    witness styles, everyone will discard the associated data, so if a new
+    style=3 pqdata2 is introduced one day, any blocks prior to the activation of
+    that feature that has style=3 txs will be collapsed for everyone
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

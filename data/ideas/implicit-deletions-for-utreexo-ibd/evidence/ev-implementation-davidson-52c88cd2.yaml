@@ -1,0 +1,15 @@
+id: ev-implementation-davidson-52c88cd2
+idea: implicit-deletions-for-utreexo-ibd
+kind: implementation
+note: Davidson links a work-in-progress Floresta pull request that implements
+  AssumeValid SwiftSync with this design, applying accumulator changes in a
+  dedicated sequential thread, and reports testing it.
+by: Davidson
+source:
+  url: https://delvingbitcoin.org/t/implicit-deletions-and-improvements-in-utreexo-ibd/2881/1
+  date: 2026-09-05
+  quote: Our WIP implementation for AssumeValid Swift Sync
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

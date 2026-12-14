@@ -1,0 +1,16 @@
+id: ev-implementation-setavenger-3e28e9a5
+idea: silent-payments-light-client-protocol
+kind: implementation
+note: "setavenger describes their BlindBit implementation: the blindbitd light
+  client scans with a linked function, and the BlindBit Oracle indexer serves
+  tweaks to clients."
+by: setavenger
+source:
+  url: https://delvingbitcoin.org/t/silent-payments-light-client-protocol/891/4
+  date: 2024-05-22
+  quote: In Oracle I have an index that stores the txid but only the tweaks are
+    served to the client.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

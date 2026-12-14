@@ -1,0 +1,16 @@
+id: ev-measurement-anthony-towns-0aea645e
+idea: p2p-utxo-set-sharing
+kind: measurement
+note: Anthony Towns reports the chunk metadata for 143k 64kB chunks at height
+  935000 is about 4.6MB, roughly 0.05% of the UTXO data.
+by: Anthony Towns
+source:
+  url: https://gnusha.org/pi/bitcoindev/atCSAVprBE-tAnN3@erisian.com.au/
+  date: 2026-10-15
+  quote: |-
+    The metadata store for keeping track of 143k chunks
+    at height 935000 is only about 4MB:
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,15 @@
+id: ev-measurement-shridlock-18af7cb2
+idea: bounded-irreversible-loss-for-exposed
+kind: measurement
+note: shridlock calculates the example rate would release 53,215 BTC per period
+  across all P2PK, about 6.6 BTC per block.
+by: shridlock
+source:
+  url: https://delvingbitcoin.org/t/what-survives-an-elliptic-curve-break-ownership-recovery-and-migration-of-existing-coins/3637/5
+  date: 2026-12-13
+  quote: your example, 1/32 of a coin per 8,064 blocks, gives 53,215 BTC per
+    period over all P2PK. that is 6.6 BTC per block on average
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

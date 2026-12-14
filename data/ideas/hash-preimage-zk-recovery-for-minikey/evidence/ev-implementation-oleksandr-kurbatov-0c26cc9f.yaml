@@ -1,0 +1,14 @@
+id: ev-implementation-oleksandr-kurbatov-0c26cc9f
+idea: hash-preimage-zk-recovery-for-minikey
+kind: implementation
+note: Oleksandr Kurbatov links a Blockstream Research toy repository
+  implementing the VOLE-in-the-head minikey preimage proof.
+by: Oleksandr Kurbatov
+source:
+  url: https://gnusha.org/pi/bitcoindev/a81ba9e6-9000-438b-9e85-9cffbc850ed4n@googlegroups.com/
+  date: 2026-12-10
+  quote: "Toy repo: https://github.com/BlockstreamResearch/voleith-minikey"
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

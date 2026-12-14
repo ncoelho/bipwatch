@@ -1,11 +1,12 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { parse } from 'yaml';
-import type { BipBundle, BipRecord, Claim, Fixes, Freshness, NeedsAssessment, People, PrStates, Road, SpecHistory, Topics, WeekData, LeadStory, Debate, DebateStance, Idea, IdeaScreen, IdeasActivity } from './types.ts';
+import type { BipBundle, BipRecord, Claim, Fixes, Freshness, NeedsAssessment, People, PrStates, Road, SpecHistory, Topics, WeekData, LeadStory, Debate, DebateStance, Idea, IdeaEvidence, IdeaScreen, IdeasActivity } from './types.ts';
 
 export * from './types.ts';
 export { dataChecks, type DataCheck } from './checks.ts';
 export { noBacklink, noMentions } from './github-safe.ts';
+export { DISCUSSED_PEOPLE, EVIDENCE_KINDS, GATES, GATE_TEXT, evidenceKinds, ideaGates, type EvidenceKind, type Gate, type GateId } from './idea-gates.ts';
 
 /**
  * Finds the data directory by walking up from `start` until it sees
@@ -139,6 +140,19 @@ export function loadIdeas(dataDir = findDataDir()): Idea[] {
     .filter((e) => e.isDirectory() && existsSync(join(dir, e.name, 'idea.yaml')))
     .map((e) => readYaml<Idea>(join(dir, e.name, 'idea.yaml')))
     .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+}
+
+/** An idea's evidence (data/ideas/<slug>/evidence/), or every idea's when no slug is given; newest first. */
+export function loadIdeaEvidence(slug?: string, dataDir = findDataDir()): IdeaEvidence[] {
+  const root = join(dataDir, 'ideas');
+  if (!existsSync(root)) return [];
+  const slugs = slug ? [slug] : readdirSync(root, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name);
+  return slugs
+    .flatMap((s) => {
+      const dir = join(root, s, 'evidence');
+      return existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.yaml')).map((f) => readYaml<IdeaEvidence>(join(dir, f))) : [];
+    })
+    .sort((a, b) => (b.source.date ?? '').localeCompare(a.source.date ?? '') || a.id.localeCompare(b.id));
 }
 
 /** data/ideas/screened.yaml, or an empty log. */

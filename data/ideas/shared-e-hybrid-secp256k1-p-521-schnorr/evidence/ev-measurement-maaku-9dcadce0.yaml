@@ -1,0 +1,14 @@
+id: ev-measurement-maaku-9dcadce0
+idea: shared-e-hybrid-secp256k1-p-521-schnorr
+kind: measurement
+note: maaku reports that their implementations are 15% faster than public
+  implementations.
+by: maaku
+source:
+  url: https://delvingbitcoin.org/t/shorter-combined-secp256k1-p-521-signatures/3493/10
+  date: 2026-12-12
+  quote: faster than public implementations by 15%
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,15 @@
+id: ev-analysis-instagibbs-eb81f633
+idea: handling-large-pq-signatures
+kind: analysis
+note: Gregory Sanders shows IFDUP lets a large element be read repeatedly,
+  causing verification blowup beyond the witness size.
+by: instagibbs
+source:
+  url: https://delvingbitcoin.org/t/handling-pq-signatures-on-the-stack/3128/8
+  date: 2026-12-04
+  quote: One caveat is that `IFDUP` means that the large read can be repeated many
+    times, causing verification blowup outside the size of the witness bytes
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

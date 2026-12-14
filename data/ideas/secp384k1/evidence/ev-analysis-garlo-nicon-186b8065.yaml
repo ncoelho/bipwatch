@@ -1,0 +1,16 @@
+id: ev-analysis-garlo-nicon-186b8065
+idea: secp384k1
+kind: analysis
+note: Garlo Nicon factors p-1 and n-1 for the favored secp384k1 candidate and
+  shows that, unlike secp256k1, swapping p and n does not give a curve cycle.
+by: Garlo Nicon
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAN7kyNjD31bCq0FTpKN_Y2-TejY6YeTxJVr5PQzwuaDQtbWbgQ@mail.gmail.com/
+  date: 2026-12-06
+  quote: |-
+    Also, trying to swap p-value and n-value works for secp256k1, but fails for
+    your curve:
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,15 @@
+id: ev-analysis-conduition-178c538a
+idea: tripwire-and-miner-lockdown-for-ec
+kind: analysis
+note: conduition argues that requiring the tripwire proof to be mined lets
+  miners censor or delay it.
+by: conduition
+source:
+  url: https://gnusha.org/pi/bitcoindev/Jj-Ozzq4OMo2XaP_Drftu_n7gmEHWC_Dw2bToW9hI8vId-BN3y4hmQSaHh5JY1xTonTyBWKa17vzNH4GMYTkM-CiFw5ZNwRFATdc3OE_lLk=@proton.me/
+  date: 2026-06-26
+  quote: relying on that alone runs the risk of miners censoring or purposefully
+    delaying the inclusion of the tripwire proof in a block
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

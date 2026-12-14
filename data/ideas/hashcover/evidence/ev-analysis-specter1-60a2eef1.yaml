@@ -1,0 +1,15 @@
+id: ev-analysis-specter1-60a2eef1
+idea: hashcover
+kind: analysis
+note: Specter1 describes an attack where a SHRINCS spend can be replaced by fee
+  through an exposed secp256k1 leaf after an ECC break.
+by: Specter1
+source:
+  url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/9
+  date: 2026-12-11
+  quote: if your secp256k1 key is exposed, even moving through SHRINCS can be RBF
+    through that leaf.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

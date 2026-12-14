@@ -1,0 +1,15 @@
+id: ev-analysis-conduition-086d82a4
+idea: hashcover
+kind: analysis
+note: conduition reviews the draft CHECKSHRINCS BIP and finds flaws, including
+  no handling of the DoS impact of large stack elements.
+by: conduition
+source:
+  url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/29
+  date: 2026-12-12
+  quote: Doesn't attempt to assuage the very real performance/DoS impact of large
+    stack elements
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

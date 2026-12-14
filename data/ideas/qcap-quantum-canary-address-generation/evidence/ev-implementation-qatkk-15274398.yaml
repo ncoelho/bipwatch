@@ -1,0 +1,16 @@
+id: ev-implementation-qatkk-15274398
+idea: qcap-quantum-canary-address-generation
+kind: implementation
+note: qatkk reports that a proof-of-concept QCAP implementation, co-authored
+  with nebula-21, is available on GitHub, together with a sample canary address
+  and proofs on testnet.
+by: qatkk
+source:
+  url: https://delvingbitcoin.org/t/qcap-a-bitcoin-native-quantum-canary-alert/2498/1
+  date: 2026-05-11
+  quote: A proof of concept [implementation](https://github.com/QCAP-org/QCAP) is
+    also available, demonstrating that the core mechanics function as intended.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

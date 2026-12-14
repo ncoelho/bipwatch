@@ -1,0 +1,16 @@
+id: ev-implementation-billymcbip-7a492225
+idea: op-cc-op-checkconsolidation
+kind: implementation
+note: billymcbip wrote a draft implementation of OP_CC with unit tests as a pull
+  request on their Bitcoin Core fork.
+by: billymcbip
+source:
+  url: https://delvingbitcoin.org/t/op-cc-a-simple-introspection-opcode-to-enable-cheaper-consolidations/2177/1
+  date: 2025-12-30
+  quote: I made a [draft
+    implementation](https://github.com/billymcbip/bitcoin/pull/2) to explain the
+    idea using code and unit tests.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

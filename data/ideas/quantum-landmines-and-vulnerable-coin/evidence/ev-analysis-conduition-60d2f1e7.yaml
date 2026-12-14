@@ -1,0 +1,16 @@
+id: ev-analysis-conduition-60d2f1e7
+idea: quantum-landmines-and-vulnerable-coin
+kind: analysis
+note: conduition argues that a quantum attacker could avoid landmines by
+  targeting only old outputs such as Satoshi-era coins, so the landmine
+  deterrent might not work.
+by: conduition
+source:
+  url: https://gnusha.org/pi/bitcoindev/3Si-X9YGMmYLUCsKqrf8g84uAsg2xdkZMDpHXcLgqC1_KTnCw1J8kylgHw8PyGNjMkT4tpxSfKwnVNxX8QbnzuSzFDkdGGe96a7q_GTLnWg=@proton.me/
+  date: 2026-11-18
+  quote: If any new output could be a landmine, the attacker would just focus on
+    old outputs, e.g. satoshi era coins, and still have plenty of profit.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

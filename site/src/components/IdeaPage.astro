@@ -1,12 +1,14 @@
 ---
 // One idea with no BIP number yet: what it proposes, the problem in its
 // author's words, where it is discussed and which BIPs it builds on.
-// Model-written from the first post (npm run ideas), pending review.
-import { loadDebates, loadIdeasActivity, type Idea } from '@bipwatch/data';
+// Model-written from the first post (npm run ideas), pending review. The
+// checklist is its layer's gates (idea-gates.ts), ticked by code or by
+// evidence quoted from its threads (npm run idea-evidence).
+import { GATE_TEXT, ideaGates, loadDebates, loadIdeaEvidence, loadIdeasActivity, type Idea } from '@bipwatch/data';
 import Base from '../layouts/Base.astro';
 import { bipHref } from '../lib/view.ts';
 import { day, handles } from '../lib/debates.ts';
-import { LAYER, STAGE, forum } from '../lib/ideas.ts';
+import { DORMANT_DAYS, LAYER, STAGE, forum, isDormant, numberHref } from '../lib/ideas.ts';
 
 interface Props { idea: Idea }
 const { idea: i } = Astro.props;
@@ -14,6 +16,17 @@ const act = loadIdeasActivity()?.ideas[i.slug];
 const debate = i.debate ? loadDebates().find((d) => d.slug === i.debate) : undefined;
 const approach = debate?.approaches.find((a) => a.id === i.approach);
 const pending = !i.provenance.reviewed_by;
+const gates = ideaGates(i, loadIdeaEvidence(i.slug), act);
+const next = gates.find((g) => !g.met);
+const met = gates.filter((g) => g.met).length;
+const dormant = isDormant(i, act);
+const numbered = numberHref(i);
+// What ticks a gate that code checks, as a short line under it.
+const codeNote = (id: string) =>
+  id === 'problem' ? 'In the first post, quoted above.'
+  : id === 'discussed' ? (act ? `${act.people} ${act.people === 1 ? 'person' : 'people'} posted in its threads.` : 'Activity not loaded.')
+  : id === 'spec' ? (i.bips_pr ? undefined : 'A BIP draft is presented in its threads.')
+  : undefined;
 ---
 <Base title={`${i.name} · Ideas · BipWatch`} current="ideas" noindex description={i.summary}>
   <div class="shell page" data-pagefind-ignore="all">
@@ -27,6 +40,15 @@ const pending = !i.provenance.reviewed_by;
       <p class="lede">{i.summary}</p>
       <p class="muted small">Started by {handles(i.by)} on {day(i.date)}</p>
     </header>
+
+    {i.numbered && (
+      <p class="status done">
+        <strong>Got a number: BIP {i.numbered.bip}.</strong> Assigned on {day(i.numbered.date)} (<a href={i.numbered.url} rel="noopener">source ↗</a>). It has left the ideas list{numbered && <>; <a href={numbered}>follow BIP {i.numbered.bip} →</a></>}
+      </p>
+    )}
+    {dormant && act && (
+      <p class="status quiet"><strong>Dormant.</strong> No post in its threads since {day(act.last)}, over {DORMANT_DAYS} days. A new post brings it back.</p>
+    )}
 
     {debate && (
       <a class="debate" href={`/ideas/${debate.slug}/${approach ? `#a-${approach.id}` : ''}`}>
@@ -44,6 +66,35 @@ const pending = !i.provenance.reviewed_by;
           <p>“{i.problem.quote.text}”</p>
           <footer><a href={i.problem.quote.url} rel="noopener">{i.problem.quote.by} ↗</a></footer>
         </blockquote>
+      </section>
+
+      <section class="panel gates" aria-labelledby="gates-h">
+        <div class="gh">
+          <h2 id="gates-h">What moves it forward</h2>
+          <span class="muted small tnum">{met} of {gates.length}</span>
+        </div>
+        <p class="muted small">The steps a {LAYER[i.layer].toLowerCase()} proposal usually goes through, in order. Ticked from its threads: each tick links to the post that shows it.</p>
+        {next && !i.numbered && <p class="next"><span>Next</span> {GATE_TEXT[next.id].next}.</p>}
+        <ol class="checks">
+          {gates.map((g) => (
+            <li class:list={[g.met ? 'met' : 'open']}>
+              <span class="mark" aria-hidden="true">{g.met ? '✓' : ''}</span>
+              <div>
+                <strong>{GATE_TEXT[g.id].label}</strong><span class="sr">{g.met ? ' (done)' : ' (not yet)'}</span>
+                {g.id === 'spec' && i.bips_pr && <p class="small"><a href={i.bips_pr.url} rel="noopener">bitcoin/bips pull request {i.bips_pr.number} ↗</a></p>}
+                {g.met && codeNote(g.id) && <p class="muted small">{codeNote(g.id)}</p>}
+                {g.evidence.slice(0, 3).map((e) => (
+                  <div class="ev">
+                    <p class="small">{e.note}</p>
+                    <p class="q small">“{e.source.quote}” <a href={e.source.url} rel="noopener">{e.by}{e.source.date && `, ${day(e.source.date)}`} ↗</a></p>
+                  </div>
+                ))}
+                {g.evidence.length > 3 && <p class="muted tiny">And {g.evidence.length - 3} more.</p>}
+                {!g.met && <p class="muted small">{GATE_TEXT[g.id].what.replace(/\.$/, '')}: not found in its threads yet.</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <aside class="facts panel" aria-label="Facts">
@@ -73,11 +124,12 @@ const pending = !i.provenance.reviewed_by;
         <div>
           <h3>Stage</h3>
           <p class="small">{STAGE[i.stage].label}: {STAGE[i.stage].hint.toLowerCase()}.</p>
+          {i.bips_pr && <p class="small"><a href={i.bips_pr.url} rel="noopener">Pull request {i.bips_pr.number} ↗</a></p>}
         </div>
       </aside>
     </div>
 
-    <p class="muted small foot">Found in the archive and written by a model from the first post, {pending ? 'not yet reviewed by a person' : `reviewed by ${i.provenance.reviewed_by}`}. The quote is copied from the linked post. <a href={`https://github.com/ncoelho/bipwatch/blob/main/data/ideas/${i.slug}/idea.yaml`}>See or correct the data ↗</a></p>
+    <p class="muted small foot">Found in the archive and written by a model from the first post, {pending ? 'not yet reviewed by a person' : `reviewed by ${i.provenance.reviewed_by}`}. The checklist's evidence is model-found too, pending review. Every quote is copied from the linked post. <a href={`https://github.com/ncoelho/bipwatch/blob/main/data/ideas/${i.slug}/idea.yaml`}>See or correct the data ↗</a></p>
   </div>
 </Base>
 
@@ -104,5 +156,23 @@ const pending = !i.provenance.reviewed_by;
   .nums dd { margin: 0; font-size: 18px; font-weight: 600; }
   .links, .bips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 12px; }
   .foot { max-width: 760px; }
-  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  .grid > .panel:not(.facts) { grid-column: 1; }
+  .facts { grid-column: 2; grid-row: 1 / span 2; }
+  .status { max-width: 760px; padding: 12px 16px; border-radius: 10px; border: 1px solid var(--panel-border); background: var(--panel); font-size: 14.5px; }
+  .status.done { border-color: var(--good); background: var(--good-soft); }
+  .status.quiet { border-style: dashed; color: var(--fg-2); }
+  .gh { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .next { font-size: 15px; }
+  .next span { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 7px; border-radius: 6px; margin-right: 6px; background: var(--card); border: 1px solid var(--line-strong); }
+  .checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .checks li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .checks li:first-child { border-top: 0; }
+  .mark { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--line-strong); display: grid; place-items: center; font-size: 12px; font-weight: 700; margin-top: 1px; }
+  .met .mark { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+  .open strong { color: var(--fg-2); font-weight: 500; }
+  .checks li > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .ev { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; }
+  .q { color: var(--fg-2); padding-left: 10px; border-left: 2px solid var(--line-strong); overflow-wrap: anywhere; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } .grid > .panel:not(.facts), .facts { grid-column: 1; grid-row: auto; } }
 </style>

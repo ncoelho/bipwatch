@@ -1,0 +1,16 @@
+id: ev-implementation-davelund110-78915b4e
+idea: no-more-shachains-for-k-of-n-lightning
+kind: implementation
+note: davelund110 implemented the shachain-removal option in lnd (merged in
+  Lightning Fork) and in Core Lightning (in review), and the two interoperate.
+by: davelund110
+source:
+  url: https://delvingbitcoin.org/t/towards-a-k-of-n-lightning-network-node/2395/7
+  date: 2026-10-25
+  quote: implemented in lnd (merged in Lightning Fork) and Core Lightning (in
+    review in privkeyio's fork). The two interoperate, and in every breach test
+    the cheater lost its whole balance.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

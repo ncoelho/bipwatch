@@ -1,0 +1,17 @@
+id: ev-analysis-benjaminevans-dc49638c
+idea: naest-nested-faest
+kind: analysis
+note: benjaminevans describes a cross-depth attack in which an intermediate
+  watch-only ciphertext used as a plain FAEST key could verify under a top-level
+  key unless the depth is committed and enforced.
+by: benjaminevans
+source:
+  url: https://delvingbitcoin.org/t/introducing-naest-watch-only-wallets-and-stealth-addresses-for-post-quantum-bitcoin/3139/6
+  date: 2026-12-04
+  quote: Otherwise an intermediate watch-only ciphertext used as a plain FAEST key
+    could verify under a top-level key unless every verifier enforces a
+    canonical depth tag.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

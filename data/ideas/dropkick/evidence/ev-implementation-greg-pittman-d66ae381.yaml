@@ -1,0 +1,16 @@
+id: ev-implementation-greg-pittman-d66ae381
+idea: dropkick
+kind: implementation
+note: Greg Pittman reports a draft spec and a Python prototype with test vectors
+  for a near-identical commit/reveal rescue scheme.
+by: Greg Pittman
+source:
+  url: https://gnusha.org/pi/bitcoindev/a01e5a5b-abe1-481c-aaba-e61af5c137ccn@googlegroups.com/
+  date: 2026-12-09
+  quote: |-
+    Draft spec and Python prototype
+    with test vectors: https://github.com/gepittman/btc-quantum-defense
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

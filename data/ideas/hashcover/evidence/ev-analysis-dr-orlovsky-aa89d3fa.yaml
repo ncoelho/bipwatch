@@ -1,0 +1,16 @@
+id: ev-analysis-dr-orlovsky-aa89d3fa
+idea: hashcover
+kind: analysis
+note: Maxim Orlovsky argues the SHRINCS opcode in P2TR adds no security, since
+  after an ECC break coins could be spent via the output key path.
+by: dr-orlovsky
+source:
+  url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/5
+  date: 2026-12-11
+  quote: "I do not see any sense adding this opcode to P2TR: it does not harden
+    anything at all, since *if* ECC is broken, it would be spent via output_key
+    spent path without even touching scripts."
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

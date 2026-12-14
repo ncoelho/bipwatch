@@ -1,0 +1,14 @@
+id: ev-implementation-sjors-provoost-d653b8d0
+idea: tripwire-and-miner-lockdown-for-ec
+kind: implementation
+note: Sjors Provoost wrote a prototype pull request of the tripwire that relays
+  the proof over p2p and puts it in a coinbase OP_RETURN.
+by: Sjors Provoost
+source:
+  url: https://gnusha.org/pi/bitcoindev/002f2395-7d5d-4cb6-852c-e991aa1f0eb3@app.fastmail.com/
+  date: 2026-07-04
+  quote: "I whipped something up last weekend:"
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

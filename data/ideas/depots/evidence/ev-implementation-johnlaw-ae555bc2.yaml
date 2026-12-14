@@ -1,0 +1,15 @@
+id: ev-implementation-johnlaw-ae555bc2
+idea: depots
+kind: implementation
+note: JohnLaw publishes a paper with programs (depot.py, burn_depot.py,
+  coupon.py) that automate the configuration, operation and analysis of depots.
+by: JohnLaw
+source:
+  url: https://delvingbitcoin.org/t/depots-theft-proof-self-custodial-bitcoin-for-billions-of-users/2892/9
+  date: 2026-09-18
+  quote: along with programs that automate the configuration, operation, and
+    analysis of depots.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

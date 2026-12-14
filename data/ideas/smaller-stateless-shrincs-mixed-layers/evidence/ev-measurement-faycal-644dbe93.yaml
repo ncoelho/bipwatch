@@ -1,0 +1,15 @@
+id: ev-measurement-faycal-644dbe93
+idea: smaller-stateless-shrincs-mixed-layers
+kind: measurement
+note: Faycal reports the implementation produces 5,131-byte signatures verified
+  in 1,571 compressions.
+by: Faycal
+source:
+  url: https://delvingbitcoin.org/t/reducing-the-stateless-shrincs-signature-size-constructions-trade-offs-and-open-research/3454/2
+  date: 2026-12-10
+  quote: Every signature is 5,131 bytes; verification costs 1,571 compressions on
+    every valid signature
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

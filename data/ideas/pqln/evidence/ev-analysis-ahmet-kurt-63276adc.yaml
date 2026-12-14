@@ -1,0 +1,16 @@
+id: ev-analysis-ahmet-kurt-63276adc
+idea: pqln
+kind: analysis
+note: Ahmet Kurt finds that the ciphertext side list is not covered by the MAC,
+  so a routing node could tamper with a later hop's entry and learn from the
+  failure whether the route reaches that far.
+by: ahmet-kurt
+source:
+  url: https://delvingbitcoin.org/t/pqln-post-quantum-security-for-the-bitcoin-lightning-networks-off-chain-surfaces/2893/3
+  date: 2026-10-01
+  quote: So a routing node could tamper with a later entry and learn from the
+    failure whether the route reaches that far.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

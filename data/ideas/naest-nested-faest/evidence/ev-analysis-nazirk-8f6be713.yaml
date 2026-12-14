@@ -1,0 +1,17 @@
+id: ev-analysis-nazirk-8f6be713
+idea: naest-nested-faest
+kind: analysis
+note: nazirk points out that fixing x_0 for every wallet causes a multi-user
+  security loss, because an attacker can test one AES key guess against all
+  advertised receiving values.
+by: nazirk
+source:
+  url: https://delvingbitcoin.org/t/introducing-naest-watch-only-wallets-and-stealth-addresses-for-post-quantum-bitcoin/3139/1
+  date: 2026-11-30
+  quote: "Fixing $x_0$ for every wallet introduces a multi-user security loss:
+    when many receiving values $y_0$ are advertised, one AES key guess can be
+    tested against all of them."
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

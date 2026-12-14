@@ -1,0 +1,15 @@
+id: ev-measurement-adiabat-f86c7fec
+idea: shared-e-hybrid-secp256k1-p-521-schnorr
+kind: measurement
+note: adiabat works out signature sizes of 186 bytes concatenated, 162 bytes
+  with (s, e), and 130 bytes with a shared e.
+by: adiabat
+source:
+  url: https://delvingbitcoin.org/t/shorter-combined-secp256k1-p-521-signatures/3493/1
+  date: 2026-12-10
+  quote: If 32B hashes are OK, this would take the hybrid signature down to 130B.
+    (32B $e_{combo}$ + 32B $s_2$ +  66B $s_5$)
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

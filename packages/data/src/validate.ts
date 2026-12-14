@@ -14,8 +14,8 @@ import { basename, join, resolve } from 'node:path';
 import { parse } from 'yaml';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
-import { canonicalName, findDataDir, folderFor, loadPeople } from './index.ts';
-import type { BipRecord, Claim, Fixes, NeedsAssessment, Road, Topics, LeadStory, Debate, DebateStance, Idea, IdeaScreen } from './types.ts';
+import { canonicalName, evidenceKinds, findDataDir, folderFor, loadPeople } from './index.ts';
+import type { BipRecord, Claim, Fixes, NeedsAssessment, Road, Topics, LeadStory, Debate, DebateStance, Idea, IdeaEvidence, IdeaScreen } from './types.ts';
 
 type Level = 'error' | 'warn';
 const findings: { level: Level; file: string; msg: string }[] = [];
@@ -63,6 +63,7 @@ const validators = {
   debateStance: ajv.getSchema('debate-stance.schema.json')!,
   idea: ajv.getSchema('idea.schema.json')!,
   ideaScreen: ajv.getSchema('idea-screen.schema.json')!,
+  ideaEvidence: ajv.getSchema('idea-evidence.schema.json')!,
 };
 
 function check<T>(kind: keyof typeof validators, file: string): T | null {
@@ -385,6 +386,7 @@ if (existsSync(debateDir)) {
 // ---- ideas (problem quotes are checked against the archive by npm run debate-quotes) ---
 const ideaDir = join(dataDir, 'ideas');
 let ideaCount = 0;
+let evidenceCount = 0;
 if (existsSync(ideaDir)) {
   const debates = new Map<string, Debate>();
   if (existsSync(debateDir)) for (const f of readdirSync(debateDir).filter((n) => n.endsWith('.yaml'))) { const d = parse(readFileSync(join(debateDir, f), "utf8")) as Debate; debates.set(d.slug, d); }
@@ -403,6 +405,26 @@ if (existsSync(ideaDir)) {
     if (i.approach && i.debate && !debates.get(i.debate)?.approaches.some((a) => a.id === i.approach)) report('error', rel(file), `debate ${i.debate} has no approach "${i.approach}"`);
     if (!i.threads.includes(i.problem.quote.url)) report('error', rel(file), 'the problem quote is not from one of its threads');
     for (const b of i.related_bips) if (!existsSync(join(dataDir, 'bips', String(b).padStart(4, '0')))) report('warn', rel(file), `related BIP ${b} has no folder`);
+    if ((i.stage === 'numbered') !== Boolean(i.numbered)) report('error', rel(file), 'stage numbered and the numbered field go together');
+    if (i.numbered && !i.bips_pr) report('error', rel(file), 'a numbered idea needs the pull request that got the number');
+    if (i.stage === 'proposed' && i.bips_pr) report('error', rel(file), 'an idea with a bitcoin/bips pull request is drafting, not proposed');
+    const evDir = join(ideaDir, e.name, 'evidence');
+    if (existsSync(evDir)) {
+      const seen = new Set<string>();
+      for (const f of readdirSync(evDir).filter((n) => n.endsWith('.yaml'))) {
+        const ev = check<IdeaEvidence>('ideaEvidence', join(evDir, f));
+        if (!ev) continue;
+        evidenceCount++;
+        const where = rel(join(evDir, f));
+        if (`${ev.id}.yaml` !== f) report('error', where, `id ${ev.id} does not match the file name`);
+        if (ev.idea !== i.slug) report('error', where, `names idea ${ev.idea}, but sits under ${i.slug}`);
+        if (!evidenceKinds(i.layer).includes(ev.kind)) report('error', where, `${ev.kind} is not a gate for a ${i.layer} idea`);
+        if (ev.source.date && ev.source.date < i.date) report('error', where, 'evidence from before the idea was proposed');
+        const key = `${ev.kind}\0${ev.source.url}\0${ev.source.quote}`;
+        if (seen.has(key)) report('error', where, 'the same quote is on file twice for this kind');
+        seen.add(key);
+      }
+    }
   }
   const screenFile = join(ideaDir, 'screened.yaml');
   if (existsSync(screenFile)) {
@@ -422,7 +444,7 @@ const errors = findings.filter((f) => f.level === 'error');
 const warns = findings.filter((f) => f.level === 'warn');
 for (const f of [...errors, ...warns]) console.log(`${f.level === 'error' ? 'ERROR' : 'warn '}  ${f.file}  ${f.msg}`);
 console.log(
-  `\n${folders.length} BIPs, ${claimCount} claims, ${debateCount} debates (${debateStanceCount} stances), ${ideaCount} ideas` +
+  `\n${folders.length} BIPs, ${claimCount} claims, ${debateCount} debates (${debateStanceCount} stances), ${ideaCount} ideas (${evidenceCount} evidence)` +
     (bipsRepo ? `, ${quotesMatched} spec quotes matched` : ' (spec quotes not checked; pass --bips <path>)') +
     ` · ${errors.length} errors, ${warns.length} warnings`,
 );

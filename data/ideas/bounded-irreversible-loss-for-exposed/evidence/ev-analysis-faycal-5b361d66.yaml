@@ -1,0 +1,16 @@
+id: ev-analysis-faycal-5b361d66
+idea: bounded-irreversible-loss-for-exposed
+kind: analysis
+note: Faycal proves that any such rule must allow at least ceil(V/N) per period,
+  which bounds the worst-case loss an indistinguishable claimant can cause.
+by: Faycal
+source:
+  url: https://delvingbitcoin.org/t/what-survives-an-elliptic-curve-break-ownership-recovery-and-migration-of-existing-coins/3637/1
+  date: 2026-12-13
+  quote: Because an indistinguishable claimant can exercise the same authority,
+    this is also a lower bound on the worst-case loss during some period, and an
+    evenly spaced rule attains it.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

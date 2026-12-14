@@ -1,0 +1,16 @@
+id: ev-analysis-conduition-9e2b1c4c
+idea: shrincs
+kind: analysis
+note: conduition describes a fault-injection attack where resetting a hardware
+  wallet's state causes XMSS leaf reuse and allows forgery.
+by: conduition
+source:
+  url: https://delvingbitcoin.org/t/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups/2158/7
+  date: 2026-01-19
+  quote: if a host computer could cause a hardware wallet to accidentally reset
+    its state by strategic power-cycling, then the wallet might sign a message
+    with a reused XMSS leaf, permitting forgery
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

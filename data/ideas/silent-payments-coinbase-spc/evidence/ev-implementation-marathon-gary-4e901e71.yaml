@@ -1,0 +1,16 @@
+id: ev-implementation-marathon-gary-4e901e71
+idea: silent-payments-coinbase-spc
+kind: implementation
+note: marathon-gary publishes code and vectors for an SPc extension that pays
+  below-threshold miners via Ark, and reports running it on regtest with an
+  unmodified Ark server and a modified miner client.
+by: marathon-gary
+source:
+  url: https://delvingbitcoin.org/t/silent-payments-coinbase/2833/7
+  date: 2026-10-13
+  quote: "Code, vectors, notes: https://github.com/average-gary/silent-pool
+    (`spc_ark`, `spc_ark_mailbox`, `spc_ark_client`)."
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

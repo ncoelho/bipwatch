@@ -1,0 +1,15 @@
+id: ev-user-need-antoinep-31281379
+idea: unspendable-keys-in-descriptors
+kind: user-need
+note: Antoine Poinsot, adding Taproot to Liana, wants standard unspendable keys
+  so Liana users need not verify a meaningless internal key on their device.
+by: AntoineP
+source:
+  url: https://delvingbitcoin.org/t/unspendable-keys-in-descriptors/304/21
+  date: 2024-01-16
+  quote: This way, once support is implemented in signing devices, our users won't
+    have to "verify" a meaningless internal key on their device's screen.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

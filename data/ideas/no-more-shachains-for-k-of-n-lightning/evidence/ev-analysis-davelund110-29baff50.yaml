@@ -1,0 +1,16 @@
+id: ev-analysis-davelund110-29baff50
+idea: no-more-shachains-for-k-of-n-lightning
+kind: analysis
+note: davelund110 shows that the encrypted-roots scheme for k-of-n revocation
+  secrets lets K − 1 signers decrypt every future secret.
+by: davelund110
+source:
+  url: https://delvingbitcoin.org/t/towards-a-k-of-n-lightning-network-node/2395/9
+  date: 2026-10-26
+  quote: some signer always holds two of them (K(N - K + 1) > N when 1 < K < N),
+    so it and one holder of each other root, K - 1 signers, can decrypt them
+    all.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

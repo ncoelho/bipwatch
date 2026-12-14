@@ -1,0 +1,16 @@
+id: ev-implementation-benedikt-c3e849fb
+idea: pqsb-practical-quantum-safe-bitcoin
+kind: implementation
+note: benedikt (with co-authors gets and Ben Fisch of Espresso Systems)
+  publishes a code repository implementing PQSB-legacy and PQSB-segwit,
+  including GPU solvers, and reports spends of both on mainnet.
+by: benedikt
+source:
+  url: https://delvingbitcoin.org/t/practical-quantum-safe-bitcoin/3228/1
+  date: 2026-12-05
+  quote: The implementation in the repo is unaudited research code storing secrets
+    in plaintext JSON.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

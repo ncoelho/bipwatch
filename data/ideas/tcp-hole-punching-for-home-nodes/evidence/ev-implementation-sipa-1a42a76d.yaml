@@ -1,0 +1,15 @@
+id: ev-implementation-sipa-1a42a76d
+idea: tcp-hole-punching-for-home-nodes
+kind: implementation
+note: Pieter Wuille wrote a demo application (holeroulette) with a running
+  matchmaking server that connects a client to a random other client via hole
+  punching.
+by: sipa
+source:
+  url: https://delvingbitcoin.org/t/tcp-hole-punching-for-bitcoin-nodes-behind-home-nats/2497/4
+  date: 2026-05-11
+  quote: "I also vibecoded a demo application: https://github.com/sipa/holeroulette"
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

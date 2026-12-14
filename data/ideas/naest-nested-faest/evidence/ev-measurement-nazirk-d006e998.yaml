@@ -1,0 +1,16 @@
+id: ev-measurement-nazirk-d006e998
+idea: naest-nested-faest
+kind: measurement
+note: nazirk works out from the FAEST size formula that the two-AES NAEST
+  signature would be about 7,210 bytes against 5,170 for FAEST-128f, with a
+  32-byte public key.
+by: nazirk
+source:
+  url: https://delvingbitcoin.org/t/introducing-naest-watch-only-wallets-and-stealth-addresses-for-post-quantum-bitcoin/3139/1
+  date: 2026-11-30
+  quote: The estimated increase is **about 2.0 KB, or 39%**, with no increase in
+    public-key size.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

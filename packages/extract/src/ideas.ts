@@ -24,6 +24,7 @@ import { findDataDir, loadAll, loadDebates, loadIdeas, loadIdeaScreen, noBacklin
 import type { ModelClient } from './model.ts';
 import { canonical, namesNote, slug, SOURCE_LABEL } from './task.ts';
 import { plain } from './debate-quotes.ts';
+import { applyFound, findNumbers } from './idea-numbers.ts';
 import { billedTokens, type Usage } from './types.ts';
 
 export const VERSION = 1;
@@ -261,7 +262,7 @@ SELECT f.*, t.posts, t.people,
  ORDER BY t.people DESC, t.posts DESC`;
 
 /** The pull request text for a run: what was found, with no @mentions or backlinks (AGENTS.md). */
-export function summaryMarkdown(run: IdeasRun): string {
+export function summaryMarkdown(run: IdeasRun, moved: Idea[] = []): string {
   const news = run.decisions.filter((d): d is Extract<Decision, { kind: 'idea' }> => d.kind === 'idea');
   const joined = run.decisions.filter((d) => d.kind === 'same');
   const skipped = run.decisions.filter((d) => d.kind === 'skip');
@@ -270,6 +271,9 @@ export function summaryMarkdown(run: IdeasRun): string {
     '',
     ...(news.length ? ['| New idea | Layer | Stage |', '|---|---|---|', ...news.map((d) => `| ${d.idea.name} | ${d.idea.layer} | ${d.idea.stage} |`), ''] : []),
     ...(joined.length ? [`${joined.length} threads joined an idea already listed.`, ''] : []),
+    ...(moved.length
+      ? ['Found by code in the archive:', ...moved.map((i) => `- ${i.name}: ${i.numbered ? `got BIP ${i.numbered.bip} (${i.numbered.url})` : `bitcoin/bips pull request ${i.bips_pr?.number}, drafting`}`), '']
+      : []),
     ...(skipped.length ? ['Not ideas:', ...skipped.map((d) => `- ${d.screen.title}: ${d.screen.reason}`), ''] : []),
     `${run.dropped.length} threads were left for the next run after failing checks. Tokens billed: ${billedTokens(run.usage).toLocaleString('en')}${run.stopped_by === 'budget' ? ' (stopped at the budget; the next run continues)' : ''}.`,
   ].join('\n')));
@@ -293,13 +297,18 @@ async function main() {
   const folders = new Set(all.map(({ bip }) => bip.number));
   const db = connect();
   const { rows } = await db.query(CANDIDATES_SQL);
+  // Graduation first: ideas whose bitcoin/bips pull request got a number.
+  const found = await findNumbers(db, loadIdeas(dataDir), new Map(all.map(({ bip }) => [bip.number, bip.assigned])));
   await db.end();
   const candidates: Candidate[] = rows
     .filter((r) => !done.has(r.url))
     .slice(0, Number(values.limit))
     .map((r) => ({ source: r.source, title: r.title, url: r.url, author: r.author, first: r.posted_at, posts: r.posts, people: r.people, body: r.body_text, bips: r.bips, bips_pr: r.bips_pr }));
   console.log(`ideas: ${rows.length} candidates, ${rows.length - candidates.length} already screened or over the limit, ${candidates.length} to read.`);
-  const before = loadIdeas(dataDir);
+  const before = loadIdeas(dataDir).map((i) => (found.has(i.slug) ? applyFound(i, found.get(i.slug)!) : i));
+  const prior = new Map(loadIdeas(dataDir).map((i) => [i.slug, yamlOf(i)]));
+  const moved = before.filter((i) => prior.get(i.slug) !== yamlOf(i));
+  for (const i of moved) console.log(`  ${i.slug}: bitcoin/bips PR ${i.bips_pr!.number}${i.numbered ? `, BIP ${i.numbered.bip}` : ''}`);
   const run = (await runIdeas({ candidates, model: claudeClient(), today, budget: Number(values.budget), debates: loadDebates(dataDir), ideas: before, titles, folders })) as IdeasRun & { ideas: Idea[] };
   const counts = { idea: 0, same: 0, numbered: 0, 'not-idea': 0 };
   for (const d of run.decisions) counts[d.kind === 'same' ? 'same' : d.screen.verdict]++;
@@ -308,7 +317,7 @@ async function main() {
   if (dry) return;
   const dir = join(dataDir, 'ideas');
   mkdirSync(dir, { recursive: true });
-  const old = new Map(before.map((i) => [i.slug, yamlOf(i)]));
+  const old = prior;
   for (const i of run.ideas) {
     const text = yamlOf(i);
     if (old.get(i.slug) === text) continue;
@@ -318,7 +327,7 @@ async function main() {
   screen.threads.push(...run.decisions.map((d) => d.screen));
   screen.threads.sort((a, b) => a.url.localeCompare(b.url));
   writeFileSync(join(dir, 'screened.yaml'), yamlOf(screen));
-  if (values.summary && run.decisions.length) writeFileSync(values.summary, `${summaryMarkdown(run)}\n`);
+  if (values.summary && (run.decisions.length || moved.length)) writeFileSync(values.summary, `${summaryMarkdown(run, moved)}\n`);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

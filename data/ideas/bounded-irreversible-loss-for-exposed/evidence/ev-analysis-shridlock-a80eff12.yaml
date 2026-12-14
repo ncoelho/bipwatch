@@ -1,0 +1,16 @@
+id: ev-analysis-shridlock-a80eff12
+idea: bounded-irreversible-loss-for-exposed
+kind: analysis
+note: shridlock shows the per-coin limit lets an attacker who can sign for every
+  key take each period's whole allowance in its first hours.
+by: shridlock
+source:
+  url: https://delvingbitcoin.org/t/what-survives-an-elliptic-curve-break-ownership-recovery-and-migration-of-existing-coins/3637/5
+  date: 2026-12-13
+  quote: but your limit is per coin, and in the example nothing spreads it inside
+    a period. you call it aggregate pressure. if somebody can sign for every
+    key, the 53,215 can all go in the first hours of each period
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

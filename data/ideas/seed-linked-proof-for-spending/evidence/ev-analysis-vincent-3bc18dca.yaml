@@ -1,0 +1,15 @@
+id: ev-analysis-vincent-3bc18dca
+idea: seed-linked-proof-for-spending
+kind: analysis
+note: "Vincent found a flaw: holders with only an imported private key and no
+  seed would be locked out by the rule."
+by: Vincent
+source:
+  url: https://delvingbitcoin.org/t/missing-a-migration-deadline-should-not-cost-you-your-bitcoin/3225/2
+  date: 2026-12-06
+  quote: If all I have is the imported private key my wallet told me to keep, I
+    can still sign the payment. My rule would lock me out.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

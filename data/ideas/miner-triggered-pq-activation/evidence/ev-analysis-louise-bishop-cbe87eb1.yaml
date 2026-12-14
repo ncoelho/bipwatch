@@ -1,0 +1,17 @@
+id: ev-analysis-louise-bishop-cbe87eb1
+idea: miner-triggered-pq-activation
+kind: analysis
+note: Louise Bishop argues that a 51% threshold leaves near half the hashrate
+  mining rejected blocks, risking a long chain split.
+by: Louise Bishop
+source:
+  url: https://gnusha.org/pi/bitcoindev/4af5d513-902a-471f-a14d-2680d1930ee5n@googlegroups.com/
+  date: 2026-12-07
+  quote: |-
+    With a bare majority, 
+    close to half of the hash rate can still be mining blocks that upgraded 
+    nodes reject, which is the condition for a long chain split.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

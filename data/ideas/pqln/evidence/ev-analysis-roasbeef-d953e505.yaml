@@ -1,0 +1,17 @@
+id: ev-analysis-roasbeef-d953e505
+idea: pqln
+kind: analysis
+note: roasbeef argues that PQLN's side list of ML-KEM ciphertexts breaks
+  Sphinx's per-hop unlinkability, because ML-KEM encapsulations cannot be
+  re-randomized.
+by: roasbeef
+source:
+  url: https://delvingbitcoin.org/t/pqln-post-quantum-security-for-the-bitcoin-lightning-networks-off-chain-surfaces/2893/2
+  date: 2026-09-29
+  quote: An important attribute of the Sphinx packet format is that each packet is
+    unlinkable, every incoming and going packet should look unrelated. However
+    to my knowledge an ML-KEM encapsulation cannot be randomized.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

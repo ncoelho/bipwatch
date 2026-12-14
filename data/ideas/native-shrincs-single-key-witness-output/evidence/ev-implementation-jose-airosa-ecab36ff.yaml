@@ -1,0 +1,17 @@
+id: ev-implementation-jose-airosa-ecab36ff
+idea: native-shrincs-single-key-witness-output
+kind: implementation
+note: José Airosa points to Davidson Souza's SHRINCS fork of Bitcoin
+  Inquisition, which already implements a native SHRINCS output.
+by: José Airosa
+source:
+  url: https://gnusha.org/pi/bitcoindev/c283618d-f0fb-48ac-805c-9527ab13fe86n@googlegroups.com/
+  date: 2026-12-05
+  quote: |-
+    Davidson Souza's SHRINCS fork 
+    of Bitcoin Inquisition already has a native SHRINCS output, if you want to 
+    compare against running code
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

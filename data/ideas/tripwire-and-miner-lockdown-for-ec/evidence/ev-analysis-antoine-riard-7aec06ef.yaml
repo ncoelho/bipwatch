@@ -1,0 +1,15 @@
+id: ev-analysis-antoine-riard-7aec06ef
+idea: tripwire-and-miner-lockdown-for-ec
+kind: analysis
+note: Antoine Riard estimates the budget that miners colluding with a CRQC could
+  spend on reorging out the tripwire transaction.
+by: Antoine Riard
+source:
+  url: https://gnusha.org/pi/bitcoindev/CALZpt+FMHG3yoOCXPfMhS=KFF9bn+rCi9NL836GDRp1CKTBXRA@mail.gmail.com/
+  date: 2026-07-05
+  quote: That's $107B can "burn" in revenue or income that a CRQC-enabled miners
+    coalition to constantly reorg-out the "flag" tx out of the chain.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

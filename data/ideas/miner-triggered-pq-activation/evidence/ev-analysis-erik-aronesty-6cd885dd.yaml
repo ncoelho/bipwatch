@@ -1,0 +1,18 @@
+id: ev-analysis-erik-aronesty-6cd885dd
+idea: miner-triggered-pq-activation
+kind: analysis
+note: Erik Aronesty argues that faking the appearance of a cryptographic
+  emergency could permanently invalidate legitimate transactions, an attack
+  surface.
+by: Erik Aronesty
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAJowKg+KTJSj4B1c23nbTJGZNGVAKVgMX0gMzi1QDWpk-Xy6Qg@mail.gmail.com/
+  date: 2026-12-05
+  quote: |-
+    Under this proposal, manufacturing the perception of a cryptographic
+    emergency could be sufficient to permanently invalidate otherwise
+    legitimate transactions. *That is itself an attack surface.*
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null
