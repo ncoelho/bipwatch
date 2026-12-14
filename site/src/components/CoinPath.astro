@@ -7,11 +7,11 @@
 // itself, and the text says whether coins are safe. Tap a cell for the words from the proposal behind it. Each row
 // carries a chip with how many soft forks the approach needs.
 import type { Debate } from '@bipwatch/data';
+import { PATH_LEVEL as LEVEL, forksLabel } from '../lib/debates.ts';
 
 interface Props { debate: Debate; order: Debate['approaches']; others?: Debate['approaches']; }
 const { debate: d, order, others = [] } = Astro.props;
 const stages = d.path_stages ?? [];
-const LEVEL = { ok: 'Elliptic-curve spending works', owner: 'Depends on what the owner chose', off: 'Elliptic-curve spending switched off' } as const;
 const rows = order.filter((a) => a.path);
 ---
 {stages.length > 0 && rows.length > 0 && (
@@ -27,7 +27,7 @@ const rows = order.filter((a) => a.path);
       <div class="prow">
         <div class="pname">
           <a href={`#a-${a.id}`}>{a.name}</a>
-          {a.values.forks && <span class="chip">{a.values.forks.replace(/^One\b/, 'One fork').replace(/^Two\b/, 'Two forks')}</span>}
+          {a.values.forks && <span class="chip">{forksLabel(a.values.forks)}</span>}
         </div>
         {stages.map((s) => {
           const st = a.path![s.key];
@@ -36,7 +36,7 @@ const rows = order.filter((a) => a.path);
               <summary>
                 <span class="slabel">{s.label}</span>
                 <span class="stext">{st.text}</span>
-                <span class="sr-only">({LEVEL[st.level]})</span>
+                <span class="sr-only">(elliptic-curve spending: {LEVEL[st.level]})</span>
               </summary>
               {st.quote && <blockquote><p>“{st.quote.text}”</p><footer><a href={st.quote.url} rel="noopener">{st.quote.by} ↗</a></footer></blockquote>}
               {st.note && <p class="note">{st.note}</p>}
@@ -50,6 +50,7 @@ const rows = order.filter((a) => a.path);
     <p class="muted small">Showing the three approaches most people took a position on. The others are under <a href="#each-h">each approach</a>: {others.map((a, i) => <>{i > 0 && (i === others.length - 1 ? ' and ' : ', ')}<a href={`#a-${a.id}`}>{a.name}</a></>)}.</p>
   )}
   <ul class="pkey" aria-label="Colour key">
+    <li class="kh">Elliptic-curve spending:</li>
     {(['ok', 'owner', 'off'] as const).map((l) => <li><span class:list={['sw', l]}></span>{LEVEL[l]}</li>)}
   </ul>
 </section>

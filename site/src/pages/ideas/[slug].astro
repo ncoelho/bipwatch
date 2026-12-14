@@ -3,6 +3,8 @@ import { loadDebateStances, loadDebates, type Debate } from '@bipwatch/data';
 import DebatePositions from '../../components/DebatePositions.astro';
 import SentimentBar from '../../components/SentimentBar.astro';
 import CoinPath from '../../components/CoinPath.astro';
+import ApproachPath from '../../components/ApproachPath.astro';
+import PositionDialog from '../../components/explorer/PositionDialog.astro';
 import Base from '../../layouts/Base.astro';
 import { bipHref } from '../../lib/view.ts';
 import { RECEPTION, STANCE, day, handles, isPending, shortHandles, split } from '../../lib/debates.ts';
@@ -186,7 +188,8 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
     <section aria-labelledby="each-h" class="block">
       <h2 id="each-h">Each approach</h2>
       {ordered.map((a) => (
-        <article class="approach" id={`a-${a.id}`}>
+        <article class:list={['approach', { haspath: !!a.path, minor: isMinor(a) }]} id={`a-${a.id}`}>
+          <div class="amain">
           <header class="ahead">
             <div>
               <h3>{a.name}</h3>
@@ -227,13 +230,39 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
               </ul>
             </details>
           )}
+          </div>
+          <ApproachPath debate={d} approach={a} />
         </article>
       ))}
     </section>
 
+    <div data-words-dialog><PositionDialog /></div>
+
     <p class="muted small foot">Written by a model from the threads on Delving Bitcoin and the bitcoin-dev list, {isPending(d) ? 'and not yet reviewed by a person' : `reviewed by ${d.provenance.reviewed_by}`}. Every quote is copied from the linked post. <a href={`https://github.com/ncoelho/bipwatch/blob/main/data/debates/${d.slug}.yaml`}>See or correct the data ↗</a></p>
   </div>
 </Base>
+
+<script>
+  // "Words behind it" on an approach's coin path opens in the shared dialog;
+  // without JavaScript the disclosure opens in place.
+  const dialog = document.querySelector<HTMLDialogElement>('[data-words-dialog] dialog');
+  const body = dialog?.querySelector<HTMLElement>('[data-body]');
+  if (dialog && body && typeof dialog.showModal === 'function') {
+    let last: HTMLElement | null = null;
+    for (const det of document.querySelectorAll<HTMLDetailsElement>('details[data-words]')) {
+      const sum = det.querySelector('summary')!;
+      sum.addEventListener('click', (e) => {
+        e.preventDefault();
+        body.innerHTML = det.querySelector('.wbody')!.innerHTML;
+        dialog.setAttribute('aria-label', det.dataset.words ?? '');
+        last = sum;
+        dialog.showModal();
+      });
+    }
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', () => last?.focus());
+  }
+</script>
 
 <style>
   .page { padding-block: 24px 80px; display: flex; flex-direction: column; gap: 36px; }
@@ -303,6 +332,11 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
   tbody th a:hover { color: var(--link); }
   .approach { scroll-margin-top: 24px; display: flex; flex-direction: column; gap: 12px; padding: 22px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px; max-width: 980px; }
   .approach:target { border-color: var(--accent); }
+  .approach.haspath { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 24px; align-items: start; }
+  .approach.minor { background: transparent; border: 1px dashed var(--line-strong); }
+  .approach.minor h3 { color: var(--fg-2); }
+  .amain { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  @media (max-width: 760px) { .approach.haspath { display: flex; gap: 0; } }
   .ahead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
   .ahead h3 { font-size: 20px; margin-bottom: 4px; }
   .recv { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; font-size: 14.5px; }

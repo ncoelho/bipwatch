@@ -382,7 +382,7 @@ export interface Debate {
     /** Per axis with a scale: 0, 1 or 2 (empty, half, full mark). */
     levels?: Record<string, 0 | 1 | 2>;
     /** Per path stage: what happens to a coin, how it colours, and the words behind it. */
-    path?: Record<string, { text: string; level: 'ok' | 'owner' | 'off'; quote?: DebateQuote; note?: string }>;
+    path?: Record<string, { text: string; short?: string; level: 'ok' | 'owner' | 'off'; quote?: DebateQuote; note?: string }>;
     /** A reading of the replies, not a count. */
     reception: 'supportive' | 'mixed' | 'polarised' | 'little';
     reception_note: string;

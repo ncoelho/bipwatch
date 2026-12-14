@@ -328,6 +328,11 @@
                   "type": "string",
                   "maxLength": 90
                 },
+                "short": {
+                  "description": "A shorter text, for narrow places such as the approach card; text is used when it is absent.",
+                  "type": "string",
+                  "maxLength": 60
+                },
                 "level": {
                   "description": "ok: elliptic-curve spending works as today; owner: depends on what the owner chose; off: elliptic-curve spending is switched off. Whether coins are safe goes in the text.",
                   "enum": [

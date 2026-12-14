@@ -87,6 +87,7 @@ approaches:
     path:
       today:
         text: P-521 or P-521+secp256k1; SHRINCS leaves; no secp256k1 on its own
+        short: "P-521, alone or with secp256k1, plus SHRINCS"
         level: ok
         quote:
           text: we've updated the proposal above to include a P-521 + secp256k1 option inside the ECC leaf.
@@ -94,6 +95,7 @@ approaches:
           by: AntoineP
       tripwire:
         text: A P-521 NUMS key is signed for; ECC leaves stop, coins move via SHRINCS
+        short: "ECC leaves stop; coins move via SHRINCS"
         level: off
         quote:
           text: Therefore wallets must provide a SHRINCS spending path to prevent funds from becoming unspendable if/when this soft fork is deployed or the Tripwire is tripped.
@@ -101,6 +103,7 @@ approaches:
           by: AntoineP
       broken:
         text: ECC leaves switched off by a soft fork; SHRINCS path keeps coins safe
+        short: "Off by a soft fork; SHRINCS keeps coins safe"
         level: off
         quote:
           text: ECC leaves may be disabled in a later soft fork if/when funds secured solely by P-521 are at imminent risk of being stolen
@@ -153,6 +156,7 @@ approaches:
     path:
       today:
         text: secp256k1 as in Tapscript, plus an optional SHRINCS signature check
+        short: "secp256k1 as today, plus optional SHRINCS"
         level: ok
         quote:
           text: A chief goal is to retain the existing security guarantees and functionality of Bitcoin in a new context where hash-based signature schemes can be used in an opt-in manner for additive security.
@@ -167,6 +171,7 @@ approaches:
           by: jamesob
       broken:
         text: Paths needing SHRINCS stay safe; secp256k1-only paths are exposed
+        short: "Safe with SHRINCS; secp256k1-only exposed"
         level: owner
         quote:
           text: Even if secp256k1 suffers a weakness and the tripwire is broken, it doesn't necessarily mean that secp is useless.
@@ -210,6 +215,7 @@ approaches:
     path:
       today:
         text: Any curve, secp256k1 included; each path may carry its own Tripwire
+        short: "Any curve; each path may opt in to a Tripwire"
         level: ok
         quote:
           text: The tripwire becomes opt-in. A leaf like OP_TRIPWIRE_SECP256K1 <key> OP_CHECKSIG means "this path dies if secp256k1 is proven broken"
@@ -217,6 +223,7 @@ approaches:
           by: erickcestari
       tripwire:
         text: ECC paths that opted in fail; the others keep working
+        short: "Opted-in paths fail; the rest keep working"
         level: owner
         quote:
           text: fails the script once a valid signature for that curve’s NUMS point has appeared on chain
@@ -225,6 +232,7 @@ approaches:
         note: The quoted mechanism is erickcestari's OP_TRIPWIRE_<curve>, as quoted in the post.
       broken:
         text: Safe if every path needs SHRINCS; ECC-only paths are exposed
+        short: "Safe with SHRINCS; ECC-only exposed"
         level: owner
         quote:
           text: The first could remain secure against an ECC break independently of disabling. The second may depend on the secrecy or eventual invalidation of its ECC spending paths.
@@ -258,6 +266,7 @@ approaches:
     path:
       today:
         text: secp256k1 only; new key types are committed to but not yet checked
+        short: "secp256k1; new key types committed, not checked"
         level: ok
         quote:
           text: Only the verification of the new sig types is left for the rescue phase.
@@ -265,6 +274,7 @@ approaches:
           by: pyth
       tripwire:
         text: No Tripwire; a second soft fork turns on the new checks if needed
+        short: "No Tripwire; a second fork turns on the checks"
         level: ok
         quote:
           text: It's a second softfork, deployed only if there are real threats
@@ -272,6 +282,7 @@ approaches:
           by: pyth
       broken:
         text: Rescue leaves safe once the second fork is in; secp256k1-only exposed
+        short: "Safe once the second fork is in; secp256k1-only exposed"
         level: owner
         quote:
           text: users with rescue leaves can spend with the "new" crypto when they judge it necessary
@@ -310,6 +321,7 @@ approaches:
     path:
       today:
         text: secp256k1, P-521 or both; hash-based signatures in a later fork
+        short: "secp256k1, P-521 or both; hash-based later"
         level: ok
         quote:
           text: The simplest upgrade (I can currently think of) is a p2mr() where leaves can use secp256k1, P-521 or both.
@@ -324,6 +336,7 @@ approaches:
           by: sjors
       broken:
         text: P-521 and hybrid leaves stay safe; secp256k1-only leaves are exposed
+        short: "P-521 leaves safe; secp256k1-only exposed"
         level: owner
         quote:
           text: Still, in the soft-fork-soon scenario, my inclination is to allow it, but make this trade-off very clear and recommend the hybrid (especially for long-term storage).
@@ -359,6 +372,7 @@ approaches:
     path:
       today:
         text: secp256k1, Schnorr on Decaf448, and SHRINCS, all allowed
+        short: "secp256k1, Decaf448 and SHRINCS, all allowed"
         level: ok
         quote:
           text: all other opcodes and rules from tapscript 0xC0 stay valid (including Secp256k1-related)
@@ -373,6 +387,7 @@ approaches:
           by: dr-orlovsky
       broken:
         text: Safe if the owner used Decaf448 or SHRINCS; secp256k1-only exposed
+        short: "Safe with Decaf448 or SHRINCS; secp256k1-only exposed"
         level: owner
         quote:
           text: People (wallets) decide which types of sigs are safe to use

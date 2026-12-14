@@ -59,3 +59,8 @@ export const GROUP_LABEL = { for: 'For', conditional: 'Conditional', research: '
 export const GROUP_ORDER = ['for', 'conditional', 'research', 'against'] as const;
 /** The class that colours a stance by its group, so bars, dots and pills agree. */
 export const groupClass = (s: DebateStance['stance']) => GROUP_CLS[GROUP[s]];
+
+/** What a coin-path level means: whether elliptic-curve spending still works. */
+export const PATH_LEVEL = { ok: 'Works', owner: "Owner's choice", off: 'Switched off' } as const;
+/** "One" → "One fork", "Two" → "Two forks", for the forks value of an approach. */
+export const forksLabel = (f?: string) => f?.replace(/^One\b/, 'One fork').replace(/^Two\b/, 'Two forks');

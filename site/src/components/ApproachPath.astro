@@ -1,0 +1,88 @@
+---
+// One approach's coin path, for the right-hand column of its card: the
+// stages top to bottom, each with its level (blue works, amber owner's
+// choice, orange switched off, as in the coin path table) and short text.
+// "Words behind it" shows the proposal's words for each stage: inline
+// without JavaScript, in a dialog with it.
+import type { Debate } from '@bipwatch/data';
+import { PATH_LEVEL, forksLabel } from '../lib/debates.ts';
+
+interface Props { debate: Debate; approach: Debate['approaches'][number]; }
+const { debate: d, approach: a } = Astro.props;
+const stages = (d.path_stages ?? []).filter((s) => a.path?.[s.key]);
+const forks = forksLabel(a.values.forks);
+---
+{stages.length > 0 && (
+<aside class="apath" aria-label={`What happens to a coin under ${a.name}`}>
+  <p class="h">What happens to a coin</p>
+  <ol class="steps">
+    {stages.map((s) => {
+      const st = a.path![s.key];
+      return (
+        <li class:list={['st', st.level]}>
+          <span class="dot" aria-hidden="true"></span>
+          <div>
+            <p class="lab">{s.label}</p>
+            <p class="lv">{PATH_LEVEL[st.level]}</p>
+            <p class="tx" title={st.short ? st.text : undefined}>{st.short ?? st.text}</p>
+          </div>
+        </li>
+      );
+    })}
+  </ol>
+  <div class="ft">
+    {forks && <span class="chip">{forks}</span>}
+    <details class="words" data-words={`${a.name}: what happens to a coin`}>
+      <summary>Words behind it</summary>
+      <div class="wbody">
+        <h3 class="wh">{a.name}: what happens to a coin</h3>
+        {stages.map((s) => {
+          const st = a.path![s.key];
+          return (
+            <div class:list={['w', st.level]}>
+              <p class="wl"><span class="dot" aria-hidden="true"></span>{s.label} · {PATH_LEVEL[st.level]}</p>
+              <p class="wt">{st.text}</p>
+              {st.quote && <blockquote><p>“{st.quote.text}”</p><footer><a href={st.quote.url} rel="noopener">{st.quote.by} ↗</a></footer></blockquote>}
+              {st.note && <p class="note">{st.note}</p>}
+            </div>
+          );
+        })}
+      </div>
+    </details>
+  </div>
+</aside>
+)}
+
+<style>
+  .apath { display: flex; flex-direction: column; gap: 10px; padding-left: 20px; border-left: 1px solid var(--line); min-width: 0; }
+  .h { margin: 0; font-size: 12px; color: var(--muted); }
+  .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .st { position: relative; display: grid; grid-template-columns: 12px minmax(0, 1fr); column-gap: 10px; padding-bottom: 12px; }
+  .st:last-child { padding-bottom: 0; }
+  .st:not(:last-child)::before { content: ''; position: absolute; left: 5px; top: 16px; bottom: 2px; width: 2px; background: var(--line); }
+  .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-top: 3px; background: var(--c); }
+  .ok { --c: #59C3F0; } .owner { --c: #F5B342; } .off { --c: #FF8A5B; }
+  .st p { margin: 0; }
+  .lab { font-size: 11.5px; color: var(--muted); }
+  .lv { font-size: 13px; font-weight: 600; color: var(--c); }
+  .tx { font-size: 12.5px; line-height: 1.4; color: var(--fg-2); margin-top: 2px !important; }
+  .ft { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; }
+  .chip { border: 1px solid var(--line-strong); border-radius: 999px; padding: 1px 9px; color: var(--fg-2); white-space: nowrap; }
+  .words { flex-basis: auto; }
+  .words > summary { cursor: pointer; color: var(--muted); list-style: none; }
+  .words > summary::-webkit-details-marker { display: none; }
+  .words > summary:hover { color: var(--fg); }
+  .words[open] { flex-basis: 100%; }
+  .wh { margin: 0; font-size: 17px; }
+  .wbody { display: flex; flex-direction: column; gap: 14px; margin-top: 10px; }
+  .w p { margin: 0; }
+  .wl { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+  .wl .dot { width: 9px; height: 9px; margin: 0; }
+  .wt { font-size: 14px; margin-top: 4px !important; }
+  .w blockquote { margin: 8px 0 0; padding-left: 12px; border-left: 2px solid var(--c); font-size: 13.5px; }
+  .w blockquote footer { font-size: 12px; margin-top: 4px; }
+  .note { font-size: 12.5px; color: var(--muted); margin-top: 6px !important; }
+  @media (max-width: 760px) {
+    .apath { padding-left: 0; padding-top: 14px; border-left: 0; border-top: 1px solid var(--line); }
+  }
+</style>
