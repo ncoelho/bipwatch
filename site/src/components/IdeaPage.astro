@@ -28,11 +28,11 @@ const codeNote = (id: string) =>
   : id === 'spec' ? (i.bips_pr ? undefined : 'A BIP draft is presented in its threads.')
   : undefined;
 ---
-<Base title={`${i.name} · Ideas · BipWatch`} current="ideas" noindex description={i.summary}>
-  <div class="shell page" data-pagefind-ignore="all">
+<Base title={`${i.name} · Ideas · BipWatch`} current="ideas" description={i.summary}>
+  <div class="shell page">
     <header class="intro">
       <a class="back muted" href="/ideas/">← Ideas</a>
-      <div class="row">
+      <div class="row" data-pagefind-ignore>
         <span class="eyebrow">{LAYER[i.layer]} · {STAGE[i.stage].label}</span>
         {pending && <span class="pill warn" title="Written by a model from the first post; nobody has reviewed it yet">Pending review</span>}
       </div>
