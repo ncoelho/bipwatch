@@ -1,0 +1,27 @@
+id: stance-kabuto-samourai-dc26683d
+bip: 32
+kind: stance
+stance: approach-ack
+scope: change
+statement: Kabuto Samourai supports the proposed extension of BIP 32 that adds
+  new serialization version bytes (x/y/z prefixes) for segwit script types,
+  calling it the simplest solution that solves the problem and can achieve
+  consensus.
+subject:
+  name: Kabuto Samourai
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CA+_kfXLO-bBoRR5fZeXXFz-Vi1w+jTEcp3VRCBfKXgijAkysOw@mail.gmail.com/
+  type: mailing-list
+  title: "Proposal: bip32 version bytes for segwit scripts"
+  date: 2017-09-06
+  retrieved: 2026-12-14
+  quote: |-
+    Let's move forward with the simplest solution that solves the problem and
+    achieves consensus! Version bytes {x,y,z} fits the bill.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

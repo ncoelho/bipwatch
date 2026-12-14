@@ -1,0 +1,25 @@
+id: stance-aymeric-vitte-90b3a34f
+bip: 32
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Aymeric Vitte says he really likes BIP32, though elsewhere he
+  criticizes its 78-byte extended key format as more than he would want.
+subject:
+  name: Aymeric Vitte
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/122d7820-3968-0c53-0156-23bf94a54ce2@gmail.com/
+  type: mailing-list
+  title: "BIP 39: Add language identifier strings for wordlists"
+  date: 2018-01-06
+  retrieved: 2026-12-14
+  quote: |-
+    never said I did not like BIP32,
+    that's the contrary, I really like it
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

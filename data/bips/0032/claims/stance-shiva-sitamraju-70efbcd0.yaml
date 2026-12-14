@@ -1,0 +1,27 @@
+id: stance-shiva-sitamraju-70efbcd0
+bip: 32
+kind: stance
+stance: concept-ack
+scope: change
+statement: Shiva Sitamraju supports moving quickly to formalize Thomas' proposed
+  extended serialization format for BIP-32 keys, citing rising demand for segwit
+  wallets.
+subject:
+  name: shiva sitamraju
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CABuOfugNbyF-O0p42ghHm546XvV3FcMscb-pb4MeQA_akNHipw@mail.gmail.com/
+  type: mailing-list
+  title: "Proposal: Extended serialization format for BIP-32"
+  date: 2017-09-12
+  retrieved: 2026-12-14
+  quote: |-
+    we should go
+    forward with formalizing Thomas' proposal asap. Already segwit wallet
+    usage/demand is increasing !
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null
