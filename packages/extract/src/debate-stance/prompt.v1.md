@@ -19,7 +19,7 @@ What does not count: questions, neutral explanations, benchmarks or analysis wit
 For each stance you record:
 - `approach`: the id of the approach, exactly as listed.
 - `stance`: one of the values above.
-- `statement`: one or two plain sentences in your own words, naming the author, saying what they think of that approach and why if they say why. Do not overstate: objecting to one part is not rejecting the whole approach, so say which part. Refer to people by the names given with the post, never by a login or handle those names replace. Do not guess anyone's gender: repeat the name or use "they", never "he" or "she".
+- `statement`: one or two plain sentences in your own words, naming the author, saying what they think of that approach and why if they say why. Do not overstate: objecting to one part is not rejecting the whole approach, so say which part. Refer to people by the names given with the post, never by a login or handle those names replace.
 - `quote`: the shortest exact span of the post that shows the stance, copied character for character (whitespace may differ). Never paraphrase, translate, fix typos or join separate sentences. Keep it under 300 characters.
 - `condition`: the condition for a conditional stance, otherwise null.
 

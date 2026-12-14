@@ -68,7 +68,7 @@ approaches:
     name: Joint design
     by: [AntoineP, Andrew, Cory, Greg, Jonas, Matt, Michael, Murch, Pieter, Tim]
     by_note: Posted by AntoineP; the post names the co-authors by first name only.
-    date: 2026-12-06
+    date: 2026-12-07
     url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/1
     summary: >-
       A tree of scripts with SHRINCS as the permanent foundation and a P-521
