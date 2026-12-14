@@ -56,8 +56,9 @@ const rows = order.filter((a) => a.path);
 )}
 
 <style>
-  .lede { font-size: 14px; }
-  .small { font-size: 13px; }
+  .lede { font-size: 14px; margin-bottom: 22px; }
+  .cp { margin-bottom: 22px; }
+  .small { font-size: 13px; margin: 0 0 8px; }
   .cp { display: flex; flex-direction: column; gap: 8px; }
   .hrow, .prow { display: grid; grid-template-columns: 170px repeat(var(--n), minmax(0, 1fr)); gap: 8px; align-items: stretch; }
   .stage { font-size: 12.5px; color: var(--muted); font-weight: 600; display: flex; justify-content: space-between; padding: 0 4px; }
