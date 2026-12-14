@@ -1,0 +1,17 @@
+id: ev-analysis-waxwing-adamisz-925a2c22
+idea: tripwire-and-miner-lockdown-for-ec
+kind: analysis
+note: waxwing/AdamISZ argues the trigger lets miners censor the update, since
+  activation needs only 1 of N miners and could be slow.
+by: waxwing/ AdamISZ
+source:
+  url: https://gnusha.org/pi/bitcoindev/baff534c-a392-4af7-8264-998c3390fe84n@googlegroups.com/
+  date: 2026-08-19
+  quote: "Giving miners the ability to censor an update seems antithetical. It's
+    also weirdly the opposite shape to what you want: it activates with the
+    permission of 1 of N miners (weighted by hashrate), which means it's kind of
+    guaranteed to occur once the proof exists, but could be quite slow."
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

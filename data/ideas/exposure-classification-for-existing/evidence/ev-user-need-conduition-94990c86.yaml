@@ -1,0 +1,17 @@
+id: ev-user-need-conduition-94990c86
+idea: exposure-classification-for-existing
+kind: user-need
+note: conduition says their DropKick work and Tadge Dryja's Lifeboat both depend
+  on a standard source of truth for which pubkeys are exposed, which does not
+  yet exist.
+by: conduition
+source:
+  url: https://gnusha.org/pi/bitcoindev/9QUT0_vQUMszAr1ZQw9EsjX9S-gnVFJDD7g4eYgeovhYaOu84nmqJUs8vuDtaPSexGIKkiG3xNpo_jEnVMeJPSnxARXvcOah5jujNBBOdeU=@proton.me/
+  date: 2026-09-07
+  quote: My work on DropKick and Tadge Dryja's work on Lifeboat are both
+    contingent on this source of truth, but nobody has yet spent the cycles to
+    figure out how that would work.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

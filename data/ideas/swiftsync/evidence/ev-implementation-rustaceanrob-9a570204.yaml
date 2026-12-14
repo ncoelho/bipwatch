@@ -1,0 +1,14 @@
+id: ev-implementation-rustaceanrob-9a570204
+idea: swiftsync
+kind: implementation
+note: rustaceanrob reports that Floresta has added a SwiftSync implementation
+  that uses implicit deletions for Utreexo.
+by: rustaceanrob
+source:
+  url: https://delvingbitcoin.org/t/swiftsync-speeding-up-ibd-with-pre-generated-hints-poc/1562/19
+  date: 2026-10-18
+  quote: Floresta has added an implementation of SwiftSync
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,16 @@
+id: ev-measurement-conduition-b2ae56bb
+idea: shrincs
+kind: measurement
+note: conduition computes a 2-input 2-output stateless SHRINCS transaction at
+  12426 WU, about 14.8x a P2TR Schnorr one.
+by: conduition
+source:
+  url: https://gnusha.org/pi/bitcoindev/2fb38fb8-2584-4550-b268-ee7138de419bn@googlegroups.com/
+  date: 2026-09-04
+  quote: |-
+    P2MR + SHRINCS (stateless): 178 non-witness bytes + 5857 x 2 witness 
+    bytes. Total weight: *12426 WU*.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

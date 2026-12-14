@@ -1,0 +1,19 @@
+id: ev-implementation-waxwing-adamisz-06bef3f9
+idea: lichen-l2s-in-channels-enforced
+kind: implementation
+note: waxwing/AdamISZ reports a proof-of-concept of Lichen built on regtest in
+  their repo, covering the L2 inclusion proof through STARK to Groth16
+  verification used in the on-chain dispute.
+by: waxwing/ AdamISZ
+source:
+  url: https://gnusha.org/pi/bitcoindev/9dd171c9-e4fa-4b4d-b0d6-33bc46e48b30n@googlegroups.com/
+  date: 2026-10-11
+  quote: |-
+    And that repo has a "full" 
+    proof-of-concept demo (includes the entire L2 inclusion proof to STARK to 
+    Groth16 verification of STARK; it's the groth16 verifier that goes into the 
+    on-chain dispute).
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

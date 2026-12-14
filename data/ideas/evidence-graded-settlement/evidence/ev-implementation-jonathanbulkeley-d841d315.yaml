@@ -1,0 +1,16 @@
+id: ev-implementation-jonathanbulkeley-d841d315
+idea: evidence-graded-settlement
+kind: implementation
+note: Jonathan Bulkeley reports a second implementation in Go, written from the
+  spec alone, that agrees with the prototype.
+by: jonathanbulkeley
+source:
+  url: https://delvingbitcoin.org/t/evidence-graded-settlement-handling-quantum-vulnerable-coins-without-a-freeze-spec-prototype-second-implementation/3615/1
+  date: 2026-12-12
+  quote: A second implementation in Go written from the specification alone. It
+    agrees with the prototype on every vector, and on every outcome and fee
+    across about 56,000 mutated transactions.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

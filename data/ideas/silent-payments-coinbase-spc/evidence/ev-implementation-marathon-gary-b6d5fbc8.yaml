@@ -1,0 +1,15 @@
+id: ev-implementation-marathon-gary-b6d5fbc8
+idea: silent-payments-coinbase-spc
+kind: implementation
+note: marathon-gary links an AI-assisted repository containing test vectors for
+  SPc and variants of the idea.
+by: marathon-gary
+source:
+  url: https://delvingbitcoin.org/t/silent-payments-coinbase/2833/1
+  date: 2026-08-24
+  quote: It is within a repository containing test vectors for SPc and other
+    iterations of the idea that the AI helped me create.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

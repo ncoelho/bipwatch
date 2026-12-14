@@ -1,10 +1,10 @@
 ---
-import { loadDebateStances, loadDebates, loadIdeas, loadIdeasActivity, type Idea } from '@bipwatch/data';
+import { ideaGates, loadDebateStances, loadDebates, loadIdeaEvidence, loadIdeas, loadIdeasActivity, type Idea, type IdeaEvidence } from '@bipwatch/data';
 import SentimentBar from '../../components/SentimentBar.astro';
 import Base from '../../layouts/Base.astro';
 import { bipHref } from '../../lib/view.ts';
 import { day, isPending, split } from '../../lib/debates.ts';
-import { LAYER, STAGE } from '../../lib/ideas.ts';
+import { DORMANT_DAYS, LAYER, STAGE, isActive, isDormant, numberHref } from '../../lib/ideas.ts';
 
 // Ideas before they have a BIP number (docs/plans/ideas.md): the debates
 // first (one problem, competing approaches), then the single ideas found in
@@ -14,9 +14,16 @@ import { LAYER, STAGE } from '../../lib/ideas.ts';
 // search, so only people with the URL find it.
 const debates = loadDebates();
 const stances = new Map(debates.map((d) => [d.slug, loadDebateStances(d.slug)]));
-const ideas = loadIdeas();
+const everyIdea = loadIdeas();
 const activity = loadIdeasActivity();
 const act = (i: Idea) => activity?.ideas[i.slug];
+// Ideas that got a number or went quiet leave the lists for Exits, below.
+const ideas = everyIdea.filter((i) => isActive(i, act(i)));
+const numbered = everyIdea.filter((i) => i.numbered).sort((a, b) => b.numbered!.date.localeCompare(a.numbered!.date));
+const dormant = everyIdea.filter((i) => isDormant(i, act(i))).sort((a, b) => act(b)!.last.localeCompare(act(a)!.last));
+const evidence = new Map<string, IdeaEvidence[]>();
+for (const e of loadIdeaEvidence()) evidence.set(e.idea, [...(evidence.get(e.idea) ?? []), e]);
+const gatesOf = (i: Idea) => ideaGates(i, evidence.get(i.slug) ?? [], act(i));
 const people = (i: Idea) => act(i)?.people ?? 0;
 
 // The three approaches most people took a position on stand out on a debate's card.
@@ -135,7 +142,7 @@ const ago = (d: string) => {
         </div>
         <div class="table-wrap">
           <table class="ideas">
-            <thead><tr><th scope="col">Idea</th><th scope="col" class="c-l">Layer</th><th scope="col" class="c-s">Stage</th><th scope="col" class="c-n">People</th><th scope="col" class="c-d">Last post</th></tr></thead>
+            <thead><tr><th scope="col">Idea</th><th scope="col" class="c-l">Layer</th><th scope="col" class="c-s">Stage</th><th scope="col" class="c-g" title="The steps of its layer it has passed, from its idea page">Steps</th><th scope="col" class="c-n">People</th><th scope="col" class="c-d">Last post</th></tr></thead>
             <tbody>
               {all.map((i) => (
                 <tr data-row={i.layer}>
@@ -147,6 +154,11 @@ const ago = (d: string) => {
                   </div></td>
                   <td class="c-l">{LAYER[i.layer]}</td>
                   <td class="c-s"><span class:list={['pill', 'tiny', i.stage === 'drafting' ? 'accent' : 'quiet']} title={STAGE[i.stage].hint}>{STAGE[i.stage].label}</span></td>
+                  {(() => {
+                    const g = gatesOf(i);
+                    const n = g.filter((x) => x.met).length;
+                    return <td class="c-g"><span class="steps" title={`${n} of ${g.length} steps`} aria-label={`${n} of ${g.length} steps`}>{g.map((x) => <i class:list={{ on: x.met }}></i>)}</span></td>;
+                  })()}
                   <td class="c-n mono">{act(i)?.people ?? '—'}</td>
                   <td class="c-d mono">{act(i) ? ago(act(i)!.last) : '—'}</td>
                 </tr>
@@ -154,7 +166,45 @@ const ago = (d: string) => {
             </tbody>
           </table>
         </div>
-        <p class="muted small note">Threads on Delving Bitcoin and bitcoin-dev with at least 4 posts from 2 people in the last 90 days, whose title names no BIP number, read by a model that keeps the ones proposing something no numbered BIP specifies. Each idea is pending review.</p>
+        <p class="muted small note">Threads on Delving Bitcoin and bitcoin-dev with at least 4 posts from 2 people in the last 90 days, whose title names no BIP number, read by a model that keeps the ones proposing something no numbered BIP specifies. Steps are the gates of each idea's layer, ticked from its threads. Each idea is pending review.</p>
+      </section>
+    )}
+
+    {(numbered.length > 0 || dormant.length > 0) && (
+      <section aria-labelledby="exits-h">
+        <details class="exits">
+          <summary><h2 id="exits-h" class="sh">Exits</h2><span class="muted small">{numbered.length} got a number · {dormant.length} dormant</span></summary>
+          <div class="exit-cols">
+            {numbered.length > 0 && (
+              <div>
+                <h3>Got a number</h3>
+                <p class="muted small">Its bitcoin/bips pull request was given a BIP number, so BipWatch follows it as a BIP now.</p>
+                <ul class="exit-list">
+                  {numbered.map((i) => (
+                    <li>
+                      <a href={`/ideas/${i.slug}/`}>{i.name}</a>
+                      <span class="muted small"> · <a href={numberHref(i)}>BIP {i.numbered!.bip}</a>, {day(i.numbered!.date)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {dormant.length > 0 && (
+              <div>
+                <h3>Dormant</h3>
+                <p class="muted small">No post in {DORMANT_DAYS} days. A new post brings an idea back.</p>
+                <ul class="exit-list">
+                  {dormant.map((i) => (
+                    <li>
+                      <a href={`/ideas/${i.slug}/`}>{i.name}</a>
+                      <span class="muted small"> · last post {day(act(i)!.last)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </details>
       </section>
     )}
   </div>
@@ -240,6 +290,19 @@ const ago = (d: string) => {
   .c-l, .c-s, .c-d { white-space: nowrap; }
   .c-n { text-align: right; }
   .note { margin-top: 12px; max-width: 780px; }
+  .c-g { white-space: nowrap; }
+  .steps { display: inline-flex; gap: 3px; padding-top: 5px; }
+  .steps i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--line-strong); }
+  .steps i.on { background: var(--fg); border-color: var(--fg); }
+  .exits { border: 1px dashed var(--panel-border); border-radius: 14px; padding: 16px 20px; }
+  .exits summary { display: flex; align-items: baseline; gap: 12px; cursor: pointer; list-style: none; }
+  .exits summary::-webkit-details-marker { display: none; }
+  .exits summary::before { content: '▸'; color: var(--muted); font-size: 13px; }
+  .exits[open] summary::before { content: '▾'; }
+  .exits summary .sh { margin: 0; }
+  .exit-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-top: 16px; }
+  .exit-cols h3 { font-size: 15px; margin-bottom: 4px; }
+  .exit-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
   @media (max-width: 900px) { .cards { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 640px) { .c-l, .c-d { display: none; } .c-t { min-width: 0; } }
+  @media (max-width: 640px) { .c-l, .c-d, .c-g { display: none; } .c-t { min-width: 0; } }
 </style>

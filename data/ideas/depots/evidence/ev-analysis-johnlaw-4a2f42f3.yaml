@@ -1,0 +1,17 @@
+id: ev-analysis-johnlaw-4a2f42f3
+idea: depots
+kind: analysis
+note: JohnLaw argues that bounds on user channel balances make any griefing by
+  failing to drain cost the griefers a proportional expected loss, and that the
+  operator likewise loses if it blocks draining.
+by: JohnLaw
+source:
+  url: https://delvingbitcoin.org/t/depots-theft-proof-self-custodial-bitcoin-for-billions-of-users/2892/9
+  date: 2026-09-18
+  quote: These bounds guarantee that if one or more users fail to drain their
+    channels in an attempt to grief O and if O’s expected loss is X, then the
+    users performing the griefing attack will expect to lose at least GrU*X.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

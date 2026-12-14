@@ -1,0 +1,15 @@
+id: ev-analysis-adamisz-1e746d60
+idea: shared-e-hybrid-secp256k1-p-521-schnorr
+kind: analysis
+note: AdamISZ argues the shared-e scheme is a standard AND of sigma protocols
+  whose soundness follows from the usual rewinding argument.
+by: AdamISZ
+source:
+  url: https://delvingbitcoin.org/t/shorter-combined-secp256k1-p-521-signatures/3493/5
+  date: 2026-12-11
+  quote: I think the standard rewinding argument for soundness will give you both
+    private keys, i.e. that part will work as intended.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

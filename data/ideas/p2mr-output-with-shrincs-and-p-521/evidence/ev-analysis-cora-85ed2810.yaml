@@ -1,0 +1,16 @@
+id: ev-analysis-cora-85ed2810
+idea: p2mr-output-with-shrincs-and-p-521
+kind: analysis
+note: cora reports a battery of empirical security checks on the P-521 curve
+  parameters (seed provenance, cherry-picking, twist, MOV, CM and others), all
+  found clean, with code to reproduce the seed.
+by: cora
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/154
+  date: 2026-12-10
+  quote: P-521 160-bit seed matches 48-bit lrand48 state (1 in 2^112 by chance; 1
+    in 2^560 across all 5 NIST curves)
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

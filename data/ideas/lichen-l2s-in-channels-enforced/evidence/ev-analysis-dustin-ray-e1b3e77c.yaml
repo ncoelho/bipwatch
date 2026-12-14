@@ -1,0 +1,18 @@
+id: ev-analysis-dustin-ray-e1b3e77c
+idea: lichen-l2s-in-channels-enforced
+kind: analysis
+note: Dustin Ray points out that the Groth16 CRS used by RISC Zero relies on
+  discrete log, so a quantum break would let withdrawal statements be forged and
+  put Lichen funds at risk.
+by: Dustin Ray
+source:
+  url: https://gnusha.org/pi/bitcoindev/3c10a867-fc2a-4b28-ab5b-75d8de050c3bn@googlegroups.com/
+  date: 2026-10-11
+  quote: |-
+    The CRS from RiscZero is DL vulnerable and if it falls to a 
+    Quantum machine, statements are easily forged and under your proposal, 
+    funds are at risk.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

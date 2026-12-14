@@ -11,13 +11,20 @@ problem:
     by: Ram
     url: https://gnusha.org/pi/bitcoindev/d92f1615-368b-4406-b326-a1799c72a555n@googlegroups.com/
 layer: peer-services
-stage: drafting
+stage: numbered
 threads:
   - https://gnusha.org/pi/bitcoindev/d92f1615-368b-4406-b326-a1799c72a555n@googlegroups.com/
 by:
   - Ram
 date: 2026-07-29
 related_bips: []
+bips_pr:
+  number: 2241
+  url: https://github.com/bitcoin/bips/pull/2241
+numbered:
+  bip: 332
+  url: https://github.com/bitcoin/bips/pull/2241#pullrequestreview-4997185877
+  date: 2026-08-21
 provenance:
   extracted_by: model:claude-opus-5-5
   extracted: 2026-12-14

@@ -1,0 +1,14 @@
+id: ev-implementation-duncan0k-212567d9
+idea: exposure-classification-for-existing
+kind: implementation
+note: duncan0k publishes the draft together with a dependency-free Python
+  reference implementation and test vectors.
+by: duncan0k
+source:
+  url: https://delvingbitcoin.org/t/standardizing-an-exposure-classification-for-existing-outputs-pre-bip/2866/1
+  date: 2026-09-03
+  quote: "Draft, a dependency-free Python reference implementation, and test vectors:"
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

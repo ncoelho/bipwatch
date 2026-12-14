@@ -1,0 +1,19 @@
+id: ev-analysis-conduition-4bf25a25
+idea: naest-nested-faest
+kind: analysis
+note: conduition observes that anyone holding the intermediate value y_0 could
+  sign as a plain non-nested FAEST key for the child public key, which is safe
+  only if public keys commit to their nesting depth.
+by: conduition
+source:
+  url: https://delvingbitcoin.org/t/introducing-naest-watch-only-wallets-and-stealth-addresses-for-post-quantum-bitcoin/3139/2
+  date: 2026-11-30
+  quote: if you give the intermediate ciphertext $y_0 = \mathrm{AES}(\mathrm{sk},
+    x_0)$ out, that party can use it as a standard FAEST key to produce
+    signatures as the (non-nested) FAEST pubkey $(x_i, y_1^{(i)})$. This
+    wouldn't be dangerous (as long as public keys properly commit to their
+    degree of nesting)
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

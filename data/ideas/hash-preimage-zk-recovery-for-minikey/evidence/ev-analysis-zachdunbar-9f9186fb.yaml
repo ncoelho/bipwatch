@@ -1,0 +1,15 @@
+id: ev-analysis-zachdunbar-9f9186fb
+idea: hash-preimage-zk-recovery-for-minikey
+kind: analysis
+note: zachdunbar estimates 22-character minikeys at about 108 bits of entropy
+  and argues that brute-forcing a preimage is infeasible.
+by: zachdunbar
+source:
+  url: https://gnusha.org/pi/bitcoindev/dFMZ5sAataY4dzeneMfriYqqh1FE8QM9vriR3znG9z9L7QKb0mNJ9tT0p-wu3y3x8nE1fVahu5coTGVBxkB-CtVl64Gu18_cRYzIqj21HDA=@proton.me/
+  date: 2026-12-06
+  quote: So the number of bits of entropy is log2(30^22) = 107.95 which is
+    computationally infeasible to bruteforce a preimage.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

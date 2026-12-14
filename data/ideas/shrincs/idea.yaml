@@ -18,6 +18,9 @@ date: 2025-12-11
 debate: ecc-break
 related_bips:
   - 340
+bips_pr:
+  number: 2407
+  url: https://github.com/bitcoin/bips/pull/2407
 provenance:
   extracted_by: model:claude-opus-5-5
   extracted: 2026-12-14

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "idea-evidence.schema.json",
+  "title": "Idea evidence",
+  "description": "One post in an idea's threads that shows it has passed a gate of its layer (docs/plans/ideas.md, step 4): code that runs it, a measurement, a security analysis, users who have the problem, or a project that will use it. Written by npm run idea-evidence; the quote is checked against the post before the file is written and again by npm run debate-quotes. Pending review until a person sets provenance.reviewed_by. ideas/<slug>/evidence/<id>.yaml.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "idea", "kind", "note", "by", "source", "provenance"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^ev-[a-z0-9-]+$" },
+    "idea": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "kind": {
+      "description": "implementation: code that does it. measurement: numbers from running or modelling it. analysis: its security analysed (an attack, a proof, a flaw). user-need: someone who has the problem in practice. adoption: a project that supports it or says it will.",
+      "enum": ["implementation", "measurement", "analysis", "user-need", "adoption"]
+    },
+    "note": { "description": "What the post shows, in plain words.", "type": "string", "minLength": 10, "maxLength": 200 },
+    "by": { "description": "The post's author, as on the forum.", "type": "string", "minLength": 1 },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "quote"],
+      "properties": {
+        "url": { "type": "string", "format": "uri" },
+        "date": { "type": "string", "format": "date" },
+        "quote": { "description": "Verbatim from the post at url.", "type": "string", "minLength": 3, "maxLength": 300 }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["extracted_by", "extracted", "reviewed_by"],
+      "properties": {
+        "extracted_by": { "type": "string" },
+        "extracted": { "type": "string", "format": "date" },
+        "reviewed_by": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

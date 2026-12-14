@@ -8,9 +8,14 @@ name: ideas
 # checked against its post, and the pull request merges itself once
 # validation passes; the ideas land pending review.
 #
+# Step 4: the same run marks ideas whose bitcoin/bips pull request got a BIP
+# number (code only), then reads new posts in each idea's threads for
+# evidence that ticks its checklist (npm run idea-evidence).
+#
 # Off with the extract workflow (EXTRACT_ENABLED). Spend per run is capped by
-# IDEAS_BUDGET_TOKENS (billed tokens, default 300000); a quiet day reads a
-# thread or two.
+# IDEAS_BUDGET_TOKENS for screening and IDEAS_EVIDENCE_BUDGET_TOKENS for
+# evidence (billed tokens, default 300000 each); a quiet day reads a thread
+# or two.
 
 on:
   schedule:
@@ -44,23 +49,35 @@ jobs:
           if [ -z "$ANTHROPIC_API_KEY" ] || [ -z "$DATABASE_URL" ]; then
             echo "::error::EXTRACT_ENABLED is true but ANTHROPIC_API_KEY or DATABASE_URL is not set"; exit 1
           fi
-          npm run ideas -- --budget "$BUDGET" --summary "$RUNNER_TEMP/summary.md"
+          npm run ideas -- --budget "$BUDGET" --summary "$RUNNER_TEMP/ideas.md"
+
+      - name: Read new posts for evidence
+        id: evidence
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BUDGET: ${{ vars.IDEAS_EVIDENCE_BUDGET_TOKENS || '300000' }}
+        run: |
+          npm run idea-evidence -- --budget "$BUDGET" --summary "$RUNNER_TEMP/evidence.md"
+          for f in ideas evidence; do
+            if [ -f "$RUNNER_TEMP/$f.md" ]; then cat "$RUNNER_TEMP/$f.md" >> "$RUNNER_TEMP/summary.md"; echo >> "$RUNNER_TEMP/summary.md"; fi
+          done
           if [ -f "$RUNNER_TEMP/summary.md" ]; then echo "ideas=true" >> "$GITHUB_OUTPUT"; fi
 
       - name: Validate
-        if: steps.run.outputs.ideas == 'true'
+        if: steps.evidence.outputs.ideas == 'true'
         run: npm run validate -- --bips ../bips
 
       - name: Open the pull request
         id: cpr
-        if: steps.run.outputs.ideas == 'true'
+        if: steps.evidence.outputs.ideas == 'true'
         uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ secrets.BOT_TOKEN }}
           branch: bot/ideas/run-${{ github.run_id }}
           add-paths: data/ideas/**
-          commit-message: 'Ideas: new ideas from the archive, pending review'
-          title: 'Ideas: new ideas from the archive, pending review'
+          commit-message: 'Ideas: new ideas and evidence from the archive, pending review'
+          title: 'Ideas: new ideas and evidence from the archive, pending review'
           body-path: ${{ runner.temp }}/summary.md
           labels: claims, auto-accept
 

@@ -1,0 +1,16 @@
+id: ev-analysis-conduition-f181590d
+idea: dropkick
+kind: analysis
+note: conduition argues that an eclipse attack alone, without time dilation,
+  lets an attacker censor a victim's DropKick reveal and front-run the spend.
+by: conduition
+source:
+  url: https://gnusha.org/pi/bitcoindev/MCeBFwbQNl9QpVD5DW7A-tEd3qvg-vnlJ7CrBcZvrCmjtjGleFxGrcQ49oK2rG9vVqGHe4aLhcEuBGseNrj4tym_sl7jWN1JlDc7SKzciTQ=@proton.me/
+  date: 2026-10-04
+  quote: An eclipse attack by itself is sufficient, as it allows the attackers to
+    censor the victim's reveal transaction and start working on their own
+    commit/reveal spend without the victim realizing.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,18 @@
+id: ev-measurement-publius0zero-6cb51775
+idea: native-shrincs-single-key-witness-output
+kind: measurement
+note: publius0zero breaks down the 601-byte native witness and compares it with
+  a single-leaf P2MR SHRINCS spend at 605 witness bytes, a saving of only 4
+  bytes (1 vB) for the native output.
+by: publius0zero
+source:
+  url: https://gnusha.org/pi/bitcoindev/160f1e15-8499-4d51-9dba-b06382263569n@googlegroups.com/
+  date: 2026-12-09
+  quote: |-
+    a single-leaf P2MR spend 
+    (<48 B pubkey> OP_CHECKSHRINCS, 1 B control block) is 605 witness bytes (1 
+    + 3 + 548 + 1 + 50 + 1 + 1) — just +4 B (+1 vB).
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

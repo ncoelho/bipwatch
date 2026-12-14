@@ -1,0 +1,14 @@
+id: ev-implementation-fabian-9a2d6cc6
+idea: p2p-utxo-set-sharing
+kind: implementation
+note: Fabian's BIP draft links a Bitcoin Core pull request as the reference
+  implementation of the P2P UTXO set sharing protocol.
+by: Fabian
+source:
+  url: https://gnusha.org/pi/bitcoindev/CmNC-9nAajMwaJi6dHTdlpgjzLZazPlMjGAxNT8DJXAnyw2sUKCygJJU4BLqaF8OYw3carG_pt1Rriqu66OG3wQ8u2itVlJCFo1AhI3V4es=@protonmail.com/
+  date: 2026-05-05
+  quote: Bitcoin Core implementation pull request
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,16 @@
+id: ev-measurement-boris-nagaev-dca00c54
+idea: secp384k1
+kind: measurement
+note: Boris Nagaev works out that a secp256k1+secp384k1 hybrid signature with
+  key recovery takes a 160-byte witness instead of 240 bytes.
+by: Boris Nagaev
+source:
+  url: https://gnusha.org/pi/bitcoindev/d660b70b-9dd3-47d9-bddd-d6a427c8f220n@googlegroups.com/
+  date: 2026-12-07
+  quote: |-
+    Key recovery saves the 80 bytes the two x-only public keys (32 + 48) would 
+    cost, so the witness is 160 bytes instead of 240.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

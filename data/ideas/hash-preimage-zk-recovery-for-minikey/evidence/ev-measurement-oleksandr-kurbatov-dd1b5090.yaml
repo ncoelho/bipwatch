@@ -1,0 +1,14 @@
+id: ev-measurement-oleksandr-kurbatov-dd1b5090
+idea: hash-preimage-zk-recovery-for-minikey
+kind: measurement
+note: Oleksandr Kurbatov reports a Plonky3 STARK for the minikey preimage at 13
+  ms to prove, 2.2 ms to verify and a 70 KiB proof.
+by: Oleksandr Kurbatov
+source:
+  url: https://gnusha.org/pi/bitcoindev/a81ba9e6-9000-438b-9e85-9cffbc850ed4n@googlegroups.com/
+  date: 2026-12-10
+  quote: 13ms to prove, 2.2ms to verify, 70 KiB proof size
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

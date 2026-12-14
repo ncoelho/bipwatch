@@ -1,0 +1,16 @@
+id: ev-implementation-thestack-3e6c848b
+idea: swiftsync
+kind: implementation
+note: Sebastian Falbesoner adapted the branch to use a salted SHA-256 add/sub
+  aggregate instead of MuHash.
+by: theStack
+source:
+  url: https://delvingbitcoin.org/t/swiftsync-speeding-up-ibd-with-pre-generated-hints-poc/1562/7
+  date: 2025-04-06
+  quote: Since it was relatively easy to do, I adapted the implementation above to
+    take use of that suggestion (by abusing secp256k1 scalars for the aggregate
+    hash type)
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

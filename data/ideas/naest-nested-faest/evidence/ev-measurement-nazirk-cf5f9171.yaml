@@ -1,0 +1,15 @@
+id: ev-measurement-nazirk-cf5f9171
+idea: naest-nested-faest
+kind: measurement
+note: nazirk estimates the three-AES stealth-capable NAEST signature at about
+  8,570 bytes, based on a 2,560-bit witness.
+by: nazirk
+source:
+  url: https://delvingbitcoin.org/t/introducing-naest-watch-only-wallets-and-stealth-addresses-for-post-quantum-bitcoin/3139/1
+  date: 2026-11-30
+  quote: This is approximately 3.4 KB above ordinary FAEST-128f, or 1.36 KB above
+    the earlier two-AES construction’s estimate.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

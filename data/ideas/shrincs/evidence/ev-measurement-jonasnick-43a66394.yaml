@@ -1,0 +1,15 @@
+id: ev-measurement-jonasnick-43a66394
+idea: shrincs
+kind: measurement
+note: "Jonas Nick works out SHRINCS sizes at NIST level 1: a 292-byte WOTS+C
+  signature plus 16 bytes of authentication path per prior signature."
+by: jonasnick
+source:
+  url: https://delvingbitcoin.org/t/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups/2158/1
+  date: 2025-12-11
+  quote: At NIST security level 1, the size of the authentication path is $q \cdot
+    16$ bytes and the size of the OTS signature is 292 bytes.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

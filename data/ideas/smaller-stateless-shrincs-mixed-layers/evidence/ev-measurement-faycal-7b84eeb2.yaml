@@ -1,0 +1,15 @@
+id: ev-measurement-faycal-7b84eeb2
+idea: smaller-stateless-shrincs-mixed-layers
+kind: measurement
+note: Faycal measures mixed-layers sizes at budgets from 2^20 to 2^40, smaller
+  than the re-tuned draft at each.
+by: Faycal
+source:
+  url: https://delvingbitcoin.org/t/reducing-the-stateless-shrincs-signature-size-constructions-trade-offs-and-open-research/3454/4
+  date: 2026-12-11
+  quote: "So a 2^20 budget is worth a lot: 31% off with the draft's own
+    algorithms, 38% with the mixed design"
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,16 @@
+id: ev-implementation-vnprc-f1374ec4
+idea: ctv-coinbase-fanout-for-noncustodial
+kind: implementation
+note: vnprc built a Coinbase Playground prototype scripting a small coinbase
+  that commits via CTV to a fanout of up to 319 payout outputs.
+by: vnprc
+source:
+  url: https://delvingbitcoin.org/t/scaling-noncustodial-mining-payouts-with-ctv/1753/1
+  date: 2025-06-04
+  quote: After the conference I took the time to hack together this [Coinbase
+    Playground](https://github.com/vnprc/coinbase-playground) environment to
+    explore the possibilities.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

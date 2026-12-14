@@ -1,0 +1,17 @@
+id: ev-implementation-jean-pablo-fa7c9f12
+idea: mr-output-script-descriptors
+kind: implementation
+note: Jean Pablo wrote a reference implementation of mr() on a regtest P2MR
+  branch of Bitcoin Core, with a test vector generator and a separate Python
+  check.
+by: Jean Pablo
+source:
+  url: https://gnusha.org/pi/bitcoindev/3E4E6F84-74C2-49EF-9191-37E10E8B120D@jeanpablo.jp/
+  date: 2026-12-04
+  quote: The reference implementation is on top of my regtest P2MR branch of Core
+    [0], with the vector generator and a separate Python check that recomputes
+    all 16 scripts without Core.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

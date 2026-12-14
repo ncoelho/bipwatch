@@ -1,0 +1,15 @@
+id: ev-analysis-maaku-1ffa132a
+idea: shared-e-hybrid-secp256k1-p-521-schnorr
+kind: analysis
+note: maaku reports a Lean 4 proof and flags a malleability risk from the
+  521-bit s, fixed by taking a bit from the hash.
+by: maaku
+source:
+  url: https://delvingbitcoin.org/t/shorter-combined-secp256k1-p-521-signatures/3493/10
+  date: 2026-12-12
+  quote: To avoid foot-guns, take a bit from the hash, for a slight reduction to
+    2^127.5 work for a collision.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,16 @@
+id: ev-analysis-antoine-riard-c152d5a2
+idea: tripwire-and-miner-lockdown-for-ec
+kind: analysis
+note: Antoine Riard argues that a miner majority could soft-fork the EC-disabled
+  paths back into validity for a CRQC actor.
+by: Antoine Riard
+source:
+  url: https://gnusha.org/pi/bitcoindev/5f59804c-6a3b-41e7-9733-6c253353847an@googlegroups.com/
+  date: 2026-06-29
+  quote: I could see how a majority collective of miners could re-introduce a
+    soft-fork to re-enable the validity of the EC-disabled paths to allow the
+    coins to be spent by a CQRC actor,
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

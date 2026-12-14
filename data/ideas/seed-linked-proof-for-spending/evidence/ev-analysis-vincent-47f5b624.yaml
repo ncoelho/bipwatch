@@ -1,0 +1,17 @@
+id: ev-analysis-vincent-47f5b624
+idea: seed-linked-proof-for-spending
+kind: analysis
+note: Vincent tested a redirection attack with a changed destination and fresh
+  signature, and found the modified validator rejected it with the original
+  proof.
+by: Vincent
+source:
+  url: https://delvingbitcoin.org/t/missing-a-migration-deadline-should-not-cost-you-your-bitcoin/3225/1
+  date: 2026-12-05
+  quote: I changed the destination and supplied a fresh valid signature. The
+    modified validator rejected that payment with the original proof. Signing
+    again was not enough to redirect the money.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

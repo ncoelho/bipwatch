@@ -1,0 +1,19 @@
+id: ev-analysis-antoine-riard-a7d87f10
+idea: dropkick
+kind: analysis
+note: Antoine Riard argues DropKick is vulnerable to time-dilation attacks in
+  which a miner and quantum adversary trick the victim into revealing too early.
+by: Antoine Riard
+source:
+  url: https://gnusha.org/pi/bitcoindev/0521d915-8613-47ea-ad44-6eaeaa5a6ed0n@googlegroups.com/
+  date: 2026-09-18
+  quote: |-
+    they're both
+    vulnerable to some class of time-dilation attack [0], where a miner
+    and PQ adversary can go to forge a hashrate-good chain,  sybil the
+    target victim and trigger her or him to reveal her reveal tx, too
+    earlier from the "real" chain time.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,16 @@
+id: ev-measurement-mowbtc-b61db927
+idea: native-shrincs-single-key-witness-output
+kind: measurement
+note: MowBTC works out from the current SHRINCS draft that the native output's
+  minimum spend witness is 601 bytes, including serialization overhead.
+by: MowBTC
+source:
+  url: https://gnusha.org/pi/bitcoindev/0bdc0e18-8e1f-4081-82c6-3aca40387aeen@googlegroups.com/
+  date: 2026-12-04
+  quote: |-
+    Using the current SHRINCS 
+    draft, the minimum witness is 601 bytes, including serialization overhead.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

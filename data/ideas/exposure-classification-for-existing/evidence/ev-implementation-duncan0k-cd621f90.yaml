@@ -1,0 +1,16 @@
+id: ev-implementation-duncan0k-cd621f90
+idea: exposure-classification-for-existing
+kind: implementation
+note: duncan0k says the classification was extracted from a scanner they run in
+  production against mainnet.
+by: duncan0k
+source:
+  url: https://gnusha.org/pi/bitcoindev/010001a07f268952-f2dff00c-20e0-4c9f-8a8b-344a35df0c6b-000000@email.amazonses.com/
+  date: 2026-09-08
+  quote: |-
+    The classification was extracted from a scanner running in
+    production against mainnet
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

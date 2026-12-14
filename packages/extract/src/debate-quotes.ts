@@ -1,6 +1,6 @@
 /**
- * Checks every quote in data/debates, and every idea's problem quote in
- * data/ideas, against the archive: the post at the
+ * Checks every quote in data/debates, and every idea's problem quote and
+ * evidence quote in data/ideas, against the archive: the post at the
  * quote's url must contain it, after the same normalization the recheck uses
  * plus Markdown links reduced to their text and emphasis marks dropped
  * (Delving posts are Markdown; a quote is copied from the rendered text).
@@ -8,7 +8,7 @@
  *   npm run debate-quotes            every debate
  *   npm run debate-quotes -- ecc-break
  */
-import { loadDebates, loadIdeas, type Debate, type DebateQuote } from '@bipwatch/data';
+import { loadDebates, loadIdeaEvidence, loadIdeas, type Debate, type DebateQuote } from '@bipwatch/data';
 import { connect } from '@bipwatch/collect';
 import { normalize } from './recheck.ts';
 
@@ -51,6 +51,12 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const { rows } = await db.query<{ author: string | null; body_text: string }>('SELECT author, body_text FROM documents WHERE url = $1 LIMIT 1', [quote.url]);
     checked++;
     for (const e of checkQuote(quote, rows[0] ?? null)) problems.push(`idea ${i.slug} problem: ${e}`);
+  }
+  for (const e of only ? [] : loadIdeaEvidence()) {
+    const quote = { text: e.source.quote, by: e.by, url: e.source.url };
+    const { rows } = await db.query<{ author: string | null; body_text: string }>('SELECT author, body_text FROM documents WHERE url = $1 LIMIT 1', [quote.url]);
+    checked++;
+    for (const x of checkQuote(quote, rows[0] ?? null)) problems.push(`idea ${e.idea} evidence ${e.id}: ${x}`);
   }
   await db.end();
   for (const p of problems) console.log(`ERROR  ${p}`);

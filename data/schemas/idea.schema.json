@@ -34,8 +34,8 @@
       "enum": ["consensus", "peer-services", "api-rpc", "applications", "layer-2", "other"]
     },
     "stage": {
-      "description": "Code-set: drafting when the thread presents a BIP draft or links a bitcoin/bips pull request, else proposed.",
-      "enum": ["proposed", "drafting"]
+      "description": "Code-set: numbered once its pull request has a BIP number (see numbered), drafting when the thread presents a BIP draft or it has a bitcoin/bips pull request, else proposed.",
+      "enum": ["proposed", "drafting", "numbered"]
     },
     "threads": { "description": "The first post of each thread about it.", "type": "array", "minItems": 1, "items": { "type": "string", "format": "uri" } },
     "by": { "description": "Who started it: the first post's author.", "type": "array", "minItems": 1, "items": { "type": "string" } },
@@ -43,6 +43,20 @@
     "debate": { "description": "The debate it belongs to, if any.", "type": "string" },
     "approach": { "description": "The debate approach it is, if it is one.", "type": "string" },
     "related_bips": { "description": "Code-set: BIPs its threads mention most.", "type": "array", "items": { "type": "integer", "minimum": 0 } },
+    "bips_pr": {
+      "description": "Code-set: its bitcoin/bips pull request, one that links its thread or that its thread links and is named like it.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["number", "url"],
+      "properties": { "number": { "type": "integer", "minimum": 1 }, "url": { "type": "string", "format": "uri" } }
+    },
+    "numbered": {
+      "description": "Code-set: the BIP number its pull request was given, and the editor comment, commit or title that says so.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bip", "url", "date"],
+      "properties": { "bip": { "type": "integer", "minimum": 1 }, "url": { "type": "string", "format": "uri" }, "date": { "type": "string", "format": "date" } }
+    },
     "provenance": {
       "type": "object",
       "additionalProperties": false,

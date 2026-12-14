@@ -1,0 +1,15 @@
+id: ev-implementation-ahmet-kurt-3add7b0c
+idea: pqln
+kind: implementation
+note: Ahmet Kurt reports a complete implementation of PQLN in a rust-lightning
+  fork behind a cargo feature, plus a modified LDK sample node.
+by: ahmet-kurt
+source:
+  url: https://delvingbitcoin.org/t/pqln-post-quantum-security-for-the-bitcoin-lightning-networks-off-chain-surfaces/2893/1
+  date: 2026-09-16
+  quote: "[pq-rust-lightning](https://github.com/ahmet-kurt/pq-rust-lightning)
+    adds about 11,000 LoC behind a `post-quantum` cargo feature"
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

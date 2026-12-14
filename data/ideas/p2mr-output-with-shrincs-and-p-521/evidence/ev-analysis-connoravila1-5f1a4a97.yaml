@@ -1,0 +1,17 @@
+id: ev-analysis-connoravila1-5f1a4a97
+idea: p2mr-output-with-shrincs-and-p-521
+kind: analysis
+note: Connoravila1 analyses a seed-exfiltration channel through the SHRINCS
+  signature randomizer R and confirms against the reference implementation that
+  such signatures still verify.
+by: Connoravila1
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/206
+  date: 2026-12-11
+  quote: I checked this against the reference implementation at 4a01ad5, and a
+    signer that puts an encrypted seed in R produces signatures shrincs_verify
+    accepts on both paths.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

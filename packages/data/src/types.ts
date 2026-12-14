@@ -413,13 +413,17 @@ export interface Idea {
   summary: string;
   problem: { text: string; quote: { text: string; by: string; url: string } };
   layer: 'consensus' | 'peer-services' | 'api-rpc' | 'applications' | 'layer-2' | 'other';
-  stage: 'proposed' | 'drafting';
+  stage: 'proposed' | 'drafting' | 'numbered';
   threads: string[];
   by: string[];
   date: string;
   debate?: string;
   approach?: string;
   related_bips: number[];
+  /** Code-set: its bitcoin/bips pull request. */
+  bips_pr?: { number: number; url: string };
+  /** Code-set: the number it was given, and where that is written. */
+  numbered?: { bip: number; url: string; date: string };
   provenance: { extracted_by: string; extracted: string; reviewed_by: string | null };
 }
 
@@ -434,4 +438,22 @@ export interface IdeasActivity {
   ideas: Record<string, IdeaActivity>;
   debates: Record<string, IdeaActivity>;
 }
+/**
+ * One post that shows an idea has passed a gate (idea-gates.ts): code that
+ * runs it, a measurement, a security analysis, users with the problem, or a
+ * project that will use it. data/ideas/<slug>/evidence/<id>.yaml, written by
+ * npm run idea-evidence with a verbatim quote checked against the post.
+ */
+export interface IdeaEvidence {
+  id: string;
+  idea: string;
+  kind: 'implementation' | 'measurement' | 'analysis' | 'user-need' | 'adoption';
+  /** What it shows, in plain words. */
+  note: string;
+  /** The post's author, as on the forum. */
+  by: string;
+  source: { url: string; date?: string; quote: string };
+  provenance: { extracted_by: string; extracted: string; reviewed_by: string | null };
+}
+
 export interface IdeaActivity { posts: number; people: number; people_7d: number; people_30d: number; posts_30d: number; last: string }

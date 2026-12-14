@@ -1,0 +1,18 @@
+id: ev-measurement-jose-airosa-c795c056
+idea: native-shrincs-single-key-witness-output
+kind: measurement
+note: José Airosa compares a regtest P2MR SHRINCS spend at 1,016 WU with the
+  same spend from a native output at 979 WU, a saving of 37 witness bytes or
+  about 9 vB per input.
+by: José Airosa
+source:
+  url: https://gnusha.org/pi/bitcoindev/c283618d-f0fb-48ac-805c-9527ab13fe86n@googlegroups.com/
+  date: 2026-12-05
+  quote: |-
+    With your 601-byte witness, the same spend from a 
+    native output would be 979 WU, about 245 vB. So the native output saves 37 
+    witness bytes, about 9 vB per input, or under 4%.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,16 @@
+id: ev-analysis-jonathanbulkeley-17540e59
+idea: evidence-graded-settlement
+kind: analysis
+note: Jonathan Bulkeley reports two attacks found during review and since
+  closed, including a forged carrier prevout.
+by: jonathanbulkeley
+source:
+  url: https://delvingbitcoin.org/t/evidence-graded-settlement-handling-quantum-vulnerable-coins-without-a-freeze-spec-prototype-second-implementation/3615/1
+  date: 2026-12-12
+  quote: "including two attacks found during review and now closed: a forged
+    carrier prevout that turned an owner's destination into fee, and an
+    ambiguity over where escrow-shaped outputs may be created."
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

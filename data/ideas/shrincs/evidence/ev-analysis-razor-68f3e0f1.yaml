@@ -1,0 +1,17 @@
+id: ev-analysis-razor-68f3e0f1
+idea: shrincs
+kind: analysis
+note: Razor analyses SHRINCS stateful signatures and shows that an observer can
+  recover the signing counter from the leaf index and height, then proposes a
+  Feistel-based PRP fix with stated privacy bounds.
+by: Razor
+source:
+  url: https://delvingbitcoin.org/t/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups/2158/29
+  date: 2026-12-11
+  quote: An adversary that sees the stateful signature can parse it to extract
+    `leaf_index` and `leaf_height`. Furthermore, the `shrincs_sf_leaf_select`
+    function (see below) can be inverted to get the `state_ctr`.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

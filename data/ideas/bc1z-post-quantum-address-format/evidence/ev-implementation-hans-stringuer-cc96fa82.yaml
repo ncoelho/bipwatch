@@ -1,0 +1,18 @@
+id: ev-implementation-hans-stringuer-cc96fa82
+idea: bc1z-post-quantum-address-format
+kind: implementation
+note: Hans Stringuer reports an off-chain Python reference implementation in the
+  btc-safe repository covering key generation, signing and verification for the
+  proposed address format.
+by: Hans Stringuer
+source:
+  url: https://gnusha.org/pi/bitcoindev/9463348c-b2ec-4c6f-b9ec-2e9e2fc7d105n@googlegroups.com/
+  date: 2026-11-12
+  quote: |-
+    Off-chain reference implementation available:** Python library with key 
+    generation, signing, verification, migration helper, and quantum canary 
+    monitor
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,15 @@
+id: ev-analysis-jonasnick-9f59811f
+idea: shrincs
+kind: analysis
+note: Jonas Nick estimates the cost of a Grover attack on level-1 security,
+  accounting for SHA-256 circuit depth and poor parallelization.
+by: jonasnick
+source:
+  url: https://delvingbitcoin.org/t/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups/2158/3
+  date: 2025-12-16
+  quote: you'd need 268 million quantum computers running Grover's algorithm for a
+    decade
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

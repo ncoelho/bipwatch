@@ -1,0 +1,16 @@
+id: ev-implementation-willcl-ark-877d157e
+idea: tcp-hole-punching-for-home-nodes
+kind: implementation
+note: willcl-ark wrote a Python TCP hole punching prototype (natcat) that
+  attempts a simultaneous connection between two peers and was tested across
+  containers, Starlink and VPNs.
+by: willcl-ark
+source:
+  url: https://delvingbitcoin.org/t/tcp-hole-punching-for-bitcoin-nodes-behind-home-nats/2497/3
+  date: 2026-05-11
+  quote: I also vibe-coded a "fun" holepunch program in python to test out the
+    process a little bit
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

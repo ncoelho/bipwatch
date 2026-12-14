@@ -1,0 +1,17 @@
+id: ev-analysis-razor-0acc7467
+idea: shrincs
+kind: analysis
+note: Razor argues that in the unbalanced and flexible SHRINCS tree shapes,
+  signature size correlates with the counter and so leaks signing history,
+  leaving only the balanced tree suitable for privacy.
+by: Razor
+source:
+  url: https://delvingbitcoin.org/t/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups/2158/32
+  date: 2026-12-13
+  quote: Moreover, any kind of signature whose size cam be correlated to its
+    counter fails the privacy requirement. This makes UXMSS and FXMSS less
+    desired for privacy.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

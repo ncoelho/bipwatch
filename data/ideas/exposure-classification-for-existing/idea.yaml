@@ -10,7 +10,7 @@ problem:
     by: duncan0k
     url: https://delvingbitcoin.org/t/standardizing-an-exposure-classification-for-existing-outputs-pre-bip/2866/1
 layer: applications
-stage: drafting
+stage: numbered
 threads:
   - https://delvingbitcoin.org/t/standardizing-an-exposure-classification-for-existing-outputs-pre-bip/2866/1
   - https://gnusha.org/pi/bitcoindev/010001a06dd4cdd9-b8082042-8750-4e9a-917e-2053c919e4c4-000000@email.amazonses.com/
@@ -21,6 +21,13 @@ related_bips:
   - 360
   - 361
   - 341
+bips_pr:
+  number: 2294
+  url: https://github.com/bitcoin/bips/pull/2294
+numbered:
+  bip: 362
+  url: https://github.com/bitcoin/bips/pull/2294#pullrequestreview-5740572231
+  date: 2026-11-02
 provenance:
   extracted_by: model:claude-opus-5-5
   extracted: 2026-12-14

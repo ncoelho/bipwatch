@@ -1,0 +1,16 @@
+id: ev-implementation-thestack-b9e56537
+idea: swiftsync
+kind: implementation
+note: Sebastian Falbesoner wrote a proof-of-concept made of a Python
+  hints-generation script and a Bitcoin Core branch that reads the hints file
+  and applies the optimization.
+by: theStack
+source:
+  url: https://delvingbitcoin.org/t/swiftsync-speeding-up-ibd-with-pre-generated-hints-poc/1562/1
+  date: 2025-04-02
+  quote: "I've implemented a proof-of-concept of this proposal and called it \"IBD
+    Booster\", consisting of two parts:"
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

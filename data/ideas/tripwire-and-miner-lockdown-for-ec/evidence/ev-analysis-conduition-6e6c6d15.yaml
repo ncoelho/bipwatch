@@ -1,0 +1,15 @@
+id: ev-analysis-conduition-6e6c6d15
+idea: tripwire-and-miner-lockdown-for-ec
+kind: analysis
+note: conduition analyses the tripwire's security notion and shows the proposed
+  NUMS construction is single-target ECDLP.
+by: conduition
+source:
+  url: https://gnusha.org/pi/bitcoindev/wftCzgJs2k7H-4R22EOqdOhhXYdFPFhSZhsYHvlzejpJ5emoze0ACgL3rrYiTP-X5QQMpThdRW1cO7mr9IQvs2C4MHxSD2eu_gPFGv-yZs8=@proton.me/
+  date: 2026-08-14
+  quote: The method Pieter suggested using for the canary construction is
+    equivalent to single-target ECDLP.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

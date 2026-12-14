@@ -1,0 +1,15 @@
+id: ev-implementation-conduition-257bcbe3
+idea: handling-large-pq-signatures
+kind: implementation
+note: "conduition opened Bitcoin Core PR #36721 as a first step towards
+  optimizing the interpreter to handle large stack elements."
+by: conduition
+source:
+  url: https://delvingbitcoin.org/t/handling-pq-signatures-on-the-stack/3128/1
+  date: 2026-11-27
+  quote: A few weeks ago i opened this PR, which would be the first step towards
+    optimizing core to handle large stack elements
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

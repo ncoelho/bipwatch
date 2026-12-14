@@ -1,0 +1,15 @@
+id: ev-implementation-cmd-a6641098
+idea: psbt-level-musig2-sessions
+kind: implementation
+note: cmd says BitEscrow's escrow-core code already uses a root nonce and
+  session IDs for parallel MuSig2 signing sessions, and links the repository.
+by: cmd
+source:
+  url: https://delvingbitcoin.org/t/state-minimization-in-musig2-signing-sessions/626/2
+  date: 2024-03-02
+  quote: FYI BitEscrow already does this for parallel musig2 signing sessions. We
+    even use the terms "root_nonce" and "session_id".
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

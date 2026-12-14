@@ -1,0 +1,16 @@
+id: ev-measurement-billymcbip-2eb45e2f
+idea: op-cc-op-checkconsolidation
+kind: measurement
+note: billymcbip works out that spending three same-SPK UTXOs with OP_CC
+  script-path spends saves 58 witness bytes versus three key-path spends (36 vs
+  65 bytes per later input).
+by: billymcbip
+source:
+  url: https://delvingbitcoin.org/t/op-cc-a-simple-introspection-opcode-to-enable-cheaper-consolidations/2177/1
+  date: 2025-12-30
+  quote: We save 58 witness bytes compared to spending all three UTXOs via
+    key-path spends
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

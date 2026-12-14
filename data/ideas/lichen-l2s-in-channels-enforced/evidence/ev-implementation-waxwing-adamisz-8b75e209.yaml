@@ -1,0 +1,16 @@
+id: ev-implementation-waxwing-adamisz-8b75e209
+idea: lichen-l2s-in-channels-enforced
+kind: implementation
+note: waxwing/AdamISZ reports that the BABE-based dispute variant is implemented
+  in the codebase and a hub is being deployed on mutinynet.
+by: waxwing/ AdamISZ
+source:
+  url: https://gnusha.org/pi/bitcoindev/eed59d04-8620-4b04-b97e-48d2432e74fbn@googlegroups.com/
+  date: 2026-11-01
+  quote: |-
+    All of this is implemented in the codebase; I'm deploying a hub right now 
+    on mutinynet.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

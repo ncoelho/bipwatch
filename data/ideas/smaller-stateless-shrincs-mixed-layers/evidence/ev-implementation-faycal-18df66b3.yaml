@@ -1,0 +1,15 @@
+id: ev-implementation-faycal-18df66b3
+idea: smaller-stateless-shrincs-mixed-layers
+kind: implementation
+note: Faycal publishes nine shared-certificate test signatures produced by an
+  independent implementation.
+by: Faycal
+source:
+  url: https://delvingbitcoin.org/t/reducing-the-stateless-shrincs-signature-size-constructions-trade-offs-and-open-research/3454/1
+  date: 2026-12-09
+  quote: The repository contains nine full-size test signatures produced by an
+    independent implementation.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null
