@@ -1,0 +1,24 @@
+id: task-sjors-provoost-4fb61576
+bip: 138
+kind: task
+status: addressed
+area: ux
+statement: Specify file extensions so that raw binary backups use a dedicated
+  extension and Base64 text backups use .txt.
+subject:
+  name: Sjors Provoost
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1951#discussion_r3803193389
+  type: github
+  title: "BIP138: Compact Encryption Scheme for Non-seed Wallet Data"
+  date: 2026-08-18
+  retrieved: 2026-12-14
+  quote: With base64 I would just use .txt so it's easier to manually open and
+    copy-paste if needed.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null
