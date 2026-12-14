@@ -1,0 +1,27 @@
+id: open-question-faycal-949141f5
+bip: 361
+kind: open-question
+status: open
+area: design
+part_of: rescue protocol
+statement: Decide what evidence a threshold or multisig quorum could provide
+  under a rescue protocol that keeps the original signing threshold, since
+  distributed key generation may leave no individual seed to prove.
+subject:
+  name: Faycal
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/what-survives-an-elliptic-curve-break-ownership-recovery-and-migration-of-existing-coins/3637/2
+  type: forum
+  title: What survives an elliptic-curve break? Ownership, recovery, and migration
+    of existing coins
+  date: 2026-12-13
+  retrieved: 2026-12-14
+  quote: What evidence could a quorum provide while preserving the original
+    signing threshold?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null
