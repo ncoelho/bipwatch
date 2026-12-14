@@ -1,0 +1,26 @@
+id: objection-pieter-wuille-bb1c9706
+bip: 32
+kind: objection
+status: open
+area: design
+part_of: BIP 44
+statement: Decide whether multi-currency wallets should share one tree through a
+  cointype level, or use separate chain-specific master nodes derived from the
+  seed with a chain-specific key string and serialization magic.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAPg+sBguSQ8dk1xXKinX+ez4BmdM3sz-huruuhD6NCTsp0kRBQ@mail.gmail.com/
+  type: mailing-list
+  title: New BIP32 structure
+  date: 2014-04-08
+  retrieved: 2026-12-14
+  quote: To derive the master node from the seed, the key string "Bitcoin seed" is
+    replaced by something chain-specific.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

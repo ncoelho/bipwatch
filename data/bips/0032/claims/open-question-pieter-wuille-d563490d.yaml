@@ -1,0 +1,28 @@
+id: open-question-pieter-wuille-d563490d
+bip: 32
+kind: open-question
+status: open
+area: design
+part_of: BIP 44
+statement: Decide whether the cointype index should be fixed to the 4-byte
+  serialization magic with the high bit set, so each currency needs only one
+  4-byte code.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAPg+sBg8wDH9yTUoyhRbuzVtbD8hGxya8tOnV4pMToHy3gLrzw@mail.gmail.com/
+  type: mailing-list
+  title: New BIP32 structure
+  date: 2014-04-08
+  retrieved: 2026-12-14
+  quote: |-
+    can we fix it to be
+    equal to the 4-byte magic in the serialization (after setting the high
+    bit to true)?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

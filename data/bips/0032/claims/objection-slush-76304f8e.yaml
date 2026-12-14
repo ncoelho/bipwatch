@@ -1,0 +1,25 @@
+id: objection-slush-76304f8e
+bip: 32
+kind: objection
+status: open
+area: design
+statement: Marek argues that BIP 32's per-network serialization version bytes
+  are unnecessary and ambiguous. He proposes that one xprv/xpub format be used
+  across all chains, with chains separated by a coin-type level inside the
+  derivation path.
+subject:
+  name: slush
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAJna-HiN_1KQmpDJFFX6mGvM63RC0xwXxvfuorpihnzYf4=fsQ@mail.gmail.com/
+  type: mailing-list
+  title: New BIP32 structure
+  date: 2014-04-08
+  retrieved: 2026-12-14
+  quote: Serialization magic of bip32 seed is in my opinion completely unnecessary.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

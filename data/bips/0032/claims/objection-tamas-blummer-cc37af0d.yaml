@@ -1,0 +1,26 @@
+id: objection-tamas-blummer-cc37af0d
+bip: 32
+kind: objection
+status: open
+area: design
+part_of: BIP 44
+statement: Decide how the cointype level of the proposed BIP32 wallet structure
+  is assigned, since deriving it from network magic numbers fails for alts
+  without magic numbers and the resulting index must fit within 31 bits.
+subject:
+  name: Tamas Blummer
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CD13EDB5-D21A-49ED-8E93-3DAA5686C020@bitsofproof.com/
+  type: mailing-list
+  title: New BIP32 structure
+  date: 2014-03-27
+  retrieved: 2026-12-14
+  quote: I think not all alts (will) have magic numbers, at least not those
+    defined e.g. with colored coins on top of an other chain.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

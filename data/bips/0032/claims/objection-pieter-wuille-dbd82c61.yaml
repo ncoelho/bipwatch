@@ -1,0 +1,28 @@
+id: objection-pieter-wuille-dbd82c61
+bip: 32
+kind: objection
+status: open
+area: design
+part_of: BIP 44
+statement: Justify or drop the cointype level in the proposed wallet structure,
+  since Pieter Wuille argues that avoiding key reuse across currencies is a
+  client-side matter solved by using separate seeds or accounts.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAPg+sBg8wDH9yTUoyhRbuzVtbD8hGxya8tOnV4pMToHy3gLrzw@mail.gmail.com/
+  type: mailing-list
+  title: New BIP32 structure
+  date: 2014-04-08
+  retrieved: 2026-12-14
+  quote: |-
+    I still don't understand the purpose of cointype. If you don't want to
+    risk reusing the same keys across different currencies, just don't use
+    the same seed or the same account? That is purely a client-side issue.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

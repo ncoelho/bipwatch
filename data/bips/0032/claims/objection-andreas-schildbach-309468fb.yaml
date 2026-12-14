@@ -1,0 +1,28 @@
+id: objection-andreas-schildbach-309468fb
+bip: 32
+kind: objection
+status: open
+area: design
+statement: Fix the wallet structure design that lets compliant wallets see only
+  a subset of another wallet's keys, for example by agreeing on a simpler common
+  layout without the reserved and account levels.
+subject:
+  name: Andreas Schildbach
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/lgvobr$q44$1@ger.gmane.org/
+  type: mailing-list
+  title: New BIP32 structure
+  date: 2014-03-26
+  retrieved: 2026-12-14
+  quote: |-
+    I suggest we agree on an even simpler least common denominator and
+    wallets that want to implement some feature on top of that can do but
+    are encouraged to pick a totally different "cointype". I guess that
+    would mean removing reserved and account.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

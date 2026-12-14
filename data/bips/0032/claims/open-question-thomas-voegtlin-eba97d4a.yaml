@@ -1,0 +1,31 @@
+id: open-question-thomas-voegtlin-eba97d4a
+bip: 32
+kind: open-question
+status: open
+area: design
+part_of: BIP 44
+statement: Decide how the shared HD wallet structure should limit unused
+  addresses (gap limit) so a wallet stays fully recoverable across clients, for
+  example by treating wallets with many unused addresses as separate merchant
+  accounts.
+subject:
+  name: Thomas Voegtlin
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/53340426.4040208@gmx.de/
+  type: mailing-list
+  title: New BIP32 structure
+  date: 2014-03-27
+  retrieved: 2026-12-14
+  quote: |-
+    Such a wallet will
+    in general not be recoverable in Electrum, unless the user "helps" the
+    recovery procedure. (or the seed has metadata telling the software that
+    this is a Multibit wallet). So we have a problem here, if we advertise these
+    wallets as compatible.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

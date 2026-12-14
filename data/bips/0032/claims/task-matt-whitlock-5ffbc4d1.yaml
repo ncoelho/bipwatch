@@ -1,0 +1,25 @@
+id: task-matt-whitlock-5ffbc4d1
+bip: 32
+kind: task
+status: open
+area: design
+part_of: shamir secret sharing bip
+statement: Extend Matt Whitlock's Shamir's Secret Sharing draft BIP so it can
+  split and reconstruct BIP32 master seeds of various sizes into shares.
+subject:
+  name: Matt Whitlock
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/4906130.DUyjhm1C93@crushinator/
+  type: mailing-list
+  title: Presenting a BIP for Shamir's Secret Sharing of Bitcoin private keys
+  date: 2014-03-29
+  retrieved: 2026-12-14
+  quote: I am presently working on extending my draft BIP so that it also applies
+    to BIP32 master seeds of various sizes.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

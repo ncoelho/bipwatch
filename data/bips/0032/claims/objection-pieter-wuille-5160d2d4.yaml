@@ -1,0 +1,28 @@
+id: objection-pieter-wuille-5160d2d4
+bip: 32
+kind: objection
+status: addressed
+area: design
+part_of: BIP 44
+statement: Decide whether the default key tree should include a cointype level
+  in the derivation path, given Pieter Wuille's view that the serialization
+  version bytes already identify the chain.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAPg+sBjwf1TcK1CGKVKFzYbV-78j8t-pav7=PEgG7Yqi6-yE7A@mail.gmail.com/
+  type: mailing-list
+  title: New BIP32 structure
+  date: 2014-03-27
+  retrieved: 2026-12-14
+  quote: |-
+    The "cointype" in
+    my opinion isn't necessary inside the derivation. There is already
+    support (4 bytes!) for magic bytes in the serialized form.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: open-question-tamas-blummer-707d451b
+bip: 32
+kind: open-question
+status: open
+area: design
+part_of: BIP 44
+statement: Decide whether the coin-type level of the shared wallet hierarchy
+  should use a hash of the coin's name instead of a central registry of assigned
+  numbers.
+subject:
+  name: Tamas Blummer
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/F2C8C044-EF92-4CCE-9235-28CA7FCE3526@bitsofproof.com/
+  type: mailing-list
+  title: New BIP32 structure
+  date: 2014-03-27
+  retrieved: 2026-12-14
+  quote: A notable suggestion was to instead of building a directory of magic
+    numbers (like 0 for Bitcoin, 1 for Litecoin etc) use a hash of the word
+    "Bitcoin", "Litecoin", "Dogecoin", so collosion is unlikely and
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

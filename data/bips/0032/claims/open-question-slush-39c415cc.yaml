@@ -1,0 +1,27 @@
+id: open-question-slush-39c415cc
+bip: 32
+kind: open-question
+status: addressed
+area: design
+part_of: BIP 44
+statement: 'Decide how one HD master should derive wallets for several coins: a
+  cointype level in the derivation path, or a coin-specific HMAC seed constant
+  instead of "Bitcoin seed".'
+subject:
+  name: slush
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAJna-Hib6umrkG0pAQzQvsyBMxOU6P675TURsVuWSU_ci9+X_A@mail.gmail.com/
+  type: mailing-list
+  title: New BIP32 structure
+  date: 2014-04-08
+  retrieved: 2026-12-14
+  quote: still using cointype in bip32 path seem to be the most elegant way so
+    far, because it fullfill all requirements for single backup, for separating
+    pubkeys and for handling all coins by one master
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

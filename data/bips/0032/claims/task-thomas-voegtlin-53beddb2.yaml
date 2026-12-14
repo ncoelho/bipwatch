@@ -1,0 +1,28 @@
+id: task-thomas-voegtlin-53beddb2
+bip: 32
+kind: task
+status: open
+area: design
+part_of: BIP 44
+statement: Define the gap-limit rule for the new HD wallet structure so that
+  each account always keeps a constant number of unused addresses. The current
+  topology-dependent gap creates an unpredictable number of new addresses and
+  large gaps that are fragile under reorgs.
+subject:
+  name: Thomas Voegtlin
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/53343DFF.2070406@gmx.de/
+  type: mailing-list
+  title: New BIP32 structure
+  date: 2014-03-27
+  retrieved: 2026-12-14
+  quote: So, what I propose is to always have a constant number of unused
+    addresses in each account, instead of something that depends on the
+    topology.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null
