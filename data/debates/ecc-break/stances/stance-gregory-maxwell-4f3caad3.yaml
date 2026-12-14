@@ -2,6 +2,8 @@ id: stance-gregory-maxwell-4f3caad3
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: Gregory Maxwell objects to the joint design's mandatory Tripwire,
   calling it an unacceptable concession to freeze proposals that adds needless
   technical and political complexity. Gregory Maxwell also wants it to allow

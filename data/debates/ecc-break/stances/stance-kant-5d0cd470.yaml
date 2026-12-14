@@ -2,6 +2,8 @@ id: stance-kant-5d0cd470
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - shrincs
 statement: kant objects to the design's reliance on SHRINCS, saying it is too
   new to meet the rule of using only cryptography at least 10 years old. If
   Bitcoin must pay the blockspace cost of post-quantum signatures, kant would go

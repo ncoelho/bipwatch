@@ -2,6 +2,8 @@ id: stance-fjahr-681f2907
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: fjahr opposes the joint design's Tripwire. They argue that P2MR does
   not expose public keys before spending, which removes the main reason for it,
   and that it could push users to stay on older outputs. They favor a variant of

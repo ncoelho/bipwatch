@@ -2,6 +2,8 @@ id: stance-shehzanmaredia-72e75c47
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: Shehzan Maredia objects to the joint design leaving out a standalone
   secp256k1 spending path. They say this pushes secp256k1 users onto outdated
   output types, and they oppose designing the change around unverified rumors.

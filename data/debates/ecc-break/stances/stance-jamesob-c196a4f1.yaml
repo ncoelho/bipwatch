@@ -2,6 +2,8 @@ id: stance-jamesob-c196a4f1
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: jamesob objects to the joint design's mandatory Tripwire. jamesob
   argues tripwires should be optional because coins below a certain value could
   keep using hash-covered ECC economically.

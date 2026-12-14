@@ -2,6 +2,8 @@ id: stance-niftynei-64cc7ccb
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: niftynei objects to the mandatory ECC tripwire in the joint design
   and calls it unnecessary. Their reasoning is that a user whose faulty wallet
   left out any post-quantum leaf would find their funds effectively burned once

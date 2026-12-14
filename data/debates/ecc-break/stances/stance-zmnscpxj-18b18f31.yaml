@@ -2,6 +2,8 @@ id: stance-zmnscpxj-18b18f31
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: ZmnSCPxj objects to the Tripwire in the joint design that would
   disable elliptic-curve spending. They argue there is no public proof of any
   ECC break, even against weaker curves, so a tripwire to switch off ECC on

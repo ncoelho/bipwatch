@@ -35,6 +35,7 @@
     "lead-story": "npm run lead-story --workspace @bipwatch/extract --",
     "debate-quotes": "npm run debate-quotes --workspace @bipwatch/extract --",
     "debate-stances": "npm run debate-stances --workspace @bipwatch/extract --",
+    "debate-parts": "npm run debate-parts --workspace @bipwatch/extract --",
     "ideas": "npm run ideas --workspace @bipwatch/extract --",
     "idea-evidence": "npm run idea-evidence --workspace @bipwatch/extract --"
   },

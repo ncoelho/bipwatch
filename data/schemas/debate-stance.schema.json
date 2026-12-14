@@ -12,6 +12,12 @@
     "approach": { "description": "An approach id from the debate file.", "type": "string" },
     "stance": { "$ref": "claim.schema.json#/properties/stance" },
     "condition": { "type": "string", "maxLength": 300 },
+    "parts": {
+      "description": "For an objection (nack) or a conditional stance on an approach that lists parts: the ids of the parts it is about. Empty when it is about the approach as a whole. Absent when not tagged.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" }
+    },
     "statement": { "type": "string", "maxLength": 500 },
     "subject": { "$ref": "claim.schema.json#/properties/subject" },
     "source": { "$ref": "claim.schema.json#/properties/source" },

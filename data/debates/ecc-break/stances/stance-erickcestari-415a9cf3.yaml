@@ -2,6 +2,8 @@ id: stance-erickcestari-415a9cf3
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: Erick Cestari objects to the joint design's mandatory Tripwire that
   disables elliptic-curve spending for everyone. Erick argues that forced
   SHRINCS spends cost about 20x more and would price out small holders. Erick

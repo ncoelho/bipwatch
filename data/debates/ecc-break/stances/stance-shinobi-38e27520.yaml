@@ -2,6 +2,7 @@ id: stance-shinobi-38e27520
 debate: ecc-break
 approach: joint
 stance: nack
+parts: []
 statement: Shinobi says they no longer intend to support or use the proposal
   under discussion, the joint design that expects elliptic-curve spending to be
   switched off in the new output type. The post gives no reason beyond reacting

@@ -11,9 +11,20 @@ const post: Post = {
 };
 const ctx = { today: '2026-12-14', modelId: 'claude-opus-5-5' };
 const out = (stances: DebateStanceOutput['stances']): DebateStanceOutput => ({ stances });
-const s = (over: Partial<DebateStanceOutput['stances'][number]>) => ({ approach: 'joint', stance: 'nack' as const, condition: null, statement: 'Calle opposes the mandatory Tripwire.', quote: 'NACK. this is too close to confiscation.', ...over });
+const s = (over: Partial<DebateStanceOutput['stances'][number]>) => ({ approach: 'joint', stance: 'nack' as const, condition: null, parts: ['switch-off'] as string[] | null, statement: 'Calle opposes the mandatory Tripwire.', quote: 'NACK. this is too close to confiscation.', ...over });
 
 describe('toStances', () => {
+  it('tags an objection with the parts of the approach it is about', () => {
+    const { stances, errors } = toStances(out([s({})]), debate, post, ctx);
+    expect(errors).toEqual([]);
+    expect(stances[0]!.parts).toEqual(['switch-off']);
+    expect(toStances(out([s({ parts: [] })]), debate, post, ctx).stances[0]!.parts).toEqual([]);
+    expect(toStances(out([s({ parts: null })]), debate, post, ctx).errors.join()).toMatch(/needs parts/);
+    expect(toStances(out([s({ parts: ['tripwire'] })]), debate, post, ctx).errors.join()).toMatch(/unknown parts tripwire/);
+    // Support carries no parts, and an approach without parts takes none.
+    expect(toStances(out([s({ stance: 'concept-ack', parts: ['switch-off'] })]), debate, post, ctx).stances[0]!.parts).toBeUndefined();
+    expect(toStances(out([s({ approach: 'hashcover', quote: 'Hashcover looks fine to me though.', parts: null })]), debate, post, ctx).stances[0]!.parts).toBeUndefined();
+  });
   it('keeps a stance whose quote is in the post, with the author as subject', () => {
     const { stances, errors } = toStances(out([s({}), s({ approach: 'hashcover', stance: 'concept-ack', quote: 'Hashcover looks fine to me though.' })]), debate, post, ctx);
     expect(errors).toEqual([]);
@@ -54,5 +65,16 @@ describe('runDebate', () => {
     expect(run.posts_seen).toBe(1);
     expect(run.stopped_by).toBe('budget');
     expect(run.last_post_id).toBe(7);
+  });
+});
+
+describe('debate-parts', async () => {
+  const { applyParts } = await import('../src/debate-parts.ts');
+  it('keeps known parts and reports the rest', () => {
+    const base = { id: 'x', debate: 'ecc-break', approach: 'joint', statement: 's', subject: { name: 'a', type: 'person' }, source: { url: 'u', type: 'forum', quote: 'q' }, provenance: { extracted_by: 'm', extracted: '2026-12-14', reviewed_by: null } } as never;
+    const batch = [{ ...(base as object), stance: 'nack' }, { ...(base as object), stance: 'conditional', condition: 'c' }, { ...(base as object), stance: 'nack' }] as never[];
+    const r = applyParts(debate, batch, { positions: [{ n: 1, parts: ['p521'] }, { n: 2, parts: [] }, { n: 3, parts: ['nope'] }] });
+    expect(r.tagged.map((t) => t.parts)).toEqual([['p521'], []]);
+    expect(r.errors.join()).toMatch(/position 3: unknown parts nope/);
   });
 });

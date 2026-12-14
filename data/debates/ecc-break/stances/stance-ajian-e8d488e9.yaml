@@ -2,6 +2,8 @@ id: stance-ajian-e8d488e9
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: Ajian objects to the joint design's mandatory Tripwire. Ajian argues
   it can suddenly turn a 1-of-2 spend into 1-of-1, taking away users' ability to
   rescue their own coins if their SHRINCS key or implementation fails. Ajian

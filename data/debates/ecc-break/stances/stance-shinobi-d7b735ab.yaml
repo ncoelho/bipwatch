@@ -2,6 +2,8 @@ id: stance-shinobi-d7b735ab
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: Shinobi objects to the joint design's expectation that elliptic-curve
   spending will be switched off. Shinobi argues that deprecating ECC at any
   curve size would break Spark and Ark, which depend on ECC features that

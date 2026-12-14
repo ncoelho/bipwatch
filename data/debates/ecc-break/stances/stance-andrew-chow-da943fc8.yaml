@@ -2,6 +2,9 @@ id: stance-andrew-chow-da943fc8
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - shrincs
+  - p521
 statement: Andrew Chow objects to the joint design's choice of algorithms,
   mainly SHRINCS's stateful component. They argue that self-custody users who
   restore from backups would be forced onto roughly 10x larger stateless

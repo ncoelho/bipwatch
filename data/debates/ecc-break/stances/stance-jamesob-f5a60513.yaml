@@ -2,6 +2,8 @@ id: stance-jamesob-f5a60513
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: James O'Beirne objects to the joint design's Tripwire, which treats
   elliptic-curve security as either intact or broken. They argue a costly break
   could leave secp256k1 viable, perhaps the only practical option, for many

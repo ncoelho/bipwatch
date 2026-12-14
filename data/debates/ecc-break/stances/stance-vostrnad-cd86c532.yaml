@@ -2,6 +2,8 @@ id: stance-vostrnad-cd86c532
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: vostrnad objects to the joint design's rule that secp256k1 may only
   be used combined with another scheme. They argue that without a pure secp256k1
   leaf, ideally paired with a Tripwire, fewer coins would migrate and consensus

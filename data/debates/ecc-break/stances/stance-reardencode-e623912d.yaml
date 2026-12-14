@@ -2,6 +2,9 @@ id: stance-reardencode-e623912d
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
+  - p521
 statement: reardencode believes the joint design as written will not be adopted.
   reardencode objects to its mandatory Tripwire, which lets attackers or a
   future coalition disable spending paths. reardencode also objects to choosing

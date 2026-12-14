@@ -2,6 +2,9 @@ id: stance-darioanongba-f3b983e3
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - p521
+  - switch-off
 statement: Dario Anongba objects to the joint design's P-521 curve and mandatory
   Tripwire, calling the design over-engineered for hedging against unconfirmed
   threat models.

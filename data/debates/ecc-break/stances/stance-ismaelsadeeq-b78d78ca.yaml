@@ -2,6 +2,9 @@ id: stance-ismaelsadeeq-b78d78ca
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - p521
+  - switch-off
 statement: ismaelsadeeq objects to the joint design's addition of another
   elliptic curve and a classical-only spending path with a tripwire in the new
   output type. They prefer a fully post-quantum output with pure SHRINCS and/or

@@ -2,6 +2,8 @@ id: stance-0300dbdd1b-b3a7b262
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: The author objects to the joint design's mandatory Tripwire. They
   argue that secure-by-default wallet policies do not need mandatory disabling
   at the consensus level, and that a mandatory Tripwire could discourage

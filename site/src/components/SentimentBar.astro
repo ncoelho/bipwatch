@@ -3,13 +3,19 @@
 // stacked bar coloured like the stance dots (for, conditional, wants
 // research, against), each by their latest position. Counts are people, and
 // the label says them in words, so the bar never relies on colour alone.
-import type { DebateStance } from '@bipwatch/data';
+// Objections to only a part of the approach are striped red; given the
+// approach's parts, a line under the bar says what the objections are about.
+import type { Debate, DebateStance } from '@bipwatch/data';
 import { split } from '../lib/debates.ts';
 
-interface Props { stances: DebateStance[]; compact?: boolean; bare?: boolean }
-const { stances, compact = false, bare = false } = Astro.props;
+interface Props { stances: DebateStance[]; compact?: boolean; bare?: boolean; parts?: Debate['approaches'][number]['parts'] }
+const { stances, compact = false, bare = false, parts } = Astro.props;
 const t = split(stances);
 const segs = t.groups.filter((g) => g.n > 0);
+const label = new Map((parts ?? []).map((p) => [p.id, p.label]));
+const objections = [...t.against.objections]
+  .filter(([k]) => k === 'whole' || label.has(k))
+  .sort((a, b) => Number(a[0] === 'whole') - Number(b[0] === 'whole') || b[1] - a[1]);
 ---
 {t.people > 0 && (
   <div class:list={['sbar', { compact }]}>
@@ -17,6 +23,13 @@ const segs = t.groups.filter((g) => g.n > 0);
       {segs.map((g) => <span class:list={['seg', g.cls]} style={`flex-grow: ${g.n}`}></span>)}
     </div>
     {!bare && <span class="words">{t.people} {t.people === 1 ? 'person' : 'people'} · {t.parts.join(' · ')}</span>}
+    {!bare && parts && t.against.partial > 0 && (
+      <p class="objs">
+        <span>What the {t.against.n} against object to: </span>
+        {objections.map(([k, n], i) => <>{i > 0 && ' · '}<strong>{k === 'whole' ? 'the whole approach' : label.get(k)}</strong> {n}</>)}
+        <span class="faint">. One person can object to more than one part.</span>
+      </p>
+    )}
   </div>
 )}
 
@@ -26,6 +39,9 @@ const segs = t.groups.filter((g) => g.n > 0);
   .compact .track { height: 6px; }
   .seg { min-width: 4px; }
   .seg { background: var(--st); }
+  .seg.part { background: repeating-linear-gradient(135deg, var(--st) 0 3px, color-mix(in oklab, var(--st) 30%, transparent) 3px 6px); }
+  .objs { margin: 2px 0 0; font-size: 13px; color: var(--fg-2); }
+  .objs strong { font-weight: 600; color: var(--fg); }
   .words { font-size: 12.5px; color: var(--muted); }
   .compact .words { font-size: 12px; }
 </style>

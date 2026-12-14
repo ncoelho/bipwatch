@@ -2,6 +2,8 @@ id: stance-chiefofthestack-64e5918f
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: ChiefOfTheStack argues for making the switch-off of elliptic-curve
   spending optional rather than expected for everyone. They say optionality
   would help reach consensus, and that worries about lost coins do not justify

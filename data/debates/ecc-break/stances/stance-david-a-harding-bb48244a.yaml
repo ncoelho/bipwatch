@@ -2,6 +2,8 @@ id: stance-david-a-harding-bb48244a
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: David A. Harding doubts the joint design's Tripwire is logically
   sound. Harding argues that people who fear an elliptic-curve break will add a
   non-ECC spend path anyway, and people who don't will ignore the Tripwire, so

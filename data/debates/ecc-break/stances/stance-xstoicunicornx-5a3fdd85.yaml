@@ -2,6 +2,8 @@ id: stance-xstoicunicornx-5a3fdd85
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: xstoicunicornx objects to the mandatory Tripwire in the joint design.
   They call it an unprecedented kind of spending rule that could leave small
   outputs effectively unspendable, and say it asks users to trust that protocol

@@ -2,6 +2,8 @@ id: stance-rajwinder-37ca9b96
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: rajwinder objects to building the new output type around switching
   off secp256k1. They argue that the battle-tested curve may well stay sound
   while the new schemes could prove weak or compromised by design.

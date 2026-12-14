@@ -2,6 +2,8 @@ id: stance-shinobi-cf8eb675
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: Shinobi objects to the joint design's removal of plain secp256k1 and
   its mandatory Tripwire, calling them paternalistic complications to a
   comprehensive hedge.

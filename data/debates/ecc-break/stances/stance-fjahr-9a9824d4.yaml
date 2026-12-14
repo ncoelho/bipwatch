@@ -2,6 +2,8 @@ id: stance-fjahr-9a9824d4
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: fjahr objects to the joint design's mandatory Tripwire, whose purpose
   fjahr sees as forcing wallets to include the post-quantum leaf. They argue
   this should be handled the way seed entropy is, through open-source wallets

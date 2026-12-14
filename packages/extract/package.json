@@ -21,7 +21,8 @@
     "debate-quotes": "tsx --env-file-if-exists=../../.env.local --env-file-if-exists=../../.env src/debate-quotes.ts",
     "debate-stances": "tsx --env-file-if-exists=../../.env.local --env-file-if-exists=../../.env --env-file-if-exists=../../.env.anthropic src/debate-stances.ts",
     "ideas": "tsx --env-file-if-exists=../../.env.local --env-file-if-exists=../../.env --env-file-if-exists=../../.env.anthropic src/ideas.ts",
-    "idea-evidence": "tsx --env-file-if-exists=../../.env.local --env-file-if-exists=../../.env --env-file-if-exists=../../.env.anthropic src/idea-evidence.ts"
+    "idea-evidence": "tsx --env-file-if-exists=../../.env.local --env-file-if-exists=../../.env --env-file-if-exists=../../.env.anthropic src/idea-evidence.ts",
+    "debate-parts": "tsx --env-file-if-exists=../../.env.local --env-file-if-exists=../../.env --env-file-if-exists=../../.env.anthropic src/debate-parts.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.1.0",

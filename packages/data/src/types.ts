@@ -376,6 +376,8 @@ export interface Debate {
     date: string;
     url: string;
     summary: string;
+    /** Parts people object to on their own; a stance names the ones it is about. */
+    parts?: { id: string; label: string; text: string }[];
     /** A key from spectrum.positions. */
     position: string;
     values: Record<string, string>;
@@ -400,6 +402,8 @@ export interface DebateStance {
   approach: string;
   stance: NonNullable<Claim['stance']>;
   condition?: string;
+  /** For a nack or conditional on an approach with parts: the parts it is about; empty means the whole approach. */
+  parts?: string[];
   statement: string;
   subject: NonNullable<Claim['subject']>;
   source: Claim['source'];

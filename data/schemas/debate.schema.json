@@ -291,6 +291,21 @@
             "type": "string",
             "maxLength": 600
           },
+          "parts": {
+            "description": "The parts of the approach people object to on their own (for example a mandatory Tripwire), so an objection to one part is not shown as an objection to the whole. A stance names the parts it is about.",
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "label", "text"],
+              "properties": {
+                "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+                "label": { "description": "A few words for the page.", "type": "string", "maxLength": 40 },
+                "text": { "description": "What the part is, for the model that tags objections.", "type": "string", "maxLength": 300 }
+              }
+            }
+          },
           "position": {
             "description": "A key from spectrum.positions.",
             "type": "string"

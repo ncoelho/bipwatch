@@ -2,6 +2,8 @@ id: stance-gregory-maxwell-eefb43af
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: Gregory Maxwell objects to the joint design's paternalistic
   engineering meant to stop users from hurting themselves. They argue this has
   only delayed a secure option and that such protection cannot be achieved at

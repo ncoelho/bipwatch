@@ -2,6 +2,8 @@ id: stance-maxim-orlovsky-9a4b471a
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - p521
 statement: Maxim Orlovsky rejects the reasoning for picking the P-521 curve in
   the joint design. They argue that hardware speed-ups are no reason to trust
   vendors who have injected backdoors before, and that Bitcoin should write its

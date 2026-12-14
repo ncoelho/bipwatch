@@ -2,6 +2,8 @@ id: stance-wired4ncer-e564a92f
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: Wired4ncer, presenting a plan written by an AI assistant that they
   endorse, objects to the joint design's mandatory Tripwire. They say it costs a
   lot of trust for little gain and should be dropped or made opt-in per output.

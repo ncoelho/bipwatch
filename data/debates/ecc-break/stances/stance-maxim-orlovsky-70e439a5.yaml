@@ -2,6 +2,8 @@ id: stance-maxim-orlovsky-70e439a5
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: Maxim Orlovsky rejects consensus-enforced safety wires that switch
   off elliptic-curve spending. That switch-off is a defining part of the joint
   design, and they say it saves people from themselves.

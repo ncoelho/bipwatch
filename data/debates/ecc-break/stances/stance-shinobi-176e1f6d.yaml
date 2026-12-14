@@ -2,6 +2,8 @@ id: stance-shinobi-176e1f6d
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: Shinobi objects to the expectation of switching off elliptic-curve
   spending in the new output type. They argue that it fails its own goal of
   protecting people, because old output types stay available and many people

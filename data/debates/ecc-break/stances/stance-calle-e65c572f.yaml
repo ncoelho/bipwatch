@@ -2,6 +2,8 @@ id: stance-calle-e65c572f
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: Calle objects to the joint design's plan to disable secp256k1
   spending in the new output type, calling it too close to confiscation and
   arguing that whether new outputs use secp256k1 is the user's choice, not the

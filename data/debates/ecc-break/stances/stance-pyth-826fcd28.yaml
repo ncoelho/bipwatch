@@ -2,6 +2,9 @@ id: stance-pyth-826fcd28
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
+  - p521
 statement: pyth opposes the mandatory Tripwire in the joint design. pyth calls
   it a very bad idea in practice because no single threshold fits everyone, and
   says users should at least be able to opt out. pyth also objects to leaf

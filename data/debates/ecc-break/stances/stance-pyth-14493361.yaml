@@ -2,6 +2,8 @@ id: stance-pyth-14493361
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: pyth objects to the joint design's mandatory Tripwire. Tripping it
   costs an attacker one discrete-log break while stealing costs one per UTXO,
   and an outside actor should not be able to disable their coins. They also call

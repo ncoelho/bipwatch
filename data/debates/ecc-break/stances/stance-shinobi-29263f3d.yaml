@@ -2,6 +2,8 @@ id: stance-shinobi-29263f3d
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: Shinobi says they have serious issues with how the original joint
   proposal handles secp256k1 and the Tripwire. Their objection is to those
   defining parts rather than to the whole design.

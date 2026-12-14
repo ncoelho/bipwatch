@@ -2,6 +2,8 @@ id: stance-kanzure-b2c926dd
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: kanzure objects to the mandatory Tripwire in the joint design. They
   argue that if tripwires on every signature type were all triggered at once,
   coins that could otherwise have survived would be lost. They also cite the

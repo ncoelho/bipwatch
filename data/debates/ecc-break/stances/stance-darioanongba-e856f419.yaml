@@ -2,6 +2,9 @@ id: stance-darioanongba-e856f419
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
+  - p521
 statement: Dario Anongba objects to the joint design's exclusion of standalone
   secp256k1 and to its addition of P-521 and a Tripwire. Dario argues that
   dropping secp256k1 creates unnecessary friction over unverified rumors, and

@@ -2,6 +2,8 @@ id: stance-salvatoshi-1413883c
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: Salvatoshi disagrees with the joint design's mandatory Tripwire,
   preferring that it be opt-in because that seems easier to reach consensus on.
 subject:
