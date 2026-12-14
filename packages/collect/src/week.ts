@@ -170,11 +170,32 @@ export async function weekData(db: pg.Pool, bipsDir: string, to = new Date(), tr
     for (const t of times) n[Math.min(6, Math.max(0, Math.floor((t.getTime() - start.getTime()) / 86_400_000)))]++;
     return n;
   };
-  const hot = threads
+  const top = threads
     .filter((t) => t.title)
     .sort((x, y) => y.posts - x.posts || y.last.getTime() - x.last.getTime())
-    .slice(0, 6)
-    .map((t) => ({ title: t.title!, url: t.url, source: SOURCE[t.source], posts: t.posts, days: perDay(t.times), bips: titleBips(t.title!).length ? titleBips(t.title!) : t.bips }));
+    .slice(0, 6);
+  // How many of each hot thread's posts in the window mention each BIP, so the
+  // lead job can tell the BIP a thread is about from ones cited in passing.
+  const { rows: counts } = top.length
+    ? await db.query<{ source: string; thread_key: string; bip: number; posts: number }>(
+        `SELECT d.source, d.thread_key, m.bip, count(DISTINCT d.id)::int AS posts
+           FROM documents d JOIN bip_mentions m ON m.document_id = d.id
+          WHERE d.posted_at >= $1 AND (d.source, d.thread_key) IN (SELECT * FROM unnest($2::text[], $3::text[]))
+          GROUP BY d.source, d.thread_key, m.bip`,
+        [since, top.map((t) => t.source), top.map((t) => t.thread_key)],
+      )
+    : { rows: [] };
+  const mentionsOf = (t: (typeof top)[number]) =>
+    Object.fromEntries(counts.filter((c) => c.source === t.source && c.thread_key === t.thread_key).sort((a, b) => b.posts - a.posts || a.bip - b.bip).map((c) => [String(c.bip), c.posts]));
+  const hot = top.map((t) => ({
+    title: t.title!,
+    url: t.url,
+    source: SOURCE[t.source],
+    posts: t.posts,
+    days: perDay(t.times),
+    bips: titleBips(t.title!).length ? titleBips(t.title!) : t.bips,
+    mentions: mentionsOf(t),
+  }));
 
   // How much each tracked BIP is being discussed: posts and people in the last
   // 7 and 30 days, posts per day over the 7, and its busiest thread of the 7.

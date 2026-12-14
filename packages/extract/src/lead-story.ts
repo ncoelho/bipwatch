@@ -23,7 +23,7 @@ import { z } from 'zod';
 import { claudeClient } from './model.ts';
 import { billedTokens } from './types.ts';
 import { HEADLINE_MAX, LEAD_MAX, clip, fits } from './lead-limits.ts';
-import { mergedOn, outOfDate, pickThread } from './lead.ts';
+import { leadBip, mergedOn, outOfDate, pickThread } from './lead.ts';
 
 const { values } = parseArgs({
   options: { 'dry-run': { type: 'boolean', default: false }, force: { type: 'boolean', default: false }, summary: { type: 'string' } },
@@ -37,7 +37,7 @@ const folders = new Set(listBipFolders(dataDir));
 const tracked = (n: number) => folders.has(folderFor(n)) && loadBip(folderFor(n), dataDir).bip.bipwatch.tracked;
 const pick = pickThread(data.hot, tracked);
 const current = loadLead(new Date(`${today}T12:00:00Z`), 7, dataDir);
-const pickBip = pick ? loadBip(folderFor(pick.bips[0]), dataDir) : undefined;
+const pickBip = pick ? loadBip(folderFor(leadBip(pick, tracked)!), dataDir) : undefined;
 const merged = pick ? mergedOn(data, pick.url) : null;
 const now = { status: pickBip?.bip.status ?? '', merged: merged !== null, mergedOn: merged };
 const reason = values.force && pick ? 'asked to (--force)' : outOfDate(current, pick, now, today);

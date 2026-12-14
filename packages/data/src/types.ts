@@ -303,7 +303,7 @@ export interface WeekData {
   discussion: { posts: number; threads: number };
   waiting: { open: number; median_days: number };
   /** Threads by posts in the window. */
-  hot: { title: string; url: string; source: string; posts: number; bips: number[]; /** Posts on each of the 7 days, oldest first (older exports lack it). */ days?: number[] }[];
+  hot: { title: string; url: string; source: string; posts: number; bips: number[]; /** Posts on each of the 7 days, oldest first (older exports lack it). */ days?: number[]; /** Posts in the 7 days that mention each BIP, by number (older exports lack it). */ mentions?: Record<string, number> }[];
   /**
    * Discussion of each tracked BIP: posts and distinct authors in the last 7
    * and 30 days, posts per day over the 7 (oldest first), the newest post's

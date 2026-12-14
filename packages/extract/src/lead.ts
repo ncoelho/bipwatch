@@ -7,9 +7,28 @@ import type { LeadStory, WeekData } from '@bipwatch/data';
 
 export type Hot = WeekData['hot'][number];
 
-/** The busiest thread of the 7 days whose BIPs are exactly one tracked BIP. */
+/**
+ * The tracked BIP a thread is about, or undefined. A thread with one BIP
+ * (named in its title, or the only one mentioned) is about it. Otherwise the
+ * BIP mentioned in the most of its posts this week leads, when that is a
+ * tracked BIP in at least 3 posts and at least twice as many as any other:
+ * busy threads cite older BIPs in passing (a "BIP32" here, a "BIP341"
+ * there), and those should not hide what the thread is about.
+ */
+export function leadBip(h: Hot, tracked: (n: number) => boolean): number | undefined {
+  if (h.bips.length === 1) return tracked(h.bips[0]) ? h.bips[0] : undefined;
+  const ranked = Object.entries(h.mentions ?? {})
+    .map(([bip, posts]) => ({ bip: Number(bip), posts }))
+    .filter((m) => h.bips.includes(m.bip))
+    .sort((a, b) => b.posts - a.posts || a.bip - b.bip);
+  const [first, second] = ranked;
+  if (!first || !tracked(first.bip) || first.posts < 3) return undefined;
+  return !second || first.posts >= 2 * second.posts ? first.bip : undefined;
+}
+
+/** The busiest thread of the 7 days that is about one tracked BIP (see leadBip). */
 export function pickThread(hot: Hot[], tracked: (n: number) => boolean): Hot | undefined {
-  return hot.find((h) => h.bips.length === 1 && tracked(h.bips[0]));
+  return hot.find((h) => leadBip(h, tracked) !== undefined);
 }
 
 /** The date a bitcoin/bips pull request was merged, from the week export, or null. */
