@@ -362,6 +362,8 @@ if (existsSync(debateDir)) {
         for (const [k, st] of Object.entries(a.path)) if (!st.quote && !st.note) report('warn', rel(file), `approach "${a.id}" path stage "${k}" has neither a quote nor a note saying why`);
       }
       for (const k of Object.keys(a.levels ?? {})) if (!d.axes.find((x) => x.key === k)?.scale) report('error', rel(file), `approach "${a.id}" has a level for axis "${k}", which has no scale`);
+      const partIds = (a.parts ?? []).map((p) => p.id);
+      if (new Set(partIds).size !== partIds.length) report('error', rel(file), `approach "${a.id}" repeats a part id`);
     }
     for (const b of d.related_bips ?? []) if (!existsSync(join(dataDir, 'bips', String(b).padStart(4, '0')))) report('error', rel(file), `related BIP ${b} has no folder`);
     const stanceDir = join(debateDir, d.slug, 'stances');
@@ -378,6 +380,12 @@ if (existsSync(debateDir)) {
         if (born && st.source.date && st.source.date < born) report('error', rel(sfile), `dated ${st.source.date}, before "${st.approach}" was proposed (${born})`);
         if (st.stance === 'conditional' && !st.condition) report('error', rel(sfile), 'a conditional stance needs a condition');
         if (!st.source.quote) report('error', rel(sfile), 'no quote');
+        if (st.parts) {
+          const parts = new Set((d.approaches.find((a) => a.id === st.approach)?.parts ?? []).map((p) => p.id));
+          if (!parts.size) report('error', rel(sfile), `names parts, but approach "${st.approach}" lists none`);
+          else for (const p of st.parts) if (!parts.has(p)) report('error', rel(sfile), `unknown part "${p}" of approach "${st.approach}"`);
+          if (st.stance !== 'nack' && st.stance !== 'conditional') report('error', rel(sfile), 'only an objection or a conditional stance names parts');
+        }
       }
     }
   }

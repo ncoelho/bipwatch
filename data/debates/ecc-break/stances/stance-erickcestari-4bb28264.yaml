@@ -2,6 +2,8 @@ id: stance-erickcestari-4bb28264
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: erickcestari objects to the joint design's mandatory tripwire. They
   argue it freezes unsafe ECC-only trees rather than saving them, protects
   little since older outputs stay stealable, and discourages migration. They

@@ -2,6 +2,8 @@ id: stance-shinobi-0e9fe5ba
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: shinobi objects to the joint design's mandatory Tripwire and its
   removal of secp256k1 from the new output type. They argue that, with no
   factual information about the threat, the prudent course is to add options

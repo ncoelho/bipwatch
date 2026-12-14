@@ -2,6 +2,8 @@ id: stance-shinobi-27691ca0
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: Shinobi calls the joint design's goal of preventing outputs that use
   only secp256k1 spend paths silly. They suggest that a freeze plus
   zero-knowledge-proof recovery could address that concern instead of the

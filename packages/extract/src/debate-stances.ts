@@ -23,9 +23,10 @@ import { STANCES } from './tasks/stance/index.ts';
 import { plain } from './debate-quotes.ts';
 import { billedTokens, type Usage } from './types.ts';
 
-// v2 adds the rule against guessing anyone's gender; it carries on from v1's cursor.
-export const VERSION = 2;
-const CONTINUES_FROM = [1];
+// v2 adds the rule against guessing anyone's gender; v3 tags which parts of
+// an approach an objection is about. Each carries on from the last cursor.
+export const VERSION = 3;
+const CONTINUES_FROM = [1, 2];
 export const MODEL = 'claude-opus-5-5';
 const system = readFileSync(new URL(`./debate-stance/prompt.v${VERSION}.md`, import.meta.url), 'utf8');
 
@@ -35,6 +36,7 @@ export const DebateStanceOutput = z.object({
       approach: z.string(),
       stance: z.enum(STANCES),
       condition: z.string().nullable(),
+      parts: z.array(z.string()).nullable(),
       statement: z.string(),
       quote: z.string(),
     }),
@@ -62,7 +64,10 @@ export function userMessage(d: Debate, p: Post): string {
     `Debate: ${d.question}`,
     '',
     'Approaches (id: name, what it is):',
-    ...d.approaches.map((a) => `- ${a.id}: ${a.name}. ${a.summary.replace(/\s+/g, ' ').trim()}`),
+    ...d.approaches.flatMap((a) => [
+      `- ${a.id}: ${a.name}. ${a.summary.replace(/\s+/g, ' ').trim()}`,
+      ...(a.parts ?? []).map((p) => `  - part ${p.id}: ${p.text.replace(/\s+/g, ' ').trim()}`),
+    ]),
     '',
     `Source: ${SOURCE_LABEL[p.source]}`,
     `Author: ${canonical(p.author ?? 'unknown')}`,
@@ -110,6 +115,8 @@ export function toStances(
     else if (!body.includes(plain(quote))) problems.push(`quote "${quote.slice(0, 60)}" is not found verbatim in the post; copy an exact span`);
     if (s.stance === 'conditional' && !s.condition?.trim()) problems.push('a conditional stance needs a condition');
     if (seen.has(s.approach)) problems.push(`more than one stance on "${s.approach}"; keep the clearest`);
+    const parts = partsFor(d, s.approach, s.stance, s.parts);
+    if (typeof parts === 'string') problems.push(parts);
     if (problems.length) {
       errors.push(...problems);
       continue;
@@ -122,6 +129,7 @@ export function toStances(
       approach: s.approach,
       stance: s.stance,
       ...(s.stance === 'conditional' && s.condition ? { condition: s.condition.trim() } : {}),
+      ...(Array.isArray(parts) ? { parts } : {}),
       statement: s.statement.trim(),
       subject: { name: author, type: 'person' },
       source: {
@@ -137,6 +145,20 @@ export function toStances(
     });
   }
   return { stances, errors };
+}
+
+/**
+ * The parts a stance names, checked: only nack and conditional stances on an
+ * approach with parts carry them (an empty list is the whole approach).
+ * Returns the list to store, undefined when none applies, or an error.
+ */
+export function partsFor(d: Debate, approach: string, stance: string, parts: string[] | null | undefined): string[] | undefined | string {
+  const known = d.approaches.find((a) => a.id === approach)?.parts;
+  if (!known?.length || (stance !== 'nack' && stance !== 'conditional')) return undefined;
+  if (!parts) return `a ${stance} on "${approach}" needs parts: ids from ${known.map((p) => p.id).join(', ')}, or [] for the whole approach`;
+  const bad = parts.filter((p) => !known.some((k) => k.id === p));
+  if (bad.length) return `unknown parts ${bad.join(', ')} of "${approach}"; use ${known.map((p) => p.id).join(', ')}`;
+  return [...new Set(parts)];
 }
 
 const add = (a: Usage, b: Usage): Usage => ({
@@ -204,7 +226,7 @@ export async function runDebate(opts: {
 
 export const fingerprint = (s: Pick<DebateStance, 'subject' | 'approach' | 'source'>) => `${s.subject.name}\0${s.approach}\0${plain(s.source.quote ?? '')}`;
 
-const ORDER: (keyof DebateStance)[] = ['id', 'debate', 'approach', 'stance', 'condition', 'statement', 'subject', 'source', 'provenance'];
+const ORDER: (keyof DebateStance)[] = ['id', 'debate', 'approach', 'stance', 'condition', 'parts', 'statement', 'subject', 'source', 'provenance'];
 export function stanceYaml(s: DebateStance): string {
   return stringify(Object.fromEntries(ORDER.filter((k) => s[k] !== undefined).map((k) => [k, s[k]])), { lineWidth: 80 });
 }

@@ -2,6 +2,8 @@ id: stance-adamisz-f4f554b0
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: AdamISZ objects to the joint design's choice not to allow plain
   secp256k1 spending in the new output type. They want to keep using Bitcoin as
   it is today with an escape hatch, though they frame this as a matter of attack

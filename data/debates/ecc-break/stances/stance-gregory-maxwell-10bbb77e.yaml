@@ -2,6 +2,8 @@ id: stance-gregory-maxwell-10bbb77e
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: Gregory Maxwell objects to consensus rules that confine how outputs
   can be used, such as the joint design's restrictions on secp256k1 use and its
   expected switch-off. Gregory Maxwell calls such proposals straightjacketing

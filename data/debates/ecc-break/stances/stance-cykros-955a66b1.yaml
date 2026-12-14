@@ -2,6 +2,8 @@ id: stance-cykros-955a66b1
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: cykros objects to the joint design leaving plain secp256k1 out of the
   new output type. They argue that this, together with two more experimental
   signing methods and larger transactions, is likely to hold back adoption of

@@ -2,6 +2,8 @@ id: stance-tidwell-7bedee13
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: tidwell opposes the joint design's plan to switch off elliptic-curve
   spending. Tidwell expects the Tripwire won't fire, so a subjective decision
   would fall to Core developers acting as an oracle, inviting pressure and

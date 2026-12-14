@@ -2,6 +2,9 @@ id: stance-jeffg-708ac7c6
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - shrincs
+  - switch-off
 statement: jeffg opposes the joint design's commitment to SHRINCS and hybrids
   together with a switch-off of elliptic-curve spending. They argue there is no
   proof that security has weakened, and they want options rather than a mandated

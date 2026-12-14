@@ -2,6 +2,8 @@ id: stance-reardencode-d1318f95
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: reardencode objects to the joint design's premise of switching off
   elliptic-curve spending once curves are "broken". They argue that primitives
   weaken progressively, so there is never a single point at which disabling them

@@ -8,21 +8,24 @@
 import type { Debate, DebateStance } from '@bipwatch/data';
 import PositionDialog from './explorer/PositionDialog.astro';
 import { STANCE_LABEL } from '../lib/view.ts';
-import { GROUP, GROUP_CLS, GROUP_LABEL, GROUP_ORDER, day, groupClass, split } from '../lib/debates.ts';
+import { GROUP, GROUP_CLS, GROUP_LABEL, GROUP_ORDER, day, groupClass, isPartial, split } from '../lib/debates.ts';
 
 interface Props { debate: Debate; stances: DebateStance[]; order: Debate['approaches']; }
 const { debate: d, stances, order } = Astro.props;
 const name = new Map(d.approaches.map((a) => [a.id, a.name]));
+const partLabel = (approach: string, id: string) => d.approaches.find((a) => a.id === approach)?.parts?.find((p) => p.id === id)?.label ?? id;
+const partly = (s: DebateStance) => (isPartial(s) ? ` (objects to: ${s.parts!.map((p) => partLabel(s.approach, p)).join(', ')})` : '');
 const rows = order.map((a) => {
   const mine = stances.filter((s) => s.approach === a.id);
   const t = split(mine);
   const people = [...t.latest.values()]
-    .sort((x, y) => GROUP_ORDER.indexOf(GROUP[x.stance]) - GROUP_ORDER.indexOf(GROUP[y.stance]) || x.subject.name.localeCompare(y.subject.name))
+    .sort((x, y) => GROUP_ORDER.indexOf(GROUP[x.stance]) - GROUP_ORDER.indexOf(GROUP[y.stance]) || Number(isPartial(y)) - Number(isPartial(x)) || x.subject.name.localeCompare(y.subject.name))
     .map((latest) => ({ latest, earlier: mine.filter((s) => s.subject.name === latest.subject.name && s.id !== latest.id) }));
   return { a, t, people };
 }).filter((r) => r.people.length);
 const people = new Set(stances.map((s) => s.subject.name)).size;
 const present = new Set(stances.map((s) => GROUP[s.stance]));
+const anyPartial = rows.some((r) => r.people.some((p) => isPartial(p.latest)));
 ---
 {stances.length > 0 && (
 <section class="block panel" id="positions" aria-labelledby="stand-h" data-posmap>
@@ -38,7 +41,7 @@ const present = new Set(stances.map((s) => GROUP[s.stance]));
         <div class="rname"><a href={`#a-${a.id}`}>{a.name}</a><span class="rmeta">{t.people} {t.people === 1 ? 'person' : 'people'}</span></div>
         <div class="dots">
           {people.map(({ latest }) => (
-            <button type="button" class:list={['pdot', groupClass(latest.stance)]} data-item={latest.id} aria-pressed="false" aria-label={`${latest.subject.name}, ${STANCE_LABEL[latest.stance]}`} title={`${latest.subject.name}: ${STANCE_LABEL[latest.stance]}`}></button>
+            <button type="button" class:list={['pdot', groupClass(latest.stance), { part: isPartial(latest) }]} data-item={latest.id} aria-pressed="false" aria-label={`${latest.subject.name}, ${STANCE_LABEL[latest.stance]}${partly(latest)}`} title={`${latest.subject.name}: ${STANCE_LABEL[latest.stance]}${partly(latest)}`}></button>
           ))}
         </div>
       </div>
@@ -53,6 +56,7 @@ const present = new Set(stances.map((s) => GROUP[s.stance]));
         <div class="who">{s.subject.name}</div>
         <div class="dchips">
           <span class:list={['pill', 'sc', groupClass(s.stance)]}>{STANCE_LABEL[s.stance]}</span>
+          {isPartial(s) && <span class="pill quiet">Objects to: {s.parts!.map((p) => partLabel(s.approach, p)).join(', ')}</span>}
           {!s.provenance.reviewed_by && <span class="pill warn">pending review</span>}
         </div>
         <div class="dt">{s.statement}</div>
@@ -73,7 +77,10 @@ const present = new Set(stances.map((s) => GROUP[s.stance]));
     ))}
   </details>
   <ul class="stance-legend" aria-label="Colour key">
-    {GROUP_ORDER.filter((g) => present.has(g)).map((g) => <li><span class:list={['sc-swatch', GROUP_CLS[g]]}></span>{GROUP_LABEL[g]}</li>)}
+    {GROUP_ORDER.filter((g) => present.has(g)).flatMap((g) => [
+      ...(g === 'against' && anyPartial ? [<li><span class:list={['sc-swatch', GROUP_CLS[g], 'part']}></span>Against a part</li>] : []),
+      <li><span class:list={['sc-swatch', GROUP_CLS[g]]}></span>{g === 'against' && anyPartial ? 'Against the whole' : GROUP_LABEL[g]}</li>,
+    ])}
   </ul>
   <PositionDialog />
 </section>
@@ -99,6 +106,7 @@ const present = new Set(stances.map((s) => GROUP[s.stance]));
   .rmeta { font-size: 12.5px; color: var(--muted); }
   .dots { display: flex; flex-wrap: wrap; gap: 5px; }
   .pdot { width: 16px; height: 16px; padding: 0; border-radius: 50%; border: 0; background: var(--st); cursor: pointer; position: relative; }
+  .pdot.part, .stance-legend .part { background: transparent; box-shadow: inset 0 0 0 2.5px var(--st); }
   .pdot::after { content: ''; position: absolute; inset: -4px; }
   .pdot:hover, .pdot:focus-visible, .pdot.on { outline: 2px solid var(--fg); outline-offset: 2px; }
   .all summary { cursor: pointer; font-size: 13.5px; color: var(--muted); min-height: 44px; display: flex; align-items: center; }

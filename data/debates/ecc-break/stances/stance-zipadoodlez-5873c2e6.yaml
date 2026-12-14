@@ -2,6 +2,8 @@ id: stance-zipadoodlez-5873c2e6
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: zipadoodlez opposes the mandatory Tripwire in the joint design,
   arguing it forces a choice through consensus and that no consensus rule should
   invalidate a spend that was valid when its output was created.

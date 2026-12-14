@@ -2,6 +2,8 @@ id: stance-zkchesterton-1bea9c5d
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: zkchesterton questions the Tripwire in the joint design as a way to
   reach consensus on switching off elliptic-curve spending. They argue it is
   useful only when it is least trustworthy to have been tripped honestly, and

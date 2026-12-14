@@ -2,6 +2,8 @@ id: stance-cykros-d3a1711c
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: cykros opposes requiring a post-quantum scheme alongside secp256k1,
   arguing that users should be free to make their own decisions rather than have
   the protocol restrict them for their own protection.

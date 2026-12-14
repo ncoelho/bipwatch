@@ -2,6 +2,8 @@ id: stance-kloaec-b852401a
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: kloaec opposes switching off elliptic-curve spending in the new
   output type, with or without a Tripwire. They argue the Tripwire should not
   exist at all, so a design built around requiring one makes no sense to them.

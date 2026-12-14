@@ -2,6 +2,8 @@ id: stance-citrullin-87613023
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - p521
 statement: Citrullin objects to the joint design's use of the P-521 curve.
   Citrullin says NIST curves are a hard sell in Bitcoin given the Snowden leaks,
   and argues more generally that approaches other than their preferred PQSB

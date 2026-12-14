@@ -2,6 +2,8 @@ id: stance-shinobi-312cf96d
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: Shinobi objects to a mandatory protocol-level switch-off of
   elliptic-curve spending. They argue that if ECC is broken, this can be handled
   entirely at the application layer by users choosing wallets without ECC spend

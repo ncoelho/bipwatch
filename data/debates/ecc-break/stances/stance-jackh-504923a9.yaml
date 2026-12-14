@@ -2,6 +2,8 @@ id: stance-jackh-504923a9
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - p521
 statement: JackH objects to the joint design's layering of a P-521 curve and
   combined signature schemes. JackH argues that stacking curves as multiple
   locks enlarges the attack surface and turns the protocol into a software stack

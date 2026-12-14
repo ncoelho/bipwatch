@@ -2,6 +2,8 @@ id: stance-0300dbdd1b-e87ae37e
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: The author opposes the mandatory Tripwire in the joint design. They
   argue that a UTXO's security should remain its owner's responsibility at the
   application layer, and they find the case for forcing disabling semantics on

@@ -197,7 +197,7 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
           </header>
           <p>{a.summary}</p>
           {tally(a.id).people > 0
-            ? <div class="abar"><SentimentBar stances={stancesOf(a.id)} /></div>
+            ? <div class="abar"><SentimentBar stances={stancesOf(a.id)} parts={a.parts} /></div>
             : <p class="recv"><span class={`pill ${RECEPTION[a.reception].cls}`}>{RECEPTION[a.reception].label}</span> <span class="muted">{a.reception_note}</span></p>}
           <ul class="quotes">
             {shown(a).map((q) => (

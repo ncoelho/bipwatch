@@ -2,6 +2,8 @@ id: stance-darioanongba-b7a0e70b
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: darioAnongba objects to the joint design's expectation that
   elliptic-curve spending will be switched off. They argue that disabling valid
   spending paths to protect Bitcoin's market value and outside confidence is

@@ -6,6 +6,7 @@ condition: The design should allow ECC and PQC signatures to be mixed in the
   same leaf version, rather than splitting leaves into separate ECC and PQC
   worlds, so that multisig wallets where k of n cosigners sign with
   elliptic-curve keys and any one signs with SHRINCS remain possible.
+parts: []
 statement: SomberNight objects that the current draft's split of leaf versions
   into ECC-only and PQC-only leaves, together with the Tripwire, rules out HD
   multisig wallets that combine k-of-n elliptic-curve signatures with a single

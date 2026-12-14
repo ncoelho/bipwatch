@@ -2,6 +2,8 @@ id: stance-shinobi-433daf71
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: Shinobi rejects the premise that new output types should come with an
   expected consensus switch-off of elliptic-curve spending. Shinobi argues that
   avoiding vulnerable spend paths is a job for users and wallet developers, not

@@ -77,6 +77,25 @@ approaches:
       Tripwire (a spend from a P-521 key nobody should be able to sign for, so a
       break of secp256k1 alone does not trip it) or a later soft fork. The first
       post left secp256k1 out; a later update allows it only paired with P-521.
+    parts:
+      - id: switch-off
+        label: Mandatory switch-off
+        text: >-
+          That elliptic-curve spending in the new output type is switched off
+          for everyone, by the Tripwire or a later soft fork, and that there is
+          no plain secp256k1 spend path (secp256k1 only paired with P-521).
+          Objections that want this opt-in, or want secp256k1 kept, are about
+          this part.
+      - id: p521
+        label: P-521 curve
+        text: >-
+          The choice of the NIST P-521 curve for the elliptic-curve leaves, or
+          adding a second curve at all.
+      - id: shrincs
+        label: SHRINCS
+        text: >-
+          SHRINCS as the post-quantum signature: its stateful part, its age,
+          its size, or what it reveals about the signer.
     position: mandatory
     values:
       disabling: Switched off by a Tripwire or a later fork

@@ -2,6 +2,8 @@ id: stance-shehzanmaredia-3689da63
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: Shehzan Maredia objects to the joint design's rule that secp256k1 may
   only be used combined with another scheme. They argue that a standalone
   secp256k1 leaf must be in this fork so wallets can migrate safely without

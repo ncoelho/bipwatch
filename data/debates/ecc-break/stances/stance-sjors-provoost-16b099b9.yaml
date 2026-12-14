@@ -2,6 +2,8 @@ id: stance-sjors-provoost-16b099b9
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: Sjors Provoost argues that, if Tim's analysis of an imminent
   elliptic-curve break holds, the mandatory Tripwire switch-off in the joint
   design no longer makes sense. They say a plan to keep a taproot-like

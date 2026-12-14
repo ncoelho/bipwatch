@@ -2,6 +2,8 @@ id: stance-shinobi-30ac1dab
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: shinobi opposes the joint design because its Tripwire is mandatory
   and it does not allow secp256k1 on its own. They say they and others giving
   feedback would not migrate to the new output type without those, which

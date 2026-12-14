@@ -2,6 +2,8 @@ id: stance-dan-gould-7796d39c
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - shrincs
 statement: Dan Gould objects to the joint design's use of static, stateful
   SHRINCS keys. Dan argues that the shared backup leaf hash links every
   elliptic-curve spend, and that the signing counters fingerprint inputs. Dan

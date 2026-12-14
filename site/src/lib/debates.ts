@@ -31,26 +31,46 @@ export const GROUP_WORD = { for: 'for', against: 'against', conditional: 'condit
 /** Bar order, support to objection, with the stance class that colours each group. */
 export const GROUP_CLS = { for: 'sc-ack', conditional: 'sc-conditional', research: 'sc-needs-research', against: 'sc-nack' } as const;
 
+/** An objection to only some parts of an approach (stance.parts), not the whole of it. */
+export const isPartial = (s: DebateStance) => s.stance === 'nack' && !!s.parts?.length;
+
 /**
  * How the people with a position on one approach split, each by their
- * latest position (stances come newest first): "5 for · 3 against".
+ * latest position (stances come newest first): "5 for · 3 against". When the
+ * approach lists parts, the against group splits into those who object to a
+ * part and those against the whole, and `objections` counts people per part.
  */
 export function split(stances: DebateStance[]): {
   people: number;
   parts: string[];
-  groups: { key: keyof typeof GROUP_CLS; n: number; cls: string }[];
+  groups: { key: string; n: number; cls: string }[];
   latest: Map<string, DebateStance>;
+  against: { n: number; partial: number; objections: Map<string, number> };
 } {
   const latest = new Map<string, DebateStance>();
   for (const s of stances) if (!latest.has(s.subject.name)) latest.set(s.subject.name, s);
   const n = { for: 0, against: 0, conditional: 0, research: 0 };
-  for (const s of latest.values()) n[GROUP[s.stance]]++;
+  const objections = new Map<string, number>();
+  let partial = 0;
+  for (const s of latest.values()) {
+    n[GROUP[s.stance]]++;
+    if (s.stance !== 'nack' || !s.parts) continue;
+    if (s.parts.length) partial++;
+    for (const p of s.parts.length ? s.parts : ['whole']) objections.set(p, (objections.get(p) ?? 0) + 1);
+  }
   const order = Object.keys(GROUP_CLS) as (keyof typeof GROUP_CLS)[];
+  const words = (k: keyof typeof GROUP_CLS) =>
+    k === 'against' && partial ? `${n.against} against (${partial} of them a part, not the whole)` : `${n[k]} ${GROUP_WORD[k]}`;
   return {
     people: latest.size,
-    parts: order.filter((k) => n[k]).map((k) => `${n[k]} ${GROUP_WORD[k]}`),
-    groups: order.map((k) => ({ key: k, n: n[k], cls: GROUP_CLS[k] })),
+    parts: order.filter((k) => n[k]).map(words),
+    groups: order.flatMap((k) =>
+      k === 'against'
+        ? [{ key: 'against-part', n: partial, cls: `${GROUP_CLS.against} part` }, { key: 'against', n: n.against - partial, cls: GROUP_CLS.against }]
+        : [{ key: k, n: n[k], cls: GROUP_CLS[k] }],
+    ),
     latest,
+    against: { n: n.against, partial, objections },
   };
 }
 

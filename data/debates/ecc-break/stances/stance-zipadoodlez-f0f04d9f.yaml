@@ -2,6 +2,8 @@ id: stance-zipadoodlez-f0f04d9f
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: zipadoodlez objects to the joint design's mandatory Tripwire and its
   refusal to offer plain secp256k1. In their view the design does too many
   things at once, and a disable condition triggered by someone other than the

@@ -2,6 +2,8 @@ id: stance-specter1-284d16c0
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: Specter1 objects to the joint design's restriction that secp256k1 may
   only be used combined with another scheme. Specter1 argues that standalone
   secp256k1 should stay available as a deliberate opt-in setting next to SHRINCS

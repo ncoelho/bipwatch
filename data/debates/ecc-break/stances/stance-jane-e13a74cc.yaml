@@ -2,6 +2,7 @@ id: stance-jane-e13a74cc
 debate: ecc-break
 approach: joint
 stance: nack
+parts: []
 statement: Jane rejects the more elaborate design discussed in the thread and
   calls it convoluted. Jane argues that users should simply be offered an opt-in
   path to migrate to post-quantum security, and that those who don't migrate

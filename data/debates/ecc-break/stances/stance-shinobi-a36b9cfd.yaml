@@ -2,6 +2,8 @@ id: stance-shinobi-a36b9cfd
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: Shinobi objects to the joint design's expected switch-off of
   elliptic-curve spending. Shinobi argues that when the switch flips, Bitcoin
   would lose every adopted second-layer scaling protocol except Lightning,

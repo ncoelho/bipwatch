@@ -2,6 +2,8 @@ id: stance-jamesob-9c0c03fb
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: James O'Beirne objects to switching off secp256k1 spending when a
   Tripwire fires. They argue that a costly, months-long break of one tripwire
   key does not make secp256k1 useless for ordinary users with modest holdings

@@ -4,6 +4,8 @@ approach: joint
 stance: conditional
 condition: secp256k1 is added as an option in the new output type, so coins can
   be locked with both secp256k1 and a forward-looking scheme.
+parts:
+  - switch-off
 statement: jamesob objects to the proposed output type leaving out secp256k1
   support, because it prevents the additive security of locking coins with both
   a known-good and a forward-looking scheme. They recommend adding secp256k1 as

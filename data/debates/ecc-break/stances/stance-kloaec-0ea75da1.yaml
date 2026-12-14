@@ -2,6 +2,8 @@ id: stance-kloaec-0ea75da1
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: kloaec objects to the joint design's mandatory Tripwire, arguing it
   rests on the belief that most coins will migrate to the new output type, which
   kloaec does not think will happen.

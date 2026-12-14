@@ -2,6 +2,9 @@ id: stance-jane-93823eed
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
+  - p521
 statement: Jane objects to forcing action on users, which goes against the joint
   design's expected switch-off of elliptic-curve spending. Jane also doubts that
   users would trust its new curve.

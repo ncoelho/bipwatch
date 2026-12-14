@@ -2,6 +2,8 @@ id: stance-hunter-beast-fcbe8318
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - p521
 statement: Hunter Beast rejects the joint design's use of the P-521 curve
   because it is a NIST curve, preferring a Koblitz curve such as K-521. They
   also argue that the Tripwire offers no monetary incentive for anyone to

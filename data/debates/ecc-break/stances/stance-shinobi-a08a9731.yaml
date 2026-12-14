@@ -2,6 +2,8 @@ id: stance-shinobi-a08a9731
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: Shinobi objects to the expectation that elliptic-curve spending in
   the new output type is switched off when a Tripwire fires. They argue that a
   broken curve says nothing about the cost of breaking a key, that security is

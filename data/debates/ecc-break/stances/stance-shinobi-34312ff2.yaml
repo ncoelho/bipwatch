@@ -2,6 +2,8 @@ id: stance-shinobi-34312ff2
 debate: ecc-break
 approach: joint
 stance: nack
+parts:
+  - switch-off
 statement: Shinobi objects to subjecting all ECC spending to a global
   switch-off. They argue users should be able to keep ECC working, because ECC
   might break yet remain crypto-economically secure below some value threshold.

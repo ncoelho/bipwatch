@@ -5,6 +5,8 @@ stance: conditional
 condition: Add a standalone secp256k1 leaf and a SHRINCS plus secp256k1 hybrid
   leaf, so wallets can keep signing with secp256k1 day to day and only commit to
   the SHRINCS and P-521 fallbacks at launch.
+parts:
+  - switch-off
 statement: Shehzan Maredia backs P2MR with SHRINCS as the fallback and a
   per-curve Tripwire. Shehzan Maredia objects to allowing secp256k1 only in a
   hybrid with P-521, because it forces wallets to ship brand-new signing code
