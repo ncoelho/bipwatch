@@ -1,0 +1,26 @@
+id: stance-roasbeef-69f26708
+bip: 39
+kind: stance
+stance: ack
+scope: implementation
+change:
+  url: https://github.com/bitcoin/bips/pull/1564
+  title: "feat: add TypeScript BIP39 implementation"
+statement: Roasbeef approved the pull request adding a TypeScript implementation
+  of BIP 39.
+subject:
+  name: Roasbeef
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1564#pullrequestreview-2016037418
+  type: github
+  title: "feat: add TypeScript BIP39 implementation"
+  date: 2024-04-23
+  retrieved: 2026-12-14
+  quote: LGTM 🚘
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

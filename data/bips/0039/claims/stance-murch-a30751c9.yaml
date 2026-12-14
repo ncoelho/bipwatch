@@ -1,0 +1,29 @@
+id: stance-murch-a30751c9
+bip: 39
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1613
+  title: Add Turkish wordlist to BIP39
+statement: Murch requested changes on a pull request adding a Turkish wordlist
+  to BIP 39. He said BIP 39 no longer accepts additional wordlists and suggested
+  the author write a separate BIP or publish the list independently instead.
+subject:
+  name: Murch
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1613#pullrequestreview-2108428350
+  type: github
+  title: Add Turkish wordlist to BIP39
+  date: 2024-06-10
+  retrieved: 2026-12-14
+  quote: BIP 39 no longer accepts additional word lists. I encourage you to
+    continue to hone your work and pursue publication, but as BIPs are author
+    documents, I do not see it getting published _in_ BIP 39.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

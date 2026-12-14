@@ -1,0 +1,27 @@
+id: stance-efecini-00e96fd9
+bip: 39
+kind: stance
+stance: concept-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1613
+  title: Add Turkish wordlist to BIP39
+statement: efecini proposes adding a Turkish wordlist to BIP 39, arguing it is
+  needed because Turkish speakers generally have low English proficiency.
+subject:
+  name: efecini
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1613
+  type: github
+  title: Add Turkish wordlist to BIP39
+  date: 2024-06-08
+  retrieved: 2026-12-14
+  quote: Turkish people have low proficiency in English hence we need the Turkish
+    seed words.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null
