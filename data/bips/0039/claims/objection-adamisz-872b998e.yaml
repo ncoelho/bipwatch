@@ -1,7 +1,7 @@
 id: objection-adamisz-872b998e
 bip: 39
 kind: objection
-status: open
+status: addressed
 area: design
 part_of: timelocked address fidelity bond bip
 statement: Consider removing fidelity bond certificate signing from the
@@ -25,6 +25,14 @@ source:
 
     My feeling is that the latter might be better not included?
   verified: true
+resolution:
+  url: https://gnusha.org/pi/bitcoindev/05fdc268-1701-cd62-181d-906b6b5d4f9d@riseup.net/
+  quote: You've convinced me that specifying the exact form of the fidelity bond
+    certificate is a bad idea. I'll leave it more general, saying just that
+    wallets should be able to do SignMessage using the timelocked privkey.
+  date: 2022-05-13
+  found_by: model:claude-opus-5-5
+  found: 2026-12-14
 provenance:
   extracted_by: model:claude-opus-5-5
   extracted: 2026-12-14
