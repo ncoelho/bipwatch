@@ -1,0 +1,26 @@
+id: open-question-adamisz-9398d655
+bip: 39
+kind: open-question
+status: open
+area: design
+part_of: timelocked address fidelity bond bip
+statement: Decide whether the timelocked fidelity bond BIP should specify a
+  certificate message format at all, and if so, define a secure, general format,
+  including domain separation tags.
+subject:
+  name: AdamISZ
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/PFBgbTn4_7JXQaRMlMjZDVrGBIr4OKfMK1ftW38cY-8Qu6tm_GllxDOWEj7K4zHkmQz9jA9NO_9rT_UzTSw9rr3RneEKTNhz826LmEIWF7w=@protonmail.com/
+  type: mailing-list
+  title: "BIP proposal: Timelocked address fidelity bond for BIP39 seeds"
+  date: 2022-05-10
+  retrieved: 2026-12-14
+  quote: So, isn't that an argument that we don't need to specify the certificate
+    message format here?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

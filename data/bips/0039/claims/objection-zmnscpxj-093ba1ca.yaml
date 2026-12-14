@@ -1,0 +1,27 @@
+id: objection-zmnscpxj-093ba1ca
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: timelocked address fidelity bond bip
+statement: Address the privacy concern that sharing a single fidelity bond
+  between JoinMarket and Teleport links a maker's identity and coins across both
+  systems, possibly by disallowing cross-system reuse of a bond.
+subject:
+  name: ZmnSCPxj
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/FiQ49v3gOISKrdhs08_rsoYj9pwwcLRvwXbXPgGV3ulDGW70Wsfk3AMAX1KpOByW3iTm_aQdi6tECdMmDcycl1qIM2KNlJz4DiHZ8omhT8U=@protonmail.com/
+  type: mailing-list
+  title: "BIP proposal: Timelocked address fidelity bond for BIP39 seeds"
+  date: 2022-05-13
+  retrieved: 2026-12-14
+  quote: Ideally, the maker should not tie its identity in one system to its
+    identity in another system, as that degrades the privacy of the maker as
+    well.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

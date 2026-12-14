@@ -1,0 +1,23 @@
+id: task-xem-book-8b7fc0ee
+bip: 39
+kind: task
+status: open
+area: review
+statement: Review XEM Book's proposed "Japanese Seasonal" wordlist, drawn from
+  the Saijiki, and decide whether to include it in BIP 39.
+subject:
+  name: XEM Book
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAJ9FwtAZMYjVnDj2awbYgJ1JEuQ43rwVq3jWWc5GUjeKoW7nqA@mail.gmail.com/
+  type: mailing-list
+  title: About the Japanese list defined in BIP39
+  date: 2023-02-15
+  retrieved: 2026-12-14
+  quote: Please consider including this word list Japanese Seasonal in BIP39.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

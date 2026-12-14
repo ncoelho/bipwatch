@@ -1,0 +1,26 @@
+id: objection-ic-ecf84c51
+bip: 39
+kind: objection
+status: addressed
+area: design
+part_of: romanian wordlist
+statement: Revise the proposed Romanian BIP 39 wordlist so every word is
+  uniquely identified by its first four letters, as metal backup plates only fit
+  four letters.
+subject:
+  name: ic
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/680CB4BF-5991-4648-8DF0-78077E514482@benappy.com/
+  type: mailing-list
+  title: Bip-0039/Wordlist - Romanian
+  date: 2021-08-04
+  retrieved: 2026-12-14
+  quote: it would be great if the words could be uniquely identified using the
+    first 4 letters (most metal backup “plates” only have space for 4 letters).
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

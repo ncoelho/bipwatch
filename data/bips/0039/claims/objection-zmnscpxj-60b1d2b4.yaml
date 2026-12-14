@@ -1,0 +1,27 @@
+id: objection-zmnscpxj-60b1d2b4
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: timelocked address fidelity bond bip
+statement: Address the risk that one fidelity bond can be reused across
+  applications such as JoinMarket and Teleport, for example by requiring the
+  bond to commit to a specific application.
+subject:
+  name: ZmnSCPxj
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/tG19tbinpV6rx5WtwbP3fIilB3lvJvhoUSpj6eJIw5VKWykeG72TErCvF1ZzVotiLsat0iosK2xdomXMppDK2AzTUe864tQIg5hz4fSuJvw=@protonmail.com/
+  type: mailing-list
+  title: "BIP proposal: Timelocked address fidelity bond for BIP39 seeds"
+  date: 2022-05-18
+  retrieved: 2026-12-14
+  quote: if other applications start using the same scheme without requiring a
+    commitment to a specific application, this may also effectively render
+    Teleport less useful as well.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null
