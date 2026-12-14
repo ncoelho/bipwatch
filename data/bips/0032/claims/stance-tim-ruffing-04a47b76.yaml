@@ -1,0 +1,28 @@
+id: stance-tim-ruffing-04a47b76
+bip: 32
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Tim Ruffing defends BIP 32 against a proposed alternative derivation
+  scheme. He says BIP 32 already addresses the security concerns, and while it
+  could be simpler, it is good enough for any application where the alternative
+  might be used.
+subject:
+  name: Tim Ruffing
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/616d3364b01dd392c86b7dbd1b6b6f5786bc7d67.camel@timruffing.de/
+  type: mailing-list
+  title: An alternative to BIP 32?
+  date: 2021-03-21
+  retrieved: 2026-12-14
+  quote: |-
+    Taking a step back, BIP 32 addresses all of these concerns. I agree it
+    could be simpler but I don't see a practical necessity to invent a new
+    scheme.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null
