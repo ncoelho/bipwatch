@@ -10,8 +10,9 @@ import { DORMANT_DAYS, LAYER, STAGE, isActive, isDormant, numberHref } from '../
 // first (one problem, competing approaches), then the single ideas found in
 // the archive each night: the most discussed, the new ones, and all of them.
 // Activity comes from data/generated/ideas-activity.json (site-exports).
-// In the nav since 2026-12-14 (owner); still noindex and left out of search
-// while the ideas are pending review.
+// Listed since 2026-12-14 (owner): in the nav, indexed by search engines
+// and in site search, with every idea marked pending review until a person
+// reviews it.
 const debates = loadDebates();
 const stances = new Map(debates.map((d) => [d.slug, loadDebateStances(d.slug)]));
 const everyIdea = loadIdeas();
@@ -48,8 +49,8 @@ const ago = (d: string) => {
   return n <= 0 ? 'today' : n === 1 ? 'yesterday' : n < 30 ? `${n} days ago` : day(d);
 };
 ---
-<Base title="Ideas · BipWatch" current="ideas" noindex description="Proposals for Bitcoin that do not have a BIP number yet: what they are, how they differ and how they are being received.">
-  <div class="shell page" data-pagefind-ignore="all">
+<Base title="Ideas · BipWatch" current="ideas" description="Proposals for Bitcoin that do not have a BIP number yet: what they are, how they differ and how they are being received.">
+  <div class="shell page">
     <header class="intro">
       <span class="eyebrow">Before a BIP number</span>
       <h1>Ideas being argued out</h1>
