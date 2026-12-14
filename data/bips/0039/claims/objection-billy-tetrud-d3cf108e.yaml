@@ -1,0 +1,25 @@
+id: objection-billy-tetrud-d3cf108e
+bip: 39
+kind: objection
+status: open
+area: design
+statement: Remove wordlist words that are a strict prefix of another word (such
+  as "add" with "addict" and "address"), as well as any other ambiguity between
+  words.
+subject:
+  name: Billy Tetrud
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAGpPWDbMH5VbLPVfrySvJLJjxWUvbphtCJFQUYvCOw++hvwDCw@mail.gmail.com/
+  type: mailing-list
+  title: bip39
+  date: 2022-01-18
+  retrieved: 2026-12-14
+  quote: I'd also like to see removal of words that are a strict subset of another
+    word. Words like add (which is a subset of addict and address).
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

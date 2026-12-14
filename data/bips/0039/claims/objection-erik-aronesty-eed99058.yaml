@@ -1,0 +1,27 @@
+id: objection-erik-aronesty-eed99058
+bip: 39
+kind: objection
+status: open
+area: design
+statement: Address ambiguity in the English wordlist, where pairs of adjacent
+  words read the same as other pairs when written without clear separation (e.g.
+  'art work' vs 'artwork', 'car danger' vs 'card anger').
+subject:
+  name: Erik Aronesty
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAJowKg+Wr0agLLGfCB=yAJrUn0tXWieyuoz2TFv6W1Ahj8Td2w@mail.gmail.com/
+  type: mailing-list
+  title: bip39
+  date: 2022-01-17
+  retrieved: 2026-12-14
+  quote: |-
+    really don't like that art, work, and artwork are 3 different words
+
+    would be nice to clean up adjacent ambiguity
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

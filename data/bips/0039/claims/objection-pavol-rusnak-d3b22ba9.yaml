@@ -1,0 +1,28 @@
+id: objection-pavol-rusnak-d3b22ba9
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: bip39 version field proposal
+statement: The proposed versioned mnemonic should be a separate standard rather
+  than an extension of BIP39, and should avoid 12, 15, 18, 21 or 24 word lengths
+  so its phrases cannot be confused with BIP39 mnemonics.
+subject:
+  name: Pavol Rusnak
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAF90Av=HqhdOfLpY1Pz8J2N7f_A+L_LDcni2Rx59Z5rNpsLksQ@mail.gmail.com/
+  type: mailing-list
+  title: Introducing a version field to BIP39 mnemonic phrases
+  date: 2024-01-13
+  retrieved: 2026-12-14
+  quote: |-
+    your experiments should be
+    different standard than BIP39.
+    I would like to keep the BIP39 base entropy layer "ossified".
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

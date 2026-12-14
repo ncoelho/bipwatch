@@ -1,0 +1,26 @@
+id: open-question-zmnscpxj-3c1b807d
+bip: 39
+kind: open-question
+status: open
+area: design
+part_of: timelocked address fidelity bond bip
+statement: Decide whether a fidelity bond used in one protocol (such as
+  JoinMarket) should be prevented from also being used in another (such as
+  Teleport).
+subject:
+  name: ZmnSCPxj
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/SWV1PDHijAF6FwWeobGDCqhvmd8Na8sZZ7Bdfq66g1UCBSNJCBWVFLG0NKfND01wd1gE7ZXjWirJZ3QBOm056o1iDkevl5GYz_sazwWIAGY=@protonmail.com/
+  type: mailing-list
+  title: "BIP proposal: Timelocked address fidelity bond for BIP39 seeds"
+  date: 2022-05-16
+  retrieved: 2026-12-14
+  quote: maybe we should disallow a fidelity bond used in JoinMarket from being
+    used in Teleport and vice versa
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

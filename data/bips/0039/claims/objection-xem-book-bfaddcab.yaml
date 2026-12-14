@@ -1,0 +1,25 @@
+id: objection-xem-book-bfaddcab
+bip: 39
+kind: objection
+status: open
+area: design
+statement: Address the complaint that the BIP 39 Japanese wordlist is
+  inconsistent and contains words that insult a person's appearance.
+subject:
+  name: XEM Book
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAJ9FwtAZMYjVnDj2awbYgJ1JEuQ43rwVq3jWWc5GUjeKoW7nqA@mail.gmail.com/
+  type: mailing-list
+  title: About the Japanese list defined in BIP39
+  date: 2023-02-15
+  retrieved: 2026-12-14
+  quote: |-
+    The Japanese language list currently defined in BIP39 is not consistent or
+    uniform, and includes insults to a person's appearance.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

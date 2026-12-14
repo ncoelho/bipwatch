@@ -1,0 +1,26 @@
+id: open-question-adamisz-798f77dd
+bip: 39
+kind: open-question
+status: open
+area: design
+part_of: timelocked address fidelity bond bip
+statement: Decide whether fidelity bond certificate signatures should carry
+  domain separation tags, so the same bond cannot be reused across different
+  applications such as Joinmarket and Teleport.
+subject:
+  name: AdamISZ
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/olCBTQ6jYBZcIxtLRZP32QmJrLF4j9jfzR5SSXwwUJp-J85H3usIGmNaWT5DIQV9DnuDEl9Noo9nEJ593dpgqipSRAwGkggCB0eHZhuD6nI=@protonmail.com/
+  type: mailing-list
+  title: "BIP proposal: Timelocked address fidelity bond for BIP39 seeds"
+  date: 2022-05-21
+  retrieved: 2026-12-14
+  quote: do we all agree that the correct solution (to whatever extent there is
+    one) is something like domain separation tags, as we discussed earlier?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: objection-s7r-aca9cda3
+bip: 39
+kind: objection
+status: addressed
+area: writing
+part_of: romanian wordlist
+statement: "Correct or remove specific problem words in the Romanian wordlist:
+  misspellings (adesiv), non-Romanian borrowings (walkman, web, yachting),
+  merged words (topmodel) and confusingly similar pairs (acvatic/acvaplanare)."
+subject:
+  name: s7r
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/3e1f87f0-f221-6e58-acd6-4312fc8ecb9b@sky-ip.org/
+  type: mailing-list
+  title: Bip-0039/Wordlist - Romanian
+  date: 2021-08-04
+  retrieved: 2026-12-14
+  quote: _acvatic_ and _acvaplanare_ - they are both independent words but very
+    close to each other while one is an adjective and one substantive. These two
+    for example break the "no confusing words" spec.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

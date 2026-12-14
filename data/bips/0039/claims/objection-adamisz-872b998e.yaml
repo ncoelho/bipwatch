@@ -1,0 +1,31 @@
+id: objection-adamisz-872b998e
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: timelocked address fidelity bond bip
+statement: Consider removing fidelity bond certificate signing from the
+  timelocked fidelity bond proposal and limiting it to address derivation, since
+  certificate signing does not need cross-wallet consensus and is a separate,
+  harder task.
+subject:
+  name: AdamISZ
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/6IPqvNW2vQcHQLhUgSmQQLqtnV0RGrsUfnoUMKgv0SDQpVvKh7PIqJOKNazzgEzGE2W5OHHrlEtmg9lapjbiSjTpUuxqPmsiFua2P_ZN_FY=@protonmail.com/
+  type: mailing-list
+  title: "BIP proposal: Timelocked address fidelity bond for BIP39 seeds"
+  date: 2022-05-10
+  retrieved: 2026-12-14
+  quote: >-
+    The abstract points out that the BIP contains both a definition of address
+    derivation, but also how to sign fidelity bond certificates.
+
+
+    My feeling is that the latter might be better not included?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

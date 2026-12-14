@@ -1,0 +1,24 @@
+id: task-aneesh-karve-6aa2d510
+bip: 39
+kind: task
+status: open
+area: research
+part_of: free seed mnemonics bip
+statement: Develop a proper complexity measure for validating user-supplied
+  'Free' seed mnemonics.
+subject:
+  name: Aneesh Karve
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/de66201a-b281-4a0c-a483-dc2ffd6978b2n@googlegroups.com/
+  type: mailing-list
+  title: "BIP-? : Free seed mnemonics for steganography and attack-resistance"
+  date: 2024-06-08
+  retrieved: 2026-12-14
+  quote: I could use your help on a proper seed complexity measure.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null
