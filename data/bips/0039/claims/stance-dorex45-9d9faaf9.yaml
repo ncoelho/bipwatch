@@ -1,0 +1,25 @@
+id: stance-dorex45-9d9faaf9
+bip: 39
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1391
+  title: "feat: add swahili wordlist to bip39"
+statement: Dorex45 approved the pull request adding a Swahili wordlist to BIP 39.
+subject:
+  name: Dorex45
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1391#pullrequestreview-2948354120
+  type: github
+  title: "feat: add swahili wordlist to bip39"
+  date: 2025-06-22
+  retrieved: 2026-12-14
+  quote: PR ACK
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

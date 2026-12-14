@@ -1,0 +1,25 @@
+id: stance-slush0-7b9616c7
+bip: 39
+kind: stance
+stance: ack
+scope: proposal
+statement: slush0 (Marek) considers BIP39 ready. He asks for the latest version
+  to be merged and its status changed from Draft to Accepted, noting it is
+  already implemented in Trezor, Multibit HD and bitcoinj 0.11.
+subject:
+  name: slush0
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17
+  type: github
+  title: BIP39 changes
+  date: 2014-02-07
+  retrieved: 2026-12-14
+  quote: Please merge the latest version of BIP39 and change status from Draft to
+    Accepted.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

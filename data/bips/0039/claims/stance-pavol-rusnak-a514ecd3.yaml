@@ -1,0 +1,28 @@
+id: stance-pavol-rusnak-a514ecd3
+bip: 39
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1047
+  title: "bip39: discourage from using localized wordlists"
+statement: Pavol Rusnak proposed amending BIP 39 with a paragraph discouraging
+  the use of non-English (localized) wordlists, which he considers usually a bad
+  idea.
+subject:
+  name: Pavol Rusnak
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1047
+  type: github
+  title: "bip39: discourage from using localized wordlists"
+  date: 2020-12-20
+  retrieved: 2026-12-14
+  quote: Add a paragraph which explains that using a non-English bip39 mnemonic is
+    usually a bad idea.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null
