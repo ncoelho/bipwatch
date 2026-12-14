@@ -1,0 +1,22 @@
+slug: psbt-level-musig2-sessions
+name: PSBT-level MuSig2 sessions with synthetic randomness
+summary: A signing device stores one secret rand_root per PSBT and derives each input/key nonce randomness as SHA256(rand_root || i || j). It recomputes and checks pubnonces in the second round, so per-input MuSig2 state need not be persisted.
+problem:
+  text: BIP 327 needs one stored signing session per input, so hardware signers with little persistent storage would have to cap the number of inputs.
+  quote:
+    text: it would require to persist state for an unbounded number of signing sessions, for example for a wallet that received a large number of small UTXOs. Persistent storage is often a scarce resource in embedded signing devices
+    by: salvatoshi
+    url: https://delvingbitcoin.org/t/state-minimization-in-musig2-signing-sessions/626/1
+layer: applications
+stage: drafting
+threads:
+  - https://delvingbitcoin.org/t/state-minimization-in-musig2-signing-sessions/626/1
+by:
+  - salvatoshi
+date: 2024-03-01
+related_bips:
+  - 327
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -16,13 +16,17 @@
  *   request a claim links to (subject.url, change.url, source.url), from the
  *   archive. Needs DATABASE_URL.
  *
+ * - ideas-activity.json: for every idea and debate, its threads' posts and
+ *   people (all time, last 7 and 30 days) and last post, from the archive.
+ *   Needs DATABASE_URL.
+ *
  * --optional: a missing bips clone or database skips that export with a
  * note instead of failing (as predev and prebuild run it).
  */
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import { findDataDir, loadAll } from '@bipwatch/data';
+import { findDataDir, loadAll, loadDebates, loadIdeas } from '@bipwatch/data';
 import { changelogEntries } from './bips/changelog.ts';
 import { bipsRepoDir, git, showFile, updateBipsRepo } from './bips/git.ts';
 import { specHistory, type SpecChange } from './bips/history.ts';
@@ -147,6 +151,30 @@ async function main() {
       writeFileSync(join(out, 'week.json'), `${JSON.stringify(week, null, 1)}\n`);
       console.log(`site-exports: week ${week.from} to ${week.to}: ${week.merged.length} merged, ${week.drafts.length} drafts, ${week.discussion.posts} posts.`);
     }
+    // Activity of each idea's and debate's threads, for /ideas/.
+    const groups = [
+      ...loadIdeas(dataDir).map((i) => ({ kind: 'ideas' as const, key: i.slug, urls: i.threads })),
+      ...loadDebates(dataDir).map((d) => ({ kind: 'debates' as const, key: d.slug, urls: d.threads ?? [] })),
+    ];
+    const activity = { generated_at: new Date().toISOString(), ideas: {} as Record<string, unknown>, debates: {} as Record<string, unknown> };
+    for (const g of groups) {
+      if (!g.urls.length) continue;
+      const { rows } = await db.query(
+        `WITH th AS (SELECT DISTINCT source, thread_key FROM documents WHERE url = ANY($1::text[]) AND thread_key IS NOT NULL)
+         SELECT count(*)::int AS posts, count(DISTINCT d.author)::int AS people,
+                count(DISTINCT d.author) FILTER (WHERE d.posted_at > now() - interval '7 days')::int AS people_7d,
+                count(DISTINCT d.author) FILTER (WHERE d.posted_at > now() - interval '30 days')::int AS people_30d,
+                count(*) FILTER (WHERE d.posted_at > now() - interval '30 days')::int AS posts_30d,
+                max(d.posted_at) AS last
+           FROM documents d JOIN th USING (source, thread_key)`,
+        [g.urls],
+      );
+      const r = rows[0];
+      if (r?.posts) activity[g.kind][g.key] = { posts: r.posts, people: r.people, people_7d: r.people_7d, people_30d: r.people_30d, posts_30d: r.posts_30d, last: new Date(r.last).toISOString().slice(0, 10) };
+    }
+    writeFileSync(join(out, 'ideas-activity.json'), `${JSON.stringify(activity, null, 1)}\n`);
+    console.log(`site-exports: activity for ${Object.keys(activity.ideas).length} ideas and ${Object.keys(activity.debates).length} debates.`);
+
     // The current difficulty period, for the consensus views (none until the chain workflow has run).
     try {
       const chain = await chainExport(db);

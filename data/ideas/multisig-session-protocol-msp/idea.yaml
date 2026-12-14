@@ -1,0 +1,21 @@
+slug: multisig-session-protocol-msp
+name: Multisig Session Protocol (MSP)
+summary: Cosigners authenticate ephemeral X25519 keys over a hostile relay using a shared short code and a committed-nonce short authentication string. Each side then assembles the descriptor itself and compares hashes, and exchanges PSBTs only for wallets both hold.
+problem:
+  text: Remote cosigners swap setup files and PSBTs by ad hoc channels, so a coordinator can substitute other cosigners' keys.
+  quote:
+    text: BIP-129 defines the multisig setup file, but no protocol defines how remote cosigners exchange it or PSBTs.
+    by: onedigitmoney
+    url: https://delvingbitcoin.org/t/multisig-session-protocol-draft-spec-for-remote-multisig-setup-and-signing-needs-review/3103/1
+layer: applications
+stage: proposed
+threads:
+  - https://delvingbitcoin.org/t/multisig-session-protocol-draft-spec-for-remote-multisig-setup-and-signing-needs-review/3103/1
+by:
+  - onedigitmoney
+date: 2026-11-21
+related_bips: []
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

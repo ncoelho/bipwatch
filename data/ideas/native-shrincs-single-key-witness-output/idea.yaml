@@ -1,0 +1,23 @@
+slug: native-shrincs-single-key-witness-output
+name: Native SHRINCS single-key witness output
+summary: A separate witness version whose output commits to a 48-byte SHRINCS public key. Spends reveal only that key and the signature, with a minimum witness of about 601 bytes. This saves the script and control block of a P2MR spend but gives up script flexibility.
+problem:
+  text: Single-key post-quantum spends through P2MR carry script and control block overhead on top of already large SHRINCS signatures.
+  quote:
+    text: does a dedicated native witness output save enough space to justify
+    by: MowBTC
+    url: https://gnusha.org/pi/bitcoindev/0bdc0e18-8e1f-4081-82c6-3aca40387aeen@googlegroups.com/
+layer: consensus
+stage: proposed
+threads:
+  - https://gnusha.org/pi/bitcoindev/0bdc0e18-8e1f-4081-82c6-3aca40387aeen@googlegroups.com/
+by:
+  - MowBTC
+date: 2026-12-04
+debate: ecc-break
+related_bips:
+  - 360
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

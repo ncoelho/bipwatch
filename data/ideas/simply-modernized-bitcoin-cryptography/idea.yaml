@@ -1,0 +1,24 @@
+slug: simply-modernized-bitcoin-cryptography
+name: Simply Modernized Bitcoin Cryptography
+summary: A P2MR output with a single 0xC0 leaf type that keeps all tapscript rules, including secp256k1 opcodes, and adds a SHRINCS signature check opcode plus Decaf448 Schnorr add and check opcodes. It has no tripwire or forced disabling, and wallets choose which signatures to use.
+problem:
+  text: How to add post-quantum and stronger classical signatures to Bitcoin without consensus forcing users into any migration stance.
+  quote:
+    text: There is a most non-obtrusive way to add modern cryptography to Bitcoin, without using consensus protocol to force users to take any of opinionated positions.
+    by: dr-orlovsky
+    url: https://delvingbitcoin.org/t/simply-modernized-bitcoin-cryptography/3459/1
+layer: consensus
+stage: proposed
+threads:
+  - https://delvingbitcoin.org/t/simply-modernized-bitcoin-cryptography/3459/1
+by:
+  - dr-orlovsky
+date: 2026-12-09
+debate: ecc-break
+approach: simply-modernized
+related_bips:
+  - 360
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

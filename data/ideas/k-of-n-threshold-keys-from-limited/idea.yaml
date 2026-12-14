@@ -1,0 +1,21 @@
+slug: k-of-n-threshold-keys-from-limited
+name: K-of-N threshold keys from limited shared secrets
+summary: Builds a K-of-N key by giving each subset of N-K+1 signers a shared secret, derived by ECDH (or multi-party ECDH with DLEQ proofs), and combining all these shards with MuSig2. Signing is plain MuSig2, and the shards can also seed Lightning shachain roots.
+problem:
+  text: FROST needs a setup with stored shares and its own signing protocol, and there is no proven FROST-in-MuSig2 scheme for k-of-n Lightning nodes.
+  quote:
+    text: Thus, while we already have a scheme for nested MuSig2 inside MuSig2, and this scheme has a proof of correctness, we still do not have FROST-in-MuSig2 scheme, much less a proof of its correctness.
+    by: ZmnSCPxj
+    url: https://delvingbitcoin.org/t/k-of-n-threshhold-key-generation-scheme-by-limited-shared-secrets/2623/1
+layer: applications
+stage: proposed
+threads:
+  - https://delvingbitcoin.org/t/k-of-n-threshhold-key-generation-scheme-by-limited-shared-secrets/2623/1
+by:
+  - ZmnSCPxj
+date: 2026-06-20
+related_bips: []
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

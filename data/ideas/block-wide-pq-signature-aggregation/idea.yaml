@@ -1,0 +1,21 @@
+slug: block-wide-pq-signature-aggregation
+name: Block-wide PQ signature aggregation via SNARKs
+summary: Miners or aggregator nodes would compress a block's hash-based PQ signatures into one flat-circuit SNARK proof. It suggests a stateless SPHINCS+C-style scheme, a block-height upgrade hook so SNARKv1 can be replaced by soft fork, and a NUMS-key tripwire.
+problem:
+  text: Post-quantum signatures are large, which would slow block propagation and make chain growth and archival node costs balloon.
+  quote:
+    text: PQ sigs are big but cheap to verify. The huge size slows down block propagation and puts bigger storage/bandwidth costs on archival nodes forever. What if we could compress these signatures with a PQ-SNARK?
+    by: conduition
+    url: https://delvingbitcoin.org/t/block-wide-signature-aggregation-via-snarks/2875/1
+layer: consensus
+stage: drafting
+threads:
+  - https://delvingbitcoin.org/t/block-wide-signature-aggregation-via-snarks/2875/1
+by:
+  - conduition
+date: 2026-09-04
+related_bips: []
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,500 @@
+threads:
+  - url: https://delvingbitcoin.org/t/2009-a-5-year-exit-for-the-early-p2pk-coins-instead-of-a-freeze-and-p2pk-spend-stats-2018-2026/3199/1
+    title: 2009. a 5 year exit for the early P2PK coins instead of a freeze, and P2PK spend stats 2018-2026
+    reason: Proposes a soft-fork rule that lets P2PK coins leave only through a script-hash-ordered queue under a fixed shared cap of 6.5 BTC per block, with on-chain posted exit transactions.
+    checked: 2026-12-14
+    verdict: idea
+    idea: 5-year-p2pk-exit-line
+  - url: https://delvingbitcoin.org/t/a-simple-backup-scheme-for-wallet-accounts/1607/1
+    title: A simple backup scheme for wallet accounts
+    reason: The thread drafts an encrypted backup scheme for descriptors and wallet policies, which was later specified as BIP 138, the BIP its posts cite most.
+    checked: 2026-12-14
+    verdict: numbered
+    bip: 138
+  - url: https://delvingbitcoin.org/t/a-stark-proof-of-bitcoins-utxo-set-at-block-972-500-with-circuits-proven-in-lean/3070/1
+    title: A STARK proof of Bitcoin's UTXO set at block 972,500, with circuits proven in Lean
+    reason: Announces a STARK proving project and its results for headers, block replay and the UTXO set. The planned Core patch is an implementation experiment, not a specified convention.
+    checked: 2026-12-14
+    verdict: not-idea
+  - url: https://delvingbitcoin.org/t/a-static-page-that-tells-if-an-addresss-key-is-already-public-and-at-least-129-973-btc-behind-keys-shown-only-on-bitcoin-cash/3255/1
+    title: A static page that tells if an address's key is already public, and at least 129,973 BTC behind keys shown only on Bitcoin Cash
+    reason: The thread announces a static checker tool and reports measurements of exposed keys; it proposes no protocol change or convention.
+    checked: 2026-12-14
+    verdict: not-idea
+  - url: https://delvingbitcoin.org/t/a-two-phases-approach-to-the-potential-cryptography-upgrade/3495/1
+    title: A two phases approach to the potential cryptography upgrade
+    reason: "Proposes a concrete two-phase soft fork: a P2MR-style output with new pubkey types committed now, and later enforcement of their verification only if a real threat appears."
+    checked: 2026-12-14
+    verdict: idea
+    idea: two-phase-cryptography-upgrade-securing
+  - url: https://delvingbitcoin.org/t/after-the-joint-statement-what-wallets-should-tell-everyday-users-about-quantum-exposure-right-now/3197/1
+    title: "After the joint statement: what wallets should tell everyday users about quantum exposure right now"
+    reason: A wallet support worker asks how to word user-facing advice on quantum exposure; the thread poses questions and proposes no new convention or change.
+    checked: 2026-12-14
+    verdict: not-idea
+  - url: https://delvingbitcoin.org/t/bip-draft-co-signer-spending-policies/2955/1
+    title: "[BIP Draft] Co-signer Spending Policies"
+    reason: Proposes a draft standard format for co-signer spending policies, with no BIP number, so wallets and co-signers can interoperate.
+    checked: 2026-12-14
+    verdict: idea
+    idea: co-signer-spending-policies
+  - url: https://delvingbitcoin.org/t/bitcoin-rs-an-independent-bitcoin-full-node-written-in-rust/2918/1
+    title: "Bitcoin-rs: an independent Bitcoin full node written in Rust"
+    reason: This is a software announcement of an independent Rust full node, with no proposed change or convention for Bitcoin.
+    checked: 2026-12-14
+    verdict: not-idea
+  - url: https://delvingbitcoin.org/t/block-wide-signature-aggregation-via-snarks/2875/1
+    title: Block-wide Signature Aggregation via SNARKs
+    reason: Proposes a design framework for block-wide aggregation of PQ signatures with SNARKs, including an upgrade hook and a tripwire, which no numbered BIP specifies.
+    checked: 2026-12-14
+    verdict: idea
+    idea: block-wide-pq-signature-aggregation
+  - url: https://delvingbitcoin.org/t/comparing-bitcoin-covenant-proposals-for-vaults/2877/1
+    title: Comparing Bitcoin Covenant Proposals for Vaults
+    reason: A comparative research report on covenant-based vault constructions, with no new proposal of its own.
+    checked: 2026-12-14
+    verdict: not-idea
+  - url: https://delvingbitcoin.org/t/decentralized-coinbase-payout-protocols-dcpp-a-framework-for-discussion/3060/1
+    title: "Decentralized Coinbase Payout Protocols (DCPP): A Framework for Discussion"
+    reason: A discussion write-up that analyses payout-griefing attacks on existing decentralized pool payout schemes and weighs options without settling on a concrete proposal.
+    checked: 2026-12-14
+    verdict: not-idea
+  - url: https://delvingbitcoin.org/t/depots-theft-proof-self-custodial-bitcoin-for-billions-of-users/2892/1
+    title: "Depots: Theft-Proof, Self-Custodial Bitcoin For Billions Of Users"
+    reason: Proposes a new layer-2 protocol (depots) for probabilistic off-chain Lightning channels built on CTV and CSFS, which no numbered BIP specifies.
+    checked: 2026-12-14
+    verdict: idea
+    idea: depots
+  - url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/1
+    title: Design for a Bitcoin cryptography upgrade
+    reason: "Proposes a new output type: a Merkle tree of scripts with SHRINCS and hybrid leaves, plus P-521 leaves guarded by a Tripwire. No numbered BIP specifies it."
+    checked: 2026-12-14
+    verdict: idea
+    idea: p2mr-output-with-shrincs-and-p-521
+  - url: https://delvingbitcoin.org/t/evidence-graded-settlement-handling-quantum-vulnerable-coins-without-a-freeze-spec-prototype-second-implementation/3615/1
+    title: "Evidence-graded settlement: handling quantum-vulnerable coins without a freeze (spec, prototype, second implementation)"
+    reason: Proposes a soft-fork settlement scheme for quantum-vulnerable coins as an alternative to freezes, with a spec and prototypes; it has no BIP number.
+    checked: 2026-12-14
+    verdict: idea
+    idea: evidence-graded-settlement
+  - url: https://delvingbitcoin.org/t/exnode-a-bitcoin-full-node-in-elixir-otp/3144/1
+    title: "Exnode: a Bitcoin Full Node in Elixir/OTP"
+    reason: A software project announcement describing an experimental full node implementation; it proposes no protocol change or convention.
+    checked: 2026-12-14
+    verdict: not-idea
+  - url: https://delvingbitcoin.org/t/exploiting-wallet-rebroadcast-to-link-addresses-to-node-ips-and-more/3123/1
+    title: Exploiting Wallet Rebroadcast to Link Addresses to Node IPs and More
+    reason: Security research showing that Bitcoin Core wallet rebroadcast leaks address-to-node links, with simulations. It lists existing mitigations and a PR but proposes no new BIP-level design.
+    checked: 2026-12-14
+    verdict: not-idea
+  - url: https://delvingbitcoin.org/t/gossip-observer-new-project-to-monitor-the-lightning-p2p-network/2105/1
+    title: "Gossip Observer: New project to monitor the Lightning P2P network"
+    reason: The thread announces a monitoring project and reports measurements of Lightning gossip propagation; it proposes no protocol change.
+    checked: 2026-12-14
+    verdict: not-idea
+  - url: https://delvingbitcoin.org/t/great-consensus-cleanup-revival/710/1
+    title: Great Consensus Cleanup Revival
+    reason: The thread revives the Great Consensus Cleanup, which is now specified as BIP 54 (Consensus Cleanup), mentioned in all 96 posts.
+    checked: 2026-12-14
+    verdict: numbered
+    bip: 54
+  - url: https://delvingbitcoin.org/t/handling-pq-signatures-on-the-stack/3128/1
+    title: Handling PQ signatures on the stack
+    reason: The thread lays out concrete design options for allowing PQ signatures larger than 520 bytes in a new tapscript version. No numbered BIP specifies this.
+    checked: 2026-12-14
+    verdict: idea
+    idea: handling-large-pq-signatures
+  - url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/1
+    title: "Hashcover: safeguard ECC break with mimimal change"
+    reason: Proposes a concrete soft-fork package, P2MR plus a SHRINCS verification opcode without a tripwire or P-521, that no numbered BIP specifies as a whole.
+    checked: 2026-12-14
+    verdict: idea
+    idea: hashcover
+  - url: https://delvingbitcoin.org/t/how-much-btc-sits-behind-keys-or-scripts-already-on-chain-block-975-019/3088/1
+    title: How much BTC sits behind keys or scripts already on chain (block 975,019)
+    reason: The thread reports measurements of how much BTC sits behind already-exposed keys or scripts, as data for the BIP 362 review, and proposes no new change.
+    checked: 2026-12-14
+    verdict: not-idea
+  - url: https://delvingbitcoin.org/t/implicit-deletions-and-improvements-in-utreexo-ibd/2881/1
+    title: Implicit Deletions and Improvements in Utreexo IBD
+    reason: Proposes a new Utreexo IBD method that uses SwiftSync hints to place leaves without explicit deletions. It builds on BIP 181/183 but is not specified by them.
+    checked: 2026-12-14
+    verdict: idea
+    idea: implicit-deletions-for-utreexo-ibd
+  - url: https://delvingbitcoin.org/t/introducing-naest-watch-only-wallets-and-stealth-addresses-for-post-quantum-bitcoin/3139/1
+    title: "Introducing NAEST: Watch-Only Wallets and Stealth Addresses for Post-Quantum Bitcoin"
+    reason: Proposes NAEST, a FAEST-based post-quantum signature construction that supports watch-only wallets and stealth addresses; it has no BIP number.
+    checked: 2026-12-14
+    verdict: idea
+    idea: naest-nested-faest
+  - url: https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166/1
+    title: Joint statement on post-quantum signature prioritization
+    reason: A statement of priorities announcing future proposals, with no concrete design yet to adopt or reject.
+    checked: 2026-12-14
+    verdict: not-idea
+  - url: https://delvingbitcoin.org/t/k-of-n-threshhold-key-generation-scheme-by-limited-shared-secrets/2623/1
+    title: K-of-N threshhold key generation scheme by limited shared secrets
+    reason: Proposes a concrete K-of-N threshold key scheme built from ECDH-derived shared secrets aggregated with MuSig2, not covered by any numbered BIP.
+    checked: 2026-12-14
+    verdict: idea
+    idea: k-of-n-threshold-keys-from-limited
+  - url: https://delvingbitcoin.org/t/missing-a-migration-deadline-should-not-cost-you-your-bitcoin/3225/1
+    title: Missing a migration deadline should not cost you your Bitcoin
+    reason: Proposes a consensus rule where pre-cutoff Taproot spends must carry a proof tying the wallet seed to the coin and payment, as a recovery path after a migration deadline.
+    checked: 2026-12-14
+    verdict: idea
+    idea: seed-linked-proof-for-spending
+  - url: https://delvingbitcoin.org/t/multisig-session-protocol-draft-spec-for-remote-multisig-setup-and-signing-needs-review/3103/1
+    title: "Multisig Session Protocol: draft spec for remote multisig setup and signing needs review"
+    reason: Proposes a concrete wallet protocol for authenticated remote multisig setup and PSBT exchange between cosigners, not specified by any numbered BIP.
+    checked: 2026-12-14
+    verdict: idea
+    idea: multisig-session-protocol-msp
+  - url: https://delvingbitcoin.org/t/on-muscling-the-crypto-agility-iq-of-the-community/3186/1
+    title: On muscling the crypto-agility IQ of the community
+    reason: An opinion essay on AI-driven cryptanalysis that ends in open questions for the community, without proposing a concrete design or convention.
+    checked: 2026-12-14
+    verdict: not-idea
+  - url: https://delvingbitcoin.org/t/op-cc-a-simple-introspection-opcode-to-enable-cheaper-consolidations/2177/1
+    title: "OP_CC: A simple introspection opcode to enable cheaper consolidations"
+    reason: Proposes a new Tapscript introspection opcode, OP_CC, to let repeated-scriptPubKey inputs skip signatures; no numbered BIP specifies it.
+    checked: 2026-12-14
+    verdict: idea
+    idea: op-cc-op-checkconsolidation
+  - url: https://delvingbitcoin.org/t/p2share-how-to-turn-any-network-or-testnet-into-a-bitcoin-miner/2093/1
+    title: "P2share: how to turn any network (or testnet!) into a bitcoin miner"
+    reason: Proposes a concrete design for a sharechain mining network that pays each Bitcoin block reward to one randomly selected shareholder and can test new features.
+    checked: 2026-12-14
+    verdict: idea
+    idea: p2share
+  - url: https://delvingbitcoin.org/t/pqc-output-type-discussion/2749/1
+    title: PQC output type discussion
+    reason: The first post surveys and compares several proposed post-quantum output types and variants to gather discussion in one place, rather than proposing one design.
+    checked: 2026-12-14
+    verdict: not-idea
+  - url: https://delvingbitcoin.org/t/pqln-post-quantum-security-for-the-bitcoin-lightning-networks-off-chain-surfaces/2893/1
+    title: "PQLN: Post-Quantum Security for the Bitcoin Lightning Network's Off-Chain Surfaces"
+    reason: Proposes concrete hybrid post-quantum changes to Lightning gossip, transport, invoices, offers and onion, with an implementation; no numbered BIP covers this.
+    checked: 2026-12-14
+    verdict: idea
+    idea: pqln
+  - url: https://delvingbitcoin.org/t/pqop-preserving-historical-bitcoin-ownership-through-confidential-pre-quantum-commitments/3306/1
+    title: "PQOP: Preserving Historical Bitcoin Ownership Through Confidential Pre-Quantum Commitments"
+    reason: The thread proposes a concrete soft-fork recovery scheme for legacy coins, built on confidential timestamped ownership commitments made before a quantum break.
+    checked: 2026-12-14
+    verdict: idea
+    idea: pqop-pre-quantum-ownership-preservation
+  - url: https://delvingbitcoin.org/t/practical-quantum-safe-bitcoin/3228/1
+    title: Practical Quantum Safe Bitcoin
+    reason: It proposes concrete script constructions (PQSB-legacy and PQSB-segwit) that wallets could adopt for quantum-safe spends without a soft fork.
+    checked: 2026-12-14
+    verdict: idea
+    idea: pqsb-practical-quantum-safe-bitcoin
+  - url: https://delvingbitcoin.org/t/proof-of-work-based-signet-faucet/937/1
+    title: Proof-of-work based signet faucet
+    reason: Anthony Towns demonstrates an OP_CAT script and tool for a signet faucet. It is a project showcase, not a proposed protocol change or convention for a BIP.
+    checked: 2026-12-14
+    verdict: not-idea
+  - url: https://delvingbitcoin.org/t/propagation-delay-and-mining-centralization-modeling-stale-rates/2110/1
+    title: "Propagation Delay and Mining Centralization: Modeling Stale Rates"
+    reason: The thread presents a model and simulation of how block propagation delay affects stale rates and mining centralization, with no concrete proposal.
+    checked: 2026-12-14
+    verdict: not-idea
+  - url: https://delvingbitcoin.org/t/psbt-musig2-coordination-over-nostr-relays-transport-invariants-for-nonce-safety-under-at-least-once-delivery/2852/1
+    title: "PSBT/MuSig2 coordination over Nostr relays: transport invariants for nonce safety under at-least-once delivery"
+    reason: It sketches a concrete transport design for PSBT and MuSig2 signing rounds over Nostr relays, with stated invariants, that wallets could adopt or reject.
+    checked: 2026-12-14
+    verdict: idea
+    idea: psbt-musig2-coordination-over-nostr
+  - url: https://delvingbitcoin.org/t/qcap-a-bitcoin-native-quantum-canary-alert/2498/1
+    title: "QCAP: A Bitcoin-Native Quantum Canary Alert"
+    reason: Proposes a concrete multi-party protocol for building a Bitcoin taproot canary address that a quantum computer could claim by breaking a weaker curve.
+    checked: 2026-12-14
+    verdict: idea
+    idea: qcap-quantum-canary-address-generation
+  - url: https://delvingbitcoin.org/t/reducing-bitcoin-full-node-storage-without-consensus-changes/2790/1
+    title: Reducing Bitcoin Full Node Storage Without Consensus Changes
+    reason: This is an announcement of a node software fork (BitcoinRocks) with local storage changes, not a proposal for a cross-implementation standard or BIP.
+    checked: 2026-12-14
+    verdict: not-idea
+  - url: https://delvingbitcoin.org/t/reducing-the-stateless-shrincs-signature-size-constructions-trade-offs-and-open-research/3454/1
+    title: "Reducing the stateless SHRINCS signature size: constructions, trade-offs, and open research"
+    reason: "It proposes concrete changes to the stateless SHRINCS signature: a mixed-layer construction and a shared top certificate across inputs signed with one key."
+    checked: 2026-12-14
+    verdict: idea
+    idea: smaller-stateless-shrincs-mixed-layers
+  - url: https://delvingbitcoin.org/t/scaling-noncustodial-mining-payouts-with-ctv/1753/1
+    title: Scaling Noncustodial Mining Payouts with CTV
+    reason: Proposes a concrete payout design where pool coinbases commit via CTV to fanout transactions; BIP 119 defines CTV but does not specify this convention.
+    checked: 2026-12-14
+    verdict: idea
+    idea: ctv-coinbase-fanout-for-noncustodial
+  - url: https://delvingbitcoin.org/t/segwit-commitment-to-post-quantum-witness-data/2702/1
+    title: Segwit commitment to post-quantum witness data?
+    reason: "Proposes a concrete consensus design: committing to an input's post-quantum witness data inside its segwit witness so wtxid stays the sole identifier."
+    checked: 2026-12-14
+    verdict: idea
+    idea: segwit-commitment-to-post-quantum
+  - url: https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288/1
+    title: Separate leaf types for ECC and PQC scripts
+    reason: Proposes a new output type with separate ECC and PQC script leaf versions, optional sequential SHRINCS+ECC hybrids, and ECC disabling limited to ECC leaves.
+    checked: 2026-12-14
+    verdict: idea
+    idea: separate-leaf-types-for-ecc-and-pqc
+  - url: https://delvingbitcoin.org/t/shielded-bitcoin-private-transfers-on-the-bitcoin-l1/2912/1
+    title: "Shielded Bitcoin: Private Transfers on the Bitcoin L1"
+    reason: Proposes a concrete metaprotocol for shielded transfers that uses Bitcoin for data publication and ordering, with no numbered BIP covering it.
+    checked: 2026-12-14
+    verdict: idea
+    idea: shielded-bitcoin
+  - url: https://delvingbitcoin.org/t/shorter-combined-secp256k1-p-521-signatures/3493/1
+    title: Shorter combined secp256k1+p-521 signatures
+    reason: The thread offers a concrete encoding for hybrid secp256k1+P-521 Schnorr signatures that a BIP could specify, though the author calls it an observation rather than a proposal.
+    checked: 2026-12-14
+    verdict: idea
+    idea: shared-e-hybrid-secp256k1-p-521-schnorr
+  - url: https://delvingbitcoin.org/t/should-wallets-default-to-taproot-or-segwit-receive-addresses-while-some-services-still-reject-bc1p/3056/1
+    title: Should wallets default to Taproot or SegWit receive addresses while some services still reject bc1p?
+    reason: A support-side question asking wallet teams about default receive address types, with no concrete proposal to adopt or reject.
+    checked: 2026-12-14
+    verdict: not-idea
+  - url: https://delvingbitcoin.org/t/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups/2158/1
+    title: "SHRINCS: 324-byte stateful post-quantum signatures with static backups"
+    reason: Proposes SHRINCS, a new hash-based post-quantum signature scheme for Bitcoin that no numbered BIP specifies and that is not yet listed on its own.
+    checked: 2026-12-14
+    verdict: idea
+    idea: shrincs
+  - url: https://delvingbitcoin.org/t/silent-payments-coinbase/2833/1
+    title: Silent Payments coinbase
+    reason: Proposes a new convention adapting BIP 352 Silent Payments to coinbase payouts, which no numbered BIP specifies.
+    checked: 2026-12-14
+    verdict: idea
+    idea: silent-payments-coinbase-spc
+  - url: https://delvingbitcoin.org/t/silent-payments-for-multiparty-wallets/2960/1
+    title: Silent Payments for Multiparty Wallets
+    reason: Proposes a protocol (weighted ECDH plus AggDLEQ) letting MuSig2/FROST multiparty wallets send Silent Payments, something BIP 352 does not specify.
+    checked: 2026-12-14
+    verdict: idea
+    idea: silent-payments-for-multiparty-wallets
+  - url: https://delvingbitcoin.org/t/silent-payments-light-client-protocol/891/1
+    title: "Silent Payments: Light Client Protocol"
+    reason: Proposes a draft light client protocol for Silent Payments (tweak index, taproot-only filters, simplified UTXOs) not specified by a numbered BIP.
+    checked: 2026-12-14
+    verdict: idea
+    idea: silent-payments-light-client-protocol
+  - url: https://delvingbitcoin.org/t/simply-modernized-bitcoin-cryptography/3459/1
+    title: Simply Modernized Bitcoin Cryptography
+    reason: "Proposes a concrete minimal soft fork: P2MR with one leaf type plus SHRINCS and Decaf448 Schnorr opcodes, leaving signature choice to wallets."
+    checked: 2026-12-14
+    verdict: idea
+    idea: simply-modernized-bitcoin-cryptography
+  - url: https://delvingbitcoin.org/t/softfork-before-gta-vi/2913/1
+    title: Softfork before GTA VI?
+    reason: An opinion piece asking about softfork momentum and planning for covenants and BIP 54, with no concrete proposal of its own.
+    checked: 2026-12-14
+    verdict: not-idea
+  - url: https://delvingbitcoin.org/t/some-thoughts-on-tripwire/3527/1
+    title: Some thoughts on Tripwire
+    reason: An opinion piece weighing mandatory versus opt-in Tripwire and quoting others' proposals, without putting forward a new concrete design of its own.
+    checked: 2026-12-14
+    verdict: not-idea
+  - url: https://delvingbitcoin.org/t/standardizing-an-exposure-classification-for-existing-outputs-pre-bip/2866/1
+    title: Standardizing an exposure classification for existing outputs (pre-BIP)
+    reason: Proposes a draft standard classifying existing outputs by public key exposure level, a convention no numbered BIP specifies.
+    checked: 2026-12-14
+    verdict: idea
+    idea: exposure-classification-for-existing
+  - url: https://delvingbitcoin.org/t/state-minimization-in-musig2-signing-sessions/626/1
+    title: State minimization in MuSig2 signing sessions
+    reason: Proposes a convention built on BIP 327 for PSBT-level MuSig2 signing sessions with synthetic nonce randomness, which no numbered BIP specifies.
+    checked: 2026-12-14
+    verdict: idea
+    idea: psbt-level-musig2-sessions
+  - url: https://delvingbitcoin.org/t/stats-on-compact-block-reconstructions/1052/1
+    title: Stats on compact block reconstructions
+    reason: The thread shares measurements of compact block reconstruction rates and timings from monitoring nodes, with no new proposal of its own.
+    checked: 2026-12-14
+    verdict: not-idea
+  - url: https://delvingbitcoin.org/t/swiftsync-speeding-up-ibd-with-pre-generated-hints-poc/1562/1
+    title: SwiftSync -- Speeding up IBD with pre-generated hints (PoC)
+    reason: Proposes SwiftSync, a new way to validate blocks during initial block download using pre-generated hints, with a proof-of-concept. No numbered BIP specifies it.
+    checked: 2026-12-14
+    verdict: idea
+    idea: swiftsync
+  - url: https://delvingbitcoin.org/t/tcp-hole-punching-for-bitcoin-nodes-behind-home-nats/2497/1
+    title: TCP hole punching for Bitcoin nodes behind home NATs?
+    reason: Proposes a P2P convention for connecting unreachable home nodes via TCP hole punching with a coordinator node advertised by a service flag; no numbered BIP covers it.
+    checked: 2026-12-14
+    verdict: idea
+    idea: tcp-hole-punching-for-home-nodes
+  - url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/1
+    title: The need for an expectation of ECC disabling in new output types
+    reason: Pieter Wuille defends the mandatory Tripwire and ECC-disabling expectation of the already listed P2MR design with SHRINCS and P-521 leaves.
+    checked: 2026-12-14
+    verdict: idea
+    idea: p2mr-output-with-shrincs-and-p-521
+  - url: https://delvingbitcoin.org/t/the-squeezing-effect-of-post-quantum-signatures-on-bitcoin-block-capacity/3574/1
+    title: The Squeezing Effect of Post-Quantum Signatures on Bitcoin Block Capacity
+    reason: The thread presents research measurements of how PQ signature sizes reduce block capacity, without proposing a concrete change.
+    checked: 2026-12-14
+    verdict: not-idea
+  - url: https://delvingbitcoin.org/t/thoughts-on-a-network-policy-for-quantum-vulnerable-utxos-long-exposure-quantum-attacks/2111/1
+    title: Thoughts on a network policy for quantum-vulnerable UTXOs (long-exposure quantum attacks)
+    reason: The post lists options for handling quantum-vulnerable UTXOs (freeze, rate-limit, cold sleep) and asks for opinions, without settling on one concrete proposal.
+    checked: 2026-12-14
+    verdict: not-idea
+  - url: https://delvingbitcoin.org/t/towards-a-k-of-n-lightning-network-node/2395/1
+    title: Towards A K-of-N Lightning Network Node
+    reason: "Proposes a BOLT change: a no_more_shachains feature bit pair that drops the shachain requirement for revocation keys, so k-of-n Lightning nodes become possible."
+    checked: 2026-12-14
+    verdict: idea
+    idea: no-more-shachains-for-k-of-n-lightning
+  - url: https://delvingbitcoin.org/t/transaction-rate-limiting/2744/1
+    title: Transaction rate-limiting
+    reason: Announces a merged Bitcoin Core PR on transaction relay rate-limiting and recounts its history; it is an implementation change, not a proposal for a BIP.
+    checked: 2026-12-14
+    verdict: not-idea
+  - url: https://delvingbitcoin.org/t/unspendable-keys-in-descriptors/304/1
+    title: Unspendable keys in descriptors
+    reason: Proposes a descriptor convention (new KEY expression or fragment) for provably unspendable taproot internal keys, which no numbered BIP specifies.
+    checked: 2026-12-14
+    verdict: idea
+    idea: unspendable-keys-in-descriptors
+  - url: https://delvingbitcoin.org/t/we-made-the-bitcoin-dev-mailing-list-readable-15-years-24-699-messages/2985/1
+    title: "We made the bitcoin-dev mailing list readable: 15 years, 24,699 messages"
+    reason: Announces a readable mirror of the bitcoin-dev archive, a tool for reading the list rather than a proposal for Bitcoin.
+    checked: 2026-12-14
+    verdict: not-idea
+  - url: https://delvingbitcoin.org/t/what-does-post-quantum-actually-mean-for-a-bitcoin-l2-when-settlement-still-happens-on-a-non-pq-l1/2715/1
+    title: What does "post-quantum" actually mean for a Bitcoin L2 when settlement still happens on a non-PQ L1?
+    reason: The thread is a framing question about what post-quantum means for L2s settling on a non-PQ L1, and it proposes no concrete design that people could adopt or reject.
+    checked: 2026-12-14
+    verdict: not-idea
+  - url: https://delvingbitcoin.org/t/what-is-the-importance-of-running-a-node/2079/1
+    title: What is the importance of running a node?
+    reason: An opinion question about why individuals should run a node, with no concrete proposal to adopt or reject.
+    checked: 2026-12-14
+    verdict: not-idea
+  - url: https://delvingbitcoin.org/t/what-survives-an-elliptic-curve-break-ownership-recovery-and-migration-of-existing-coins/3637/1
+    title: What survives an elliptic-curve break? Ownership, recovery, and migration of existing coins
+    reason: Alongside a survey and a census, it proposes a concrete consensus rule that rate-limits spends from exposed legacy coins while keeping the remainder under its original authority.
+    checked: 2026-12-14
+    verdict: idea
+    idea: bounded-irreversible-loss-for-exposed
+  - url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/1
+    title: Why Bitcoin needs to move off secp256k1 quickly
+    reason: An argument that Bitcoin must urgently migrate off secp256k1 after a reported attack; it assesses risk but proposes no concrete design.
+    checked: 2026-12-14
+    verdict: not-idea
+  - url: https://gnusha.org/pi/bitcoindev/-w8D4WbD7zY2bfYQIES40iBZQWbZx6ab-S6EW8tWsMEFaHO9NEOLUkte_MZZgNQDd0pljCM2wD1Ccnk3BfjwLPgCiVz-NfTwjHJ4aZHUqUw=@proton.me/
+    title: "SHRINCS: an efficient hash-based signature scheme for Bitcoin (first draft)"
+    reason: The thread presents a draft BIP for the SHRINCS signature scheme, which is already listed as an idea and has no BIP number yet.
+    checked: 2026-12-14
+    verdict: idea
+    idea: shrincs
+  - url: https://gnusha.org/pi/bitcoindev/010001a06dd4cdd9-b8082042-8750-4e9a-917e-2053c919e4c4-000000@email.amazonses.com/
+    title: Standardizing public key exposure classification for existing outputs
+    reason: Cross-post by the same author of the already listed exposure classification draft, with the same four levels and fail-closed rule.
+    checked: 2026-12-14
+    verdict: idea
+    idea: exposure-classification-for-existing
+  - url: https://gnusha.org/pi/bitcoindev/0bdc0e18-8e1f-4081-82c6-3aca40387aeen@googlegroups.com/
+    title: "[RFC] Is a native SHRINCS single-key output worth a separate witness version?"
+    reason: Sketches a concrete new witness output type that commits directly to a SHRINCS public key, offered as an alternative to P2MR plus a signature opcode.
+    checked: 2026-12-14
+    verdict: idea
+    idea: native-shrincs-single-key-witness-output
+  - url: https://gnusha.org/pi/bitcoindev/3cfa2ee0-07ae-43db-8664-a817af477c95@murch.one/
+    title: "RFC: Two years of BIP Editing, time for some new faces?"
+    reason: Meta discussion about BIP Editor staffing and the BIP process, not a proposal for a change to Bitcoin.
+    checked: 2026-12-14
+    verdict: not-idea
+  - url: https://gnusha.org/pi/bitcoindev/3E4E6F84-74C2-49EF-9191-37E10E8B120D@jeanpablo.jp/
+    title: "[BIP Proposal] mr() Output Script Descriptors"
+    reason: A draft BIP, still without a number, that defines an mr() output script descriptor for the P2MR outputs of BIP 360.
+    checked: 2026-12-14
+    verdict: idea
+    idea: mr-output-script-descriptors
+  - url: https://gnusha.org/pi/bitcoindev/40a9f73d-481f-47e6-a64b-acfb2c7f4fa8n@googlegroups.com/
+    title: Quantum Landmines and Vulnerable Coin Auctions
+    reason: "Proposes soft-fork rules for post-qday legacy spends: collateral, commit/reveal landmines and auctions that let others claim an attacker's collateral."
+    checked: 2026-12-14
+    verdict: idea
+    idea: quantum-landmines-and-vulnerable-coin
+  - url: https://gnusha.org/pi/bitcoindev/9463348c-b2ec-4c6f-b9ec-2e9e2fc7d105n@googlegroups.com/
+    title: BIP Draft Post-Quantum Address Format (bc1z) using ML-DSA-65
+    reason: Proposes a new witness version 2 output committing to an ML-DSA-65 public key hash, which no numbered BIP specifies.
+    checked: 2026-12-14
+    verdict: idea
+    idea: bc1z-post-quantum-address-format
+  - url: https://gnusha.org/pi/bitcoindev/9dd171c9-e4fa-4b4d-b0d6-33bc46e48b30n@googlegroups.com/
+    title: "Lichen: L2s In CHannels ENforced on bitcoin"
+    reason: The thread proposes a concrete layer-2 design, hub-and-user 2-of-2 contracts with BitVMX-enforced withdrawals, which needs no soft fork and no numbered BIP covers.
+    checked: 2026-12-14
+    verdict: idea
+    idea: lichen-l2s-in-channels-enforced
+  - url: https://gnusha.org/pi/bitcoindev/B36DCBE7-BF53-485D-B53F-2B42E9FF1B1A@gmail.com/
+    title: Post-quantum spend paths for physical bitcoins (Casascius minikeys)
+    reason: "Proposes a consensus spend path for legacy outputs: a hash-based ZK proof of the SHA-256 preimage (minikey) behind the private key, distinct from BIP 361's BIP 39 seed recovery."
+    checked: 2026-12-14
+    verdict: idea
+    idea: hash-preimage-zk-recovery-for-minikey
+  - url: https://gnusha.org/pi/bitcoindev/c95c51cb-3826-40c8-9945-f6487ccfaeaf@murch.one/
+    title: Joint statement on post-quantum signature prioritization
+    reason: A statement of priorities announcing future proposals, with no concrete design to adopt or reject yet.
+    checked: 2026-12-14
+    verdict: not-idea
+  - url: https://gnusha.org/pi/bitcoindev/CADL_X_fpv-aXBxX+eJ_EVTirkAJGyPRUNqOCYdz5um8zu6ma5Q@mail.gmail.com/
+    title: A Post Quantum Migration Proposal
+    reason: This thread became BIP 361 (Post Quantum Migration and Legacy Signature Sunset); corrected by hand from idea.
+    checked: 2026-12-14
+    verdict: numbered
+    bip: 361
+  - url: https://gnusha.org/pi/bitcoindev/CAO3Pvs_sXvnAVzVbzUmhFggqbYe6jcc571g=YVacoKiDxAqPXQ@mail.gmail.com/
+    title: Keeping the Hybrid Dream Alive w/ a Bigger Curve for Bitcoin
+    reason: Proposes a concrete new 384-bit Koblitz curve, secp384k1, for hybrid classical+PQ signatures in a new output type, along with a path for migrating keys to it.
+    checked: 2026-12-14
+    verdict: idea
+    idea: secp384k1
+  - url: https://gnusha.org/pi/bitcoindev/CAPR5oBOVkQAy5aOVM-dCtJvEcw_PSqV_De3z234Yph+n7PFGWQ@mail.gmail.com/
+    title: "[BIP Proposal] Canonical Form for Output Script Descriptors"
+    reason: Proposes a new descriptor convention, a canonical textual form, that no numbered BIP specifies yet.
+    checked: 2026-12-14
+    verdict: idea
+    idea: canonical-form-for-output-script
+  - url: https://gnusha.org/pi/bitcoindev/CmNC-9nAajMwaJi6dHTdlpgjzLZazPlMjGAxNT8DJXAnyw2sUKCygJJU4BLqaF8OYw3carG_pt1Rriqu66OG3wQ8u2itVlJCFo1AhI3V4es=@protonmail.com/
+    title: "[BIP Draft] P2P UTXO Set Sharing"
+    reason: A draft BIP without a number that proposes a new service bit and P2P messages for sharing UTXO set snapshots for assumeutxo.
+    checked: 2026-12-14
+    verdict: idea
+    idea: p2p-utxo-set-sharing
+  - url: https://gnusha.org/pi/bitcoindev/d92f1615-368b-4406-b326-a1799c72a555n@googlegroups.com/
+    title: "[BIP Proposal] Stale Tip Relay"
+    reason: Proposes a new opt-in P2P message, staletip, with a draft BIP that has no number yet.
+    checked: 2026-12-14
+    verdict: idea
+    idea: stale-tip-relay-staletip
+  - url: https://gnusha.org/pi/bitcoindev/fdc76ccc-e3fc-4c94-8601-602c5f95c74bn@googlegroups.com/
+    title: "[RFC] Miner-Triggered Post-Quantum Activation with a Minimum Migration Period"
+    reason: "Proposes a concrete activation mechanism: legacy-signature restrictions are deployed dormant and miners can trigger them after a minimum migration period."
+    checked: 2026-12-14
+    verdict: idea
+    idea: miner-triggered-pq-activation
+  - url: https://gnusha.org/pi/bitcoindev/ruufSzDPIml1W5hF-m_IJLeBzuhqey6CGe7-zT1WwY4vlhVj_5NJTSalz43T4ZlZgXs3sDesW61FaU_asfj39Ri1QgSXtz7-OekEt6bbTvo=@proton.me/
+    title: DropKick ⚽️ - A minimal commit/reveal PQ rescue protocol
+    reason: Proposes a concrete soft-fork commit/reveal rescue protocol for legacy coins after Q-day, not covered by any numbered BIP or listed idea.
+    checked: 2026-12-14
+    verdict: idea
+    idea: dropkick
+  - url: https://gnusha.org/pi/bitcoindev/SN6PR12MB2735280A252DD62231D1320AA523A@SN6PR12MB2735.namprd12.prod.outlook.com/
+    title: "[BIP Proposal] No burn, Quantum Migration Proposal, Quantum Secure Asset Verification & Escrow (QSAVE)"
+    reason: A draft BIP proposing a protective-custody fund for quantum-vulnerable coins as an alternative to burning them or letting them be taken; no numbered BIP covers this.
+    checked: 2026-12-14
+    verdict: idea
+    idea: qsave-quantum-secure-asset-verification
+  - url: https://gnusha.org/pi/bitcoindev/yHRpA2LEJ2AugT4W2KiWO3ggSims4GuHBkr6rWtE-e1uVC2wh3ZqD4bUDyxXq1iEuPrezhZZeqDoG7uBLNvjbW0sk_UTorI1Pkz6LcKhXRA=@wuille.net/
+    title: "Giving teeth to expected EC disabling: P2XX(-T)(-ML)"
+    reason: Proposes consensus triggers, a NUMS-spend Tripwire and a miner-signalled Lockdown, that disable EC paths in a new post-quantum output type.
+    checked: 2026-12-14
+    verdict: idea
+    idea: tripwire-and-miner-lockdown-for-ec

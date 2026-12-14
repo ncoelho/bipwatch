@@ -1,0 +1,71 @@
+name: ideas
+
+# Ideas step 3 (docs/plans/ideas.md): every day, read the Delving and
+# bitcoin-dev threads that became candidates (4 posts from 2 people in the
+# last 90 days, no BIP number in the title) since the last run, and write an
+# idea for each one that proposes something no numbered BIP specifies. Every
+# thread is read once (data/ideas/screened.yaml), every problem quote is
+# checked against its post, and the pull request merges itself once
+# validation passes; the ideas land pending review.
+#
+# Off with the extract workflow (EXTRACT_ENABLED). Spend per run is capped by
+# IDEAS_BUDGET_TOKENS (billed tokens, default 300000); a quiet day reads a
+# thread or two.
+
+on:
+  schedule:
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: ideas
+  cancel-in-progress: false
+
+jobs:
+  ideas:
+    if: vars.EXTRACT_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - name: Fetch bitcoin/bips history
+        run: git clone --no-checkout https://github.com/bitcoin/bips.git ../bips
+      - uses: ./.github/actions/setup
+
+      - name: Screen new candidate threads
+        id: run
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BUDGET: ${{ vars.IDEAS_BUDGET_TOKENS || '300000' }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ] || [ -z "$DATABASE_URL" ]; then
+            echo "::error::EXTRACT_ENABLED is true but ANTHROPIC_API_KEY or DATABASE_URL is not set"; exit 1
+          fi
+          npm run ideas -- --budget "$BUDGET" --summary "$RUNNER_TEMP/summary.md"
+          if [ -f "$RUNNER_TEMP/summary.md" ]; then echo "ideas=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Validate
+        if: steps.run.outputs.ideas == 'true'
+        run: npm run validate -- --bips ../bips
+
+      - name: Open the pull request
+        id: cpr
+        if: steps.run.outputs.ideas == 'true'
+        uses: peter-evans/create-pull-request@v8
+        with:
+          token: ${{ secrets.BOT_TOKEN }}
+          branch: bot/ideas/run-${{ github.run_id }}
+          add-paths: data/ideas/**
+          commit-message: 'Ideas: new ideas from the archive, pending review'
+          title: 'Ideas: new ideas from the archive, pending review'
+          body-path: ${{ runner.temp }}/summary.md
+          labels: claims, auto-accept
+
+      - name: Enable auto-merge
+        if: steps.cpr.outputs.pull-request-number && steps.cpr.outputs.pull-request-operation != 'closed'
+        env:
+          GH_TOKEN: ${{ secrets.BOT_TOKEN }}
+        run: gh pr merge "${{ steps.cpr.outputs.pull-request-number }}" --repo "$GITHUB_REPOSITORY" --auto --squash --delete-branch

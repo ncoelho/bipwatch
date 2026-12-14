@@ -1,0 +1,23 @@
+slug: silent-payments-light-client-protocol
+name: Silent Payments Light Client Protocol
+summary: "A draft specification for Silent Payments light clients: indexing servers serve per-block tweaks (with cut-through and dust filtering), taproot-only BIP 158 filters and simplified UTXOs, so clients scan without revealing more than which block they want."
+problem:
+  text: Light clients receiving silent payments face heavy computation and bandwidth costs, and must scan without leaking privacy to indexing servers.
+  quote:
+    text: The specification was designed with two goals in mind. (1) Reduce the computational burden for light clients, and (2) Minimise the bandwidth requirements.
+    by: setavenger
+    url: https://delvingbitcoin.org/t/silent-payments-light-client-protocol/891/1
+layer: applications
+stage: proposed
+threads:
+  - https://delvingbitcoin.org/t/silent-payments-light-client-protocol/891/1
+by:
+  - setavenger
+date: 2024-05-21
+related_bips:
+  - 352
+  - 158
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

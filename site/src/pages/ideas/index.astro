@@ -1,23 +1,52 @@
 ---
-import { loadDebateStances, loadDebates } from '@bipwatch/data';
+import { loadDebateStances, loadDebates, loadIdeas, loadIdeasActivity, type Idea } from '@bipwatch/data';
 import SentimentBar from '../../components/SentimentBar.astro';
 import Base from '../../layouts/Base.astro';
-import { day, isPending } from '../../lib/debates.ts';
+import { bipHref } from '../../lib/view.ts';
+import { day, isPending, split } from '../../lib/debates.ts';
+import { LAYER, STAGE } from '../../lib/ideas.ts';
 
-// Ideas before they have a BIP number. For now the debates: one problem with
-// several competing answers, curated from the archive (docs/plans/ideas.md,
-// step 1). The board of single ideas comes with detection (step 3).
+// Ideas before they have a BIP number (docs/plans/ideas.md): the debates
+// first (one problem, competing approaches), then the single ideas found in
+// the archive each night: the most discussed, the new ones, and all of them.
+// Activity comes from data/generated/ideas-activity.json (site-exports).
 // Unlisted for now (owner, 2026-12-14): no nav item, noindex and left out of
 // search, so only people with the URL find it.
 const debates = loadDebates();
 const stances = new Map(debates.map((d) => [d.slug, loadDebateStances(d.slug)]));
+const ideas = loadIdeas();
+const activity = loadIdeasActivity();
+const act = (i: Idea) => activity?.ideas[i.slug];
+const people = (i: Idea) => act(i)?.people ?? 0;
+
+// The three approaches most people took a position on stand out on a debate's card.
+const mainOf = (slug: string) => {
+  const d = debates.find((x) => x.slug === slug)!;
+  const st = stances.get(slug)!;
+  return new Set([...d.approaches].sort((a, b) => split(st.filter((s) => s.approach === b.id)).people - split(st.filter((s) => s.approach === a.id)).people).slice(0, 3).map((a) => a.id));
+};
+
+// Single ideas: those in a debate are shown there, so they are left out of
+// the top and the new list, and marked in the table.
+const solo = ideas.filter((i) => !i.debate);
+const top = [...solo].sort((a, b) => (act(b)?.people_30d ?? 0) - (act(a)?.people_30d ?? 0) || people(b) - people(a)).slice(0, 3);
+const today = new Date().toISOString().slice(0, 10);
+const monthAgo = new Date(Date.now() - 30 * 86400e3).toISOString().slice(0, 10);
+const fresh = solo.filter((i) => i.date >= monthAgo && !top.includes(i)).sort((a, b) => b.date.localeCompare(a.date));
+const all = [...ideas].sort((a, b) => people(b) - people(a) || b.date.localeCompare(a.date));
+const layers = (Object.keys(LAYER) as Idea['layer'][]).filter((l) => all.some((i) => i.layer === l));
+const debateTitle = new Map(debates.map((d) => [d.slug, d.title]));
+const ago = (d: string) => {
+  const n = Math.round((Date.parse(today) - Date.parse(d)) / 86400e3);
+  return n <= 0 ? 'today' : n === 1 ? 'yesterday' : n < 30 ? `${n} days ago` : day(d);
+};
 ---
 <Base title="Ideas · BipWatch" current="ideas" noindex description="Proposals for Bitcoin that do not have a BIP number yet: what they are, how they differ and how they are being received.">
   <div class="shell page" data-pagefind-ignore="all">
     <header class="intro">
       <span class="eyebrow">Before a BIP number</span>
       <h1>Ideas being argued out</h1>
-      <p class="muted">Proposals that are still threads on Delving Bitcoin and the bitcoin-dev list. Where several ideas answer the same problem, BipWatch puts them side by side: what each one does, and how people have received it.</p>
+      <p class="muted">Proposals that are still threads on Delving Bitcoin and the bitcoin-dev list, found in the archive. Where several ideas answer the same problem, BipWatch compares them in a debate: what each one does, and where people stand.</p>
     </header>
 
     <section aria-labelledby="debates-h">
@@ -25,27 +54,29 @@ const stances = new Map(debates.map((d) => [d.slug, loadDebateStances(d.slug)]))
       <ul class="debates">
         {debates.map((d) => {
           const main = d.spectrum.positions.filter((p) => !p.aside);
+          const big = mainOf(d.slug);
+          const a = activity?.debates[d.slug];
           return (
             <li>
               <a class="debate" href={`/ideas/${d.slug}/`}>
                 <div class="row">
-                  <span class="muted small">Since {day(d.started)} · updated {day(d.updated)}</span>
+                  <span class="muted small">Since {day(d.started)} · updated {day(d.updated)}{a && <> · {a.people} people, {a.people_7d} this week</>}</span>
                   {isPending(d) && <span class="pill warn" title="Written by a model from archived threads; nobody has reviewed it yet">Pending review</span>}
                 </div>
                 <h3>{d.title}</h3>
                 <p class="q">{d.question}</p>
                 <div class="track" style={`--cols: ${main.length}`} aria-label={`${d.approaches.length} approaches`}>
                   {main.map((p, i) => {
-                    const here = d.approaches.filter((a) => a.position === p.key);
+                    const here = d.approaches.filter((a) => a.position === p.key).sort((x, y) => Number(big.has(y.id)) - Number(big.has(x.id)));
                     return (
                       <div class:list={['stop', { first: i === 0, last: i === main.length - 1 }]} style={`--t: ${i / Math.max(1, main.length - 1)}`}>
                         <span class="lab">{p.label}</span>
                         <span class="node" aria-hidden="true"><span></span></span>
                         <ul class="names">
                           {here.map((a) => (
-                            <li>
+                            <li class:list={{ minor: !big.has(a.id) }}>
                               <span class="nm">{a.name}</span>
-                              <SentimentBar stances={stances.get(d.slug)!.filter((s) => s.approach === a.id)} compact bare />
+                              {big.has(a.id) && <SentimentBar stances={stances.get(d.slug)!.filter((s) => s.approach === a.id)} compact bare />}
                             </li>
                           ))}
                         </ul>
@@ -61,20 +92,109 @@ const stances = new Map(debates.map((d) => [d.slug, loadDebateStances(d.slug)]))
       </ul>
     </section>
 
-    <p class="muted small note">Coming next: every active pre-BIP thread, found in the archive each night, with the most discussed first.</p>
+    {top.length > 0 && (
+      <section aria-labelledby="top-h">
+        <h2 id="top-h" class="sh">Most discussed</h2>
+        <p class="muted sub">The ideas outside a debate that the most people posted about in the last 30 days. Volume, not merit.</p>
+        <ol class="cards">
+          {top.map((i, n) => (
+            <li>
+              <a class="card" href={`/ideas/${i.slug}/`}>
+                <span class="mono faint small">#{n + 1} · {LAYER[i.layer]}</span>
+                <h3>{i.name}</h3>
+                <p class="muted sum">{i.summary}</p>
+                {act(i) && <p class="stats tnum small"><strong>{act(i)!.people_30d}</strong> people in 30 days · {act(i)!.people} in all · last post {ago(act(i)!.last)}</p>}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+
+    {fresh.length > 0 && (
+      <section aria-labelledby="new-h">
+        <h2 id="new-h" class="sh">New this month</h2>
+        <ul class="fresh">
+          {fresh.map((i) => (
+            <li>
+              <a href={`/ideas/${i.slug}/`}><strong>{i.name}</strong></a>
+              <span class="muted"> · {i.problem.text}</span>
+              <span class="faint small"> · {day(i.date)}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {all.length > 0 && (
+      <section aria-labelledby="all-h" data-ideas>
+        <h2 id="all-h" class="sh">All ideas <span class="mono faint total" data-shown>{all.length}</span></h2>
+        <div class="filters" role="group" aria-label="Layer" data-filters hidden>
+          <button type="button" class="kpill" data-layer="" aria-pressed="true">All <span class="mono kn">{all.length}</span></button>
+          {layers.map((l) => <button type="button" class="kpill" data-layer={l} aria-pressed="false">{LAYER[l]} <span class="mono kn">{all.filter((i) => i.layer === l).length}</span></button>)}
+        </div>
+        <div class="table-wrap">
+          <table class="ideas">
+            <thead><tr><th scope="col">Idea</th><th scope="col" class="c-l">Layer</th><th scope="col" class="c-s">Stage</th><th scope="col" class="c-n">People</th><th scope="col" class="c-d">Last post</th></tr></thead>
+            <tbody>
+              {all.map((i) => (
+                <tr data-row={i.layer}>
+                  <td class="c-t"><div class="tc">
+                    <a href={`/ideas/${i.slug}/`}>{i.name}</a>
+                    {i.debate && <span class="pill quiet tiny" title={`Part of the debate “${debateTitle.get(i.debate)}”`}>Debate</span>}
+                    <span class="muted sumline">{i.summary}</span>
+                    {i.related_bips.length > 0 && <span class="faint tiny">Builds on {i.related_bips.map((b, k) => <>{k > 0 && ', '}<a href={bipHref(b)}>BIP {b}</a></>)}</span>}
+                  </div></td>
+                  <td class="c-l">{LAYER[i.layer]}</td>
+                  <td class="c-s"><span class:list={['pill', 'tiny', i.stage === 'drafting' ? 'accent' : 'quiet']} title={STAGE[i.stage].hint}>{STAGE[i.stage].label}</span></td>
+                  <td class="c-n mono">{act(i)?.people ?? '—'}</td>
+                  <td class="c-d mono">{act(i) ? ago(act(i)!.last) : '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="muted small note">Threads on Delving Bitcoin and bitcoin-dev with at least 4 posts from 2 people in the last 90 days, whose title names no BIP number, read by a model that keeps the ones proposing something no numbered BIP specifies. Each idea is pending review.</p>
+      </section>
+    )}
   </div>
 </Base>
 
+<script>
+  // Layer filter for the ideas table; without JavaScript every row shows.
+  const root = document.querySelector<HTMLElement>('[data-ideas]');
+  const bar = root?.querySelector<HTMLElement>('[data-filters]');
+  if (root && bar) {
+    bar.hidden = false;
+    const rows = [...root.querySelectorAll<HTMLElement>('[data-row]')];
+    const shown = root.querySelector<HTMLElement>('[data-shown]');
+    for (const b of bar.querySelectorAll<HTMLButtonElement>('[data-layer]'))
+      b.addEventListener('click', () => {
+        const l = b.dataset.layer!;
+        for (const x of bar.querySelectorAll('[data-layer]')) x.setAttribute('aria-pressed', String(x === b));
+        let n = 0;
+        for (const r of rows) {
+          const on = !l || r.dataset.row === l;
+          r.hidden = !on;
+          if (on) n++;
+        }
+        if (shown) shown.textContent = String(n);
+      });
+  }
+</script>
+
 <style>
-  .page { padding-block: 40px 80px; display: flex; flex-direction: column; gap: 36px; }
+  .page { padding-block: 40px 80px; display: flex; flex-direction: column; gap: 40px; }
   .intro { display: flex; flex-direction: column; gap: 10px; max-width: 780px; }
   .intro h1 { font-size: clamp(30px, 4.6vw, 44px); line-height: 1.08; letter-spacing: -0.02em; }
   .sh { font-size: 20px; margin-bottom: 14px; }
+  .sub { margin: -8px 0 14px; font-size: 14px; }
   .debates { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
   .debate { display: flex; flex-direction: column; gap: 12px; padding: 22px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px; color: inherit; text-decoration: none; transition: background-color 160ms ease, border-color 160ms ease; }
   .debate:hover, .debate:focus-visible { background: var(--card); border-color: var(--line-strong); }
   .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
   .small { font-size: 13px; }
+  .tiny { font-size: 12px; }
   .debate h3 { font-size: 24px; line-height: 1.2; }
   .q { color: var(--fg-2, var(--muted)); max-width: 780px; }
   .track { --from-c: #59C3F0; --to-c: #FF8A5B; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 0 12px; }
@@ -87,12 +207,39 @@ const stances = new Map(debates.map((d) => [d.slug, loadDebateStances(d.slug)]))
   .node span { width: 12px; height: 12px; border-radius: 50%; background: var(--card); border: 3px solid var(--c); position: relative; }
   .names { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
   .names li { display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; background: var(--inset); border-radius: 8px; }
+  .names li.minor { padding: 5px 10px; background: transparent; border: 1px dashed var(--line-strong); font-size: 13px; color: var(--fg-2); }
   .nm { font-weight: 550; }
+  .minor .nm { font-weight: 500; }
   @media (max-width: 640px) {
     .track { grid-template-columns: minmax(0, 1fr); gap: 12px; }
     .node { display: none; }
     .lab { text-align: left; color: var(--c); }
   }
   .more { color: var(--link); font-size: 14px; }
-  .note { max-width: 780px; }
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .card { height: 100%; display: flex; flex-direction: column; gap: 8px; padding: 18px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px; color: inherit; text-decoration: none; }
+  .card:hover, .card:focus-visible { background: var(--card); border-color: var(--line-strong); }
+  .card h3 { font-size: 19px; line-height: 1.25; overflow-wrap: anywhere; }
+  .sum { font-size: 14px; flex: 1; }
+  .stats { color: var(--fg-2); }
+  .fresh { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; max-width: 900px; font-size: 14.5px; }
+  .total { font-size: 14px; font-weight: 400; margin-left: 6px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .kpill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: transparent; color: var(--fg-2); font: inherit; font-size: 13px; cursor: pointer; }
+  .kpill[aria-pressed='true'] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .kn { font-size: 11.5px; opacity: 0.7; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--panel-border); border-radius: 14px; background: var(--panel); }
+  table.ideas { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .ideas th { text-align: left; font-weight: 500; font-size: 12.5px; color: var(--muted); padding: 10px 14px; border-bottom: 1px solid var(--line); }
+  .ideas td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .ideas tr:last-child td { border-bottom: 0; }
+  .c-t { min-width: 260px; }
+  .tc { display: flex; flex-direction: column; gap: 3px; align-items: flex-start; }
+  .tc > a { font-weight: 550; overflow-wrap: anywhere; }
+  .sumline { font-size: 13px; }
+  .c-l, .c-s, .c-d { white-space: nowrap; }
+  .c-n { text-align: right; }
+  .note { margin-top: 12px; max-width: 780px; }
+  @media (max-width: 900px) { .cards { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 640px) { .c-l, .c-d { display: none; } .c-t { min-width: 0; } }
 </style>

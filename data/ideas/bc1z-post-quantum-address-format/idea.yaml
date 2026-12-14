@@ -1,0 +1,29 @@
+slug: bc1z-post-quantum-address-format
+name: bc1z post-quantum address format using ML-DSA-65
+summary: A new witness version 2 output (bc1z addresses) that commits to a SHA-256 hash of an ML-DSA-65 public key. Spends reveal the 1,952-byte key and a 3,309-byte signature in the witness, similar to P2WPKH.
+problem:
+  text: Bitcoin's ECDSA and Schnorr signatures can be broken by a quantum computer once public keys appear on-chain.
+  quote:
+    text: |-
+      Bitcoin's ECDSA and Schnorr signatures are vulnerable to Shor's algorithm 
+      on a cryptographically relevant quantum computer (CRQC).
+    by: Hans Stringuer
+    url: https://gnusha.org/pi/bitcoindev/9463348c-b2ec-4c6f-b9ec-2e9e2fc7d105n@googlegroups.com/
+layer: consensus
+stage: drafting
+threads:
+  - https://gnusha.org/pi/bitcoindev/9463348c-b2ec-4c6f-b9ec-2e9e2fc7d105n@googlegroups.com/
+by:
+  - Hans Stringuer
+date: 2026-11-12
+debate: ecc-break
+related_bips:
+  - 360
+  - 143
+  - 341
+  - 350
+  - 361
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

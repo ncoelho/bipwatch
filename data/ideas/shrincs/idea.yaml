@@ -1,0 +1,24 @@
+slug: shrincs
+name: SHRINCS
+summary: A post-quantum signature scheme whose public key hashes together a stateful unbalanced-XMSS key (WOTS+C one-time signatures) and a stateless SPHINCS+-style key. It signs statefully when state is intact and falls back to stateless signing after a seed restore.
+problem:
+  text: Stateful hash-based signatures are small, but their state is hard to back up and keep correct, while stateless ones are robust but several kilobytes in size.
+  quote:
+    text: One major problem with stateful schemes is that the state needs to be backed up and updated correctly after every signing operation.
+    by: jonasnick
+    url: https://delvingbitcoin.org/t/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups/2158/1
+layer: consensus
+stage: drafting
+threads:
+  - https://delvingbitcoin.org/t/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups/2158/1
+  - https://gnusha.org/pi/bitcoindev/-w8D4WbD7zY2bfYQIES40iBZQWbZx6ab-S6EW8tWsMEFaHO9NEOLUkte_MZZgNQDd0pljCM2wD1Ccnk3BfjwLPgCiVz-NfTwjHJ4aZHUqUw=@proton.me/
+by:
+  - jonasnick
+date: 2025-12-11
+debate: ecc-break
+related_bips:
+  - 340
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

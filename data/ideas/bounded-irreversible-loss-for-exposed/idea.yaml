@@ -1,0 +1,24 @@
+slug: bounded-irreversible-loss-for-exposed
+name: Bounded irreversible loss for exposed legacy coins
+summary: Exposed legacy outputs stay spendable, but a legacy signature can release only a bounded fraction of the original value per period, such as 1/32 every 8,064 blocks. The remainder keeps its original spending conditions and stays open to later recovery evidence.
+problem:
+  text: After an elliptic-curve break, no verifier can tell the owner of a coin with an already-public key from an attacker who computed that key.
+  quote:
+    text: "For that case we argue for something between a freeze and inaction: a bound on how much can be lost irreversibly in any period."
+    by: Faycal
+    url: https://delvingbitcoin.org/t/what-survives-an-elliptic-curve-break-ownership-recovery-and-migration-of-existing-coins/3637/1
+layer: consensus
+stage: proposed
+threads:
+  - https://delvingbitcoin.org/t/what-survives-an-elliptic-curve-break-ownership-recovery-and-migration-of-existing-coins/3637/1
+by:
+  - Faycal
+date: 2026-12-13
+related_bips:
+  - 32
+  - 360
+  - 361
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

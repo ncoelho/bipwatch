@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { parse } from 'yaml';
-import type { BipBundle, BipRecord, Claim, Fixes, Freshness, NeedsAssessment, People, PrStates, Road, SpecHistory, Topics, WeekData, LeadStory, Debate, DebateStance } from './types.ts';
+import type { BipBundle, BipRecord, Claim, Fixes, Freshness, NeedsAssessment, People, PrStates, Road, SpecHistory, Topics, WeekData, LeadStory, Debate, DebateStance, Idea, IdeaScreen, IdeasActivity } from './types.ts';
 
 export * from './types.ts';
 export { dataChecks, type DataCheck } from './checks.ts';
@@ -129,6 +129,28 @@ export function loadDebateStances(slug: string, dataDir = findDataDir()): Debate
     .filter((f) => f.endsWith('.yaml'))
     .map((f) => readYaml<DebateStance>(join(dir, f)))
     .sort((a, b) => (b.source.date ?? '').localeCompare(a.source.date ?? '') || a.id.localeCompare(b.id));
+}
+
+/** Every idea in data/ideas/<slug>/idea.yaml, newest first. */
+export function loadIdeas(dataDir = findDataDir()): Idea[] {
+  const dir = join(dataDir, 'ideas');
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir, { withFileTypes: true })
+    .filter((e) => e.isDirectory() && existsSync(join(dir, e.name, 'idea.yaml')))
+    .map((e) => readYaml<Idea>(join(dir, e.name, 'idea.yaml')))
+    .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+}
+
+/** data/ideas/screened.yaml, or an empty log. */
+export function loadIdeaScreen(dataDir = findDataDir()): IdeaScreen {
+  const f = join(dataDir, 'ideas', 'screened.yaml');
+  return existsSync(f) ? readYaml<IdeaScreen>(f) : { threads: [] };
+}
+
+/** data/generated/ideas-activity.json (ideas and debates), or null before site-exports has run. */
+export function loadIdeasActivity(dataDir = findDataDir()): IdeasActivity | null {
+  const f = join(dataDir, 'generated', 'ideas-activity.json');
+  return existsSync(f) ? (JSON.parse(readFileSync(f, 'utf8')) as IdeasActivity) : null;
 }
 
 /** data/people.yaml, or an empty list. */

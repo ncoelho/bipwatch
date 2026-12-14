@@ -1,0 +1,21 @@
+slug: shielded-bitcoin
+name: Shielded Bitcoin
+summary: A metaprotocol where value lives in encrypted notes. Transfers with nullifiers and zero-knowledge proofs are published as Bitcoin transaction data, and indexers verify them to rebuild the shared note state. No soft fork is needed.
+problem:
+  text: Bitcoin's transaction history is public, so amounts, counterparties and transaction links are visible on-chain.
+  quote:
+    text: "Bitcoin provides strong ownership guarantees without trusted intermediaries, but its transaction history is public by design: amounts, timing, and transaction links are visible on-chain, and known wallets can often be associated with real people or institutions."
+    by: nemothenoone
+    url: https://delvingbitcoin.org/t/shielded-bitcoin-private-transfers-on-the-bitcoin-l1/2912/1
+layer: layer-2
+stage: proposed
+threads:
+  - https://delvingbitcoin.org/t/shielded-bitcoin-private-transfers-on-the-bitcoin-l1/2912/1
+by:
+  - nemothenoone
+date: 2026-09-24
+related_bips: []
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

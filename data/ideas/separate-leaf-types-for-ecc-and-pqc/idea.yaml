@@ -1,0 +1,23 @@
+slug: separate-leaf-types-for-ecc-and-pqc
+name: Separate leaf types for ECC and PQC scripts
+summary: A new output type whose script tree has an ECC-only leaf version, subject to Tripwire and later disabling, and a PQC leaf version where each key selects pure SHRINCS or a sequentially combined SHRINCS+ECC hybrid.
+problem:
+  text: Mixing ECC and PQC checks in one script makes ECC disabling semantics ambiguous and can burn funds in manually hybridized scripts.
+  quote:
+    text: Under the semantics above, just executing the `OP_CHECKSIGVERIFY` instantly fails the script after ECC disabling, possibly burning the funds, despite the intent of really being secured by both.
+    by: sipa
+    url: https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288/1
+layer: consensus
+stage: proposed
+threads:
+  - https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288/1
+by:
+  - sipa
+date: 2026-12-06
+debate: ecc-break
+related_bips:
+  - 360
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

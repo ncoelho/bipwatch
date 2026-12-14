@@ -1,0 +1,21 @@
+slug: p2share
+name: p2share
+summary: A decentralized mining network with its own consensus rules and transferable shares. Each Bitcoin coinbase it mines pays the whole reward to the owner of one share, chosen pseudorandomly from the sharechain state, and the network can run experimental features.
+problem:
+  text: Decentralized pools like P2Pool had large coinbases, and good feature ideas get pushed off to altcoins instead of adding hashrate to Bitcoin.
+  quote:
+    text: The first is that it is extremely frustrating when otherwise good ideas (and people who want to work on them) are basically relegated to "go do it on an altcoin."
+    by: VzxPLnHqr
+    url: https://delvingbitcoin.org/t/p2share-how-to-turn-any-network-or-testnet-into-a-bitcoin-miner/2093/1
+layer: other
+stage: proposed
+threads:
+  - https://delvingbitcoin.org/t/p2share-how-to-turn-any-network-or-testnet-into-a-bitcoin-miner/2093/1
+by:
+  - VzxPLnHqr
+date: 2025-11-07
+related_bips: []
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

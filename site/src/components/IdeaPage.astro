@@ -1,0 +1,108 @@
+---
+// One idea with no BIP number yet: what it proposes, the problem in its
+// author's words, where it is discussed and which BIPs it builds on.
+// Model-written from the first post (npm run ideas), pending review.
+import { loadDebates, loadIdeasActivity, type Idea } from '@bipwatch/data';
+import Base from '../layouts/Base.astro';
+import { bipHref } from '../lib/view.ts';
+import { day, handles } from '../lib/debates.ts';
+import { LAYER, STAGE, forum } from '../lib/ideas.ts';
+
+interface Props { idea: Idea }
+const { idea: i } = Astro.props;
+const act = loadIdeasActivity()?.ideas[i.slug];
+const debate = i.debate ? loadDebates().find((d) => d.slug === i.debate) : undefined;
+const approach = debate?.approaches.find((a) => a.id === i.approach);
+const pending = !i.provenance.reviewed_by;
+---
+<Base title={`${i.name} · Ideas · BipWatch`} current="ideas" noindex description={i.summary}>
+  <div class="shell page" data-pagefind-ignore="all">
+    <header class="intro">
+      <a class="back muted" href="/ideas/">← Ideas</a>
+      <div class="row">
+        <span class="eyebrow">{LAYER[i.layer]} · {STAGE[i.stage].label}</span>
+        {pending && <span class="pill warn" title="Written by a model from the first post; nobody has reviewed it yet">Pending review</span>}
+      </div>
+      <h1>{i.name}</h1>
+      <p class="lede">{i.summary}</p>
+      <p class="muted small">Started by {handles(i.by)} on {day(i.date)}</p>
+    </header>
+
+    {debate && (
+      <a class="debate" href={`/ideas/${debate.slug}/${approach ? `#a-${approach.id}` : ''}`}>
+        <span class="muted small">Part of a debate</span>
+        <strong>{debate.title}</strong>
+        <span class="muted small">{approach ? <>As the approach “{approach.name}”, compared with {debate.approaches.length - 1} others →</> : <>{debate.approaches.length} approaches compared →</>}</span>
+      </a>
+    )}
+
+    <div class="grid">
+      <section class="panel" aria-labelledby="problem-h">
+        <h2 id="problem-h">The problem</h2>
+        <p>{i.problem.text}</p>
+        <blockquote>
+          <p>“{i.problem.quote.text}”</p>
+          <footer><a href={i.problem.quote.url} rel="noopener">{i.problem.quote.by} ↗</a></footer>
+        </blockquote>
+      </section>
+
+      <aside class="facts panel" aria-label="Facts">
+        {act && (
+          <dl class="nums tnum">
+            <div><dt>People</dt><dd>{act.people}</dd></div>
+            <div><dt>Posts</dt><dd>{act.posts}</dd></div>
+            <div><dt>Last 30 days</dt><dd>{act.people_30d} {act.people_30d === 1 ? 'person' : 'people'}</dd></div>
+            <div><dt>Last post</dt><dd>{day(act.last)}</dd></div>
+          </dl>
+        )}
+        <div>
+          <h3>Threads</h3>
+          <ul class="links">
+            {i.threads.map((u) => <li><a href={u} rel="noopener">{forum(u)} ↗</a></li>)}
+          </ul>
+        </div>
+        {i.related_bips.length > 0 && (
+          <div>
+            <h3>Builds on</h3>
+            <ul class="bips">
+              {i.related_bips.map((b) => <li><a class="pill quiet" href={bipHref(b)}>BIP {b}</a></li>)}
+            </ul>
+            <p class="muted tiny">The numbered BIPs its threads mention most.</p>
+          </div>
+        )}
+        <div>
+          <h3>Stage</h3>
+          <p class="small">{STAGE[i.stage].label}: {STAGE[i.stage].hint.toLowerCase()}.</p>
+        </div>
+      </aside>
+    </div>
+
+    <p class="muted small foot">Found in the archive and written by a model from the first post, {pending ? 'not yet reviewed by a person' : `reviewed by ${i.provenance.reviewed_by}`}. The quote is copied from the linked post. <a href={`https://github.com/ncoelho/bipwatch/blob/main/data/ideas/${i.slug}/idea.yaml`}>See or correct the data ↗</a></p>
+  </div>
+</Base>
+
+<style>
+  .page { padding-block: 24px 80px; display: flex; flex-direction: column; gap: 28px; }
+  .intro { display: flex; flex-direction: column; gap: 8px; max-width: 760px; }
+  .back { font-size: 14px; text-decoration: none; }
+  .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .intro h1 { font-size: clamp(28px, 4.2vw, 40px); line-height: 1.1; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  .lede { font-size: 17px; color: var(--fg-2); }
+  .small { font-size: 13.5px; }
+  .tiny { font-size: 12px; margin-top: 6px; }
+  .debate { display: flex; flex-direction: column; gap: 2px; padding: 14px 18px; border: 1px solid var(--panel-border); border-radius: 12px; background: var(--panel); color: inherit; text-decoration: none; max-width: 760px; }
+  .debate:hover { border-color: var(--line-strong); background: var(--card); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: start; }
+  .panel { padding: 22px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .panel h2 { font-size: 18px; }
+  blockquote { margin: 0; padding-left: 14px; border-left: 2px solid var(--line-strong); }
+  blockquote footer { font-size: 13px; margin-top: 4px; }
+  .facts { gap: 18px; }
+  .facts h3 { font-size: 13px; color: var(--muted); font-weight: 500; margin-bottom: 6px; }
+  .nums { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; }
+  .nums dt { font-size: 12px; color: var(--muted); }
+  .nums dd { margin: 0; font-size: 18px; font-weight: 600; }
+  .links, .bips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 12px; }
+  .foot { max-width: 760px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+</style>

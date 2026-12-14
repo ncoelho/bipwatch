@@ -1,0 +1,23 @@
+slug: miner-triggered-pq-activation
+name: Miner-triggered PQ activation with minimum migration period
+summary: Deploys post-quantum support together with dormant consensus restrictions on legacy signatures. After a 2–3 year migration period, 51% miner signaling in a 1,008-block window locks in network-wide enforcement, with no expiry and no fixed deadline.
+problem:
+  text: Bitcoin cannot predict when elliptic curve cryptography will break, so a fixed mandatory migration deadline may come too early or too late.
+  quote:
+    text: Bitcoin does not necessarily need to predict the exact date on which elliptic curve cryptography will become insecure.
+    by: ket L
+    url: https://gnusha.org/pi/bitcoindev/fdc76ccc-e3fc-4c94-8601-602c5f95c74bn@googlegroups.com/
+layer: consensus
+stage: proposed
+threads:
+  - https://gnusha.org/pi/bitcoindev/fdc76ccc-e3fc-4c94-8601-602c5f95c74bn@googlegroups.com/
+by:
+  - ket L
+date: 2026-12-05
+debate: ecc-break
+related_bips:
+  - 9
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

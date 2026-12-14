@@ -1,0 +1,21 @@
+slug: tcp-hole-punching-for-home-nodes
+name: TCP hole punching for home nodes
+summary: Unreachable nodes behind NATs connect to a reachable coordinator node, advertised by a service flag, which swaps their public IP:port so both can open a simultaneous TCP connection to each other. A variant hands off peers instead of evicting them when inbound slots are full.
+problem:
+  text: Many home nodes behind NAT routers remain unreachable for inbound connections, limiting connection slots and peer diversity.
+  quote:
+    text: it occurred to us that we might be able to use TCP hole punching to connect two otherwise unreachable home nodes together.
+    by: "0xB10C"
+    url: https://delvingbitcoin.org/t/tcp-hole-punching-for-bitcoin-nodes-behind-home-nats/2497/1
+layer: peer-services
+stage: proposed
+threads:
+  - https://delvingbitcoin.org/t/tcp-hole-punching-for-bitcoin-nodes-behind-home-nats/2497/1
+by:
+  - "0xB10C"
+date: 2026-05-11
+related_bips: []
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null
