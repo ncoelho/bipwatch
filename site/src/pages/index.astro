@@ -10,11 +10,13 @@
 // JavaScript; the feed tabs and "Show more" need it and keep ?feed= in the URL.
 import StatusPill from '../components/StatusPill.astro';
 import StatusChange from '../components/StatusChange.astro';
-import { NEED_DIMENSIONS, canonicalName, loadAll, loadLead, loadPeople, loadPrStates, loadWeek } from '@bipwatch/data';
+import { NEED_DIMENSIONS, canonicalName, loadAll, loadDebateStances, loadDebates, loadLead, loadPeople, loadPrStates, loadWeek } from '@bipwatch/data';
 import Base from '../layouts/Base.astro';
 import Dots from '../components/Dots.astro';
 import Freshness from '../components/Freshness.astro';
 import ConsensusHome from '../components/consensus/ConsensusHome.astro';
+import SentimentBar from '../components/SentimentBar.astro';
+import { debateOfThread, isPending as debatePending, mainApproaches, split } from '../lib/debates.ts';
 import { AREA_LABEL, DIMENSION_LABEL, bipHref, isPending, storyTile, weekRange } from '../lib/view.ts';
 import { raisedLabel } from '../lib/topics.ts';
 import { withoutAge } from '../lib/triage.ts';
@@ -28,6 +30,27 @@ const now = new Date();
 const story = loadLead(now);
 const sb = story ? byNumber.get(story.bip) : undefined;
 const tiles = story && sb ? story.tiles.map((k) => storyTile(k, sb, prs)).filter((t) => t !== null) : [];
+// A lead story whose thread a debate follows is told as that debate: its
+// question and summary instead of the story's text about one BIP, and where
+// people stand on its main approaches, coloured by the debate's spectrum.
+const debate = story ? debateOfThread(story.link.url, loadDebates()) : undefined;
+const dv = debate && (() => {
+  const d = debate;
+  const stances = loadDebateStances(d.slug);
+  const main = d.spectrum.positions.filter((p) => !p.aside);
+  const at = (key: string) => { const i = main.findIndex((p) => p.key === key); return i < 0 ? null : i / Math.max(1, main.length - 1); };
+  return {
+    d,
+    href: `/ideas/${d.slug}/`,
+    stances,
+    people: new Set(stances.map((s) => s.subject.name)).size,
+    rows: mainApproaches(d, stances).map((a) => {
+      const mine = stances.filter((s) => s.approach === a.id);
+      return { a, mine, n: split(mine).people, t: at(a.position), pos: d.spectrum.positions.find((p) => p.key === a.position)?.label ?? a.position };
+    }),
+    pending: !story!.provenance.reviewed_by || debatePending(d),
+  };
+})();
 // The latest drafts whenever proposed; an older export only has this week's.
 const drafts = week?.latest_drafts ?? week?.drafts ?? [];
 // "23 Nov", or "23 Nov 2025" outside the current year.
@@ -116,7 +139,48 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
     ) : (
       <>
         <div class="lead-row">
-          {story && sb ? (
+          {story && dv ? (
+            <article class="story debate" aria-labelledby="h-story">
+              <div class="smain">
+                <div class="eyebrow">Lead story · Debate</div>
+                <div class="schips">
+                  <span class="pill dpill">Debate</span>
+                  <span class="sname">{dv.d.title}</span>
+                  {(dv.d.related_bips ?? []).map((n) => byNumber.has(n) ? <a class="pill mono bip" href={bipHref(n)}>BIP {n}</a> : <span class="pill mono">BIP {n}</span>)}
+                </div>
+                <h2 id="h-story">{story.headline}</h2>
+                <p class="q"><span class="qk">The question</span>{dv.d.question}</p>
+                <p class="slead">{dv.d.summary}</p>
+                <div class="actions">
+                  <a class="btn primary" href={dv.href}>Open the debate</a>
+                  <a class="btn" href={story.link.url} rel="noopener">{story.link.label}</a>
+                  <span class="prov">Written {dated(story.date)} from the last 7 days of the archive and the debate's {dv.d.threads?.length ?? 0} threads{dv.pending && <> · <span class="warn" title="Written by a model; nobody has reviewed it yet">pending review</span></>}</span>
+                </div>
+              </div>
+              <aside class="sside" aria-label="Where people stand">
+                <div class="sblock">
+                  <div class="sk">Where people stand · {dv.d.approaches.length} approaches</div>
+                  <ul class="alist">
+                    {dv.rows.map(({ a, mine, n, t, pos }) => (
+                      <li style={t === null ? undefined : `--t: ${t}`} class:list={{ aside: t === null }}>
+                        <div class="ah">
+                          <span class="an">{a.name}</span>
+                          <span class="ap">{pos}</span>
+                        </div>
+                        {n > 0
+                          ? <SentimentBar stances={mine} compact />
+                          : <span class="ap">No stated positions yet</span>}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <a class="bwork" href={`${dv.href}#positions`}>
+                  <span><strong class="mono">{dv.people}</strong> people · <strong class="mono">{dv.stances.length}</strong> posts</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </aside>
+            </article>
+          ) : story && sb ? (
             <article class="story" aria-labelledby="h-story">
               <div class="smain">
                 <div class="eyebrow">Lead story · {story.kind.charAt(0).toUpperCase() + story.kind.slice(1)}</div>
@@ -357,6 +421,20 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
   .more-link { margin-top: 16px; font-size: 14px; }
   .showmore { align-self: flex-start; margin-top: 16px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 12px; background: var(--card); color: var(--fg); font: inherit; font-size: 14px; cursor: pointer; }
   .showmore:hover { background: var(--hover); }
+  /* A debate lead story: the page's .story card, with the debate spectrum along its top edge. */
+  .debate { --from-c: #59C3F0; --to-c: #FF8A5B; position: relative; overflow: hidden; }
+  .debate::before { content: ''; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, var(--from-c), var(--to-c)); opacity: 0.85; }
+  .dpill { background: color-mix(in srgb, var(--from-c) 16%, transparent); color: #A9E2FA; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--from-c) 40%, transparent); }
+  .bip { text-decoration: none; color: var(--fg); }
+  .bip:hover { background: var(--hover); }
+  .q { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 2px 0 2px 14px; border-left: 3px solid; border-image: linear-gradient(var(--from-c), var(--to-c)) 1; font-size: 18px; line-height: 1.4; color: var(--fg); max-width: 660px; }
+  .qk { font-size: 12px; color: var(--faint); }
+  .alist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .alist li { --c: color-mix(in srgb, var(--from-c) calc(100% - var(--t, 0) * 100%), var(--to-c)); display: flex; flex-direction: column; gap: 8px; padding: 10px 12px 12px; border-radius: 10px; background: var(--card); box-shadow: inset 3px 0 0 var(--c); }
+  .alist li.aside { --c: var(--line-strong); }
+  .ah { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; min-width: 0; }
+  .an { font-size: 14px; font-weight: 600; white-space: nowrap; }
+  .ap { font-size: 12px; color: var(--c, var(--muted)); text-align: right; }
   .story { flex: 1 1 100%; min-width: 0; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 18px; padding: 28px; display: flex; flex-wrap: wrap; gap: 24px 28px; }
   .schips { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .sname { font-size: 13.5px; color: var(--muted); }
