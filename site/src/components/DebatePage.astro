@@ -6,7 +6,7 @@ import ApproachPath from './ApproachPath.astro';
 import PositionDialog from './explorer/PositionDialog.astro';
 import Base from '../layouts/Base.astro';
 import { bipHref } from '../lib/view.ts';
-import { RECEPTION, STANCE, day, handles, isPending, shortHandles, split } from '../lib/debates.ts';
+import { RECEPTION, STANCE, day, handles, isPending, mainApproaches, shortHandles, split } from '../lib/debates.ts';
 
 // One debate: the problem, the approaches on one spectrum, side by side on
 // the points they differ on, each with quotes from the threads, then what
@@ -31,12 +31,7 @@ const rest = (a: Debate['approaches'][number]) => a.quotes.filter((q) => !shown(
 // The main approaches: the three most people took a position on (or, before
 // any stances, the ones whose replies were more than "little discussion").
 // The rest get quieter cards and stay out of the coin path.
-const MAIN = 3;
-const mainIds = new Set(
-  stances.length
-    ? [...d.approaches].sort((x, y) => tally(y.id).people - tally(x.id).people).slice(0, MAIN).map((a) => a.id)
-    : d.approaches.filter((a) => a.reception !== 'little').map((a) => a.id),
-);
+const mainIds = new Set(mainApproaches(d, stances).map((a) => a.id));
 const isMinor = (a: Debate['approaches'][number]) => !mainIds.has(a.id);
 const hasPath = !!d.path_stages?.length && d.approaches.some((a) => a.path);
 const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key === key)?.label ?? key;

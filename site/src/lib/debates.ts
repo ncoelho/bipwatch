@@ -84,3 +84,29 @@ export const groupClass = (s: DebateStance['stance']) => GROUP_CLS[GROUP[s]];
 export const PATH_LEVEL = { ok: 'Works', owner: "Owner's choice", off: 'Switched off' } as const;
 /** "One" → "One fork", "Two" → "Two forks", for the forks value of an approach. */
 export const forksLabel = (f?: string) => f?.replace(/^One\b/, 'One fork').replace(/^Two\b/, 'Two forks');
+
+/**
+ * The main approaches of a debate: the `n` most people took a position on
+ * or, before any stances, the ones whose replies were more than "little
+ * discussion". The debate page gives the rest quieter cards.
+ */
+export function mainApproaches(d: Debate, stances: DebateStance[], n = 3): Debate['approaches'] {
+  if (!stances.length) return d.approaches.filter((a) => a.reception !== 'little');
+  const people = (id: string) => split(stances.filter((s) => s.approach === id)).people;
+  return [...d.approaches].sort((x, y) => people(y.id) - people(x.id)).slice(0, n);
+}
+
+/**
+ * One key per thread, whichever post of it a URL points at: a Delving
+ * Bitcoin topic by its number, anything else without a trailing slash.
+ */
+export function threadKey(url: string): string {
+  const delving = url.match(/delvingbitcoin\.org\/t\/(?:[^/]+\/)?(\d+)/);
+  return delving ? `delving:${delving[1]}` : url.replace(/\/+$/, '');
+}
+
+/** The debate a thread belongs to, if any of them lists it. */
+export function debateOfThread<T extends Pick<Debate, 'threads'>>(url: string, debates: T[]): T | undefined {
+  const key = threadKey(url);
+  return debates.find((d) => d.threads?.some((t) => threadKey(t) === key));
+}
