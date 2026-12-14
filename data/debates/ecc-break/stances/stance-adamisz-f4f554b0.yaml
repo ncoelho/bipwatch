@@ -1,0 +1,25 @@
+id: stance-adamisz-f4f554b0
+debate: ecc-break
+approach: joint
+stance: nack
+statement: AdamISZ objects to the joint design's choice not to allow plain
+  secp256k1 spending in the new output type. They want to keep using Bitcoin as
+  it is today with an escape hatch, though they frame this as a matter of attack
+  modelling.
+subject:
+  name: AdamISZ
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/142
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: I'm in the camp of a lot of people who would like to keep using bitcoin
+    as-is but with an escape hatch [1][2]. You've designed an escape hatch that
+    doesn't allow that.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

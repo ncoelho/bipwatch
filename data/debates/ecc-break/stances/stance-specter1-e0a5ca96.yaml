@@ -1,0 +1,25 @@
+id: stance-specter1-e0a5ca96
+debate: ecc-break
+approach: joint
+stance: concept-ack
+statement: Specter1 defends the joint design's mandatory Tripwire and SHRINCS
+  fallback, arguing that without the tripwire everyone stays exposed until an
+  unschedulable soft fork, and that the protocol rather than wallets should make
+  the call.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/71
+  type: forum
+  title: The need for an expectation of ECC disabling in new output types
+  date: 2026-12-12
+  retrieved: 2026-12-14
+  quote: Without the tripwire, everyone is exposed until some soft fork that
+    nobody can schedule. With it, if secp256k1 goes first, people on P-521 still
+    have time to move calmly.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

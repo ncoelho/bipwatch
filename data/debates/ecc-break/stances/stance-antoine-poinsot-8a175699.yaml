@@ -1,0 +1,26 @@
+id: stance-antoine-poinsot-8a175699
+debate: ecc-break
+approach: hashcover
+stance: nack
+statement: Antoine Poinsot argues against keeping a plain secp256k1 spending
+  path in the new output type. They say that if secp256k1 is weakened by
+  classical cryptanalysis, the path might have to be disabled soon after it is
+  introduced, causing confusion and errors.
+subject:
+  name: Antoine Poinsot
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/1
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-07
+  retrieved: 2026-12-14
+  quote: This rationale no longer holds in a scenario where secp256k1 security is
+    weakened through classical cryptanalysis, which this proposal aims to
+    address. The secp256k1 spending path could then need to be disabled shortly
+    after its introduction, creating confusion, increasing the risk of errors
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

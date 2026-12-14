@@ -1,0 +1,24 @@
+id: stance-shinobi-13e931a4
+debate: ecc-break
+approach: hashcover
+stance: concept-ack
+statement: Shinobi argues for keeping secp256k1 usable inside the new output
+  type alongside SHRINCS. The new output type lets users control when their keys
+  are revealed, and SHRINCS lets any output switch to hash-based spending if a
+  user judges elliptic curves unsafe.
+subject:
+  name: shinobi
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/91
+  type: forum
+  title: The need for an expectation of ECC disabling in new output types
+  date: 2026-12-13
+  retrieved: 2026-12-14
+  quote: That is the basis of arguing for secp256k1/ECC *inside of P2MR* to be
+    able to have optionality.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

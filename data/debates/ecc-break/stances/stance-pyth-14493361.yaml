@@ -1,0 +1,25 @@
+id: stance-pyth-14493361
+debate: ecc-break
+approach: joint
+stance: nack
+statement: pyth objects to the joint design's mandatory Tripwire. Tripping it
+  costs an attacker one discrete-log break while stealing costs one per UTXO,
+  and an outside actor should not be able to disable their coins. They also call
+  the short activation timeline not serious.
+subject:
+  name: pyth
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/a-two-phases-approach-to-the-potential-cryptography-upgrade/3495/1
+  type: forum
+  title: A two phases approach to the potential cryptography upgrade
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: "I think this is just not acceptable, or at least having it being
+    opt-in/out: tripping the wire costs **one** DLP while stealing cost **one
+    DLP per UTXO**"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

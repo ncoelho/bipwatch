@@ -1,0 +1,25 @@
+id: stance-salvatoshi-376a58ce
+debate: ecc-break
+approach: opt-in-tripwire
+stance: concept-ack
+statement: Salvatoshi argues that whether a key can be disabled by a tripwire
+  should be chosen per key, using a version prefix on the key, rather than
+  imposed. They say this keeps every feature opt-in and avoids splitting scripts
+  into separate ECC and PQC worlds.
+subject:
+  name: salvatoshi
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288/21
+  type: forum
+  title: Separate leaf types for ECC and PQC scripts
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: Whether a publickey should sign with secp256k1, P-521, SHRINCS, and even
+    whether this key should be disabled by a tripwire is IMHO better expressed
+    by the key itself.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

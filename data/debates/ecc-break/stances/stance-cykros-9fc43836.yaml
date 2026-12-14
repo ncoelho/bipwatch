@@ -1,0 +1,24 @@
+id: stance-cykros-9fc43836
+debate: ecc-break
+approach: opt-in-tripwire
+stance: concept-ack
+statement: cykros finds a Tripwire that outputs can opt out of acceptable. What
+  matters to them is that users can choose not to use it, not which way the
+  default is set.
+subject:
+  name: cykros
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/some-thoughts-on-tripwire/3527/6
+  type: forum
+  title: Some thoughts on Tripwire
+  date: 2026-12-12
+  retrieved: 2026-12-14
+  quote: Having tripwire opt-out does seem acceptable to me. The option not to use
+    it is what I'd hunker down on; which potion the bit is in by default is far
+    less of a concern.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,24 @@
+id: stance-specter1-c91b8c3a
+debate: ecc-break
+approach: joint
+stance: nack
+statement: Specter1 objects to the joint design's exclusion of secp256k1 from
+  hybrid leaves. They argue that a SHRINCS + secp256k1 hybrid is no weaker,
+  reuses audited consensus code, and lets users keep a long-tested scheme, so
+  disallowing it makes migration harder. They also question whether adding P-521
+  is worth the new code and hardware support.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/12
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-08
+  retrieved: 2026-12-14
+  quote: Disallowing that makes migration harder, not easier.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

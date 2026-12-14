@@ -1,0 +1,23 @@
+id: stance-shinobi-31fc36da
+debate: ecc-break
+approach: joint
+stance: nack
+statement: Shinobi objects to the joint design's mandatory Tripwire, calling it
+  a deal-breaker for their personal use. They want secp256k1 Schnorr signatures
+  kept without a kill switch.
+subject:
+  name: shinobi
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/36
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-08
+  retrieved: 2026-12-14
+  quote: being mandatory is something that would be a deal-breaker for me in terms
+    of using personally.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

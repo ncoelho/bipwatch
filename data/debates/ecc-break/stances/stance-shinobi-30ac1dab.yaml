@@ -1,0 +1,24 @@
+id: stance-shinobi-30ac1dab
+debate: ecc-break
+approach: joint
+stance: nack
+statement: shinobi opposes the joint design because its Tripwire is mandatory
+  and it does not allow secp256k1 on its own. They say they and others giving
+  feedback would not migrate to the new output type without those, which
+  undermines its goal.
+subject:
+  name: shinobi
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/42
+  type: forum
+  title: The need for an expectation of ECC disabling in new output types
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: none of us will move to this new output type if it doesn't offer those
+    functionalities.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,24 @@
+id: stance-show1225-5b109a2f
+debate: ecc-break
+approach: hashcover
+stance: nack
+statement: show1225 rejects the opt-in model in which users choose their own
+  public-key security level while plain secp256k1 stays fully usable. They say
+  this has never been part of Bitcoin's rules and would make it a different
+  product.
+subject:
+  name: show1225
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/97
+  type: forum
+  title: The need for an expectation of ECC disabling in new output types
+  date: 2026-12-14
+  retrieved: 2026-12-14
+  quote: '"Choose your own security level (of pubkeys)" has not been in our
+    rulebook ever before.'
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

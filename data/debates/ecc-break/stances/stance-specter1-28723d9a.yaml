@@ -1,0 +1,25 @@
+id: stance-specter1-28723d9a
+debate: ecc-break
+approach: hashcover
+stance: nack
+statement: Specter1 objects to allowing elliptic-curve spending with no plan to
+  ever disable it. They argue users would take this as a sign that ECC is safe
+  and stay on it until it is too late, and that wallets would have no reason to
+  make post-quantum signatures the default.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/some-thoughts-on-tripwire/3527/4
+  type: forum
+  title: Some thoughts on Tripwire
+  date: 2026-12-11
+  retrieved: 2026-12-14
+  quote: if the protocol allows ECC with no plan to ever disable it, most people
+    will assume devs think it's safe. They'll stay on ECC until the danger is
+    obvious, and by then it's usually too late.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

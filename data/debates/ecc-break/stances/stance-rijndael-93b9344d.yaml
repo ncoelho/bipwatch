@@ -1,0 +1,25 @@
+id: stance-rijndael-93b9344d
+debate: ecc-break
+approach: hashcover
+stance: concept-ack
+statement: rijndael wants the upgrade to be a minimal, opt-in way to check
+  post-quantum signatures, with secp256k1 still usable and no new curve. They
+  argue this is the path to rapid, wide consensus, which matches the Hashcover
+  approach.
+subject:
+  name: rijndael
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/16
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-08
+  retrieved: 2026-12-14
+  quote: I really think this proposal should be as close as possible to "we are
+    adding an opt-in way to check PQC signatures and **nothing else**" to get to
+    rapid and wide-spread consensus
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

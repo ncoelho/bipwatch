@@ -1,0 +1,24 @@
+id: stance-pieter-wuille-53ef48c5
+debate: ecc-break
+approach: joint
+stance: approach-ack
+statement: Pieter Wuille defends the mandatory Tripwire in the joint design.
+  They argue that tying all secp521r1 use to a required SHRINCS path is how
+  users collectively agree to guard against a sudden cryptographic break, which
+  no one can secure alone because of a tragedy of the commons.
+subject:
+  name: Pieter Wuille
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/80
+  type: forum
+  title: The need for an expectation of ECC disabling in new output types
+  date: 2026-12-13
+  retrieved: 2026-12-14
+  quote: I see a consensus rule that couples all secp521r1 usage to an expectation
+    to have a SHRINCS path, as a tripwire is, as the way that agreement is made.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

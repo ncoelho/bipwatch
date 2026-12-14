@@ -1,0 +1,24 @@
+id: stance-jane-03b15ad3
+debate: ecc-break
+approach: hashcover
+stance: concept-ack
+statement: Jane favours simply adding an optional post-quantum spending path
+  while leaving current secp256k1 spending untouched, letting users decide
+  whether to upgrade. Jane is also sceptical that people would trust a new
+  curve.
+subject:
+  name: Jane
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/66
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-09
+  retrieved: 2026-12-14
+  quote: Just simply give the option of a PQ path and leave the current path
+    alone, if users want to upgrade, then upgrade, if not, then lose your coins.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

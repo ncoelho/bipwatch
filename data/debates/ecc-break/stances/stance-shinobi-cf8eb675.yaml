@@ -1,0 +1,22 @@
+id: stance-shinobi-cf8eb675
+debate: ecc-break
+approach: joint
+stance: nack
+statement: Shinobi objects to the joint design's removal of plain secp256k1 and
+  its mandatory Tripwire, calling them paternalistic complications to a
+  comprehensive hedge.
+subject:
+  name: shinobi
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/a-two-phases-approach-to-the-potential-cryptography-upgrade/3495/4
+  type: forum
+  title: A two phases approach to the potential cryptography upgrade
+  date: 2026-12-11
+  retrieved: 2026-12-14
+  quote: removing secp256k1 and having a mandatory tripwire is.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: stance-specter1-284d16c0
+debate: ecc-break
+approach: joint
+stance: nack
+statement: Specter1 objects to the joint design's restriction that secp256k1 may
+  only be used combined with another scheme. Specter1 argues that standalone
+  secp256k1 should stay available as a deliberate opt-in setting next to SHRINCS
+  and P-521, because keeping it costs nothing if unused, while adding it back
+  later would need another soft fork.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/49
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-08
+  retrieved: 2026-12-14
+  quote: with secp256k1 available as an advanced setting, either standalone or
+    combined with SHRINCS for those who want a PQ hedge without adopting a new
+    curve
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: stance-sjors-provoost-89bdc073
+debate: ecc-break
+approach: curve-first
+stance: conditional
+condition: The nature of the alleged secp256k1 problem must indicate that a
+  bigger curve would last substantially longer than about a year; otherwise go
+  straight to SHRINCS.
+statement: Sjors Provoost says they are starting to lean towards adding a bigger
+  curve, but only if it would last long enough to justify the engineering
+  effort. If it would be broken a year later, they would rather go straight to
+  SHRINCS despite the worse UX.
+subject:
+  name: Sjors Provoost
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/217
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-12
+  retrieved: 2026-12-14
+  quote: If the bigger curve expires a year later, it wasn't worth the engineering
+    effort and we should go straight to SHRINCS - despite the worse UX.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

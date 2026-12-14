@@ -1,0 +1,26 @@
+id: stance-shehzanmaredia-72e75c47
+debate: ecc-break
+approach: joint
+stance: nack
+statement: Shehzan Maredia objects to the joint design leaving out a standalone
+  secp256k1 spending path. They say this pushes secp256k1 users onto outdated
+  output types, and they oppose designing the change around unverified rumors.
+  They would keep its P2MR and SHRINCS base but add secp256k1 leaves, make P-521
+  optional rather than the default, and make the Tripwire opt-in.
+subject:
+  name: shehzanmaredia
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/26
+  type: forum
+  title: Why Bitcoin needs to move off secp256k1 quickly
+  date: 2026-12-12
+  retrieved: 2026-12-14
+  quote: Leaving secp256k1 out of P2MR also isn't a neutral choice. Anyone who
+    wants to keep using it would have to stay on the old output types, and that
+    has real costs.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

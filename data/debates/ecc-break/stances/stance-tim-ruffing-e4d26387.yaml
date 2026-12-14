@@ -1,0 +1,24 @@
+id: stance-tim-ruffing-e4d26387
+debate: ecc-break
+approach: simply-modernized
+stance: nack
+statement: Tim Ruffing objects to using Decaf448 instead of P-521, a defining
+  part of the simply-modernized approach. Tim Ruffing says it was considered but
+  rejected because P-521 is easier for quick migration and has a larger security
+  margin.
+subject:
+  name: Tim Ruffing
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/125
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: We considered it! But our primary goal is really to enable the ecosystem
+    to migrate quickly.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: stance-dan-gould-7796d39c
+debate: ecc-break
+approach: joint
+stance: nack
+statement: Dan Gould objects to the joint design's use of static, stateful
+  SHRINCS keys. Dan argues that the shared backup leaf hash links every
+  elliptic-curve spend, and that the signing counters fingerprint inputs. Dan
+  calls this a potentially irreversible loss of Bitcoin's minimal privacy, which
+  Dan considers inviolable.
+subject:
+  name: Dan Gould
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/203
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-11
+  retrieved: 2026-12-14
+  quote: To reduce this further would be a potentially one-way mistake. Using
+    static SHRINCS keys breaks this property for every ECC spend through the
+    shared leaf hash.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,24 @@
+id: stance-oryhp-b14d8ad4
+debate: ecc-break
+approach: joint
+stance: concept-ack
+statement: oryhp welcomes the joint design and thinks its complexity is mostly
+  justified. oryhp still asks whether the scheme combinations could be
+  simplified, for example into a strictly additive ladder, and stresses that
+  this is a discussion point rather than a proposal.
+subject:
+  name: oryhp
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/212
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-12
+  retrieved: 2026-12-14
+  quote: I like where this is going. It seems a bit complex, but right now I
+    believe the complexity is (mostly) warranted in this case.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

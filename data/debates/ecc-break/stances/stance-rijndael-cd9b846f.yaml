@@ -1,0 +1,25 @@
+id: stance-rijndael-cd9b846f
+debate: ecc-break
+approach: joint
+stance: nack
+statement: "rijndael objects to two defining parts of the joint design: bundling
+  a new elliptic curve and not allowing plain secp256k1 on its own. rijndael
+  calls the curve switch smuggling unrelated functionality into a must-pass
+  change. rijndael also questions whether SHRINCS has had enough cryptanalysis
+  to be the foundation."
+subject:
+  name: rijndael
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/16
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-08
+  retrieved: 2026-12-14
+  quote: I'm also a +1 on "this should support secp256k1". I would like to be able
+    to add a post-quantum hedge without needing to also buy into a new curve.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

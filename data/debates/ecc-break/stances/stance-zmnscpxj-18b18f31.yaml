@@ -1,0 +1,25 @@
+id: stance-zmnscpxj-18b18f31
+debate: ecc-break
+approach: joint
+stance: nack
+statement: ZmnSCPxj objects to the Tripwire in the joint design that would
+  disable elliptic-curve spending. They argue there is no public proof of any
+  ECC break, even against weaker curves, so a tripwire to switch off ECC on
+  secp256k1 is unjustified.
+subject:
+  name: ZmnSCPxj
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/167
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: If the current break claimant cannot provide such a proof for a curve
+    weaker than SECP256K1, why are we even proposing any kind of tripwire on
+    SECP256K1 to disable ECC?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

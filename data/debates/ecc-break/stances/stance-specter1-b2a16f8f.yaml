@@ -1,0 +1,24 @@
+id: stance-specter1-b2a16f8f
+debate: ecc-break
+approach: joint
+stance: approach-ack
+statement: Specter1 backs allowing secp256k1 only in combination with another
+  scheme and wants P-521 (alone or with secp256k1) as the default everyday leaf.
+  Their reason is that breaking secp256k1 alone should never be enough to steal
+  funds, especially under a sudden non-quantum attack.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/199
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-11
+  retrieved: 2026-12-14
+  quote: So I'd rather start with P-521 + secp256k1 or P-521 as the default
+    everyday leaf.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

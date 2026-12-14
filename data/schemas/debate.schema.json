@@ -125,6 +125,15 @@
         }
       }
     },
+    "threads": {
+      "description": "First-post URLs of the archived threads the debate happens in; npm run debate-stances reads every post in them.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "uniqueItems": true
+    },
     "spectrum": {
       "description": "The one question that best separates the approaches, drawn as columns on the page. Positions run left to right; an aside position is shown below the columns, for approaches about something else.",
       "type": "object",
@@ -193,6 +202,16 @@
           },
           "label": {
             "type": "string"
+          },
+          "scale": {
+            "description": "What an empty, half and full mark mean on this axis, low to high (e.g. Never, For some outputs, For everyone). Approaches give a level in `levels`.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "minItems": 3,
+            "maxItems": 3
           }
         }
       }
@@ -259,6 +278,17 @@
             "additionalProperties": {
               "type": "string",
               "maxLength": 80
+            }
+          },
+          "levels": {
+            "description": "For axes with a scale: 0 (empty), 1 (half) or 2 (full). Left out where the axis does not apply to this approach.",
+            "type": "object",
+            "additionalProperties": {
+              "enum": [
+                0,
+                1,
+                2
+              ]
             }
           },
           "reception": {

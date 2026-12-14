@@ -1,0 +1,24 @@
+id: stance-specter1-66ff2697
+debate: ecc-break
+approach: hashcover
+stance: nack
+statement: Specter1 objects to leaving plain secp256k1 spendable next to a
+  SHRINCS leaf. Anyone who obtains the EC public key can spend through the EC
+  leaf, and most users lack the key hygiene and attentiveness to move in time.
+  Specter1 prefers a hybrid, where an attacker would need to break both schemes.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/93
+  type: forum
+  title: The need for an expectation of ECC disabling in new output types
+  date: 2026-12-13
+  retrieved: 2026-12-14
+  quote: People will think their secp256k1 leaf is safe because there's a SHRINCS
+    path next to it, but that's only true if their hygiene is good
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: stance-benthecarman-fd004c73
+debate: ecc-break
+approach: joint
+stance: nack
+statement: Ben Carman objects to the joint design's switching off of
+  elliptic-curve spending in the new output type, calling it paternalistic and
+  unneeded since ECC is not being disabled globally, and a mere forcing function
+  to add a post-quantum leaf.
+subject:
+  name: benthecarman
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/67
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-09
+  retrieved: 2026-12-14
+  quote: This just feels paternalistic and unneeded imo. If we aren't disabling
+    ECC globally, why do we need to for just this script type. It is just being
+    used a forcing function to make people add a PQ leaf.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

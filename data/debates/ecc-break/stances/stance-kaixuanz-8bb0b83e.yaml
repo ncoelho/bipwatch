@@ -1,0 +1,22 @@
+id: stance-kaixuanz-8bb0b83e
+debate: ecc-break
+approach: hashcover
+stance: nack
+statement: KaixuanZ objects to keeping plain ECC spending paths in the new
+  output type. They argue post-quantum signatures should be mandatory there, and
+  that users who want ECC alone can keep using existing addresses.
+subject:
+  name: KaixuanZ
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/33
+  type: forum
+  title: "Hashcover: safeguard ECC break with mimimal change"
+  date: 2026-12-13
+  retrieved: 2026-12-14
+  quote: PQC should therefore be mandatory for new output types, not optional.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

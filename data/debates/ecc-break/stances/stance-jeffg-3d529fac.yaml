@@ -1,0 +1,24 @@
+id: stance-jeffg-3d529fac
+debate: ecc-break
+approach: simply-modernized
+stance: concept-ack
+statement: jeffg favours opt-in signature choices and a larger non-NIST curve
+  such as Decaf448, which they say gives much higher security while keeping
+  Schnorr features like FROST and MuSig.
+subject:
+  name: jeffg
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/76
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-09
+  retrieved: 2026-12-14
+  quote: decaf448 is one widely deployed, non-NIST/NSA, very well tested option
+    that gives us larger security and keeps most/all of the schnorr-based
+    features we want (frost, muSig, etc) with much higher security.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

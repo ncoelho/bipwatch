@@ -1,0 +1,25 @@
+id: stance-jamesob-ee985604
+debate: ecc-break
+approach: hashcover
+stance: concept-ack
+statement: James O'Beirne backs adding only a SHA-256-based signature scheme
+  (SHRINCS) now. James argues that bundling the P-521 curve would stir enough
+  controversy to jeopardize a timely response to an ECC threat, so any new curve
+  should be a separate effort.
+subject:
+  name: jamesob
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/22
+  type: forum
+  title: "Hashcover: safeguard ECC break with mimimal change"
+  date: 2026-12-12
+  retrieved: 2026-12-14
+  quote: My strong suspicion is that the addition of P-521 to this proposal would
+    open up a level of ensuing controversy and debate that would jeopardize a
+    timely resolution to the main mission
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -6,6 +6,8 @@ Review of "Idea incubator spec" (2026-12-14), checked against `docs/SPEC.md`, `d
 
 Step 1 is built: `data/debates/ecc-break.yaml`, `/ideas/` and `/ideas/ecc-break/`, with `npm run debate-quotes` checking every quote (16) against the archive and its author. One change from the plan below: the approaches live inside the debate file rather than as seven `idea.yaml` files, so no idea schema is fixed before detection (step 3) shows what an idea needs. Supporter and critic lists were left out because they had no quotes behind them; only quoted stances are shown.
 
+Step 2 is built: `npm run debate-stances` reads every post in a debate's `threads` and records who takes which position on which approach, as `data/debates/<slug>/stances/<id>.yaml` (schema `debate-stance.schema.json`), one per person, approach and post. Code checks each quote against its post and the approach id before writing; failures get one retry with the errors, then are dropped. The page shows a lane per approach (the BIP pages' lane chart) with a count of people by their latest position. The `debate-stances` workflow runs daily after `extract` and opens a pull request that merges itself after validation. Run cursors go in `extract_runs` as task `debate-stance:<slug>`. Evidence-graded settlement (G below) was taken out of the ECC debate: it is about existing coins, which section 4 already puts out of scope, so the debate now has six approaches.
+
 ## Summary
 
 The spec names a real gap. BipWatch starts at the BIP number, and by then the design has mostly hardened. Its principles fit the project:

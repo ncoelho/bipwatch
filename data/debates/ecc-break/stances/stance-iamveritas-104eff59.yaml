@@ -1,0 +1,22 @@
+id: stance-iamveritas-104eff59
+debate: ecc-break
+approach: simply-modernized
+stance: concept-ack
+statement: iamveritas enthusiastically supports the Simply Modernized proposal,
+  praising it for its simplicity and freedom of choice and saying it preserves
+  Bitcoin's ethos.
+subject:
+  name: iamveritas
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/simply-modernized-bitcoin-cryptography/3459/4
+  type: forum
+  title: Simply Modernized Bitcoin Cryptography
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: this correct solution embodies simplicity and freedom of choice, i luv it.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

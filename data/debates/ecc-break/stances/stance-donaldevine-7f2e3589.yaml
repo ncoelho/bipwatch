@@ -1,0 +1,24 @@
+id: stance-donaldevine-7f2e3589
+debate: ecc-break
+approach: joint
+stance: concept-ack
+statement: Donald Evine supports the overall direction of the joint design,
+  saying it addresses current concerns and should hold up long term, and agrees
+  with using P-521 rather than a plain secp256k1 path.
+subject:
+  name: donaldevine
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/28
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-08
+  retrieved: 2026-12-14
+  quote: I support the overall direction - it deals with the current worries
+    (which I think are a bit overblown, to be honest), but it also looks like
+    something that will hold up long term.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

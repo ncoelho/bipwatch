@@ -1,0 +1,70 @@
+name: debate-stances
+
+# Ideas step 2 (docs/plans/ideas.md): every day, read the posts added to each
+# debate's threads (data/debates/<slug>.yaml, threads) since the last run and
+# record who takes a position on which approach, then open one pull request
+# with the new stances. Like the extract workflow: every quote is checked
+# against its post before a file is written, the pull request merges itself
+# once validation passes, and the stances land pending review.
+#
+# Off with the extract workflow (EXTRACT_ENABLED). Spend per run is capped by
+# DEBATE_BUDGET_TOKENS (billed tokens, default 400000); a quiet day costs
+# little, since posts are read only once.
+
+on:
+  schedule:
+    - cron: '53 5 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: debate-stances
+  cancel-in-progress: false
+
+jobs:
+  stances:
+    if: vars.EXTRACT_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - name: Fetch bitcoin/bips history
+        run: git clone --no-checkout https://github.com/bitcoin/bips.git ../bips
+      - uses: ./.github/actions/setup
+
+      - name: Propose stances on each debate
+        id: run
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BUDGET: ${{ vars.DEBATE_BUDGET_TOKENS || '400000' }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ] || [ -z "$DATABASE_URL" ]; then
+            echo "::error::EXTRACT_ENABLED is true but ANTHROPIC_API_KEY or DATABASE_URL is not set"; exit 1
+          fi
+          npm run debate-stances -- --budget "$BUDGET" --summary "$RUNNER_TEMP/summary.md"
+          if [ -f "$RUNNER_TEMP/summary.md" ]; then echo "stances=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Validate the new stances
+        if: steps.run.outputs.stances == 'true'
+        run: npm run validate -- --bips ../bips
+
+      - name: Open the pull request
+        id: cpr
+        if: steps.run.outputs.stances == 'true'
+        uses: peter-evans/create-pull-request@v8
+        with:
+          token: ${{ secrets.BOT_TOKEN }}
+          branch: bot/debate-stances/run-${{ github.run_id }}
+          add-paths: data/debates/*/stances/*.yaml
+          commit-message: 'Ideas: new positions in debates, pending review'
+          title: 'Ideas: new positions in debates, pending review'
+          body-path: ${{ runner.temp }}/summary.md
+          labels: claims, auto-accept
+
+      - name: Enable auto-merge
+        if: steps.cpr.outputs.pull-request-number && steps.cpr.outputs.pull-request-operation != 'closed'
+        env:
+          GH_TOKEN: ${{ secrets.BOT_TOKEN }}
+        run: gh pr merge "${{ steps.cpr.outputs.pull-request-number }}" --repo "$GITHUB_REPOSITORY" --auto --squash --delete-branch

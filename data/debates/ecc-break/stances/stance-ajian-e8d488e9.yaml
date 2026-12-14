@@ -1,0 +1,24 @@
+id: stance-ajian-e8d488e9
+debate: ecc-break
+approach: joint
+stance: nack
+statement: Ajian objects to the joint design's mandatory Tripwire. Ajian argues
+  it can suddenly turn a 1-of-2 spend into 1-of-1, taking away users' ability to
+  rescue their own coins if their SHRINCS key or implementation fails. Ajian
+  also thinks it will discourage people from migrating to the new output type.
+subject:
+  name: Ajian
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/134
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: I can't help to talk about the undesirability of binding tripwire
+    mechanism in a cryptography update, in terms of migration easiness.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

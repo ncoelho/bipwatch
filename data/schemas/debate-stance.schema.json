@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bipwatch.com/schemas/debate-stance.schema.json",
+  "title": "Debate stance",
+  "description": "One person's position on one approach in a debate, from one post, with the verbatim quote that shows it. Like a stance claim on a BIP, but keyed by debate and approach instead of a BIP number. Written by npm run debate-stances (the quote is checked against the archived post before the file is written) and pending review until a person sets provenance.reviewed_by. debates/<slug>/stances/<id>.yaml.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "debate", "approach", "stance", "statement", "subject", "source", "provenance"],
+  "properties": {
+    "id": { "description": "Also the file name.", "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "debate": { "description": "The debate's slug; also the folder.", "type": "string" },
+    "approach": { "description": "An approach id from the debate file.", "type": "string" },
+    "stance": { "$ref": "claim.schema.json#/properties/stance" },
+    "condition": { "type": "string", "maxLength": 300 },
+    "statement": { "type": "string", "maxLength": 500 },
+    "subject": { "$ref": "claim.schema.json#/properties/subject" },
+    "source": { "$ref": "claim.schema.json#/properties/source" },
+    "provenance": { "$ref": "claim.schema.json#/properties/provenance" }
+  }
+}

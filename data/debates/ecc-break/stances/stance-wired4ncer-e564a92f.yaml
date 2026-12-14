@@ -1,0 +1,24 @@
+id: stance-wired4ncer-e564a92f
+debate: ecc-break
+approach: joint
+stance: nack
+statement: Wired4ncer, presenting a plan written by an AI assistant that they
+  endorse, objects to the joint design's mandatory Tripwire. They say it costs a
+  lot of trust for little gain and should be dropped or made opt-in per output.
+  They also urge caution about putting P-521 into consensus.
+subject:
+  name: Wired4ncer
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/156
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: Drop the tripwire, or make it opt-in per output. Even its authors say it
+    is not a security feature. It costs a lot of trust for little gain.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

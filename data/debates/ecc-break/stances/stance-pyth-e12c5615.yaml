@@ -1,0 +1,26 @@
+id: stance-pyth-e12c5615
+debate: ecc-break
+approach: hashcover
+stance: conditional
+condition: The hash-based signature scheme must be designed carefully, taking
+  the time to do it correctly.
+statement: pyth says they are very aligned with the Hashcover approach and
+  accept adding a hash-based signature scheme, provided the time is taken to do
+  it correctly.
+subject:
+  name: pyth
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/11
+  type: forum
+  title: "Hashcover: safeguard ECC break with mimimal change"
+  date: 2026-12-12
+  retrieved: 2026-12-14
+  quote: I'm very aligned with the general approach, I'm fine to have a
+    hash  based signature sheme **if we take the time to do this correctly**.
+    Count me in.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: stance-specter1-772aee05
+debate: ecc-break
+approach: joint
+stance: conditional
+condition: The set of allowed leaf combinations is cut from five to two, P-521 +
+  secp256k1 for everyday spending and SHRINCS + secp256k1 as the post-quantum
+  fallback.
+statement: Specter1 welcomes the joint design's additive secp256k1 hybrids and
+  its tripwire. Specter1 objects to the growing number of leaf combinations,
+  which they say add consensus code, audit surface and fingerprinting risk. They
+  propose only two leaves, each paired with secp256k1, so that a bug in a new
+  primitive alone cannot lead to theft.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/96
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-09
+  retrieved: 2026-12-14
+  quote: That seems a fair price for two leaves instead of five.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

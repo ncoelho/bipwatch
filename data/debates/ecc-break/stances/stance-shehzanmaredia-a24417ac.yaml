@@ -1,0 +1,28 @@
+id: stance-shehzanmaredia-a24417ac
+debate: ecc-break
+approach: joint
+stance: conditional
+condition: Add a standalone secp256k1 leaf and a SHRINCS plus secp256k1 hybrid
+  leaf, so wallets can keep signing with secp256k1 day to day and only commit to
+  the SHRINCS and P-521 fallbacks at launch.
+statement: Shehzan Maredia backs P2MR with SHRINCS as the fallback and a
+  per-curve Tripwire. Shehzan Maredia objects to allowing secp256k1 only in a
+  hybrid with P-521, because it forces wallets to ship brand-new signing code
+  before anyone can migrate.
+subject:
+  name: shehzanmaredia
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/195
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-11
+  retrieved: 2026-12-14
+  quote: I'm on board with P2MR and with SHRINCS as the post-quantum fallback if
+    it's ever needed. Where I disagree is how secp256k1 is handled, because I
+    think the current approach makes migration harder than it needs to be.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

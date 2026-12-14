@@ -1,0 +1,24 @@
+id: stance-tim-ruffing-e46632e3
+debate: ecc-break
+approach: curve-first
+stance: nack
+statement: Tim Ruffing objects to splitting the move into two separate upgrades,
+  as a bigger-curve-first plan with hash-based signatures later would do. Their
+  reason is that users would have to migrate their coins twice, and every
+  migration leaves some coins behind.
+subject:
+  name: Tim Ruffing
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/48
+  type: forum
+  title: Why Bitcoin needs to move off secp256k1 quickly
+  date: 2026-12-14
+  retrieved: 2026-12-14
+  quote: My main argument against two separate upgrades is that users need to
+    upgrade twice
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,24 @@
+id: stance-shocknet-justin-36b29e1d
+debate: ecc-break
+approach: curve-first
+stance: concept-ack
+statement: shocknet_justin backs adding a bigger curve as a tactical answer to
+  the near-term concern of elliptic curves losing security bits, rather than
+  drastic changes. They promote their own draft 512-bit curve upgrade in a new
+  SegWit version.
+subject:
+  name: shocknet_justin
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/15
+  type: forum
+  title: Why Bitcoin needs to move off secp256k1 quickly
+  date: 2026-12-12
+  retrieved: 2026-12-14
+  quote: I hope to gain support for a tactical solution to the immediate concern,
+    The Big Beautiful Curve
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

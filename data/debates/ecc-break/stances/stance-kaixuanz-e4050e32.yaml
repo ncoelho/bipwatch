@@ -1,0 +1,25 @@
+id: stance-kaixuanz-e4050e32
+debate: ecc-break
+approach: hashcover
+stance: nack
+statement: KaixuanZ objects to letting the new output type keep plain ECC-only
+  spending, which is a defining part of Hashcover. They argue this would carry
+  the same quantum vulnerability into the new system and defeat the purpose of
+  the upgrade, while old addresses can stay on ECC during the transition.
+subject:
+  name: KaixuanZ
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/32
+  type: forum
+  title: Why Bitcoin needs to move off secp256k1 quickly
+  date: 2026-12-13
+  retrieved: 2026-12-14
+  quote: if the purpose of the upgrade is to protect Bitcoin against quantum
+    attacks, why should new addresses still support ECC-only spending? Wouldn’t
+    that defeat the very purpose of the upgrade?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

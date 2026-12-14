@@ -1,0 +1,24 @@
+id: stance-pieter-wuille-60f895c6
+debate: ecc-break
+approach: joint
+stance: approach-ack
+statement: Pieter Wuille defends the joint design's pairing of SHRINCS with
+  P-521. Pieter Wuille says SHRINCS is as secure as SHA256, but because it is
+  new and its stateful mode carries implementation risk, a hybrid that stays
+  secure if either scheme holds is warranted.
+subject:
+  name: Pieter Wuille
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/193
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-11
+  retrieved: 2026-12-14
+  quote: This is the reason for offering a SHRINCS+P521 hybrid scheme, which
+    remains secure as long as either one remains so.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

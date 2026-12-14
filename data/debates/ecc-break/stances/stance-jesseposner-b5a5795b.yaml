@@ -1,0 +1,24 @@
+id: stance-jesseposner-b5a5795b
+debate: ecc-break
+approach: hashcover
+stance: conditional
+condition: Rough consensus on a Tripwire proves difficult to reach within the timeline.
+statement: Jesse Posner argues that an elliptic-curve opcode is only safe with a
+  Tripwire protecting it. If consensus on a Tripwire cannot be reached in time,
+  Jesse Posner sees starting with SHRINCS alone as reasonable.
+subject:
+  name: jesseposner
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/107
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-09
+  retrieved: 2026-12-14
+  quote: So if it proves difficult to get rough consensus about Tripwire within
+    the timeline, then SHRINCS seems like a reasonable place to start.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

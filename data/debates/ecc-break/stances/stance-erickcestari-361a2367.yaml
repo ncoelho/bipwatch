@@ -1,0 +1,23 @@
+id: stance-erickcestari-361a2367
+debate: ecc-break
+approach: opt-in-tripwire
+stance: approach-ack
+statement: erickcestari proposes making the tripwire opt-in through per-curve
+  opcodes usable in any P2MR leaf. Owners who want protection add it to their
+  script, and nobody can disable coins for those who don't.
+subject:
+  name: erickcestari
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/122
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-09
+  retrieved: 2026-12-14
+  quote: The tripwire becomes opt-in. A leaf like `OP_TRIPWIRE_SECP256K1 <key>
+    OP_CHECKSIG` means "this path dies if secp256k1 is proven broken"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

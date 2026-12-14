@@ -1,0 +1,26 @@
+id: stance-jeffg-708ac7c6
+debate: ecc-break
+approach: joint
+stance: nack
+statement: jeffg opposes the joint design's commitment to SHRINCS and hybrids
+  together with a switch-off of elliptic-curve spending. They argue there is no
+  proof that security has weakened, and they want options rather than a mandated
+  output type.
+subject:
+  name: jeffg
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/76
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-09
+  retrieved: 2026-12-14
+  quote: The idea of locking ourselves into shrincs (and hybrids) and adding a
+    kill switch for ECC when we have absolutely no proof of a reduction in
+    security seems crazy to me.  I want to have options, that I can chose as
+    more information becomes available, not a commandment from on high
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

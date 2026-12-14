@@ -1,0 +1,25 @@
+id: stance-specter1-5f7ca7e3
+debate: ecc-break
+approach: joint
+stance: concept-ack
+statement: Specter1 backs combining P-521 and SHRINCS with a tripwire. They
+  argue it covers most bad scenarios and lets wallets, exchanges and users start
+  preparing now, rather than waiting for proof of an elliptic-curve break when
+  it would be too late.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/4
+  type: forum
+  title: Why Bitcoin needs to move off secp256k1 quickly
+  date: 2026-12-12
+  retrieved: 2026-12-14
+  quote: "With P-521 + SHRINCS and a tripwire, we cover most of the bad scenarios,
+    and we start preparing the whole ecosystem today: wallets, exchanges,
+    users."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

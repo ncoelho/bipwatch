@@ -1,0 +1,23 @@
+id: stance-shafemtol-d393b3ca
+debate: ecc-break
+approach: opt-in-tripwire
+stance: concept-ack
+statement: shafemtol proposes a variant in which the Tripwire is not imposed on
+  every output. Each output can carry an explicit opt-out leaf that allows
+  ECC-only spends after the trigger, so the choice falls to the output and the
+  user rather than being forced. They say they could get behind this.
+subject:
+  name: shafemtol
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/some-thoughts-on-tripwire/3527/7
+  type: forum
+  title: Some thoughts on Tripwire
+  date: 2026-12-12
+  retrieved: 2026-12-14
+  quote: Here is an opt-out mechanism I think I could get behind.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,24 @@
+id: stance-specter1-50b67287
+debate: ecc-break
+approach: joint
+stance: approach-ack
+statement: Specter1 backs the joint design's hybrid leaf combining SHRINCS with
+  P-521 as a sound default, because a flaw in one primitive alone would not be
+  enough to steal funds. They would also keep a SHRINCS + secp256k1 combination
+  available as an advanced setting.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/63
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-09
+  retrieved: 2026-12-14
+  quote: which the hybrid leaf already does well with SHRINCS + P-521, a flaw on
+    one side alone isn't enough to steal funds, so it makes a sound default.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

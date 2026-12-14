@@ -1,0 +1,23 @@
+id: stance-shinobi-59140942
+debate: ecc-break
+approach: two-phases
+stance: nack
+statement: Shinobi agrees with the general shape but opposes the defining split
+  of committing to new key types without implementing verification, arguing that
+  delaying full SHRINCS verification is paternalistic and unjustified.
+subject:
+  name: shinobi
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/a-two-phases-approach-to-the-potential-cryptography-upgrade/3495/4
+  type: forum
+  title: A two phases approach to the potential cryptography upgrade
+  date: 2026-12-11
+  retrieved: 2026-12-14
+  quote: I think arguing to delay a full implementation of SHRINCS is just frankly
+    kind of ridiculous.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

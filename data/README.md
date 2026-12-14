@@ -12,6 +12,7 @@ bips/<NNNN>/bip.yaml     spec header facts + BipWatch classification
 bips/<NNNN>/claims/*.yaml   one sourced claim per file
 bips/<NNNN>/needs.yaml   0-5 needs assessment, citing claim ids
 debates/<slug>.yaml      a problem and the competing pre-BIP ideas that answer it, with verbatim quotes (/ideas/)
+debates/<slug>/stances/  one person's position on one approach, from one post (npm run debate-stances)
 freshness.json           generated at build time (not committed): when each collector last succeeded
 ```
 

@@ -1,0 +1,26 @@
+id: stance-cora-9b05958f
+debate: ecc-break
+approach: joint
+stance: concept-ack
+statement: cora supports the joint design as a well-reasoned proposal addressing
+  post-quantum concerns and the urgent concerns around 256-bit elliptic-curve
+  cryptography. They suggest considering Ed448 in place of P-521 for faster
+  batch verification and smaller signatures, but say they support the proposal
+  either way.
+subject:
+  name: cora
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/100
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-09
+  retrieved: 2026-12-14
+  quote: I believe this is a well-reasoned proposal that addresses PQC reasonably,
+    and urgently needed concerns around 256-bit ECC, and **I do support the
+    proposal**.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

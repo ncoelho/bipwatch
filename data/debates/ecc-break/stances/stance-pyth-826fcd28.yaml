@@ -1,0 +1,26 @@
+id: stance-pyth-826fcd28
+debate: ecc-break
+approach: joint
+stance: nack
+statement: pyth opposes the mandatory Tripwire in the joint design. pyth calls
+  it a very bad idea in practice because no single threshold fits everyone, and
+  says users should at least be able to opt out. pyth also objects to leaf
+  versions fixing which signature schemes are allowed, and is wary of NIST
+  curves such as P-521.
+subject:
+  name: pyth
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/83
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-09
+  retrieved: 2026-12-14
+  quote: I can see why one could want this from a theorical POV, but I think it's
+    a very bad idea in practice, there is no one-threshold-fit-all, and at least
+    I expect to have a way to opt-out of the mechanism
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,23 @@
+id: stance-pieter-wuille-7855be8e
+debate: ecc-break
+approach: hashcover
+stance: nack
+statement: Pieter Wuille objects to keeping plain secp256k1 fully usable in the
+  new output type. Pieter Wuille argues this will not move users off secp256k1,
+  and that removing it later is much harder than adding it later.
+subject:
+  name: Pieter Wuille
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/186
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-11
+  retrieved: 2026-12-14
+  quote: The goal is getting to move off secp256k1. That won't happen by giving an
+    option to keep using it.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: stance-shinobi-436397bd
+debate: ecc-break
+approach: opt-in-tripwire
+stance: concept-ack
+statement: Shinobi proposes duplicate aliased ECC opcodes that can be subjected
+  to a Tripwire or later disabled, while the original opcodes stay untouched,
+  making Tripwire exposure an opt-in choice at the application layer. Shinobi
+  argues that forcing users to choose leads to informed decisions.
+subject:
+  name: shinobi
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288/9
+  type: forum
+  title: Separate leaf types for ECC and PQC scripts
+  date: 2026-12-07
+  retrieved: 2026-12-14
+  quote: This could push the entire decision of subjection to Tripwire to the
+    application layer, make that exposure entirely opt-in, and resolve any
+    disagreements over this issue.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

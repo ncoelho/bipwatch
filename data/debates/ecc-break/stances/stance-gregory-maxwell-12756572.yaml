@@ -1,0 +1,23 @@
+id: stance-gregory-maxwell-12756572
+debate: ecc-break
+approach: opt-in-tripwire
+stance: concept-ack
+statement: Gregory Maxwell favours an opt-in Tripwire over a mandatory one.
+  Gregory Maxwell sketches how a key could flag that its owner wants it
+  disabled, using spare bits in a P-521 key encoding.
+subject:
+  name: Gregory Maxwell
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/12
+  type: forum
+  title: "Hashcover: safeguard ECC break with mimimal change"
+  date: 2026-12-12
+  retrieved: 2026-12-14
+  quote: opt-in tripwire designed for protecting users that have leaked their
+    scripts is trivial
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

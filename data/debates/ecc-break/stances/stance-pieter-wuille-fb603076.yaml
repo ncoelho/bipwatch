@@ -1,0 +1,24 @@
+id: stance-pieter-wuille-fb603076
+debate: ecc-break
+approach: joint
+stance: concept-ack
+statement: Pieter Wuille, a designer of the joint approach, defends its expected
+  switch-off of elliptic-curve spending in the new output type. They say it
+  protects against a future where both secp256k1 and P-521 break, and that it
+  has value if it succeeds even though it is ambitious.
+subject:
+  name: Pieter Wuille
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/13
+  type: forum
+  title: The need for an expectation of ECC disabling in new output types
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: It is very ambitious. But that doesn't change there cannot be a benefit
+    for the case where it does succeed.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

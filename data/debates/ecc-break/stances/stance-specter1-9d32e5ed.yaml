@@ -1,0 +1,26 @@
+id: stance-specter1-9d32e5ed
+debate: ecc-break
+approach: joint
+stance: concept-ack
+statement: "Specter1 supports the joint design: a cheap P-521 + secp256k1 leaf
+  alongside a SHRINCS leaf lets people migrate early and gradually, with the
+  Tripwire disabling the elliptic-curve leaf if the threat is quantum. They
+  prefer shipping it all at once to avoid a second soft fork and migration."
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/111
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-09
+  retrieved: 2026-12-14
+  quote: A cheap leaf like P-521 + secp256k1 next to a SHRINCS leaf lets people
+    move early and gradually. If secp256k1 weakens, P-521 holds. If it's
+    quantum, the Tripwire disables the ECC leaf, and every migrated coin is
+    already behind SHRINCS.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

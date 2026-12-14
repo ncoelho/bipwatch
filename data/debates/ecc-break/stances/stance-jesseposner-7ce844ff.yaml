@@ -1,0 +1,23 @@
+id: stance-jesseposner-7ce844ff
+debate: ecc-break
+approach: hashcover
+stance: concept-ack
+statement: Jesse Posner suggests that, given the compressed timeline for
+  reaching technical consensus, a simple first soft fork of just the new output
+  type (P2MR) with SHRINCS only might be the best step.
+subject:
+  name: jesseposner
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/104
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-09
+  retrieved: 2026-12-14
+  quote: "perhaps something simple and boring might be the best first step for a
+    soft fork: P2MR with SHRINCS only."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

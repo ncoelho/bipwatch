@@ -1,0 +1,23 @@
+id: stance-shinobi-29263f3d
+debate: ecc-break
+approach: joint
+stance: nack
+statement: Shinobi says they have serious issues with how the original joint
+  proposal handles secp256k1 and the Tripwire. Their objection is to those
+  defining parts rather than to the whole design.
+subject:
+  name: shinobi
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/23
+  type: forum
+  title: Why Bitcoin needs to move off secp256k1 quickly
+  date: 2026-12-12
+  retrieved: 2026-12-14
+  quote: I have serious issues with the lack of secp256k1 and tripwire in the
+    original proposal
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

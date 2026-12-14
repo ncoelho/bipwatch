@@ -1,0 +1,25 @@
+id: stance-conduition-3682d839
+debate: ecc-break
+approach: hashcover
+stance: nack
+statement: conduition lists several flaws in the early Hashcover draft. Their
+  main design objection is that putting SHRINCS and secp256k1 in the same leaf
+  version would make it impossible to safely disable secp256k1 later without
+  confiscation. They also note it lacks DoS mitigations for large stack
+  elements, extensibility to new schemes, and sigops budget handling.
+subject:
+  name: conduition
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/29
+  type: forum
+  title: "Hashcover: safeguard ECC break with mimimal change"
+  date: 2026-12-12
+  retrieved: 2026-12-14
+  quote: Comingling SHRINCS and secp256k1 in the same leaf version makes it
+    impossible to safely disable secp256k1 leaves later without confiscation.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

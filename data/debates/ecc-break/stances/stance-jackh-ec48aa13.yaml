@@ -1,0 +1,24 @@
+id: stance-jackh-ec48aa13
+debate: ecc-break
+approach: curve-first
+stance: nack
+statement: JackH rejects the idea that moving to a bigger (512-bit) curve is the
+  answer. JackH argues it guards against an unknown threat that may change
+  within months.
+subject:
+  name: JackH
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/21
+  type: forum
+  title: Why Bitcoin needs to move off secp256k1 quickly
+  date: 2026-12-12
+  retrieved: 2026-12-14
+  quote: thinking a 512-bit curve is the solution takes us back from having a
+    protocol, to a software stack with enough locks to keep out something we do
+    not yet know and understand, which again might change in 6 months time
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

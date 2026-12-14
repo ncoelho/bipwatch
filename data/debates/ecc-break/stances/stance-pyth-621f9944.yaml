@@ -1,0 +1,24 @@
+id: stance-pyth-621f9944
+debate: ecc-break
+approach: joint
+stance: nack
+statement: pyth objects to the joint design's goal of not allowing
+  secp256k1-only leaves so as to move off secp256k1 as soon as possible. They
+  call this a conceptual NACK until there is proof that secp256k1 is really
+  broken.
+subject:
+  name: pyth
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/128
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: the "as soon as possible" is a conceptual NACK for me until we have a
+    proof that something is really broken in 256k1
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

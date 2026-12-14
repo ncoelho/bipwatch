@@ -1,0 +1,27 @@
+id: stance-jamesob-fd081cb0
+debate: ecc-break
+approach: hashcover
+stance: concept-ack
+statement: jamesob, a co-author of Hashcover, argues it is the least invasive
+  way to prepare for an ECC weakness, adding P2MR and SHRINCS verification for
+  opt-in additive security while keeping secp256k1 fully usable.
+subject:
+  name: jamesob
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/1
+  type: forum
+  title: "Hashcover: safeguard ECC break with mimimal change"
+  date: 2026-12-11
+  retrieved: 2026-12-14
+  quote: >-
+    Our view is that Bitcoin would be better served by a smaller, simpler
+    proposal that
+
+    gives users more flexibility to manage a potential migration to new crypto
+    systems.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

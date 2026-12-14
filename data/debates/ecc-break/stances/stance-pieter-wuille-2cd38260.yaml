@@ -1,0 +1,25 @@
+id: stance-pieter-wuille-2cd38260
+debate: ecc-break
+approach: joint
+stance: concept-ack
+statement: Pieter Wuille backs the joint design's rule that the new output type
+  allows secp256k1 only as an additive-security hybrid. Their reason is that any
+  attack better than n/2 would expose exploitable structure in elliptic curves,
+  and stronger attacks would likely follow.
+subject:
+  name: Pieter Wuille
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/29
+  type: forum
+  title: Why Bitcoin needs to move off secp256k1 quickly
+  date: 2026-12-12
+  retrieved: 2026-12-14
+  quote: I believe that implies we should not continue supporting secp256k1 as an
+    option within an output type designed to migrate away from it, except as an
+    additive-security hybrid.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: stance-pzafonte-11cb85c4
+debate: ecc-break
+approach: simply-modernized
+stance: nack
+statement: pzafonte objects to using Ed448/Decaf448 instead of P-521. They argue
+  that the cofactor-4 curve needs a wrapper that every implementation must get
+  exactly right forever, that batch and single verification could disagree, and
+  that RFC 8032 key derivation rules out additive tweaks for xpubs and Taproot.
+  They also note it has a smaller security margin than P-521.
+subject:
+  name: pzafonte
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/110
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-09
+  retrieved: 2026-12-14
+  quote: So if I was in the position where I was forced to pick between P-521 and
+    Ed448, I'd pick P-521, even though I still remain fairly skeptical of this
+    unknown classical breakthrough.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

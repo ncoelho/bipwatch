@@ -1,0 +1,23 @@
+id: stance-kloaec-a03d35a0
+debate: ecc-break
+approach: joint
+stance: nack
+statement: kloaec opposes the joint design, objecting that secp256k1 is not
+  allowed alone in the new output type and calling the mandatory Tripwire a red
+  flag that would disable elliptic-curve spending for small outputs.
+subject:
+  name: kloaec
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/73
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-09
+  retrieved: 2026-12-14
+  quote: I also view the "tripwire" as a complete red flag, I don't understand how
+    it even ended up there.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

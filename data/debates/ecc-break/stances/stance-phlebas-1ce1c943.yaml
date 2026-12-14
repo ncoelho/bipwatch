@@ -1,0 +1,24 @@
+id: stance-phlebas-1ce1c943
+debate: ecc-break
+approach: joint
+stance: concept-ack
+statement: Phlebas supports creating new secure output types modelled on the
+  cryptography-upgrade design proposed in the linked thread. Phlebas presents it
+  as step two of their migration plan.
+subject:
+  name: Phlebas
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/35
+  type: forum
+  title: Why Bitcoin needs to move off secp256k1 quickly
+  date: 2026-12-13
+  retrieved: 2026-12-14
+  quote: Create new secure addresses along the lines of the [design discussed in
+    this
+    thread](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/1).
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

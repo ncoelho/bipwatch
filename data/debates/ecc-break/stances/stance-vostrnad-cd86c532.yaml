@@ -1,0 +1,26 @@
+id: stance-vostrnad-cd86c532
+debate: ecc-break
+approach: joint
+stance: nack
+statement: vostrnad objects to the joint design's rule that secp256k1 may only
+  be used combined with another scheme. They argue that without a pure secp256k1
+  leaf, ideally paired with a Tripwire, fewer coins would migrate and consensus
+  would be harder, since people would have to pay the cost of P-521/SHRINCS
+  before they need it.
+subject:
+  name: vostrnad
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/112
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-09
+  retrieved: 2026-12-14
+  quote: I think we'll have a much harder time getting a meaningful number of
+    coins to migrate to the PQC output type (and achieving consensus on the soft
+    fork in the first place) if a pure secp256k1 option isn't available.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

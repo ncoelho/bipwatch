@@ -1,0 +1,25 @@
+id: stance-specter1-8dea5d81
+debate: ecc-break
+approach: joint
+stance: concept-ack
+statement: Specter1 defends the joint design's Tripwire that switches off
+  elliptic-curve spending. They argue it coerces no one, since owners keep their
+  SHRINCS path. In their view, disabling a broken signature path only stops
+  impersonators.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/17
+  type: forum
+  title: Why Bitcoin needs to move off secp256k1 quickly
+  date: 2026-12-12
+  retrieved: 2026-12-14
+  quote: "Turning that path off at that point is the same logic as \"no spending
+    without a valid signature\": the rule isn't there to stop you, it's there to
+    stop someone pretending to be you."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

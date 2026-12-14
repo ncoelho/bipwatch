@@ -1,0 +1,24 @@
+id: stance-maxim-orlovsky-9a4b471a
+debate: ecc-break
+approach: joint
+stance: nack
+statement: Maxim Orlovsky rejects the reasoning for picking the P-521 curve in
+  the joint design. They argue that hardware speed-ups are no reason to trust
+  vendors who have injected backdoors before, and that Bitcoin should write its
+  own purpose-built cryptographic library rather than reuse existing ones.
+subject:
+  name: Maxim Orlovsky
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/138
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: Do not agree with any part of this logic. Also want to point out that by
+    the same logic Satoshi had to choose P-256 over Secp256k1.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

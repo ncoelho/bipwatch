@@ -1,0 +1,27 @@
+id: stance-shinobi-0e9fe5ba
+debate: ecc-break
+approach: joint
+stance: nack
+statement: shinobi objects to the joint design's mandatory Tripwire and its
+  removal of secp256k1 from the new output type. They argue that, with no
+  factual information about the threat, the prudent course is to add options
+  rather than take them away, and that forcing this choice at the consensus
+  layer amounts to "just trust us".
+subject:
+  name: shinobi
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/6
+  type: forum
+  title: Why Bitcoin needs to move off secp256k1 quickly
+  date: 2026-12-12
+  retrieved: 2026-12-14
+  quote: That is the place that a lot of the pushback about tripwire + removal of
+    secp256k1 from the new output type is coming from. *None of us* know
+    anything that everyone else doesn't. In that environment, to many of us, the
+    most prudent response
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

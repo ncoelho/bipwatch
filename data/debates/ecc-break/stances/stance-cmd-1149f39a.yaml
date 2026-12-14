@@ -1,0 +1,24 @@
+id: stance-cmd-1149f39a
+debate: ecc-break
+approach: hashcover
+stance: concept-ack
+statement: "cmd supports the minimal path: a new output type (P2MR) with SHRINCS
+  as a signature type, without tripwires or hybrid signature constructions. This
+  matches the Hashcover approach."
+subject:
+  name: cmd
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/11
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-08
+  retrieved: 2026-12-14
+  quote: It would be nice to fix taproot, so I am definitely for P2MR. Having
+    SHRINCS as a signature type would also be nice. I don't think we need
+    tripwires or a hybrid construction of signature schemes.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

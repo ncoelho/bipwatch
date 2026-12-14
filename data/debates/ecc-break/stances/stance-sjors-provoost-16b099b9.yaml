@@ -1,0 +1,24 @@
+id: stance-sjors-provoost-16b099b9
+debate: ecc-break
+approach: joint
+stance: nack
+statement: Sjors Provoost argues that, if Tim's analysis of an imminent
+  elliptic-curve break holds, the mandatory Tripwire switch-off in the joint
+  design no longer makes sense. They say a plan to keep a taproot-like
+  experience and then fire a tripwire should return only if the threat turns out
+  to be nothing.
+subject:
+  name: Sjors Provoost
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/20
+  type: forum
+  title: Why Bitcoin needs to move off secp256k1 quickly
+  date: 2026-12-12
+  retrieved: 2026-12-14
+  quote: If Tim's analysis is correct, I think we should forget about tripwires.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

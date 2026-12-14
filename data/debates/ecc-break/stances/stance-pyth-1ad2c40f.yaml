@@ -1,0 +1,26 @@
+id: stance-pyth-1ad2c40f
+debate: ecc-break
+approach: two-phases
+stance: approach-ack
+statement: pyth lays out the two-phase plan as their own vision. First a
+  P2MR-style output that commits to new public key types without verifying them
+  and without any disabling feature, then a later soft fork that enforces the
+  new signatures only if a real threat appears. They argue this avoids
+  committing to crypto before the problem is understood.
+subject:
+  name: pyth
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/a-two-phases-approach-to-the-potential-cryptography-upgrade/3495/1
+  type: forum
+  title: A two phases approach to the potential cryptography upgrade
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: "So my feeling is, \\*if we were to need* do deploy something with a
+    short deadline, it should be done in 2 phases: **securing**, then
+    **rescue**."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

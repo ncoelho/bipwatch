@@ -1,0 +1,30 @@
+id: stance-0300dbdd1b-e87ae37e
+debate: ecc-break
+approach: joint
+stance: nack
+statement: The author opposes the mandatory Tripwire in the joint design. They
+  argue that a UTXO's security should remain its owner's responsibility at the
+  application layer, and they find the case for forcing disabling semantics on
+  users of the new elliptic-curve functionality inconclusive.
+subject:
+  name: 0300dbdd1b
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/some-thoughts-on-tripwire/3527/1
+  type: forum
+  title: Some thoughts on Tripwire
+  date: 2026-12-11
+  retrieved: 2026-12-14
+  quote: >-
+    I'm opposed to mandatory Tripwire, but not fundamentally opposed to an
+    opt-in mechanism.
+
+
+    I believe the security of a UTxO should remain the responsibility of its
+    owner, and that cryptographic risk management should remain at the
+    application layer.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

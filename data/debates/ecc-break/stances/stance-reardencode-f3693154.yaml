@@ -1,0 +1,24 @@
+id: stance-reardencode-f3693154
+debate: ecc-break
+approach: joint
+stance: nack
+statement: reardencode objects to the mandatory Tripwire on plain elliptic-curve
+  script types in the joint design, saying they would not migrate to such an
+  output type because it lets outside forces force a switch to much costlier
+  spending without a separate consensus activation.
+subject:
+  name: reardencode
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/62
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-09
+  retrieved: 2026-12-14
+  quote: if the new output type has *mandatory* tripwire on plain elliptic curve
+    signature script types, I personally will not migrate to it.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,24 @@
+id: stance-cora-7404f213
+debate: ecc-break
+approach: joint
+stance: approach-ack
+statement: Cora backs the joint design's choice of P-521 as its curve, calling
+  it the most rational choice on all merits despite being an NSA/NIST skeptic.
+  Cora argues that the alternative curves are not suitable from an
+  implementation and ecosystem standpoint.
+subject:
+  name: cora
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/130
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: I **also** believe P-521 is the best and most rational choice for this
+    proposed design.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

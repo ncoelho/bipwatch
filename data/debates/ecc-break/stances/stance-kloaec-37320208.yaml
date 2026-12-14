@@ -1,0 +1,21 @@
+id: stance-kloaec-37320208
+debate: ecc-break
+approach: opt-in-tripwire
+stance: nack
+statement: kloaec prefers no tripwire at all and only grudgingly tolerates an
+  opt-in one, calling even that paternalistic.
+subject:
+  name: kloaec
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/73
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-09
+  retrieved: 2026-12-14
+  quote: Or at least opt-in if you really must, but that's paternalistic at best.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

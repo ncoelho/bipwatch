@@ -1,0 +1,25 @@
+id: stance-specter1-9f2c68da
+debate: ecc-break
+approach: opt-in-tripwire
+stance: nack
+statement: Specter1 opposes shipping an opt-in tripwire with standalone
+  secp256k1, arguing wallets would pick the cheap secp256k1 path and an actual
+  attack would lead to unrecoverable theft.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/45
+  type: forum
+  title: The need for an expectation of ECC disabling in new output types
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: If the permissive version ships (standalone secp256k1, opt-in tripwire)
+    and the attack turns out to be real and gets cheaper, a lot of wallets will
+    have picked the cheap secp256k1 path, keys will leak, coins get stolen, and
+    we end up in the steal-or-freeze fight. That's not recoverable.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

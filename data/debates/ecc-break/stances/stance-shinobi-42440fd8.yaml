@@ -1,0 +1,24 @@
+id: stance-shinobi-42440fd8
+debate: ecc-break
+approach: joint
+stance: nack
+statement: Shinobi objects to the joint design's rule that elliptic-curve keys
+  may only be used combined with another scheme. Shinobi calls it soft coercion
+  rather than a real choice for users.
+subject:
+  name: shinobi
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/18
+  type: forum
+  title: Why Bitcoin needs to move off secp256k1 quickly
+  date: 2026-12-12
+  retrieved: 2026-12-14
+  quote: You are not giving users the choice to include, or not include, an ECC
+    path in their wallets. You are telling them "You can do that, but only if
+    you also do this other thing."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

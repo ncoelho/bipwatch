@@ -1,0 +1,28 @@
+id: stance-zipadoodlez-667cf667
+debate: ecc-break
+approach: hashcover
+stance: conditional
+condition: Ship only the new output type (P2MR) with SLH-DSA/SPHINCS+ in the
+  first step, and leave SHRINCS out until its security analysis and parameters
+  mature.
+statement: zipadoodlez backs Hashcover's new output type (P2MR) as the first
+  step but is wary of bundling SHRINCS into it, because its security analysis is
+  only weeks old and its parameters are unsettled. They suggest pairing P2MR
+  with SPHINCS+ instead.
+subject:
+  name: zipadoodlez
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashcover-and-beyond-a-three-tier-path-with-shrincs-bigger-curves-and-tripwires/3567/2
+  type: forum
+  title: "Hashcover and beyond: a three-tier path with SHRINCS, bigger curves, and
+    tripwires"
+  date: 2026-12-12
+  retrieved: 2026-12-14
+  quote: "I am wary however about bundling SHRINCS in with tier 1: the security
+    analysis is only 3 weeks old and the parameters are still not settled."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

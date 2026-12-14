@@ -1,0 +1,27 @@
+id: stance-andrew-chow-da943fc8
+debate: ecc-break
+approach: joint
+stance: nack
+statement: Andrew Chow objects to the joint design's choice of algorithms,
+  mainly SHRINCS's stateful component. They argue that self-custody users who
+  restore from backups would be forced onto roughly 10x larger stateless
+  signatures, while custodial HSM users benefit, which penalizes self custody.
+  They also worry that P-521 with Schnorr would be hard to support on HSMs,
+  creating centralizing pressure.
+subject:
+  name: Andrew Chow
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/113
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-09
+  retrieved: 2026-12-14
+  quote: So with SHRINCS, you have to pay a 10x penalty just for self custodying.
+    I think penalizing users for self custody is a horrible direction for
+    Bitcoin to be moving in.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

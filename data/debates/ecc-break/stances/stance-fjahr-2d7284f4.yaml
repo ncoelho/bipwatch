@@ -1,0 +1,24 @@
+id: stance-fjahr-2d7284f4
+debate: ecc-break
+approach: opt-in-tripwire
+stance: nack
+statement: fjahr doubts that a tripwire should depend on script contents or on
+  multiple leaf types, saying this gets complicated very fast. fjahr leaves room
+  for a variant that could convince them.
+subject:
+  name: fjahr
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/144
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: I don't really believe that we want tripwire to depend on script contents
+    or have multiple leaf types. Maybe there is a variant that convinces me but
+    this gets complicated very fast
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

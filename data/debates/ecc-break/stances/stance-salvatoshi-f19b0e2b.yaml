@@ -1,0 +1,24 @@
+id: stance-salvatoshi-f19b0e2b
+debate: ecc-break
+approach: opt-in-tripwire
+stance: concept-ack
+statement: Salvatoshi suggests keeping the Tripwire opt-in rather than
+  mandatory, arguing it is easier to reach consensus that way and that choosing
+  the tripwire version costs migrating users nothing extra, with effort going
+  into advocacy and tooling to make it the wallet default.
+subject:
+  name: salvatoshi
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/2
+  type: forum
+  title: The need for an expectation of ECC disabling in new output types
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: Since it seems easier to reach consensus without the mandatory tripwire,
+    my suggestion is to keep it opt-in
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

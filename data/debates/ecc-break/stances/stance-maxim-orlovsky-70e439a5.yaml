@@ -1,0 +1,23 @@
+id: stance-maxim-orlovsky-70e439a5
+debate: ecc-break
+approach: joint
+stance: nack
+statement: Maxim Orlovsky rejects consensus-enforced safety wires that switch
+  off elliptic-curve spending. That switch-off is a defining part of the joint
+  design, and they say it saves people from themselves.
+subject:
+  name: Maxim Orlovsky
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/simply-modernized-bitcoin-cryptography/3459/1
+  type: forum
+  title: Simply Modernized Bitcoin Cryptography
+  date: 2026-12-09
+  retrieved: 2026-12-14
+  quote: no alignment, safety wires or other crazy covid-style shit to save people
+    from themselves
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

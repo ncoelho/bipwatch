@@ -1,0 +1,23 @@
+id: stance-shinobi-72653128
+debate: ecc-break
+approach: two-phases
+stance: nack
+statement: Shinobi opposes splitting the upgrade into stages. In their view a
+  first phase that commits to keys without a working SHRINCS check adds nothing
+  beyond the hashed ECC addresses that already exist.
+subject:
+  name: shinobi
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/a-two-phases-approach-to-the-potential-cryptography-upgrade/3495/7
+  type: forum
+  title: A two phases approach to the potential cryptography upgrade
+  date: 2026-12-11
+  retrieved: 2026-12-14
+  quote: I see no reason to split things up and do them in stages like that. It
+    adds nothing real of value that I see.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

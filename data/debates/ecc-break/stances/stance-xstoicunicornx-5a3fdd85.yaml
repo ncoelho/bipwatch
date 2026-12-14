@@ -1,0 +1,24 @@
+id: stance-xstoicunicornx-5a3fdd85
+debate: ecc-break
+approach: joint
+stance: nack
+statement: xstoicunicornx objects to the mandatory Tripwire in the joint design.
+  They call it an unprecedented kind of spending rule that could leave small
+  outputs effectively unspendable, and say it asks users to trust that protocol
+  design can predict an uncertain future.
+subject:
+  name: xstoicunicornx
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/16
+  type: forum
+  title: Why Bitcoin needs to move off secp256k1 quickly
+  date: 2026-12-12
+  retrieved: 2026-12-14
+  quote: It's a bit disingenuous to act like tripwire isn't an entirely different
+    and unprecedented type of spending rule.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

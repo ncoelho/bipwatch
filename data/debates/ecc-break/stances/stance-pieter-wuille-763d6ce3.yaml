@@ -1,0 +1,25 @@
+id: stance-pieter-wuille-763d6ce3
+debate: ecc-break
+approach: opt-in-tripwire
+stance: conditional
+condition: Only sufficient for removing the ecosystem's reliance on the curve if
+  the opt-in tripwire is widely adopted; he prefers a mandatory one.
+statement: Pieter Wuille says an opt-in tripwire is enough for individual
+  protection, but for making disabling broadly non-confiscatory it only suffices
+  if widely adopted, and they prefer a mandatory tripwire.
+subject:
+  name: Pieter Wuille
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/76
+  type: forum
+  title: The need for an expectation of ECC disabling in new output types
+  date: 2026-12-13
+  retrieved: 2026-12-14
+  quote: Opt-in tripwire might suffice here if it is adopted widely, but I would
+    prefer the tripwire covering all secp521r1 usage if that is acceptable.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

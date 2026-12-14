@@ -1,0 +1,24 @@
+id: stance-specter1-d1e1b8ea
+debate: ecc-break
+approach: hashcover
+stance: nack
+statement: Specter1 objects to a SHRINCS-only change, arguing it leaves only two
+  bad options (stay on secp256k1 or move to heavy SHRINCS), leading to a rushed
+  migration in a congested mempool once the threat is confirmed, and that adding
+  pieces later means another soft fork and second migration.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/111
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-09
+  retrieved: 2026-12-14
+  quote: "SHRINCS only leaves two bad extremes: stay on secp256k1 alone, or move
+    to SHRINCS, which is safe but heavy"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

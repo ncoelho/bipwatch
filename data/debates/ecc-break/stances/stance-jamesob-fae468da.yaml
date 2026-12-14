@@ -1,0 +1,26 @@
+id: stance-jamesob-fae468da
+debate: ecc-break
+approach: joint
+stance: conditional
+condition: secp256k1 is added as an option in the new output type, so coins can
+  be locked with both secp256k1 and a forward-looking scheme.
+statement: jamesob objects to the proposed output type leaving out secp256k1
+  support, because it prevents the additive security of locking coins with both
+  a known-good and a forward-looking scheme. They recommend adding secp256k1 as
+  an option and warn that many users will otherwise be wary of migrating.
+subject:
+  name: jamesob
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/6
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-08
+  retrieved: 2026-12-14
+  quote: I would recommend adding secp256k1 as an option, otherwise I think many
+    will be (rightfully) wary of migrating.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null
