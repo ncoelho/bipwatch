@@ -1,0 +1,26 @@
+id: task-sjors-provoost-8cc24fbe
+bip: 138
+kind: task
+status: addressed
+area: writing
+statement: Add a warning that single-sig xpubs previously sent to a wallet
+  server backend should not be reused in a multisig setup, because the server
+  could then decrypt the descriptor backup.
+subject:
+  name: Sjors Provoost
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1951#discussion_r3740310458
+  type: github
+  title: "BIP138: Compact Encryption Scheme for Non-seed Wallet Data"
+  date: 2026-08-08
+  retrieved: 2026-12-14
+  quote: What's more important is that people don't use single-sig xpubs,
+    previously used with such a wallet server backend, in their multisig setup.
+    Because that could compromise their descriptor.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null
