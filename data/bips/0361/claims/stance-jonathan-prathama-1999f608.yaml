@@ -1,0 +1,28 @@
+id: stance-jonathan-prathama-1999f608
+bip: 361
+kind: stance
+stance: nack
+scope: proposal
+statement: Jonathan Prathama criticizes BIP 361's approach of freezing or
+  sunsetting unmigrated quantum-vulnerable coins. He says it crosses the "no
+  confiscation" line and risks locking out late but honest owners, and he
+  proposes a flag-based alternative instead.
+subject:
+  name: Jonathan Prathama
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/fce255da-6738-49b0-9a83-b1890bd7dbafn@googlegroups.com/
+  type: mailing-list
+  title: Flag, Don't Freeze A Market-Priced Taint for Quantum-Vulnerable Bitcoin
+  date: 2026-12-14
+  retrieved: 2026-12-14
+  quote: |-
+    Freeze or sunset unmigrated coins (e.g. BIP-361), which protects supply 
+    but crosses the "no confiscation" line and risks locking out late but 
+    honest owners.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null
