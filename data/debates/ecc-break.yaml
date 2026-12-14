@@ -1,0 +1,263 @@
+# A debate: one problem and the competing ideas that answer it, for /ideas/.
+# Model-written from the archive (Delving Bitcoin and bitcoin-dev, 3 to 14 Dec
+# 2026); every quote was checked against the archive by `npm run debate-quotes`.
+# Pending review until provenance.reviewed_by is set.
+slug: ecc-break
+title: Preparing for an ECC break
+question: How should Bitcoin prepare for its elliptic-curve signatures (secp256k1) becoming breakable?
+summary: >-
+  After a claimed cryptanalysis breakthrough against elliptic curves, developers
+  are weighing how fast to give users signatures that do not rely on them. Every
+  approach is a soft fork that adds an output type committing to a tree of
+  scripts (as in BIP 360) and a hash-based signature scheme, SHRINCS. They
+  disagree on whether to add a bigger elliptic curve, whether plain secp256k1
+  stays allowed in the new output type, and whether elliptic-curve spending in
+  it should be switched off later.
+started: 2026-12-03
+updated: 2026-12-14
+related_bips: [340, 341, 360, 361]
+context:
+  - label: Joint statement on post-quantum signature prioritization
+    url: https://gnusha.org/pi/bitcoindev/c95c51cb-3826-40c8-9945-f6487ccfaeaf@murch.one/
+  - label: SHRINCS draft BIP
+    url: https://github.com/bitcoin/bips/pull/2407
+spectrum:
+  label: What happens to elliptic-curve spending in the new output type
+  from: Wallets decide
+  to: The protocol decides
+  positions:
+    - key: never
+      label: Never switched off
+    - key: opt-in
+      label: Switched off for outputs that opt in
+    - key: mandatory
+      label: Switched off for everyone
+    - key: existing-coins
+      label: About existing coins instead
+      aside: true
+axes:
+  - key: disabling
+    label: Elliptic-curve spending in the new output type
+  - key: secp256k1
+    label: secp256k1 on its own
+  - key: curve
+    label: Bigger curve
+  - key: forks
+    label: Soft forks
+approaches:
+  - id: joint
+    name: Joint design
+    by: [AntoineP]
+    by_note: Written with Andrew, Cory, Greg, Jonas, Matt, Michael, Murch, Pieter and Tim.
+    date: 2026-12-06
+    url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/1
+    summary: >-
+      A tree of scripts with SHRINCS as the permanent foundation and a P-521
+      curve for small signatures while elliptic curves hold. Elliptic-curve
+      spending in the new output type is expected to be switched off: by a
+      Tripwire (a spend from a key nobody should be able to sign for) or a later
+      soft fork. secp256k1 is allowed only combined with another scheme.
+    position: mandatory
+    values:
+      disabling: Switched off by a Tripwire or a later fork
+      secp256k1: Only in hybrids
+      curve: P-521
+      forks: One, large
+    reception: polarised
+    reception_note: >-
+      The most discussed approach. The mandatory Tripwire draws the strongest
+      objections, followed by leaving out plain secp256k1 and choosing a NIST
+      curve.
+    quotes:
+      - text: we propose a Merkle tree of Tapscript-like Scripts (like P2MR), with SHRINCS as a cornerstone, and a P-521 (secp521r1) option to ease adoption.
+        by: AntoineP
+        url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/1
+        stance: describes
+      - text: The goal is getting to move off secp256k1. That won't happen by giving an option to keep using it.
+        by: sipa
+        url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/186
+        stance: for
+      - text: NACK. this is too close to confiscation.
+        by: calle
+        url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/20
+        stance: against
+      - text: if the new output type has *mandatory* tripwire on plain elliptic curve signature script types, I personally will not migrate to it.
+        by: reardencode
+        url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/62
+        stance: against
+  - id: hashcover
+    name: Hashcover
+    by: [jamesob, reardencode, jonatack, rijndael, portlandhodl]
+    date: 2026-12-10
+    url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/1
+    summary: >-
+      The smallest change: the new output type plus a SHRINCS signature check,
+      with plain secp256k1 still fully usable. Nothing is switched off and no
+      new curve is added; users opt in to hash-based signatures as extra
+      security. A follow-up suggests a bigger curve and opt-in tripwires as
+      later, separate forks.
+    position: never
+    values:
+      disabling: Never
+      secp256k1: Allowed
+      curve: None
+      forks: One, small
+    reception: supportive
+    reception_note: >-
+      Mostly welcomed as a minimal subset of the joint design. The main
+      objection is that without a bigger curve, users fall back to much larger
+      hash-based signatures.
+    quotes:
+      - text: Hashcover is a proposal that a few of us have been working on that prepares Bitcoin for the possibility of an ECC weakness in the least invasive way.
+        by: jamesob
+        url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/1
+        stance: describes
+      - text: This is a no-brainer because it is a strict, minimal subset of the initial proposal
+        by: darioAnongba
+        url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/10
+        stance: for
+      - text: Completing migration 20 times slower is not a reasonable choice, and it can be easily avoided.
+        by: gmaxwell
+        url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/12
+        stance: against
+  - id: opt-in-tripwire
+    name: Opt-in Tripwire
+    by: ['0300dbdd1b', nothingmuch, harding]
+    date: 2026-12-10
+    url: https://delvingbitcoin.org/t/some-thoughts-on-tripwire/3527/1
+    summary: >-
+      Keeps a Tripwire but lets each output choose it, instead of making it
+      mandatory. Variants include requiring several broken keys before it
+      fires, or opt-in now and mandatory later.
+    position: opt-in
+    values:
+      disabling: Only for outputs that opt in
+      secp256k1: Allowed
+      curve: As in the joint design
+      forks: One
+    reception: mixed
+    reception_note: >-
+      Raised by several people who oppose a mandatory Tripwire; it may be
+      where the two sides meet.
+    quotes:
+      - text: I'm opposed to mandatory Tripwire, but not fundamentally opposed to an opt-in mechanism.
+        by: '0300dbdd1b'
+        url: https://delvingbitcoin.org/t/some-thoughts-on-tripwire/3527/1
+        stance: describes
+  - id: two-phases
+    name: Two phases
+    by: [pyth]
+    date: 2026-12-09
+    url: https://delvingbitcoin.org/t/a-two-phases-approach-to-the-potential-cryptography-upgrade/3495/1
+    summary: >-
+      First, a new output type that commits to new kinds of public key without
+      checking them yet, while secp256k1 keeps spending. Second, a later soft
+      fork turns on the new signature checks only if a real threat appears.
+    position: never
+    values:
+      disabling: Never
+      secp256k1: Allowed
+      curve: To be chosen
+      forks: Two
+    reception: little
+    reception_note: A small thread, split between support and the objection that unchecked keys protect nothing.
+    quotes:
+      - text: There is no publicly known specified real world problem, only speculation that "something" may be "broken".
+        by: pyth
+        url: https://delvingbitcoin.org/t/a-two-phases-approach-to-the-potential-cryptography-upgrade/3495/1
+        stance: describes
+      - text: I disagree with decoupling the commitment to new signature schemes with actually implementing the verification logic for the new schemes.
+        by: shinobi
+        url: https://delvingbitcoin.org/t/a-two-phases-approach-to-the-potential-cryptography-upgrade/3495/4
+        stance: against
+  - id: curve-first
+    name: Bigger curve first
+    by: [sjors, pinheadmz]
+    date: 2026-12-11
+    url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/24
+    summary: >-
+      If the threat is a near-term break of elliptic curves rather than a
+      quantum computer, do the minimum now: the new output type with a bigger
+      curve, and hash-based signatures in a later fork.
+    position: never
+    values:
+      disabling: Never
+      secp256k1: Allowed
+      curve: P-521
+      forks: Two, hash-based signatures later
+    reception: little
+    reception_note: Few explicit backers; the main objection is that it makes users migrate twice.
+    quotes:
+      - text: If we have two months, I want to do the absolute minimum.
+        by: sjors
+        url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/24
+        stance: describes
+      - text: One migration is challenging enough, so let's avoid two.
+        by: real-or-random
+        url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/48
+        stance: against
+  - id: simply-modernized
+    name: Simply modernized
+    by: [dr-orlovsky]
+    date: 2026-12-08
+    url: https://delvingbitcoin.org/t/simply-modernized-bitcoin-cryptography/3459/1
+    summary: >-
+      A toolbox of opt-in signature checks, SHRINCS and Schnorr signatures on
+      the Decaf448 curve instead of P-521, with no switch-off. Wallets choose
+      which signatures they trust.
+    position: never
+    values:
+      disabling: Never
+      secp256k1: Allowed
+      curve: Decaf448
+      forks: One
+    reception: little
+    reception_note: A small thread, mostly about opcode design. Critics call Decaf448's software too immature.
+    quotes:
+      - text: People (wallets) decide which types of sigs are safe to use
+        by: dr-orlovsky
+        url: https://delvingbitcoin.org/t/simply-modernized-bitcoin-cryptography/3459/1
+        stance: describes
+  - id: evidence-graded-settlement
+    name: Evidence-graded settlement
+    by: [jonathanbulkeley]
+    date: 2026-12-11
+    url: https://delvingbitcoin.org/t/evidence-graded-settlement-handling-quantum-vulnerable-coins-without-a-freeze-spec-prototype-second-implementation/3615/1
+    summary: >-
+      About existing coins rather than the new output type, as an alternative
+      to freezing them (BIP 361). After an on-chain trigger, elliptic-curve
+      spends wait in escrow for a window, unless backed by a rescue committed
+      before the trigger.
+    position: existing-coins
+    values:
+      disabling: Old coins wait in escrow after a trigger
+      secp256k1: Not about the new output type
+      curve: Not about the new output type
+      forks: One
+    reception: little
+    reception_note: Little engagement so far, including one concept NACK.
+    quotes:
+      - text: This is a design that does not freeze anything, with a byte-level specification and running code.
+        by: jonathanbulkeley
+        url: https://delvingbitcoin.org/t/evidence-graded-settlement-handling-quantum-vulnerable-coins-without-a-freeze-spec-prototype-second-implementation/3615/1
+        stance: describes
+settled:
+  - text: The new output type commits to a tree of scripts with no key path, as in BIP 360, and SHRINCS is the hash-based fallback.
+    quote:
+      text: The largest set of changes that nobody seems to object to is P2MR with stateless SHRINCS, optionally hybrid with secp256k1.
+      by: joostjager
+      url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/140
+open:
+  - text: Whether elliptic-curve spending in the new output type is switched off, for everyone, by opt-in, or never.
+    quote:
+      text: It isn't a security mechanism in itself, as no adversary is going to trip it.
+      by: sipa
+      url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/1
+  - text: Whether plain secp256k1 is allowed on its own in the new output type.
+  - text: Which bigger curve, if any, P-521, bk383/bk511 or Decaf448.
+  - text: One soft fork or several, and how fast.
+  - text: How mature SHRINCS is, given its security analysis is recent.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

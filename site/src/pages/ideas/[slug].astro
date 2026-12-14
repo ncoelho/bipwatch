@@ -1,0 +1,210 @@
+---
+import { loadDebates, type Debate } from '@bipwatch/data';
+import Base from '../../layouts/Base.astro';
+import { bipHref } from '../../lib/view.ts';
+import { RECEPTION, STANCE, day, handles, isPending } from '../../lib/debates.ts';
+
+// One debate: the problem, the approaches on one spectrum, side by side on
+// the points they differ on, each with quotes from the threads, then what
+// is settled and what is open. Every quote is verbatim from its post
+// (npm run debate-quotes checks them against the archive).
+export function getStaticPaths() {
+  return loadDebates().map((debate) => ({ params: { slug: debate.slug }, props: { debate } }));
+}
+const { debate: d } = Astro.props as { debate: Debate };
+const main = d.spectrum.positions.filter((p) => !p.aside);
+const asides = d.spectrum.positions.filter((p) => p.aside);
+const at = (key: string) => d.approaches.filter((a) => a.position === key);
+const ordered = [...main, ...asides].flatMap((p) => at(p.key));
+const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key === key)?.label ?? key;
+---
+<Base title={`${d.title} · Ideas · BipWatch`} current="ideas" noindex description={d.question}>
+  <div class="shell page" data-pagefind-ignore="all">
+    <header class="intro">
+      <a class="back" href="/ideas/">← Ideas</a>
+      <span class="eyebrow">Debate · {d.approaches.length} approaches</span>
+      <h1>{d.title}</h1>
+      <p class="q">{d.question}</p>
+      <p class="muted">{d.summary}</p>
+      <p class="meta muted">
+        Since {day(d.started)} · updated {day(d.updated)}
+        {isPending(d) && <> · <span class="warn" title="Written by a model from archived threads; nobody has reviewed it yet">pending review</span></>}
+      </p>
+      {(d.related_bips?.length || d.context?.length) && (
+        <ul class="links">
+          {d.related_bips?.map((n) => <li><a href={bipHref(n)}>BIP {n}</a></li>)}
+          {d.context?.map((c) => <li><a href={c.url} rel="noopener">{c.label} ↗</a></li>)}
+        </ul>
+      )}
+    </header>
+
+    <section aria-labelledby="spec-h" class="block">
+      <h2 id="spec-h">{d.spectrum.label}</h2>
+      <div class="spectrum" style={`--cols: ${main.length}`}>
+        {main.map((p) => (
+          <div class="lane">
+            <h3 class="lanehead">{p.label}</h3>
+            <ul class="stack">
+              {at(p.key).map((a) => (
+                <li>
+                  <a class="acard" href={`#a-${a.id}`}>
+                    <span class="aname">{a.name}</span>
+                    <span class="aby muted">{handles(a.by)} · {day(a.date)}</span>
+                    <span class={`pill ${RECEPTION[a.reception].cls}`}>{RECEPTION[a.reception].label}</span>
+                  </a>
+                </li>
+              ))}
+              {!at(p.key).length && <li class="empty muted">None yet</li>}
+            </ul>
+          </div>
+        ))}
+        {(d.spectrum.from || d.spectrum.to) && (
+          <div class="ends muted" aria-hidden="true"><span>← {d.spectrum.from}</span><span>{d.spectrum.to} →</span></div>
+        )}
+      </div>
+      {asides.map((p) => at(p.key).length > 0 && (
+        <div class="aside">
+          <span class="lanehead">{p.label}</span>
+          {at(p.key).map((a) => (
+            <a class="acard row" href={`#a-${a.id}`}>
+              <span class="aname">{a.name}</span>
+              <span class="aby muted">{handles(a.by)} · {day(a.date)}</span>
+              <span class={`pill ${RECEPTION[a.reception].cls}`}>{RECEPTION[a.reception].label}</span>
+            </a>
+          ))}
+        </div>
+      ))}
+      <p class="muted small">How each approach was received is a reading of the replies in its threads, not a count.</p>
+    </section>
+
+    <section aria-labelledby="side-h" class="block">
+      <h2 id="side-h">Side by side</h2>
+      <div class="scroll" tabindex="0" role="region" aria-labelledby="side-h">
+        <table>
+          <thead>
+            <tr><th scope="col">Approach</th>{d.axes.map((x) => <th scope="col">{x.label}</th>)}</tr>
+          </thead>
+          <tbody>
+            {ordered.map((a) => (
+              <tr>
+                <th scope="row"><a href={`#a-${a.id}`}>{a.name}</a></th>
+                {d.axes.map((x) => <td>{a.values[x.key]}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="each-h" class="block">
+      <h2 id="each-h">Each approach</h2>
+      {ordered.map((a) => (
+        <article class="approach" id={`a-${a.id}`}>
+          <header class="ahead">
+            <div>
+              <h3>{a.name}</h3>
+              <p class="muted small">
+                Proposed by {handles(a.by)} on {day(a.date)}{a.by_note && <>. {a.by_note}</>} · <a href={a.url} rel="noopener">Read the proposal ↗</a>
+              </p>
+            </div>
+            <span class="pill quiet">{positionLabel(a.position)}</span>
+          </header>
+          <p>{a.summary}</p>
+          <p class="recv"><span class={`pill ${RECEPTION[a.reception].cls}`}>{RECEPTION[a.reception].label}</span> <span class="muted">{a.reception_note}</span></p>
+          <ul class="quotes">
+            {a.quotes.map((q) => (
+              <li>
+                {q.stance && <span class={`pill ${STANCE[q.stance].cls}`}>{STANCE[q.stance].label}</span>}
+                <blockquote>
+                  <p>“{q.text}”</p>
+                  <footer><a href={q.url} rel="noopener">{q.by} ↗</a></footer>
+                </blockquote>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </section>
+
+    <section aria-label="Settled and open" class="block two">
+      <div>
+        <h2>Settled, so far</h2>
+        <ul class="points">
+          {d.settled.map((p) => (
+            <li>
+              <p>{p.text}</p>
+              {p.quote && <blockquote><p>“{p.quote.text}”</p><footer><a href={p.quote.url} rel="noopener">{p.quote.by} ↗</a></footer></blockquote>}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2>Still open</h2>
+        <ul class="points">
+          {d.open.map((p) => (
+            <li>
+              <p>{p.text}</p>
+              {p.quote && <blockquote><p>“{p.quote.text}”</p><footer><a href={p.quote.url} rel="noopener">{p.quote.by} ↗</a></footer></blockquote>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <p class="muted small foot">Written by a model from the threads on Delving Bitcoin and the bitcoin-dev list, {isPending(d) ? 'and not yet reviewed by a person' : `reviewed by ${d.provenance.reviewed_by}`}. Every quote is copied from the linked post. <a href={`https://github.com/ncoelho/bipwatch/blob/main/data/debates/${d.slug}.yaml`}>See or correct the data ↗</a></p>
+  </div>
+</Base>
+
+<style>
+  .page { padding-block: 32px 80px; display: flex; flex-direction: column; gap: 44px; }
+  .intro { display: flex; flex-direction: column; gap: 10px; max-width: 780px; }
+  .back { font-size: 14px; color: var(--muted); text-decoration: none; }
+  .back:hover { color: var(--fg); }
+  .intro h1 { font-size: clamp(30px, 4.6vw, 44px); line-height: 1.08; letter-spacing: -0.02em; }
+  .q { font-size: 19px; color: var(--fg-2); line-height: 1.4; }
+  .meta, .small { font-size: 13px; }
+  .warn { color: var(--warn); }
+  .links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; }
+  .block { display: flex; flex-direction: column; gap: 14px; }
+  .block h2 { font-size: 20px; }
+  .spectrum { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 12px; }
+  .lane { background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .lanehead { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0.01em; }
+  .stack { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .acard { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 14px; background: var(--inset); border: 1px solid transparent; border-radius: 10px; color: inherit; text-decoration: none; }
+  .acard:hover, .acard:focus-visible { border-color: var(--line-strong); background: var(--card); }
+  .acard.row { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+  .aname { font-weight: 600; font-size: 16px; }
+  .aby { font-size: 12.5px; }
+  .empty { font-size: 13px; padding: 4px 2px; }
+  .ends { grid-column: 1 / -1; display: flex; justify-content: space-between; font-size: 12.5px; border-top: 1px solid var(--line); padding-top: 8px; }
+  .aside { display: flex; flex-direction: column; gap: 8px; padding: 14px; border: 1px dashed var(--line-strong); border-radius: 14px; }
+  .scroll { overflow-x: auto; border: 1px solid var(--panel-border); border-radius: 14px; background: var(--panel); }
+  table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 14px; }
+  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  tbody th { font-weight: 600; white-space: nowrap; }
+  tbody th a { color: var(--fg); text-decoration: none; }
+  tbody th a:hover { color: var(--link); }
+  .approach { scroll-margin-top: 24px; display: flex; flex-direction: column; gap: 12px; padding: 22px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px; max-width: 980px; }
+  .approach:target { border-color: var(--accent); }
+  .ahead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  .ahead h3 { font-size: 20px; margin-bottom: 4px; }
+  .recv { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; font-size: 14.5px; }
+  .quotes, .points { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .quotes li { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; align-items: start; }
+  .quotes .pill { justify-self: start; margin-top: 2px; }
+  blockquote { margin: 0; padding-left: 14px; border-left: 2px solid var(--line-strong); display: flex; flex-direction: column; gap: 4px; }
+  blockquote p { color: var(--fg-2); }
+  blockquote footer { font-size: 13px; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .two > div { display: flex; flex-direction: column; gap: 14px; }
+  .points li { display: flex; flex-direction: column; gap: 8px; }
+  .foot { max-width: 780px; }
+  @media (max-width: 860px) {
+    .spectrum { grid-template-columns: minmax(0, 1fr); }
+    .two { grid-template-columns: minmax(0, 1fr); }
+    .quotes li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  }
+</style>

@@ -15,7 +15,7 @@ import { parse } from 'yaml';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import { canonicalName, findDataDir, folderFor, loadPeople } from './index.ts';
-import type { BipRecord, Claim, Fixes, NeedsAssessment, Road, Topics, LeadStory } from './types.ts';
+import type { BipRecord, Claim, Fixes, NeedsAssessment, Road, Topics, LeadStory, Debate } from './types.ts';
 
 type Level = 'error' | 'warn';
 const findings: { level: Level; file: string; msg: string }[] = [];
@@ -59,6 +59,7 @@ const validators = {
   road: ajv.getSchema('road.schema.json')!,
   lead: ajv.getSchema('lead.schema.json')!,
   topics: ajv.getSchema('topics.schema.json')!,
+  debate: ajv.getSchema('debate.schema.json')!,
 };
 
 function check<T>(kind: keyof typeof validators, file: string): T | null {
@@ -329,12 +330,37 @@ if (existsSync(leadDir)) {
   }
 }
 
+// ---- debates (quotes are checked against the archive by npm run debate-quotes) ---
+const debateDir = join(dataDir, 'debates');
+let debateCount = 0;
+if (existsSync(debateDir)) {
+  for (const f of readdirSync(debateDir).filter((f) => f.endsWith('.yaml'))) {
+    const file = join(debateDir, f);
+    const d = check<Debate>('debate', file);
+    if (!d) continue;
+    debateCount++;
+    if (`${d.slug}.yaml` !== f) report('error', rel(file), `slug ${d.slug} does not match the file name`);
+    if (d.started > d.updated) report('error', rel(file), `started ${d.started} is after updated ${d.updated}`);
+    const keys = d.axes.map((a) => a.key);
+    if (new Set(keys).size !== keys.length) report('error', rel(file), 'axis keys repeat');
+    const ids = new Set<string>();
+    for (const a of d.approaches) {
+      if (ids.has(a.id)) report('error', rel(file), `approach id "${a.id}" repeats`);
+      ids.add(a.id);
+      if (!d.spectrum.positions.some((p) => p.key === a.position)) report('error', rel(file), `approach "${a.id}" has unknown position "${a.position}"`);
+      for (const k of keys) if (!a.values[k]) report('error', rel(file), `approach "${a.id}" has no value for axis "${k}"`);
+      for (const k of Object.keys(a.values)) if (!keys.includes(k)) report('error', rel(file), `approach "${a.id}" has a value for unknown axis "${k}"`);
+    }
+    for (const b of d.related_bips ?? []) if (!existsSync(join(dataDir, 'bips', String(b).padStart(4, '0')))) report('error', rel(file), `related BIP ${b} has no folder`);
+  }
+}
+
 // ---- report ----------------------------------------------------------------------
 const errors = findings.filter((f) => f.level === 'error');
 const warns = findings.filter((f) => f.level === 'warn');
 for (const f of [...errors, ...warns]) console.log(`${f.level === 'error' ? 'ERROR' : 'warn '}  ${f.file}  ${f.msg}`);
 console.log(
-  `\n${folders.length} BIPs, ${claimCount} claims` +
+  `\n${folders.length} BIPs, ${claimCount} claims, ${debateCount} debates` +
     (bipsRepo ? `, ${quotesMatched} spec quotes matched` : ' (spec quotes not checked; pass --bips <path>)') +
     ` · ${errors.length} errors, ${warns.length} warnings`,
 );
