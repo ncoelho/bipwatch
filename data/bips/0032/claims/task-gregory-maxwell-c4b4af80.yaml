@@ -1,0 +1,29 @@
+id: task-gregory-maxwell-c4b4af80
+bip: 32
+kind: task
+status: open
+area: design
+part_of: shamir secret sharing bip
+statement: Design the Shamir secret sharing scheme for wallet seeds so that the
+  same polynomials and interpolation code can be reused for threshold
+  signatures, for example with BIP32 non-hardened derivation of thresholded
+  children.
+subject:
+  name: Gregory Maxwell
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAAS2fgTVo_j9NkDdHBw8mEDjw6i7yY2_Y5-Z=Yer7WUi0ZySQw@mail.gmail.com/
+  type: mailing-list
+  title: Presenting a BIP for Shamir's Secret Sharing of Bitcoin private keys
+  date: 2014-03-29
+  retrieved: 2026-12-14
+  quote: |-
+    it should be carefully constructed
+    so that the same polynomials and interpolation code can be used for
+    threshold signatures (when encoding compatible data).
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

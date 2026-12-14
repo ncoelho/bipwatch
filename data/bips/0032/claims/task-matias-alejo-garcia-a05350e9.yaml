@@ -1,0 +1,27 @@
+id: task-matias-alejo-garcia-a05350e9
+bip: 32
+kind: task
+status: open
+area: coordination
+part_of: BIP 44
+statement: Agree on a common format for exchanging the last-used index (tip) of
+  each branch of the HD tree when a user exports or backs up a wallet.
+subject:
+  name: Matias Alejo Garcia
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CA+vKqYegtXZ5cLsWo1hOsqaexNRtwL-mm6u=D0rpD--VQJSRtg@mail.gmail.com/
+  type: mailing-list
+  title: New BIP32 structure
+  date: 2014-03-27
+  retrieved: 2026-12-14
+  quote: |-
+    I wonder, tough, if we can
+    agree also on a format to exchange the tips (n) of each branch on the
+    tree when the user export/backup the wallet
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

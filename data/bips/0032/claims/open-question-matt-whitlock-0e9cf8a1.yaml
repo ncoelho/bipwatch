@@ -1,0 +1,29 @@
+id: open-question-matt-whitlock-0e9cf8a1
+bip: 32
+kind: open-question
+status: open
+area: design
+part_of: shamir secret sharing bip
+statement: Decide how the Shamir secret sharing scheme should handle secrets
+  other than 256 bits, such as 512-bit BIP 32 master seeds, given that
+  secp256k1's order cannot serve as the modulus (for example by switching to
+  GF(2^8)).
+subject:
+  name: Matt Whitlock
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/12583269.b0SUbSGuCb@crushinator/
+  type: mailing-list
+  title: Presenting a BIP for Shamir's Secret Sharing of Bitcoin private keys
+  date: 2014-04-04
+  retrieved: 2026-12-14
+  quote: how can we support secrets of sizes other than 256 bits? A likely use
+    case for this BIP (even more likely than using it to decompose Bitcoin
+    private keys) is using it to decompose BIP32 master seeds, which can be 512
+    bits in size.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

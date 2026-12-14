@@ -1,0 +1,27 @@
+id: open-question-allen-piscitello-a2ee3dbf
+bip: 32
+kind: open-question
+status: open
+area: design
+part_of: BIP 44
+statement: Decide how cointype values in the multi-coin wallet structure are
+  assigned, for example from each chain's network magic number, a hash of it, or
+  a hash of the coin's name.
+subject:
+  name: Allen Piscitello
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAJfRnm79ho7anNZCPmMgDOaYBZkS0jez8Xcrh7GJHRJFheJB8Q@mail.gmail.com/
+  type: mailing-list
+  title: New BIP32 structure
+  date: 2014-03-27
+  retrieved: 2026-12-14
+  quote: The idea was to use the magic number as the source for cointype.  If it's
+    too big, as Tamas showed, perhaps a hash of it, and for coins without a
+    magic number, a hash of their name (or some unique identifier).
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

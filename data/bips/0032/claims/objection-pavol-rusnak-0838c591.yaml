@@ -1,0 +1,28 @@
+id: objection-pavol-rusnak-0838c591
+bip: 32
+kind: objection
+status: open
+area: design
+part_of: BIP 44
+statement: "Reconsider deriving the coin-type index by hashing coin names into a
+  32-bit space: collisions are inevitable and a registry of canonical names
+  would still be needed, so a directory of coin types is required anyway."
+subject:
+  name: Pavol Rusnak
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/53340CF3.8020704@gk2.sk/
+  type: mailing-list
+  title: New BIP32 structure
+  date: 2014-03-27
+  retrieved: 2026-12-14
+  quote: |-
+    keep in mind that you are hashing into 2^32 space, so
+    collisions will occur, unfortunately and we'll end up with directory
+    again
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

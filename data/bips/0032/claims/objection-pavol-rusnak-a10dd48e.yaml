@@ -1,0 +1,25 @@
+id: objection-pavol-rusnak-a10dd48e
+bip: 32
+kind: objection
+status: addressed
+area: design
+statement: Decide whether to drop per-coin version bytes from the extended key
+  serialization and always use the xpub/xprv values, since coin separation can
+  be done in the derivation path.
+subject:
+  name: Pavol Rusnak
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/53344C7C.7020407@gk2.sk/
+  type: mailing-list
+  title: New BIP32 structure
+  date: 2014-03-27
+  retrieved: 2026-12-14
+  quote: I would love to see that removed from BIP-32 and use always
+    0x0488B21E/0x0488ADE4 (xpub/xpriv)
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: objection-gregory-maxwell-40f764f8
+bip: 32
+kind: objection
+status: open
+area: design
+part_of: shamir secret sharing bip
+statement: Make the proposed Shamir secret sharing scheme for private keys
+  compatible with threshold ECDSA (arithmetic mod the group order), or justify
+  why it is not, so it does not become another redundant specification.
+subject:
+  name: Gregory Maxwell
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAAS2fgQd6_DAPnYtXUKN8sL=MfrySBaRZWHfPtoKUw=p2=9OYA@mail.gmail.com/
+  type: mailing-list
+  title: Presenting a BIP for Shamir's Secret Sharing of Bitcoin private keys
+  date: 2014-04-04
+  retrieved: 2026-12-14
+  quote: I still repeat my concern that any private key secret sharing scheme
+    really ought to be compatible with threshold ECDSA, otherwise we're just
+    going to have another redundant specification.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

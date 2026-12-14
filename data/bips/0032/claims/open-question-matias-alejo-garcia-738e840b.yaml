@@ -1,0 +1,28 @@
+id: open-question-matias-alejo-garcia-738e840b
+bip: 32
+kind: open-question
+status: open
+area: design
+part_of: BIP 44
+statement: Decide whether the HD wallet structure should support using the same
+  seed in two different wallets at once, for example by adding a hash of the
+  wallet name to the derivation path.
+subject:
+  name: Matias Alejo Garcia
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CA+vKqYegtXZ5cLsWo1hOsqaexNRtwL-mm6u=D0rpD--VQJSRtg@mail.gmail.com/
+  type: mailing-list
+  title: New BIP32 structure
+  date: 2014-03-27
+  retrieved: 2026-12-14
+  quote: |-
+    Is the ideal schema that the user should be able to use two different
+    wallets at the same time? Does a wallet need to assume that derivate
+    keys could had been used already?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

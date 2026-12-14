@@ -1,0 +1,27 @@
+id: open-question-thomas-voegtlin-650c31c9
+bip: 32
+kind: open-question
+status: open
+area: design
+part_of: BIP 44
+statement: Decide whether address discovery in the new HD wallet structure
+  should replace the consecutive-unused 'gap limit' with a count of all unused
+  addresses since the start of the chain, as Thomas Voegtlin proposes.
+subject:
+  name: Thomas Voegtlin
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/5334144A.9040600@gmx.de/
+  type: mailing-list
+  title: New BIP32 structure
+  date: 2014-03-27
+  retrieved: 2026-12-14
+  quote: Instead of using a "gap limit" (maximal number of consecutive unused
+    addresses), I think we should get rid of the topology, and simply count the
+    number of unused addresses since the beginning of the sequence.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

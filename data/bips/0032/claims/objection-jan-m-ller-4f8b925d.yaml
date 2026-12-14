@@ -1,0 +1,24 @@
+id: objection-jan-m-ller-4f8b925d
+bip: 32
+kind: objection
+status: addressed
+area: design
+part_of: shamir secret sharing bip
+statement: Allow a threshold of M=1 in the Shamir secret sharing format so
+  wallets can use a single share format for all cases.
+subject:
+  name: Jan Møller
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CABh=4qNaJht-MnnjEguZ=UOuXN3uQ-s4-dkDUVErbHj6W44J_g@mail.gmail.com/
+  type: mailing-list
+  title: Presenting a BIP for Shamir's Secret Sharing of Bitcoin private keys
+  date: 2014-04-22
+  retrieved: 2026-12-14
+  quote: Please allow M=1.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

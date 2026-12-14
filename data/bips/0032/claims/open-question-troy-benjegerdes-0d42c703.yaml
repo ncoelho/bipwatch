@@ -1,0 +1,27 @@
+id: open-question-troy-benjegerdes-0d42c703
+bip: 32
+kind: open-question
+status: open
+area: design
+part_of: BIP 44
+statement: "Decide how altcoins are deterministically mapped to cointype values
+  in the proposed BIP32 wallet structure: by exchange ticker symbol, through a
+  registry, or by some other mechanism."
+subject:
+  name: Troy Benjegerdes
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20140327053446.GB3180@nl.grid.coop/
+  type: mailing-list
+  title: New BIP32 structure
+  date: 2014-03-27
+  retrieved: 2026-12-14
+  quote: |-
+    What should I be using for Catcoin, for instance? the CAT symbol all the 
+    exchanges use, or do we set up a 'registry', or some other mechanism?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

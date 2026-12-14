@@ -1,0 +1,27 @@
+id: task-andreas-schildbach-4e1fa05f
+bip: 32
+kind: task
+status: open
+area: testing
+part_of: BIP 44
+statement: Build several implementations of the proposed HD wallet structure and
+  check that they derive the same wallet view from the same seed in all
+  combinations and situations before standardizing it.
+subject:
+  name: Andreas Schildbach
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/li16ac$q0k$1@ger.gmane.org/
+  type: mailing-list
+  title: New BIP32 structure
+  date: 2014-04-08
+  retrieved: 2026-12-14
+  quote: |-
+    Lets first create implementations and
+    see if they are compatible in all possible combinations and situations.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

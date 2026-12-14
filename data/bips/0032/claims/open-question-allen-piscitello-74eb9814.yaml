@@ -1,0 +1,26 @@
+id: open-question-allen-piscitello-74eb9814
+bip: 32
+kind: open-question
+status: open
+area: design
+statement: Define account and address discovery rules so a wallet restoring from
+  a seed knows how many accounts and sequence items to scan, for example by
+  restricting account creation until earlier accounts have been used on chain.
+subject:
+  name: Allen Piscitello
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAJfRnm7XCZ39t5E1DZvavgtgMPtPCc7RUDpLjgK73vtAEtxJ9w@mail.gmail.com/
+  type: mailing-list
+  title: New BIP32 structure
+  date: 2014-03-27
+  retrieved: 2026-12-14
+  quote: For every branch (say multiple accounts), how would a new wallet be able
+    to know how many sequence items to scan?  It seems like not only do you need
+    to have standard rules for the hierarchy, but how the usage can be detected.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

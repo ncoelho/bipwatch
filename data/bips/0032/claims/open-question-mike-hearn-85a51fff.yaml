@@ -1,0 +1,26 @@
+id: open-question-mike-hearn-85a51fff
+bip: 32
+kind: open-question
+status: open
+area: design
+statement: Decide how many look-ahead addresses HD wallets should pre-generate
+  on the receive and change chains, weighing server load, bandwidth and latency
+  for light clients.
+subject:
+  name: Mike Hearn
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CANEZrP1v7ZCmhhoHmuXXXvKwAV1_0a02Vkf9z4nQGNfAbZBM=A@mail.gmail.com/
+  type: mailing-list
+  title: New BIP32 structure
+  date: 2014-03-27
+  retrieved: 2026-12-14
+  quote: FWIW the current bitcoinj HDW alpha preview pre-gens 100 addresses on
+    both receive and change branches. But I'm not sure what the right setting
+    is.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

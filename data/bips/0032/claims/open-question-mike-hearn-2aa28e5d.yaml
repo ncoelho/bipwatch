@@ -1,0 +1,26 @@
+id: open-question-mike-hearn-2aa28e5d
+bip: 32
+kind: open-question
+status: open
+area: design
+statement: Decide what the 'reserved' level in the proposed shared wallet
+  hierarchy /m/cointype/reserved'/account'/change/n is for, or whether it is
+  needed at all.
+subject:
+  name: Mike Hearn
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CANEZrP2hbBVGqytmXR1rAcVama4ONnR586Se-Ch=dsxOzy2O4w@mail.gmail.com/
+  type: mailing-list
+  title: New BIP32 structure
+  date: 2014-03-26
+  retrieved: 2026-12-14
+  quote: |-
+    reserved is for "other stuff". I actually don't recall why we ended up
+       with this.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null
