@@ -352,6 +352,12 @@ if (existsSync(debateDir)) {
       if (!d.spectrum.positions.some((p) => p.key === a.position)) report('error', rel(file), `approach "${a.id}" has unknown position "${a.position}"`);
       for (const k of keys) if (!a.values[k]) report('error', rel(file), `approach "${a.id}" has no value for axis "${k}"`);
       for (const k of Object.keys(a.values)) if (!keys.includes(k)) report('error', rel(file), `approach "${a.id}" has a value for unknown axis "${k}"`);
+      const stages = (d.path_stages ?? []).map((x) => x.key);
+      if (a.path) {
+        for (const k of stages) if (!a.path[k]) report('error', rel(file), `approach "${a.id}" has no path stage "${k}"`);
+        for (const k of Object.keys(a.path)) if (!stages.includes(k)) report('error', rel(file), `approach "${a.id}" has a path stage "${k}" not in path_stages`);
+        for (const [k, st] of Object.entries(a.path)) if (!st.quote && !st.note) report('warn', rel(file), `approach "${a.id}" path stage "${k}" has neither a quote nor a note saying why`);
+      }
       for (const k of Object.keys(a.levels ?? {})) if (!d.axes.find((x) => x.key === k)?.scale) report('error', rel(file), `approach "${a.id}" has a level for axis "${k}", which has no scale`);
     }
     for (const b of d.related_bips ?? []) if (!existsSync(join(dataDir, 'bips', String(b).padStart(4, '0')))) report('error', rel(file), `related BIP ${b} has no folder`);
@@ -365,6 +371,8 @@ if (existsSync(debateDir)) {
         if (`${st.id}.yaml` !== sf) report('error', rel(sfile), `id ${st.id} does not match the file name`);
         if (st.debate !== d.slug) report('error', rel(sfile), `debate ${st.debate} is not ${d.slug}, the folder it is in`);
         if (!ids.has(st.approach)) report('error', rel(sfile), `unknown approach "${st.approach}"`);
+        const born = d.approaches.find((a) => a.id === st.approach)?.date;
+        if (born && st.source.date && st.source.date < born) report('error', rel(sfile), `dated ${st.source.date}, before "${st.approach}" was proposed (${born})`);
         if (st.stance === 'conditional' && !st.condition) report('error', rel(sfile), 'a conditional stance needs a condition');
         if (!st.source.quote) report('error', rel(sfile), 'no quote');
       }

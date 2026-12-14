@@ -366,6 +366,8 @@ export interface Debate {
   /** The points the approaches differ on; every approach has a value for each key. */
   /** scale: what an empty, half and full mark mean, low to high. */
   axes: { key: string; label: string; scale?: [string, string, string] }[];
+  /** Stages a coin goes through, drawn as columns; approaches describe each in `path`. */
+  path_stages?: { key: string; label: string }[];
   approaches: {
     id: string;
     name: string;
@@ -379,6 +381,8 @@ export interface Debate {
     values: Record<string, string>;
     /** Per axis with a scale: 0, 1 or 2 (empty, half, full mark). */
     levels?: Record<string, 0 | 1 | 2>;
+    /** Per path stage: what happens to a coin, how it colours, and the words behind it. */
+    path?: Record<string, { text: string; short?: string; level: 'ok' | 'owner' | 'off'; quote?: DebateQuote; note?: string }>;
     /** A reading of the replies, not a count. */
     reception: 'supportive' | 'mixed' | 'polarised' | 'little';
     reception_note: string;

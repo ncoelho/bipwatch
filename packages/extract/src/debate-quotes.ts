@@ -18,6 +18,7 @@ export const plain = (s: string) => normalize(s.replace(/\[([^\]]*)\]\([^)]*\)/g
 export function quotesOf(d: Debate): { where: string; quote: DebateQuote }[] {
   return [
     ...d.approaches.flatMap((a) => a.quotes.map((quote, i) => ({ where: `${a.id} quote ${i + 1}`, quote }))),
+    ...d.approaches.flatMap((a) => Object.entries(a.path ?? {}).flatMap(([k, st]) => (st.quote ? [{ where: `${a.id} path ${k}`, quote: st.quote }] : []))),
     ...d.settled.flatMap((p, i) => (p.quote ? [{ where: `settled ${i + 1}`, quote: p.quote }] : [])),
     ...d.open.flatMap((p, i) => (p.quote ? [{ where: `open ${i + 1}`, quote: p.quote }] : [])),
   ];

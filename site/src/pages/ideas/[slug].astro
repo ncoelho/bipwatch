@@ -2,6 +2,8 @@
 import { loadDebateStances, loadDebates, type Debate } from '@bipwatch/data';
 import DebatePositions from '../../components/DebatePositions.astro';
 import SentimentBar from '../../components/SentimentBar.astro';
+import ApproachPath from '../../components/ApproachPath.astro';
+import PositionDialog from '../../components/explorer/PositionDialog.astro';
 import Base from '../../layouts/Base.astro';
 import { bipHref } from '../../lib/view.ts';
 import { RECEPTION, STANCE, day, handles, isPending, shortHandles, split } from '../../lib/debates.ts';
@@ -21,6 +23,24 @@ const ordered = [...main, ...asides].flatMap((p) => at(p.key));
 const stances = loadDebateStances(d.slug);
 const stancesOf = (id: string) => stances.filter((s) => s.approach === id);
 const tally = (id: string) => split(stancesOf(id));
+/** The proposer's own words and one reply up front; the rest folded away. */
+const shown = (a: Debate['approaches'][number]) => {
+  const own = a.quotes.find((q) => q.stance === 'describes');
+  const reply = a.quotes.find((q) => q.stance && q.stance !== 'describes') ?? a.quotes.find((q) => q !== own);
+  return [own, reply].filter((q, i, all): q is NonNullable<typeof q> => !!q && all.indexOf(q) === i);
+};
+const rest = (a: Debate['approaches'][number]) => a.quotes.filter((q) => !shown(a).includes(q));
+// The main approaches: the three most people took a position on (or, before
+// any stances, the ones whose replies were more than "little discussion").
+// The rest get quieter cards and stay out of the coin path.
+const MAIN = 3;
+const mainIds = new Set(
+  stances.length
+    ? [...d.approaches].sort((x, y) => tally(y.id).people - tally(x.id).people).slice(0, MAIN).map((a) => a.id)
+    : d.approaches.filter((a) => a.reception !== 'little').map((a) => a.id),
+);
+const isMinor = (a: Debate['approaches'][number]) => !mainIds.has(a.id);
+const hasPath = !!d.path_stages?.length && d.approaches.some((a) => a.path);
 const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key === key)?.label ?? key;
 ---
 <Base title={`${d.title} · Ideas · BipWatch`} current="ideas" noindex description={d.question}>
@@ -55,12 +75,12 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
             <div class="node" aria-hidden="true"><span></span></div>
             <ul class="stack">
               {at(p.key).map((a) => {
-                const minor = a.reception === 'little' && tally(a.id).people === 0;
+                const minor = isMinor(a);
                 return (
                   <li>
                     <a class:list={['acard', { minor }]} href={`#a-${a.id}`}>
                       <span class="aname">{a.name}</span>
-                      <span class="aby muted" title={handles(a.by)}>{shortHandles(a.by)} · {day(a.date)}{minor && <> · little discussion</>}</span>
+                      <span class="aby muted" title={handles(a.by)}>{shortHandles(a.by)} · {day(a.date)}{minor && <> · {tally(a.id).people ? `${tally(a.id).people} ${tally(a.id).people === 1 ? 'person' : 'people'}: ${tally(a.id).parts.join(', ')}` : 'little discussion'}</>}</span>
                       {!minor && (tally(a.id).people > 0
                         ? <SentimentBar stances={stancesOf(a.id)} compact />
                         : <span class={`pill ${RECEPTION[a.reception].cls}`}>{RECEPTION[a.reception].label}</span>)}
@@ -80,11 +100,11 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
         <div class="aside">
           <span class="stoplabel">{p.label}</span>
           {at(p.key).map((a) => {
-            const minor = a.reception === 'little' && tally(a.id).people === 0;
+            const minor = isMinor(a);
             return (
               <a class:list={['acard', 'row', { minor }]} href={`#a-${a.id}`}>
                 <span class="aname">{a.name}</span>
-                <span class="aby muted" title={handles(a.by)}>{shortHandles(a.by)} · {day(a.date)}{minor && <> · little discussion</>}</span>
+                <span class="aby muted" title={handles(a.by)}>{shortHandles(a.by)} · {day(a.date)}{minor && <> · {tally(a.id).people ? `${tally(a.id).people} ${tally(a.id).people === 1 ? 'person' : 'people'}: ${tally(a.id).parts.join(', ')}` : 'little discussion'}</>}</span>
                 {!minor && (tally(a.id).people > 0
                   ? <SentimentBar stances={stancesOf(a.id)} compact />
                   : <span class={`pill ${RECEPTION[a.reception].cls}`}>{RECEPTION[a.reception].label}</span>)}
@@ -94,13 +114,45 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
         </div>
       ))}
       <p class="muted small">{stances.length
-        ? <>Bars count the people who stated a position on each approach, by their latest one (<a href="#stand">where people stand</a>). Approaches nobody took a position on show a reading of the replies instead.</>
+        ? <>Bars count the people who stated a position on each approach, by their latest one (<a href="#positions">where people stand</a>). Approaches nobody took a position on show a reading of the replies instead.</>
         : 'How each approach was received is a reading of the replies in its threads, not a count.'}</p>
+    </section>
+
+    <section aria-label="Settled and open" class="two">
+      <div class="checks">
+        <h2>Settled, so far</h2>
+        <ul class="points">
+          {d.settled.map((p) => (
+            <li class="ok">
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="7" /><path d="M4.8 8.2 7 10.3l4.2-4.6" /></svg>
+              <div>
+                <p>{p.text}</p>
+                {p.quote && <p class="pq">“{p.quote.text}” <a href={p.quote.url} rel="noopener">{p.quote.by} ↗</a></p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="checks">
+        <h2>Still open</h2>
+        <ul class="points">
+          {d.open.map((p) => (
+            <li class="q">
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="7" /><path d="M6.2 6.2a1.9 1.9 0 1 1 2.4 1.8c-.4.2-.6.5-.6.9v.4M8 11.4v.1" /></svg>
+              <div>
+                <p>{p.text}</p>
+                {p.quote && <p class="pq">“{p.quote.text}” <a href={p.quote.url} rel="noopener">{p.quote.by} ↗</a></p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
 
     <DebatePositions debate={d} stances={stances} order={ordered} />
 
-    <section aria-labelledby="side-h" class="block">
+
+    {!hasPath && <section aria-labelledby="side-h" class="block">
       <h2 id="side-h">Side by side</h2>
       <div class="scroll" tabindex="0" role="region" aria-labelledby="side-h">
         <table>
@@ -129,12 +181,13 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
           </tbody>
         </table>
       </div>
-    </section>
+    </section>}
 
     <section aria-labelledby="each-h" class="block">
       <h2 id="each-h">Each approach</h2>
       {ordered.map((a) => (
-        <article class="approach" id={`a-${a.id}`}>
+        <article class:list={['approach', { haspath: !!a.path, minor: isMinor(a) }]} id={`a-${a.id}`}>
+          <div class="amain">
           <header class="ahead">
             <div>
               <h3>{a.name}</h3>
@@ -145,10 +198,11 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
             <span class="pill quiet">{positionLabel(a.position)}</span>
           </header>
           <p>{a.summary}</p>
-          <p class="recv"><span class={`pill ${RECEPTION[a.reception].cls}`}>{RECEPTION[a.reception].label}</span> <span class="muted">{a.reception_note}</span></p>
-          {tally(a.id).people > 0 && <div class="abar"><SentimentBar stances={stancesOf(a.id)} /></div>}
+          {tally(a.id).people > 0
+            ? <div class="abar"><SentimentBar stances={stancesOf(a.id)} /></div>
+            : <p class="recv"><span class={`pill ${RECEPTION[a.reception].cls}`}>{RECEPTION[a.reception].label}</span> <span class="muted">{a.reception_note}</span></p>}
           <ul class="quotes">
-            {a.quotes.map((q) => (
+            {shown(a).map((q) => (
               <li>
                 {q.stance && <span class={`pill ${STANCE[q.stance].cls}`}>{STANCE[q.stance].label}</span>}
                 <blockquote>
@@ -158,38 +212,55 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
               </li>
             ))}
           </ul>
+          {rest(a).length > 0 && (
+            <details class="more">
+              <summary>{rest(a).length} more {rest(a).length === 1 ? 'quote' : 'quotes'}</summary>
+              <ul class="quotes">
+                {rest(a).map((q) => (
+                  <li>
+                    {q.stance && <span class={`pill ${STANCE[q.stance].cls}`}>{STANCE[q.stance].label}</span>}
+                    <blockquote>
+                      <p>“{q.text}”</p>
+                      <footer><a href={q.url} rel="noopener">{q.by} ↗</a></footer>
+                    </blockquote>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+          </div>
+          <ApproachPath debate={d} approach={a} />
         </article>
       ))}
     </section>
 
-    <section aria-label="Settled and open" class="block two">
-      <div>
-        <h2>Settled, so far</h2>
-        <ul class="points">
-          {d.settled.map((p) => (
-            <li>
-              <p>{p.text}</p>
-              {p.quote && <blockquote><p>“{p.quote.text}”</p><footer><a href={p.quote.url} rel="noopener">{p.quote.by} ↗</a></footer></blockquote>}
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div>
-        <h2>Still open</h2>
-        <ul class="points">
-          {d.open.map((p) => (
-            <li>
-              <p>{p.text}</p>
-              {p.quote && <blockquote><p>“{p.quote.text}”</p><footer><a href={p.quote.url} rel="noopener">{p.quote.by} ↗</a></footer></blockquote>}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+    <div data-words-dialog><PositionDialog /></div>
 
     <p class="muted small foot">Written by a model from the threads on Delving Bitcoin and the bitcoin-dev list, {isPending(d) ? 'and not yet reviewed by a person' : `reviewed by ${d.provenance.reviewed_by}`}. Every quote is copied from the linked post. <a href={`https://github.com/ncoelho/bipwatch/blob/main/data/debates/${d.slug}.yaml`}>See or correct the data ↗</a></p>
   </div>
 </Base>
+
+<script>
+  // "Words behind it" on an approach's coin path opens in the shared dialog;
+  // without JavaScript the disclosure opens in place.
+  const dialog = document.querySelector<HTMLDialogElement>('[data-words-dialog] dialog');
+  const body = dialog?.querySelector<HTMLElement>('[data-body]');
+  if (dialog && body && typeof dialog.showModal === 'function') {
+    let last: HTMLElement | null = null;
+    for (const det of document.querySelectorAll<HTMLDetailsElement>('details[data-words]')) {
+      const sum = det.querySelector('summary')!;
+      sum.addEventListener('click', (e) => {
+        e.preventDefault();
+        body.innerHTML = det.querySelector('.wbody')!.innerHTML;
+        dialog.setAttribute('aria-label', det.dataset.words ?? '');
+        last = sum;
+        dialog.showModal();
+      });
+    }
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', () => last?.focus());
+  }
+</script>
 
 <style>
   .page { padding-block: 24px 80px; display: flex; flex-direction: column; gap: 36px; }
@@ -236,7 +307,8 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
   .aby { font-size: 12.5px; }
   .empty { font-size: 13px; padding: 4px 2px; text-align: center; }
   .ends { grid-column: 1 / -1; order: -1; display: flex; justify-content: space-between; font-size: 12.5px; padding-bottom: 8px; }
-  .acard.minor { padding: 8px 12px; gap: 2px; background: transparent; border-style: dashed; }
+  .acard.minor { padding: 8px 12px; gap: 2px; background: transparent; border: 1px dashed var(--line-strong); }
+  .acard.minor:hover, .acard.minor:focus-visible { background: transparent; border-color: var(--muted); }
   .acard.minor .aname { font-size: 14px; font-weight: 550; color: var(--fg-2); }
   .acard.minor .aby { font-size: 12px; }
   .acard.row.minor { gap: 2px 10px; align-items: baseline; }
@@ -256,8 +328,13 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
   tbody th { font-weight: 600; white-space: nowrap; }
   tbody th a { color: var(--fg); text-decoration: none; }
   tbody th a:hover { color: var(--link); }
-  .approach { scroll-margin-top: 24px; display: flex; flex-direction: column; gap: 12px; padding: 22px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px; max-width: 980px; }
+  .approach { scroll-margin-top: 24px; display: flex; flex-direction: column; gap: 12px; padding: 22px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px; }
   .approach:target { border-color: var(--accent); }
+  .approach.haspath { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); gap: 32px; align-items: start; }
+  .approach.minor { background: transparent; border: 1px dashed var(--line-strong); }
+  .approach.minor h3 { color: var(--fg-2); }
+  .amain { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  @media (max-width: 760px) { .approach.haspath { display: flex; gap: 0; } }
   .ahead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
   .ahead h3 { font-size: 20px; margin-bottom: 4px; }
   .recv { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; font-size: 14.5px; }
@@ -267,9 +344,17 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
   blockquote { margin: 0; padding-left: 14px; border-left: 2px solid var(--line-strong); display: flex; flex-direction: column; gap: 4px; }
   blockquote p { color: var(--fg-2); }
   blockquote footer { font-size: 13px; }
-  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-  .two > div { display: flex; flex-direction: column; gap: 14px; }
-  .points li { display: flex; flex-direction: column; gap: 8px; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .checks { display: flex; flex-direction: column; gap: 12px; padding: 18px 20px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px; }
+  .checks h2 { font-size: 16px; }
+  .points li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 10px; align-items: start; font-size: 14.5px; }
+  .points svg { margin-top: 3px; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .points .ok svg { stroke: var(--good); }
+  .points .q svg { stroke: var(--warn); }
+  .pq { margin-top: 4px; font-size: 13px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .pq a { white-space: nowrap; }
+  .more summary { cursor: pointer; font-size: 13.5px; color: var(--link); min-height: 32px; display: flex; align-items: center; }
+  .more[open] summary { margin-bottom: 8px; }
   .foot { max-width: 780px; }
   @media (max-width: 860px) {
     /* The track turns vertical: nodes down the left, cards beside them. */

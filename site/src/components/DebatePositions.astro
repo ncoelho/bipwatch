@@ -1,65 +1,79 @@
 ---
-// Where people stand in a debate: one lane per approach, one circle per
-// stated position placed by date and coloured by stance (the LaneMap chart
-// from BIP pages). Tap a circle for the statement and quote in a modal
-// (lib/position-modal.ts), a lane to open it. Each lane says how many
-// people took a position and how their latest one splits, counted per
-// person, not per post. Without JavaScript the statements show in a
-// disclosure under the map.
+// Where people stand in a debate: one row per approach, one circle per
+// person, coloured by their latest position on it and ordered from support
+// to objection, the same groups and colours as the bars above. Tap a circle
+// for that person's statement and quote, and any earlier posts of theirs on
+// the approach (lib/position-modal.ts). Without JavaScript the statements
+// show in a disclosure under the rows.
 import type { Debate, DebateStance } from '@bipwatch/data';
-import LaneMap from './explorer/LaneMap.astro';
 import PositionDialog from './explorer/PositionDialog.astro';
-import { STANCE_LABEL, STANCE_ORDER, stanceClass } from '../lib/view.ts';
-import { day, split } from '../lib/debates.ts';
+import { STANCE_LABEL } from '../lib/view.ts';
+import { GROUP, GROUP_CLS, GROUP_LABEL, GROUP_ORDER, day, groupClass, split } from '../lib/debates.ts';
 
 interface Props { debate: Debate; stances: DebateStance[]; order: Debate['approaches']; }
 const { debate: d, stances, order } = Astro.props;
 const name = new Map(d.approaches.map((a) => [a.id, a.name]));
-const dates = stances.map((s) => s.source.date).filter((x): x is string => !!x).sort();
-const from = Date.parse(`${dates[0] ?? d.started}T00:00:00Z`) - 2 * 86_400_000;
-const to = Date.parse(`${dates.at(-1) ?? d.updated}T00:00:00Z`) + 2 * 86_400_000;
-const lanes = order.map((a) => {
-  const items = stances.filter((s) => s.approach === a.id);
-  const t = split(items);
-  return {
-    key: a.id,
-    label: a.name,
-    meta: `${t.people} ${t.people === 1 ? 'person' : 'people'}${t.people ? ` · ${t.parts.join(' · ')}` : ''}`,
-    marks: items.map((s) => ({ id: s.id, date: s.source.date, cls: ['dot', stanceClass(s.stance)], label: `${s.source.date ?? 'undated'}, ${s.subject.name}, ${STANCE_LABEL[s.stance]}` })),
-  };
-}).filter((l) => l.marks.length);
+const rows = order.map((a) => {
+  const mine = stances.filter((s) => s.approach === a.id);
+  const t = split(mine);
+  const people = [...t.latest.values()]
+    .sort((x, y) => GROUP_ORDER.indexOf(GROUP[x.stance]) - GROUP_ORDER.indexOf(GROUP[y.stance]) || x.subject.name.localeCompare(y.subject.name))
+    .map((latest) => ({ latest, earlier: mine.filter((s) => s.subject.name === latest.subject.name && s.id !== latest.id) }));
+  return { a, t, people };
+}).filter((r) => r.people.length);
 const people = new Set(stances.map((s) => s.subject.name)).size;
-const present = new Set(stances.map((s) => s.stance));
+const present = new Set(stances.map((s) => GROUP[s.stance]));
 ---
 {stances.length > 0 && (
-<section class="block panel" id="stand" aria-labelledby="stand-h" data-posmap>
+<section class="block panel" id="positions" aria-labelledby="stand-h" data-posmap>
   <div class="head">
-    <h2 id="stand-h">Where people stand <span class="sub">· {stances.length} positions · {people} people</span></h2>
+    <h2 id="stand-h">Where people stand <span class="sub">· {people} people · {stances.length} posts</span></h2>
     {stances.every((s) => !s.provenance.reviewed_by) && <span class="pill warn">All pending review</span>}
   </div>
-  <p class="lede">Each circle is one person’s position on one approach, from one post. Tap it for their words, or a lane to open it up. Counts are people, by their latest position.</p>
+  <p class="lede">One circle per person, by their latest position on each approach. Tap one for their words.</p>
 
-  <LaneMap lanes={lanes} from={from} to={to} />
+  <div class="rows">
+    {rows.map(({ a, t, people }) => (
+      <div class="row">
+        <div class="rname"><a href={`#a-${a.id}`}>{a.name}</a><span class="rmeta">{t.people} {t.people === 1 ? 'person' : 'people'}</span></div>
+        <div class="dots">
+          {people.map(({ latest }) => (
+            <button type="button" class:list={['pdot', groupClass(latest.stance)]} data-item={latest.id} aria-pressed="false" aria-label={`${latest.subject.name}, ${STANCE_LABEL[latest.stance]}`} title={`${latest.subject.name}: ${STANCE_LABEL[latest.stance]}`}></button>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
 
   <details class="all">
     <summary>Every position</summary>
-    {stances.map((s) => (
+    {rows.flatMap(({ people }) => people).map(({ latest: s, earlier }) => (
       <div class="detail" data-detail={s.id} data-label={`${s.subject.name}, ${STANCE_LABEL[s.stance]}`}>
         <div class="eyebrow2">On {name.get(s.approach)} · {s.source.date ? day(s.source.date) : 'undated'}</div>
         <div class="who">{s.subject.name}</div>
         <div class="dchips">
-          <span class:list={['pill', 'sc', stanceClass(s.stance)]}>{STANCE_LABEL[s.stance]}</span>
+          <span class:list={['pill', 'sc', groupClass(s.stance)]}>{STANCE_LABEL[s.stance]}</span>
           {!s.provenance.reviewed_by && <span class="pill warn">pending review</span>}
         </div>
         <div class="dt">{s.statement}</div>
         {s.source.quote && <blockquote>“{s.source.quote}”<span class="src">{s.source.verified ? 'quote matched to the post' : ''}</span></blockquote>}
         {s.condition && <div class="cond">Condition: {s.condition}</div>}
         <a href={s.source.url} rel="noopener">Open the post ↗</a>
+        {earlier.length > 0 && (
+          <div class="earlier">
+            <div class="eyebrow2">Earlier on this approach</div>
+            <ul>
+              {earlier.map((e) => (
+                <li><span class:list={['pill', 'sc', groupClass(e.stance)]}>{STANCE_LABEL[e.stance]}</span> <a href={e.source.url} rel="noopener">“{e.source.quote}”</a> <span class="when">{e.source.date ? day(e.source.date) : ''}</span></li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     ))}
   </details>
   <ul class="stance-legend" aria-label="Colour key">
-    {STANCE_ORDER.filter((x) => present.has(x)).map((x) => <li><span class:list={['sc-swatch', stanceClass(x)]}></span>{STANCE_LABEL[x]}</li>)}
+    {GROUP_ORDER.filter((g) => present.has(g)).map((g) => <li><span class:list={['sc-swatch', GROUP_CLS[g]]}></span>{GROUP_LABEL[g]}</li>)}
   </ul>
   <PositionDialog />
 </section>
@@ -76,6 +90,17 @@ const present = new Set(stances.map((s) => s.stance));
   h2 { font-size: 17px; }
   .sub { font-weight: 400; color: var(--faint); font-size: 14px; }
   .lede { font-size: 14px; color: var(--muted); }
+  .rows { display: flex; flex-direction: column; }
+  .row { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 6px 16px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+  .row:first-child { border-top: 0; }
+  .rname { display: flex; flex-direction: column; gap: 2px; }
+  .rname a { color: var(--fg); text-decoration: none; font-weight: 600; font-size: 14.5px; }
+  .rname a:hover { color: var(--link); }
+  .rmeta { font-size: 12.5px; color: var(--muted); }
+  .dots { display: flex; flex-wrap: wrap; gap: 5px; }
+  .pdot { width: 16px; height: 16px; padding: 0; border-radius: 50%; border: 0; background: var(--st); cursor: pointer; position: relative; }
+  .pdot::after { content: ''; position: absolute; inset: -4px; }
+  .pdot:hover, .pdot:focus-visible, .pdot.on { outline: 2px solid var(--fg); outline-offset: 2px; }
   .all summary { cursor: pointer; font-size: 13.5px; color: var(--muted); min-height: 44px; display: flex; align-items: center; }
   .all .detail { margin-top: 8px; }
   .panel.js .all { display: none; }
@@ -88,4 +113,12 @@ const present = new Set(stances.map((s) => s.stance));
   .src { display: block; margin-top: 4px; font-size: 12px; color: var(--good-ink); }
   .cond { font-size: 13px; padding: 8px 10px; border-radius: 8px; background: var(--accent-soft); color: var(--accent-ink); }
   .detail > a { font-size: 13px; }
+  .earlier { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); padding-top: 10px; }
+  .earlier ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+  .earlier a { color: var(--fg-2); }
+  .when { color: var(--faint); font-size: 12px; }
+  @media (max-width: 640px) {
+    .row { grid-template-columns: minmax(0, 1fr); }
+    .rname { flex-direction: row; align-items: baseline; gap: 8px; }
+  }
 </style>

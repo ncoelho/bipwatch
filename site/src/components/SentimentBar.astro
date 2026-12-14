@@ -6,8 +6,8 @@
 import type { DebateStance } from '@bipwatch/data';
 import { split } from '../lib/debates.ts';
 
-interface Props { stances: DebateStance[]; compact?: boolean }
-const { stances, compact = false } = Astro.props;
+interface Props { stances: DebateStance[]; compact?: boolean; bare?: boolean }
+const { stances, compact = false, bare = false } = Astro.props;
 const t = split(stances);
 const segs = t.groups.filter((g) => g.n > 0);
 ---
@@ -16,7 +16,7 @@ const segs = t.groups.filter((g) => g.n > 0);
     <div class="track" role="img" aria-label={`${t.people} ${t.people === 1 ? 'person' : 'people'}: ${t.parts.join(', ')}`}>
       {segs.map((g) => <span class:list={['seg', g.cls]} style={`flex-grow: ${g.n}`}></span>)}
     </div>
-    <span class="words">{t.people} {t.people === 1 ? 'person' : 'people'} · {t.parts.join(' · ')}</span>
+    {!bare && <span class="words">{t.people} {t.people === 1 ? 'person' : 'people'} · {t.parts.join(' · ')}</span>}
   </div>
 )}
 

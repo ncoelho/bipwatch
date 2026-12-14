@@ -1,7 +1,8 @@
 ---
-import { loadDebates } from '@bipwatch/data';
+import { loadDebateStances, loadDebates } from '@bipwatch/data';
+import SentimentBar from '../../components/SentimentBar.astro';
 import Base from '../../layouts/Base.astro';
-import { RECEPTION, day, isPending } from '../../lib/debates.ts';
+import { day, isPending } from '../../lib/debates.ts';
 
 // Ideas before they have a BIP number. For now the debates: one problem with
 // several competing answers, curated from the archive (docs/plans/ideas.md,
@@ -9,6 +10,7 @@ import { RECEPTION, day, isPending } from '../../lib/debates.ts';
 // Unlisted for now (owner, 2026-12-14): no nav item, noindex and left out of
 // search, so only people with the URL find it.
 const debates = loadDebates();
+const stances = new Map(debates.map((d) => [d.slug, loadDebateStances(d.slug)]));
 ---
 <Base title="Ideas · BipWatch" current="ideas" noindex description="Proposals for Bitcoin that do not have a BIP number yet: what they are, how they differ and how they are being received.">
   <div class="shell page" data-pagefind-ignore="all">
@@ -32,13 +34,21 @@ const debates = loadDebates();
                 </div>
                 <h3>{d.title}</h3>
                 <p class="q">{d.question}</p>
-                <div class="spread" aria-label={`${d.approaches.length} approaches`}>
-                  {main.map((p) => {
+                <div class="track" style={`--cols: ${main.length}`} aria-label={`${d.approaches.length} approaches`}>
+                  {main.map((p, i) => {
                     const here = d.approaches.filter((a) => a.position === p.key);
                     return (
-                      <div class="col">
+                      <div class:list={['stop', { first: i === 0, last: i === main.length - 1 }]} style={`--t: ${i / Math.max(1, main.length - 1)}`}>
                         <span class="lab">{p.label}</span>
-                        <ul class="names">{here.map((a) => <li><span class={`dot ${RECEPTION[a.reception].cls}`} aria-hidden="true"></span>{a.name}</li>)}</ul>
+                        <span class="node" aria-hidden="true"><span></span></span>
+                        <ul class="names">
+                          {here.map((a) => (
+                            <li>
+                              <span class="nm">{a.name}</span>
+                              <SentimentBar stances={stances.get(d.slug)!.filter((s) => s.approach === a.id)} compact bare />
+                            </li>
+                          ))}
+                        </ul>
                       </div>
                     );
                   })}
@@ -67,13 +77,22 @@ const debates = loadDebates();
   .small { font-size: 13px; }
   .debate h3 { font-size: 24px; line-height: 1.2; }
   .q { color: var(--fg-2, var(--muted)); max-width: 780px; }
-  .spread { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
-  .col { padding: 12px 14px; background: var(--inset); border-radius: 10px; display: flex; flex-direction: column; gap: 8px; }
-  .lab { font-size: 12.5px; color: var(--muted); }
-  .names { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 14.5px; }
-  .names li { display: flex; align-items: center; gap: 8px; }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--faint); flex: none; }
-  .dot.good { background: var(--good); } .dot.warn { background: var(--warn); } .dot.accent { background: var(--accent); }
+  .track { --from-c: #59C3F0; --to-c: #FF8A5B; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 0 12px; }
+  .stop { display: flex; flex-direction: column; gap: 8px; min-width: 0; --c: color-mix(in srgb, var(--from-c) calc(100% - var(--t) * 100%), var(--to-c)); }
+  .lab { font-size: 12.5px; color: var(--muted); text-align: center; }
+  .node { position: relative; height: 14px; display: flex; justify-content: center; align-items: center; }
+  .node::before { content: ''; position: absolute; left: -6px; right: -6px; top: 5px; height: 3px; background: var(--c); opacity: 0.6; }
+  .first .node::before { left: 50%; }
+  .last .node::before { right: 50%; }
+  .node span { width: 12px; height: 12px; border-radius: 50%; background: var(--card); border: 3px solid var(--c); position: relative; }
+  .names { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+  .names li { display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; background: var(--inset); border-radius: 8px; }
+  .nm { font-weight: 550; }
+  @media (max-width: 640px) {
+    .track { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .node { display: none; }
+    .lab { text-align: left; color: var(--c); }
+  }
   .more { color: var(--link); font-size: 14px; }
   .note { max-width: 780px; }
 </style>

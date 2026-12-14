@@ -216,6 +216,28 @@
         }
       }
     },
+    "path_stages": {
+      "description": "Stages a coin goes through, drawn as columns (e.g. today, Tripwire trips, curve broken). Each approach with a path describes every stage.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "label"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 40
+          }
+        }
+      }
+    },
     "approaches": {
       "type": "array",
       "minItems": 2,
@@ -289,6 +311,44 @@
                 1,
                 2
               ]
+            }
+          },
+          "path": {
+            "description": "What happens to a coin in the new output type at each of path_stages.",
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "text",
+                "level"
+              ],
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "maxLength": 90
+                },
+                "short": {
+                  "description": "A shorter text, for narrow places such as the approach card; text is used when it is absent.",
+                  "type": "string",
+                  "maxLength": 60
+                },
+                "level": {
+                  "description": "ok: elliptic-curve spending works as today; owner: depends on what the owner chose; off: elliptic-curve spending is switched off. Whether coins are safe goes in the text.",
+                  "enum": [
+                    "ok",
+                    "owner",
+                    "off"
+                  ]
+                },
+                "quote": {
+                  "$ref": "#/$defs/quote"
+                },
+                "note": {
+                  "type": "string",
+                  "maxLength": 320
+                }
+              }
             }
           },
           "reception": {

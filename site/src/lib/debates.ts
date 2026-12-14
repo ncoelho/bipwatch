@@ -24,12 +24,12 @@ export const handles = (by: string[]) => (by.length <= 2 ? by.join(' and ') : `$
 /** For cards: up to three names, then "X and N others". */
 export const shortHandles = (by: string[]) => (by.length <= 3 ? handles(by) : `${by[0]} and ${by.length - 1} others`);
 
-const GROUP: Record<DebateStance['stance'], 'for' | 'against' | 'conditional' | 'research'> = {
+export const GROUP: Record<DebateStance['stance'], 'for' | 'against' | 'conditional' | 'research'> = {
   'concept-ack': 'for', 'approach-ack': 'for', ack: 'for', nack: 'against', conditional: 'conditional', 'needs-research': 'research',
 };
-const GROUP_WORD = { for: 'for', against: 'against', conditional: 'conditional', research: 'want more research' } as const;
+export const GROUP_WORD = { for: 'for', against: 'against', conditional: 'conditional', research: 'want more research' } as const;
 /** Bar order, support to objection, with the stance class that colours each group. */
-const GROUP_CLS = { for: 'sc-ack', conditional: 'sc-conditional', research: 'sc-needs-research', against: 'sc-nack' } as const;
+export const GROUP_CLS = { for: 'sc-ack', conditional: 'sc-conditional', research: 'sc-needs-research', against: 'sc-nack' } as const;
 
 /**
  * How the people with a position on one approach split, each by their
@@ -53,3 +53,14 @@ export function split(stances: DebateStance[]): {
     latest,
   };
 }
+
+/** Group names for the key, support to objection. */
+export const GROUP_LABEL = { for: 'For', conditional: 'Conditional', research: 'Wants more research', against: 'Against' } as const;
+export const GROUP_ORDER = ['for', 'conditional', 'research', 'against'] as const;
+/** The class that colours a stance by its group, so bars, dots and pills agree. */
+export const groupClass = (s: DebateStance['stance']) => GROUP_CLS[GROUP[s]];
+
+/** What a coin-path level means: whether elliptic-curve spending still works. */
+export const PATH_LEVEL = { ok: 'Works', owner: "Owner's choice", off: 'Switched off' } as const;
+/** "One" → "One fork", "Two" → "Two forks", for the forks value of an approach. */
+export const forksLabel = (f?: string) => f?.replace(/^One\b/, 'One fork').replace(/^Two\b/, 'Two forks');

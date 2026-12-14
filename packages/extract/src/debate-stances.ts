@@ -23,7 +23,9 @@ import { STANCES } from './tasks/stance/index.ts';
 import { plain } from './debate-quotes.ts';
 import { billedTokens, type Usage } from './types.ts';
 
-export const VERSION = 1;
+// v2 adds the rule against guessing anyone's gender; it carries on from v1's cursor.
+export const VERSION = 2;
+const CONTINUES_FROM = [1];
 export const MODEL = 'claude-opus-5-5';
 const system = readFileSync(new URL(`./debate-stance/prompt.v${VERSION}.md`, import.meta.url), 'utf8');
 
@@ -94,7 +96,12 @@ export function toStances(
   const stances: DebateStance[] = [];
   const errors: string[] = [];
   const seen = new Set<string>();
+  const born = new Map(d.approaches.map((a) => [a.id, a.date]));
   for (const s of out.stances) {
+    // A post from before an approach was proposed cannot be about it, even
+    // when it argues for the same idea; dropped quietly, not retried.
+    const posted = day(p.posted_at);
+    if (posted && born.has(s.approach) && posted < born.get(s.approach)!) continue;
     const quote = s.quote.trim();
     const problems: string[] = [];
     if (!ids.has(s.approach)) problems.push(`approach "${s.approach}" is not one of ${[...ids].join(', ')}`);
@@ -248,7 +255,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const reports: string[] = [];
   for (const d of debates) {
     const task = `debate-stance:${d.slug}`;
-    const cursor = await lastCursor(db, task, VERSION, 0);
+    const cursor = await lastCursor(db, task, VERSION, 0, CONTINUES_FROM);
     const { rows: posts } = await db.query<Post>(
       `WITH th AS (SELECT DISTINCT source, thread_key FROM documents WHERE url = ANY($1::text[]))
        SELECT d.id::int AS id, d.source, d.external_id, d.author, d.posted_at, d.title, d.body_text, d.url,
