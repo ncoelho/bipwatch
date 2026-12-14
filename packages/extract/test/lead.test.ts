@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { loadLead, type LeadStory, type WeekData } from '@bipwatch/data';
 import { afterAll, describe, expect, it } from 'vitest';
-import { mergedOn, outOfDate, pickThread, type Hot } from '../src/lead.ts';
+import { leadBip, mergedOn, outOfDate, pickThread, type Hot } from '../src/lead.ts';
 
 const pr = 'https://github.com/bitcoin/bips/pull/2388';
 const hot = (url: string, bips: number[], title = 't'): Hot => ({ title, url, source: 'GitHub', posts: 9, bips });
@@ -28,6 +28,34 @@ describe('pickThread', () => {
   it('takes the busiest thread about exactly one tracked BIP', () => {
     const list = [hot('a', [1, 360]), hot('b', [22]), hot('c', [360])];
     expect(pickThread(list, (n) => n === 360)?.url).toBe('c');
+  });
+  it('takes a busy thread whose posts are mostly about one tracked BIP', () => {
+    // Design for a Bitcoin cryptography upgrade, 7 to 14 Dec 2026.
+    const design = { ...hot('d', [32, 39, 54, 77, 340, 341, 360, 361]), mentions: { 360: 41, 340: 8, 32: 7, 77: 1, 54: 1, 341: 1, 39: 1, 361: 1 } };
+    const tracked = (n: number) => [32, 39, 54, 77, 341, 360, 361].includes(n);
+    expect(pickThread([design, hot('c', [360])], tracked)?.url).toBe('d');
+    expect(leadBip(design, tracked)).toBe(360);
+  });
+});
+
+describe('leadBip', () => {
+  const tracked = (n: number) => n !== 445;
+  it('needs the lead to be at least twice the next', () => {
+    expect(leadBip({ ...hot('x', [32, 360]), mentions: { 360: 6, 32: 3 } }, tracked)).toBe(360);
+    expect(leadBip({ ...hot('x', [32, 360]), mentions: { 360: 5, 32: 3 } }, tracked)).toBeUndefined();
+  });
+  it('needs at least 3 posts', () => {
+    expect(leadBip({ ...hot('x', [32, 360]), mentions: { 360: 2 } }, tracked)).toBeUndefined();
+  });
+  it('skips a thread led by an untracked BIP', () => {
+    expect(leadBip({ ...hot('x', [360, 445]), mentions: { 445: 20, 360: 3 } }, tracked)).toBeUndefined();
+  });
+  it('counts only the BIPs the title names, when it names some', () => {
+    expect(leadBip({ ...hot('x', [341, 360]), mentions: { 445: 30, 360: 9, 341: 2 } }, tracked)).toBe(360);
+  });
+  it('falls back to one BIP without counts (older exports)', () => {
+    expect(leadBip(hot('x', [32, 360]), tracked)).toBeUndefined();
+    expect(leadBip(hot('x', [360]), tracked)).toBe(360);
   });
 });
 
