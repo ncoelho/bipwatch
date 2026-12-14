@@ -1,0 +1,50 @@
+# Open work items that ask for the same thing, grouped by `npm run topics`;
+# pending review. Items not listed here stand alone.
+bip: 322
+grouped: 2026-12-14
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null
+topics:
+  - id: define-what-purpose-or-intent-a-bip-322-signature-attests-to
+    title: Define what purpose or intent a BIP 322 signature attests to
+    items:
+      - objection-luke-dashjr-78e28de2
+      - objection-luke-dashjr-7fed2949
+  - id: decide-whether-and-how-bip-322-supports-delegating-signing-a
+    title: Decide whether and how BIP 322 supports delegating signing authority to another scriptPubKey
+    items:
+      - open-question-ali-sherief-0b63c3b7
+      - task-ali-sherief-caad9f65
+  - id: adapt-the-bip-322-message-signing-library-to-sign-from-descr
+    title: Adapt the BIP 322 message-signing library to sign from descriptors so it works with BDK Wallet
+    items:
+      - task-aagbotemi-219f32d9
+      - task-reez-093d260b
+  - id: implement-bip-322-message-signing-in-the-blockstream-green-a
+    title: Implement BIP 322 message signing in the Blockstream Green Android wallet
+    items:
+      - task-angelix-fee38de3
+      - task-ardier16-36ae39ac
+  - id: add-bip-322-message-signing-support-to-the-bdk-libraries-and
+    title: Add BIP 322 message signing support to the BDK libraries and their bindings
+    items:
+      - task-f321x-f3fd3a90
+      - task-thunderbiscuit-70357fe0
+      - task-thunderbiscuit-cb6e559e
+  - id: decide-how-libbitcoinconsensus-exposes-bip-322-script-flags
+    title: "Decide how libbitcoinconsensus exposes BIP 322 script flags: individually or as a versioned
+      bundle"
+    items:
+      - open-question-dgpv-0e0be2ac
+      - open-question-dgpv-97b31c5f
+  - id: add-a-bip-322-verification-function-or-flag-to-libbitcoincon
+    title: Add a BIP 322 verification function or flag to libbitcoinconsensus that enforces the required
+      script rules
+    items:
+      - task-apoelstra-9565b4fe
+      - task-apoelstra-a57c261c
+      - task-apoelstra-c2fef7ad
+      - task-dgpv-35810c79
+      - task-dgpv-3fc652e2

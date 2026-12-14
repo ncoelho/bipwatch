@@ -1,0 +1,15 @@
+# Open work items that ask for the same thing, grouped by `npm run topics`;
+# pending review. Items not listed here stand alone.
+bip: 329
+grouped: 2026-12-14
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null
+topics:
+  - id: correct-the-transaction-value-field-description-that-says-it
+    title: Correct the transaction value field description that says it could be zero for a
+      consolidation transaction.
+    items:
+      - objection-doc-hex-85a927ad
+      - task-craig-raw-35b7181b

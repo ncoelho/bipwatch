@@ -1,0 +1,21 @@
+# Open work items that ask for the same thing, grouped by `npm run topics`;
+# pending review. Items not listed here stand alone.
+bip: 341
+grouped: 2026-12-14
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null
+topics:
+  - id: standardize-how-descriptors-and-wallet-policies-derive-and-e
+    title: Standardize how descriptors and wallet policies derive and express deterministic unspendable
+      Taproot internal keys
+    items:
+      - open-question-salvatoshi-b4d02310
+      - task-antoine-poinsot-0f04e7dd
+  - id: decide-and-specify-a-relay-policy-mitigation-for-annex-grief
+    title: Decide and specify a relay-policy mitigation for annex griefing and pinning before making the
+      annex standard
+    items:
+      - objection-greg-sanders-86731196
+      - open-question-greg-sanders-81733b3f

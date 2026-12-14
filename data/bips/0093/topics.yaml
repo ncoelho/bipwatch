@@ -1,0 +1,121 @@
+# Open work items that ask for the same thing, grouped by `npm run topics`;
+# pending review. Items not listed here stand alone.
+bip: 93
+grouped: 2026-12-14
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null
+topics:
+  - id: decide-whether-the-bip85-codex32-application-always-uses-bip
+    title: Decide whether the BIP85 codex32 application always uses BIP85-DRNG/SHAKE256 or uses HMAC
+      entropy directly up to 512 bits
+    items:
+      - objection-benwestgate-3ebe8c71
+      - objection-benwestgate-48492f8e
+      - objection-scgbckbone-3eddcf93
+      - objection-scgbckbone-c1f381ac
+      - objection-scgbckbone-c5ee0580
+      - objection-scgbckbone-daa4d837
+      - objection-scgbckbone-dc867655
+      - open-question-benwestgate-37bfa731
+      - open-question-benwestgate-5fd0ec84
+      - open-question-benwestgate-94372de2
+      - task-akarve-506312c4
+  - id: resolve-the-objection-to-the-bip85-codex32-application-requi
+    title: Resolve the objection to the BIP85 codex32 application requiring always-lowercase output
+    items:
+      - objection-scgbckbone-0b8ce5f2
+      - objection-scgbckbone-167d6d3c
+  - id: decide-whether-the-bip85-codex32-application-defaults-the-id
+    title: Decide whether the BIP85 codex32 application defaults the identifier to the fingerprint or
+      drops the default
+    items:
+      - objection-scgbckbone-531b44c8
+      - open-question-benwestgate-20fa58b0
+      - task-benwestgate-7a0f3a05
+  - id: decide-whether-the-bip85-codex32-length-parameter-is-a-bit-o
+    title: Decide whether the BIP85 codex32 length parameter is a bit or payload length instead of a
+      byte length
+    items:
+      - open-question-benwestgate-0d0b9265
+      - open-question-benwestgate-78ada66a
+  - id: settle-the-bip85-codex32-derivation-path-layout-including-wh
+    title: Settle the BIP85 codex32 derivation path layout, including whether to keep a plain child index
+    items:
+      - open-question-benwestgate-f8506c11
+      - open-question-scgbckbone-3f0c0dd3
+      - open-question-scgbckbone-ea1aabd8
+  - id: add-the-codex32-application-to-the-bip85-reference-implement
+    title: Add the codex32 application to the BIP85 reference implementation (bipsea 1.3.0)
+    items:
+      - task-akarve-4c8de303
+      - task-akarve-8b109614
+      - task-akarve-aced3c45
+      - task-aneesh-karve-4828d898
+  - id: review-the-proposed-bip85-codex32-application-93-design
+    title: Review the proposed BIP85 codex32 application 93' design
+    items:
+      - task-ben-westgate-409eaed3
+      - task-benwestgate-0f2f8143
+      - task-benwestgate-bc7bf5ba
+  - id: explain-upfront-the-two-outputs-of-the-bip85-codex32-applica
+    title: "Explain upfront the two outputs of the BIP85 codex32 application: unshared secret at
+      threshold 0, initial shares for 2–9"
+    items:
+      - task-akarve-2e5783b8
+      - task-aneesh-karve-d6a8304f
+  - id: decide-whether-the-bip85-codex32-application-uses-crc-paddin
+    title: Decide whether the BIP85 codex32 application uses CRC padding instead of zero padding
+    items:
+      - open-question-benwestgate-64526241
+      - task-benwestgate-0274fd55
+  - id: add-cautionary-text-to-bip-93-against-constructing-codex32-s
+    title: Add cautionary text to BIP 93 against constructing codex32 shares from raw bytes or offering
+      such APIs
+    items:
+      - objection-benwestgate-adc2e871
+      - task-apoelstra-7941c72f
+      - task-apoelstra-c4cf47db
+      - task-benwestgate-4037ccba
+  - id: add-a-bip-93-note-that-resharing-a-secret-requires-a-fresh-i
+    title: Add a BIP 93 note that resharing a secret requires a fresh identifier
+    items:
+      - task-roconnor-696b1d08
+      - task-roconnor-blockstream-d09b6d77
+  - id: write-deterministic-share-generation-recommendations-as-a-se
+    title: Write deterministic share generation recommendations as a separate BIP 93 section and PR
+    items:
+      - task-ben-westgate-7a2d2929
+      - task-roconnor-0bfd54ac
+  - id: reword-the-hrp-generalization-s-application-restriction-text
+    title: Reword the HRP generalization's application-restriction text so it applies only to the payload
+    items:
+      - task-benwestgate-6caccd81
+      - task-benwestgate-8b633c85
+  - id: implement-codex32-seed-restore-support-in-the-jade-hardware
+    title: Implement codex32 seed restore support in the Jade hardware wallet
+    items:
+      - task-ben-westgate-0a7966b3
+      - task-ben-westgate-219d432c
+      - task-seedhammer-fef27960
+  - id: add-codex32-share-import-generation-and-recovery-support-to
+    title: Add codex32 share import, generation and recovery support to SeedSigner
+    items:
+      - task-alvroble-2e047ee3
+      - task-benjamin-jarvie-2ef92aa8
+  - id: design-a-hand-worksheet-for-partial-quick-check-verification
+    title: Design a hand worksheet for partial quick-check verification of codex32 strings
+    items:
+      - task-russell-o-connor-010f4efa
+      - task-russell-o-connor-04408301
+  - id: write-a-separate-specification-for-codex32-hrp-error-correct
+    title: Write a separate specification for codex32 HRP error correction
+    items:
+      - task-apoelstra-8a47552d
+      - task-benwestgate-72177524
+  - id: write-a-separate-proposal-for-encoding-xpub-xprv-extended-ke
+    title: Write a separate proposal for encoding xpub/xprv extended keys in codex32
+    items:
+      - task-benwestgate-67d742ce
+      - task-benwestgate-e8a87066

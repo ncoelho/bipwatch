@@ -1,0 +1,29 @@
+# Open work items that ask for the same thing, grouped by `npm run topics`;
+# pending review. Items not listed here stand alone.
+bip: 141
+grouped: 2026-12-14
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null
+topics:
+  - id: reserve-bip9-bit-2-five-year-window-from-november-2017-so-al
+    title: Reserve BIP9 bit 2 (five-year window from November 2017) so alternate segwit deployments can
+      signal activation to legacy nodes
+    items:
+      - task-ryan-grant-6f8a2067
+      - task-shaolinfry-b8d80315
+  - id: specify-how-a-getblocktemplate-server-behaves-when-the-clien
+    title: "Specify how a getblocktemplate server behaves when the client lacks a required rule: error
+      or degraded template, with a client option"
+    items:
+      - objection-theuni-2fc64421
+      - objection-theuni-3b5de681
+      - open-question-theuni-ef42850a
+      - task-theuni-f160c88a
+  - id: advertise-segwit-support-with-a-node-witness-service-bit-so
+    title: Advertise segwit support with a NODE_WITNESS service bit so nodes can find and connect to
+      segwit peers
+    items:
+      - objection-nicolasdorier-cefffada
+      - task-peter-todd-42d14b45

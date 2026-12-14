@@ -1,0 +1,47 @@
+# Open work items that ask for the same thing, grouped by `npm run topics`;
+# pending review. Items not listed here stand alone.
+bip: 375
+grouped: 2026-12-14
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null
+topics:
+  - id: make-the-reference-validator-reject-in-progress-psbts-with-a
+    title: Make the reference validator reject in-progress PSBTs with a per-input ECDH share but no DLEQ
+      proof, and add the test vector
+    items:
+      - task-gophersg-33530c44
+      - task-gophersg-7d597315
+      - task-gophersg-b5dc25cd
+      - task-jonatack-3d5ff858
+  - id: stop-the-reference-validator-from-wrongly-rejecting-in-progr
+    title: Stop the reference validator from wrongly rejecting in-progress PSBTs whose partial ECDH
+      share sum is the point at infinity
+    items:
+      - objection-josuetrindade-f46b7a59
+      - task-macgyver13-6b0e7a75
+  - id: make-the-test-runner-verify-test-vector-signatures-and-fix-t
+    title: Make the test runner verify test-vector signatures and fix the vectors whose signatures fail
+    items:
+      - task-fametrano-1fd233e0
+      - task-fametrano-44ef4d9e
+  - id: clarify-in-the-updater-section-that-psbt-in-bip32-derivation
+    title: Clarify in the Updater section that PSBT_IN_BIP32_DERIVATION supplies input public keys for
+      DLEQ verification, and why p2tr is omitted
+    items:
+      - task-andrew-toth-d45cce82
+      - task-nymius-e5321131
+      - task-nymius-07c1ccc5
+  - id: rework-the-reference-validator-to-use-secp256k1lab-instead-o
+    title: Rework the reference validator to use secp256k1lab instead of importing the BIP 374 reference
+      code
+    items:
+      - task-macgyver13-f44d1e8e
+      - task-nymius-d6413640
+  - id: update-btclib-to-assign-k-values-using-the-bip-375-silent-pa
+    title: Update btclib to assign k values using the BIP 375 silent payment code ordering instead of
+      output index
+    items:
+      - task-fametrano-886c8daf
+      - task-fametrano-acbe1d3d

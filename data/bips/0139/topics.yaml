@@ -1,0 +1,20 @@
+# Open work items that ask for the same thing, grouped by `npm run topics`;
+# pending review. Items not listed here stand alone.
+bip: 139
+grouped: 2026-12-14
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null
+topics:
+  - id: define-how-descriptor-checksum-is-computed-for-bip388-wallet
+    title: Define how descriptor_checksum is computed for bip388 wallet-policy accounts, e.g. over the
+      expanded BIP380 descriptor
+    items:
+      - open-question-jonatack-f0308a08
+      - task-rioyu123-2c1d4276
+  - id: add-a-test-vector-covering-the-signer-capabilities-field-reg
+    title: Add a test vector covering the signer capabilities field registered in the field registry
+    items:
+      - task-jonatack-9eeb574b
+      - task-pythcoiner-635d42a1

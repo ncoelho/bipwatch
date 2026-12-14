@@ -1,15 +1,15 @@
 # Open work items that ask for the same thing, grouped by `npm run topics`;
 # pending review. Items not listed here stand alone.
 bip: 352
-grouped: 2026-12-07
+grouped: 2026-12-14
 provenance:
   extracted_by: model:claude-opus-5-5
-  extracted: 2026-12-07
+  extracted: 2026-12-14
   reviewed_by: null
 topics:
-  - id: clarify-the-sender-grouping-step-so-k-max-counts-outputs-per
-    title: Clarify the sender grouping step so K_max counts outputs per scan key rather than distinct
-      addresses
+  - id: clarify-the-sender-grouping-step-so-k-max-limits-the-number
+    title: Clarify the sender grouping step so K_max limits the number of outputs per scan key, not
+      distinct addresses
     items:
       - objection-edilmedeiros-7eac44e5
       - objection-edilmedeiros-b1faf880
@@ -19,37 +19,59 @@ topics:
       - task-sebastian-falbesoner-7cad2926
       - task-sebastian-falbesoner-7e82262a
       - task-sebastian-falbesoner-bfce1d32
-  - id: make-receivers-always-scan-for-the-change-label-in-the-refer
-    title: Make receivers always scan for the change label in the reference implementation and update
-      the test vectors
-    items:
-      - task-jirijakes-3fc270b9
-      - task-josibake-3c28b783
-  - id: fix-the-bip-352-test-vectors-that-are-consensus-invalid
-    title: Fix the BIP 352 test vectors that are consensus-invalid
+  - id: fix-the-bip-352-test-vectors-that-are-consensus-invalid-sigh
+    title: Fix the BIP 352 test vectors that are consensus-invalid (sighash bytes and vector 19 control
+      byte)
     items:
       - task-fametrano-9c506273
       - task-fametrano-aabba11d
+      - task-jonatack-e54d0b40
       - task-sebastian-falbesoner-2beca277
-  - id: add-a-forward-compatibility-section-covering-which-output-ty
-    title: Add a forward-compatibility section covering which output types, including bare-script soft
-      forks, can join the input list
+  - id: make-the-reference-implementation-always-scan-for-the-change
+    title: Make the reference implementation always scan for the change label and drop it from the test
+      vector
+    items:
+      - task-jirijakes-3fc270b9
+      - task-josibake-3c28b783
+  - id: add-forward-compatibility-text-covering-bare-script-soft-for
+    title: Add forward-compatibility text covering bare-script soft fork outputs in the shared-secret
+      input list
     items:
       - objection-vostrnad-6229ca75
       - task-josibake-968a6de1
-  - id: make-the-light-client-index-return-outputs-grouped-by-txid
-    title: Make the light-client index return outputs grouped by txid
+  - id: decide-whether-bitcoin-core-should-represent-a-silent-paymen
+    title: Decide whether Bitcoin Core should represent a silent payment address as a CTxDestination
+    items:
+      - open-question-josibake-8037d2e1
+      - open-question-rustaceanrob-747e33d6
+  - id: give-silent-payment-addresses-a-dedicated-decoder-in-bitcoin
+    title: Give silent payment addresses a dedicated decoder in Bitcoin Core, outside DecodeDestination
+    items:
+      - task-josibake-b852b671
+      - task-josibake-c07ff266
+  - id: add-silent-payments-support-to-the-blockstream-green-wallet
+    title: Add silent payments support to the Blockstream Green wallet
+    items:
+      - task-ardier16-70ddc0a2
+      - task-tohrxyz-d5d3f048
+  - id: return-light-client-index-outputs-grouped-by-txid
+    title: Return light-client index outputs grouped by txid
     items:
       - task-cygnet3-42a734f0
       - task-cygnet3-43878209
       - task-josibake-e7015cc6
   - id: decide-whether-light-clients-fetch-full-blocks-or-simplified
-    title: Decide whether light clients fetch full blocks or simplified UTXO data after a filter match
+    title: Decide whether light clients fetch full blocks or simplified UTXOs after a filter match
     items:
       - open-question-josibake-20a18800
       - open-question-josibake-4cab7e4a
-  - id: measure-light-client-bandwidth-with-a-tweak-index-versus-dow
-    title: Measure light-client bandwidth with a tweak index versus downloading full blocks
+  - id: implement-a-silent-payments-tweak-index-in-the-fulcrum-elect
+    title: Implement a silent payments tweak index in the Fulcrum Electrum server
+    items:
+      - task-cculianu-8641768b
+      - task-cculianu-9d022c4c
+  - id: measure-light-client-bandwidth-of-fetching-only-needed-data
+    title: Measure light-client bandwidth of fetching only needed data versus full blocks
     items:
       - task-setavenger-bf1d0719
       - task-setavenger-c7ad7a1a
@@ -59,8 +81,7 @@ topics:
       - task-josibake-3e8765c0
       - task-securitybrahh-0cbe2023
   - id: specify-how-silent-payment-addresses-are-carried-in-bitcoin
-    title: "Specify how silent payment addresses are carried in bitcoin: URIs, such as an sp= query
-      parameter with optional fallback"
+    title: "Specify how silent payment addresses are carried in bitcoin: URIs"
     items:
       - objection-matt-corallo-3999ccce
       - open-question-josibake-29cb6ac8
@@ -77,36 +98,48 @@ topics:
       - task-matt-corallo-df7c00c7
       - task-mattcorallo-2ce6ad1f
       - task-ruben-somsen-0c043c70
-  - id: relax-bip21-so-payment-uris-need-no-traditional-on-chain-add
-    title: Relax BIP21 so payment URIs need no traditional on-chain address in the body
+      - task-ruben-somsen-16687c48
+      - task-ruben-somsen-dc79335e
+  - id: relax-bip21-so-uris-can-carry-silent-payment-addresses-witho
+    title: Relax BIP21 so URIs can carry silent payment addresses without an on-chain fallback address
     items:
       - task-josibake-0ec4078a
       - task-matt-corallo-5a669188
       - task-matt-corallo-a4e56ce1
-  - id: update-bip21-with-a-generic-way-to-carry-multiple-or-future
-    title: Update BIP21 with a generic way to carry multiple or future address types without per-type keys
+  - id: add-sp-tsp-hrp-constants-to-rust-bech32-for-silent-payment-a
+    title: Add sp/tsp HRP constants to rust-bech32 for silent payment address parsing
     items:
-      - task-ruben-somsen-16687c48
-      - task-ruben-somsen-dc79335e
-  - id: address-the-weak-bech32m-checksum-guarantees-for-long-spscan
-    title: Address the weak Bech32m checksum guarantees for long spscan/spspend private key strings
+      - task-andrew-poelstra-995d421b
+      - task-tcharding-8adcec9b
+  - id: make-the-rust-bip21-crate-parse-uris-carrying-silent-payment
+    title: Make the Rust bip21 crate parse URIs carrying silent payment addresses
+    items:
+      - task-kixunil-1bdb7c16
+      - task-matt-corallo-2c1668c1
+  - id: address-weak-bech32m-error-detection-for-long-spscan-spspend
+    title: Address weak Bech32m error detection for long spscan/spspend private key strings
     items:
       - objection-achow101-3775a79d
       - objection-achow101-a78883b7
       - objection-achow101-b97f38a9
-  - id: decide-whether-silent-payment-key-formats-carry-wallet-birth
-    title: Decide whether silent payment key formats carry wallet birthday and label information
+  - id: decide-whether-silent-payment-key-descriptor-formats-carry-w
+    title: Decide whether silent payment key/descriptor formats carry wallet birthday and labels in use
     items:
       - open-question-craig-raw-b4df34f3
       - open-question-junderw-c19b81cb
-  - id: decide-whether-the-silent-payment-key-or-descriptor-format-e
-    title: Decide whether the silent payment key or descriptor format encodes a label range or limit
+  - id: require-receivers-to-validate-nostr-payment-notifications-ag
+    title: Require receivers to validate Nostr payment notifications against the chain
     items:
-      - open-question-sebastian-falbesoner-8a8ef579
-      - task-nymius-f8b61876
-  - id: specify-that-updaters-hide-fingerprint-and-path-with-a-4-byt
-    title: Specify that Updaters hide fingerprint and path with a 4-byte zero fingerprint and no
-      derivation path
+      - objection-setavenger-28248034
+      - objection-setavenger-ff531554
+  - id: state-in-bip-375-that-k-ordering-sorts-by-the-66-byte-psbt-o
+    title: State in BIP 375 that k ordering sorts by the 66-byte PSBT_OUT_SP_V0_INFO value with ties by
+      output index
+    items:
+      - task-fametrano-eff8f5de
+      - task-jonatack-7d05a71f
+  - id: fix-bip-375-updater-text-to-hide-fingerprint-path-with-a-4-b
+    title: Fix BIP 375 Updater text to hide fingerprint/path with a 4-byte zero fingerprint and no path
     items:
       - task-nymius-074a587f
       - task-nymius-14f4852d
@@ -115,8 +148,15 @@ topics:
     items:
       - task-murch-0a305615
       - task-nymius-630a42a8
-  - id: add-bip-376-test-vectors-covering-the-silent-payment-tweak-f
-    title: Add BIP 376 test vectors covering the silent payment tweak field and signing
+  - id: add-bip-376-test-vectors-for-the-psbt-silent-payment-tweak-f
+    title: Add BIP 376 test vectors for the PSBT silent payment tweak field
     items:
       - task-nymius-da3a0cea
       - task-nymius-f6a0dae2
+  - id: review-and-merge-the-libsecp256k1-silent-payments-module-pul
+    title: Review and merge the libsecp256k1 silent payments module pull request
+    items:
+      - task-andrew-poelstra-f6260068
+      - task-gudnessuche-2e3b5d29
+      - task-sebastian-falbesoner-af9dd6d1
+      - task-securitybrahh-bdf35610
