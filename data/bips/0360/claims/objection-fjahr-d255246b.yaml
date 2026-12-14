@@ -1,0 +1,29 @@
+id: objection-fjahr-d255246b
+bip: 360
+kind: objection
+status: open
+area: design
+part_of: ec disabling tripwire
+statement: Answer the objection that a Tripwire consensus rule would not change
+  wallet developers' practice of including a PQC leaf. The objection holds that
+  a clear BIP warning about possible future ECC deactivation would be just as
+  effective, so the extra consensus complexity should be avoided.
+subject:
+  name: fjahr
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/92
+  type: forum
+  title: The need for an expectation of ECC disabling in new output types
+  date: 2026-12-13
+  retrieved: 2026-12-14
+  quote: I don't believe Tripwire would make an actual difference in the
+    development practice at the wallet implementation level and if that is the
+    case then by default we should rather avoid the additional complexity in the
+    consensus rules
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null
