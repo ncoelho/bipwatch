@@ -1,15 +1,17 @@
 # Open work items that ask for the same thing, grouped by `npm run topics`;
 # pending review. Items not listed here stand alone.
 bip: 448
-grouped: 2026-11-24
+grouped: 2026-12-14
 provenance:
   extracted_by: model:claude-opus-5-5
-  extracted: 2026-11-24
+  extracted: 2026-12-14
   reviewed_by: null
 topics:
   - id: add-a-comparison-with-bip-118-sighash-anyprevout-to-the-bip
     title: Add a comparison with BIP 118 (SIGHASH_ANYPREVOUT) to the BIP 448 rationale section
     items:
+      - open-question-orfeas-litos-19ec8fc0
+      - task-aaron-recompile-1e1b5d62
       - task-antoine-poinsot-b7373400
       - task-cmp-ancp-fca0679d
       - task-orfeas-f8ff292d

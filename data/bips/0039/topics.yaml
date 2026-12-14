@@ -1,0 +1,52 @@
+# Open work items that ask for the same thing, grouped by `npm run topics`;
+# pending review. Items not listed here stand alone.
+bip: 39
+grouped: 2026-12-14
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null
+topics:
+  - id: remove-or-justify-the-word-satoshi-in-the-english-wordlist-w
+    title: Remove or justify the word "satoshi" in the English wordlist, which makes seeds identifiable
+      as Bitcoin-related
+    items:
+      - objection-jonathan-sterling-aa86000b
+      - objection-ronald-van-der-meer-fde0a9e7
+      - objection-weiwu-zhang-bf5cdd63
+  - id: resolve-the-inconsistency-between-hashing-the-phrase-for-the
+    title: Resolve the inconsistency between hashing the phrase for the seed and computing the checksum
+      from fixed wordlist indices
+    items:
+      - objection-thomas-voegtlin-0163c884
+      - objection-thomas-voegtlin-e4240d46
+  - id: add-a-canonical-native-language-name-and-short-ascii-code-fo
+    title: Add a canonical native-language name and short ASCII code for each BIP 39 wordlist to the
+      wordlists document
+    items:
+      - task-nullius-037f4140
+      - task-nullius-9a6b03de
+  - id: settle-the-native-language-identifier-strings-for-each-wordl
+    title: Settle the native-language identifier strings for each wordlist with review by native speakers
+    items:
+      - open-question-nullius-5c15d7be
+      - task-nullius-dc85a5f7
+  - id: formalize-the-native-language-display-wordlist-convention-as
+    title: Formalize the native-language display wordlist convention as a BIP for interoperable wallet
+      support
+    items:
+      - task-danib-e6ef7a7e
+      - open-question-danib-3693f72d
+  - id: prevent-display-wordlist-phrases-from-being-confused-with-ex
+    title: Prevent display-wordlist phrases from being confused with existing non-English BIP 39 mnemonics
+    items:
+      - objection-optout-be8150b6
+      - open-question-danib-74be3d63
+  - id: prevent-reuse-of-one-fidelity-bond-across-applications-such
+    title: Prevent reuse of one fidelity bond across applications such as JoinMarket and Teleport, e.g.
+      via domain separation
+    items:
+      - objection-zmnscpxj-093ba1ca
+      - objection-zmnscpxj-60b1d2b4
+      - open-question-adamisz-798f77dd
+      - open-question-zmnscpxj-3c1b807d

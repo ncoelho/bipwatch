@@ -1,0 +1,15 @@
+# Open work items that ask for the same thing, grouped by `npm run topics`;
+# pending review. Items not listed here stand alone.
+bip: 460
+grouped: 2026-12-14
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null
+topics:
+  - id: add-a-consensus-test-vector-that-spends-a-p2sh-wrapped-witne
+    title: Add a consensus test vector that spends a P2SH-wrapped witness v2 program
+    items:
+      - task-fametrano-4abd5cde
+      - task-fametrano-5a98cf22
+      - task-fametrano-a15429b2

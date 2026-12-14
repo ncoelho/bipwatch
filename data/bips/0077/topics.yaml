@@ -1,19 +1,24 @@
 # Open work items that ask for the same thing, grouped by `npm run topics`;
 # pending review. Items not listed here stand alone.
 bip: 77
-grouped: 2026-11-24
+grouped: 2026-12-14
 provenance:
   extracted_by: model:claude-opus-5-5
-  extracted: 2026-11-24
+  extracted: 2026-12-14
   reviewed_by: null
 topics:
-  - id: mitigate-ohttp-relay-timing-correlation-that-can-link-sender
-    title: Mitigate OHTTP relay timing correlation that can link sender and receiver IPs
+  - id: mitigate-ohttp-relay-timing-attacks-that-let-a-shared-relay
+    title: Mitigate OHTTP relay timing attacks that let a shared relay link sender and receiver
     items:
       - objection-bitgould-292e16fd
       - task-bitgould-07db9a16
-  - id: copy-the-bip-78-checklists-bip-77-relies-on-into-bip-77-inst
-    title: Copy the BIP 78 checklists BIP 77 relies on into BIP 77 instead of only referencing them
+  - id: add-test-vectors-to-bip-77
+    title: Add test vectors to BIP 77
+    items:
+      - task-dan-gould-2f7c4781
+      - task-murch-24f04972
+  - id: copy-the-bip-78-checklists-into-bip-77-instead-of-referencin
+    title: Copy the BIP 78 checklists into BIP 77 instead of referencing them
     items:
       - open-question-murch-322769c8
       - open-question-murch-bb65d5c0
@@ -23,3 +28,9 @@ topics:
     items:
       - task-yuval-kogman-3ad66470
       - task-yuval-kogman-93383276
+  - id: implement-native-bip-77-async-payjoin-sending-and-receiving
+    title: Implement native BIP 77 Async Payjoin sending and receiving in Sparrow Wallet
+    items:
+      - task-craig-raw-0c49cf28
+      - task-matheybtc-48f8b590
+      - task-ram0verflow-69524195

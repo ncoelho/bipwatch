@@ -1,0 +1,15 @@
+# Open work items that ask for the same thing, grouped by `npm run topics`;
+# pending review. Items not listed here stand alone.
+bip: 392
+grouped: 2026-12-14
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null
+topics:
+  - id: address-or-justify-bech32m-s-weak-error-detection-for-spscan
+    title: Address or justify Bech32m's weak error detection for spscan/spspend strings longer than 89
+      characters
+    items:
+      - objection-andrew-chow-c9247682
+      - objection-andrew-chow-d263cf8a
