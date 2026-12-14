@@ -371,6 +371,8 @@ if (existsSync(debateDir)) {
         if (`${st.id}.yaml` !== sf) report('error', rel(sfile), `id ${st.id} does not match the file name`);
         if (st.debate !== d.slug) report('error', rel(sfile), `debate ${st.debate} is not ${d.slug}, the folder it is in`);
         if (!ids.has(st.approach)) report('error', rel(sfile), `unknown approach "${st.approach}"`);
+        const born = d.approaches.find((a) => a.id === st.approach)?.date;
+        if (born && st.source.date && st.source.date < born) report('error', rel(sfile), `dated ${st.source.date}, before "${st.approach}" was proposed (${born})`);
         if (st.stance === 'conditional' && !st.condition) report('error', rel(sfile), 'a conditional stance needs a condition');
         if (!st.source.quote) report('error', rel(sfile), 'no quote');
       }

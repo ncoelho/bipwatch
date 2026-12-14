@@ -94,7 +94,12 @@ export function toStances(
   const stances: DebateStance[] = [];
   const errors: string[] = [];
   const seen = new Set<string>();
+  const born = new Map(d.approaches.map((a) => [a.id, a.date]));
   for (const s of out.stances) {
+    // A post from before an approach was proposed cannot be about it, even
+    // when it argues for the same idea; dropped quietly, not retried.
+    const posted = day(p.posted_at);
+    if (posted && born.has(s.approach) && posted < born.get(s.approach)!) continue;
     const quote = s.quote.trim();
     const problems: string[] = [];
     if (!ids.has(s.approach)) problems.push(`approach "${s.approach}" is not one of ${[...ids].join(', ')}`);

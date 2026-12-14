@@ -74,12 +74,13 @@ approaches:
       A tree of scripts with SHRINCS as the permanent foundation and a P-521
       curve for small signatures while elliptic curves hold. Elliptic-curve
       spending in the new output type is expected to be switched off: by a
-      Tripwire (a spend from a key nobody should be able to sign for) or a later
-      soft fork. secp256k1 is allowed only combined with another scheme.
+      Tripwire (a spend from a P-521 key nobody should be able to sign for, so a
+      break of secp256k1 alone does not trip it) or a later soft fork. The first
+      post left secp256k1 out; a later update allows it only paired with P-521.
     position: mandatory
     values:
       disabling: Switched off by a Tripwire or a later fork
-      secp256k1: Only in hybrids
+      secp256k1: Only paired with P-521
       curve: P-521
       forks: One, large
     levels: {disabling: 2, secp256k1: 1, curve: 2}
@@ -191,9 +192,10 @@ approaches:
         stance: against
   - id: opt-in-tripwire
     name: Opt-in Tripwire
-    by: ['0300dbdd1b', nothingmuch, harding]
-    date: 2026-12-10
-    url: https://delvingbitcoin.org/t/some-thoughts-on-tripwire/3527/1
+    by: [erickcestari, '0300dbdd1b', nothingmuch]
+    by_note: erickcestari proposed it in the joint design's thread; 0300dbdd1b made the case for it in its own thread, and nothingmuch proposed the variants.
+    date: 2026-12-09
+    url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/122
     summary: >-
       Keeps a Tripwire but lets each output choose it, instead of making it
       mandatory. Variants include requiring several broken keys before it
@@ -201,18 +203,18 @@ approaches:
     position: opt-in
     values:
       disabling: Only for outputs that opt in
-      secp256k1: Allowed
+      secp256k1: Allowed, with its own Tripwire
       curve: As in the joint design
       forks: One
     levels: {disabling: 1, secp256k1: 2, curve: 2}
     path:
       today:
-        text: As the joint design (P-521, SHRINCS); each output picks a Tripwire
+        text: Any curve, secp256k1 included; each path may carry its own Tripwire
         level: ok
         quote:
-          text: Making Tripwire optional addresses the concern that users must accept disabling semantics to benefit from the newly introduced cryptographic functionality.
-          url: https://delvingbitcoin.org/t/some-thoughts-on-tripwire/3527/1
-          by: '0300dbdd1b'
+          text: The tripwire becomes opt-in. A leaf like OP_TRIPWIRE_SECP256K1 <key> OP_CHECKSIG means "this path dies if secp256k1 is proven broken"
+          url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/122
+          by: erickcestari
       tripwire:
         text: ECC paths that opted in fail; the others keep working
         level: owner

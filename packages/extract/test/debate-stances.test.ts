@@ -5,7 +5,7 @@ import { fingerprint, runDebate, toStances, type DebateStanceOutput, type Post }
 
 const debate = loadDebates().find((d) => d.slug === 'ecc-break')!;
 const post: Post = {
-  id: 7, source: 'delving', external_id: 'p7', author: 'calle', posted_at: new Date('2026-12-07T10:00:00Z'),
+  id: 7, source: 'delving', external_id: 'p7', author: 'calle', posted_at: new Date('2026-12-11T10:00:00Z'),
   title: null, thread_title: 'Design for a Bitcoin cryptography upgrade', url: 'https://delvingbitcoin.org/t/x/3338/20',
   body_text: 'NACK. this is too close to confiscation. Hashcover looks **fine** to me though.',
 };
@@ -27,6 +27,13 @@ describe('toStances', () => {
     expect(errors.join('\n')).toMatch(/not found verbatim/);
     expect(errors.join('\n')).toMatch(/needs a condition/);
     expect(errors.join('\n')).toMatch(/more than one stance/);
+  });
+
+  it('drops a stance on an approach from a post written before it was proposed', () => {
+    const early = { ...post, posted_at: new Date('2026-12-08T10:00:00Z') };
+    const { stances, errors } = toStances(out([s({ approach: 'hashcover', stance: 'concept-ack', quote: 'Hashcover looks fine to me though.' }), s({})]), debate, early, ctx);
+    expect(errors).toEqual([]);
+    expect(stances.map((x) => x.approach)).toEqual(['joint']);
   });
 });
 
