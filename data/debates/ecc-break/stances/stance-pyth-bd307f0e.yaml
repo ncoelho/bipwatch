@@ -1,0 +1,24 @@
+id: stance-pyth-bd307f0e
+debate: ecc-break
+approach: two-phases
+stance: concept-ack
+statement: pyth argues for the two-phase approach as more measured if fast
+  action is needed, letting crypto finalization, wallet integration and user
+  protection happen in parallel rather than shipping signature checks
+  immediately.
+subject:
+  name: pyth
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/a-two-phases-approach-to-the-potential-cryptography-upgrade/3495/6
+  type: forum
+  title: A two phases approach to the potential cryptography upgrade
+  date: 2026-12-11
+  retrieved: 2026-12-14
+  quote: so my point is **if we have to go fast**, going in 2 phases seems more
+    measured, and let several things happen in parallel
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

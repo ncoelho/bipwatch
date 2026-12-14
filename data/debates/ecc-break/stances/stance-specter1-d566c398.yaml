@@ -1,0 +1,25 @@
+id: stance-specter1-d566c398
+debate: ecc-break
+approach: joint
+stance: concept-ack
+statement: Specter1 defends the joint design's Tripwire that switches off P-521
+  spending. They argue that after a curve break everyone would move to SHRINCS
+  anyway, and the Tripwire makes that cutoff automatic so users need not follow
+  the news to protect their coins.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/88
+  type: forum
+  title: The need for an expectation of ECC disabling in new output types
+  date: 2026-12-13
+  retrieved: 2026-12-14
+  quote: With or without the tripwire, people would move to SHRINCS after a break
+    anyway. The tripwire just makes the cutoff automatic, so you don't have to
+    be glued to the news to protect your coins.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

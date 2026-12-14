@@ -1,0 +1,25 @@
+id: stance-specter1-1b7db37c
+debate: ecc-break
+approach: hashcover
+stance: nack
+statement: Specter1 objects to leaving out the Tripwire, as Hashcover does.
+  Specter1 predicts that without it wallets would neglect SHRINCS, as happened
+  with Taproot adoption, because SHRINCS would never be necessary for a wallet
+  to work.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/57
+  type: forum
+  title: The need for an expectation of ECC disabling in new output types
+  date: 2026-12-11
+  retrieved: 2026-12-14
+  quote: "Without the tripwire, SHRINCS would be in the same position: never
+    necessary for a wallet to work, and for users, every year without an attack
+    makes cheap ECC feel safer."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,23 @@
+id: stance-conduition-abde3e89
+debate: ecc-break
+approach: hashcover
+stance: nack
+statement: conduition objects to keeping secp256k1 fully usable in the new
+  output type. They argue that a migration destination meant for a possible
+  secp256k1 break cannot include secp256k1 by definition.
+subject:
+  name: conduition
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/42
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-08
+  retrieved: 2026-12-14
+  quote: Redeploying secp256k1 is not a responsible way to react to a potential
+    break in secp256k1.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

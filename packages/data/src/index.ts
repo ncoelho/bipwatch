@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { parse } from 'yaml';
-import type { BipBundle, BipRecord, Claim, Fixes, Freshness, NeedsAssessment, People, PrStates, Road, SpecHistory, Topics, WeekData, LeadStory, Debate } from './types.ts';
+import type { BipBundle, BipRecord, Claim, Fixes, Freshness, NeedsAssessment, People, PrStates, Road, SpecHistory, Topics, WeekData, LeadStory, Debate, DebateStance } from './types.ts';
 
 export * from './types.ts';
 export { dataChecks, type DataCheck } from './checks.ts';
@@ -119,6 +119,16 @@ export function loadDebates(dataDir = findDataDir()): Debate[] {
     .filter((f) => f.endsWith('.yaml'))
     .map((f) => readYaml<Debate>(join(dir, f)))
     .sort((a, b) => b.updated.localeCompare(a.updated) || a.slug.localeCompare(b.slug));
+}
+
+/** A debate's stances (data/debates/<slug>/stances), newest first. */
+export function loadDebateStances(slug: string, dataDir = findDataDir()): DebateStance[] {
+  const dir = join(dataDir, 'debates', slug, 'stances');
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((f) => f.endsWith('.yaml'))
+    .map((f) => readYaml<DebateStance>(join(dir, f)))
+    .sort((a, b) => (b.source.date ?? '').localeCompare(a.source.date ?? '') || a.id.localeCompare(b.id));
 }
 
 /** data/people.yaml, or an empty list. */

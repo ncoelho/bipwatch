@@ -1,0 +1,23 @@
+id: stance-yuval-kogman-ab6951a8
+debate: ecc-break
+approach: joint
+stance: concept-ack
+statement: Yuval Kogman backs the joint design's mandatory Tripwire as currently
+  specified, where publishing the discrete log of a single NUMS point is enough
+  to fire it. Yuval explores higher thresholds only to find a least-bad
+  compromise in case the single-key trigger proves controversial.
+subject:
+  name: Yuval Kogman
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/tripwire-work-factor-and-two-phase-opt-in-then-mandatory-tripwire/3571/1
+  type: forum
+  title: Tripwire work factor and two-phase opt-in-then-mandatory tripwire
+  date: 2026-12-11
+  retrieved: 2026-12-14
+  quote: "Disclosure: I think the right value is $n=1$, as currently proposed."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

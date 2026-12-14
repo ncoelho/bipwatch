@@ -1,0 +1,24 @@
+id: stance-shinobi-27691ca0
+debate: ecc-break
+approach: joint
+stance: nack
+statement: Shinobi calls the joint design's goal of preventing outputs that use
+  only secp256k1 spend paths silly. They suggest that a freeze plus
+  zero-knowledge-proof recovery could address that concern instead of the
+  Tripwire. Their objection is to that part of the design, not necessarily the
+  whole approach.
+subject:
+  name: shinobi
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/133
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: I think this goal is...silly.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,24 @@
+id: stance-specter1-639eb79f
+debate: ecc-break
+approach: opt-in-tripwire
+stance: concept-ack
+statement: Specter1 says they could accept making the Tripwire optional if that
+  brings everyone on board, while still hoping it ends up on by default and that
+  wallets recommend it.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/19
+  type: forum
+  title: Why Bitcoin needs to move off secp256k1 quickly
+  date: 2026-12-12
+  retrieved: 2026-12-14
+  quote: I could be okay with making the tripwire optional if that's what gets
+    everyone on board. I'd still hope it ends up on by default, but optional
+    should be enough.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

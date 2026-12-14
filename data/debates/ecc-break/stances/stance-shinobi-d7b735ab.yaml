@@ -1,0 +1,24 @@
+id: stance-shinobi-d7b735ab
+debate: ecc-break
+approach: joint
+stance: nack
+statement: Shinobi objects to the joint design's expectation that elliptic-curve
+  spending will be switched off. Shinobi argues that deprecating ECC at any
+  curve size would break Spark and Ark, which depend on ECC features that
+  SHRINCS lacks, and so would undermine Bitcoin's non-custodial scaling stack.
+subject:
+  name: shinobi
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/84
+  type: forum
+  title: The need for an expectation of ECC disabling in new output types
+  date: 2026-12-13
+  retrieved: 2026-12-14
+  quote: the very real and ***massive*** trade-offs the deprecating ECC
+    (regardless of curve size) globally
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

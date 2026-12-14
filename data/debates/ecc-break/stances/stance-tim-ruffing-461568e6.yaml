@@ -1,0 +1,23 @@
+id: stance-tim-ruffing-461568e6
+debate: ecc-break
+approach: joint
+stance: approach-ack
+statement: Tim Ruffing defends the joint design's choice of P-521. They say it
+  lets the ecosystem migrate quickly because many credible off-the-shelf
+  implementations exist, and that it has a larger security margin than Curve448.
+subject:
+  name: Tim Ruffing
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/125
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: That's much easier with P-521 because there are many credible
+    off-the-shelf implementations available.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

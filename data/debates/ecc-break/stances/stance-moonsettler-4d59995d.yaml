@@ -1,0 +1,21 @@
+id: stance-moonsettler-4d59995d
+debate: ecc-break
+approach: opt-in-tripwire
+stance: concept-ack
+statement: moonsettler says that if a Tripwire is added at all, it should be
+  opt-in rather than mandatory.
+subject:
+  name: moonsettler
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/151
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: Tripwire should be opt-in, if it’s even added.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,24 @@
+id: stance-vnprc-3d0b6e04
+debate: ecc-break
+approach: joint
+stance: concept-ack
+statement: "vnprc supports the joint design's direction: an output type with no
+  exposed key path and a SHRINCS spending path. vnprc asks that it also allow a
+  secp256k1-only leaf next to a SHRINCS leaf, so everyday spends stay cheap
+  instead of permitting secp256k1 only inside hybrids."
+subject:
+  name: vnprc
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/183
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: "I support the direction: a P2MR-style output with no exposed key path
+    and a SHRINCS spending path."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

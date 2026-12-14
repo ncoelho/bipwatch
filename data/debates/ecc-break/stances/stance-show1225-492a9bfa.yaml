@@ -1,0 +1,24 @@
+id: stance-show1225-492a9bfa
+debate: ecc-break
+approach: simply-modernized
+stance: nack
+statement: show1225 objects to letting users or wallets choose the security
+  level of their public keys. They argue that key security must be guaranteed
+  globally, and that making it a per-user choice would turn Bitcoin into a
+  fundamentally different product.
+subject:
+  name: show1225
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/97
+  type: forum
+  title: The need for an expectation of ECC disabling in new output types
+  date: 2026-12-14
+  retrieved: 2026-12-14
+  quote: Security level of pubkeys should not be a users' topic. It should be
+    guaranteed globally.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

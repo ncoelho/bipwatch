@@ -1,0 +1,26 @@
+id: stance-matt-corallo-2f822519
+debate: ecc-break
+approach: simply-modernized
+stance: nack
+statement: Matt Corallo opposes a "choose your own adventure" migration in which
+  each wallet picks which signatures it trusts. They argue that users cannot
+  understand those nuanced per-wallet assumptions, and that this would push
+  countless security decisions onto wallet developers.
+subject:
+  name: Matt Corallo
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/95
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-09
+  retrieved: 2026-12-14
+  quote: A world where every wallet has its own nuanced assumptions that can't
+    realistically be communicated to their users isn't a world where users are
+    safe, nor is it a world where people can remotely trust Bitcoin (let alone
+    self-custody!).
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

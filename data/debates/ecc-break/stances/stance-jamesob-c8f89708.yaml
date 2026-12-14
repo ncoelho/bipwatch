@@ -1,0 +1,23 @@
+id: stance-jamesob-c8f89708
+debate: ecc-break
+approach: joint
+stance: nack
+statement: jamesob objects to the joint design's mandatory Tripwire as complex,
+  novel and of unclear motivation, warning it could be abused to disable
+  secp256k1 for P2MR coins. jamesob also calls including P-521 unnecessary at
+  this time.
+subject:
+  name: jamesob
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/1
+  type: forum
+  title: "Hashcover: safeguard ECC break with mimimal change"
+  date: 2026-12-11
+  retrieved: 2026-12-14
+  quote: The "tripwire" is a complex, novel design with unclear motivations.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: stance-armchaircryptologist-5621c863
+debate: ecc-break
+approach: joint
+stance: concept-ack
+statement: ArmchairCryptologist supports having a mandatory Tripwire in the new
+  output type, because it lets everyone reason confidently that all funds in
+  P2MR stay safe once elliptic-curve spends are disabled.
+subject:
+  name: ArmchairCryptologist
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/49
+  type: forum
+  title: The need for an expectation of ECC disabling in new output types
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: Even if Tripwire is not intended to be activated, just having it should
+    ensure that we can confidently reason about how an ECC break will affect the
+    system as a whole, since it means that all funds stored with P2MR remain
+    safe as long as ECC spends are disabled.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

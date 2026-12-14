@@ -1,0 +1,23 @@
+id: stance-zipadoodlez-91f1893c
+debate: ecc-break
+approach: hashcover
+stance: concept-ack
+statement: "zipadoodlez argues for the minimal version: a new P2MR output type
+  with plain secp256k1 and SHRINCS leaves, leaving holders to choose and adding
+  anything else later only if needed."
+subject:
+  name: zipadoodlez
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/115
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-09
+  retrieved: 2026-12-14
+  quote: "Why not the minimal version: one new P2MR output type with two leaf
+    types, secp256k1 and a hash-based PQ scheme like SHRINCS?"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

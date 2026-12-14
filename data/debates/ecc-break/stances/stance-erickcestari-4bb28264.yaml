@@ -1,0 +1,23 @@
+id: stance-erickcestari-4bb28264
+debate: ecc-break
+approach: joint
+stance: nack
+statement: erickcestari objects to the joint design's mandatory tripwire. They
+  argue it freezes unsafe ECC-only trees rather than saving them, protects
+  little since older outputs stay stealable, and discourages migration. They
+  prefer flexible consensus with wallet-level templates.
+subject:
+  name: erickcestari
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/122
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-09
+  retrieved: 2026-12-14
+  quote: But a mandatory tripwire doesn't make those trees safe.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,24 @@
+id: stance-specter1-9f109486
+debate: ecc-break
+approach: joint
+stance: concept-ack
+statement: Specter1 defends the joint design's mandatory Tripwire inside the new
+  opt-in output type. They argue it costs users almost nothing day to day and
+  gives wallets a reason to build and test their SHRINCS path now.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/11
+  type: forum
+  title: Why Bitcoin needs to move off secp256k1 quickly
+  date: 2026-12-12
+  retrieved: 2026-12-14
+  quote: If you use it, you accept the tripwire upfront, like any output type
+    comes with its own rules. Day to day it costs almost nothing and changes
+    nothing for the user.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

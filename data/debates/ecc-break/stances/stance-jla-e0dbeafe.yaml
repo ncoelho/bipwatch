@@ -1,0 +1,23 @@
+id: stance-jla-e0dbeafe
+debate: ecc-break
+approach: hashcover
+stance: concept-ack
+statement: jla backs Hashcover as the best approach, arguing that the priority
+  is to get a post-quantum spending path with the smallest possible change,
+  leaving more complex proposals as follow-ups.
+subject:
+  name: jla
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/9
+  type: forum
+  title: Why Bitcoin needs to move off secp256k1 quickly
+  date: 2026-12-12
+  retrieved: 2026-12-14
+  quote: That is why I think the [hashcover](https://github.com/bitcoin-hashcover)
+    approach seems best to me.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

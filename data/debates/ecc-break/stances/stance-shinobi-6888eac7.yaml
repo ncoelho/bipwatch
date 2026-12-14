@@ -1,0 +1,26 @@
+id: stance-shinobi-6888eac7
+debate: ecc-break
+approach: two-phases
+stance: nack
+statement: Shinobi opposes splitting the upgrade into separate phases. They
+  argue that committing to new key types without usable signatures adds nothing
+  material for users, and that phasing invites bikeshedding and risks deploying
+  P2MR without any usable post-quantum scheme.
+subject:
+  name: shinobi
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/a-two-phases-approach-to-the-potential-cryptography-upgrade/3495/10
+  type: forum
+  title: A two phases approach to the potential cryptography upgrade
+  date: 2026-12-11
+  retrieved: 2026-12-14
+  quote: splitting things into separate phases would materially increase the odds
+    that things devolve into bikeshedding over implementation details of the new
+    schemes, and could potentially lead to a situation where P2MR is deployed
+    without any usable post-quantum signature scheme.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

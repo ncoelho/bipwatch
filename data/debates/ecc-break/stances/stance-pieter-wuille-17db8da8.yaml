@@ -1,0 +1,24 @@
+id: stance-pieter-wuille-17db8da8
+debate: ecc-break
+approach: joint
+stance: concept-ack
+statement: Pieter Wuille backs building an expected disabling of elliptic-curve
+  spending into the new output type from day one, with a hash-based emergency
+  branch. They see this as the most crucial part of any post-quantum upgrade and
+  consider details such as whether a Tripwire exists secondary.
+subject:
+  name: Pieter Wuille
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288/8
+  type: forum
+  title: Separate leaf types for ECC and PQC scripts
+  date: 2026-12-07
+  retrieved: 2026-12-14
+  quote: The crucial point is that ECC disabling needs to be a built-in
+    expectation, from day one.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

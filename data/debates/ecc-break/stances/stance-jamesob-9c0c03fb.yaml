@@ -1,0 +1,26 @@
+id: stance-jamesob-9c0c03fb
+debate: ecc-break
+approach: joint
+stance: nack
+statement: James O'Beirne objects to switching off secp256k1 spending when a
+  Tripwire fires. They argue that a costly, months-long break of one tripwire
+  key does not make secp256k1 useless for ordinary users with modest holdings
+  and brief key exposure, so it should stay available.
+subject:
+  name: jamesob
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/4
+  type: forum
+  title: "Hashcover: safeguard ECC break with mimimal change"
+  date: 2026-12-11
+  retrieved: 2026-12-14
+  quote: If a bad actor grinds for months and spends $50M to break a tripwire, but
+    most users of secp256k1 are holding \~$10,000 in value and only experience a
+    few hours of pubkey exposure, does that make secp256k1 "broken?" I would
+    argue it's still very useful, and should be available.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

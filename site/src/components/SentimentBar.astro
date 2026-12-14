@@ -1,0 +1,31 @@
+---
+// How the people with a stated position on one approach split, as a thin
+// stacked bar coloured like the stance dots (for, conditional, wants
+// research, against), each by their latest position. Counts are people, and
+// the label says them in words, so the bar never relies on colour alone.
+import type { DebateStance } from '@bipwatch/data';
+import { split } from '../lib/debates.ts';
+
+interface Props { stances: DebateStance[]; compact?: boolean }
+const { stances, compact = false } = Astro.props;
+const t = split(stances);
+const segs = t.groups.filter((g) => g.n > 0);
+---
+{t.people > 0 && (
+  <div class:list={['sbar', { compact }]}>
+    <div class="track" role="img" aria-label={`${t.people} ${t.people === 1 ? 'person' : 'people'}: ${t.parts.join(', ')}`}>
+      {segs.map((g) => <span class:list={['seg', g.cls]} style={`flex-grow: ${g.n}`}></span>)}
+    </div>
+    <span class="words">{t.people} {t.people === 1 ? 'person' : 'people'} · {t.parts.join(' · ')}</span>
+  </div>
+)}
+
+<style>
+  .sbar { display: flex; flex-direction: column; gap: 5px; width: 100%; }
+  .track { display: flex; gap: 2px; height: 8px; border-radius: 99px; overflow: hidden; background: var(--line); }
+  .compact .track { height: 6px; }
+  .seg { min-width: 4px; }
+  .seg { background: var(--st); }
+  .words { font-size: 12.5px; color: var(--muted); }
+  .compact .words { font-size: 12px; }
+</style>

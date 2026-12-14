@@ -1,0 +1,25 @@
+id: stance-xstoicunicornx-f7142e2b
+debate: ecc-break
+approach: hashcover
+stance: conditional
+condition: P-521 is added in the same soft fork rather than deferred to a later one
+statement: xstoicunicornx likes Hashcover but wants P-521 included now rather
+  than in a later fork. Their reason is that deferring it would delay migration
+  and split it into two waves, and that a scenario where secp256k1 breaks but
+  P-521 holds is plausible.
+subject:
+  name: xstoicunicornx
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/30
+  type: forum
+  title: "Hashcover: safeguard ECC break with mimimal change"
+  date: 2026-12-12
+  retrieved: 2026-12-14
+  quote: I like this proposal, but I think gmax convinced me addition of P-521
+    would be good to have.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

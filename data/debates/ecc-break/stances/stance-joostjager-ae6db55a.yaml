@@ -1,0 +1,25 @@
+id: stance-joostjager-ae6db55a
+debate: ecc-break
+approach: hashcover
+stance: concept-ack
+statement: Joost Jager argues for starting with the minimal change, P2MR with
+  stateless SHRINCS (optionally hybrid with secp256k1) and no new curve or
+  Tripwire. Joost calls it the largest set of changes nobody objects to, and
+  says it could move most of Bitcoin's value to safety while the cheap signature
+  path is still debated.
+subject:
+  name: joostjager
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/140
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: So this alone could move a large share of total value to safety, using
+    little block space, while the cheap path is debated.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

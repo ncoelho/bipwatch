@@ -1,0 +1,25 @@
+id: stance-roasbeef-461f299a
+debate: ecc-break
+approach: joint
+stance: approach-ack
+statement: roasbeef backs the joint design's choice of P-521 as the curve. They
+  argue that existing HSMs and smart cards can already sign with it, which would
+  make the transition much easier for exchanges and custodians than a custom
+  512-bit curve would.
+subject:
+  name: roasbeef
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/10
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-08
+  retrieved: 2026-12-14
+  quote: For my PoV, the fact that the entire ecosystem would be able to use
+    existing HSMs for the classical portion is a _yuge_ win. If we did a custom
+    512-bit curve we'd lose out on that.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

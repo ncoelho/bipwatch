@@ -1,0 +1,23 @@
+id: stance-kloaec-be974737
+debate: ecc-break
+approach: two-phases
+stance: concept-ack
+statement: kloaec defends the two-phase approach as a way to answer demands for
+  a fork within months. Narrowing the scope would let things move faster and
+  could win support from people who value a safe address type over being able to
+  spend from it, though kloaec does not personally believe the threat is urgent.
+subject:
+  name: kloaec
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/a-two-phases-approach-to-the-potential-cryptography-upgrade/3495/5
+  type: forum
+  title: A two phases approach to the potential cryptography upgrade
+  date: 2026-12-11
+  retrieved: 2026-12-14
+  quote: Reducing the scope helps move faster.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

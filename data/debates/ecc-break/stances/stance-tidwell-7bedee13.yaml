@@ -1,0 +1,26 @@
+id: stance-tidwell-7bedee13
+debate: ecc-break
+approach: joint
+stance: nack
+statement: tidwell opposes the joint design's plan to switch off elliptic-curve
+  spending. Tidwell expects the Tripwire won't fire, so a subjective decision
+  would fall to Core developers acting as an oracle, inviting pressure and
+  criticism. Tidwell would rather leave security practices to users and wallet
+  developers.
+subject:
+  name: tidwell
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288/3
+  type: forum
+  title: Separate leaf types for ECC and PQC scripts
+  date: 2026-12-07
+  retrieved: 2026-12-14
+  quote: We should assume that the tripwire won't be tripped and that a subjective
+    decision will be required. Devs/Core will be expected to act as an oracle to
+    trigger, execute, and coordinate the disabling of ECC.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

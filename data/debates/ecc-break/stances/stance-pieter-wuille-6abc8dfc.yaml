@@ -1,0 +1,25 @@
+id: stance-pieter-wuille-6abc8dfc
+debate: ecc-break
+approach: joint
+stance: approach-ack
+statement: Pieter Wuille, a co-author of the joint design, defends its
+  structure. Pieter Wuille argues for P-521 in the short term with SHRINCS as
+  the mandatory backup branch, and for an expected disabling with a tripwire so
+  that P-521 does not become a permanent assumption and everyone is pushed to
+  keep a SHRINCS backup.
+subject:
+  name: Pieter Wuille
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288/22
+  type: forum
+  title: Separate leaf types for ECC and PQC scripts
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: I think every cryptographic assumption added in new output types should
+    come with its own expected disabling and accompanying tripwire.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

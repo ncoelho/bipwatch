@@ -15,7 +15,7 @@ import { parse } from 'yaml';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import { canonicalName, findDataDir, folderFor, loadPeople } from './index.ts';
-import type { BipRecord, Claim, Fixes, NeedsAssessment, Road, Topics, LeadStory, Debate } from './types.ts';
+import type { BipRecord, Claim, Fixes, NeedsAssessment, Road, Topics, LeadStory, Debate, DebateStance } from './types.ts';
 
 type Level = 'error' | 'warn';
 const findings: { level: Level; file: string; msg: string }[] = [];
@@ -60,6 +60,7 @@ const validators = {
   lead: ajv.getSchema('lead.schema.json')!,
   topics: ajv.getSchema('topics.schema.json')!,
   debate: ajv.getSchema('debate.schema.json')!,
+  debateStance: ajv.getSchema('debate-stance.schema.json')!,
 };
 
 function check<T>(kind: keyof typeof validators, file: string): T | null {
@@ -333,6 +334,7 @@ if (existsSync(leadDir)) {
 // ---- debates (quotes are checked against the archive by npm run debate-quotes) ---
 const debateDir = join(dataDir, 'debates');
 let debateCount = 0;
+let debateStanceCount = 0;
 if (existsSync(debateDir)) {
   for (const f of readdirSync(debateDir).filter((f) => f.endsWith('.yaml'))) {
     const file = join(debateDir, f);
@@ -350,8 +352,23 @@ if (existsSync(debateDir)) {
       if (!d.spectrum.positions.some((p) => p.key === a.position)) report('error', rel(file), `approach "${a.id}" has unknown position "${a.position}"`);
       for (const k of keys) if (!a.values[k]) report('error', rel(file), `approach "${a.id}" has no value for axis "${k}"`);
       for (const k of Object.keys(a.values)) if (!keys.includes(k)) report('error', rel(file), `approach "${a.id}" has a value for unknown axis "${k}"`);
+      for (const k of Object.keys(a.levels ?? {})) if (!d.axes.find((x) => x.key === k)?.scale) report('error', rel(file), `approach "${a.id}" has a level for axis "${k}", which has no scale`);
     }
     for (const b of d.related_bips ?? []) if (!existsSync(join(dataDir, 'bips', String(b).padStart(4, '0')))) report('error', rel(file), `related BIP ${b} has no folder`);
+    const stanceDir = join(debateDir, d.slug, 'stances');
+    if (existsSync(stanceDir)) {
+      for (const sf of readdirSync(stanceDir).filter((n) => n.endsWith('.yaml'))) {
+        const sfile = join(stanceDir, sf);
+        const st = check<DebateStance>('debateStance', sfile);
+        if (!st) continue;
+        debateStanceCount++;
+        if (`${st.id}.yaml` !== sf) report('error', rel(sfile), `id ${st.id} does not match the file name`);
+        if (st.debate !== d.slug) report('error', rel(sfile), `debate ${st.debate} is not ${d.slug}, the folder it is in`);
+        if (!ids.has(st.approach)) report('error', rel(sfile), `unknown approach "${st.approach}"`);
+        if (st.stance === 'conditional' && !st.condition) report('error', rel(sfile), 'a conditional stance needs a condition');
+        if (!st.source.quote) report('error', rel(sfile), 'no quote');
+      }
+    }
   }
 }
 
@@ -360,7 +377,7 @@ const errors = findings.filter((f) => f.level === 'error');
 const warns = findings.filter((f) => f.level === 'warn');
 for (const f of [...errors, ...warns]) console.log(`${f.level === 'error' ? 'ERROR' : 'warn '}  ${f.file}  ${f.msg}`);
 console.log(
-  `\n${folders.length} BIPs, ${claimCount} claims, ${debateCount} debates` +
+  `\n${folders.length} BIPs, ${claimCount} claims, ${debateCount} debates (${debateStanceCount} stances)` +
     (bipsRepo ? `, ${quotesMatched} spec quotes matched` : ' (spec quotes not checked; pass --bips <path>)') +
     ` · ${errors.length} errors, ${warns.length} warnings`,
 );

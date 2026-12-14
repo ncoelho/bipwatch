@@ -1,0 +1,23 @@
+id: stance-specter1-21182818
+debate: ecc-break
+approach: hashcover
+stance: nack
+statement: Specter1 objects to leaving elliptic-curve spending fully usable with
+  no tripwire. They say that without it many wallets would skip the SHRINCS
+  leaf, users would rush in a crisis, and the freeze debate would come back.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/56
+  type: forum
+  title: The need for an expectation of ECC disabling in new output types
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: Without the tripwire, we'd end up having the freeze-or-not debate again,
+    in the middle of a crisis, with an unknown amount of coins at stake
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

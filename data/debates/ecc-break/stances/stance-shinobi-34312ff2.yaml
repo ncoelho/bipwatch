@@ -1,0 +1,26 @@
+id: stance-shinobi-34312ff2
+debate: ecc-break
+approach: joint
+stance: nack
+statement: Shinobi objects to subjecting all ECC spending to a global
+  switch-off. They argue users should be able to keep ECC working, because ECC
+  might break yet remain crypto-economically secure below some value threshold.
+subject:
+  name: shinobi
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288/9
+  type: forum
+  title: Separate leaf types for ECC and PQC scripts
+  date: 2026-12-07
+  retrieved: 2026-12-14
+  quote: I think its foolish given both the lack of any details as to the
+    computational cost of the currently claimed security break, or the economic
+    realities of any future quantum computer, to discount a reality where ECC
+    does break but is perfectly crypto-economically secure below some value
+    threshold
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

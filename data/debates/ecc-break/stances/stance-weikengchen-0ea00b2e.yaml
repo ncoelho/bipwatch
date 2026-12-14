@@ -1,0 +1,23 @@
+id: stance-weikengchen-0ea00b2e
+debate: ecc-break
+approach: joint
+stance: concept-ack
+statement: Weikeng Chen supports including the P-521 curve, a defining part of
+  the joint design. They think secp256k1's security may well be weakened and
+  that P-521 could stay usable for more than 100 years.
+subject:
+  name: weikengchen
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/17
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-08
+  retrieved: 2026-12-14
+  quote: I am pro P-521 because I have a good feeling that it is time to promote a
+    newer curve
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

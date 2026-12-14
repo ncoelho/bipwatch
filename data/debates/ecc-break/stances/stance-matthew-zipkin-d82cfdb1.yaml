@@ -1,0 +1,26 @@
+id: stance-matthew-zipkin-d82cfdb1
+debate: ecc-break
+approach: curve-first
+stance: concept-ack
+statement: "Matthew Zipkin favours doing the minimum now: a pay-to-Merkle-root
+  output with a P-521 opcode, no tripwire and no SHRINCS, leaving post-quantum
+  signatures for a later soft fork. They see a classical attack on 256-bit
+  curves as the more urgent threat and think SHRINCS is still a work in
+  progress."
+subject:
+  name: Matthew Zipkin
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/208
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-11
+  retrieved: 2026-12-14
+  quote: If anything is urgent, it's a classical attack on 256 and I think we
+    should prioritize 521 and then spend the rest of the year bickering about
+    PQ.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

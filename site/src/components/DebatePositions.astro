@@ -1,0 +1,91 @@
+---
+// Where people stand in a debate: one lane per approach, one circle per
+// stated position placed by date and coloured by stance (the LaneMap chart
+// from BIP pages). Tap a circle for the statement and quote in a modal
+// (lib/position-modal.ts), a lane to open it. Each lane says how many
+// people took a position and how their latest one splits, counted per
+// person, not per post. Without JavaScript the statements show in a
+// disclosure under the map.
+import type { Debate, DebateStance } from '@bipwatch/data';
+import LaneMap from './explorer/LaneMap.astro';
+import PositionDialog from './explorer/PositionDialog.astro';
+import { STANCE_LABEL, STANCE_ORDER, stanceClass } from '../lib/view.ts';
+import { day, split } from '../lib/debates.ts';
+
+interface Props { debate: Debate; stances: DebateStance[]; order: Debate['approaches']; }
+const { debate: d, stances, order } = Astro.props;
+const name = new Map(d.approaches.map((a) => [a.id, a.name]));
+const dates = stances.map((s) => s.source.date).filter((x): x is string => !!x).sort();
+const from = Date.parse(`${dates[0] ?? d.started}T00:00:00Z`) - 2 * 86_400_000;
+const to = Date.parse(`${dates.at(-1) ?? d.updated}T00:00:00Z`) + 2 * 86_400_000;
+const lanes = order.map((a) => {
+  const items = stances.filter((s) => s.approach === a.id);
+  const t = split(items);
+  return {
+    key: a.id,
+    label: a.name,
+    meta: `${t.people} ${t.people === 1 ? 'person' : 'people'}${t.people ? ` · ${t.parts.join(' · ')}` : ''}`,
+    marks: items.map((s) => ({ id: s.id, date: s.source.date, cls: ['dot', stanceClass(s.stance)], label: `${s.source.date ?? 'undated'}, ${s.subject.name}, ${STANCE_LABEL[s.stance]}` })),
+  };
+}).filter((l) => l.marks.length);
+const people = new Set(stances.map((s) => s.subject.name)).size;
+const present = new Set(stances.map((s) => s.stance));
+---
+{stances.length > 0 && (
+<section class="block panel" id="stand" aria-labelledby="stand-h" data-posmap>
+  <div class="head">
+    <h2 id="stand-h">Where people stand <span class="sub">· {stances.length} positions · {people} people</span></h2>
+    {stances.every((s) => !s.provenance.reviewed_by) && <span class="pill warn">All pending review</span>}
+  </div>
+  <p class="lede">Each circle is one person’s position on one approach, from one post. Tap it for their words, or a lane to open it up. Counts are people, by their latest position.</p>
+
+  <LaneMap lanes={lanes} from={from} to={to} />
+
+  <details class="all">
+    <summary>Every position</summary>
+    {stances.map((s) => (
+      <div class="detail" data-detail={s.id} data-label={`${s.subject.name}, ${STANCE_LABEL[s.stance]}`}>
+        <div class="eyebrow2">On {name.get(s.approach)} · {s.source.date ? day(s.source.date) : 'undated'}</div>
+        <div class="who">{s.subject.name}</div>
+        <div class="dchips">
+          <span class:list={['pill', 'sc', stanceClass(s.stance)]}>{STANCE_LABEL[s.stance]}</span>
+          {!s.provenance.reviewed_by && <span class="pill warn">pending review</span>}
+        </div>
+        <div class="dt">{s.statement}</div>
+        {s.source.quote && <blockquote>“{s.source.quote}”<span class="src">{s.source.verified ? 'quote matched to the post' : ''}</span></blockquote>}
+        {s.condition && <div class="cond">Condition: {s.condition}</div>}
+        <a href={s.source.url} rel="noopener">Open the post ↗</a>
+      </div>
+    ))}
+  </details>
+  <ul class="stance-legend" aria-label="Colour key">
+    {STANCE_ORDER.filter((x) => present.has(x)).map((x) => <li><span class:list={['sc-swatch', stanceClass(x)]}></span>{STANCE_LABEL[x]}</li>)}
+  </ul>
+  <PositionDialog />
+</section>
+)}
+
+<script>
+  import { initPositionMaps } from '../lib/position-modal.ts';
+  initPositionMaps();
+</script>
+
+<style>
+  .panel { background: var(--panel); border: 1px solid var(--panel-border); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 16px; }
+  .head { display: flex; justify-content: space-between; align-items: center; gap: 8px 16px; flex-wrap: wrap; }
+  h2 { font-size: 17px; }
+  .sub { font-weight: 400; color: var(--faint); font-size: 14px; }
+  .lede { font-size: 14px; color: var(--muted); }
+  .all summary { cursor: pointer; font-size: 13.5px; color: var(--muted); min-height: 44px; display: flex; align-items: center; }
+  .all .detail { margin-top: 8px; }
+  .panel.js .all { display: none; }
+  .detail { padding: 14px 16px; border-radius: 12px; background: var(--card); display: flex; flex-direction: column; gap: 10px; }
+  .eyebrow2 { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); font-weight: 600; }
+  .who { font-size: 22px; font-weight: 650; line-height: 1.2; color: var(--fg); }
+  .dchips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .dt { font-size: 14.5px; color: var(--fg); }
+  blockquote { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--panel); font-size: 13.5px; color: var(--fg-2); }
+  .src { display: block; margin-top: 4px; font-size: 12px; color: var(--good-ink); }
+  .cond { font-size: 13px; padding: 8px 10px; border-radius: 8px; background: var(--accent-soft); color: var(--accent-ink); }
+  .detail > a { font-size: 13px; }
+</style>

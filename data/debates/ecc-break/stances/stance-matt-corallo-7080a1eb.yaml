@@ -1,0 +1,22 @@
+id: stance-matt-corallo-7080a1eb
+debate: ecc-break
+approach: hashcover
+stance: nack
+statement: Matt Corallo rejects keeping bare secp256k1 spendable behind a hash
+  with an optional post-quantum leaf. Matt argues that if a precomputation-based
+  elliptic-curve attack exists, hiding keys behind a hash offers no protection.
+subject:
+  name: Matt Corallo
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/95
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-09
+  retrieved: 2026-12-14
+  quote: I think this view entirely misses the risk profile we're in today.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

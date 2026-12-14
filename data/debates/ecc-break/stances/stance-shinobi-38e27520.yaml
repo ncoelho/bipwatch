@@ -1,0 +1,24 @@
+id: stance-shinobi-38e27520
+debate: ecc-break
+approach: joint
+stance: nack
+statement: Shinobi says they no longer intend to support or use the proposal
+  under discussion, the joint design that expects elliptic-curve spending to be
+  switched off in the new output type. The post gives no reason beyond reacting
+  to Pieter's position.
+subject:
+  name: shinobi
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/10
+  type: forum
+  title: The need for an expectation of ECC disabling in new output types
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: Well, then at this point Pieter I have zero intent to support or use this
+    proposal.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

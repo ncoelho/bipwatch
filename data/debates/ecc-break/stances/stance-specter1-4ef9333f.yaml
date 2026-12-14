@@ -1,0 +1,24 @@
+id: stance-specter1-4ef9333f
+debate: ecc-break
+approach: joint
+stance: concept-ack
+statement: Specter1 defends the Tripwire in the joint design. They argue that
+  millions of users cannot be educated in time, and that the Tripwire
+  coordinates everyone at once so individual risks don't become a systemic risk.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/95
+  type: forum
+  title: The need for an expectation of ECC disabling in new output types
+  date: 2026-12-13
+  retrieved: 2026-12-14
+  quote: The Tripwire is there to avoid relying on that. It coordinates everyone
+    at the same time, so each individual risk doesn't turn into a systemic risk
+    for everyone.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

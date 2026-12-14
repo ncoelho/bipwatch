@@ -1,4 +1,4 @@
-import type { Debate, DebateQuote } from '@bipwatch/data';
+import type { Debate, DebateQuote, DebateStance } from '@bipwatch/data';
 
 /** How replies received an approach, as a pill class and a label. */
 export const RECEPTION: Record<Debate['approaches'][number]['reception'], { cls: string; label: string }> = {
@@ -21,3 +21,35 @@ export const isPending = (d: Debate) => !d.provenance.reviewed_by;
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 export const day = (d: string) => `${Number(d.slice(8, 10))} ${MONTHS[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}`;
 export const handles = (by: string[]) => (by.length <= 2 ? by.join(' and ') : `${by.slice(0, -1).join(', ')} and ${by.at(-1)}`);
+/** For cards: up to three names, then "X and N others". */
+export const shortHandles = (by: string[]) => (by.length <= 3 ? handles(by) : `${by[0]} and ${by.length - 1} others`);
+
+const GROUP: Record<DebateStance['stance'], 'for' | 'against' | 'conditional' | 'research'> = {
+  'concept-ack': 'for', 'approach-ack': 'for', ack: 'for', nack: 'against', conditional: 'conditional', 'needs-research': 'research',
+};
+const GROUP_WORD = { for: 'for', against: 'against', conditional: 'conditional', research: 'want more research' } as const;
+/** Bar order, support to objection, with the stance class that colours each group. */
+const GROUP_CLS = { for: 'sc-ack', conditional: 'sc-conditional', research: 'sc-needs-research', against: 'sc-nack' } as const;
+
+/**
+ * How the people with a position on one approach split, each by their
+ * latest position (stances come newest first): "5 for · 3 against".
+ */
+export function split(stances: DebateStance[]): {
+  people: number;
+  parts: string[];
+  groups: { key: keyof typeof GROUP_CLS; n: number; cls: string }[];
+  latest: Map<string, DebateStance>;
+} {
+  const latest = new Map<string, DebateStance>();
+  for (const s of stances) if (!latest.has(s.subject.name)) latest.set(s.subject.name, s);
+  const n = { for: 0, against: 0, conditional: 0, research: 0 };
+  for (const s of latest.values()) n[GROUP[s.stance]]++;
+  const order = Object.keys(GROUP_CLS) as (keyof typeof GROUP_CLS)[];
+  return {
+    people: latest.size,
+    parts: order.filter((k) => n[k]).map((k) => `${n[k]} ${GROUP_WORD[k]}`),
+    groups: order.map((k) => ({ key: k, n: n[k], cls: GROUP_CLS[k] })),
+    latest,
+  };
+}

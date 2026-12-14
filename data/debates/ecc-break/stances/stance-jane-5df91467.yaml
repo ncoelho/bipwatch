@@ -1,0 +1,24 @@
+id: stance-jane-5df91467
+debate: ecc-break
+approach: joint
+stance: nack
+statement: Jane argues the joint design does not work as proposed. Jane doubts
+  block sizes can accommodate SHRINCS plus P-521, and suggests going straight to
+  lattice-based schemes with large keys and signatures instead of a bigger
+  elliptic curve.
+subject:
+  name: Jane
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/31
+  type: forum
+  title: Why Bitcoin needs to move off secp256k1 quickly
+  date: 2026-12-13
+  retrieved: 2026-12-14
+  quote: Even the current proposal at this time doesn't even work, how can block
+    sizes withstand SHRINCS+P-521
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

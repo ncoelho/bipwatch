@@ -1,0 +1,29 @@
+id: stance-reardencode-e623912d
+debate: ecc-break
+approach: joint
+stance: nack
+statement: reardencode believes the joint design as written will not be adopted.
+  reardencode objects to its mandatory Tripwire, which lets attackers or a
+  future coalition disable spending paths. reardencode also objects to choosing
+  P-521 as the transitional curve and to dropping plain secp256k1 from the new
+  output type.
+subject:
+  name: reardencode
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/37
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-08
+  retrieved: 2026-12-14
+  quote: >-
+    I think that as written it will not see adoption in the ecosystem and will
+    therefore fail to deliver on its promise.
+
+
+    The Tripwire mechanism is particularly hard for me to swallow.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

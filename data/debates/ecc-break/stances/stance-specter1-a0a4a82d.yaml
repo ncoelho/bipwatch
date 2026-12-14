@@ -1,0 +1,23 @@
+id: stance-specter1-a0a4a82d
+debate: ecc-break
+approach: joint
+stance: concept-ack
+statement: Specter1 supports the mandatory Tripwire in the joint design. They
+  argue that if the SHRINCS leaf can become the only way out, wallets will
+  actually test, audit and back it up, and that without it funds would drift
+  onto elliptic-curve-only spending.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/some-thoughts-on-tripwire/3527/2
+  type: forum
+  title: Some thoughts on Tripwire
+  date: 2026-12-11
+  retrieved: 2026-12-14
+  quote: "On the unspendability risk: I think it actually argues for the tripwire."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: stance-specter1-9390108d
+debate: ecc-break
+approach: opt-in-tripwire
+stance: concept-ack
+statement: Specter1 thinks a Tripwire is worth having even if each output opts
+  into it. Their reasoning is that it takes no freedom away, since ECC stays
+  usable alongside a SHRINCS path, and that a public break is a clear enough
+  signal to act on.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/90
+  type: forum
+  title: The need for an expectation of ECC disabling in new output types
+  date: 2026-12-13
+  retrieved: 2026-12-14
+  quote: "Even as an opt-in, I think it's worth having. It doesn't take any
+    freedom away: you can still use ECC, you just keep a SHRINCS path next to
+    it."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

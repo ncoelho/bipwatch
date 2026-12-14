@@ -1,0 +1,25 @@
+id: stance-conduition-57a7c7eb
+debate: ecc-break
+approach: joint
+stance: concept-ack
+statement: conduition strongly supports the Tripwire that switches off
+  elliptic-curve spending in the joint design. They argue it codifies that
+  broken cryptography gets phased out and so heads off a future consensus fight
+  over disabling it. Late in the post they also float deploying P2MR + SHRINCS
+  without any ECC as a less controversial path.
+subject:
+  name: conduition
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/77
+  type: forum
+  title: The need for an expectation of ECC disabling in new output types
+  date: 2026-12-13
+  retrieved: 2026-12-14
+  quote: I have been highly supportive of the need for a Tripwire for a while now,
+    and my stance on that has not changed.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

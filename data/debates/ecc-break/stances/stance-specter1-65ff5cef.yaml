@@ -1,0 +1,25 @@
+id: stance-specter1-65ff5cef
+debate: ecc-break
+approach: hashcover
+stance: nack
+statement: Specter1 objects to letting plain secp256k1 spend on its own in the
+  new output type, as Hashcover does. They argue wallets would read it as
+  endorsed and take the cheapest option, and that this would become a systemic
+  risk if most coins end up there.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/32
+  type: forum
+  title: The need for an expectation of ECC disabling in new output types
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: "A secp256k1 only path in a new output type built specifically for the PQ
+    migration is different: wallets and users will read it as \"the devs say
+    it's safe\""
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

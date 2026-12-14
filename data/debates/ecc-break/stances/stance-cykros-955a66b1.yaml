@@ -1,0 +1,24 @@
+id: stance-cykros-955a66b1
+debate: ecc-break
+approach: joint
+stance: nack
+statement: cykros objects to the joint design leaving plain secp256k1 out of the
+  new output type. They argue that this, together with two more experimental
+  signing methods and larger transactions, is likely to hold back adoption of
+  the address type.
+subject:
+  name: cykros
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/23
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-08
+  retrieved: 2026-12-14
+  quote: Rather than avoiding harm by confusion, the choice to leave secp256k1 out
+    seems likely to avoid adoption of this address type.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

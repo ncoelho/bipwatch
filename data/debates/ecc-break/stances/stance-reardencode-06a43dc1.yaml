@@ -1,0 +1,25 @@
+id: stance-reardencode-06a43dc1
+debate: ecc-break
+approach: opt-in-tripwire
+stance: approach-ack
+statement: reardencode proposes per-script, opt-in tripwires (OP_TRIPSIG and
+  OP_TRIPSHRINCS) instead of a mandatory one. They argue this lets holders who
+  prefer secp256k1-only paths use the new output type without accepting a
+  tripwire.
+subject:
+  name: reardencode
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashcover-and-beyond-a-three-tier-path-with-shrincs-bigger-curves-and-tripwires/3567/1
+  type: forum
+  title: "Hashcover and beyond: a three-tier path with SHRINCS, bigger curves, and
+    tripwires"
+  date: 2026-12-11
+  retrieved: 2026-12-14
+  quote: Unlike the thread's version, honoring a trip is a per-script choice
+    rather than mandatory. That answers the thread's main objection
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

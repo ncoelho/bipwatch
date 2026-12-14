@@ -1,0 +1,22 @@
+id: stance-moonsettler-f93d5226
+debate: ecc-break
+approach: simply-modernized
+stance: concept-ack
+statement: moonsettler supports using Decaf448 instead of P-521 and opt-in,
+  freely composable primitives without a forced switch-off, as the
+  simply-modernized approach proposes.
+subject:
+  name: moonsettler
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/151
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: Ditch P-521 and use Decaf448
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

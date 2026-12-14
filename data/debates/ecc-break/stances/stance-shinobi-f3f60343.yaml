@@ -1,0 +1,25 @@
+id: stance-shinobi-f3f60343
+debate: ecc-break
+approach: curve-first
+stance: nack
+statement: shinobi does not think doing a new output type with only a bigger
+  curve first is a logical move. Without a true post-quantum signature scheme it
+  mainly raises attack cost, which bunker-mode use of existing hashed outputs
+  already offers.
+subject:
+  name: shinobi
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/13
+  type: forum
+  title: Why Bitcoin needs to move off secp256k1 quickly
+  date: 2026-12-12
+  retrieved: 2026-12-14
+  quote: Even I don't think this is a logical move. Adding a new output type
+    without a true PQ signature scheme, even with a larger curve, isn't really
+    adding much beyond an increased attack cost
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: stance-kanzure-b2c926dd
+debate: ecc-break
+approach: joint
+stance: nack
+statement: kanzure objects to the mandatory Tripwire in the joint design. They
+  argue that if tripwires on every signature type were all triggered at once,
+  coins that could otherwise have survived would be lost. They also cite the
+  paternalism of the concept.
+subject:
+  name: kanzure
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/97
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-09
+  retrieved: 2026-12-14
+  quote: But if the tripwires are mandatory and somehow all triggered at once,
+    which yes is incredibly unlikely, then that would be an overwhelmingly bad
+    scenario we voluntarily entered into.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

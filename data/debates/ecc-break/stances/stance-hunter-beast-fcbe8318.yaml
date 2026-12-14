@@ -1,0 +1,24 @@
+id: stance-hunter-beast-fcbe8318
+debate: ecc-break
+approach: joint
+stance: nack
+statement: Hunter Beast rejects the joint design's use of the P-521 curve
+  because it is a NIST curve, preferring a Koblitz curve such as K-521. They
+  also argue that the Tripwire offers no monetary incentive for anyone to
+  trigger it.
+subject:
+  name: Hunter Beast
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288/12
+  type: forum
+  title: Separate leaf types for ECC and PQC scripts
+  date: 2026-12-08
+  retrieved: 2026-12-14
+  quote: As for P-521, that's a NIST curve, also known as secp521r1, so that's a
+    no-go.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

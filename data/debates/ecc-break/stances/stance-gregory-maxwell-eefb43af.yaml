@@ -1,0 +1,25 @@
+id: stance-gregory-maxwell-eefb43af
+debate: ecc-break
+approach: joint
+stance: nack
+statement: Gregory Maxwell objects to the joint design's paternalistic
+  engineering meant to stop users from hurting themselves. They argue this has
+  only delayed a secure option and that such protection cannot be achieved at
+  the protocol level anyway.
+subject:
+  name: Gregory Maxwell
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/14
+  type: forum
+  title: "Hashcover: safeguard ECC break with mimimal change"
+  date: 2026-12-12
+  retrieved: 2026-12-14
+  quote: The end results has been to *delay* getting a secure option.  And the
+    goal of making it so people can't screw themselves CAN NOT be achieved at
+    the protocol level
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

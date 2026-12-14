@@ -1,0 +1,25 @@
+id: stance-specter1-7059ee1c
+debate: ecc-break
+approach: hashcover
+stance: nack
+statement: Specter1 opposes Hashcover because it keeps secp256k1 usable on its
+  own as the cheapest default and leaves SHRINCS optional, so a secp256k1 break
+  would be a disaster requiring a crisis soft fork.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/9
+  type: forum
+  title: "Hashcover: safeguard ECC break with mimimal change"
+  date: 2026-12-11
+  retrieved: 2026-12-14
+  quote: So yes, Hashcover is simpler. But it keeps the dependency we're trying to
+    get rid of, leaves the hard decisions for the worst possible moment, and
+    lets risky options look as safe as the others to users who don't have the
+    time or background to tell the difference.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

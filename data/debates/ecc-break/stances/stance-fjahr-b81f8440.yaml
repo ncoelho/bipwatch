@@ -1,0 +1,25 @@
+id: stance-fjahr-b81f8440
+debate: ecc-break
+approach: joint
+stance: nack
+statement: fjahr objects to the mandatory Tripwire in the joint design, which
+  exists to force outputs to include the post-quantum leaf. They argue this
+  should be left to auditable open-source wallets, as seed entropy is today,
+  rather than enforced by consensus.
+subject:
+  name: fjahr
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/4
+  type: forum
+  title: The need for an expectation of ECC disabling in new output types
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: Users should use open source software for their wallets where it can be
+    verified that they include the PQC leaf. If you don’t do this you may have a
+    bad time anyway, no need to enforce that thought consensus.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

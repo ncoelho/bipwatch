@@ -1,0 +1,23 @@
+id: stance-specter1-638d0854
+debate: ecc-break
+approach: hashcover
+stance: nack
+statement: Specter1 objects to leaving a cheaper secp256k1-only option alongside
+  opt-in post-quantum outputs, because most people would pick the cheaper one
+  and the systemic risk would remain.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/71
+  type: forum
+  title: The need for an expectation of ECC disabling in new output types
+  date: 2026-12-12
+  retrieved: 2026-12-14
+  quote: if a pure PQC type sits next to a cheaper secp256k1-only P2MR, most
+    people will end up on the cheaper one, so the systemic risk is still there.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

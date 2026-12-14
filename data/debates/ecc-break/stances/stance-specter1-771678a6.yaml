@@ -1,0 +1,23 @@
+id: stance-specter1-771678a6
+debate: ecc-break
+approach: hashcover
+stance: nack
+statement: Specter1 objects to leaving plain secp256k1 as a default with SHRINCS
+  protection only as an opt-in choice. Most users won't be ready, and many
+  wallets wouldn't implement the SHRINCS path unless they had to.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/21
+  type: forum
+  title: The need for an expectation of ECC disabling in new output types
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: But as a default, I don't think so, many wallets wouldn't even implement
+    the SHRINCS path if they don't have to.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

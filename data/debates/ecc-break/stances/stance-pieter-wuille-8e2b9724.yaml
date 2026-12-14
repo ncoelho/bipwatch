@@ -1,0 +1,24 @@
+id: stance-pieter-wuille-8e2b9724
+debate: ecc-break
+approach: hashcover
+stance: nack
+statement: Pieter Wuille objects to only offering an opt-in SHRINCS option. They
+  argue it would not move people off secp256k1, because SHRINCS is too large and
+  lacks features for practical use.
+subject:
+  name: Pieter Wuille
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/82
+  type: forum
+  title: The need for an expectation of ECC disabling in new output types
+  date: 2026-12-13
+  retrieved: 2026-12-14
+  quote: Giving a SHRINCS option doesn't achieve that at all in my opinion,
+    because SHRINCS is not practical for actual usage (due to size and lack of
+    features).
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: stance-ismaelsadeeq-b78d78ca
+debate: ecc-break
+approach: joint
+stance: nack
+statement: ismaelsadeeq objects to the joint design's addition of another
+  elliptic curve and a classical-only spending path with a tripwire in the new
+  output type. They prefer a fully post-quantum output with pure SHRINCS and/or
+  a secp256k1 + SHRINCS hybrid, arguing that preserving standalone
+  elliptic-curve elegance is what complicates the design.
+subject:
+  name: ismaelsadeeq
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/40
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-08
+  retrieved: 2026-12-14
+  quote: Rather than adding another elliptic curve and baking a classical-only
+    path + tripwire into the new output type, why not kill two birds with one
+    stone and wholeheartedly migrate to PQ?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

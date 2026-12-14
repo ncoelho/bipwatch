@@ -1,0 +1,24 @@
+id: stance-deuteragenie-233241e0
+debate: ecc-break
+approach: joint
+stance: needs-research
+statement: deuteragenie is not convinced that the origins of P-521's parameters,
+  the curve in the joint design, have been satisfactorily explained. They want
+  independent statistical validation and suggest investigating a transparently
+  generated 512k1 curve instead.
+subject:
+  name: deuteragenie
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/149
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: I am not convinced that the origins of P-521's parameters have been
+    satisfactorily explained.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

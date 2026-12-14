@@ -1,0 +1,26 @@
+id: stance-oren-z0-a74f19cf
+debate: ecc-break
+approach: hashcover
+stance: concept-ack
+statement: oren-z0 backs the minimal idea of adding only an opt-in SHRINCS
+  signature check, so users can protect coins with both secp256k1 and SHRINCS.
+  They would go further than Hashcover and skip the new output type for now,
+  putting the check in a P2WSH opcode instead, because they see no reason to
+  rush a decision on P2MR.
+subject:
+  name: oren-z0
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/7
+  type: forum
+  title: "Hashcover: safeguard ECC break with mimimal change"
+  date: 2026-12-11
+  retrieved: 2026-12-14
+  quote: A simple opcode to verify SHRINCS signatures in P2WSH would be enough for
+    Bitcoiners who want to protect their digital gold behind both secp256k1
+    **and** SHRINCS.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

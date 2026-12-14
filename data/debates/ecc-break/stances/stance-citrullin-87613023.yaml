@@ -1,0 +1,24 @@
+id: stance-citrullin-87613023
+debate: ecc-break
+approach: joint
+stance: nack
+statement: Citrullin objects to the joint design's use of the P-521 curve.
+  Citrullin says NIST curves are a hard sell in Bitcoin given the Snowden leaks,
+  and argues more generally that approaches other than their preferred PQSB
+  would force a chaotic migration before 2030.
+subject:
+  name: Citrullin
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/6
+  type: forum
+  title: "Hashcover: safeguard ECC break with mimimal change"
+  date: 2026-12-11
+  retrieved: 2026-12-14
+  quote: NIST-Curves are a hard sell in this ecosystem any way, considering the
+    Snowden leaks.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

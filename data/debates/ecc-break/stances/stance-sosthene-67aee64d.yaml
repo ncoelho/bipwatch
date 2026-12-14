@@ -1,0 +1,23 @@
+id: stance-sosthene-67aee64d
+debate: ecc-break
+approach: two-phases
+stance: concept-ack
+statement: Sosthene agrees with the general ideas of the two-phase approach.
+  Sosthene wants minimal disruption to the existing ecosystem and maximum
+  flexibility, because Sosthene thinks committing too hard now would likely be
+  regretted.
+subject:
+  name: Sosthene
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/a-two-phases-approach-to-the-potential-cryptography-upgrade/3495/2
+  type: forum
+  title: A two phases approach to the potential cryptography upgrade
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: Agree with the general ideas, I'm just trying to reword it
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

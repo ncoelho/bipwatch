@@ -1,0 +1,24 @@
+id: stance-jamesob-48ae6ed5
+debate: ecc-break
+approach: hashcover
+stance: concept-ack
+statement: jamesob finds proceeding with SHRINCS alone, in a maximally flexible
+  way, appealing. They say it removes the potential existential risk while
+  minimizing collateral damage, and leaves room to weigh further cryptosystems
+  later with care.
+subject:
+  name: jamesob
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/3
+  type: forum
+  title: Why Bitcoin needs to move off secp256k1 quickly
+  date: 2026-12-12
+  retrieved: 2026-12-14
+  quote: This is why proceeding with SHRINCS alone in a maximally flexible way
+    seems appealing.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

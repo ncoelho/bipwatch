@@ -1,0 +1,23 @@
+id: stance-specter1-30205ad7
+debate: ecc-break
+approach: hashcover
+stance: nack
+statement: Specter1 opposes leaving secp256k1 usable on its own in the new
+  output type. They argue the cheapest leaf becomes the wallet default and keeps
+  exposing secp256k1 keys, users will take it as safe, and a P-521 tripwire
+  would not fire if secp256k1 breaks first.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/185
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-11
+  retrieved: 2026-12-14
+  quote: I'm against a secp256k1-only leaf
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: stance-specter1-ba0ac4a9
+debate: ecc-break
+approach: hashcover
+stance: nack
+statement: Specter1 objects to letting plain secp256k1 be spent on its own in
+  the new output type, as Hashcover allows. They argue that if many users rely
+  on that path because the protocol makes it look safe, a break becomes a
+  systemic problem (loss of trust, steal-or-freeze fights, emergency soft forks)
+  rather than an individual one.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/21
+  type: forum
+  title: "Hashcover: safeguard ECC break with mimimal change"
+  date: 2026-12-12
+  retrieved: 2026-12-14
+  quote: if millions of people make the same weak choice because the protocol
+    allowed a standalone secp256k1 path, and that reads as "safe", the fallout
+    isn't individual anymore
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

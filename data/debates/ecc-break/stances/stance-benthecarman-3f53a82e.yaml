@@ -1,0 +1,23 @@
+id: stance-benthecarman-3f53a82e
+debate: ecc-break
+approach: joint
+stance: concept-ack
+statement: benthecarman likes the joint design overall and its use of leaf
+  versions. They would prefer a secp512k1-like curve instead of the NIST P-521
+  curve, and they would drop the Tripwire, which they call overcooked because it
+  barely limits theft and mainly helps multi-party protocols.
+subject:
+  name: benthecarman
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/9
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-08
+  retrieved: 2026-12-14
+  quote: Overall I do like the design and using leaf versions for this.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

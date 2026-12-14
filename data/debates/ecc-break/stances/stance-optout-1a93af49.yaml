@@ -1,0 +1,24 @@
+id: stance-optout-1a93af49
+debate: ecc-break
+approach: joint
+stance: concept-ack
+statement: optout values the joint design because it ensures every new P2MR
+  output has a non-elliptic-curve fallback. They argue this makes a later
+  decision to disable elliptic-curve spending free of the confiscation dilemma
+  that legacy outputs face today.
+subject:
+  name: optout
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/137
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: I see the value of the proposal in that it aims to make sure that **all
+    PQC (P2MR) outputs have a non-ECC fallback**.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

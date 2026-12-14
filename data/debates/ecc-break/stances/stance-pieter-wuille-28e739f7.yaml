@@ -1,0 +1,25 @@
+id: stance-pieter-wuille-28e739f7
+debate: ecc-break
+approach: joint
+stance: approach-ack
+statement: Pieter Wuille defends the joint design's mandatory Tripwire, the
+  per-key types in ECC and PQC leaves, and the expected disabling of
+  elliptic-curve spending. They argue the Tripwire is the best consensus can do
+  and gives everyone a strong reason to keep a SHRINCS path, so a later
+  disabling soft fork would not be confiscatory.
+subject:
+  name: Pieter Wuille
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/186
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-11
+  retrieved: 2026-12-14
+  quote: The best we can do in consensus is the tripwire, which strongly
+    incentivizes having a SHRINCS path around.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

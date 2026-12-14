@@ -1,0 +1,24 @@
+id: stance-maxim-orlovsky-760dbfe2
+debate: ecc-break
+approach: hashcover
+stance: concept-ack
+statement: Maxim Orlovsky says they like the idea behind Hashcover's SHRINCS
+  signature check. They criticise the current BIP-CHECKSHRINCS text as unclear
+  and incomplete, object to adding the opcode to P2TR, and would rather reuse
+  OP_CHECKSIG with key-size dispatch than add a dedicated opcode.
+subject:
+  name: Maxim Orlovsky
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/5
+  type: forum
+  title: "Hashcover: safeguard ECC break with mimimal change"
+  date: 2026-12-11
+  retrieved: 2026-12-14
+  quote: Overall while I like the idea, I find the current text of
+    BIP-CHECKSHRINCS a bit obscure and unreadable.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

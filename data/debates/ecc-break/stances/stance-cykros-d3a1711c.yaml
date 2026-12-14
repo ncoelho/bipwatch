@@ -1,0 +1,25 @@
+id: stance-cykros-d3a1711c
+debate: ecc-break
+approach: joint
+stance: nack
+statement: cykros opposes requiring a post-quantum scheme alongside secp256k1,
+  arguing that users should be free to make their own decisions rather than have
+  the protocol restrict them for their own protection.
+subject:
+  name: cykros
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288/20
+  type: forum
+  title: Separate leaf types for ECC and PQC scripts
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: |-
+    Can't get behind the requirement for PQC.
+
+    Not sure what's so hard about letting people make their own decisions.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

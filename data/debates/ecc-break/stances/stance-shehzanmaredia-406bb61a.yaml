@@ -1,0 +1,23 @@
+id: stance-shehzanmaredia-406bb61a
+debate: ecc-break
+approach: opt-in-tripwire
+stance: concept-ack
+statement: Shehzan Maredia supports making the Tripwire opt-in, with one per
+  curve and wallets free to enable it by default. They argue this lets people
+  keep spending with secp256k1 if they choose and avoids setting a precedent for
+  disabling output types.
+subject:
+  name: shehzanmaredia
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/26
+  type: forum
+  title: Why Bitcoin needs to move off secp256k1 quickly
+  date: 2026-12-12
+  retrieved: 2026-12-14
+  quote: On the Tripwire, it should be opt-in, and it needs a better name.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

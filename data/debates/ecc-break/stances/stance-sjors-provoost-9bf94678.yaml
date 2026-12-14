@@ -1,0 +1,24 @@
+id: stance-sjors-provoost-9bf94678
+debate: ecc-break
+approach: curve-first
+stance: concept-ack
+statement: Sjors Provoost favors seriously considering an urgent, minimal fork
+  that only addresses a near-term elliptic-curve break. Sjors Provoost proposes
+  a p2mr output whose leaves can use secp256k1, P-521 or both, with SHRINCS
+  possibly added in a follow-up soft fork.
+subject:
+  name: Sjors Provoost
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/20
+  type: forum
+  title: Why Bitcoin needs to move off secp256k1 quickly
+  date: 2026-12-12
+  retrieved: 2026-12-14
+  quote: it's worth seriously considering _only_ fixing that - dealing with
+    post-quantum later.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

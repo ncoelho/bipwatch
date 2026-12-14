@@ -1,0 +1,24 @@
+id: stance-cmd-73630335
+debate: ecc-break
+approach: joint
+stance: nack
+statement: cmd opposes the joint design as over-engineered. They question
+  excluding secp256k1 without proof it is broken, replacing it with a different
+  curve, forcing simple spends into a hybrid construction, and the mandatory
+  tripwire.
+subject:
+  name: cmd
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/11
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-08
+  retrieved: 2026-12-14
+  quote: This design seems over-engineered. There's so many assumptions and
+    opinions being made here.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: stance-antoine-poinsot-00be012f
+debate: ecc-break
+approach: joint
+stance: approach-ack
+statement: Antoine Poinsot, a co-author of the joint design, keeps backing it.
+  Antoine Poinsot has updated it to add secp256k1 hybrids (P-521 + secp256k1 in
+  the elliptic-curve leaf, and SHRINCS + P-521 + secp256k1 in the post-quantum
+  leaf), saying this is a more practical way to keep using secp256k1 than
+  pairing it only with SHRINCS.
+subject:
+  name: Antoine Poinsot
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/65
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-09
+  retrieved: 2026-12-14
+  quote: we've updated the proposal above to include a P-521 + secp256k1 option
+    inside the ECC leaf. That is a far more practical way to continue using
+    secp256k1 than only in combination with SHRINCS.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

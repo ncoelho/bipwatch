@@ -1,0 +1,24 @@
+id: stance-darioanongba-efffa960
+debate: ecc-break
+approach: joint
+stance: nack
+statement: Dario Anongba objects to the joint design, calling mandatory P-521
+  speculation and paternalistic, and saying the mandatory Tripwire is a
+  non-starter because it hands external actors a lever over consensus rules.
+subject:
+  name: darioAnongba
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/80
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-09
+  retrieved: 2026-12-14
+  quote: The Tripwire is a non-starter by design. Embedding a consensus
+    kill-switch that can be triggered by outside forces to disable spending
+    paths is the same paternalistic mindset.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: stance-kloaec-3cdccfec
+debate: ecc-break
+approach: hashcover
+stance: concept-ack
+statement: kloaec supports an output type that behaves like Taproot with no
+  public key on chain, secp256k1 working as usual, optional other cryptography
+  and no tripwire, which matches Hashcover.
+subject:
+  name: kloaec
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/73
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-09
+  retrieved: 2026-12-14
+  quote: >-
+    Same behavior as current Taproot, but no pubkey onchain (no tripwire,
+    secp256k1 working as usual)
+
+    * OPTIONAL other crypto available
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

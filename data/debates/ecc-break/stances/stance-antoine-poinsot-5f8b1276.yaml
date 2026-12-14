@@ -1,0 +1,24 @@
+id: stance-antoine-poinsot-5f8b1276
+debate: ecc-break
+approach: joint
+stance: concept-ack
+statement: "Antoine Poinsot, as co-author, proposes the joint design: a Merkle
+  tree of scripts with SHRINCS as the permanent foundation, a P-521 option for
+  adoption, and a Tripwire to disable the P-521 leaves."
+subject:
+  name: Antoine Poinsot
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/1
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-07
+  retrieved: 2026-12-14
+  quote: Thus, we propose a Merkle tree of Tapscript-like Scripts (like P2MR),
+    with [SHRINCS](https://github.com/SHRINCS/shrincs-bip/blob/main/SHRINCS.md)
+    as a cornerstone, and a P-521 (secp521r1) option to ease adoption.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: stance-pieter-wuille-42820661
+debate: ecc-break
+approach: joint
+stance: approach-ack
+statement: Pieter Wuille defends the joint design's expected disabling of P-521
+  spending through a Tripwire. Pieter Wuille argues that because every output
+  has a SHRINCS backup path, P-521 can be switched off if an ECDLP break is
+  shown, which limits systemic risk to the ecosystem.
+subject:
+  name: Pieter Wuille
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/9
+  type: forum
+  title: The need for an expectation of ECC disabling in new output types
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: The idea is that if someone can show an ECDLP break of P-521, spending
+    through P-521 should be disabled, and it will be possible to do so because
+    everyone has a SHRINCS backup path.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

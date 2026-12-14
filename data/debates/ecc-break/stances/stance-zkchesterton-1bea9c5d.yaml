@@ -1,0 +1,26 @@
+id: stance-zkchesterton-1bea9c5d
+debate: ecc-break
+approach: joint
+stance: nack
+statement: zkchesterton questions the Tripwire in the joint design as a way to
+  reach consensus on switching off elliptic-curve spending. They argue it is
+  useful only when it is least trustworthy to have been tripped honestly, and
+  most trustworthy only when it is least useful. The objection is to the
+  Tripwire, not to the whole design.
+subject:
+  name: zkchesterton
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/82
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-09
+  retrieved: 2026-12-14
+  quote: the Tripwire is only useful precisely when you can least trust it to be
+    tripped honestly and it can be most trusted to be tripped honestly precisely
+    when it is the least useful.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

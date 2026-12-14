@@ -1,0 +1,24 @@
+id: stance-pieter-wuille-56c02260
+debate: ecc-break
+approach: simply-modernized
+stance: nack
+statement: Pieter Wuille rejects designs where wallets simply choose which
+  signature schemes to use and nothing is switched off. They argue most users
+  would keep elliptic curves and the systemic threat would remain.
+subject:
+  name: Pieter Wuille
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288/8
+  type: forum
+  title: Separate leaf types for ECC and PQC scripts
+  date: 2026-12-07
+  retrieved: 2026-12-14
+  quote: "(1) does not accomplish this: of course almost everyone will stick with
+    ECC due to the efficiency and features it has, leaving us all with the same
+    systemic threats as before."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,24 @@
+id: stance-niftynei-64cc7ccb
+debate: ecc-break
+approach: joint
+stance: nack
+statement: niftynei objects to the mandatory ECC tripwire in the joint design
+  and calls it unnecessary. Their reasoning is that a user whose faulty wallet
+  left out any post-quantum leaf would find their funds effectively burned once
+  the tripwire fires, whereas a weakened but still-enabled scheme leaves better
+  odds of recovery.
+subject:
+  name: niftynei
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288/16
+  type: forum
+  title: Separate leaf types for ECC and PQC scripts
+  date: 2026-12-08
+  retrieved: 2026-12-14
+  quote: I'd argue that including the ECC-only tripwire is unnecessary.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

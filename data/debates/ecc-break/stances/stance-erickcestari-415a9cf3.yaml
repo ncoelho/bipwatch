@@ -1,0 +1,25 @@
+id: stance-erickcestari-415a9cf3
+debate: ecc-break
+approach: joint
+stance: nack
+statement: Erick Cestari objects to the joint design's mandatory Tripwire that
+  disables elliptic-curve spending for everyone. Erick argues that forced
+  SHRINCS spends cost about 20x more and would price out small holders. Erick
+  would rather let users keep the ECC leaf, with wallets blocking ECC spends by
+  default once a NUMS signature appears.
+subject:
+  name: erickcestari
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/177
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: But that's a choice each user can make for their own coins, without the
+    tripwire forcing it on everyone.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: stance-zipadoodlez-514aad2c
+debate: ecc-break
+approach: hashcover
+stance: concept-ack
+statement: "zipadoodlez supports the minimal-first idea: a first fork that adds
+  a hash-based spend path alongside a still-usable secp256k1 path, with nothing
+  switched off and a larger curve left to a later fork. They would use SPHINCS+
+  rather than stateful SHRINCS in that first fork, and argue the protocol should
+  offer options rather than coerce users."
+subject:
+  name: zipadoodlez
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/32
+  type: forum
+  title: "Hashcover: safeguard ECC break with mimimal change"
+  date: 2026-12-13
+  retrieved: 2026-12-14
+  quote: It's my belief that we should start with the simplest fork. While the
+    block space savings of stateful SHRINCS is nice, I think merkle trees that
+    support both a SPHINCS+ spend path and an secp256k1 spend path make the most
+    sense as a first fork.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

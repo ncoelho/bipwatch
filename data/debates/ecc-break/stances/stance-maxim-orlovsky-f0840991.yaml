@@ -1,0 +1,25 @@
+id: stance-maxim-orlovsky-f0840991
+debate: ecc-break
+approach: simply-modernized
+stance: approach-ack
+statement: Maxim Orlovsky defends choosing the Decaf448 curve, which defines the
+  simply-modernized approach. They argue it is the only existing curve that is
+  non-NSA, larger than 256 bits and still supports Schnorr signatures for MuSig,
+  FROST and PTLCs, and that inventing a new curve would be much riskier.
+subject:
+  name: Maxim Orlovsky
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/simply-modernized-bitcoin-cryptography/3459/8
+  type: forum
+  title: Simply Modernized Bitcoin Cryptography
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: Decaf448 is the only option we have among existing curves which are (a)
+    non-NSA and (b) above 256 bits and (c) still allow Shnorrs (for MuSig,
+    FROST, PTLCs etc).
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

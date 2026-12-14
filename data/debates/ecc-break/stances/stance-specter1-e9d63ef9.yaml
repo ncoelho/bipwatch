@@ -1,0 +1,26 @@
+id: stance-specter1-e9d63ef9
+debate: ecc-break
+approach: joint
+stance: approach-ack
+statement: Specter1 backs the joint design's pairing of P-521 with secp256k1 as
+  the cheap everyday path, because an attacker would need to break both curves.
+  They also back a tripwire that cuts off that leaf if the curves weaken,
+  leaving coins safe behind the post-quantum leaf.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/54
+  type: forum
+  title: The need for an expectation of ECC disabling in new output types
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: P-521 + secp256k1 gives a cheap path that keeps secp256k1’s without
+    depending on it alone, since an attacker would need to break both. And if
+    they ever weaken, the tripwire cuts that leaf off while coins stay safe
+    behind the PQ leaf.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

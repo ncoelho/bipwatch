@@ -1,0 +1,24 @@
+id: stance-kloaec-ec0059a8
+debate: ecc-break
+approach: joint
+stance: nack
+statement: kloaec objects to the joint design's Tripwire. They expect it never
+  to fire, so switching off elliptic curves would come down to a contentious
+  political soft fork, and users would wrongly believe the new addresses are
+  safe.
+subject:
+  name: kloaec
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/67
+  type: forum
+  title: The need for an expectation of ECC disabling in new output types
+  date: 2026-12-12
+  retrieved: 2026-12-14
+  quote: Therefore, Tripwire fails at its goal of selling z-addresses as safe
+    against ECC or QC breaks.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

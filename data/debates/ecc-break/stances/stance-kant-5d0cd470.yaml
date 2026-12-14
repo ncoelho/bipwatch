@@ -1,0 +1,25 @@
+id: stance-kant-5d0cd470
+debate: ecc-break
+approach: joint
+stance: nack
+statement: kant objects to the design's reliance on SHRINCS, saying it is too
+  new to meet the rule of using only cryptography at least 10 years old. If
+  Bitcoin must pay the blockspace cost of post-quantum signatures, kant would go
+  straight to stateless SPHINCS instead.
+subject:
+  name: kant
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/143
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: With all due respect, this sounds very flaky. There's a general rule that
+    "don't use cryptography" that is not at least 10 years old. SHRINCS is way
+    too new.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

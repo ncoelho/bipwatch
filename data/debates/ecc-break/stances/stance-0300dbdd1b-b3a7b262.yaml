@@ -1,0 +1,24 @@
+id: stance-0300dbdd1b-b3a7b262
+debate: ecc-break
+approach: joint
+stance: nack
+statement: The author objects to the joint design's mandatory Tripwire. They
+  argue that secure-by-default wallet policies do not need mandatory disabling
+  at the consensus level, and that a mandatory Tripwire could discourage
+  migration to the new output type altogether.
+subject:
+  name: 0300dbdd1b
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/some-thoughts-on-tripwire/3527/3
+  type: forum
+  title: Some thoughts on Tripwire
+  date: 2026-12-11
+  retrieved: 2026-12-14
+  quote: I don't think this requires mandatory disabling at the consensus level
+    though.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

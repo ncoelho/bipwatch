@@ -1,0 +1,25 @@
+id: stance-jonas-nick-4d9cb5f4
+debate: ecc-break
+approach: joint
+stance: approach-ack
+statement: Jonas Nick defends the joint design's position that elliptic-curve
+  script leaves in the new output type should be disableable. They argue the
+  Tripwire sets the expectation that such leaves can be switched off at any
+  time, so disabling them would not count as confiscation.
+subject:
+  name: Jonas Nick
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288/4
+  type: forum
+  title: Separate leaf types for ECC and PQC scripts
+  date: 2026-12-07
+  retrieved: 2026-12-14
+  quote: The tripwire exists so that there is an expectation the script leaf can
+    be disabled at any time such that disabling before the tripwire triggers
+    does not constitute confiscation.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

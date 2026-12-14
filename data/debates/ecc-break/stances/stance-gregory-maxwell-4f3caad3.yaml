@@ -1,0 +1,26 @@
+id: stance-gregory-maxwell-4f3caad3
+debate: ecc-break
+approach: joint
+stance: nack
+statement: Gregory Maxwell objects to the joint design's mandatory Tripwire,
+  calling it an unacceptable concession to freeze proposals that adds needless
+  technical and political complexity. Gregory Maxwell also wants it to allow
+  hybrid signatures with secp256k1 and a hidden secp256k1 branch with recourse
+  to alternatives.
+subject:
+  name: Gregory Maxwell
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/12
+  type: forum
+  title: "Hashcover: safeguard ECC break with mimimal change"
+  date: 2026-12-12
+  retrieved: 2026-12-14
+  quote: a non-opt-in-tripwire\* is an unacceptable concession to tokenomics
+    fulled freeze proposals which adds needless technical and political
+    complexity
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

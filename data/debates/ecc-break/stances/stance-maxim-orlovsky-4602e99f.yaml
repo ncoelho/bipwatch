@@ -1,0 +1,22 @@
+id: stance-maxim-orlovsky-4602e99f
+debate: ecc-break
+approach: hashcover
+stance: concept-ack
+statement: Maxim Orlovsky agrees with Hashcover's simple, minimal approach to
+  the upgrade and adds that it could be modular. They also suggest building it
+  on their P2ST output type instead of P2MR.
+subject:
+  name: Maxim Orlovsky
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/3
+  type: forum
+  title: "Hashcover: safeguard ECC break with mimimal change"
+  date: 2026-12-11
+  retrieved: 2026-12-14
+  quote: I do agree with simplicity approach to the upgrade.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,23 @@
+id: stance-sjors-provoost-9001687b
+debate: ecc-break
+approach: hashcover
+stance: concept-ack
+statement: Sjors Provoost leans toward leaving the larger elliptic curve out for
+  now and adding it later. They question whether doubling the key size buys much
+  if secp256k1 has a serious problem, and note that SHRINCS combined with
+  secp256k1 is likely easier to implement than a new curve.
+subject:
+  name: Sjors Provoost
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/21
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-08
+  retrieved: 2026-12-14
+  quote: Going even further, it might be better to add the larger EC curve later.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

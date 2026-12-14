@@ -1,0 +1,27 @@
+id: stance-calle-e65c572f
+debate: ecc-break
+approach: joint
+stance: nack
+statement: Calle objects to the joint design's plan to disable secp256k1
+  spending in the new output type, calling it too close to confiscation and
+  arguing that whether new outputs use secp256k1 is the user's choice, not the
+  protocol's. They still support upgrading to a bigger curve or adding
+  post-quantum signatures.
+subject:
+  name: calle
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/20
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-08
+  retrieved: 2026-12-14
+  quote: NACK. this is too close to confiscation. old outputs won't be confiscated
+    / frozen, so I presume the idea here is to prevent from new outputs to use
+    secp256k1 which I think is not the protocol's decision to make but the
+    user's.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: stance-shehzanmaredia-3689da63
+debate: ecc-break
+approach: joint
+stance: nack
+statement: Shehzan Maredia objects to the joint design's rule that secp256k1 may
+  only be used combined with another scheme. They argue that a standalone
+  secp256k1 leaf must be in this fork so wallets can migrate safely without
+  first shipping new signing code, and that there is no evidence the curve is
+  broken.
+subject:
+  name: shehzanmaredia
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/205
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-11
+  retrieved: 2026-12-14
+  quote: Unless there's evidence that secp256k1 is broken or seriously unsafe, the
+    industry isn't going to be comfortable leaving it out for now.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

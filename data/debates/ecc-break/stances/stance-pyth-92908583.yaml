@@ -1,0 +1,25 @@
+id: stance-pyth-92908583
+debate: ecc-break
+approach: two-phases
+stance: concept-ack
+statement: pyth defends the two-phase plan. They argue that even before new
+  cryptography is enabled, the first phase protects Taproot users who move to
+  the new output structure from long-range attacks and gives tools against
+  short-range ones.
+subject:
+  name: pyth
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/a-two-phases-approach-to-the-potential-cryptography-upgrade/3495/11
+  type: forum
+  title: A two phases approach to the potential cryptography upgrade
+  date: 2026-12-11
+  retrieved: 2026-12-14
+  quote: it at least from my pov protect current taproot users that accept to move
+    in a p2mr structure from long range attack, and give some tools to mitigate
+    some short range attacks
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

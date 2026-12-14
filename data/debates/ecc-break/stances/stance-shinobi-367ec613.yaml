@@ -1,0 +1,25 @@
+id: stance-shinobi-367ec613
+debate: ecc-break
+approach: opt-in-tripwire
+stance: conditional
+condition: The tripwire stays truly opt-in, so users who want to keep secp256k1
+  spending can do so (no later switch to mandatory).
+statement: Shinobi says they would have no issue with a tripwire as long as it
+  is opt-in and users who want to keep secp256k1 can.
+subject:
+  name: shinobi
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/36
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-08
+  retrieved: 2026-12-14
+  quote: I personally wouldn't have an issue with a tripwire existing in abstract
+    as long as it was opt-in in a way where users who wished to retain ECC/256k1
+    could if they chose to
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

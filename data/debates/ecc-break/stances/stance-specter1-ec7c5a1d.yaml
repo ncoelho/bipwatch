@@ -1,0 +1,27 @@
+id: stance-specter1-ec7c5a1d
+debate: ecc-break
+approach: joint
+stance: conditional
+condition: The switch-off of secp256k1 is left out of consensus or made an
+  explicit opt-in, and plain secp256k1 stays available as an opt-in leaf.
+statement: Specter1 backs the joint design's use of P-521 as the cheap default
+  and its SHRINCS + P-521 hybrid for savings, since both signatures must verify.
+  They want secp256k1 kept as an opt-in leaf rather than switched off by
+  consensus.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/27
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-08
+  retrieved: 2026-12-14
+  quote: SHRINCS + P-521 as the hybrid for savings, as in the design. Both
+    signatures must verify, so a bug or a break on either side alone isn't
+    enough to steal funds
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

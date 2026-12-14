@@ -1,0 +1,25 @@
+id: stance-pyth-820b4010
+debate: ecc-break
+approach: two-phases
+stance: concept-ack
+statement: pyth defends the two-phase approach as a way to move quickly while
+  keeping risks measured, warning that rushing the remaining work could be
+  catastrophic. They also say application developers need time to implement and
+  test before the specs are frozen.
+subject:
+  name: pyth
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/a-two-phases-approach-to-the-potential-cryptography-upgrade/3495/8
+  type: forum
+  title: A two phases approach to the potential cryptography upgrade
+  date: 2026-12-11
+  retrieved: 2026-12-14
+  quote: I believe that rushing what remains to do could have catastrophic
+    consequences, the only advantage of a 2 phase approach is to go faster with
+    measured risks.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,24 @@
+id: stance-shinobi-176e1f6d
+debate: ecc-break
+approach: joint
+stance: nack
+statement: Shinobi objects to the expectation of switching off elliptic-curve
+  spending in the new output type. They argue that it fails its own goal of
+  protecting people, because old output types stay available and many people
+  will simply keep their coins there.
+subject:
+  name: shinobi
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/39
+  type: forum
+  title: The need for an expectation of ECC disabling in new output types
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: Your entire line of argumentation is "To get people to not be vulnerable
+    any more", this proposal COMPLETELY FAILS.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

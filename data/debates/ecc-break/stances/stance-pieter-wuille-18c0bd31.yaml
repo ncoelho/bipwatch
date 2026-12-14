@@ -1,0 +1,25 @@
+id: stance-pieter-wuille-18c0bd31
+debate: ecc-break
+approach: hashcover
+stance: nack
+statement: Pieter Wuille objects to an output type with no tripwire. Pieter
+  Wuille argues that wallet developers could then skip implementing SHRINCS
+  branches entirely, and that if this happens at scale it puts everyone in a
+  dangerous position.
+subject:
+  name: Pieter Wuille
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/3
+  type: forum
+  title: The need for an expectation of ECC disabling in new output types
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: The non-tripwired version is usable without implementing SHRINCS branches
+    at all, and I expect many not to do so, because they feel they still have
+    enough time.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

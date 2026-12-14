@@ -1,0 +1,23 @@
+id: stance-kaixuanz-c15b8924
+debate: ecc-break
+approach: joint
+stance: concept-ack
+statement: KaixuanZ backs Pieter Wuille's proposal, in which elliptic-curve
+  spending is expected to be switched off only in the new output type. They see
+  it as a reasonable transition path that keeps EC paths available meanwhile and
+  gives protocols like Spark and Ark time to develop post-quantum alternatives.
+subject:
+  name: KaixuanZ
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/86
+  type: forum
+  title: The need for an expectation of ECC disabling in new output types
+  date: 2026-12-13
+  retrieved: 2026-12-14
+  quote: I think sipa’s proposal already provides a reasonable transition path.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

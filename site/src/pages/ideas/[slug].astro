@@ -1,8 +1,10 @@
 ---
-import { loadDebates, type Debate } from '@bipwatch/data';
+import { loadDebateStances, loadDebates, type Debate } from '@bipwatch/data';
+import DebatePositions from '../../components/DebatePositions.astro';
+import SentimentBar from '../../components/SentimentBar.astro';
 import Base from '../../layouts/Base.astro';
 import { bipHref } from '../../lib/view.ts';
-import { RECEPTION, STANCE, day, handles, isPending } from '../../lib/debates.ts';
+import { RECEPTION, STANCE, day, handles, isPending, shortHandles, split } from '../../lib/debates.ts';
 
 // One debate: the problem, the approaches on one spectrum, side by side on
 // the points they differ on, each with quotes from the threads, then what
@@ -16,44 +18,56 @@ const main = d.spectrum.positions.filter((p) => !p.aside);
 const asides = d.spectrum.positions.filter((p) => p.aside);
 const at = (key: string) => d.approaches.filter((a) => a.position === key);
 const ordered = [...main, ...asides].flatMap((p) => at(p.key));
+const stances = loadDebateStances(d.slug);
+const stancesOf = (id: string) => stances.filter((s) => s.approach === id);
+const tally = (id: string) => split(stancesOf(id));
 const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key === key)?.label ?? key;
 ---
 <Base title={`${d.title} · Ideas · BipWatch`} current="ideas" noindex description={d.question}>
   <div class="shell page" data-pagefind-ignore="all">
     <header class="intro">
       <a class="back" href="/ideas/">← Ideas</a>
-      <span class="eyebrow">Debate · {d.approaches.length} approaches</span>
+      <div class="toprow">
+        <span class="eyebrow">Debate · {d.approaches.length} approaches · updated {day(d.updated).replace(/ \d{4}$/, "")}</span>
+        {isPending(d) && <span class="pill warn" title="Written by a model from archived threads; nobody has reviewed it yet">Pending review</span>}
+      </div>
       <h1>{d.title}</h1>
       <p class="q">{d.question}</p>
-      <p class="muted">{d.summary}</p>
-      <p class="meta muted">
-        Since {day(d.started)} · updated {day(d.updated)}
-        {isPending(d) && <> · <span class="warn" title="Written by a model from archived threads; nobody has reviewed it yet">pending review</span></>}
-      </p>
-      {(d.related_bips?.length || d.context?.length) && (
-        <ul class="links">
-          {d.related_bips?.map((n) => <li><a href={bipHref(n)}>BIP {n}</a></li>)}
-          {d.context?.map((c) => <li><a href={c.url} rel="noopener">{c.label} ↗</a></li>)}
-        </ul>
-      )}
+      <details class="bg">
+          <summary><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>Background and links</summary>
+          <p>{d.summary}</p>
+          <p class="small">Followed since {day(d.started)}.</p>
+          {(d.related_bips?.length || d.context?.length) && (
+            <ul class="links">
+              {d.related_bips?.map((n) => <li><a href={bipHref(n)}>BIP {n}</a></li>)}
+              {d.context?.map((c) => <li><a href={c.url} rel="noopener">{c.label} ↗</a></li>)}
+            </ul>
+          )}
+      </details>
     </header>
 
     <section aria-labelledby="spec-h" class="block">
       <h2 id="spec-h">{d.spectrum.label}</h2>
       <div class="spectrum" style={`--cols: ${main.length}`}>
-        {main.map((p) => (
-          <div class="lane">
-            <h3 class="lanehead">{p.label}</h3>
+        {main.map((p, i) => (
+          <div class:list={['stop', { last: i === main.length - 1 }]} style={`--i: ${i}`}>
+            <h3 class="stoplabel">{p.label}</h3>
+            <div class="node" aria-hidden="true"><span></span></div>
             <ul class="stack">
-              {at(p.key).map((a) => (
-                <li>
-                  <a class="acard" href={`#a-${a.id}`}>
-                    <span class="aname">{a.name}</span>
-                    <span class="aby muted">{handles(a.by)} · {day(a.date)}</span>
-                    <span class={`pill ${RECEPTION[a.reception].cls}`}>{RECEPTION[a.reception].label}</span>
-                  </a>
-                </li>
-              ))}
+              {at(p.key).map((a) => {
+                const minor = a.reception === 'little' && tally(a.id).people === 0;
+                return (
+                  <li>
+                    <a class:list={['acard', { minor }]} href={`#a-${a.id}`}>
+                      <span class="aname">{a.name}</span>
+                      <span class="aby muted" title={handles(a.by)}>{shortHandles(a.by)} · {day(a.date)}{minor && <> · little discussion</>}</span>
+                      {!minor && (tally(a.id).people > 0
+                        ? <SentimentBar stances={stancesOf(a.id)} compact />
+                        : <span class={`pill ${RECEPTION[a.reception].cls}`}>{RECEPTION[a.reception].label}</span>)}
+                    </a>
+                  </li>
+                );
+              })}
               {!at(p.key).length && <li class="empty muted">None yet</li>}
             </ul>
           </div>
@@ -64,18 +78,27 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
       </div>
       {asides.map((p) => at(p.key).length > 0 && (
         <div class="aside">
-          <span class="lanehead">{p.label}</span>
-          {at(p.key).map((a) => (
-            <a class="acard row" href={`#a-${a.id}`}>
-              <span class="aname">{a.name}</span>
-              <span class="aby muted">{handles(a.by)} · {day(a.date)}</span>
-              <span class={`pill ${RECEPTION[a.reception].cls}`}>{RECEPTION[a.reception].label}</span>
-            </a>
-          ))}
+          <span class="stoplabel">{p.label}</span>
+          {at(p.key).map((a) => {
+            const minor = a.reception === 'little' && tally(a.id).people === 0;
+            return (
+              <a class:list={['acard', 'row', { minor }]} href={`#a-${a.id}`}>
+                <span class="aname">{a.name}</span>
+                <span class="aby muted" title={handles(a.by)}>{shortHandles(a.by)} · {day(a.date)}{minor && <> · little discussion</>}</span>
+                {!minor && (tally(a.id).people > 0
+                  ? <SentimentBar stances={stancesOf(a.id)} compact />
+                  : <span class={`pill ${RECEPTION[a.reception].cls}`}>{RECEPTION[a.reception].label}</span>)}
+              </a>
+            );
+          })}
         </div>
       ))}
-      <p class="muted small">How each approach was received is a reading of the replies in its threads, not a count.</p>
+      <p class="muted small">{stances.length
+        ? <>Bars count the people who stated a position on each approach, by their latest one (<a href="#stand">where people stand</a>). Approaches nobody took a position on show a reading of the replies instead.</>
+        : 'How each approach was received is a reading of the replies in its threads, not a count.'}</p>
     </section>
+
+    <DebatePositions debate={d} stances={stances} order={ordered} />
 
     <section aria-labelledby="side-h" class="block">
       <h2 id="side-h">Side by side</h2>
@@ -88,7 +111,19 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
             {ordered.map((a) => (
               <tr>
                 <th scope="row"><a href={`#a-${a.id}`}>{a.name}</a></th>
-                {d.axes.map((x) => <td>{a.values[x.key]}</td>)}
+                {d.axes.map((x) => {
+                  const lv = a.levels?.[x.key];
+                  return (
+                    <td>
+                      <span class="cell">
+                        {x.scale && (lv === undefined
+                          ? <span class="mark na" title="Does not apply" aria-label="Does not apply">–</span>
+                          : <svg class={`mark l${lv}`} viewBox="0 0 16 16" width="16" height="16" role="img" aria-label={x.scale[lv]}><title>{x.scale[lv]}</title><circle cx="8" cy="8" r="6.5" /><path d={lv === 2 ? 'M8 1.5a6.5 6.5 0 1 1 0 13a6.5 6.5 0 1 1 0-13z' : lv === 1 ? 'M8 1.5a6.5 6.5 0 0 1 0 13z' : ''} /></svg>)}
+                        <span>{a.values[x.key]}</span>
+                      </span>
+                    </td>
+                  );
+                })}
               </tr>
             ))}
           </tbody>
@@ -111,6 +146,7 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
           </header>
           <p>{a.summary}</p>
           <p class="recv"><span class={`pill ${RECEPTION[a.reception].cls}`}>{RECEPTION[a.reception].label}</span> <span class="muted">{a.reception_note}</span></p>
+          {tally(a.id).people > 0 && <div class="abar"><SentimentBar stances={stancesOf(a.id)} /></div>}
           <ul class="quotes">
             {a.quotes.map((q) => (
               <li>
@@ -156,29 +192,62 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
 </Base>
 
 <style>
-  .page { padding-block: 32px 80px; display: flex; flex-direction: column; gap: 44px; }
-  .intro { display: flex; flex-direction: column; gap: 10px; max-width: 780px; }
+  .page { padding-block: 24px 80px; display: flex; flex-direction: column; gap: 36px; }
+  .intro { display: flex; flex-direction: column; gap: 6px; max-width: 680px; }
   .back { font-size: 14px; color: var(--muted); text-decoration: none; }
   .back:hover { color: var(--fg); }
-  .intro h1 { font-size: clamp(30px, 4.6vw, 44px); line-height: 1.08; letter-spacing: -0.02em; }
-  .q { font-size: 19px; color: var(--fg-2); line-height: 1.4; }
+  .intro h1 { font-size: clamp(26px, 3.4vw, 34px); line-height: 1.1; letter-spacing: -0.02em; }
+  .q { font-size: 16px; color: var(--fg-2); line-height: 1.45; }
+  .bg { font-size: 14px; color: var(--muted); line-height: 1.5; }
+  .toprow { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; }
+  .bg summary { cursor: pointer; width: fit-content; min-height: 32px; display: flex; align-items: center; gap: 6px; color: var(--link); font-size: 13.5px; list-style: none; }
+  .bg summary::-webkit-details-marker { display: none; }
+  .bg summary svg { transition: transform 0.15s; }
+  .bg[open] summary svg { transform: rotate(90deg); }
+
+  .bg[open] summary { margin-bottom: 4px; }
+  .bg .links { margin-top: 8px; }
   .meta, .small { font-size: 13px; }
   .warn { color: var(--warn); }
   .links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; }
   .block { display: flex; flex-direction: column; gap: 14px; }
   .block h2 { font-size: 20px; }
-  .spectrum { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 12px; }
-  .lane { background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-  .lanehead { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0.01em; }
-  .stack { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-  .acard { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 14px; background: var(--inset); border: 1px solid transparent; border-radius: 10px; color: inherit; text-decoration: none; }
+  /* The spectrum: a track with one node per position, the approaches at a
+     position stacked above its node, the position's name below. */
+  .spectrum { position: relative; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 0 14px; }
+  .stop { display: grid; grid-template-rows: auto auto 1fr; gap: 10px; min-width: 0; }
+  .stack { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; justify-content: flex-start; gap: 8px; }
+  .node { display: flex; justify-content: center; position: relative; height: 22px; align-items: center; }
+  /* Each stop draws its piece of the track, from the gap's middle on each side
+     (half of 14px), so the line runs node to node whatever the heights. */
+  .node::before { content: ''; position: absolute; top: calc(100% - 2px); height: 12px; width: 2px; left: calc(50% - 1px); background: var(--line-strong); }
+  .node::after { content: ''; position: absolute; top: calc(50% - 2px); height: 4px; left: -7px; right: -7px; background: color-mix(in srgb, var(--from-c) calc(100% - var(--t) * 100%), var(--to-c)); opacity: 0.6; }
+  .stop:first-child .node::after { left: 50%; }
+  .stop.last .node::after { right: 50%; }
+  .node span { width: 18px; height: 18px; border-radius: 50%; background: var(--card); border: 4px solid color-mix(in srgb, var(--from-c) calc(100% - var(--t) * 100%), var(--to-c)); position: relative; z-index: 1; }
+  .spectrum { --from-c: #59C3F0; --to-c: #FF8A5B; }
+  .stop { --t: calc(var(--i) / max(1, var(--cols) - 1)); }
+  .stoplabel { font-size: 13.5px; font-weight: 600; color: var(--fg-2); text-align: center; min-height: 20px; }
+  .acard { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 14px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 12px; color: inherit; text-decoration: none; }
   .acard:hover, .acard:focus-visible { border-color: var(--line-strong); background: var(--card); }
   .acard.row { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+  .acard.row :global(.sbar) { width: auto; flex: 1 1 200px; }
   .aname { font-weight: 600; font-size: 16px; }
   .aby { font-size: 12.5px; }
-  .empty { font-size: 13px; padding: 4px 2px; }
-  .ends { grid-column: 1 / -1; display: flex; justify-content: space-between; font-size: 12.5px; border-top: 1px solid var(--line); padding-top: 8px; }
+  .empty { font-size: 13px; padding: 4px 2px; text-align: center; }
+  .ends { grid-column: 1 / -1; order: -1; display: flex; justify-content: space-between; font-size: 12.5px; padding-bottom: 8px; }
+  .acard.minor { padding: 8px 12px; gap: 2px; background: transparent; border-style: dashed; }
+  .acard.minor .aname { font-size: 14px; font-weight: 550; color: var(--fg-2); }
+  .acard.minor .aby { font-size: 12px; }
+  .acard.row.minor { gap: 2px 10px; align-items: baseline; }
   .aside { display: flex; flex-direction: column; gap: 8px; padding: 14px; border: 1px dashed var(--line-strong); border-radius: 14px; }
+  .aside .stoplabel { text-align: left; }
+  .cell { display: inline-flex; align-items: flex-start; gap: 8px; }
+  .mark { flex: none; margin-top: 2px; }
+  .mark circle { fill: none; stroke: var(--fg-2); stroke-width: 1.6; }
+  .mark path { fill: var(--fg-2); }
+  .mark.na { width: 16px; text-align: center; color: var(--faint); }
+  .abar { max-width: 420px; }
   .scroll { overflow-x: auto; border: 1px solid var(--panel-border); border-radius: 14px; background: var(--panel); }
   table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 14px; }
   th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -203,7 +272,17 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
   .points li { display: flex; flex-direction: column; gap: 8px; }
   .foot { max-width: 780px; }
   @media (max-width: 860px) {
-    .spectrum { grid-template-columns: minmax(0, 1fr); }
+    /* The track turns vertical: nodes down the left, cards beside them. */
+    .spectrum { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-left: 30px; }
+    .spectrum::before { content: ''; position: absolute; left: 9px; top: 10px; bottom: 10px; width: 4px; border-radius: 4px; background: linear-gradient(180deg, #59C3F0, #FF8A5B); opacity: 0.6; }
+    .node::after { display: none; }
+    .stop { grid-template-rows: auto auto; grid-template-columns: minmax(0, 1fr); position: relative; }
+    .node { position: absolute; left: -30px; top: 0; width: 22px; }
+    .node::before { display: none; }
+    .stoplabel { order: -1; text-align: left; }
+    .stack { justify-content: flex-start; }
+    .empty { text-align: left; }
+    .ends { display: none; }
     .two { grid-template-columns: minmax(0, 1fr); }
     .quotes li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   }

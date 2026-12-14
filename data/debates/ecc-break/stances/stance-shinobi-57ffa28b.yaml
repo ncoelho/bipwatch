@@ -1,0 +1,23 @@
+id: stance-shinobi-57ffa28b
+debate: ecc-break
+approach: curve-first
+stance: nack
+statement: Shinobi opposes adding a new output type without SHRINCS support from
+  the start. They argue it would force two migrations, and that in the meantime
+  it only raises attack cost without offering anything materially new.
+subject:
+  name: shinobi
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/23
+  type: forum
+  title: Why Bitcoin needs to move off secp256k1 quickly
+  date: 2026-12-12
+  retrieved: 2026-12-14
+  quote: I very much do not like this backsliding towards implementing a new
+    address type without even doing SHRINCS support in the initial version.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

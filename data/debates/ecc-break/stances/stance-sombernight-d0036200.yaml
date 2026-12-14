@@ -1,0 +1,22 @@
+id: stance-sombernight-d0036200
+debate: ecc-break
+approach: joint
+stance: approach-ack
+statement: SomberNight backs the joint design's choice of the P-521 curve,
+  calling it reasonable and mature. SomberNight only asks whether ECDSA or
+  Schnorr signatures would be used on it.
+subject:
+  name: SomberNight
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/191
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-11
+  retrieved: 2026-12-14
+  quote: I think P-521 is a perfectly reasonable mature choice.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

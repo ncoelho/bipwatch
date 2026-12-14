@@ -1,0 +1,25 @@
+id: stance-specter1-940357e6
+debate: ecc-break
+approach: joint
+stance: approach-ack
+statement: "Specter1 backs a layout matching the joint design: secp256k1 allowed
+  only combined with another scheme, P-521 + secp256k1 as the cheap everyday
+  leaf that the tripwire can cut, and a SHRINCS hybrid as the post-quantum leaf.
+  Specter1 argues each part covers the other's weakness at small cost."
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/185
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-11
+  retrieved: 2026-12-14
+  quote: P-521 + secp256k1 as the cheap everyday leaf it keeps secp256k1 track
+    record without depending on it alone, for a few dozen extra bytes, and the
+    tripwire can cut it.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

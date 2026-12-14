@@ -1,0 +1,24 @@
+id: stance-specter1-03319ba5
+debate: ecc-break
+approach: joint
+stance: concept-ack
+statement: Specter1 defends the Tripwire that switches off elliptic-curve
+  spending. They argue it only cuts ECC once ECC is already broken, and that it
+  gives almost every P2MR coin a SHRINCS way out, which limits victims.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/some-thoughts-on-tripwire/3527/4
+  type: forum
+  title: Some thoughts on Tripwire
+  date: 2026-12-11
+  retrieved: 2026-12-14
+  quote: Almost every P2MR coin will have a SHRINCS way out because of the
+    tripwire, keys that were never revealed can't be attacked, and once ECC is
+    cut, exposed keys are useless to the attacker.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

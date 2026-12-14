@@ -1,0 +1,24 @@
+id: stance-fjahr-681f2907
+debate: ecc-break
+approach: joint
+stance: nack
+statement: fjahr opposes the joint design's Tripwire. They argue that P2MR does
+  not expose public keys before spending, which removes the main reason for it,
+  and that it could push users to stay on older outputs. They favor a variant of
+  the design without the Tripwire.
+subject:
+  name: fjahr
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/144
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-10
+  retrieved: 2026-12-14
+  quote: Since pubkeys are not exposed on chain before spend with P2MR, I think
+    the main argument for tripwire is gone.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null
