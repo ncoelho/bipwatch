@@ -29,6 +29,16 @@ const shown = (a: Debate['approaches'][number]) => {
   return [own, reply].filter((q, i, all): q is NonNullable<typeof q> => !!q && all.indexOf(q) === i);
 };
 const rest = (a: Debate['approaches'][number]) => a.quotes.filter((q) => !shown(a).includes(q));
+// The main approaches: the three most people took a position on (or, before
+// any stances, the ones whose replies were more than "little discussion").
+// The rest get quieter cards and stay out of the coin path.
+const MAIN = 3;
+const mainIds = new Set(
+  stances.length
+    ? [...d.approaches].sort((x, y) => tally(y.id).people - tally(x.id).people).slice(0, MAIN).map((a) => a.id)
+    : d.approaches.filter((a) => a.reception !== 'little').map((a) => a.id),
+);
+const isMinor = (a: Debate['approaches'][number]) => !mainIds.has(a.id);
 const hasPath = !!d.path_stages?.length && d.approaches.some((a) => a.path);
 const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key === key)?.label ?? key;
 ---
@@ -64,12 +74,12 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
             <div class="node" aria-hidden="true"><span></span></div>
             <ul class="stack">
               {at(p.key).map((a) => {
-                const minor = a.reception === 'little' && tally(a.id).people === 0;
+                const minor = isMinor(a);
                 return (
                   <li>
                     <a class:list={['acard', { minor }]} href={`#a-${a.id}`}>
                       <span class="aname">{a.name}</span>
-                      <span class="aby muted" title={handles(a.by)}>{shortHandles(a.by)} · {day(a.date)}{minor && <> · little discussion</>}</span>
+                      <span class="aby muted" title={handles(a.by)}>{shortHandles(a.by)} · {day(a.date)}{minor && <> · {tally(a.id).people ? `${tally(a.id).people} ${tally(a.id).people === 1 ? 'person' : 'people'}: ${tally(a.id).parts.join(', ')}` : 'little discussion'}</>}</span>
                       {!minor && (tally(a.id).people > 0
                         ? <SentimentBar stances={stancesOf(a.id)} compact />
                         : <span class={`pill ${RECEPTION[a.reception].cls}`}>{RECEPTION[a.reception].label}</span>)}
@@ -89,11 +99,11 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
         <div class="aside">
           <span class="stoplabel">{p.label}</span>
           {at(p.key).map((a) => {
-            const minor = a.reception === 'little' && tally(a.id).people === 0;
+            const minor = isMinor(a);
             return (
               <a class:list={['acard', 'row', { minor }]} href={`#a-${a.id}`}>
                 <span class="aname">{a.name}</span>
-                <span class="aby muted" title={handles(a.by)}>{shortHandles(a.by)} · {day(a.date)}{minor && <> · little discussion</>}</span>
+                <span class="aby muted" title={handles(a.by)}>{shortHandles(a.by)} · {day(a.date)}{minor && <> · {tally(a.id).people ? `${tally(a.id).people} ${tally(a.id).people === 1 ? 'person' : 'people'}: ${tally(a.id).parts.join(', ')}` : 'little discussion'}</>}</span>
                 {!minor && (tally(a.id).people > 0
                   ? <SentimentBar stances={stancesOf(a.id)} compact />
                   : <span class={`pill ${RECEPTION[a.reception].cls}`}>{RECEPTION[a.reception].label}</span>)}
@@ -140,7 +150,7 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
 
     <DebatePositions debate={d} stances={stances} order={ordered} />
 
-    <CoinPath debate={d} order={ordered} />
+    <CoinPath debate={d} order={ordered.filter((a) => mainIds.has(a.id))} others={ordered.filter(isMinor)} />
 
     {!hasPath && <section aria-labelledby="side-h" class="block">
       <h2 id="side-h">Side by side</h2>
@@ -270,7 +280,8 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
   .aby { font-size: 12.5px; }
   .empty { font-size: 13px; padding: 4px 2px; text-align: center; }
   .ends { grid-column: 1 / -1; order: -1; display: flex; justify-content: space-between; font-size: 12.5px; padding-bottom: 8px; }
-  .acard.minor { padding: 8px 12px; gap: 2px; background: transparent; border-style: dashed; }
+  .acard.minor { padding: 8px 12px; gap: 2px; background: transparent; border: 1px dashed var(--line-strong); }
+  .acard.minor:hover, .acard.minor:focus-visible { background: transparent; border-color: var(--muted); }
   .acard.minor .aname { font-size: 14px; font-weight: 550; color: var(--fg-2); }
   .acard.minor .aby { font-size: 12px; }
   .acard.row.minor { gap: 2px 10px; align-items: baseline; }
