@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { parse } from 'yaml';
-import type { BipBundle, BipRecord, Claim, Fixes, Freshness, NeedsAssessment, People, PrStates, Road, SpecHistory, Topics, WeekData, LeadStory } from './types.ts';
+import type { BipBundle, BipRecord, Claim, Fixes, Freshness, NeedsAssessment, People, PrStates, Road, SpecHistory, Topics, WeekData, LeadStory, Debate } from './types.ts';
 
 export * from './types.ts';
 export { dataChecks, type DataCheck } from './checks.ts';
@@ -109,6 +109,16 @@ export function loadLead(on = new Date(), maxAgeDays = 7, dataDir = findDataDir(
     .sort()
     .at(-1);
   return name ? readYaml<LeadStory>(join(dir, name)) : null;
+}
+
+/** Every debate in data/debates, most recently updated first. */
+export function loadDebates(dataDir = findDataDir()): Debate[] {
+  const dir = join(dataDir, 'debates');
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((f) => f.endsWith('.yaml'))
+    .map((f) => readYaml<Debate>(join(dir, f)))
+    .sort((a, b) => b.updated.localeCompare(a.updated) || a.slug.localeCompare(b.slug));
 }
 
 /** data/people.yaml, or an empty list. */

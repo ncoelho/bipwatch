@@ -340,3 +340,46 @@ export interface LeadStory {
   basis?: { status: string; merged: boolean };
   provenance: Provenance;
 }
+
+/** A quote in a debate: verbatim from the post at `url`. */
+export interface DebateQuote {
+  text: string;
+  by: string;
+  url: string;
+  stance?: 'describes' | 'for' | 'against' | 'question';
+}
+
+/** data/debates/<slug>.yaml: one problem and the competing ideas that answer it, for /ideas/<slug>/. */
+export interface Debate {
+  slug: string;
+  title: string;
+  question: string;
+  summary: string;
+  started: string;
+  updated: string;
+  related_bips?: number[];
+  context?: { label: string; url: string }[];
+  /** The question that best separates the approaches, drawn as columns; an aside position shows below them. */
+  spectrum: { label: string; from?: string; to?: string; positions: { key: string; label: string; aside?: boolean }[] };
+  /** The points the approaches differ on; every approach has a value for each key. */
+  axes: { key: string; label: string }[];
+  approaches: {
+    id: string;
+    name: string;
+    by: string[];
+    by_note?: string;
+    date: string;
+    url: string;
+    summary: string;
+    /** A key from spectrum.positions. */
+    position: string;
+    values: Record<string, string>;
+    /** A reading of the replies, not a count. */
+    reception: 'supportive' | 'mixed' | 'polarised' | 'little';
+    reception_note: string;
+    quotes: DebateQuote[];
+  }[];
+  settled: { text: string; quote?: DebateQuote }[];
+  open: { text: string; quote?: DebateQuote }[];
+  provenance: Provenance;
+}

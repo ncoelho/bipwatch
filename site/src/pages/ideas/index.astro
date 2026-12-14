@@ -1,0 +1,79 @@
+---
+import { loadDebates } from '@bipwatch/data';
+import Base from '../../layouts/Base.astro';
+import { RECEPTION, day, isPending } from '../../lib/debates.ts';
+
+// Ideas before they have a BIP number. For now the debates: one problem with
+// several competing answers, curated from the archive (docs/plans/ideas.md,
+// step 1). The board of single ideas comes with detection (step 3).
+// Unlisted for now (owner, 2026-12-14): no nav item, noindex and left out of
+// search, so only people with the URL find it.
+const debates = loadDebates();
+---
+<Base title="Ideas · BipWatch" current="ideas" noindex description="Proposals for Bitcoin that do not have a BIP number yet: what they are, how they differ and how they are being received.">
+  <div class="shell page" data-pagefind-ignore="all">
+    <header class="intro">
+      <span class="eyebrow">Before a BIP number</span>
+      <h1>Ideas being argued out</h1>
+      <p class="muted">Proposals that are still threads on Delving Bitcoin and the bitcoin-dev list. Where several ideas answer the same problem, BipWatch puts them side by side: what each one does, and how people have received it.</p>
+    </header>
+
+    <section aria-labelledby="debates-h">
+      <h2 id="debates-h" class="sh">Debates</h2>
+      <ul class="debates">
+        {debates.map((d) => {
+          const main = d.spectrum.positions.filter((p) => !p.aside);
+          return (
+            <li>
+              <a class="debate" href={`/ideas/${d.slug}/`}>
+                <div class="row">
+                  <span class="muted small">Since {day(d.started)} · updated {day(d.updated)}</span>
+                  {isPending(d) && <span class="pill warn" title="Written by a model from archived threads; nobody has reviewed it yet">Pending review</span>}
+                </div>
+                <h3>{d.title}</h3>
+                <p class="q">{d.question}</p>
+                <div class="spread" aria-label={`${d.approaches.length} approaches`}>
+                  {main.map((p) => {
+                    const here = d.approaches.filter((a) => a.position === p.key);
+                    return (
+                      <div class="col">
+                        <span class="lab">{p.label}</span>
+                        <ul class="names">{here.map((a) => <li><span class={`dot ${RECEPTION[a.reception].cls}`} aria-hidden="true"></span>{a.name}</li>)}</ul>
+                      </div>
+                    );
+                  })}
+                </div>
+                <span class="more">{d.approaches.length} approaches compared →</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+
+    <p class="muted small note">Coming next: every active pre-BIP thread, found in the archive each night, with the most discussed first.</p>
+  </div>
+</Base>
+
+<style>
+  .page { padding-block: 40px 80px; display: flex; flex-direction: column; gap: 36px; }
+  .intro { display: flex; flex-direction: column; gap: 10px; max-width: 780px; }
+  .intro h1 { font-size: clamp(30px, 4.6vw, 44px); line-height: 1.08; letter-spacing: -0.02em; }
+  .sh { font-size: 20px; margin-bottom: 14px; }
+  .debates { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .debate { display: flex; flex-direction: column; gap: 12px; padding: 22px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px; color: inherit; text-decoration: none; transition: background-color 160ms ease, border-color 160ms ease; }
+  .debate:hover, .debate:focus-visible { background: var(--card); border-color: var(--line-strong); }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .small { font-size: 13px; }
+  .debate h3 { font-size: 24px; line-height: 1.2; }
+  .q { color: var(--fg-2, var(--muted)); max-width: 780px; }
+  .spread { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+  .col { padding: 12px 14px; background: var(--inset); border-radius: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .lab { font-size: 12.5px; color: var(--muted); }
+  .names { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 14.5px; }
+  .names li { display: flex; align-items: center; gap: 8px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--faint); flex: none; }
+  .dot.good { background: var(--good); } .dot.warn { background: var(--warn); } .dot.accent { background: var(--accent); }
+  .more { color: var(--link); font-size: 14px; }
+  .note { max-width: 780px; }
+</style>

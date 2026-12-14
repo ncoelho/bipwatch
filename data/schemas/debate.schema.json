@@ -1,0 +1,303 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bipwatch.com/schemas/debate.schema.json",
+  "title": "Debate",
+  "description": "One problem and the competing ideas that answer it, before any of them has a BIP number. Shown on /ideas/<slug>/. Model-written from archived threads and pending review until a person sets provenance.reviewed_by. Every quote is verbatim from the post at its url; `npm run debate-quotes` checks them against the archive. debates/<slug>.yaml.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "slug",
+    "title",
+    "question",
+    "summary",
+    "started",
+    "updated",
+    "spectrum",
+    "axes",
+    "approaches",
+    "settled",
+    "open",
+    "provenance"
+  ],
+  "$defs": {
+    "quote": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "by",
+        "url"
+      ],
+      "properties": {
+        "text": {
+          "description": "Verbatim from the post at url.",
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 300
+        },
+        "by": {
+          "description": "The poster's handle in that forum.",
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "stance": {
+          "description": "describes: the proposer explains it. for / against / question: a reply's position.",
+          "enum": [
+            "describes",
+            "for",
+            "against",
+            "question"
+          ]
+        }
+      }
+    },
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "quote": {
+          "$ref": "#/$defs/quote"
+        }
+      }
+    }
+  },
+  "properties": {
+    "slug": {
+      "description": "Also the file name.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "question": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 800
+    },
+    "started": {
+      "type": "string",
+      "format": "date"
+    },
+    "updated": {
+      "type": "string",
+      "format": "date"
+    },
+    "related_bips": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "uniqueItems": true
+    },
+    "context": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "url"
+        ],
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "spectrum": {
+      "description": "The one question that best separates the approaches, drawn as columns on the page. Positions run left to right; an aside position is shown below the columns, for approaches about something else.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "positions"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "from": {
+          "description": "Caption for the left end.",
+          "type": "string",
+          "maxLength": 40
+        },
+        "to": {
+          "description": "Caption for the right end.",
+          "type": "string",
+          "maxLength": 40
+        },
+        "positions": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "label"
+            ],
+            "properties": {
+              "key": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]+$"
+              },
+              "label": {
+                "type": "string",
+                "maxLength": 60
+              },
+              "aside": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    "axes": {
+      "description": "The points the approaches differ on; each approach gives a value for every key.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "label"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "label": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "approaches": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "by",
+          "date",
+          "url",
+          "summary",
+          "position",
+          "values",
+          "reception",
+          "reception_note",
+          "quotes"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "by": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "by_note": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "date": {
+            "description": "When it was first posted.",
+            "type": "string",
+            "format": "date"
+          },
+          "url": {
+            "description": "Where it was proposed.",
+            "type": "string",
+            "format": "uri"
+          },
+          "summary": {
+            "type": "string",
+            "maxLength": 600
+          },
+          "position": {
+            "description": "A key from spectrum.positions.",
+            "type": "string"
+          },
+          "values": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "maxLength": 80
+            }
+          },
+          "reception": {
+            "description": "A reading of the replies, not a count.",
+            "enum": [
+              "supportive",
+              "mixed",
+              "polarised",
+              "little"
+            ]
+          },
+          "reception_note": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "quotes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/quote"
+            }
+          }
+        }
+      }
+    },
+    "settled": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/point"
+      }
+    },
+    "open": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/point"
+      }
+    },
+    "provenance": {
+      "$ref": "claim.schema.json#/properties/provenance"
+    }
+  }
+}
