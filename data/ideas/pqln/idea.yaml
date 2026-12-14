@@ -1,0 +1,21 @@
+slug: pqln
+name: PQLN
+summary: "A hybrid post-quantum extension of Lightning's off-chain protocols: ML-DSA/ML-KEM keys pinned via gossip, a hybrid ML-KEM Noise handshake, split PQ signatures in BOLT 11 invoices, per-offer PQ keys in BOLT 12, and hybrid Sphinx secrets with padded ciphertext lists."
+problem:
+  text: Lightning's off-chain messages use classical cryptography that a future quantum computer could break, and recorded traffic could be decrypted later.
+  quote:
+    text: An adversary can record Lightning traffic today and decrypt it the day a big enough quantum computer shows up. So in this work, we protect all off-chain surfaces of Lightning, namely BOLTs 4, 7, 8, 11, and 12.
+    by: ahmet-kurt
+    url: https://delvingbitcoin.org/t/pqln-post-quantum-security-for-the-bitcoin-lightning-networks-off-chain-surfaces/2893/1
+layer: layer-2
+stage: proposed
+threads:
+  - https://delvingbitcoin.org/t/pqln-post-quantum-security-for-the-bitcoin-lightning-networks-off-chain-surfaces/2893/1
+by:
+  - ahmet-kurt
+date: 2026-09-16
+related_bips: []
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,23 @@
+slug: silent-payments-coinbase-spc
+name: Silent Payments coinbase (SPc)
+summary: Pools pay miners in the coinbase to Silent Payment addresses sent over Stratum v2. The shared secret uses hash(block_height ‖ A_send) with an ephemeral pool key A_send published in the coinbase scriptSig in place of the pool tag.
+problem:
+  text: Pools paying miners directly in the coinbase reuse static addresses or hold miner xpubs, which leak miners' payment history if the pool database is compromised.
+  quote:
+    text: However, any compromise of the pool's database means that all transactions from that xpub would be revealed. Not ideal if your aim is privacy.
+    by: marathon-gary
+    url: https://delvingbitcoin.org/t/silent-payments-coinbase/2833/1
+layer: applications
+stage: proposed
+threads:
+  - https://delvingbitcoin.org/t/silent-payments-coinbase/2833/1
+by:
+  - marathon-gary
+date: 2026-08-24
+related_bips:
+  - 352
+  - 34
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,21 @@
+slug: implicit-deletions-for-utreexo-ibd
+name: Implicit deletions for Utreexo IBD
+summary: During IBD, a Utreexo node uses a SwiftSync hintsfile to know which TXOs are spent. When adding a spent leaf, it moves the existing root up instead of hashing them together, so the forest needs no deletion proofs up to the hinted height.
+problem:
+  text: Compact Utreexo nodes doing IBD must download large inclusion proofs, roughly doubling the data needed, even with caching.
+  quote:
+    text: Removing this entirely without need for the entire forest would be ideal, since keeping the entire forest would defeat the whole purpose of Utreexo.
+    by: Davidson
+    url: https://delvingbitcoin.org/t/implicit-deletions-and-improvements-in-utreexo-ibd/2881/1
+layer: other
+stage: proposed
+threads:
+  - https://delvingbitcoin.org/t/implicit-deletions-and-improvements-in-utreexo-ibd/2881/1
+by:
+  - Davidson
+date: 2026-09-05
+related_bips: []
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

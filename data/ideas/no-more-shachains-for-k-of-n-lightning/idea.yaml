@@ -1,0 +1,25 @@
+slug: no-more-shachains-for-k-of-n-lightning
+name: no_more_shachains for k-of-n Lightning nodes
+summary: Adds an odd/even feature bit pair, no_more_shachains, letting nodes stop validating or providing shachain-derived revocation keys. Revocation keys can then come from k-of-n signers using Nested MuSig2 or FROST on Taproot channels.
+problem:
+  text: Shachain-derived revocation keys cannot be produced in a k-of-n way, so compromise of one device can let a channel counterparty steal funds.
+  quote:
+    text: |-
+      The big BOLT change that is absolutely necessary for
+      a true k-of-n multisig Lightning Node is
+      the removal of the shachain requirement from the
+      remote side per-commitment revocation key.
+    by: ZmnSCPxj
+    url: https://delvingbitcoin.org/t/towards-a-k-of-n-lightning-network-node/2395/1
+layer: layer-2
+stage: proposed
+threads:
+  - https://delvingbitcoin.org/t/towards-a-k-of-n-lightning-network-node/2395/1
+by:
+  - ZmnSCPxj
+date: 2026-04-08
+related_bips: []
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

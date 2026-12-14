@@ -1,0 +1,24 @@
+slug: unspendable-keys-in-descriptors
+name: Unspendable keys in descriptors
+summary: Proposes descriptor syntax for unspendable taproot internal keys, such as a `_` marker whose NUMS-based xpub is derived from a hash of the descriptor's own xpubs, so each address gets a distinct, unlinkable key that needs no extra backup entropy.
+problem:
+  text: Descriptors have no standard way to express unspendable keys that look random, differ per address, are easy to verify, and add no entropy to back up.
+  quote:
+    text: "One thing that will probably be useful for certain use cases and that doesn't have clear specs to day is: how to create spending policies with unspendable keys?"
+    by: salvatoshi
+    url: https://delvingbitcoin.org/t/unspendable-keys-in-descriptors/304/1
+layer: applications
+stage: drafting
+threads:
+  - https://delvingbitcoin.org/t/unspendable-keys-in-descriptors/304/1
+by:
+  - salvatoshi
+date: 2023-12-19
+related_bips:
+  - 341
+  - 352
+  - 388
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

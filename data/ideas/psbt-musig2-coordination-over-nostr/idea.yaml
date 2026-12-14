@@ -1,0 +1,21 @@
+slug: psbt-musig2-coordination-over-nostr
+name: PSBT/MuSig2 coordination over Nostr relays
+summary: Carries PSBT and MuSig2 signing rounds over a mesh of independent Nostr relays, using the NIP-46 remote-signer pattern and BSMS. Relays see no key material or plaintext, and clients enforce single-use nonce state, per-session sequencing and idempotent message IDs.
+problem:
+  text: Multisig and MuSig2 signing rounds usually pass through a vendor coordinator, which concentrates observation and liveness in one operator.
+  quote:
+    text: The on-chain construction distributes authority; the coordination path re-concentrates observation and liveness in one operator.
+    by: rafaelturon
+    url: https://delvingbitcoin.org/t/psbt-musig2-coordination-over-nostr-relays-transport-invariants-for-nonce-safety-under-at-least-once-delivery/2852/1
+layer: applications
+stage: proposed
+threads:
+  - https://delvingbitcoin.org/t/psbt-musig2-coordination-over-nostr-relays-transport-invariants-for-nonce-safety-under-at-least-once-delivery/2852/1
+by:
+  - rafaelturon
+date: 2026-09-01
+related_bips: []
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

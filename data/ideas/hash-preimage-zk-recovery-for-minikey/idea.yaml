@@ -1,0 +1,22 @@
+slug: hash-preimage-zk-recovery-for-minikey
+name: Hash-preimage ZK recovery for minikey coins
+summary: Adds a post-quantum spend path for legacy outputs using a hash-based zero-knowledge proof, such as a STARK, of a SHA-256 preimage (for example a Casascius minikey) that yields the output's private key. One proof could claim many outputs.
+problem:
+  text: Sealed physical bitcoins would be stranded by an ECDSA/Schnorr sunset, and spending them early exposes their public keys to quantum attackers.
+  quote:
+    text: First, any sunset or freeze of ECDSA and Schnorr spends, such as the one BIP-361 proposes, would strand every sealed coin unless its owner peeled it in time, destroying the object to save the funds.
+    by: Tad Smith
+    url: https://gnusha.org/pi/bitcoindev/B36DCBE7-BF53-485D-B53F-2B42E9FF1B1A@gmail.com/
+layer: consensus
+stage: proposed
+threads:
+  - https://gnusha.org/pi/bitcoindev/B36DCBE7-BF53-485D-B53F-2B42E9FF1B1A@gmail.com/
+by:
+  - Tad Smith
+date: 2026-12-06
+related_bips:
+  - 32
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

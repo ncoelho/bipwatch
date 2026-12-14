@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "idea-screen.schema.json",
+  "title": "Idea screening log",
+  "description": "Every candidate thread the ideas task has read, and what it decided, so a thread is read once. Candidates are Delving and bitcoin-dev threads with at least 4 posts from 2 people, active in the last 90 days, whose title names no BIP number. ideas/screened.yaml.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["threads"],
+  "properties": {
+    "threads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["url", "title", "verdict", "reason", "checked"],
+        "properties": {
+          "url": { "type": "string", "format": "uri" },
+          "title": { "type": "string" },
+          "verdict": { "description": "idea: written to ideas/<idea>/; numbered: already a BIP; not-idea: not a proposal.", "enum": ["idea", "numbered", "not-idea"] },
+          "idea": { "type": "string" },
+          "bip": { "type": "integer" },
+          "reason": { "type": "string", "maxLength": 240 },
+          "checked": { "type": "string", "format": "date" }
+        }
+      }
+    }
+  }
+}

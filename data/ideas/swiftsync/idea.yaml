@@ -1,0 +1,21 @@
+slug: swiftsync
+name: SwiftSync
+summary: Speeds up initial block download with a hints file holding one bit per output, saying whether it is still unspent at block N. Only those outputs are added to the UTXO set, and a MuHash of all other created and spent outpoints must come out empty at block N.
+problem:
+  text: UTXO set lookups and removals during initial block download cause expensive cache and disk I/O operations and slow the sync.
+  quote:
+    text: In particular, UTXO set lookups and removals can be quite expensive and cause regular coins cache and expensive leveldb disk I/O operations.
+    by: theStack
+    url: https://delvingbitcoin.org/t/swiftsync-speeding-up-ibd-with-pre-generated-hints-poc/1562/1
+layer: other
+stage: proposed
+threads:
+  - https://delvingbitcoin.org/t/swiftsync-speeding-up-ibd-with-pre-generated-hints-poc/1562/1
+by:
+  - theStack
+date: 2025-04-02
+related_bips: []
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

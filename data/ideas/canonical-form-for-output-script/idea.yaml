@@ -1,0 +1,26 @@
+slug: canonical-form-for-output-script
+name: Canonical Form for Output Script Descriptors
+summary: Defines a deterministic textual encoding for output descriptors, covering the h hardened marker, lowercase hex, x-only taproot keys and ASCII-sorted keys in sortedmulti/musig and tr branches, so equivalent descriptors give the same string and checksum.
+problem:
+  text: The same wallet has many valid descriptor strings with different checksums, so backups and multisig participants' descriptors are hard to compare.
+  quote:
+    text: |-
+      Each representation has its own BIP380 checksum, so the
+      checksums of two backups of the same wallet may not match, and confirming
+      by eye that the strings describe the same wallet is difficult.
+    by: Craig Raw
+    url: https://gnusha.org/pi/bitcoindev/CAPR5oBOVkQAy5aOVM-dCtJvEcw_PSqV_De3z234Yph+n7PFGWQ@mail.gmail.com/
+layer: applications
+stage: drafting
+threads:
+  - https://gnusha.org/pi/bitcoindev/CAPR5oBOVkQAy5aOVM-dCtJvEcw_PSqV_De3z234Yph+n7PFGWQ@mail.gmail.com/
+by:
+  - Craig Raw
+date: 2026-12-01
+related_bips:
+  - 138
+  - 380
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

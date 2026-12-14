@@ -1,0 +1,21 @@
+slug: co-signer-spending-policies
+name: Co-signer Spending Policies
+summary: A draft standard format for the policy a co-signer enforces before signing, covering open, blinded and enclave verification and conditions from the transaction or from attestations. Co-signers must accept DLC oracle attestations, and every policy keeps a path that needs no co-signer.
+problem:
+  text: Each co-signer or covenant-emulation product defines its own policy, so wallets built for one cannot use co-signers or oracles built for another.
+  quote:
+    text: A wallet built for one cannot use a co-signer or oracle built for another.
+    by: lukecarriere
+    url: https://delvingbitcoin.org/t/bip-draft-co-signer-spending-policies/2955/1
+layer: applications
+stage: drafting
+threads:
+  - https://delvingbitcoin.org/t/bip-draft-co-signer-spending-policies/2955/1
+by:
+  - lukecarriere
+date: 2026-10-10
+related_bips: []
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

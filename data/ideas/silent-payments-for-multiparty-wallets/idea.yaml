@@ -1,0 +1,25 @@
+slug: silent-payments-for-multiparty-wallets
+name: Silent Payments for multiparty wallets (AggDLEQ)
+summary: Multiparty senders (FROST, MuSig2, nested MuSig2) compute the Silent Payment ECDH share as a weighted sum of per-signer contributions, and a two-round AggDLEQ protocol aggregates their responses into one standard BIP-374 proof usable in BIP-375 fields.
+problem:
+  text: BIP 352 does not recommend FROST or MuSig2 inputs for Silent Payments for lack of a security proof, so multiparty wallets cannot safely send them.
+  quote:
+    text: BIP-352 does not recommend FROST- / MuSig2-based inputs "due to lack of a security proof".
+    by: olkurbatov
+    url: https://delvingbitcoin.org/t/silent-payments-for-multiparty-wallets/2960/1
+layer: applications
+stage: proposed
+threads:
+  - https://delvingbitcoin.org/t/silent-payments-for-multiparty-wallets/2960/1
+by:
+  - olkurbatov
+date: 2026-10-15
+related_bips:
+  - 352
+  - 374
+  - 327
+  - 445
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

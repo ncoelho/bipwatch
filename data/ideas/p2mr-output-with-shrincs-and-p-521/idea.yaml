@@ -1,0 +1,27 @@
+slug: p2mr-output-with-shrincs-and-p-521
+name: P2MR output with SHRINCS and P-521 leaves
+summary: A new output type committing to a Merkle tree of Tapscript-like scripts with two leaf versions. PQC leaves use SHRINCS or hybrid SHRINCS+P-521; ECC leaves use P-521 and can be disabled later, an expectation enshrined by a Tripwire.
+problem:
+  text: Confidence in the security of secp256k1's discrete log problem is eroding, so Bitcoin needs outputs secured by more conservative cryptographic assumptions.
+  quote:
+    text: Confidence in one of these assumptions, secp256k1's ECDLP, seems to be eroding today, which may undermine Bitcoin's value proposition.
+    by: AntoineP
+    url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/1
+layer: consensus
+stage: proposed
+threads:
+  - https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/1
+  - https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/1
+by:
+  - AntoineP
+date: 2026-12-07
+debate: ecc-break
+approach: joint
+related_bips:
+  - 360
+  - 340
+  - 32
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

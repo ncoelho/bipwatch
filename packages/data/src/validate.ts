@@ -15,7 +15,7 @@ import { parse } from 'yaml';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import { canonicalName, findDataDir, folderFor, loadPeople } from './index.ts';
-import type { BipRecord, Claim, Fixes, NeedsAssessment, Road, Topics, LeadStory, Debate, DebateStance } from './types.ts';
+import type { BipRecord, Claim, Fixes, NeedsAssessment, Road, Topics, LeadStory, Debate, DebateStance, Idea, IdeaScreen } from './types.ts';
 
 type Level = 'error' | 'warn';
 const findings: { level: Level; file: string; msg: string }[] = [];
@@ -61,6 +61,8 @@ const validators = {
   topics: ajv.getSchema('topics.schema.json')!,
   debate: ajv.getSchema('debate.schema.json')!,
   debateStance: ajv.getSchema('debate-stance.schema.json')!,
+  idea: ajv.getSchema('idea.schema.json')!,
+  ideaScreen: ajv.getSchema('idea-screen.schema.json')!,
 };
 
 function check<T>(kind: keyof typeof validators, file: string): T | null {
@@ -380,12 +382,47 @@ if (existsSync(debateDir)) {
   }
 }
 
+// ---- ideas (problem quotes are checked against the archive by npm run debate-quotes) ---
+const ideaDir = join(dataDir, 'ideas');
+let ideaCount = 0;
+if (existsSync(ideaDir)) {
+  const debates = new Map<string, Debate>();
+  if (existsSync(debateDir)) for (const f of readdirSync(debateDir).filter((n) => n.endsWith('.yaml'))) { const d = parse(readFileSync(join(debateDir, f), "utf8")) as Debate; debates.set(d.slug, d); }
+  const ideaSlugs = new Set<string>();
+  for (const e of readdirSync(ideaDir, { withFileTypes: true }).filter((x) => x.isDirectory())) {
+    const file = join(ideaDir, e.name, 'idea.yaml');
+    if (!existsSync(file)) { report('error', rel(join(ideaDir, e.name)), 'folder has no idea.yaml'); continue; }
+    const i = check<Idea>('idea', file);
+    if (!i) continue;
+    ideaCount++;
+    ideaSlugs.add(i.slug);
+    if (i.slug !== e.name) report('error', rel(file), `slug ${i.slug} does not match the folder name`);
+    if (debates.has(i.slug)) report('error', rel(file), `slug ${i.slug} is also a debate's; both live under /ideas/`);
+    if (i.debate && !debates.has(i.debate)) report('error', rel(file), `unknown debate "${i.debate}"`);
+    if (i.approach && !i.debate) report('error', rel(file), 'an approach needs its debate');
+    if (i.approach && i.debate && !debates.get(i.debate)?.approaches.some((a) => a.id === i.approach)) report('error', rel(file), `debate ${i.debate} has no approach "${i.approach}"`);
+    if (!i.threads.includes(i.problem.quote.url)) report('error', rel(file), 'the problem quote is not from one of its threads');
+    for (const b of i.related_bips) if (!existsSync(join(dataDir, 'bips', String(b).padStart(4, '0')))) report('warn', rel(file), `related BIP ${b} has no folder`);
+  }
+  const screenFile = join(ideaDir, 'screened.yaml');
+  if (existsSync(screenFile)) {
+    const sc = check<IdeaScreen>('ideaScreen', screenFile);
+    const urls = new Set<string>();
+    for (const t of sc?.threads ?? []) {
+      if (urls.has(t.url)) report('error', rel(screenFile), `${t.url} is listed twice`);
+      urls.add(t.url);
+      if (t.verdict === 'idea' && (!t.idea || !ideaSlugs.has(t.idea))) report('error', rel(screenFile), `${t.url} names idea "${t.idea}", which has no folder`);
+      if (t.verdict === 'numbered' && t.bip == null) report('error', rel(screenFile), `${t.url} is numbered but names no BIP`);
+    }
+  }
+}
+
 // ---- report ----------------------------------------------------------------------
 const errors = findings.filter((f) => f.level === 'error');
 const warns = findings.filter((f) => f.level === 'warn');
 for (const f of [...errors, ...warns]) console.log(`${f.level === 'error' ? 'ERROR' : 'warn '}  ${f.file}  ${f.msg}`);
 console.log(
-  `\n${folders.length} BIPs, ${claimCount} claims, ${debateCount} debates (${debateStanceCount} stances)` +
+  `\n${folders.length} BIPs, ${claimCount} claims, ${debateCount} debates (${debateStanceCount} stances), ${ideaCount} ideas` +
     (bipsRepo ? `, ${quotesMatched} spec quotes matched` : ' (spec quotes not checked; pass --bips <path>)') +
     ` · ${errors.length} errors, ${warns.length} warnings`,
 );

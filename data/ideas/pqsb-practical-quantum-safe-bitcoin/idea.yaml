@@ -1,0 +1,21 @@
+slug: pqsb-practical-quantum-safe-bitcoin
+name: PQSB (Practical Quantum-Safe Bitcoin)
+summary: One-time hash-based locks in today's Script that tie revealed preimages to the transaction through ECDSA sighash checks and a distance puzzle the signer grinds off-chain. A P2WSH variant fits standard relay policy.
+problem:
+  text: Quantum-safe spends without a soft fork have needed hours of GPU grinding and nonstandard scripts that default nodes do not relay.
+  quote:
+    text: "We ask two questions: can no-soft-fork quantum-safe spends become fast enough to run on a laptop in seconds, and can they fit inside standard SegWit v0 P2WSH relay policy so any Bitcoin node relays them?"
+    by: benedikt
+    url: https://delvingbitcoin.org/t/practical-quantum-safe-bitcoin/3228/1
+layer: applications
+stage: proposed
+threads:
+  - https://delvingbitcoin.org/t/practical-quantum-safe-bitcoin/3228/1
+by:
+  - benedikt
+date: 2026-12-05
+related_bips: []
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

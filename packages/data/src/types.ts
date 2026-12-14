@@ -405,3 +405,33 @@ export interface DebateStance {
   source: Claim['source'];
   provenance: Provenance;
 }
+
+/** A proposal with no BIP number yet (data/ideas/<slug>/idea.yaml). */
+export interface Idea {
+  slug: string;
+  name: string;
+  summary: string;
+  problem: { text: string; quote: { text: string; by: string; url: string } };
+  layer: 'consensus' | 'peer-services' | 'api-rpc' | 'applications' | 'layer-2' | 'other';
+  stage: 'proposed' | 'drafting';
+  threads: string[];
+  by: string[];
+  date: string;
+  debate?: string;
+  approach?: string;
+  related_bips: number[];
+  provenance: { extracted_by: string; extracted: string; reviewed_by: string | null };
+}
+
+/** What the ideas task decided about each candidate thread (data/ideas/screened.yaml). */
+export interface IdeaScreen {
+  threads: { url: string; title: string; verdict: 'idea' | 'numbered' | 'not-idea'; idea?: string; bip?: number; reason: string; checked: string }[];
+}
+
+/** Per idea, its threads' activity (data/generated/ideas-activity.json, from site-exports). */
+export interface IdeasActivity {
+  generated_at: string;
+  ideas: Record<string, IdeaActivity>;
+  debates: Record<string, IdeaActivity>;
+}
+export interface IdeaActivity { posts: number; people: number; people_7d: number; people_30d: number; posts_30d: number; last: string }

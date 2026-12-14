@@ -1,0 +1,26 @@
+slug: p2p-utxo-set-sharing
+name: P2P UTXO Set Sharing
+summary: Adds a NODE_UTXO_SET service bit and four P2P messages so nodes can download a serialized UTXO set in 3.9 MB chunks from peers. Each chunk is checked against a chunk-hash list anchored to a Merkle root the requesting node already knows.
+problem:
+  text: AssumeUTXO users have no canonical source for UTXO set snapshots and must generate one themselves or download one from a third party.
+  quote:
+    text: |-
+      However, there is currently no canonical source for obtaining this
+      data. Users must either generate one themselves from a fully synced node (using `dumptxoutset` in
+      Bitcoin Core), or download one from a third party.
+    by: Fabian
+    url: https://gnusha.org/pi/bitcoindev/CmNC-9nAajMwaJi6dHTdlpgjzLZazPlMjGAxNT8DJXAnyw2sUKCygJJU4BLqaF8OYw3carG_pt1Rriqu66OG3wQ8u2itVlJCFo1AhI3V4es=@protonmail.com/
+layer: peer-services
+stage: drafting
+threads:
+  - https://gnusha.org/pi/bitcoindev/CmNC-9nAajMwaJi6dHTdlpgjzLZazPlMjGAxNT8DJXAnyw2sUKCygJJU4BLqaF8OYw3carG_pt1Rriqu66OG3wQ8u2itVlJCFo1AhI3V4es=@protonmail.com/
+by:
+  - Fabian
+date: 2026-05-05
+related_bips:
+  - 157
+  - 64
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,24 @@
+slug: stale-tip-relay-staletip
+name: Stale Tip Relay (staletip)
+summary: An opt-in P2P message, negotiated via BIP 434 feature messages, that announces recent stale tips to peers with the fork point, up to 20 compressed headers and a flag saying whether the block can be served.
+problem:
+  text: Once a block goes stale it stops propagating, so the stale rate, a useful network-health signal, is hard to observe.
+  quote:
+    text: |-
+      That's great for fast propagation, but it makes the 
+      stale
+      rate difficult to observe.
+    by: Ram
+    url: https://gnusha.org/pi/bitcoindev/d92f1615-368b-4406-b326-a1799c72a555n@googlegroups.com/
+layer: peer-services
+stage: drafting
+threads:
+  - https://gnusha.org/pi/bitcoindev/d92f1615-368b-4406-b326-a1799c72a555n@googlegroups.com/
+by:
+  - Ram
+date: 2026-07-29
+related_bips: []
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,21 @@
+slug: qsave-quantum-secure-asset-verification
+name: QSAVE (Quantum Secure Asset Verification & Escrow)
+summary: Quantum-vulnerable coins would be moved into multisig protective custody, by white-hat recovery or by a hard fork, with claims checked against evidence tiers. The principal is kept for owners, and the yield funds public-good work under DAO governance.
+problem:
+  text: Coins with exposed public keys face either theft by quantum attackers or being burned by the network once quantum computers can break ECDSA.
+  quote:
+    text: "When quantum computers capable of running Shor's algorithm arrive, the remaining vulnerable coins face two equally problematic outcomes:"
+    by: James T
+    url: https://gnusha.org/pi/bitcoindev/SN6PR12MB2735280A252DD62231D1320AA523A@SN6PR12MB2735.namprd12.prod.outlook.com/
+layer: consensus
+stage: drafting
+threads:
+  - https://gnusha.org/pi/bitcoindev/SN6PR12MB2735280A252DD62231D1320AA523A@SN6PR12MB2735.namprd12.prod.outlook.com/
+by:
+  - James T
+date: 2025-08-04
+related_bips: []
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

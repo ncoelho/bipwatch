@@ -1,0 +1,21 @@
+slug: ctv-coinbase-fanout-for-noncustodial
+name: CTV coinbase fanout for noncustodial mining payouts
+summary: A pool's coinbase pays to a single small CTV commitment to an unroll transaction with hundreds of payout outputs and an anchor, broadcast to the mempool for data availability. Nested CTV trees and CTV+CSFS variants are also sketched.
+problem:
+  text: ASIC firmware limits on coinbase size stop noncustodial pools from paying many miners directly in the coinbase.
+  quote:
+    text: The vast majority of the problem is Antminer firmware restrictions on the size of the coinbase.
+    by: vnprc
+    url: https://delvingbitcoin.org/t/scaling-noncustodial-mining-payouts-with-ctv/1753/1
+layer: applications
+stage: proposed
+threads:
+  - https://delvingbitcoin.org/t/scaling-noncustodial-mining-payouts-with-ctv/1753/1
+by:
+  - vnprc
+date: 2025-06-04
+related_bips: []
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

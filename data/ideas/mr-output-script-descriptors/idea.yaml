@@ -1,0 +1,23 @@
+slug: mr-output-script-descriptors
+name: mr() Output Script Descriptors
+summary: A descriptor mr() for BIP 360 P2MR outputs that takes a BIP 386 script tree with no internal key and requires at least two leaves, since a depth-zero tree is anyone-can-spend.
+problem:
+  text: BIP 360 defines P2MR outputs, but wallets have no descriptor syntax to describe them.
+  quote:
+    text: "BIP 360 defines P2MR, but there's no descriptor for it, so I wrote a draft for mr(), which takes a BIP 386 tree and no internal key:"
+    by: Jean Pablo
+    url: https://gnusha.org/pi/bitcoindev/3E4E6F84-74C2-49EF-9191-37E10E8B120D@jeanpablo.jp/
+layer: applications
+stage: drafting
+threads:
+  - https://gnusha.org/pi/bitcoindev/3E4E6F84-74C2-49EF-9191-37E10E8B120D@jeanpablo.jp/
+by:
+  - Jean Pablo
+date: 2026-12-04
+related_bips:
+  - 360
+  - 386
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

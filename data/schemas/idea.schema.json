@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "idea.schema.json",
+  "title": "Idea",
+  "description": "A proposal for Bitcoin that has no BIP number yet, found in the archive (docs/plans/ideas.md, step 3). Shown on /ideas/ and /ideas/<slug>/. A model decides that a thread proposes something and writes the name, summary and problem; code writes the rest. Pending review until a person sets provenance.reviewed_by. ideas/<slug>/idea.yaml.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["slug", "name", "summary", "problem", "layer", "stage", "threads", "by", "date", "related_bips", "provenance"],
+  "properties": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "name": { "description": "A short name, as people call it.", "type": "string", "minLength": 2, "maxLength": 60 },
+    "summary": { "description": "What it proposes, in plain words.", "type": "string", "minLength": 20, "maxLength": 320 },
+    "problem": {
+      "description": "The problem it answers, with the words from the first post that state it.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "quote"],
+      "properties": {
+        "text": { "type": "string", "minLength": 10, "maxLength": 200 },
+        "quote": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["text", "by", "url"],
+          "properties": {
+            "text": { "description": "Verbatim from the post at url.", "type": "string", "minLength": 3, "maxLength": 300 },
+            "by": { "type": "string" },
+            "url": { "type": "string", "format": "uri" }
+          }
+        }
+      }
+    },
+    "layer": {
+      "description": "Where the change would live: consensus (a soft fork), peer-services (the p2p network), api-rpc (node interfaces), applications (wallets and other software), layer-2 (Lightning and other layers), other.",
+      "enum": ["consensus", "peer-services", "api-rpc", "applications", "layer-2", "other"]
+    },
+    "stage": {
+      "description": "Code-set: drafting when the thread presents a BIP draft or links a bitcoin/bips pull request, else proposed.",
+      "enum": ["proposed", "drafting"]
+    },
+    "threads": { "description": "The first post of each thread about it.", "type": "array", "minItems": 1, "items": { "type": "string", "format": "uri" } },
+    "by": { "description": "Who started it: the first post's author.", "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "date": { "description": "The first post's date (UTC).", "type": "string", "format": "date" },
+    "debate": { "description": "The debate it belongs to, if any.", "type": "string" },
+    "approach": { "description": "The debate approach it is, if it is one.", "type": "string" },
+    "related_bips": { "description": "Code-set: BIPs its threads mention most.", "type": "array", "items": { "type": "integer", "minimum": 0 } },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["extracted_by", "extracted", "reviewed_by"],
+      "properties": {
+        "extracted_by": { "type": "string" },
+        "extracted": { "type": "string", "format": "date" },
+        "reviewed_by": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

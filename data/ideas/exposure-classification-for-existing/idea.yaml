@@ -1,0 +1,27 @@
+slug: exposure-classification-for-existing
+name: Exposure classification for existing outputs
+summary: A draft specification that assigns each existing output one of four levels (EXPOSED_AT_REST, EXPOSED_ON_SPEND, NOT_EXPOSED, UNDETERMINED) using a per-output-type table and a fail-closed rule that picks the more-exposed level when data is ambiguous.
+problem:
+  text: Tools disagree on which existing outputs have exposed public keys, so estimates of exposed supply differ by definition rather than measurement.
+  quote:
+    text: |-
+      Both presuppose something no BIP currently specifies: a shared answer to
+      *"which existing outputs are exposed?"*
+    by: duncan0k
+    url: https://delvingbitcoin.org/t/standardizing-an-exposure-classification-for-existing-outputs-pre-bip/2866/1
+layer: applications
+stage: drafting
+threads:
+  - https://delvingbitcoin.org/t/standardizing-an-exposure-classification-for-existing-outputs-pre-bip/2866/1
+  - https://gnusha.org/pi/bitcoindev/010001a06dd4cdd9-b8082042-8750-4e9a-917e-2053c919e4c4-000000@email.amazonses.com/
+by:
+  - duncan0k
+date: 2026-09-03
+related_bips:
+  - 360
+  - 361
+  - 341
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null

@@ -1,0 +1,21 @@
+slug: lichen-l2s-in-channels-enforced
+name: Lichen (L2s In CHannels ENforced on bitcoin)
+summary: Users fund 2-of-2 contracts with a single hub that mints layer 2 tokens backed by them. Withdrawals are proved with RISC Zero wrapped in Groth16, and if the hub refuses or is offline, the user can enforce them on Bitcoin through a pre-signed BitVMX dispute game.
+problem:
+  text: Layer 2 users need a way to withdraw hub-issued tokens as bitcoin without trusting the hub for honesty or liveness, or relying on a signing committee.
+  quote:
+    text: A contract with a hub lets a user hold the hub’s tokens on a layer 2 and withdraw them as bitcoin without trusting the hub for honesty or liveness.
+    by: waxwing/ AdamISZ
+    url: https://gnusha.org/pi/bitcoindev/9dd171c9-e4fa-4b4d-b0d6-33bc46e48b30n@googlegroups.com/
+layer: layer-2
+stage: proposed
+threads:
+  - https://gnusha.org/pi/bitcoindev/9dd171c9-e4fa-4b4d-b0d6-33bc46e48b30n@googlegroups.com/
+by:
+  - waxwing/ AdamISZ
+date: 2026-10-11
+related_bips: []
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null
