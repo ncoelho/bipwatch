@@ -10,8 +10,8 @@ import { DORMANT_DAYS, LAYER, STAGE, isActive, isDormant, numberHref } from '../
 // first (one problem, competing approaches), then the single ideas found in
 // the archive each night: the most discussed, the new ones, and all of them.
 // Activity comes from data/generated/ideas-activity.json (site-exports).
-// Unlisted for now (owner, 2026-12-14): no nav item, noindex and left out of
-// search, so only people with the URL find it.
+// In the nav since 2026-12-14 (owner); still noindex and left out of search
+// while the ideas are pending review.
 const debates = loadDebates();
 const stances = new Map(debates.map((d) => [d.slug, loadDebateStances(d.slug)]));
 const everyIdea = loadIdeas();
