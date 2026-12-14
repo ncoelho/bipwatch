@@ -8,6 +8,8 @@ Step 1 is built: `data/debates/ecc-break.yaml`, `/ideas/` and `/ideas/ecc-break/
 
 Step 2 is built: `npm run debate-stances` reads every post in a debate's `threads` and records who takes which position on which approach, as `data/debates/<slug>/stances/<id>.yaml` (schema `debate-stance.schema.json`), one per person, approach and post. Code checks each quote against its post and the approach id before writing; failures get one retry with the errors, then are dropped. The page shows a lane per approach (the BIP pages' lane chart) with a count of people by their latest position. The `debate-stances` workflow runs daily after `extract` and opens a pull request that merges itself after validation. Run cursors go in `extract_runs` as task `debate-stance:<slug>`. Evidence-graded settlement (G below) was taken out of the ECC debate: it is about existing coins, which section 4 already puts out of scope, so the debate now has six approaches.
 
+Page redesign (2026-12-14): a debate may give `path_stages` (today, Tripwire trips, curve broken) and each approach a `path` with a text, a level (EC spending works, depends on the owner, switched off) and a quote per stage; when present, "What happens to a coin" replaces the side-by-side table. Its colours follow the spectrum, not good and bad, since whether switching off is good is the debate.
+
 ## Summary
 
 The spec names a real gap. BipWatch starts at the BIP number, and by then the design has mostly hardened. Its principles fit the project:

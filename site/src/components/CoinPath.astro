@@ -1,0 +1,91 @@
+---
+// What happens to a coin in the new output type, per approach, at each
+// stage (today, the Tripwire trips, the curve is broken): coloured by whether
+// elliptic-curve spending still works (blue, the spectrum's wallets end),
+// depends on the owner (amber) or is switched off (orange, the protocol
+// end). No good/bad colours: whether switching off is good is the debate
+// itself, and the text says whether coins are safe. Tap a cell for the words from the proposal behind it. Each row
+// carries a chip with how many soft forks the approach needs.
+import type { Debate } from '@bipwatch/data';
+
+interface Props { debate: Debate; order: Debate['approaches']; }
+const { debate: d, order } = Astro.props;
+const stages = d.path_stages ?? [];
+const LEVEL = { ok: 'Elliptic-curve spending works', owner: 'Depends on what the owner chose', off: 'Elliptic-curve spending switched off' } as const;
+const rows = order.filter((a) => a.path);
+---
+{stages.length > 0 && rows.length > 0 && (
+<section class="block" aria-labelledby="path-h">
+  <h2 id="path-h">What happens to a coin</h2>
+  <p class="muted lede">Elliptic-curve spending in each approach's new output type, stage by stage. Tap a step for the words behind it.</p>
+  <div class="cp" style={`--n: ${stages.length}`}>
+    <div class="hrow" aria-hidden="true">
+      <span></span>
+      {stages.map((s, i) => <span class="stage">{s.label}{i < stages.length - 1 && <span class="arrow">→</span>}</span>)}
+    </div>
+    {rows.map((a) => (
+      <div class="prow">
+        <div class="pname">
+          <a href={`#a-${a.id}`}>{a.name}</a>
+          {a.values.forks && <span class="chip">{a.values.forks.replace(/^One\b/, 'One fork').replace(/^Two\b/, 'Two forks')}</span>}
+        </div>
+        {stages.map((s) => {
+          const st = a.path![s.key];
+          return (
+            <details class:list={['step', st.level]}>
+              <summary>
+                <span class="slabel">{s.label}</span>
+                <span class="stext">{st.text}</span>
+                <span class="sr-only">({LEVEL[st.level]})</span>
+              </summary>
+              {st.quote && <blockquote><p>“{st.quote.text}”</p><footer><a href={st.quote.url} rel="noopener">{st.quote.by} ↗</a></footer></blockquote>}
+              {st.note && <p class="note">{st.note}</p>}
+            </details>
+          );
+        })}
+      </div>
+    ))}
+  </div>
+  <ul class="pkey" aria-label="Colour key">
+    {(['ok', 'owner', 'off'] as const).map((l) => <li><span class:list={['sw', l]}></span>{LEVEL[l]}</li>)}
+  </ul>
+</section>
+)}
+
+<style>
+  .lede { font-size: 14px; }
+  .cp { display: flex; flex-direction: column; gap: 8px; }
+  .hrow, .prow { display: grid; grid-template-columns: 170px repeat(var(--n), minmax(0, 1fr)); gap: 8px; align-items: stretch; }
+  .stage { font-size: 12.5px; color: var(--muted); font-weight: 600; display: flex; justify-content: space-between; padding: 0 4px; }
+  .arrow { color: var(--faint); font-weight: 400; transform: translateX(10px); }
+  .pname { display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+  .pname a { color: var(--fg); font-weight: 600; text-decoration: none; font-size: 14.5px; }
+  .pname a:hover { color: var(--link); }
+  .chip { align-self: flex-start; font-size: 11.5px; color: var(--muted); border: 1px solid var(--line-strong); border-radius: 99px; padding: 1px 8px; }
+  .step { border-radius: 10px; padding: 0; background: var(--panel); border: 1px solid var(--panel-border); }
+  .step summary { list-style: none; cursor: pointer; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+  .step summary::-webkit-details-marker { display: none; }
+  .step .slabel { display: none; font-size: 11px; color: var(--faint); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+  .stext { font-size: 13.5px; line-height: 1.35; }
+  .step.ok { background: color-mix(in srgb, #59C3F0 13%, transparent); border-color: color-mix(in srgb, #59C3F0 30%, transparent); }
+  .step.ok .stext { color: #A6DEF7; }
+  .step.owner { background: color-mix(in srgb, #F5B342 13%, transparent); border-color: color-mix(in srgb, #F5B342 30%, transparent); }
+  .step.owner .stext { color: #F9D28E; }
+  .step.off { background: color-mix(in srgb, #FF8A5B 14%, transparent); border-color: color-mix(in srgb, #FF8A5B 32%, transparent); }
+  .step.off .stext { color: #FFB89B; }
+  .step[open] summary { padding-bottom: 6px; }
+  .step blockquote, .step .note { margin: 0 12px 10px; padding-left: 10px; border-left: 2px solid var(--line-strong); font-size: 12.5px; color: var(--fg-2); }
+  .step blockquote footer { font-size: 12px; margin-top: 2px; }
+  .step .note { color: var(--muted); }
+  .pkey { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px 16px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); }
+  .pkey li { display: flex; align-items: center; gap: 6px; }
+  .sw { width: 10px; height: 10px; border-radius: 3px; }
+  .sw.ok { background: #59C3F0; } .sw.owner { background: #F5B342; } .sw.off { background: #FF8A5B; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  @media (max-width: 760px) {
+    .hrow { display: none; }
+    .prow { grid-template-columns: minmax(0, 1fr); gap: 6px; padding-top: 10px; border-top: 1px solid var(--line); }
+    .pname { flex-direction: row; justify-content: flex-start; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
+    .step .slabel { display: block; }
+  }
+</style>

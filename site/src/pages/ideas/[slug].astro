@@ -2,6 +2,7 @@
 import { loadDebateStances, loadDebates, type Debate } from '@bipwatch/data';
 import DebatePositions from '../../components/DebatePositions.astro';
 import SentimentBar from '../../components/SentimentBar.astro';
+import CoinPath from '../../components/CoinPath.astro';
 import Base from '../../layouts/Base.astro';
 import { bipHref } from '../../lib/view.ts';
 import { RECEPTION, STANCE, day, handles, isPending, shortHandles, split } from '../../lib/debates.ts';
@@ -28,6 +29,7 @@ const shown = (a: Debate['approaches'][number]) => {
   return [own, reply].filter((q, i, all): q is NonNullable<typeof q> => !!q && all.indexOf(q) === i);
 };
 const rest = (a: Debate['approaches'][number]) => a.quotes.filter((q) => !shown(a).includes(q));
+const hasPath = !!d.path_stages?.length && d.approaches.some((a) => a.path);
 const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key === key)?.label ?? key;
 ---
 <Base title={`${d.title} · Ideas · BipWatch`} current="ideas" noindex description={d.question}>
@@ -138,7 +140,9 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
 
     <DebatePositions debate={d} stances={stances} order={ordered} />
 
-    <section aria-labelledby="side-h" class="block">
+    <CoinPath debate={d} order={ordered} />
+
+    {!hasPath && <section aria-labelledby="side-h" class="block">
       <h2 id="side-h">Side by side</h2>
       <div class="scroll" tabindex="0" role="region" aria-labelledby="side-h">
         <table>
@@ -167,7 +171,7 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
           </tbody>
         </table>
       </div>
-    </section>
+    </section>}
 
     <section aria-labelledby="each-h" class="block">
       <h2 id="each-h">Each approach</h2>

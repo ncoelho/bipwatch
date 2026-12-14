@@ -56,6 +56,13 @@ axes:
     scale: [None, To be chosen, Chosen]
   - key: forks
     label: Soft forks
+path_stages:
+  - key: today
+    label: Today
+  - key: tripwire
+    label: Tripwire trips
+  - key: broken
+    label: Curve broken
 approaches:
   - id: joint
     name: Joint design
@@ -76,6 +83,32 @@ approaches:
       curve: P-521
       forks: One, large
     levels: {disabling: 2, secp256k1: 1, curve: 2}
+    path:
+      today:
+        text: P-521 or P-521+secp256k1; SHRINCS leaves; no secp256k1 on its own
+        level: ok
+        quote:
+          text: we've updated the proposal above to include a P-521 + secp256k1 option inside the ECC leaf.
+          url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/65
+          by: AntoineP
+      tripwire:
+        text: A P-521 NUMS key is signed for; ECC leaves stop, coins move via SHRINCS
+        level: off
+        quote:
+          text: Therefore wallets must provide a SHRINCS spending path to prevent funds from becoming unspendable if/when this soft fork is deployed or the Tripwire is tripped.
+          url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/1
+          by: AntoineP
+      broken:
+        text: ECC leaves switched off by a soft fork; SHRINCS path keeps coins safe
+        level: off
+        quote:
+          text: ECC leaves may be disabled in a later soft fork if/when funds secured solely by P-521 are at imminent risk of being stolen
+          url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/1
+          by: AntoineP
+        note: >-
+          An attacker will not trip the Tripwire, so the switch-off comes from a
+          soft fork. A break of secp256k1 alone does not touch these coins: secp256k1
+          appears only in hybrids with P-521, and the Tripwire key is a P-521 point.
     reception: polarised
     reception_note: >-
       The most discussed approach. The mandatory Tripwire draws the strongest
@@ -116,6 +149,28 @@ approaches:
       curve: None
       forks: One, small
     levels: {disabling: 0, secp256k1: 2, curve: 0}
+    path:
+      today:
+        text: secp256k1 as in Tapscript, plus an optional SHRINCS signature check
+        level: ok
+        quote:
+          text: A chief goal is to retain the existing security guarantees and functionality of Bitcoin in a new context where hash-based signature schemes can be used in an opt-in manner for additive security.
+          url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/1
+          by: jamesob
+      tripwire:
+        text: No Tripwire; nothing is switched off
+        level: ok
+        quote:
+          text: There will be no other major changes included in the proposal.
+          url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/1
+          by: jamesob
+      broken:
+        text: Paths needing SHRINCS stay safe; secp256k1-only paths are exposed
+        level: owner
+        quote:
+          text: Even if secp256k1 suffers a weakness and the tripwire is broken, it doesn't necessarily mean that secp is useless.
+          url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/1
+          by: jamesob
     reception: supportive
     reception_note: >-
       Mostly welcomed as a minimal subset of the joint design. The main
@@ -150,6 +205,29 @@ approaches:
       curve: As in the joint design
       forks: One
     levels: {disabling: 1, secp256k1: 2, curve: 2}
+    path:
+      today:
+        text: As the joint design (P-521, SHRINCS); each output picks a Tripwire
+        level: ok
+        quote:
+          text: Making Tripwire optional addresses the concern that users must accept disabling semantics to benefit from the newly introduced cryptographic functionality.
+          url: https://delvingbitcoin.org/t/some-thoughts-on-tripwire/3527/1
+          by: '0300dbdd1b'
+      tripwire:
+        text: ECC paths that opted in fail; the others keep working
+        level: owner
+        quote:
+          text: fails the script once a valid signature for that curve’s NUMS point has appeared on chain
+          url: https://delvingbitcoin.org/t/some-thoughts-on-tripwire/3527/1
+          by: '0300dbdd1b'
+        note: The quoted mechanism is erickcestari's OP_TRIPWIRE_<curve>, as quoted in the post.
+      broken:
+        text: Safe if every path needs SHRINCS; ECC-only paths are exposed
+        level: owner
+        quote:
+          text: The first could remain secure against an ECC break independently of disabling. The second may depend on the secrecy or eventual invalidation of its ECC spending paths.
+          url: https://delvingbitcoin.org/t/some-thoughts-on-tripwire/3527/1
+          by: '0300dbdd1b'
     reception: mixed
     reception_note: >-
       Raised by several people who oppose a mandatory Tripwire; it may be
@@ -175,6 +253,31 @@ approaches:
       curve: To be chosen
       forks: Two
     levels: {disabling: 0, secp256k1: 2, curve: 1}
+    path:
+      today:
+        text: secp256k1 only; new key types are committed to but not yet checked
+        level: ok
+        quote:
+          text: Only the verification of the new sig types is left for the rescue phase.
+          url: https://delvingbitcoin.org/t/a-two-phases-approach-to-the-potential-cryptography-upgrade/3495/1
+          by: pyth
+      tripwire:
+        text: No Tripwire; a second soft fork turns on the new checks if needed
+        level: ok
+        quote:
+          text: It's a second softfork, deployed only if there are real threats
+          url: https://delvingbitcoin.org/t/a-two-phases-approach-to-the-potential-cryptography-upgrade/3495/1
+          by: pyth
+      broken:
+        text: Rescue leaves safe once the second fork is in; secp256k1-only exposed
+        level: owner
+        quote:
+          text: users with rescue leaves can spend with the "new" crypto when they judge it necessary
+          url: https://delvingbitcoin.org/t/a-two-phases-approach-to-the-potential-cryptography-upgrade/3495/1
+          by: pyth
+        note: >-
+          Until the second soft fork activates, rescue leaves are protected only by
+          their secp256k1 signature, so a break before then leaves them exposed too.
     reception: little
     reception_note: A small thread, split between support and the objection that unchecked keys protect nothing.
     quotes:
@@ -202,6 +305,28 @@ approaches:
       curve: P-521
       forks: Two, hash-based signatures later
     levels: {disabling: 0, secp256k1: 2, curve: 2}
+    path:
+      today:
+        text: secp256k1, P-521 or both; hash-based signatures in a later fork
+        level: ok
+        quote:
+          text: The simplest upgrade (I can currently think of) is a p2mr() where leaves can use secp256k1, P-521 or both.
+          url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/20
+          by: sjors
+      tripwire:
+        text: No Tripwire; nothing is switched off
+        level: ok
+        quote:
+          text: Without tripwires, wallet implementers can pick and choose which signature scheme(s) to implement.
+          url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/20
+          by: sjors
+      broken:
+        text: P-521 and hybrid leaves stay safe; secp256k1-only leaves are exposed
+        level: owner
+        quote:
+          text: Still, in the soft-fork-soon scenario, my inclination is to allow it, but make this trade-off very clear and recommend the hybrid (especially for long-term storage).
+          url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/47
+          by: sjors
     reception: little
     reception_note: Few explicit backers; the main objection is that it makes users migrate twice.
     quotes:
@@ -229,6 +354,28 @@ approaches:
       curve: Decaf448
       forks: One
     levels: {disabling: 0, secp256k1: 2, curve: 2}
+    path:
+      today:
+        text: secp256k1, Schnorr on Decaf448, and SHRINCS, all allowed
+        level: ok
+        quote:
+          text: all other opcodes and rules from tapscript 0xC0 stay valid (including Secp256k1-related)
+          url: https://delvingbitcoin.org/t/simply-modernized-bitcoin-cryptography/3459/1
+          by: dr-orlovsky
+      tripwire:
+        text: No Tripwire; nothing is ever switched off
+        level: ok
+        quote:
+          text: no alignment, safety wires
+          url: https://delvingbitcoin.org/t/simply-modernized-bitcoin-cryptography/3459/1
+          by: dr-orlovsky
+      broken:
+        text: Safe if the owner used Decaf448 or SHRINCS; secp256k1-only exposed
+        level: owner
+        quote:
+          text: People (wallets) decide which types of sigs are safe to use
+          url: https://delvingbitcoin.org/t/simply-modernized-bitcoin-cryptography/3459/1
+          by: dr-orlovsky
     reception: little
     reception_note: A small thread, mostly about opcode design. Critics call Decaf448's software too immature.
     quotes:
