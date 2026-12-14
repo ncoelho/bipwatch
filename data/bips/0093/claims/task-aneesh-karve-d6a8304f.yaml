@@ -1,0 +1,25 @@
+id: task-aneesh-karve-d6a8304f
+bip: 93
+kind: task
+status: open
+area: writing
+part_of: bip 85 codex32 application
+statement: "In the BIP 85 codex32 application text, introduce its two outputs:
+  threshold 0 derives an unshared secret, while thresholds 2–9 derive initial
+  shares of a fresh secret that do not split the threshold-0 output."
+subject:
+  name: Aneesh Karve
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1958#discussion_r4905022784
+  type: github
+  title: "BIP85: Add codex32 as application 93'"
+  date: 2026-12-13
+  retrieved: 2026-12-14
+  quote: Let's introduce the two outputs here.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null
