@@ -1,0 +1,27 @@
+id: open-question-orfeas-litos-19ec8fc0
+bip: 448
+kind: open-question
+status: open
+area: writing
+statement: Decide whether the BIP 448 rationale should add a comparison with APO
+  (BIP 118), arguing that APO acts directly on the UTXO graph while BIP 448's
+  opcodes stay contained within Script.
+subject:
+  name: Orfeas Litos
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2255#issuecomment-7670535625
+  type: github
+  title: Mention more BIP 448 benefits, compare it with APO
+  date: 2026-12-13
+  retrieved: 2026-12-14
+  quote: APO interacts with the UTXO graph directly which is the outermost tx
+    logic layer, whereas 448 adds opcodes which are in Script so have contained
+    effects". Is that an intuitive point that people agree with and would like
+    to highlight in the BIP text?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null
