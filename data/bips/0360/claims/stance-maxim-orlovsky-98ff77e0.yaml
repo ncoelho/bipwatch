@@ -1,0 +1,30 @@
+id: stance-maxim-orlovsky-98ff77e0
+bip: 360
+kind: stance
+stance: nack
+scope: proposal
+statement: Maxim Orlovsky argues the P2MR design is suboptimal and proposes
+  replacing it with his P2ST draft. In his view, keeping Taproot features such
+  as the annex and leaf version reduces composability with new cryptographic
+  schemes and wastes block space, and P2MR leaves other Taproot concerns, such
+  as the removed script limits, unaddressed.
+subject:
+  name: Maxim Orlovsky
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/f4572988-f41b-49db-b65f-5eac5819126an@googlegroups.com/
+  type: mailing-list
+  title: "[BIP Draft] Pay-to-script tree (P2ST) outputs: consensus layer"
+  date: 2026-12-11
+  retrieved: 2026-12-14
+  quote: |-
+    Existing proposal for P2MR outputs [BIP-360] is suboptimal: by keeping some 
+    unnecessary Taproot features (such as annex and leaf version) it decreases 
+    composability with new cryptographic schemes, sub optimally uses block 
+    space and does not solves other Taproot-related concerns
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-14
+  reviewed_by: null
