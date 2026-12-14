@@ -2,7 +2,6 @@
 import { loadDebateStances, loadDebates, type Debate } from '@bipwatch/data';
 import DebatePositions from '../../components/DebatePositions.astro';
 import SentimentBar from '../../components/SentimentBar.astro';
-import CoinPath from '../../components/CoinPath.astro';
 import ApproachPath from '../../components/ApproachPath.astro';
 import PositionDialog from '../../components/explorer/PositionDialog.astro';
 import Base from '../../layouts/Base.astro';
@@ -152,7 +151,6 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
 
     <DebatePositions debate={d} stances={stances} order={ordered} />
 
-    <CoinPath debate={d} order={ordered.filter((a) => mainIds.has(a.id))} others={ordered.filter(isMinor)} />
 
     {!hasPath && <section aria-labelledby="side-h" class="block">
       <h2 id="side-h">Side by side</h2>
@@ -330,9 +328,9 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
   tbody th { font-weight: 600; white-space: nowrap; }
   tbody th a { color: var(--fg); text-decoration: none; }
   tbody th a:hover { color: var(--link); }
-  .approach { scroll-margin-top: 24px; display: flex; flex-direction: column; gap: 12px; padding: 22px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px; max-width: 980px; }
+  .approach { scroll-margin-top: 24px; display: flex; flex-direction: column; gap: 12px; padding: 22px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px; }
   .approach:target { border-color: var(--accent); }
-  .approach.haspath { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 24px; align-items: start; }
+  .approach.haspath { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); gap: 32px; align-items: start; }
   .approach.minor { background: transparent; border: 1px dashed var(--line-strong); }
   .approach.minor h3 { color: var(--fg-2); }
   .amain { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
