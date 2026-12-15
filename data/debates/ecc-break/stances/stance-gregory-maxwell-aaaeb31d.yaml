@@ -1,0 +1,28 @@
+id: stance-gregory-maxwell-aaaeb31d
+debate: ecc-break
+approach: curve-first
+stance: conditional
+condition: Only if the scope really has to be narrowed to the current concern
+  about classical attacks on smaller curves; otherwise deploying only P-521
+  would be wasteful.
+statement: Gregory Maxwell says that if scope had to be narrowed, the right move
+  would be to keep the bigger curve and drop the hash-based signature, since the
+  curve covers the current concern and existing use cases without capacity
+  problems. They still call deploying only P-521 wasteful.
+subject:
+  name: Gregory Maxwell
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/34
+  type: forum
+  title: "Hashcover: safeguard ECC break with mimimal change"
+  date: 2026-12-15
+  retrieved: 2026-12-15
+  quote: Of course, it would be wasteful to merely deploy P521r but if you really
+    had to narrow the scope to address the Latest Thing (tm) the move would be
+    to drop the hash based signature, not the curve
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

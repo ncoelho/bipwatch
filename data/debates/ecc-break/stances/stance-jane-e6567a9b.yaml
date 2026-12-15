@@ -1,0 +1,25 @@
+id: stance-jane-e6567a9b
+debate: ecc-break
+approach: joint
+stance: nack
+parts:
+  - shrincs
+statement: Jane objects to using SHRINCS as the post-quantum signature because
+  of its current signature sizes, and prefers developing a more scalable
+  post-quantum solution in parallel.
+subject:
+  name: Jane
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/223
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-15
+  retrieved: 2026-12-15
+  quote: SHRINCs might be a good start but due to the signature sizes as is, it
+    seems to be a non-starter.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: stance-gregory-maxwell-83972bcb
+debate: ecc-break
+approach: hashcover
+stance: nack
+statement: Gregory Maxwell argues that offering only a multi-kilobyte hash-based
+  signature with no space-efficient alternative such as a bigger curve would
+  block most users from getting the mitigation in time. They also say it leaves
+  use cases like public derivation and efficient multisig unaddressed.
+subject:
+  name: Gregory Maxwell
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/34
+  type: forum
+  title: "Hashcover: safeguard ECC break with mimimal change"
+  date: 2026-12-15
+  retrieved: 2026-12-15
+  quote: providing people with resource to only a multikilobyte hash based
+    signature, with no more space efficient alternative, will have the effect of
+    *blocking* the vast majority of users from obtaining their mitigation
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

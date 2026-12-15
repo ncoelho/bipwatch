@@ -1,0 +1,27 @@
+id: stance-0300dbdd1b-7134a8fb
+debate: ecc-break
+approach: opt-in-tripwire
+stance: conditional
+condition: Only if protocol-level cryptographic deprecation is wanted at all.
+  The author would rather avoid the new contextual validation dependency it
+  brings, and would make it opt-in through CHECKSIGMUX flags that disable
+  individual signature checks rather than whole leaves.
+statement: If Bitcoin must have protocol-level cryptographic deprecation, the
+  author prefers an opt-in Tripwire using CHECKSIGMUX flags that disable
+  individual signature checks. They would still rather avoid it, because it adds
+  a new contextual validation dependency.
+subject:
+  name: 0300dbdd1b
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/some-thoughts-on-tripwire/3527/10
+  type: forum
+  title: Some thoughts on Tripwire
+  date: 2026-12-15
+  retrieved: 2026-12-15
+  quote: still favour an opt-in approach through dedicated flags
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null
