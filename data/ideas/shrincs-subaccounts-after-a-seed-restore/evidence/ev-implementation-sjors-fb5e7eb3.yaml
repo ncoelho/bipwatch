@@ -1,0 +1,16 @@
+id: ev-implementation-sjors-fb5e7eb3
+idea: shrincs-subaccounts-after-a-seed-restore
+kind: implementation
+note: Sjors Provoost says their agent is implementing the subaccount scheme in
+  Bitcoin Core's wallet, HWI and device firmwares, and links a WASM-built Trezor
+  branch.
+by: sjors
+source:
+  url: https://delvingbitcoin.org/t/shrincs-subaccounts-for-stateful-signatures-after-a-seed-restore/3666/1
+  date: 2026-12-14
+  quote: My agent is implementing it in Bitcoin Core's wallet, HWI and all the
+    device firmwares
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

@@ -264,6 +264,12 @@ threads:
     checked: 2026-12-14
     verdict: idea
     idea: shrincs
+  - url: https://delvingbitcoin.org/t/shrincs-subaccounts-for-stateful-signatures-after-a-seed-restore/3666/1
+    title: "SHRINCS: subaccounts for stateful signatures after a seed restore"
+    reason: Proposes a draft BIP for a wallet derivation convention giving restored SHRINCS devices their own subaccount, with on-chain announcement, distinct from listed SHRINCS ideas.
+    checked: 2026-12-15
+    verdict: idea
+    idea: shrincs-subaccounts-after-a-seed-restore
   - url: https://delvingbitcoin.org/t/silent-payments-coinbase/2833/1
     title: Silent Payments coinbase
     reason: Proposes a new convention adapting BIP 352 Silent Payments to coinbase payouts, which no numbered BIP specifies.
@@ -314,6 +320,11 @@ threads:
     title: Stats on compact block reconstructions
     reason: The thread shares measurements of compact block reconstruction rates and timings from monitoring nodes, with no new proposal of its own.
     checked: 2026-12-14
+    verdict: not-idea
+  - url: https://delvingbitcoin.org/t/subject-question-about-the-technical-direction-of-bitcoin-s-post-quantum-upgrade/3654/1
+    title: "Subject: Question About the Technical Direction of Bitcoin’s Post-Quantum Upgrade"
+    reason: A question asking where post-quantum discussions stand, with no concrete proposal of its own.
+    checked: 2026-12-15
     verdict: not-idea
   - url: https://delvingbitcoin.org/t/swiftsync-speeding-up-ibd-with-pre-generated-hints-poc/1562/1
     title: SwiftSync -- Speeding up IBD with pre-generated hints (PoC)

@@ -8,7 +8,7 @@ problem:
     by: jonasnick
     url: https://delvingbitcoin.org/t/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups/2158/1
 layer: consensus
-stage: drafting
+stage: numbered
 threads:
   - https://delvingbitcoin.org/t/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups/2158/1
   - https://gnusha.org/pi/bitcoindev/-w8D4WbD7zY2bfYQIES40iBZQWbZx6ab-S6EW8tWsMEFaHO9NEOLUkte_MZZgNQDd0pljCM2wD1Ccnk3BfjwLPgCiVz-NfTwjHJ4aZHUqUw=@proton.me/
@@ -21,6 +21,10 @@ related_bips:
 bips_pr:
   number: 2407
   url: https://github.com/bitcoin/bips/pull/2407
+numbered:
+  bip: 363
+  url: https://github.com/bitcoin/bips/pull/2407#issuecomment-7722432012
+  date: 2026-12-15
 provenance:
   extracted_by: model:claude-opus-5-5
   extracted: 2026-12-14

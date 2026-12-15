@@ -1,0 +1,16 @@
+id: ev-analysis-faycal-1ee277b8
+idea: smaller-stateless-shrincs-mixed-layers
+kind: analysis
+note: Faycal says they wrote up the reuse accounting for grouped signing under
+  the shared certificate as an extension of conduition's closed-form security
+  formula.
+by: Faycal
+source:
+  url: https://delvingbitcoin.org/t/reducing-the-stateless-shrincs-signature-size-constructions-trade-offs-and-open-research/3454/9
+  date: 2026-12-14
+  quote: Its open part is the reuse accounting for grouped signing, which I wrote
+    up as
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null
