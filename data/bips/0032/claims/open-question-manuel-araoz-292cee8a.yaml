@@ -1,0 +1,28 @@
+id: open-question-manuel-araoz-292cee8a
+bip: 32
+kind: open-question
+status: open
+area: design
+part_of: BIP 45
+statement: Decide whether the multisig HD wallet structure should sync each
+  branch's max used address index between cosigners or use gap-limit address
+  discovery, and what gap limit to use if 20 is too low.
+subject:
+  name: Manuel Araoz
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CABQSq2Q98K5zbUbQAqSE4OYez2QuOaWTt+9n5iZmSR2boynf_Q@mail.gmail.com/
+  type: mailing-list
+  title: New BIP32 structure for P2SH multisig wallets
+  date: 2014-04-25
+  retrieved: 2026-12-15
+  quote: |-
+    we're open to considering
+    removing the index sync and doing the more elegant used-address discovery
+    via a gap limit
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

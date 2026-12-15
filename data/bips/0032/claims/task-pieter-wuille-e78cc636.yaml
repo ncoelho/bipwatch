@@ -1,0 +1,26 @@
+id: task-pieter-wuille-e78cc636
+bip: 32
+kind: task
+status: open
+area: design
+part_of: BIP 44
+statement: Define an additional purpose id for a wallet structure without
+  accounts, for simple wallets that do not want multiple subwallets.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAPg+sBg3Ln-xyG6qdXE=Tf8AgnhsZKbygh1z5pk9zuO4AaHDiw@mail.gmail.com/
+  type: mailing-list
+  title: New BIP32 structure
+  date: 2014-04-23
+  retrieved: 2026-12-15
+  quote: |-
+    maybe it makes sense to define another purpose id
+    without accounts as well already.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

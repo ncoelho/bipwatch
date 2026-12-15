@@ -1,0 +1,26 @@
+id: task-luke-dashjr-8664dbb0
+bip: 32
+kind: task
+status: open
+area: ux
+part_of: wallet support
+statement: Have wallet software that supports only one subwallet let the user
+  enter a subwallet (account) number along with the seed, so funds in other
+  accounts can still be reached.
+subject:
+  name: Luke Dashjr
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/201404232032.08740.luke@dashjr.org/
+  type: mailing-list
+  title: New BIP32 structure
+  date: 2014-04-23
+  retrieved: 2026-12-15
+  quote: single-subwallet wallet software probably needs to have the user provide
+    a subwallet number in addition to the seed.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

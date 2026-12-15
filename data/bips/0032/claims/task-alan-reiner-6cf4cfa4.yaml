@@ -1,0 +1,28 @@
+id: task-alan-reiner-6cf4cfa4
+bip: 32
+kind: task
+status: open
+area: design
+part_of: BIP 45
+statement: Include a per-key "wallet locator" field, passed along with
+  transactions to be signed, so that hardware wallets can recognize their own
+  keys across all multisig types and not just parallel-tree schemes.
+subject:
+  name: Alan Reiner
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/535B21BD.1080503@gmail.com/
+  type: mailing-list
+  title: New BIP32 structure for P2SH multisig wallets
+  date: 2014-04-26
+  retrieved: 2026-12-15
+  quote: |-
+    But that field should
+    remain part of the data structure for each key, to accommodate all types
+    of multisig, not just linked/parallel tree schemes.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

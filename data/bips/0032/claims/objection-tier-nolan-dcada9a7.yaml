@@ -1,0 +1,24 @@
+id: objection-tier-nolan-dcada9a7
+bip: 32
+kind: objection
+status: open
+area: design
+statement: Provide a way to attach metadata, such as the gap limit, to
+  serialized BIP 32 extended keys, since the current serialization format cannot
+  carry it.
+subject:
+  name: Tier Nolan
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAE-z3OVCL34FMECHDC3d8OiRKYhVSkzZFU0cGHV0ifu09bCbJA@mail.gmail.com/
+  type: mailing-list
+  title: New BIP32 structure
+  date: 2014-04-23
+  retrieved: 2026-12-15
+  quote: Bip-32 serialization doesn't have a way of adding meta data though.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

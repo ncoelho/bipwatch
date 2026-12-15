@@ -1,0 +1,29 @@
+id: task-alan-reiner-0d676b38
+bip: 32
+kind: task
+status: open
+area: design
+part_of: BIP 45
+statement: Specify that public keys are sorted lexicographically for each
+  individual address when building the multisig script, rather than ordering
+  only by root public keys, so parties can combine keys without knowing the root
+  keys.
+subject:
+  name: Alan Reiner
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/535B21BD.1080503@gmail.com/
+  type: mailing-list
+  title: New BIP32 structure for P2SH multisig wallets
+  date: 2014-04-26
+  retrieved: 2026-12-15
+  quote: |-
+    There are use cases
+    where it will be necessary for parties to know how to combine public
+    keys into a multi-sig address without knowing the root keys.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

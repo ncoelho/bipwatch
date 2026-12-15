@@ -1,0 +1,27 @@
+id: open-question-alan-reiner-cbbef73a
+bip: 32
+kind: open-question
+status: open
+area: design
+part_of: no-collision multisig mode
+statement: Decide how chain pairs would be assigned if each device, including
+  watch-only ones like a CFO's, gets its own pair of chains in the no-collision
+  multisig wallet layout.
+subject:
+  name: Alan Reiner
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/54219CF9.7080500@gmail.com/
+  type: mailing-list
+  title: 'Proposal: "No-Collision" mode for Multisig BIP32 Wallets'
+  date: 2014-09-23
+  retrieved: 2026-12-15
+  quote: |-
+    Alternatively, we could change it to suggest that each "device" is
+    assigned a pair of chains.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

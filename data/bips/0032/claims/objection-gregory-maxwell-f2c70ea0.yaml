@@ -1,0 +1,30 @@
+id: objection-gregory-maxwell-f2c70ea0
+bip: 32
+kind: objection
+status: open
+area: design
+part_of: BIP 44
+statement: Address the concern that the proposed purpose-code wallet structure
+  cannot accommodate recurring payment chains, receive accounts or multisig
+  addresses without users creating entirely separate wallets that cannot share
+  funds.
+subject:
+  name: Gregory Maxwell
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAAS2fgS1bsp+T94c2D+uzU4aDsux+BRCSHu5zb0Xaz+LCg0xqA@mail.gmail.com/
+  type: mailing-list
+  title: New BIP32 structure
+  date: 2014-04-24
+  retrieved: 2026-12-15
+  quote: |-
+    I'd consider it a unfortunate loss of functionality if wallets
+    couldn't implement reoccurring payment chains without making users
+    generate entirely different wallets (which they couldn't share funds
+    across)
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: objection-luke-dashjr-40d5ea64
+bip: 32
+kind: objection
+status: open
+area: design
+part_of: BIP 44
+statement: Reconsider whether the multi-account wallet structure (then proposed
+  as BIP 64) should require every wallet to support subwallets/accounts, since
+  most end users do not need them; one option is a structure without accounts.
+subject:
+  name: Luke Dashjr
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/201404232059.09283.luke@dashjr.org/
+  type: mailing-list
+  title: New BIP32 structure
+  date: 2014-04-23
+  retrieved: 2026-12-15
+  quote: |-
+    Then BIP 64 is pretty restrictive. Most end users really have no need for 
+    subwallet support.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

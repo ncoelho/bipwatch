@@ -1,0 +1,27 @@
+id: objection-luke-dashjr-72ed3e31
+bip: 32
+kind: objection
+status: open
+area: design
+part_of: BIP 44
+statement: Decide how the proposed account structure should support spending
+  funds mixed across accounts, since strict per-account fund isolation suits
+  only a niche of users.
+subject:
+  name: Luke Dashjr
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/201404232118.58316.luke@dashjr.org/
+  type: mailing-list
+  title: New BIP32 structure
+  date: 2014-04-23
+  retrieved: 2026-12-15
+  quote: |-
+    How do you get the more expected/usual behaviour of mixing funds between 
+    accounts? Only a very niche user base needs funds isolated...
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

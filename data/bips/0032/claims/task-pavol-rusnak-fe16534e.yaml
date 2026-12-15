@@ -1,0 +1,27 @@
+id: task-pavol-rusnak-fe16534e
+bip: 32
+kind: task
+status: open
+area: writing
+part_of: BIP 44
+statement: Make the BIP 44 account-level text state more explicitly that a
+  wallet mixing funds across accounts is not compliant with the spec.
+subject:
+  name: Pavol Rusnak
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/53582B52.70205@gk2.sk/
+  type: mailing-list
+  title: New BIP32 structure
+  date: 2014-04-23
+  retrieved: 2026-12-15
+  quote: |-
+    I would like to make it obvious from the spec that if you mix funds
+    accross the accounts you are not doing a right thing and you are not
+    compliant to the spec.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

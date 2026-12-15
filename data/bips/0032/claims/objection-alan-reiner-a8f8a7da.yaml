@@ -1,0 +1,29 @@
+id: objection-alan-reiner-a8f8a7da
+bip: 32
+kind: objection
+status: addressed
+area: design
+part_of: BIP 45
+statement: Decide whether multisig HD wallets should avoid address collisions
+  between cosigners by adding a cosigner-index level to the derivation tree or
+  by giving each participant its own receiving and change branches (2*N values
+  at the chain level).
+subject:
+  name: Alan Reiner
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/535C1EBB.5070402@gmail.com/
+  type: mailing-list
+  title: New BIP32 structure for P2SH multisig wallets
+  date: 2014-04-26
+  retrieved: 2026-12-15
+  quote: The original proposal here suggested adding a level to the tree using the
+    "cosigner index" as a branch point for doing this...  I recommended simply
+    having 2*N values for "b", so that each participant has a receiving line and
+    change line
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

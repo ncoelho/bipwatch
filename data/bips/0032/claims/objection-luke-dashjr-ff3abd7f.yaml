@@ -1,0 +1,25 @@
+id: objection-luke-dashjr-ff3abd7f
+bip: 32
+kind: objection
+status: open
+area: ux
+statement: Reconsider BIP 32's use of the term "account" for what is really a
+  subwallet, since it conflicts with the traditional meaning of "account" in
+  Bitcoin (bitcoind accounts).
+subject:
+  name: Luke Dashjr
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/201404232032.08740.luke@dashjr.org/
+  type: mailing-list
+  title: New BIP32 structure
+  date: 2014-04-23
+  retrieved: 2026-12-15
+  quote: I missed the part where BIP 32 redefined "account" to mean "subwallet"
+    instead of what has traditionally been called "account" in Bitcoin.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null
