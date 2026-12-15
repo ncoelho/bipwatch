@@ -1,0 +1,25 @@
+id: stance-peter-todd-cdc1bd3a
+bip: 39
+kind: stance
+stance: nack
+scope: proposal
+statement: Peter Todd opposes BIP 39 as written. He argues that optional
+  checksum checking (needed because wordlists aren't fixed) and passphrases
+  where every input is valid mean a mistyped backup or passphrase can silently
+  lead to lost funds.
+subject:
+  name: Peter Todd
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17#issuecomment-34594251
+  type: github
+  title: BIP39 changes
+  date: 2014-02-10
+  retrieved: 2026-12-15
+  quote: Again, that is solid grounds for NACKing BIP39.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

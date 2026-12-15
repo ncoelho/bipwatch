@@ -1,0 +1,27 @@
+id: stance-voisine-5bffe169
+bip: 39
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/100
+  title: BIP0039 added Spanish wordlist
+statement: "voisine approved the pull request adding a Spanish wordlist to BIP
+  39, along with the related PR #112, saying the changes are fine."
+subject:
+  name: voisine
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/100#issuecomment-59391500
+  type: github
+  title: BIP0039 added Spanish wordlist
+  date: 2014-10-16
+  retrieved: 2026-12-15
+  quote: "both this and #112 look good. I don't know if it's easier to add #112 to
+    this PR or keep them separate, but the changes are fine. ACK"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

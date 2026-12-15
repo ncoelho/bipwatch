@@ -1,0 +1,28 @@
+id: stance-bip39jp-4ee340cd
+bip: 39
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/130
+  title: "BIP39: Clarify necessity for ideographic spaces."
+statement: bip39JP supports the change requiring Japanese BIP39 mnemonics to be
+  joined with ideographic spaces. They argue that generating Japanese phrases
+  with ASCII spaces puts user funds at risk and is incorrect.
+subject:
+  name: bip39JP
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/130#issuecomment-67736078
+  type: github
+  title: "BIP39: Clarify necessity for ideographic spaces."
+  date: 2014-12-20
+  retrieved: 2026-12-15
+  quote: Generating a Japanese phrase using ASCII spaces will risk user funds, and
+    should not be done.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

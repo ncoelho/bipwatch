@@ -1,0 +1,29 @@
+id: stance-slush0-825a191c
+bip: 39
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/17
+  title: BIP39 changes
+statement: slush0 urges that the BIP39 changes pull request be merged,
+  describing it as fixing minor things in the mechanism already in the draft. He
+  argues that deeper objections should be discussed separately on the mailing
+  list.
+subject:
+  name: slush0
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17#issuecomment-34595077
+  type: github
+  title: BIP39 changes
+  date: 2014-02-10
+  retrieved: 2026-12-15
+  quote: Please accept the pull request, because your comments are off-topic to
+    current pull request.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: stance-gregory-maxwell-0be9163a
+bip: 39
+kind: stance
+stance: nack
+scope: proposal
+statement: Gregory Maxwell opposes the BIP 39 design, calling it irresponsible
+  and unsafe. He says the low PBKDF2 iteration count cannot stop brute-force and
+  precomputation attacks, which is worse now that it is promoted as a brain
+  wallet. He also objects that it lacks a delegatable structure.
+subject:
+  name: Gregory Maxwell
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17#issuecomment-34442152
+  type: github
+  title: BIP39 changes
+  date: 2014-02-07
+  retrieved: 2026-12-15
+  quote: I'm afraid that I couldn't recommend this design as a best practice. I
+    consider the current design irresponsible and unsafe.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

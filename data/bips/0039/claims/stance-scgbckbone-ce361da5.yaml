@@ -1,0 +1,29 @@
+id: stance-scgbckbone-ce361da5
+bip: 39
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2184
+  title: "BIP-39: Add shortcomings section, drop comments headers."
+statement: scgbckbone approved the pull request that drops the Comments-Summary
+  headers from BIP 39 and adds a Shortcomings section, strongly supporting the
+  header removal while being indifferent to, and critical of, the new
+  Shortcomings section as incomplete and unusual.
+subject:
+  name: scgbckbone
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2184#pullrequestreview-4400548664
+  type: github
+  title: "BIP-39: Add shortcomings section, drop comments headers."
+  date: 2026-06-01
+  retrieved: 2026-12-15
+  quote: So overall, I support removing Comments-Summary; this was long overdue. I
+    do not feel strongly about whether the Shortcomings section is added or not
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: stance-slush0-43fb9198
+bip: 39
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: slush0 defends BIP39, arguing it reduces the risk of users losing
+  money by adding checksums and removing the need to handle private keys
+  directly.
+subject:
+  name: slush0
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17#issuecomment-34579238
+  type: github
+  title: BIP39 changes
+  date: 2014-02-09
+  retrieved: 2026-12-15
+  quote: BIP39 aims to actually reduce the risk of losing money, because it
+    introduces all that fancy stuff like checksums, plus it completely removes
+    the risk of direct handling of private keys.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

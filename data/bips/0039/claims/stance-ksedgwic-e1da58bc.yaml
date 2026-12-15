@@ -1,0 +1,25 @@
+id: stance-ksedgwic-e1da58bc
+bip: 39
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/17
+  title: BIP39 changes
+statement: ksedgwic approved the proposed BIP39 change to use NFKD Unicode normalization.
+subject:
+  name: ksedgwic
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17#issuecomment-34515611
+  type: github
+  title: BIP39 changes
+  date: 2014-02-07
+  retrieved: 2026-12-15
+  quote: NFKD looks fine to me.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

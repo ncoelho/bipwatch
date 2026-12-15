@@ -1,0 +1,27 @@
+id: stance-bip39jp-c24d4190
+bip: 39
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/92
+  title: BIP0039 Added Japanese wordlist
+statement: bip39JP, who authored the pull request adding a Japanese wordlist to
+  BIP 39, considers the change ready to merge. They leave the question of
+  whitespace handling for CJK wordlists to a separate, broader discussion.
+subject:
+  name: bip39JP
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/92#issuecomment-59191904
+  type: github
+  title: BIP0039 Added Japanese wordlist
+  date: 2014-10-15
+  retrieved: 2026-12-15
+  quote: Yes, this is ready for merging as far as I'm concerned.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

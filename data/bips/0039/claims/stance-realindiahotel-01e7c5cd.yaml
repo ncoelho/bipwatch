@@ -1,0 +1,31 @@
+id: stance-realindiahotel-01e7c5cd
+bip: 39
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/130
+  title: "BIP39: Clarify necessity for ideographic spaces."
+statement: realindiahotel objects to the change's position that Japanese
+  mnemonics separated by ASCII spaces are a spec failure, and to its test data
+  using ideographic spaces. He argues test vectors must match the reference
+  code's output, even though he agrees the UI should display Japanese mnemonics
+  with ideographic spaces.
+subject:
+  name: realindiahotel
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/130#issuecomment-67735594
+  type: github
+  title: "BIP39: Clarify necessity for ideographic spaces."
+  date: 2014-12-20
+  retrieved: 2026-12-15
+  quote: If you want to make sure people display Japanese mnemonics with u3000 I
+    completely agree and understand, however providing dud test data is not the
+    way to do it!!!!
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

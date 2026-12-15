@@ -1,0 +1,30 @@
+id: stance-maaku-0f13bdb6
+bip: 39
+kind: stance
+stance: conditional
+condition: The BIP must specify how the mnemonic checksum is validated (the
+  author also urges a higher iteration count and Unicode normalization before
+  hashing).
+scope: proposal
+statement: maaku calls the missing checksum-validation details a non-starter and
+  says he would not let a wallet create or export keys using BIP 39 as written.
+  He also finds the low, fixed PBKDF2 iteration count extremely worrying and
+  asks why Unicode input is not normalized before hashing.
+subject:
+  name: maaku
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17#issuecomment-34486579
+  type: github
+  title: BIP39 changes
+  date: 2014-02-07
+  retrieved: 2026-12-15
+  quote: The lack of a details of checksum validation is a non-starter. If I were
+    creating or curating a wallet app, I would not allow creation/exports of
+    private keys using this BIP.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

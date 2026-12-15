@@ -1,0 +1,29 @@
+id: stance-christophebiocca-a2c51c49
+bip: 39
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/17
+  title: BIP39 changes
+statement: christophebiocca approved the proposed BIP 39 changes, saying they
+  resolve his concerns because an implementer can now write a secure and
+  compatible implementation from the spec alone, without auxiliary information.
+subject:
+  name: christophebiocca
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17#issuecomment-34497204
+  type: github
+  title: BIP39 changes
+  date: 2014-02-07
+  retrieved: 2026-12-15
+  quote: This addresses my concerns with the standard. Someone reading and
+    implementing bip39 can now write an entirely secure and compatible
+    implementation without having to dig around for auxiliary information.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

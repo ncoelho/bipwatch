@@ -1,0 +1,27 @@
+id: stance-christophebiocca-ae87f418
+bip: 39
+kind: stance
+stance: approach-ack
+scope: proposal
+statement: christophebiocca defends BIP39's wordlist-based checksum design
+  against Peter Todd's call for wordlist-independent checksums. He argues that
+  an independent checksum only speeds up error detection, while the shared
+  wordlist approach can also correct most typos.
+subject:
+  name: christophebiocca
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17#issuecomment-34579082
+  type: github
+  title: BIP39 changes
+  date: 2014-02-09
+  retrieved: 2026-12-15
+  quote: In both these scenarios, the checksum doesn't do anything more than speed
+    up error detection. The wordlist approach can correct most errors (as well
+    as check the checksum).
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

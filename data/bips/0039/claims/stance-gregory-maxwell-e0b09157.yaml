@@ -1,0 +1,32 @@
+id: stance-gregory-maxwell-e0b09157
+bip: 39
+kind: stance
+stance: conditional
+condition: The proposal is revised to specify decoding and checksum-checking of
+  mnemonic strings and to require conforming implementations to perform that
+  check and at least warn the user.
+scope: proposal
+statement: Gregory Maxwell objects that the revised BIP 39 design is effectively
+  an unconstrained brainwallet scheme with a flawed security model that will put
+  user funds at risk. He says it should not be accepted merely because it was
+  already deployed, but would find it acceptable, though still mildly
+  unfortunate, if it mandated validating and warning about user-formed strings.
+subject:
+  name: Gregory Maxwell
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17#issuecomment-34468969
+  type: github
+  title: BIP39 changes
+  date: 2014-02-07
+  retrieved: 2026-12-15
+  quote: If the proposal was revised (reverted!) to include a specification for
+    decoding and checking the strings and mandating that conforming
+    implementations perform this check and at least warn the user as you
+    describe I would still consider this an mildly unfortunate conclusion
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

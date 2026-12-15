@@ -1,0 +1,26 @@
+id: stance-peter-todd-d80d9055
+bip: 39
+kind: stance
+stance: nack
+scope: proposal
+statement: Peter Todd objects to BIP 39's design because it lacks a reliably
+  enforced checksum (wordlists aren't standardized), arguing this risks users'
+  funds and makes the system dangerous for no good reason.
+subject:
+  name: Peter Todd
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17#issuecomment-34584033
+  type: github
+  title: BIP39 changes
+  date: 2014-02-09
+  retrieved: 2026-12-15
+  quote: by not including a reliably enforced checksum - a trivial technical
+    measure - you are risking users funds and have created a dangerous system
+    for no good reason.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null
