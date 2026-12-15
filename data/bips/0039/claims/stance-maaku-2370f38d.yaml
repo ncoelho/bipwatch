@@ -1,0 +1,31 @@
+id: stance-maaku-2370f38d
+bip: 39
+kind: stance
+stance: conditional
+condition: The checksum is made independent of the English wordlist, for example
+  through checksum grinding or by separating the checksum from the mnemonic.
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/17
+  title: BIP39 changes
+statement: maaku says the proposed BIP39 changes are much better, but asks that
+  the checksum not depend on standardizing an English wordlist. He would rather
+  drop the KDF and enforce the checksum.
+subject:
+  name: maaku
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17#issuecomment-34504374
+  type: github
+  title: BIP39 changes
+  date: 2014-02-07
+  retrieved: 2026-12-15
+  quote: This is much better, but please consider adopting something like
+    Peter/Adam's checksum grinding proposal, or separating the checksum from the
+    menmonic.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

@@ -1,0 +1,30 @@
+id: stance-voisine-4c224df7
+bip: 39
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/92
+  title: BIP0039 Added Japanese wordlist
+statement: voisine approved the pull request adding a Japanese wordlist to BIP
+  39. They noted they could not vouch for the wordlist itself as a non-Japanese
+  speaker, but said the rest looked good.
+subject:
+  name: voisine
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/92#issuecomment-53316235
+  type: github
+  title: BIP0039 Added Japanese wordlist
+  date: 2014-08-25
+  retrieved: 2026-12-15
+  quote: |-
+    I can't vouch for the wordlist itself, but the rest looks good to me.
+
+    non-japanese speaker ack.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

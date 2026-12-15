@@ -1,0 +1,30 @@
+id: stance-slush0-f34c2a33
+bip: 39
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/17
+  title: BIP39 changes
+statement: slush0 defends the proposed BIP39 changes, under which software
+  should verify the mnemonic checksum against the wordlist and warn if it is
+  invalid. He argues that Peter Todd's fund-loss concerns are unrealistic and
+  that they obstruct a consensus other developers have already reached.
+subject:
+  name: slush0
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17#issuecomment-34587951
+  type: github
+  title: BIP39 changes
+  date: 2014-02-09
+  retrieved: 2026-12-15
+  quote: For me this discussion is nothing more than obstructing the reached
+    consensus of other developers just because of non-realistic scenarios which
+    won't happen in real life.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

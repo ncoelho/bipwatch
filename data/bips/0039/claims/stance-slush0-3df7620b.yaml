@@ -1,0 +1,30 @@
+id: stance-slush0-3df7620b
+bip: 39
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/17
+  title: BIP39 changes
+statement: slush0 rejects the suggested checksum-grinding ("mining")
+  alternatives for BIP 39. He argues they are much harder to implement correctly
+  for little benefit, would discourage adoption, and that a correctly
+  implemented BIP 39 carries no real risk.
+subject:
+  name: slush0
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17#issuecomment-34595631
+  type: github
+  title: BIP39 changes
+  date: 2014-02-10
+  retrieved: 2026-12-15
+  quote: Actually the main reason for refusing these proposals is that they're
+    much more _complicated_ to implement them correctly, for (in our opinion)
+    not very good reasons
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

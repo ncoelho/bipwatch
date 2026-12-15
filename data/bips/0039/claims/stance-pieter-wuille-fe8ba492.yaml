@@ -1,0 +1,28 @@
+id: stance-pieter-wuille-fe8ba492
+bip: 39
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/17
+  title: BIP39 changes
+statement: Pieter Wuille sees no reason not to merge this pull request of BIP 39
+  changes, saying it improves the document and reflects the current state of the
+  proposal. He stresses that this is not an endorsement of the proposal itself.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17#issuecomment-34595263
+  type: github
+  title: BIP39 changes
+  date: 2014-02-10
+  retrieved: 2026-12-15
+  quote: I don't see why this change cannot be merged, it's certainly an
+    improvement and it represents the current state of the proposal.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

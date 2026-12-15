@@ -1,0 +1,30 @@
+id: stance-realindiahotel-362037fe
+bip: 39
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/130
+  title: "BIP39: Clarify necessity for ideographic spaces."
+statement: realindiahotel objects to the proposed BIP39 change that supplies
+  non-normalised Japanese test vectors with ideographic spaces plus explanatory
+  comments. He argues test vectors should use ASCII spaces as spec-compliant
+  code outputs, with only a note about displaying ideographic spaces, because
+  test data that needs manipulation invites errors.
+subject:
+  name: realindiahotel
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/130#issuecomment-67734689
+  type: github
+  title: "BIP39: Clarify necessity for ideographic spaces."
+  date: 2014-12-20
+  retrieved: 2026-12-15
+  quote: By providing not normalised test vectors and all these comment you are
+    deliberately making things harder than they need be!
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

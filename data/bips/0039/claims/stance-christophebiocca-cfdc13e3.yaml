@@ -1,0 +1,32 @@
+id: stance-christophebiocca-cfdc13e3
+bip: 39
+kind: stance
+stance: approach-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/17
+  title: BIP39 changes
+statement: christophebiocca defended the revised BIP39 design against criticism.
+  He argues that a mnemonic verified once by its checksum can be imported into
+  any future BIP39 wallet, even as wallets move to other wordlists, and that the
+  low PBKDF2 iteration count is acceptable because the input is meant to be
+  high-entropy.
+subject:
+  name: christophebiocca
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17#issuecomment-34489751
+  type: github
+  title: BIP39 changes
+  date: 2014-02-07
+  retrieved: 2026-12-15
+  quote: The one advantage of this over the original bidirectional mapping
+    technique is that once I've written down my mnenomic, and I've verified that
+    it is correct (using the checksum), I can import that passphrase into any
+    future wallet that supports BIP39
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

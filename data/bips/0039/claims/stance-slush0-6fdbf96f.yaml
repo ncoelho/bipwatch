@@ -1,0 +1,27 @@
+id: stance-slush0-6fdbf96f
+bip: 39
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/17
+  title: BIP39 changes
+statement: 'slush0 urged that the BIP39 pull request be accepted, saying its
+  changes improve the draft: adding UTF-8 NFKD normalization, adding an English
+  wordlist and removing the misleading "brainwallet" wording.'
+subject:
+  name: slush0
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17#issuecomment-34588110
+  type: github
+  title: BIP39 changes
+  date: 2014-02-09
+  retrieved: 2026-12-15
+  quote: Please accept these changes which are actually improving the state of draft
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

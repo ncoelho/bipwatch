@@ -1,0 +1,27 @@
+id: stance-slush0-53c580b3
+bip: 39
+kind: stance
+stance: ack
+scope: proposal
+statement: slush0 defends the current BIP39 draft against proposed rewrites. He
+  argues that compatibility concerns are a matter of application dialogs, not of
+  the algorithm, which was reached by consensus across developer teams and is
+  already implemented and in use.
+subject:
+  name: slush0
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17#issuecomment-34463177
+  type: github
+  title: BIP39 changes
+  date: 2014-02-07
+  retrieved: 2026-12-15
+  quote: this is purely problem of dialogs in the application and not the problem
+    of the algorithm itself, which has been created as a consensus across many
+    developer teams.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

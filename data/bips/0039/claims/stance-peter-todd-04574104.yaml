@@ -1,0 +1,27 @@
+id: stance-peter-todd-04574104
+bip: 39
+kind: stance
+stance: nack
+scope: proposal
+statement: Peter Todd objects to BIP 39 deriving keys from the UTF-8 mnemonic
+  string, calling that requirement nuts. He warns that compatibility will lead
+  wallets to ignore invalid checksums, so users' mistyped seeds will go
+  unnoticed, and suggests brute-forcing seeds so only a small fraction are
+  valid.
+subject:
+  name: Peter Todd
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17#issuecomment-34451762
+  type: github
+  title: BIP39 changes
+  date: 2014-02-07
+  retrieved: 2026-12-15
+  quote: if you're stuck with the UTF8 strings requirement - which I think it nuts
+    anyway - brute force seeds so that only a small % are valid
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

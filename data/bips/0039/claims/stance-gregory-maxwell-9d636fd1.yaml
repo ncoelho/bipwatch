@@ -1,0 +1,30 @@
+id: stance-gregory-maxwell-9d636fd1
+bip: 39
+kind: stance
+stance: conditional
+condition: The BIP specifies a mnemonic verification scheme (even if bypassable
+  by conforming implementations), or adopts the dictionary-independent condition
+  check proposed by Pieter Wuille, Peter Todd and Adam Back.
+scope: proposal
+statement: Gregory Maxwell says BIP 39 would be acceptable to him if it
+  specified a verification scheme for mnemonics, or adopted the
+  dictionary-independent condition check proposed by others.
+subject:
+  name: Gregory Maxwell
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17#issuecomment-34478143
+  type: github
+  title: BIP39 changes
+  date: 2014-02-07
+  retrieved: 2026-12-15
+  quote: Specifying a verification scheme, even if its bypassable in conforming
+    implementations, would be acceptable to me. As would the condition check
+    proposed in various forms at various times and places by Sipa, Peter Todd,
+    and Adam Back
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

@@ -1,0 +1,29 @@
+id: stance-slush0-9473c098
+bip: 39
+kind: stance
+stance: approach-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/17
+  title: BIP39 changes
+statement: slush0 defends the BIP39 changes that use a PBKDF to transform the
+  mnemonic into a seed. He says it is a more straightforward and standardized
+  way to get both hardening and plausible deniability in one step, and that
+  keeping the transformation simple makes adoption by clients more likely.
+subject:
+  name: slush0
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17#issuecomment-34506808
+  type: github
+  title: BIP39 changes
+  date: 2014-02-07
+  retrieved: 2026-12-15
+  quote: we've found that using PKDF is more straightforward and standardized
+    choice for doing hardening and achieve plausible deniability in one step
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

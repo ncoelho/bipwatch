@@ -1,0 +1,31 @@
+id: stance-peter-todd-56a61fac
+bip: 39
+kind: stance
+stance: conditional
+condition: BIP39 is fixed (in the thread's context, so that mnemonics carry a
+  usable checksum against mis-typing); otherwise the standard must carry a
+  prominent warning that it is dangerous and should not be used.
+scope: proposal
+statement: Peter Todd considers BIP39 in its current form dangerous because
+  mis-typed mnemonics could lose users' funds. He says it should either be
+  fixed, which he calls trivial, or carry a highly visible warning that it
+  should not be used.
+subject:
+  name: Peter Todd
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17#issuecomment-34573676
+  type: github
+  title: BIP39 changes
+  date: 2014-02-09
+  retrieved: 2026-12-15
+  quote: If BIP39 is not fixed it needs a highly visible warning at the top of the
+    standard that the standard is dangerous, should not be used, is only
+    included to document existing implementations of it, along with a
+    description of why.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

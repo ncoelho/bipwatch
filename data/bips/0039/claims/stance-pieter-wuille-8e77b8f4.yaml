@@ -1,0 +1,31 @@
+id: stance-pieter-wuille-8e77b8f4
+bip: 39
+kind: stance
+stance: conditional
+condition: The mnemonic scheme must not (easily) accept human-generated entropy,
+  e.g. by enforcing a wordlist checksum, and ideally should have adaptive
+  strengthening.
+scope: proposal
+statement: Pieter Wuille objects that BIP 39 effectively defines two versions, a
+  wordlist-free one that accepts any string and a checksummed one, which makes
+  it usable as a human-generated brainwallet tool. He would support a mnemonic
+  scheme only if it cannot easily take human-generated entropy, and suggested
+  checksum grinding to ease these concerns.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17#issuecomment-34595263
+  type: github
+  title: BIP39 changes
+  date: 2014-02-10
+  retrieved: 2026-12-15
+  quote: I'd also like to have _some_ version of paper wallet / mnemonic in it,
+    but only under the condition that it cannot (easily) support human-generated
+    entropy.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null
