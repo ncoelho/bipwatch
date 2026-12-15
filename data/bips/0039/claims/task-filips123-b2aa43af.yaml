@@ -1,0 +1,28 @@
+id: task-filips123-b2aa43af
+bip: 39
+kind: task
+status: addressed
+area: review
+part_of: slovenian wordlist
+statement: Have a Slovenian speaker manually review the proposed Slovenian
+  wordlist for offensive or inappropriate words before it could be merged; this
+  became moot when the BIP 39 authors stopped accepting new wordlists and
+  pointed to the WLIPs repo.
+subject:
+  name: filips123
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/755
+  type: github
+  title: Add Slovenian wordlist for BIP0039
+  date: 2019-01-27
+  retrieved: 2026-12-15
+  quote: The list was not manually reviewed, so it probably contains some
+    offensive or inappropriate words. It needs to be manually reviewed (possibly
+    by some Slovenian speaker) before the merge.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null
