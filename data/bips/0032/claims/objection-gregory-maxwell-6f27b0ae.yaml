@@ -1,0 +1,25 @@
+id: objection-gregory-maxwell-6f27b0ae
+bip: 32
+kind: objection
+status: open
+area: design
+part_of: BIP 44
+statement: Relax the rule that wallets must never spend funds from multiple
+  accounts in one transaction, so it only forbids doing this silently, because
+  refusing outright is a poor user experience.
+subject:
+  name: Gregory Maxwell
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAAS2fgTwuBjGJjTC0UyYG5n603m=tf6226FGRo4cyVi93kzKkA@mail.gmail.com/
+  type: mailing-list
+  title: New BIP32 structure
+  date: 2014-04-23
+  retrieved: 2026-12-15
+  quote: Hopefully it would be clarified as only a MUST NOT do so silently...
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

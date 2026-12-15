@@ -1,0 +1,29 @@
+id: objection-mike-hearn-c0fae6ef
+bip: 32
+kind: objection
+status: open
+area: ux
+part_of: BIP 44
+statement: Mike Hearn objects that the proposed wallet structure makes
+  compatible wallets support and expose accounts (subwallets). He argues users
+  find them confusing and the support cost outweighs the benefit, so wallets
+  like bitcoinj may skip them and lose interoperability.
+subject:
+  name: Mike Hearn
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CANEZrP19rdDmsCM17-GADyWajxXy8_AeBY-6et0nzG_EMXe2jg@mail.gmail.com/
+  type: mailing-list
+  title: New BIP32 structure
+  date: 2014-04-24
+  retrieved: 2026-12-15
+  quote: |-
+    if all wallet authors that want to be able to share a wallet with myTREZOR
+    have to expose subwallets in their GUIs too, even though the concept may
+    prove confusing and hard to explain
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

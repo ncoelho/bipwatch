@@ -1,0 +1,30 @@
+id: task-pieter-wuille-0af34f7b
+bip: 32
+kind: task
+status: open
+area: design
+part_of: BIP 44
+statement: Define a weaker "BIP44 import-compatible" conformance level, where a
+  wallet need not support every BIP 44 feature but guarantees no funds are lost
+  when a BIP 44 wallet is imported, and consider similar levels for other
+  purpose types.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAPg+sBjkrG=ZeKxweBzCHqGDMhh8CN0cFQi2g7G-qjRxicQa4g@mail.gmail.com/
+  type: mailing-list
+  title: BIP32 "wallet structure" in use? Remove it?
+  date: 2014-04-26
+  retrieved: 2026-12-15
+  quote: |-
+    perhaps it is possible to define something like "BIP44
+    import-compatible", meaning that the application doesn't actually
+    support all of BIP44 features, but does guarantee not losing any funds
+    when imported?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

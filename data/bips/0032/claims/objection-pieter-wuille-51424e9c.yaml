@@ -1,0 +1,27 @@
+id: objection-pieter-wuille-51424e9c
+bip: 32
+kind: objection
+status: addressed
+area: design
+part_of: BIP 44
+statement: 'Decide how to separate keys per coin without losing the
+  serialization magic that stops a chain being imported for the wrong coin, for
+  example by deriving per-coin masters with "Coin seed: " + magic instead of
+  "Bitcoin seed".'
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAPg+sBiwzfXDAM0FKsBPi8d6E5y_nK5FDyfPvPhOTAA+f8654Q@mail.gmail.com/
+  type: mailing-list
+  title: New BIP32 structure
+  date: 2014-04-23
+  retrieved: 2026-12-15
+  quote: What I dislike is that this removes the ability of using the magic in the
+    serialization to prevent importing a chain from the wrong coin.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

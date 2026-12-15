@@ -1,0 +1,28 @@
+id: task-aaron-voisine-c89af70e
+bip: 32
+kind: task
+status: open
+area: design
+part_of: BIP 43
+statement: Define a BIP 43 "purpose" of 0' that maps to the BIP 32 recommended
+  single-account tree structure (m/0'/chain), so existing BIP 32 wallets stay
+  backwards compatible and interoperable.
+subject:
+  name: Aaron Voisine
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CACq0ZD64RAw+p+HH=OvHzURg+pJrpRXfJ8jZ3q9v-MF99=mP6Q@mail.gmail.com/
+  type: mailing-list
+  title: BIP32 "wallet structure" in use? Remove it?
+  date: 2014-04-25
+  retrieved: 2026-12-15
+  quote: |-
+    adding a
+    "purpose" of 0' which would correspond to the BIP32 recommended tree
+    structure for a single account wallet. (m/0'/chain)
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

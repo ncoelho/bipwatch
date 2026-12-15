@@ -1,0 +1,26 @@
+id: objection-andreas-schildbach-b8abca11
+bip: 32
+kind: objection
+status: open
+area: writing
+statement: Decide whether to remove the default wallet structure section from
+  BIP 32 and point to BIP 43's purpose-based scheme instead, depending on
+  whether anyone uses that layout.
+subject:
+  name: Andreas Schildbach
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/ljdd29$522$1@ger.gmane.org/
+  type: mailing-list
+  title: BIP32 "wallet structure" in use? Remove it?
+  date: 2014-04-25
+  retrieved: 2026-12-15
+  quote: |-
+    I suggest removing it from the document and maybe instead point at
+    BIP43.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

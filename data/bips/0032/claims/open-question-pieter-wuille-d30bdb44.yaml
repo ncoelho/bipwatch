@@ -1,0 +1,29 @@
+id: open-question-pieter-wuille-d30bdb44
+bip: 32
+kind: open-question
+status: addressed
+area: design
+part_of: BIP 44
+statement: Decide whether a wallet that scans all BIP64 accounts but cannot show
+  them separately or keep their coins apart counts as compliant with the
+  multi-account structure.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAPg+sBjk4M6+9R=McwWcWda0Pw4u9oGiBR5NDAwpq3dntG6vtg@mail.gmail.com/
+  type: mailing-list
+  title: New BIP32 structure
+  date: 2014-04-23
+  retrieved: 2026-12-15
+  quote: |-
+    Would you consider software which scans all accounts as specified by
+    BIP64, but has no user interface option to distinguish them in any
+    way, view them independently, and has no ability to keep the coins
+    apart... compatible with BIP64?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: objection-tier-nolan-26da6b7c
+bip: 32
+kind: objection
+status: open
+area: design
+part_of: BIP 44
+statement: Reconsider the default gap limit of 20 for wallet recovery, which
+  Tier Nolan argues is too low for merchants who hand out many addresses that go
+  unused.
+subject:
+  name: Tier Nolan
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAE-z3OVCL34FMECHDC3d8OiRKYhVSkzZFU0cGHV0ifu09bCbJA@mail.gmail.com/
+  type: mailing-list
+  title: New BIP32 structure
+  date: 2014-04-23
+  retrieved: 2026-12-15
+  quote: |-
+    Different users could have different gap limit requirements.  20 seems very
+    low as the default.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

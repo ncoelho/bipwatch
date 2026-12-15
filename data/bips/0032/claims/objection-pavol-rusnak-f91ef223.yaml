@@ -1,0 +1,28 @@
+id: objection-pavol-rusnak-f91ef223
+bip: 32
+kind: objection
+status: open
+area: design
+statement: Decide whether BIP 32 should replace the rule of marking keys invalid
+  and skipping to the next index when I_L >= n with reducing I_L modulo n, since
+  most implementations skip the check because the skipping logic is hard to
+  implement.
+subject:
+  name: Pavol Rusnak
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/53E4CE6A.5070609@gk2.sk/
+  type: mailing-list
+  title: BIP32 - invalidation
+  date: 2014-08-08
+  retrieved: 2026-12-15
+  quote: |-
+    What do you think about the following change for all 3 cases:
+
+    In case I_L >= n assign I_L := I_L mod n.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

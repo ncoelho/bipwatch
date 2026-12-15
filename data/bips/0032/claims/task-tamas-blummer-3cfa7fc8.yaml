@@ -1,0 +1,27 @@
+id: task-tamas-blummer-3cfa7fc8
+bip: 32
+kind: task
+status: addressed
+area: design
+part_of: BIP 44
+statement: Decide whether to extend extended key serialization with a key birth
+  time (e.g. xprv…@unixtime) as part of the BIP64 wallet structure proposal, to
+  help importing clients.
+subject:
+  name: Tamas Blummer
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/474624AD-9374-46A8-98E1-863EC290252D@bitsofproof.com/
+  type: mailing-list
+  title: New BIP32 structure
+  date: 2014-04-23
+  retrieved: 2026-12-15
+  quote: Pieter suggested in IRC couple of months ago to append key birth to key
+    serialization in xprv….@unixtime format. What about picking this idea up in
+    BIP64?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

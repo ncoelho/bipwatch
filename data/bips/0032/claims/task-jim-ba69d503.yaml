@@ -1,0 +1,26 @@
+id: task-jim-ba69d503
+bip: 32
+kind: task
+status: open
+area: coordination
+statement: Get wallet developers to agree on a minimal common HD wallet
+  structure (an "HD Basic" profile) that every BIP32 wallet supports, so basic
+  users can move between wallets.
+subject:
+  name: Jim
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/1398437607.23028.110362141.03111A2A@webmail.messagingengine.com/
+  type: mailing-list
+  title: BIP32 "wallet structure" in use? Remove it?
+  date: 2014-04-25
+  retrieved: 2026-12-15
+  quote: |-
+    Can we not agree on a lowest common denominator that we agree to support ?
+    An "HD Basic" if you like.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null
