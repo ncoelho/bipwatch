@@ -1,0 +1,28 @@
+id: stance-00xjs-0308575e
+bip: 360
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2415
+  title: "bip360: test the CompactSize boundary for TapLeaf script lengths"
+statement: 00xJS tested and approved the change adding a BIP 360 test vector
+  covering the CompactSize boundary for TapLeaf script lengths (252 and 253 byte
+  scripts), independently reproducing it and confirming it catches faulty
+  encoders that existing vectors miss.
+subject:
+  name: 00xJS
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2415#issuecomment-7719855528
+  type: github
+  title: "bip360: test the CompactSize boundary for TapLeaf script lengths"
+  date: 2026-12-15
+  retrieved: 2026-12-15
+  quote: tACK 3da995a84b62219cc1a521294297a81cdd81aedb
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

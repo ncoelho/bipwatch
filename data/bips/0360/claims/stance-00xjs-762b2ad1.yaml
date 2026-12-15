@@ -1,0 +1,30 @@
+id: stance-00xjs-762b2ad1
+bip: 360
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2408
+  title: "bip360: Allow empty leaf scripts, bound sibling depth of leaves, and
+    make depth a required parameter"
+statement: 00xJS gave a code review ACK to the BIP 360 pull request that allows
+  empty leaf scripts, bounds the sibling depth of leaves, and makes depth a
+  required parameter, after independently reproducing the new empty-leaf test
+  vector.
+subject:
+  name: 00xJS
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2408#issuecomment-7721779045
+  type: github
+  title: "bip360: Allow empty leaf scripts, bound sibling depth of leaves, and
+    make depth a required parameter"
+  date: 2026-12-15
+  retrieved: 2026-12-15
+  quote: Code review ACK 4779eaeac333ec237944000df189bc700a54537a
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null
