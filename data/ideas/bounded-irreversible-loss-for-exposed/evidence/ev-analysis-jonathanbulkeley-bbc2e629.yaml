@@ -1,0 +1,17 @@
+id: ev-analysis-jonathanbulkeley-bbc2e629
+idea: bounded-irreversible-loss-for-exposed
+kind: analysis
+note: jonathanbulkeley also notes that E3 would bypass the limit unless refused
+  for protected coins, and that periods aligned to the trigger allow two
+  allowances in two blocks.
+by: jonathanbulkeley
+source:
+  url: https://delvingbitcoin.org/t/what-survives-an-elliptic-curve-break-ownership-recovery-and-migration-of-existing-coins/3637/10
+  date: 2026-12-15
+  quote: E3 has to be refused for protected coins, or it bypasses the limit; and
+    with periods aligned to the trigger, a release in the last block of one
+    period and another in the next block take two allowances in two blocks.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

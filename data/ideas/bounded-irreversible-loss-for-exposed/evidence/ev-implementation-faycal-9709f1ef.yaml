@@ -1,0 +1,14 @@
+id: ev-implementation-faycal-9709f1ef
+idea: bounded-irreversible-loss-for-exposed
+kind: implementation
+note: Faycal links the two models and their counterexamples in a repository,
+  with the rule stated clause by clause and one command that reruns both.
+by: Faycal
+source:
+  url: https://delvingbitcoin.org/t/what-survives-an-elliptic-curve-break-ownership-recovery-and-migration-of-existing-coins/3637/9
+  date: 2026-12-14
+  quote: its page states the rule clause by clause, and one command reruns both.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

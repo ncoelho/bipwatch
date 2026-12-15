@@ -1,0 +1,15 @@
+id: ev-implementation-jonathanbulkeley-04abfd9b
+idea: bounded-irreversible-loss-for-exposed
+kind: implementation
+note: jonathanbulkeley implemented the remainder rule independently in their
+  settlement prototype, turning each counterexample trace into a test.
+by: jonathanbulkeley
+source:
+  url: https://delvingbitcoin.org/t/what-survives-an-elliptic-curve-break-ownership-recovery-and-migration-of-existing-coins/3637/10
+  date: 2026-12-15
+  quote: I then implemented the rule in the prototype from your page, clause by
+    clause, without reusing your code.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

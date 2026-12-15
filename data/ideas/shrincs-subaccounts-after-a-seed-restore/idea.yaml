@@ -1,0 +1,22 @@
+slug: shrincs-subaccounts-after-a-seed-restore
+name: SHRINCS subaccounts after a seed restore
+summary: A restored device draws two random hardened path levels (g1'/g2') under m/360'/coin_type'/account' and signs statefully only there. Spends from outside it carry a masked 12-byte OP_RETURN as on-chain backup and send change to the new subaccount.
+problem:
+  text: A SHRINCS wallet restored from seed lacks state counters, so it must sign statelessly at 5,777 bytes per input for old and new addresses unless the user switches to a new seed.
+  quote:
+    text: "A SHRINCS wallet restored from its seed has the keys but not the counters, so it can only sign statelessly: 5,777 bytes per input."
+    by: sjors
+    url: https://delvingbitcoin.org/t/shrincs-subaccounts-for-stateful-signatures-after-a-seed-restore/3666/1
+layer: applications
+stage: drafting
+threads:
+  - https://delvingbitcoin.org/t/shrincs-subaccounts-for-stateful-signatures-after-a-seed-restore/3666/1
+by:
+  - sjors
+date: 2026-12-14
+debate: ecc-break
+related_bips: []
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

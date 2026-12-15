@@ -1,0 +1,17 @@
+id: ev-implementation-bruce-104-8523b812
+idea: shrincs-subaccounts-after-a-seed-restore
+kind: implementation
+note: bruce-104 reports an offline test that reproduced all four announcement
+  test vectors from the draft, including the mask and outpoint byte order, plus
+  a wallet simulation of the six-confirmation rule.
+by: bruce-104
+source:
+  url: https://delvingbitcoin.org/t/shrincs-subaccounts-for-stateful-signatures-after-a-seed-restore/3666/3
+  date: 2026-12-14
+  quote: My offline test matched all four announcement vectors in [Sjors’s draft,
+    rev. 14](https://git.sprovoost.nl/bips/prs/e0baba4a), including the mask and
+    outpoint byte order.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null
