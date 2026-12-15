@@ -1,0 +1,26 @@
+id: task-afk11-2ccea388
+bip: 39
+kind: task
+status: addressed
+area: writing
+statement: State an explicit limit on entropy size in the spec, since unbounded
+  ENT could produce mnemonics that other implementations cannot decode or
+  verify.
+subject:
+  name: afk11
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/471
+  type: github
+  title: "BIP39: mention hard limit of 1024 bytes"
+  date: 2016-11-02
+  retrieved: 2026-12-15
+  quote: Although it seems unrealistic, it is a hard limit, and not preventing it
+    could lead to mnemonics that can't be decoded or other implementations can't
+    verify.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

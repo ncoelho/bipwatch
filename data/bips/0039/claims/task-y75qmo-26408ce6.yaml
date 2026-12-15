@@ -1,0 +1,24 @@
+id: task-y75qmo-26408ce6
+bip: 39
+kind: task
+status: addressed
+area: review
+part_of: spanish wordlist
+statement: Review the proposed Spanish BIP 39 wordlist against its selection
+  rules before merging.
+subject:
+  name: Y75QMO
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/100
+  type: github
+  title: BIP0039 added Spanish wordlist
+  date: 2014-09-02
+  retrieved: 2026-12-15
+  quote: Any help or review of the wordlist is appreciated.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

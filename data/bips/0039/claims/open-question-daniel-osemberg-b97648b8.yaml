@@ -1,0 +1,25 @@
+id: open-question-daniel-osemberg-b97648b8
+bip: 39
+kind: open-question
+status: open
+area: research
+part_of: native-language display wordlists
+statement: Assess whether pairing native-language display words to the English
+  BIP39 wordlist by index creates hidden risks, such as ambiguity with the
+  existing non-English BIP39 wordlists.
+subject:
+  name: Daniel Osemberg
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/e4ee1a70-aa70-4dbe-9f6c-27c26c5d17e0n@googlegroups.com/
+  type: mailing-list
+  title: "Proposal discussion: BIP39 native-language display wordlists"
+  date: 2026-06-08
+  retrieved: 2026-12-15
+  quote: Whether the index-paired approach creates hidden risks
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

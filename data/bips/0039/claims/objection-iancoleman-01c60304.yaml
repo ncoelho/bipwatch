@@ -1,0 +1,25 @@
+id: objection-iancoleman-01c60304
+bip: 39
+kind: objection
+status: open
+area: writing
+statement: Resolve the mismatch between the Italian wordlist's documented
+  maximum word length of 8 and the 151 nine-letter words it actually contains,
+  for example by correcting the stated limit in the wordlists document.
+subject:
+  name: iancoleman
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/468
+  type: github
+  title: Italian words may be up to 9 characters long
+  date: 2016-10-18
+  retrieved: 2026-12-15
+  quote: There are 151 words in the Italian wordlist that violate the maximum
+    length of 8.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

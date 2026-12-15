@@ -1,0 +1,27 @@
+id: objection-conduition-6199db53
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: native-language display wordlists
+statement: Provide a clear way for humans and software to distinguish a
+  locale-mapped display mnemonic from a legacy non-English BIP39 mnemonic, so
+  the correct master key is derived and funds are not lost.
+subject:
+  name: conduition
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/FOZaQw_eyfsyT45cgYr6VCHB79in1lybdP9HBbm-KkEQqqjwrNA5DHghqebO1nB3PhvpHyhmPoD5qlHi7KHygLzRqXU6u_B9LSm5K-H-YC8=@proton.me/
+  type: mailing-list
+  title: "Proposal discussion: BIP39 native-language display wordlists"
+  date: 2026-06-13
+  retrieved: 2026-12-15
+  quote: There would need to be a clear way for humans and software to distinguish
+    between a "locale-mapped seed phrase" using your spec, and a legacy french
+    BIP39 seed phrase, so they know how to derive the correct master key.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

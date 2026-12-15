@@ -1,0 +1,28 @@
+id: objection-conduition-c21171db
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: native-language display wordlists
+statement: Resolve the ambiguity where a translated display phrase can be
+  mistaken for a non-English BIP39 seed phrase, for example by using a different
+  word count or wordlists disjoint from the BIP39 lists.
+subject:
+  name: conduition
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/kxuhfn7jqWsmcvm6ANEIYxdL8FiGzgHt5_tx9weHR9WMfIv_wAopjsBK9zbIb_3UdL5sLzzOTkCCdXe0YmfcbKX4_n3q5Fp8HUd4LlfPojo=@proton.me/
+  type: mailing-list
+  title: "Proposal discussion: BIP39 native-language display wordlists"
+  date: 2026-06-16
+  retrieved: 2026-12-15
+  quote: To make your translated wordlists work like this and fix the ambiguity, I
+    would recommend you consider changing the encoding or the format to ensure a
+    TZUR-translated display phrase cannot be interpreted as a BIP39 non-english
+    seed phrase.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: task-daniel-osemberg-a48ccef8
+bip: 39
+kind: task
+status: open
+area: writing
+part_of: native-language display wordlists
+statement: Revise the native-language display wordlists draft to explain clearly
+  how these display lists differ from legacy non-English BIP39 wordlists, and
+  require wallets to label the restoration mode explicitly and never guess
+  silently.
+subject:
+  name: Daniel Osemberg
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAFS8eiXHr3zbujpr3QndrCqAU+RtDxoOJca1EF5h2PvMGnCzqw@mail.gmail.com/
+  type: mailing-list
+  title: "Proposal discussion: BIP39 native-language display wordlists"
+  date: 2026-06-16
+  retrieved: 2026-12-15
+  quote: I will make sure the draft explains this distinction more clearly.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

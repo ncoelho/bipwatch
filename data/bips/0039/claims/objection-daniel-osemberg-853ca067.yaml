@@ -1,0 +1,27 @@
+id: objection-daniel-osemberg-853ca067
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: native-language display wordlists
+statement: Resolve the ambiguity between legacy non-English BIP39 mnemonics and
+  TZUR native-language display mnemonics in the same language, since a phrase
+  alone does not tell a restoring wallet which wordlist mode applies.
+subject:
+  name: Daniel Osemberg
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/7fe5fea8-ae9d-4081-a94f-fa9be0677012n@googlegroups.com/
+  type: mailing-list
+  title: "Proposal discussion: BIP39 native-language display wordlists"
+  date: 2026-06-13
+  retrieved: 2026-12-15
+  quote: A legacy French BIP39 mnemonic and a TZUR French display mnemonic are not
+    the same thing. They are two different encodings that may use the same human
+    language, and they must not be silently treated as interchangeable.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

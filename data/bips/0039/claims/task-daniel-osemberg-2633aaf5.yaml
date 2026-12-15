@@ -1,0 +1,27 @@
+id: task-daniel-osemberg-2633aaf5
+bip: 39
+kind: task
+status: open
+area: design
+part_of: native-language display wordlists
+statement: Design the native-language display wordlists so they are disjoint
+  from, or avoid overlap with, the existing non-English BIP39 wordlists where
+  possible, to reduce confusion with legacy mnemonics.
+subject:
+  name: Daniel Osemberg
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAFS8eiXHr3zbujpr3QndrCqAU+RtDxoOJca1EF5h2PvMGnCzqw@mail.gmail.com/
+  type: mailing-list
+  title: "Proposal discussion: BIP39 native-language display wordlists"
+  date: 2026-06-16
+  retrieved: 2026-12-15
+  quote: using disjoint wordlists, or at least avoiding overlap with existing
+    BIP39 wordlists where possible, can reduce the chance of confusion. That is
+    a good design constraint for the display lists.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

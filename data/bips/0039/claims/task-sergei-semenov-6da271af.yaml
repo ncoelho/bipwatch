@@ -1,0 +1,27 @@
+id: task-sergei-semenov-6da271af
+bip: 39
+kind: task
+status: open
+area: review
+part_of: mhfe
+statement: Get independent expert cryptanalysis of the MHFE construction,
+  looking for cheaper password filters, amortized attacks or overlooked related
+  constructions.
+subject:
+  name: Sergei Semenov
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/7917c5ea-82f2-4ce5-a5e4-b7415cca7441n@googlegroups.com/
+  type: mailing-list
+  title: "MHFE: memory-hard encryption of BIP39 backups into 24 words — request
+    for review"
+  date: 2026-10-01
+  retrieved: 2026-12-15
+  quote: It remains experimental and has not received independent expert
+    cryptographic review.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null
