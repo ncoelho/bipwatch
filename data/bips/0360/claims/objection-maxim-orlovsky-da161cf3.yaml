@@ -1,0 +1,26 @@
+id: objection-maxim-orlovsky-da161cf3
+bip: 360
+kind: objection
+status: open
+area: design
+statement: Justify or remove P2MR's retention of the 0x50 annex, which Maxim
+  Orlovsky argues causes trailing-witness collisions with signature schemes like
+  SHRINCS.
+subject:
+  name: Maxim Orlovsky
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/42973529-dda2-4f6f-bb10-a7e1006369dbn@googlegroups.com/
+  type: mailing-list
+  title: "Golditree: A modular, non-coercive soft-fork proposal for hardening
+    Bitcoin cryptography (6 Draft BIPs + BIP-54)"
+  date: 2026-12-14
+  retrieved: 2026-12-15
+  quote: Removing the `0x50` annex resolves trailing-witness collisions with
+    schemes like `SHRINCS`
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null
