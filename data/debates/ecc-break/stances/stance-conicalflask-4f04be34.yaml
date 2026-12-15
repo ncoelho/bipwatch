@@ -1,0 +1,23 @@
+id: stance-conicalflask-4f04be34
+debate: ecc-break
+approach: hashcover
+stance: concept-ack
+statement: conicalflask supports adding SHRINCS as an optional backup signature
+  type alongside the new output type and calls it reasonably uncontroversial,
+  while staying skeptical that the matter is urgent.
+subject:
+  name: conicalflask
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/51
+  type: forum
+  title: Why Bitcoin needs to move off secp256k1 quickly
+  date: 2026-12-14
+  retrieved: 2026-12-15
+  quote: introducing something like SHRINCs optionality as a backup alongside p2mr
+    seems reasonably uncontroversial to me.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

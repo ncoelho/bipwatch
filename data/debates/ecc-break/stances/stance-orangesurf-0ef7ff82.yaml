@@ -1,0 +1,31 @@
+id: stance-orangesurf-0ef7ff82
+debate: ecc-break
+approach: joint
+stance: nack
+parts:
+  - switch-off
+statement: orangesurf argues that because there will be no agreement on when
+  EC-only schemes become insecure, disabling the elliptic-curve path should be
+  left to user or developer preference rather than imposed on everyone. They
+  suggest an optional, user-configurable expiry height for the EC leaf instead.
+subject:
+  name: orangesurf
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/219
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-14
+  retrieved: 2026-12-15
+  quote: >-
+    Given there will be no agreement of ES only schemes being insecure, it makes
+    sense to leave this to developer preference IMO.
+
+
+    By adding an optional expiry height for the EC leaf, users have the option
+    of auto-migration
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null

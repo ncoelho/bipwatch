@@ -1,0 +1,27 @@
+id: stance-gregory-maxwell-07e5ab9c
+debate: ecc-break
+approach: joint
+stance: nack
+parts:
+  - switch-off
+statement: Gregory Maxwell opposes mandating how users spend, including
+  forbidding secp256k1 alongside SHRINCS or disabling it. They call that
+  coercive, paternalistic and a layering violation that could invalidate
+  presigned spends, and say advocacy belongs in wallet software rather than
+  consensus.
+subject:
+  name: Gregory Maxwell
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/34
+  type: forum
+  title: "Hashcover: safeguard ECC break with mimimal change"
+  date: 2026-12-15
+  retrieved: 2026-12-15
+  quote: So mandating is just a needlessly coercive and paternalistic step which
+    doesn't fit within the bitcoin ethos.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null
