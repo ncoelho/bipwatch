@@ -1,0 +1,29 @@
+id: stance-maxim-orlovsky-38917bbc
+bip: 54
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Maxim Orlovsky supports activating BIP 54 unchanged, bundling it into
+  his Golditree soft fork. He calls these consensus fixes long overdue and says
+  the bundle would retire BIP-30 duplicate-TXID checks, which unblocks stateless
+  Utreexo nodes.
+subject:
+  name: Maxim Orlovsky
+  type: person
+applies_to_version: 1.0.0
+source:
+  url: https://delvingbitcoin.org/t/golditree-a-modular-non-coercive-soft-fork-proposal-for-hardening-bitcoin-cryptography-6-draft-bips-bip-54/3663/1
+  type: forum
+  title: "Golditree: A modular, non-coercive soft-fork proposal for hardening
+    Bitcoin cryptography (6 Draft BIPs + BIP-54)"
+  date: 2026-12-14
+  retrieved: 2026-12-15
+  quote: To amortize soft-fork coordination cost and retire `BIP-30`
+    duplicate-TXID checks well ahead of block `1,983,702` (unblocking stateless
+    Utreexo nodes), Golditree atomically activates Antoine Poinsot and Matt
+    Corallo's `BIP-54`
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-15
+  reviewed_by: null
