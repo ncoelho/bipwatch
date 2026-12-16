@@ -1,0 +1,28 @@
+id: stance-pavol-rusnak-250b438a
+bip: 39
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/144
+  title: Update bip-0039.mediawiki
+statement: Pavol Rusnak opposed the proposed edit to BIP 39 requiring wordlists
+  to avoid similar-sounding words. He says filtering with soundex removed about
+  half the list and pushed in more obscure words, and that mnemonics are meant
+  to be written on paper rather than spoken over the phone.
+subject:
+  name: Pavol Rusnak
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/144#issuecomment-78272663
+  type: github
+  title: Update bip-0039.mediawiki
+  date: 2015-03-11
+  retrieved: 2026-12-16
+  quote: In theory this would be a good idea but reality tells otherwise.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null
