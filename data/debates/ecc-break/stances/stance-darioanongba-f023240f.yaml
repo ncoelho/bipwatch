@@ -1,0 +1,23 @@
+id: stance-darioanongba-f023240f
+debate: ecc-break
+approach: joint
+stance: nack
+parts:
+  - switch-off
+statement: darioAnongba calls the joint proposal needlessly complex. They object
+  that it drops a standalone secp256k1 path and forces everyone onto P-521.
+subject:
+  name: darioAnongba
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/39
+  type: forum
+  title: "Hashcover: safeguard ECC break with mimimal change"
+  date: 2026-12-15
+  retrieved: 2026-12-16
+  quote: Initial proposal is needlessly complex.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null

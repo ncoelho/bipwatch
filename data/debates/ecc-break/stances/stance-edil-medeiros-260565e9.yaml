@@ -1,0 +1,26 @@
+id: stance-edil-medeiros-260565e9
+debate: ecc-break
+approach: joint
+stance: needs-research
+statement: Edil Medeiros argues that a mandatory Tripwire could usefully push
+  wallet developers toward proper post-quantum recovery. They are still
+  undecided whether that incentive is worth making elliptic-curve disabling an
+  inherent property of the new output type.
+subject:
+  name: edil.medeiros
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/102
+  type: forum
+  title: The need for an expectation of ECC disabling in new output types
+  date: 2026-12-15
+  retrieved: 2026-12-16
+  quote: The question is whether the anticipated change in wallet developers'
+    behavior is valuable enough to justify making ECC disabling an inherent
+    property of the new output type, which I'm still trying to convince myself
+    of.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null
