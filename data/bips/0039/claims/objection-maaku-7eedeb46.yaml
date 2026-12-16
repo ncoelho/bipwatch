@@ -1,0 +1,23 @@
+id: objection-maaku-7eedeb46
+bip: 39
+kind: objection
+status: addressed
+area: writing
+statement: Specify how the mnemonic checksum must be validated so users can
+  check a remembered mnemonic offline.
+subject:
+  name: maaku
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17#issuecomment-34486579
+  type: github
+  title: BIP39 changes
+  date: 2014-02-07
+  retrieved: 2026-12-16
+  quote: The lack of a details of checksum validation is a non-starter.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null

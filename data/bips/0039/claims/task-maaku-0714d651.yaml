@@ -1,0 +1,24 @@
+id: task-maaku-0714d651
+bip: 39
+kind: task
+status: addressed
+area: design
+statement: Specify a particular Unicode normalization form (such as NFKD) for
+  mnemonic and passphrase input in the spec.
+subject:
+  name: maaku
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17#issuecomment-34492779
+  type: github
+  title: BIP39 changes
+  date: 2014-02-07
+  retrieved: 2026-12-16
+  quote: I think NFKD would be the safest choice, but it'd be nice if someone else
+    read the annex and made an independent determination.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null

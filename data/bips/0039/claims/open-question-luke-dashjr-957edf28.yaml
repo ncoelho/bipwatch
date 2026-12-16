@@ -1,0 +1,26 @@
+id: open-question-luke-dashjr-957edf28
+bip: 39
+kind: open-question
+status: addressed
+area: design
+statement: Decide how software can verify (and be required to verify) that an
+  entered mnemonic was computer-generated rather than user-chosen.
+subject:
+  name: Luke Dashjr
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17#issuecomment-34481331
+  type: github
+  title: BIP39 changes
+  date: 2014-02-07
+  retrieved: 2026-12-16
+  quote: It'd definitely be better if software had a way to (and was required to)
+    verify the input was computer-generated - is there a way to at least ensure
+    this is possible in the future, even if not implemented in the initial
+    releases?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: objection-peter-todd-d2be3622
+bip: 39
+kind: objection
+status: open
+area: design
+statement: Address the objection that because every passphrase produces a valid
+  seed, a mistyped passphrase silently leads to a different wallet and lost
+  funds, and passphrases cannot be changed.
+subject:
+  name: Peter Todd
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17#issuecomment-34594251
+  type: github
+  title: BIP39 changes
+  date: 2014-02-10
+  retrieved: 2026-12-16
+  quote: mistyping a passphrase has the same effect - all passphrases are valid -
+    will result in users losing their funds and in reality reflects a poorly
+    done brainwallet-based design snuck in through the backdoor. (note how
+    passphrases can't be changed)
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null

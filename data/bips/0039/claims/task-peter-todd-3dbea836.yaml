@@ -1,0 +1,26 @@
+id: task-peter-todd-3dbea836
+bip: 39
+kind: task
+status: open
+area: testing
+statement: Add the BIP 39 test vectors JSON file to a bip-0039 directory in the
+  BIPs repository so the vectors are covered by the repository's commit hash,
+  instead of linking to an external repository.
+subject:
+  name: Peter Todd
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17#issuecomment-34573799
+  type: github
+  title: BIP39 changes
+  date: 2014-02-09
+  retrieved: 2026-12-16
+  quote: test vectors belong in the BIP document itself so that the git commit
+    hash of the bip repo include them. Feel free to make a bip-0039 directory
+    with them
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null

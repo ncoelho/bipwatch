@@ -1,0 +1,25 @@
+id: objection-maaku-07b1e46c
+bip: 39
+kind: objection
+status: addressed
+area: design
+statement: Decide whether the mnemonic checksum should be mandatory, with
+  failing strings rejected, so the scheme cannot be used to derive keys from
+  user-chosen sentences.
+subject:
+  name: maaku
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17#issuecomment-34491802
+  type: github
+  title: BIP39 changes
+  date: 2014-02-07
+  retrieved: 2026-12-16
+  quote: Then find a way to make the checksum mandatory and fail strings which do
+    not pass.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null

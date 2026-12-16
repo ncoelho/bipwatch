@@ -1,0 +1,24 @@
+id: objection-maaku-ae60a69a
+bip: 39
+kind: objection
+status: addressed
+area: design
+statement: Decide whether the fixed 2048 PBKDF2 iteration count should be raised
+  or made configurable (e.g. encoded in the mnemonic) for future-proofing.
+subject:
+  name: maaku
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17#issuecomment-34486579
+  type: github
+  title: BIP39 changes
+  date: 2014-02-07
+  retrieved: 2026-12-16
+  quote: Such a low, non-user settable iteration count for PBKDF2 is _extremely_
+    worrying.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null

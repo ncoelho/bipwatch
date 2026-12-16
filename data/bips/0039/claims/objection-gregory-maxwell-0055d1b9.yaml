@@ -1,0 +1,26 @@
+id: objection-gregory-maxwell-0055d1b9
+bip: 39
+kind: objection
+status: addressed
+area: design
+statement: Stop the revised BIP from promoting user-created brainwallet
+  sentences, which are easily brute-forced, or else add very strong key
+  strengthening.
+subject:
+  name: Gregory Maxwell
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17#issuecomment-34445339
+  type: github
+  title: BIP39 changes
+  date: 2014-02-07
+  retrieved: 2026-12-16
+  quote: I would not personally support a BIP promoting brainwallets— which the
+    revised text of the BIP currently does as of this pull request— unless it
+    had ludicrous strengthening.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: objection-gregory-maxwell-94ac02c6
+bip: 39
+kind: objection
+status: addressed
+area: writing
+statement: Add enough detail to the spec to make misuse with user-produced
+  entropy (brainwallet-style sentences) unlikely, since Trezor's KDF performance
+  cannot make such input secure.
+subject:
+  name: Gregory Maxwell
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17#issuecomment-34490839
+  type: github
+  title: BIP39 changes
+  date: 2014-02-07
+  retrieved: 2026-12-16
+  quote: As far as the language goes, I think thats probably the right direction
+    but inadequate detail to actually achieve the good behavior in practice.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null
