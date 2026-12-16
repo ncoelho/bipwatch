@@ -19,7 +19,7 @@ related_bips: [340, 341, 360, 361]
 context:
   - label: Joint statement on post-quantum signature prioritization
     url: https://gnusha.org/pi/bitcoindev/c95c51cb-3826-40c8-9945-f6487ccfaeaf@murch.one/
-  - label: SHRINCS draft BIP
+  - label: "BIP 363: SHRINCS (draft)"
     url: https://github.com/bitcoin/bips/pull/2407
 threads:
   - https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/1
