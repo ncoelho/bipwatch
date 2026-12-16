@@ -61,7 +61,10 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
     </header>
 
     <section aria-labelledby="spec-h" class="block">
-      <h2 id="spec-h">{d.spectrum.label}</h2>
+      <div class="spechead">
+        <h2 id="spec-h">Proposal map</h2>
+        <p class="muted">{d.spectrum.label}</p>
+      </div>
       <div class="specbox">
       {d.spectrum.from && <p class="end from"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>{d.spectrum.from}</p>}
       <div class="spectrum" style={`--cols: ${main.length}`}>
@@ -330,6 +333,8 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
   .links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; }
   .block { display: flex; flex-direction: column; gap: 14px; }
   .block h2 { font-size: 20px; }
+  .spechead { display: flex; flex-direction: column; gap: 4px; }
+  .spechead p { margin: 0; font-size: 14px; }
   /* The spectrum: a track with one node per position, the approaches at a
      position stacked above its node, the position's name below. */
   .spectrum { position: relative; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 0 14px; }
