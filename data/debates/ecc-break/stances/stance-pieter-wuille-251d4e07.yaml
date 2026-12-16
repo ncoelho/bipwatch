@@ -1,0 +1,25 @@
+id: stance-pieter-wuille-251d4e07
+debate: ecc-break
+approach: joint
+stance: approach-ack
+statement: Pieter Wuille defends the joint design, framing it as a migration to
+  secp521r1 with SHRINCS kept as a backup path. They argue P-521 is the
+  practically usable option with the most confidence in the short to medium
+  term, and that only hash-based signatures merit long-term confidence.
+subject:
+  name: Pieter Wuille
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/225
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-15
+  retrieved: 2026-12-16
+  quote: Really this proposal should be seen as a "migration to secp521r1, with
+    SHRINCS backups". The former is just because it's the practically usable
+    thing with the most confidence in the short to medium term.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null

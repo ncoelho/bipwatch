@@ -1,0 +1,22 @@
+id: stance-misa-91346438
+debate: ecc-break
+approach: curve-first
+stance: concept-ack
+statement: misa backs adding a bigger curve now to guard against a weakened
+  secp256k1 and deferring the quantum threat to later.
+subject:
+  name: misa
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/36
+  type: forum
+  title: "Hashcover: safeguard ECC break with mimimal change"
+  date: 2026-12-15
+  retrieved: 2026-12-16
+  quote: Add that curve so we can protect ourselves against weakened 256k1 now and
+    worry about potential quantum threat later
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null
