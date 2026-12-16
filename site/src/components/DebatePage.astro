@@ -112,8 +112,6 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
         : 'How each approach was received is a reading of the replies in its threads, not a count.'}</p>
     </section>
 
-    {d.playground && <DebatePlayground debate={d} order={ordered} />}
-
     <section aria-label="Settled and open" class="two">
       <div class="checks">
         <h2>Settled, so far</h2>
@@ -229,6 +227,8 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
         </article>
       ))}
     </section>
+
+    {d.playground && <DebatePlayground debate={d} order={ordered} />}
 
     <dialog class="adialog" data-approach-dialog>
       <form method="dialog" class="mbar">
