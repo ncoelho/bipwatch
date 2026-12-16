@@ -1,0 +1,26 @@
+id: stance-voisine-88e1e4e8
+bip: 39
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/306
+  title: Added bip39 Italian wordlist
+statement: voisine approved the pull request adding an Italian wordlist to BIP
+  39, noting that he does not speak Italian.
+subject:
+  name: voisine
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/306#issuecomment-178120762
+  type: github
+  title: Added bip39 Italian wordlist
+  date: 2016-02-01
+  retrieved: 2026-12-16
+  quote: non-itallian speaking ACK
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null

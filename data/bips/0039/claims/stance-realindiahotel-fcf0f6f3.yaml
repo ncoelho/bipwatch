@@ -1,0 +1,29 @@
+id: stance-realindiahotel-fcf0f6f3
+bip: 39
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/130
+  title: "BIP39: Clarify necessity for ideographic spaces."
+statement: realindiahotel opposed the change clarifying that ideographic spaces
+  are necessary in Japanese BIP 39 mnemonics. Their reason is that normalization
+  converts ideographic spaces to ASCII spaces, so only display matters, and OS
+  localization should handle that.
+subject:
+  name: realindiahotel
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/130#issuecomment-111305807
+  type: github
+  title: "BIP39: Clarify necessity for ideographic spaces."
+  date: 2015-06-11
+  retrieved: 2026-12-16
+  quote: Negative @voisine the normalization process converts ideographic to ASCII
+    space so it doesn't matter to the wallet which one is input.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null

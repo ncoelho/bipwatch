@@ -1,0 +1,26 @@
+id: stance-voisine-656f60a1
+bip: 39
+kind: stance
+stance: concept-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/152
+  title: BIP39 French Wordlist - My proposal
+statement: voisine welcomed the proposed French wordlist for BIP 39 and said
+  breadwallet would ship it in its next update.
+subject:
+  name: voisine
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/152#issuecomment-105595721
+  type: github
+  title: BIP39 French Wordlist - My proposal
+  date: 2015-05-26
+  retrieved: 2026-12-16
+  quote: Thanks guys, this will be going into the next breadwallet update.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null

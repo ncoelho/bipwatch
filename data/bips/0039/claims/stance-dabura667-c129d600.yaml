@@ -1,0 +1,32 @@
+id: stance-dabura667-c129d600
+bip: 39
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/471
+  title: "BIP39: mention hard limit of 1024 bytes"
+statement: dabura667 opposed the pull request adding a mention of a 1024-byte
+  hard limit to BIP 39, arguing it is unnecessary because anyone making phrases
+  that long is already breaking the BIP.
+subject:
+  name: dabura667
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/471#issuecomment-257875003
+  type: github
+  title: "BIP39: mention hard limit of 1024 bytes"
+  date: 2016-11-02
+  retrieved: 2026-12-16
+  quote: >-
+    Not necessary. Anyone making phrases that long are already breaking the BIP,
+    anyways.
+
+
+    -1
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null

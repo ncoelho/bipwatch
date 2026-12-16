@@ -1,0 +1,29 @@
+id: stance-pavol-rusnak-4c5a1f4b
+bip: 39
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/471
+  title: "BIP39: mention hard limit of 1024 bytes"
+statement: Pavol Rusnak opposed the pull request that would add a 1024-byte hard
+  limit to BIP 39, saying implementations that break on this are their own
+  problem and anyone needing more can write their own BIP.
+subject:
+  name: Pavol Rusnak
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/471#issuecomment-258212214
+  type: github
+  title: "BIP39: mention hard limit of 1024 bytes"
+  date: 2016-11-03
+  retrieved: 2026-12-16
+  quote: |-
+    If there are some broken
+    implementations of BIP39, that is their problem.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null
