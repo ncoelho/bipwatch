@@ -59,20 +59,46 @@ const NAV = [
     <header class="top" data-pagefind-ignore="all">
       <div class="shell bar">
         <a class="mark" href="/" aria-label="BipWatch, home" aria-current={current === 'week' ? 'page' : undefined}><Fragment set:html={logo} /></a>
-        <nav aria-label="Main">
+        <nav class="desk" aria-label="Main">
           <ul>
             {NAV.map((n) => (
               <li data-flag={n.flag}><a href={n.href} aria-current={current === n.key ? 'page' : undefined}>{n.label}</a></li>
             ))}
           </ul>
         </nav>
-        <div class="search" role="search" data-search>
+        <div class="search" id="site-search" role="search" data-search>
           <svg class="glass" width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM2 9a7 7 0 1 1 12.45 4.39l3.08 3.08a.75.75 0 1 1-1.06 1.06l-3.08-3.08A7 7 0 0 1 2 9Z" clip-rule="evenodd" /></svg>
           <input type="search" placeholder="Search BIPs and discussions" aria-label="Search BIPs and discussions" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" />
           <kbd class="key" aria-hidden="true">/</kbd>
           <div class="results" id="search-results" role="listbox" aria-label="Search results" data-results hidden></div>
         </div>
+        <!-- Phones (lib/menu.ts): search and the nav move behind these two buttons. -->
+        <div class="tools">
+          <button type="button" class="icon" data-search-toggle aria-label="Search" aria-expanded="false" aria-controls="site-search">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11ZM2 9a7 7 0 1 1 12.45 4.39l3.08 3.08a.75.75 0 1 1-1.06 1.06l-3.08-3.08A7 7 0 0 1 2 9Z" clip-rule="evenodd" /></svg>
+          </button>
+          <button type="button" class="icon" data-menu-toggle aria-label="Menu" aria-expanded="false" aria-controls="site-menu" aria-haspopup="dialog">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" /></svg>
+          </button>
+        </div>
       </div>
+      <dialog class="drawer" id="site-menu" aria-label="Menu" data-menu>
+        <div class="drawer-in">
+          <div class="drawer-head">
+            <span class="drawer-title">Menu</span>
+            <button type="button" class="icon" data-menu-close aria-label="Close menu" autofocus>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" /></svg>
+            </button>
+          </div>
+          <nav aria-label="Main">
+            <ul>
+              {NAV.map((n) => (
+                <li data-flag={n.flag}><a href={n.href} aria-current={current === n.key ? 'page' : undefined}>{n.label}</a></li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </dialog>
     </header>
     <main><slot /></main>
     <footer class="shell foot" data-pagefind-ignore="all">
@@ -81,7 +107,9 @@ const NAV = [
     </footer>
     <script>
       import { initSearch } from '../lib/search.ts';
+      import { initMenu } from '../lib/menu.ts';
       initSearch();
+      initMenu();
     </script>
   </body>
 </html>
@@ -95,13 +123,13 @@ const NAV = [
   /* The words BIP and WATCH are grey and turn white on hover, with the nav's fade; the owl stays white. */
   .mark :global(.word) { fill: var(--muted); transition: fill 160ms ease; }
   .mark:hover :global(.word), .mark:focus-visible :global(.word) { fill: var(--fg); }
-  nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; flex-wrap: wrap; font-size: 14px; }
+  .desk ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; flex-wrap: wrap; font-size: 14px; }
   /* One weight in every state, so a label never changes width; the hover
      background fades in and out. */
-  nav a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 9px; color: var(--muted); font-weight: 500; text-decoration: none; transition: background-color 160ms ease, color 160ms ease; }
-  nav a:hover { background: var(--line-strong); color: var(--fg); }
-  nav a[aria-current='page'] { background: var(--fg); color: #000; }
-  @media (prefers-reduced-motion: reduce) { nav a, .mark :global(.word) { transition: none; } }
+  .desk a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 9px; color: var(--muted); font-weight: 500; text-decoration: none; transition: background-color 160ms ease, color 160ms ease; }
+  .desk a:hover { background: var(--line-strong); color: var(--fg); }
+  .desk a[aria-current='page'] { background: var(--fg); color: #000; }
+  @media (prefers-reduced-motion: reduce) { .desk a, .mark :global(.word) { transition: none; } }
   main { padding-block: 28px 64px; }
   /* Search (lib/search.ts): the input is in the HTML, so it is there on the
      first frame; Pagefind loads on first use and the results drop down. */
@@ -138,4 +166,64 @@ const NAV = [
     color: var(--faint); font-size: 13px;
   }
   .links { display: flex; gap: 16px; }
+
+  /* Phones: the bar keeps the logo and two buttons; the nav opens in a side
+     drawer and search drops below the bar. Only with JS (html.js): without
+     it the desktop bar wraps as before. Keep the width in step with
+     NARROW in lib/menu.ts. */
+  .tools { display: none; }
+  .icon {
+    display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border-radius: 12px;
+    border: 1px solid var(--line-strong); background: var(--panel); color: var(--muted); cursor: pointer;
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+  .icon:hover, .icon[aria-expanded='true'] { background: var(--hover); color: var(--fg); }
+  .icon:focus-visible { outline: 2px solid var(--info); outline-offset: 2px; }
+  @media (max-width: 860px) {
+    :global(html.js) .bar { position: relative; flex-wrap: nowrap; padding-block: 12px; }
+    :global(html.js) .desk { display: none; }
+    :global(html.js) .tools { display: flex; gap: 8px; margin-left: auto; }
+    :global(html.js) .search {
+      display: none; position: absolute; left: 0; right: 0; top: 100%; margin: 0; min-width: 0;
+      padding: 0 max(20px, env(safe-area-inset-right, 0px)) 12px max(20px, env(safe-area-inset-left, 0px));
+      background: var(--bg);
+    }
+    :global(html.js) .search[data-open] { display: block; }
+    :global(html.js) .glass { left: calc(max(20px, env(safe-area-inset-left, 0px)) + 13px); }
+    :global(html.js) .key { display: none; }
+    :global(html.js) .results {
+      left: max(20px, env(safe-area-inset-left, 0px)); right: max(20px, env(safe-area-inset-right, 0px));
+      width: auto; max-height: calc(100dvh - 160px);
+    }
+  }
+  /* The drawer slides in from the right over a dimmed page; the page under it does not scroll. */
+  :global(html:has(.drawer[open])) { overflow: hidden; }
+  .drawer {
+    inset: 0 0 0 auto; margin: 0; width: min(320px, 86vw); max-width: none; height: 100%; max-height: none;
+    padding: 0; border: 0; border-left: 1px solid var(--panel-border); background: var(--panel); color: var(--fg);
+  }
+  .drawer::backdrop { background: rgba(0, 0, 0, 0.6); }
+  .drawer[open] { animation: drawer-in 200ms ease-out; }
+  .drawer[open]::backdrop { animation: drawer-fade 200ms ease-out; }
+  @keyframes drawer-in { from { transform: translateX(100%); } }
+  @keyframes drawer-fade { from { opacity: 0; } }
+  .drawer-in {
+    display: flex; flex-direction: column; gap: 12px; min-height: 100%;
+    padding: max(12px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) 16px;
+  }
+  .drawer-head { display: flex; align-items: center; justify-content: space-between; }
+  .drawer-title { font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--faint); }
+  .drawer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+  .drawer nav a {
+    display: flex; align-items: center; min-height: 48px; padding: 0 14px; border-radius: 10px;
+    color: var(--muted); font-size: 16px; font-weight: 500; text-decoration: none;
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+  .drawer nav a:hover { background: var(--hover); color: var(--fg); }
+  .drawer nav a[aria-current='page'] { background: var(--fg); color: #000; }
+  .drawer nav a:focus-visible { outline: 2px solid var(--info); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    .icon, .drawer nav a { transition: none; }
+    .drawer[open], .drawer[open]::backdrop { animation: none; }
+  }
 </style>
