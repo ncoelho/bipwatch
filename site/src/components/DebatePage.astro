@@ -62,6 +62,8 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
 
     <section aria-labelledby="spec-h" class="block">
       <h2 id="spec-h">{d.spectrum.label}</h2>
+      <div class="specbox">
+      {d.spectrum.from && <p class="end from"><span class="tick" aria-hidden="true"></span>{d.spectrum.from}</p>}
       <div class="spectrum" style={`--cols: ${main.length}`}>
         {main.map((p, i) => (
           <div class:list={['stop', { last: i === main.length - 1 }]} style={`--i: ${i}`}>
@@ -86,9 +88,8 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
             </ul>
           </div>
         ))}
-        {(d.spectrum.from || d.spectrum.to) && (
-          <div class="ends muted" aria-hidden="true"><span>← {d.spectrum.from}</span><span>{d.spectrum.to} →</span></div>
-        )}
+      </div>
+      {d.spectrum.to && <p class="end to">{d.spectrum.to}<span class="tick" aria-hidden="true"></span></p>}
       </div>
       {asides.map((p) => at(p.key).length > 0 && (
         <div class="aside">
@@ -352,9 +353,20 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
   .aname { font-weight: 600; font-size: 16px; }
   .aby { font-size: 12.5px; }
   .empty { font-size: 13px; padding: 4px 2px; text-align: center; }
-  .ends { grid-column: 1 / -1; order: -1; display: flex; justify-content: space-between; font-size: 12.5px; padding-bottom: 8px; }
-  .acard.minor { padding: 8px 12px; gap: 2px; background: transparent; border: 1px dashed var(--line-strong); }
-  .acard.minor:hover, .acard.minor:focus-visible { background: transparent; border-color: var(--muted); }
+  /* The spectrum's box: a dotted ground like the playground's, the dots
+     taking the wallets' colour toward the top-left corner and the
+     protocol's toward the bottom-right, where each end is named. */
+  .specbox { --from-c: #59C3F0; --to-c: #FF8A5B; --dots: 20px; position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 14px; padding: 18px 20px; border-radius: 16px; overflow: hidden;
+    background: radial-gradient(circle at 2px 2px, #232328 1px, transparent 1.6px) 0 0 / var(--dots) var(--dots), #0A0A0B; }
+  .specbox::before, .specbox::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-size: var(--dots) var(--dots); }
+  .specbox::before { background-image: radial-gradient(circle at 2px 2px, var(--from-c) 1.2px, transparent 1.8px); -webkit-mask-image: radial-gradient(ellipse 70% 90% at 0 0, #000 0%, rgba(0,0,0,.35) 40%, transparent 75%); mask-image: radial-gradient(ellipse 70% 90% at 0 0, #000 0%, rgba(0,0,0,.35) 40%, transparent 75%); }
+  .specbox::after { background-image: radial-gradient(circle at 2px 2px, var(--to-c) 1.2px, transparent 1.8px); -webkit-mask-image: radial-gradient(ellipse 70% 90% at 100% 100%, #000 0%, rgba(0,0,0,.35) 40%, transparent 75%); mask-image: radial-gradient(ellipse 70% 90% at 100% 100%, #000 0%, rgba(0,0,0,.35) 40%, transparent 75%); }
+  .end { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 650; letter-spacing: -0.01em; line-height: 1.2; }
+  .end.from { color: var(--from-c); align-self: flex-start; }
+  .end.to { color: var(--to-c); align-self: flex-end; text-align: right; }
+  .end .tick { width: 28px; height: 4px; border-radius: 4px; background: currentColor; opacity: 0.7; flex: none; }
+  .acard.minor { padding: 8px 12px; gap: 2px; background: #0A0A0B; border: 1px dashed var(--line-strong); }
+  .acard.minor:hover, .acard.minor:focus-visible { background: #0A0A0B; border-color: var(--muted); }
   .acard.minor .aname { font-size: 14px; font-weight: 550; color: var(--fg-2); }
   .acard.minor .aby { font-size: 12px; }
   .acard.row.minor { gap: 2px 10px; align-items: baseline; }
@@ -424,7 +436,8 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
     .stoplabel { order: -1; text-align: left; }
     .stack { justify-content: flex-start; }
     .empty { text-align: left; }
-    .ends { display: none; }
+    .specbox { padding: 16px 14px; }
+    .end { font-size: 18px; }
     .two { grid-template-columns: minmax(0, 1fr); }
     .quotes li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   }
