@@ -1,0 +1,27 @@
+id: stance-jonatack-b1e5a5e0
+bip: 32
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2322
+  title: "BIP32: specify the maximum depth of 255"
+statement: jonatack approved the pull request that amends BIP 32 to specify a
+  maximum derivation depth of 255, while asking BIP author Pieter Wuille for
+  feedback.
+subject:
+  name: jonatack
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2322#pullrequestreview-5677700223
+  type: github
+  title: "BIP32: specify the maximum depth of 255"
+  date: 2026-10-28
+  retrieved: 2026-12-16
+  quote: ACK, cc BIP author @sipa for feedback
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null

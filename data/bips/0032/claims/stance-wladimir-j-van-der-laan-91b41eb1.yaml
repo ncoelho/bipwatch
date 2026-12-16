@@ -1,0 +1,28 @@
+id: stance-wladimir-j-van-der-laan-91b41eb1
+bip: 32
+kind: stance
+stance: concept-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/61
+  title: Remove proposal for wallet structure from BIP32.
+statement: Wladimir J. van der Laan supports the change removing the proposed
+  wallet structure from BIP32. He is fine with the BIP describing only the
+  technical details without prescribing how to use them.
+subject:
+  name: Wladimir J. van der Laan
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/61#issuecomment-43072150
+  type: github
+  title: Remove proposal for wallet structure from BIP32.
+  date: 2014-05-14
+  retrieved: 2026-12-16
+  quote: I'm fine with having BIP32 just describe the technical details and not
+    prescribe how to use it.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null
