@@ -362,11 +362,11 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
   .specbox::before { background-image: radial-gradient(circle at 2px 2px, var(--from-c) 1.2px, transparent 1.8px); -webkit-mask-image: radial-gradient(ellipse 70% 90% at 0 0, #000 0%, rgba(0,0,0,.35) 40%, transparent 75%); mask-image: radial-gradient(ellipse 70% 90% at 0 0, #000 0%, rgba(0,0,0,.35) 40%, transparent 75%); }
   .specbox::after { background-image: radial-gradient(circle at 2px 2px, var(--to-c) 1.2px, transparent 1.8px); -webkit-mask-image: radial-gradient(ellipse 70% 90% at 100% 100%, #000 0%, rgba(0,0,0,.35) 40%, transparent 75%); mask-image: radial-gradient(ellipse 70% 90% at 100% 100%, #000 0%, rgba(0,0,0,.35) 40%, transparent 75%); }
   /* A soft, see-through label over the dots, its arrow pointing to its end. */
-  .end { margin: 0; display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 10px; border-radius: 999px; font-size: 20px; font-weight: 650; letter-spacing: -0.01em; line-height: 1.2;
+  .end { margin: 0; display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 9px; border-radius: 999px; font-size: 15px; font-weight: 650; letter-spacing: -0.01em; line-height: 1.2;
     background: color-mix(in srgb, currentColor 12%, rgba(10, 10, 11, 0.72)); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 22%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
   .end.from { color: var(--from-c); align-self: flex-start; }
-  .end.to { color: var(--to-c); align-self: flex-end; text-align: right; padding: 6px 10px 6px 14px; }
-  .end .arrow { width: 22px; height: 22px; flex: none; }
+  .end.to { color: var(--to-c); align-self: flex-end; text-align: right; padding: 5px 9px 5px 12px; }
+  .end .arrow { width: 17px; height: 17px; flex: none; }
   .end.to .arrow { transform: rotate(180deg); }
   .acard.minor { padding: 8px 12px; gap: 2px; background: #0A0A0B; border: 1px dashed var(--line-strong); }
   .acard.minor:hover, .acard.minor:focus-visible { background: #0A0A0B; border-color: var(--muted); }
@@ -440,7 +440,7 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
     .stack { justify-content: flex-start; }
     .empty { text-align: left; }
     .specbox { padding: 16px 14px; }
-    .end { font-size: 18px; }
+    .end { font-size: 14px; }
     /* The track runs down here, so the arrows point up and down. */
     .end.from .arrow { transform: rotate(90deg); }
     .end.to .arrow { transform: rotate(-90deg); }
