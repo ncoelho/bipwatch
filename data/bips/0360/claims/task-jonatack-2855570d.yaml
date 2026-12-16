@@ -1,0 +1,27 @@
+id: task-jonatack-2855570d
+bip: 360
+kind: task
+status: open
+area: writing
+statement: Add a note to the script validation section saying that empty leaf
+  scripts are valid, explaining when they succeed under BIP 342 rules, and
+  warning that wallets should not create them because they are effectively
+  anyone-can-spend.
+subject:
+  name: jonatack
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2420#discussion_r4935468521
+  type: github
+  title: "BIP360: allow empty leaf scripts in the reference implementation"
+  date: 2026-12-15
+  retrieved: 2026-12-16
+  quote: An output that commits to an empty leaf script can therefore be spent by
+    anyone who knows the Merkle path to that leaf (or by anyone at all for a
+    single-leaf tree), and wallets should not create such leaves.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null
