@@ -379,15 +379,16 @@ approaches:
         url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/48
         stance: against
   - id: simply-modernized
-    name: Simply modernized
+    name: Golditree
     by: [dr-orlovsky]
     date: 2026-12-08
-    url: https://delvingbitcoin.org/t/simply-modernized-bitcoin-cryptography/3459/1
+    url: https://delvingbitcoin.org/t/golditree-a-modular-non-coercive-soft-fork-proposal-for-hardening-bitcoin-cryptography-6-draft-bips-bip-54/3663/1
     summary: >-
       A toolbox of opt-in signature checks, SHRINCS and Schnorr signatures on
       the Decaf448 curve instead of P-521, with no switch-off. Wallets choose
-      which signatures they trust. Since 14 Dec it is written up as Golditree:
-      six draft BIPs, with a new output type and consensus cleanups.
+      which signatures they trust. It started on 8 Dec as Simply modernized and
+      was written up on 14 Dec as six draft BIPs, which also bundle a Taproot
+      cleanup and the BIP 54 consensus fixes.
     position: never
     values:
       disabling: Never
@@ -420,7 +421,7 @@ approaches:
           url: https://delvingbitcoin.org/t/simply-modernized-bitcoin-cryptography/3459/1
           by: dr-orlovsky
     reception: little
-    reception_note: A small thread, mostly about opcode design. Critics call Decaf448's software too immature. The Golditree write-up of 14 Dec has no replies yet.
+    reception_note: The Simply modernized thread was small, mostly about opcode design, and critics called Decaf448's software too immature. The Golditree write-up of 14 Dec has no replies yet.
     quotes:
       - text: People (wallets) decide which types of sigs are safe to use
         by: dr-orlovsky
