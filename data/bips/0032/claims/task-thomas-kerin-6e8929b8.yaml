@@ -1,0 +1,29 @@
+id: task-thomas-kerin-6e8929b8
+bip: 32
+kind: task
+status: open
+area: writing
+part_of: no-collision multisig mode
+statement: Write a new BIP specifying pseudorandom, deterministic HD path
+  generation for multisig accounts, instead of amending BIP 45, so that a wallet
+  can restore all its multisig addresses from just the seed and the cosigners'
+  extended public keys.
+subject:
+  name: Thomas Kerin
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/561160EB.30505@gmail.com/
+  type: mailing-list
+  title: New BIP32 structure for P2SH multisig wallets [BIP-45]
+  date: 2015-10-04
+  retrieved: 2026-12-16
+  quote: |-
+    It might be best to write a BIP specifying a
+    "pseudorandom & deterministic
+    path generation for HD/multi-signature accounts"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null

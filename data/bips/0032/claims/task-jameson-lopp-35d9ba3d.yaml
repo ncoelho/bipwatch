@@ -1,0 +1,29 @@
+id: task-jameson-lopp-35d9ba3d
+bip: 32
+kind: task
+status: open
+area: design
+part_of: BIP 44
+statement: Consider recommending in BIP 44 that wallets fill gaps of unused
+  change addresses by looking back from the internal chain tip when creating a
+  new change address.
+subject:
+  name: Jameson Lopp
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CADL_X_cFOknYejoQPRarwRxpFz5D8ffqfohh799NR7e2_Jgx4w@mail.gmail.com/
+  type: mailing-list
+  title: BIP44 & BIP32 chain address look-ahead limits
+  date: 2016-03-06
+  retrieved: 2026-12-16
+  quote: |-
+    it may also be advisable
+    for BIP44 to recommend that wallets "fill in" gaps of unused chain
+    addresses by "looking back" from the current tip of the internal chain's
+    index when the wallet decides to create a new change address.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null

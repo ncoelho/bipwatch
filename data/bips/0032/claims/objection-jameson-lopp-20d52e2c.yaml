@@ -1,0 +1,26 @@
+id: objection-jameson-lopp-20d52e2c
+bip: 32
+kind: objection
+status: open
+area: design
+part_of: BIP 44
+statement: Reconsider BIP 44's recommended gap limit of 20, which may be too
+  small to safely recover funds, possibly raising it to 100 or more.
+subject:
+  name: Jameson Lopp
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CADL_X_cFOknYejoQPRarwRxpFz5D8ffqfohh799NR7e2_Jgx4w@mail.gmail.com/
+  type: mailing-list
+  title: BIP44 & BIP32 chain address look-ahead limits
+  date: 2016-03-06
+  retrieved: 2026-12-16
+  quote: |-
+    the recommended look-ahead of 20 may
+    not be safe enough - perhaps it should be raised to 100 if not higher.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null

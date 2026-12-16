@@ -1,0 +1,25 @@
+id: open-question-pavol-rusnak-57054755
+bip: 32
+kind: open-question
+status: open
+area: design
+part_of: xpub export format
+statement: Decide what gap limit a wallet importing an exported xpub should use
+  when the format declares the hierarchy as plain BIP 32 (h=bip32), since BIP 32
+  does not specify one.
+subject:
+  name: Pavol Rusnak
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/54D014DB.50404@gk2.sk/
+  type: mailing-list
+  title: Export format for xpub
+  date: 2015-02-03
+  retrieved: 2026-12-16
+  quote: What gap limit should a wallet use if it encounters h=bip32?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null
