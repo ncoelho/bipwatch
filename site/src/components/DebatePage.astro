@@ -63,7 +63,7 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
     <section aria-labelledby="spec-h" class="block">
       <h2 id="spec-h">{d.spectrum.label}</h2>
       <div class="specbox">
-      {d.spectrum.from && <p class="end from"><span class="tick" aria-hidden="true"></span>{d.spectrum.from}</p>}
+      {d.spectrum.from && <p class="end from"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>{d.spectrum.from}</p>}
       <div class="spectrum" style={`--cols: ${main.length}`}>
         {main.map((p, i) => (
           <div class:list={['stop', { last: i === main.length - 1 }]} style={`--i: ${i}`}>
@@ -89,7 +89,7 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
           </div>
         ))}
       </div>
-      {d.spectrum.to && <p class="end to">{d.spectrum.to}<span class="tick" aria-hidden="true"></span></p>}
+      {d.spectrum.to && <p class="end to">{d.spectrum.to}<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></p>}
       </div>
       {asides.map((p) => at(p.key).length > 0 && (
         <div class="aside">
@@ -361,10 +361,13 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
   .specbox::before, .specbox::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-size: var(--dots) var(--dots); }
   .specbox::before { background-image: radial-gradient(circle at 2px 2px, var(--from-c) 1.2px, transparent 1.8px); -webkit-mask-image: radial-gradient(ellipse 70% 90% at 0 0, #000 0%, rgba(0,0,0,.35) 40%, transparent 75%); mask-image: radial-gradient(ellipse 70% 90% at 0 0, #000 0%, rgba(0,0,0,.35) 40%, transparent 75%); }
   .specbox::after { background-image: radial-gradient(circle at 2px 2px, var(--to-c) 1.2px, transparent 1.8px); -webkit-mask-image: radial-gradient(ellipse 70% 90% at 100% 100%, #000 0%, rgba(0,0,0,.35) 40%, transparent 75%); mask-image: radial-gradient(ellipse 70% 90% at 100% 100%, #000 0%, rgba(0,0,0,.35) 40%, transparent 75%); }
-  .end { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 650; letter-spacing: -0.01em; line-height: 1.2; }
+  /* A soft, see-through label over the dots, its arrow pointing to its end. */
+  .end { margin: 0; display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 10px; border-radius: 999px; font-size: 20px; font-weight: 650; letter-spacing: -0.01em; line-height: 1.2;
+    background: color-mix(in srgb, currentColor 12%, rgba(10, 10, 11, 0.72)); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 22%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
   .end.from { color: var(--from-c); align-self: flex-start; }
-  .end.to { color: var(--to-c); align-self: flex-end; text-align: right; }
-  .end .tick { width: 28px; height: 4px; border-radius: 4px; background: currentColor; opacity: 0.7; flex: none; }
+  .end.to { color: var(--to-c); align-self: flex-end; text-align: right; padding: 6px 10px 6px 14px; }
+  .end .arrow { width: 22px; height: 22px; flex: none; }
+  .end.to .arrow { transform: rotate(180deg); }
   .acard.minor { padding: 8px 12px; gap: 2px; background: #0A0A0B; border: 1px dashed var(--line-strong); }
   .acard.minor:hover, .acard.minor:focus-visible { background: #0A0A0B; border-color: var(--muted); }
   .acard.minor .aname { font-size: 14px; font-weight: 550; color: var(--fg-2); }
@@ -438,6 +441,9 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
     .empty { text-align: left; }
     .specbox { padding: 16px 14px; }
     .end { font-size: 18px; }
+    /* The track runs down here, so the arrows point up and down. */
+    .end.from .arrow { transform: rotate(90deg); }
+    .end.to .arrow { transform: rotate(-90deg); }
     .two { grid-template-columns: minmax(0, 1fr); }
     .quotes li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   }
