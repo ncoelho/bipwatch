@@ -1,0 +1,25 @@
+id: objection-peter-todd-60a5c34a
+bip: 39
+kind: objection
+status: addressed
+area: design
+statement: Address the risk that BIP 39 accepts arbitrary user-made sentences as
+  brainwallets with far less than 128-256 bits of entropy, for example by
+  requiring checksum verification and a warning for mnemonics that were not
+  generated.
+subject:
+  name: Peter Todd
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17#issuecomment-34446558
+  type: github
+  title: BIP39 changes
+  date: 2014-02-07
+  retrieved: 2026-12-16
+  quote: The entropy of bip39 used as a brainwallet is not 128-256 bits...
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null

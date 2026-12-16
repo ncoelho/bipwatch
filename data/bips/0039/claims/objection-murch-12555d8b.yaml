@@ -1,0 +1,28 @@
+id: objection-murch-12555d8b
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: native-language display wordlists
+statement: Reconsider shipping mechanically translated placeholder display
+  wordlists, which risk low-quality lists and multiple competing lists per
+  language; ship only a framework and leave wordlist creation to the respective
+  language communities.
+subject:
+  name: Murch
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2200#pullrequestreview-4566180810
+  type: github
+  title: "BIP Draft: Multilingual mnemonic display and input conventions"
+  date: 2026-06-24
+  retrieved: 2026-12-16
+  quote: I would like to suggest only shipping a framework for more languages to
+    be added instead of shipping with placeholder language lists, and to leave
+    the creation of wordlists to the respective language communities.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null

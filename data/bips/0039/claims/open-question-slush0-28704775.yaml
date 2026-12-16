@@ -1,0 +1,24 @@
+id: open-question-slush0-28704775
+bip: 39
+kind: open-question
+status: addressed
+area: design
+statement: Decide which Unicode normalization form the BIP should mandate for
+  mnemonic and passphrase input.
+subject:
+  name: slush0
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17#issuecomment-34491317
+  type: github
+  title: BIP39 changes
+  date: 2014-02-07
+  retrieved: 2026-12-16
+  quote: "Regards to unicode normalization: which form of these four is the most
+    common?"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null

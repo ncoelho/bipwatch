@@ -1,0 +1,24 @@
+id: task-christophebiocca-2a288945
+bip: 39
+kind: task
+status: addressed
+area: writing
+statement: Include the Trezor (English) wordlist in the BIP as the recommended
+  default for maximum compatibility.
+subject:
+  name: christophebiocca
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17#issuecomment-34483484
+  type: github
+  title: BIP39 changes
+  date: 2014-02-07
+  retrieved: 2026-12-16
+  quote: I'll also reiterate my previous suggestion to include the trezor's
+    wordlist as a recommended default right in the BIP itself.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null

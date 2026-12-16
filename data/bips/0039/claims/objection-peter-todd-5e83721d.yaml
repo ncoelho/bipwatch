@@ -1,0 +1,24 @@
+id: objection-peter-todd-5e83721d
+bip: 39
+kind: objection
+status: addressed
+area: design
+statement: Decide whether the mnemonic checksum must be strictly enforced rather
+  than only warned about, since mnemonics from non-standard wordlists bypass it.
+subject:
+  name: Peter Todd
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17#issuecomment-34584033
+  type: github
+  title: BIP39 changes
+  date: 2014-02-09
+  retrieved: 2026-12-16
+  quote: If you're going to have a checksum, enforce it reliably. Since you're
+    unwilling to agree on a wordlist and standardize it that won't happen.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null

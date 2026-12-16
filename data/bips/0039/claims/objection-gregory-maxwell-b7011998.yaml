@@ -1,0 +1,25 @@
+id: objection-gregory-maxwell-b7011998
+bip: 39
+kind: objection
+status: addressed
+area: design
+statement: Resolve the objection that the low PBKDF2 iteration count is too weak
+  to resist brute-force and precomputation attacks, especially if the scheme is
+  promoted as a brain wallet.
+subject:
+  name: Gregory Maxwell
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17#issuecomment-34442152
+  type: github
+  title: BIP39 changes
+  date: 2014-02-07
+  retrieved: 2026-12-16
+  quote: PBKDF2 iteration counts this low are kind of snake-oily— not high enough
+    to prevent millions of attempts per second and precomputation attacks.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null

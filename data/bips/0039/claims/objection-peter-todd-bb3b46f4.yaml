@@ -1,0 +1,24 @@
+id: objection-peter-todd-bb3b46f4
+bip: 39
+kind: objection
+status: addressed
+area: design
+statement: Include a checksum in the BIP 39 mnemonic scheme, rather than
+  omitting it for plausible deniability, so typos cannot silently lose funds.
+subject:
+  name: Peter Todd
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17#issuecomment-34568292
+  type: github
+  title: BIP39 changes
+  date: 2014-02-09
+  retrieved: 2026-12-16
+  quote: not including checksums in BIP39 is downright irresponsible and will get
+    people hurt due to funds getting lost via typos
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: objection-peter-todd-574298dc
+bip: 39
+kind: objection
+status: addressed
+area: design
+statement: Prevent invalid-checksum mnemonics from being silently accepted,
+  since allowing them for compatibility means users won't notice mistyped seeds
+  (Peter Todd suggested restricting valid seeds, e.g. by brute-forcing them).
+subject:
+  name: Peter Todd
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17#issuecomment-34451762
+  type: github
+  title: BIP39 changes
+  date: 2014-02-07
+  retrieved: 2026-12-16
+  quote: "\"bip39 compatibility\" will end up getting achieved by letting invalid
+    checksums be ignored, users will accidentally enter in seeds that are
+    invalid, and they're not going to notice."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null

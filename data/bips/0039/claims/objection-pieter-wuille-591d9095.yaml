@@ -1,0 +1,26 @@
+id: objection-pieter-wuille-591d9095
+bip: 39
+kind: objection
+status: addressed
+area: design
+statement: Decide whether to replace BIP 39's appended checksum and fixed PBKDF2
+  iteration count with Pieter Wuille's scheme, where a mnemonic is valid only if
+  iterated HMAC-SHA512 yields leading zero bits, giving a built-in checksum and
+  variable difficulty.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17#issuecomment-34545139
+  type: github
+  title: BIP39 changes
+  date: 2014-02-08
+  retrieved: 2026-12-16
+  quote: It has a checksum built into the derivation mechanism, which cannot be
+    bypassed.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null
