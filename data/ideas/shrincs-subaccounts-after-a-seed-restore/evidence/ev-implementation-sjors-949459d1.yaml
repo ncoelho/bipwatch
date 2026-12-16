@@ -1,0 +1,17 @@
+id: ev-implementation-sjors-949459d1
+idea: shrincs-subaccounts-after-a-seed-restore
+kind: implementation
+note: Sjors Provoost says they also built a Ledger UI prototype that tells the
+  user to write down the two subaccount derivation steps when registering the
+  BIP388 policy.
+by: sjors
+source:
+  url: https://delvingbitcoin.org/t/shrincs-subaccounts-for-stateful-signatures-after-a-seed-restore/3666/10
+  date: 2026-12-15
+  quote: In the Ledger UI (not part of the web prototype) that I vibe coded, when
+    you register the BIP388 policy, it tells you to write the two derivation
+    steps down next to your seed.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null

@@ -1,0 +1,16 @@
+id: ev-analysis-jonathanbulkeley-ef8c9df2
+idea: bounded-irreversible-loss-for-exposed
+kind: analysis
+note: Jonathan Bulkeley reran Faycal's model and found that, when the owner
+  signs for less than the whole coin, the per-piece challenge rules pay the
+  destination more than was signed.
+by: jonathanbulkeley
+source:
+  url: https://delvingbitcoin.org/t/what-survives-an-elliptic-curve-break-ownership-recovery-and-migration-of-existing-coins/3637/17
+  date: 2026-12-15
+  quote: When the owner signs less than the whole coin, the per-piece rules pay
+    the destination more than was signed.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null
