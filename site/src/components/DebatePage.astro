@@ -176,14 +176,14 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
       </div>
     </section>}
 
-    <section aria-labelledby="each-h" class="block">
+    <section aria-labelledby="each-h" class="block" data-approaches>
       <h2 id="each-h">Each approach</h2>
       {ordered.map((a) => (
         <article class:list={['approach', { haspath: !!a.path, minor: isMinor(a) }]} id={`a-${a.id}`}>
           <div class="amain">
           <header class="ahead">
             <div>
-              <h3>{a.name}</h3>
+              <h3 id={`a-${a.id}-h`}>{a.name}</h3>
               <p class="muted small">
                 Proposed by {handles(a.by)} on {day(a.date)}{a.by_note && <>. {a.by_note}</>} · <a href={a.url} rel="noopener">Read the proposal ↗</a>
               </p>
@@ -227,6 +227,15 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
       ))}
     </section>
 
+    <dialog class="adialog" data-approach-dialog>
+      <form method="dialog" class="mbar">
+        <button type="submit" class="mx" aria-label="Close">
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+        </button>
+      </form>
+      <div class="mbody" data-body></div>
+    </dialog>
+
     <div data-words-dialog><PositionDialog /></div>
 
     <p class="muted small foot">Written by a model from the threads on Delving Bitcoin and the bitcoin-dev list, {isPending(d) ? 'and not yet reviewed by a person' : `reviewed by ${d.provenance.reviewed_by}`}. Every quote is copied from the linked post. <a href={`https://github.com/ncoelho/bipwatch/blob/main/data/debates/${d.slug}.yaml`}>See or correct the data ↗</a></p>
@@ -252,6 +261,47 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
     }
     dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
     dialog.addEventListener('close', () => last?.focus());
+  }
+
+  // Each approach opens in a modal from its card, its row in "Where people
+  // stand" or a link to #a-<id>, so the page stays short. The section stays
+  // in the HTML for search and for browsers without JavaScript, where the
+  // links scroll to it as before. The article moves into the modal and back.
+  const modal = document.querySelector<HTMLDialogElement>('[data-approach-dialog]');
+  const mbody = modal?.querySelector<HTMLElement>('[data-body]');
+  const section = document.querySelector<HTMLElement>('[data-approaches]');
+  if (modal && mbody && section && typeof modal.showModal === 'function') {
+    section.hidden = true;
+    let open: { article: HTMLElement; marker: Comment; from: Element | null } | null = null;
+    const show = (id: string, from: Element | null) => {
+      const article = document.getElementById(`a-${id}`);
+      if (!article || !section.contains(article)) return false;
+      const marker = document.createComment('approach');
+      article.replaceWith(marker);
+      mbody.replaceChildren(article);
+      modal.setAttribute('aria-labelledby', `a-${id}-h`);
+      open = { article, marker, from };
+      modal.showModal();
+      modal.scrollTop = 0;
+      history.replaceState(null, '', `#a-${id}`);
+      return true;
+    };
+    document.addEventListener('click', (e) => {
+      const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#a-"]');
+      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      if (show(a.getAttribute('href')!.slice(3), a)) e.preventDefault();
+    });
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.close(); });
+    modal.addEventListener('close', () => {
+      if (!open) return;
+      open.marker.replaceWith(open.article);
+      history.replaceState(null, '', location.pathname + location.search);
+      (open.from as HTMLElement | null)?.focus();
+      open = null;
+    });
+    const fromHash = () => { if (location.hash.startsWith('#a-') && !open) show(location.hash.slice(3), null); };
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
   }
 </script>
 
@@ -321,6 +371,17 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
   tbody th { font-weight: 600; white-space: nowrap; }
   tbody th a { color: var(--fg); text-decoration: none; }
   tbody th a:hover { color: var(--link); }
+  /* The approach modal: wide enough for the summary and the coin path side by side. */
+  .adialog { width: min(920px, calc(100vw - 24px)); max-height: calc(100dvh - 48px); padding: 0; border: 1px solid var(--panel-border); border-radius: 18px; background: var(--panel); color: var(--fg); overflow: auto; }
+  .adialog::backdrop { background: rgb(0 0 0 / 0.6); }
+  .mbar { position: sticky; top: 0; z-index: 1; display: flex; justify-content: flex-end; padding: 8px 8px 0; background: var(--panel); }
+  .mx { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); cursor: pointer; }
+  .mx:hover { background: var(--inset); color: var(--fg); }
+  .mbody { padding: 0 6px 6px; }
+  .mbody .approach { border: 0; background: transparent; padding-top: 0; }
+  @media (max-width: 640px) {
+    .adialog { width: 100vw; max-width: 100vw; margin: auto 0 0; border-radius: 18px 18px 0 0; max-height: 88dvh; }
+  }
   .approach { scroll-margin-top: 24px; display: flex; flex-direction: column; gap: 12px; padding: 22px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px; }
   .approach:target { border-color: var(--accent); }
   .approach.haspath { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); gap: 32px; align-items: start; }
