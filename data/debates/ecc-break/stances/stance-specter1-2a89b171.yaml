@@ -2,6 +2,8 @@ id: stance-specter1-2a89b171
 debate: ecc-break
 approach: hashcover
 stance: nack
+parts:
+  - no-switch-off
 statement: Specter1 objects to Hashcover keeping a standalone secp256k1 spending
   path in the new long-lived output type. They argue it would implicitly signal
   that secp256k1 is safe long term and could become the default with no warning,

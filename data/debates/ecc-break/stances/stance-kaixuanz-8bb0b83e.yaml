@@ -2,6 +2,8 @@ id: stance-kaixuanz-8bb0b83e
 debate: ecc-break
 approach: hashcover
 stance: nack
+parts:
+  - no-switch-off
 statement: KaixuanZ objects to keeping plain ECC spending paths in the new
   output type. They argue post-quantum signatures should be mandatory there, and
   that users who want ECC alone can keep using existing addresses.

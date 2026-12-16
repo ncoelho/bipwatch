@@ -171,6 +171,24 @@ approaches:
       new curve is added; users opt in to hash-based signatures as extra
       security. A follow-up suggests a bigger curve and opt-in tripwires as
       later, separate forks.
+    parts:
+      - id: no-switch-off
+        label: No switch-off
+        text: >-
+          That nothing in the new output type is ever switched off and plain
+          secp256k1 stays fully usable, with hash-based signatures only as an
+          opt-in. Objections that want a Tripwire, mandatory post-quantum
+          signatures, or a way to disable secp256k1 later are about this part.
+      - id: no-curve
+        label: No bigger curve
+        text: >-
+          Leaving out a bigger elliptic curve such as P-521, or deferring it to a
+          later fork.
+      - id: shrincs
+        label: SHRINCS
+        text: >-
+          SHRINCS as the hash-based signature: its design, maturity, size or how
+          carefully it is specified.
     position: never
     values:
       disabling: Never
@@ -230,6 +248,24 @@ approaches:
       Keeps a Tripwire but lets each output choose it, instead of making it
       mandatory. Variants include requiring several broken keys before it
       fires, or opt-in now and mandatory later.
+    parts:
+      - id: tripwire
+        label: A Tripwire at all
+        text: >-
+          Having any protocol rule that switches off elliptic-curve spending, even
+          for outputs that chose it. Objections that want no Tripwire, opt-in or
+          not, are about this part.
+      - id: opt-in
+        label: Opt-in, not mandatory
+        text: >-
+          That each output chooses the Tripwire rather than it applying to
+          everyone. Objections that want it mandatory or on by default are about
+          this part.
+      - id: mechanism
+        label: How outputs opt in
+        text: >-
+          How an output opts in and what the Tripwire depends on: leaf types,
+          script contents, CHECKSIGMUX flags or several broken keys.
     position: opt-in
     values:
       disabling: Only for outputs that opt in
@@ -281,6 +317,17 @@ approaches:
       First, a new output type that commits to new kinds of public key without
       checking them yet, while secp256k1 keeps spending. Second, a later soft
       fork turns on the new signature checks only if a real threat appears.
+    parts:
+      - id: delayed-checks
+        label: Checks turned on later
+        text: >-
+          That the new output type commits to new kinds of public key without
+          checking their signatures until a later soft fork.
+      - id: second-fork
+        label: A second fork on a threat
+        text: >-
+          That a second soft fork, turned on only if a real threat appears, is
+          needed before the new signatures work.
     position: never
     values:
       disabling: Never
@@ -336,6 +383,17 @@ approaches:
       If the threat is a near-term break of elliptic curves rather than a
       quantum computer, do the minimum now: the new output type with a bigger
       curve, and hash-based signatures in a later fork.
+    parts:
+      - id: bigger-curve
+        label: Bigger curve
+        text: >-
+          Adding a bigger elliptic curve now, such as P-521, or relying on it to
+          last.
+      - id: two-forks
+        label: Hash-based signatures later
+        text: >-
+          Leaving hash-based signatures such as SHRINCS to a later fork, so coins
+          migrate twice.
     position: never
     values:
       disabling: Never
@@ -389,6 +447,23 @@ approaches:
       which signatures they trust. It started on 8 Dec as Simply modernized and
       was written up on 14 Dec as six draft BIPs, which also bundle a Taproot
       cleanup and the BIP 54 consensus fixes.
+    parts:
+      - id: decaf448
+        label: Decaf448 curve
+        text: >-
+          The choice of Decaf448 (Ed448) instead of P-521 for the bigger curve:
+          its software, its cofactor wrapper, its key derivation or its security
+          margin.
+      - id: wallets-choose
+        label: Wallets choose
+        text: >-
+          That each wallet or user picks which signatures it trusts, with nothing
+          switched off for everyone.
+      - id: bundle
+        label: Bundled cleanups
+        text: >-
+          Bundling a Taproot cleanup and the BIP 54 consensus fixes into the same
+          soft fork.
     position: never
     values:
       disabling: Never

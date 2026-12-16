@@ -2,6 +2,8 @@ id: stance-zipadoodlez-803bf708
 debate: ecc-break
 approach: opt-in-tripwire
 stance: nack
+parts:
+  - tripwire
 statement: zipadoodlez rejects any Tripwire, holding that no consensus rule
   should invalidate a spend that was valid when its output was created, so there
   is no Tripwire to design.

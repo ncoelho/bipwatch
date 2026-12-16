@@ -2,6 +2,8 @@ id: stance-armchaircryptologist-dab3a8ad
 debate: ecc-break
 approach: opt-in-tripwire
 stance: nack
+parts:
+  - opt-in
 statement: "ArmchairCryptologist argues the Tripwire should not be opt-in: if a
   significant share of outputs opt out (wallets might leave it off by default),
   the system would be back to square one and a future steal-or-freeze debate

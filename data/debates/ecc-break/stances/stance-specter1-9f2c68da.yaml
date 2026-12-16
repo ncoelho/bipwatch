@@ -2,6 +2,8 @@ id: stance-specter1-9f2c68da
 debate: ecc-break
 approach: opt-in-tripwire
 stance: nack
+parts:
+  - opt-in
 statement: Specter1 opposes shipping an opt-in tripwire with standalone
   secp256k1, arguing wallets would pick the cheap secp256k1 path and an actual
   attack would lead to unrecoverable theft.

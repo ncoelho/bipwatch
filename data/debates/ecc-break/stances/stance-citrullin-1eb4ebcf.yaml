@@ -2,6 +2,8 @@ id: stance-citrullin-1eb4ebcf
 debate: ecc-break
 approach: curve-first
 stance: nack
+parts:
+  - bigger-curve
 statement: Citrullin objects to adding a stronger elliptic curve. They argue it
   would at best delay a quantum computer from breaking the cryptography, which
   would still be broken, and that the testing burden is too large to finish in

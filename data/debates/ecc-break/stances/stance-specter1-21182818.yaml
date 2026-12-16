@@ -2,6 +2,8 @@ id: stance-specter1-21182818
 debate: ecc-break
 approach: hashcover
 stance: nack
+parts:
+  - no-switch-off
 statement: Specter1 objects to leaving elliptic-curve spending fully usable with
   no tripwire. They say that without it many wallets would skip the SHRINCS
   leaf, users would rush in a crisis, and the freeze debate would come back.

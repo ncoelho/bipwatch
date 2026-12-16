@@ -2,6 +2,8 @@ id: stance-jackh-ec48aa13
 debate: ecc-break
 approach: curve-first
 stance: nack
+parts:
+  - bigger-curve
 statement: JackH rejects the idea that moving to a bigger (512-bit) curve is the
   answer. JackH argues it guards against an unknown threat that may change
   within months.

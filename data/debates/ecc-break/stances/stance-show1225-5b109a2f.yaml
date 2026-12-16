@@ -2,6 +2,8 @@ id: stance-show1225-5b109a2f
 debate: ecc-break
 approach: hashcover
 stance: nack
+parts:
+  - no-switch-off
 statement: show1225 rejects the opt-in model in which users choose their own
   public-key security level while plain secp256k1 stays fully usable. They say
   this has never been part of Bitcoin's rules and would make it a different

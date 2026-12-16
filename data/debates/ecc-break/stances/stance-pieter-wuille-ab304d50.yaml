@@ -2,6 +2,8 @@ id: stance-pieter-wuille-ab304d50
 debate: ecc-break
 approach: hashcover
 stance: nack
+parts:
+  - no-switch-off
 statement: Pieter Wuille objects to keeping plain secp256k1 as a standalone
   spending option in the new output type, which is how Hashcover works. Pieter
   notes it could be added back later by soft fork, but removing it afterwards

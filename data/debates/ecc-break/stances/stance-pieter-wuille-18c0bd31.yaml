@@ -2,6 +2,8 @@ id: stance-pieter-wuille-18c0bd31
 debate: ecc-break
 approach: hashcover
 stance: nack
+parts:
+  - no-switch-off
 statement: Pieter Wuille objects to an output type with no tripwire. Pieter
   Wuille argues that wallet developers could then skip implementing SHRINCS
   branches entirely, and that if this happens at scale it puts everyone in a

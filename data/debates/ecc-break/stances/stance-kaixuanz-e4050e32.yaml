@@ -2,6 +2,8 @@ id: stance-kaixuanz-e4050e32
 debate: ecc-break
 approach: hashcover
 stance: nack
+parts:
+  - no-switch-off
 statement: KaixuanZ objects to letting the new output type keep plain ECC-only
   spending, which is a defining part of Hashcover. They argue this would carry
   the same quantum vulnerability into the new system and defeat the purpose of

@@ -2,6 +2,8 @@ id: stance-specter1-65ff5cef
 debate: ecc-break
 approach: hashcover
 stance: nack
+parts:
+  - no-switch-off
 statement: Specter1 objects to letting plain secp256k1 spend on its own in the
   new output type, as Hashcover does. They argue wallets would read it as
   endorsed and take the cheapest option, and that this would become a systemic

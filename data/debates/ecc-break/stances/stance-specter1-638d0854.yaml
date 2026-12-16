@@ -2,6 +2,8 @@ id: stance-specter1-638d0854
 debate: ecc-break
 approach: hashcover
 stance: nack
+parts:
+  - no-switch-off
 statement: Specter1 objects to leaving a cheaper secp256k1-only option alongside
   opt-in post-quantum outputs, because most people would pick the cheaper one
   and the systemic risk would remain.

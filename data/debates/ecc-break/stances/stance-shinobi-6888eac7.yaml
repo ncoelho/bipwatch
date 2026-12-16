@@ -2,6 +2,9 @@ id: stance-shinobi-6888eac7
 debate: ecc-break
 approach: two-phases
 stance: nack
+parts:
+  - delayed-checks
+  - second-fork
 statement: Shinobi opposes splitting the upgrade into separate phases. They
   argue that committing to new key types without usable signatures adds nothing
   material for users, and that phasing invites bikeshedding and risks deploying

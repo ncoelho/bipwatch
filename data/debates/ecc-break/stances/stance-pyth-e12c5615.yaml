@@ -4,6 +4,8 @@ approach: hashcover
 stance: conditional
 condition: The hash-based signature scheme must be designed carefully, taking
   the time to do it correctly.
+parts:
+  - shrincs
 statement: pyth says they are very aligned with the Hashcover approach and
   accept adding a hash-based signature scheme, provided the time is taken to do
   it correctly.

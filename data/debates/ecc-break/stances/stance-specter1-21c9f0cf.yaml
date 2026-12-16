@@ -2,6 +2,8 @@ id: stance-specter1-21c9f0cf
 debate: ecc-break
 approach: hashcover
 stance: nack
+parts:
+  - no-switch-off
 statement: Specter1 is wary of keeping a standalone secp256k1 spending path in
   the new output type, which is central to Hashcover. They argue that if most of
   an attack's cost is one-time precomputation, small outputs are not safe just

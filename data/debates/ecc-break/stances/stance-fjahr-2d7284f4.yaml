@@ -2,6 +2,8 @@ id: stance-fjahr-2d7284f4
 debate: ecc-break
 approach: opt-in-tripwire
 stance: nack
+parts:
+  - mechanism
 statement: fjahr doubts that a tripwire should depend on script contents or on
   multiple leaf types, saying this gets complicated very fast. fjahr leaves room
   for a variant that could convince them.

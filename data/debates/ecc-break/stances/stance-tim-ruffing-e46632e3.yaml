@@ -2,6 +2,8 @@ id: stance-tim-ruffing-e46632e3
 debate: ecc-break
 approach: curve-first
 stance: nack
+parts:
+  - two-forks
 statement: Tim Ruffing objects to splitting the move into two separate upgrades,
   as a bigger-curve-first plan with hash-based signatures later would do. Their
   reason is that users would have to migrate their coins twice, and every

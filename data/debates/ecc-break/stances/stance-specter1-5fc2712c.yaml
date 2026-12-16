@@ -2,6 +2,8 @@ id: stance-specter1-5fc2712c
 debate: ecc-break
 approach: hashcover
 stance: nack
+parts:
+  - no-switch-off
 statement: Specter1 objects to letting a standalone secp256k1 spending path
   remain usable in the new output type. Because it is cheaper and simpler,
   wallets would make it the default, and most users would wrongly assume it is

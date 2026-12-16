@@ -2,6 +2,8 @@ id: stance-specter1-28723d9a
 debate: ecc-break
 approach: hashcover
 stance: nack
+parts:
+  - no-switch-off
 statement: Specter1 objects to allowing elliptic-curve spending with no plan to
   ever disable it. They argue users would take this as a sign that ECC is safe
   and stay on it until it is too late, and that wallets would have no reason to

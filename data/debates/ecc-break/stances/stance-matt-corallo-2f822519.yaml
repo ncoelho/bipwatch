@@ -2,6 +2,8 @@ id: stance-matt-corallo-2f822519
 debate: ecc-break
 approach: simply-modernized
 stance: nack
+parts:
+  - wallets-choose
 statement: Matt Corallo opposes a "choose your own adventure" migration in which
   each wallet picks which signatures it trusts. They argue that users cannot
   understand those nuanced per-wallet assumptions, and that this would push

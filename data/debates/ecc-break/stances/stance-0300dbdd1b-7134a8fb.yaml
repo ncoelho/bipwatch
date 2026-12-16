@@ -6,6 +6,9 @@ condition: Only if protocol-level cryptographic deprecation is wanted at all.
   The author would rather avoid the new contextual validation dependency it
   brings, and would make it opt-in through CHECKSIGMUX flags that disable
   individual signature checks rather than whole leaves.
+parts:
+  - tripwire
+  - mechanism
 statement: If Bitcoin must have protocol-level cryptographic deprecation, the
   author prefers an opt-in Tripwire using CHECKSIGMUX flags that disable
   individual signature checks. They would still rather avoid it, because it adds

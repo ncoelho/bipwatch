@@ -2,6 +2,8 @@ id: stance-specter1-1b7db37c
 debate: ecc-break
 approach: hashcover
 stance: nack
+parts:
+  - no-switch-off
 statement: Specter1 objects to leaving out the Tripwire, as Hashcover does.
   Specter1 predicts that without it wallets would neglect SHRINCS, as happened
   with Taproot adoption, because SHRINCS would never be necessary for a wallet

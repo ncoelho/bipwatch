@@ -2,6 +2,8 @@ id: stance-kloaec-37320208
 debate: ecc-break
 approach: opt-in-tripwire
 stance: nack
+parts:
+  - tripwire
 statement: kloaec prefers no tripwire at all and only grudgingly tolerates an
   opt-in one, calling even that paternalistic.
 subject:

@@ -2,6 +2,8 @@ id: stance-shinobi-72653128
 debate: ecc-break
 approach: two-phases
 stance: nack
+parts:
+  - delayed-checks
 statement: Shinobi opposes splitting the upgrade into stages. In their view a
   first phase that commits to keys without a working SHRINCS check adds nothing
   beyond the hashed ECC addresses that already exist.

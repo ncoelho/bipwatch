@@ -2,6 +2,8 @@ id: stance-conduition-3682d839
 debate: ecc-break
 approach: hashcover
 stance: nack
+parts:
+  - no-switch-off
 statement: conduition lists several flaws in the early Hashcover draft. Their
   main design objection is that putting SHRINCS and secp256k1 in the same leaf
   version would make it impossible to safely disable secp256k1 later without

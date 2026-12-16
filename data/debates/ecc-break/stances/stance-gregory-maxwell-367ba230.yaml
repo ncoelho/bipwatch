@@ -2,6 +2,8 @@ id: stance-gregory-maxwell-367ba230
 debate: ecc-break
 approach: hashcover
 stance: nack
+parts:
+  - no-curve
 statement: Gregory Maxwell rejects Hashcover's decision to leave out a bigger
   curve. Maxwell argues that optional P-521 is critical for migration capacity,
   because stateless SHRINCS signatures are about 29 times larger.
