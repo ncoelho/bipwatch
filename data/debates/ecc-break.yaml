@@ -14,7 +14,7 @@ summary: >-
   stays allowed in the new output type, and whether elliptic-curve spending in
   it should be switched off later.
 started: 2026-12-03
-updated: 2026-12-14
+updated: 2026-12-16
 related_bips: [340, 341, 360, 361]
 context:
   - label: Joint statement on post-quantum signature prioritization
@@ -33,6 +33,10 @@ threads:
   - https://gnusha.org/pi/bitcoindev/TFovB6Dw5oivezJm_SNCtkVmMVA_sQTLcqg_sFgAaBTJNT4_e-i06PVcfN1FfXrK0RJSQHAbQq-MfnoqdWQ2Ax3Rf7FiTzGAaMWVrETw240=@proton.me/
   - https://delvingbitcoin.org/t/a-two-phases-approach-to-the-potential-cryptography-upgrade/3495/1
   - https://delvingbitcoin.org/t/simply-modernized-bitcoin-cryptography/3459/1
+  - https://delvingbitcoin.org/t/golditree-a-modular-non-coercive-soft-fork-proposal-for-hardening-bitcoin-cryptography-6-draft-bips-bip-54/3663/1
+  - https://gnusha.org/pi/bitcoindev/42973529-dda2-4f6f-bb10-a7e1006369dbn@googlegroups.com/
+  - https://delvingbitcoin.org/t/hiding-pqc-delegation-in-ec-private-keys/3665/1
+  - https://delvingbitcoin.org/t/tripwire-vault-an-application-layer-opt-in-mechanism-for-disabling-ecc-spending-paths/3698/1
 spectrum:
   label: What happens to elliptic-curve spending in the new output type
   from: Wallets decide
@@ -42,6 +46,8 @@ spectrum:
       label: Never switched off
     - key: opt-in
       label: Switched off for outputs that opt in
+    - key: delegated
+      label: Needs a PQ key too, after the Tripwire
     - key: mandatory
       label: Switched off for everyone
 axes:
@@ -380,7 +386,8 @@ approaches:
     summary: >-
       A toolbox of opt-in signature checks, SHRINCS and Schnorr signatures on
       the Decaf448 curve instead of P-521, with no switch-off. Wallets choose
-      which signatures they trust.
+      which signatures they trust. Since 14 Dec it is written up as Golditree:
+      six draft BIPs, with a new output type and consensus cleanups.
     position: never
     values:
       disabling: Never
@@ -413,11 +420,117 @@ approaches:
           url: https://delvingbitcoin.org/t/simply-modernized-bitcoin-cryptography/3459/1
           by: dr-orlovsky
     reception: little
-    reception_note: A small thread, mostly about opcode design. Critics call Decaf448's software too immature.
+    reception_note: A small thread, mostly about opcode design. Critics call Decaf448's software too immature. The Golditree write-up of 14 Dec has no replies yet.
     quotes:
       - text: People (wallets) decide which types of sigs are safe to use
         by: dr-orlovsky
         url: https://delvingbitcoin.org/t/simply-modernized-bitcoin-cryptography/3459/1
+        stance: describes
+      - text: There are no UTXO freeze heights, burn deadlines, fee penalties, quantum tripwires, or MUST_SIGNAL activation pressure.
+        by: dr-orlovsky
+        url: https://delvingbitcoin.org/t/golditree-a-modular-non-coercive-soft-fork-proposal-for-hardening-bitcoin-cryptography-6-draft-bips-bip-54/3663/1
+        stance: describes
+  - id: pq-delegation
+    name: Hidden PQ delegation
+    by: [moonsettler]
+    date: 2026-12-14
+    url: https://delvingbitcoin.org/t/hiding-pqc-delegation-in-ec-private-keys/3665/1
+    summary: >-
+      Every new key commits, hidden like a Taproot tweak, to a post-quantum
+      public key. When the Tripwire trips, elliptic-curve spending is not
+      switched off: a spend must also open that commitment and sign with the
+      post-quantum key, so wallets that made the commitment keep their coins.
+    position: delegated
+    values:
+      disabling: Not switched off; needs the PQ key after the Tripwire
+      secp256k1: Allowed
+      curve: None yet; a bigger one could use the same idea
+      forks: Not said
+    levels: {disabling: 1, secp256k1: 2, curve: 0}
+    path:
+      today:
+        text: secp256k1 spends as today; each key hides a commitment to a PQ key
+        short: secp256k1 as today, with a hidden PQ key
+        level: ok
+        quote:
+          text: We could easily commit, in a succinctly provable way, to a Q PQ-pubkey when we are generating a private key.
+          url: https://delvingbitcoin.org/t/hiding-pqc-delegation-in-ec-private-keys/3665/1
+          by: moonsettler
+      tripwire:
+        text: An elliptic-curve spend must also open the commitment and sign with the PQ key
+        short: Also needs the hidden PQ key's signature
+        level: owner
+        quote:
+          text: Tripwire in the new output type instead of disabling the EC signature could simply require opening this hidden commitment (same as the taproot tweak) and also signing with Q.
+          url: https://delvingbitcoin.org/t/hiding-pqc-delegation-in-ec-private-keys/3665/1
+          by: moonsettler
+      broken:
+        text: Safe if the key committed to a PQ key; exposed if it did not
+        short: Safe with a committed PQ key
+        level: owner
+        quote:
+          text: Good wallet hygene is rewarded
+          url: https://delvingbitcoin.org/t/hiding-pqc-delegation-in-ec-private-keys/3665/1
+          by: moonsettler
+    reception: little
+    reception_note: One post on 14 Dec, with no replies yet. It keeps the Tripwire but changes what it does.
+    quotes:
+      - text: A softer touch for the post-quantum migration period.
+        by: moonsettler
+        url: https://delvingbitcoin.org/t/hiding-pqc-delegation-in-ec-private-keys/3665/1
+        stance: describes
+      - text: Compatible with opt-in tripwire, but might be less controversial as mandatory
+        by: moonsettler
+        url: https://delvingbitcoin.org/t/hiding-pqc-delegation-in-ec-private-keys/3665/1
+        stance: describes
+  - id: tripwire-vault
+    name: Tripwire Vault
+    by: [light]
+    date: 2026-12-15
+    url: https://delvingbitcoin.org/t/tripwire-vault-an-application-layer-opt-in-mechanism-for-disabling-ecc-spending-paths/3698/1
+    summary: >-
+      No Tripwire in consensus; users who want one build it themselves. A vault
+      is an output with three ways to spend: SHRINCS only, elliptic-curve only,
+      and a presigned rescue that can only move the coins to the owner's
+      SHRINCS-only address, usable once a NUMS key's private key is published.
+      A watchtower sends the rescue.
+    position: never
+    values:
+      disabling: Never by the protocol; opt-in in wallets
+      secp256k1: Allowed
+      curve: P-521, as in the joint design
+      forks: Not said
+    levels: {disabling: 0, secp256k1: 2, curve: 2}
+    path:
+      today:
+        text: secp256k1 or P-521 spends as usual
+        level: ok
+        quote:
+          text: While ECC is assumed secure, the user spends from the vault using the cheaper ECC path.
+          url: https://delvingbitcoin.org/t/tripwire-vault-an-application-layer-opt-in-mechanism-for-disabling-ecc-spending-paths/3698/1
+          by: light
+      tripwire:
+        text: A watchtower sweeps vaults to their SHRINCS addresses; other coins unchanged
+        short: Vaults swept to SHRINCS; others unchanged
+        level: owner
+        quote:
+          text: If the private key of the NUMS public key is cracked and published, a watchtower can spend the rescue transaction and sweep the user's funds into the user's SHRINCS-only address.
+          url: https://delvingbitcoin.org/t/tripwire-vault-an-application-layer-opt-in-mechanism-for-disabling-ecc-spending-paths/3698/1
+          by: light
+      broken:
+        text: Safe in a vault swept in time; coins outside a vault exposed
+        short: Safe if vaulted and swept in time
+        level: owner
+        quote:
+          text: as long as either the rescue transaction or the SHRINCS spend migration are confirmed before the attacker can crack the user's ECC private key and confirm their own spend, the funds in the vault are safe.
+          url: https://delvingbitcoin.org/t/tripwire-vault-an-application-layer-opt-in-mechanism-for-disabling-ecc-spending-paths/3698/1
+          by: light
+    reception: little
+    reception_note: One post on 15 Dec, with no replies yet. It is the joint design without the Tripwire in consensus.
+    quotes:
+      - text: I don't believe it is the place of consensus to judge the (in)security of people's spending conditions and react to or otherwise intervene in them.
+        by: light
+        url: https://delvingbitcoin.org/t/tripwire-vault-an-application-layer-opt-in-mechanism-for-disabling-ecc-spending-paths/3698/1
         stance: describes
 settled:
   - text: The new output type commits to a tree of scripts with no key path, as in BIP 360, and SHRINCS is the hash-based fallback.
