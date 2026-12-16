@@ -2,7 +2,7 @@ id: stance-specter1-25f93c44
 debate: ecc-break
 approach: joint
 stance: approach-ack
-statement: Specter1 backs the mandatory Tripwire in the joint design. Specter1
+statement: Specter1 backs the mandatory Tripwire in the Core 10 design. Specter1
   argues it pushes wallets to adopt SHRINCS as insurance before an attack, and
   means Bitcoin never depends on P-521 permanently, because the curve leaves can
   be cut and coins fall back on SHRINCS.

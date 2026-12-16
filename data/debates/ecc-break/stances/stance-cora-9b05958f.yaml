@@ -2,7 +2,7 @@ id: stance-cora-9b05958f
 debate: ecc-break
 approach: joint
 stance: concept-ack
-statement: cora supports the joint design as a well-reasoned proposal addressing
+statement: cora supports the Core 10 design as a well-reasoned proposal addressing
   post-quantum concerns and the urgent concerns around 256-bit elliptic-curve
   cryptography. They suggest considering Ed448 in place of P-521 for faster
   batch verification and smaller signatures, but say they support the proposal

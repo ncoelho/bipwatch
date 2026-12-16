@@ -3,7 +3,7 @@ debate: ecc-break
 approach: joint
 stance: concept-ack
 statement: Edil Medeiros leans toward supporting the mandatory Tripwire and the
-  separation of cryptographic assumptions into leaf versions in the joint
+  separation of cryptographic assumptions into leaf versions in the Core 10
   design. Their reasoning is that it sets the expectation of eventual ECC
   disabling as part of a new, voluntarily adopted output type, and so avoids a
   later contentious argument over confiscation.

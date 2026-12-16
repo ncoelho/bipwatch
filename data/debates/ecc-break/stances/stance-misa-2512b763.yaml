@@ -3,6 +3,8 @@ debate: ecc-break
 approach: hashcover
 stance: conditional
 condition: A larger curve option is added to the proposal.
+parts:
+  - no-curve
 statement: misa argues that without a larger curve, Hashcover would leave many
   users unable or unwilling to migrate at all, and asks for that curve to be
   added.

@@ -4,7 +4,7 @@ approach: joint
 stance: nack
 parts:
   - switch-off
-statement: Shehzan Maredia objects to the joint design's rule that secp256k1 may
+statement: Shehzan Maredia objects to the Core 10 design's rule that secp256k1 may
   only be used combined with another scheme. They argue that a standalone
   secp256k1 leaf must be in this fork so wallets can migrate safely without
   first shipping new signing code, and that there is no evidence the curve is

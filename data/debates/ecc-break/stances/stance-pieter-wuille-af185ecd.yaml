@@ -2,6 +2,8 @@ id: stance-pieter-wuille-af185ecd
 debate: ecc-break
 approach: opt-in-tripwire
 stance: nack
+parts:
+  - opt-in
 statement: Pieter Wuille rejects making the Tripwire opt-in, arguing many
   wallets and entities would not opt in at scale, which defeats the goal of
   avoiding systemic long-term reliance on P-521.

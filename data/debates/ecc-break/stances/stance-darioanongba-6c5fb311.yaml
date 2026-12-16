@@ -4,7 +4,7 @@ approach: joint
 stance: nack
 parts:
   - switch-off
-statement: Dario Anongba calls the joint design a patchwork. Dario wants its
+statement: Dario Anongba calls the Core 10 design a patchwork. Dario wants its
   contentious parts removed, namely the mandatory Tripwire and the rule against
   a standalone secp256k1 path, and would ship only P2MR, SHRINCS, standalone
   secp256k1 and an optional P-521 leaf.

@@ -2,7 +2,7 @@ id: stance-pieter-wuille-251d4e07
 debate: ecc-break
 approach: joint
 stance: approach-ack
-statement: Pieter Wuille defends the joint design, framing it as a migration to
+statement: Pieter Wuille defends the Core 10 design, framing it as a migration to
   secp521r1 with SHRINCS kept as a backup path. They argue P-521 is the
   practically usable option with the most confidence in the short to medium
   term, and that only hash-based signatures merit long-term confidence.

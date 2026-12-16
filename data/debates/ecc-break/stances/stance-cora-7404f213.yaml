@@ -2,7 +2,7 @@ id: stance-cora-7404f213
 debate: ecc-break
 approach: joint
 stance: approach-ack
-statement: Cora backs the joint design's choice of P-521 as its curve, calling
+statement: Cora backs the Core 10 design's choice of P-521 as its curve, calling
   it the most rational choice on all merits despite being an NSA/NIST skeptic.
   Cora argues that the alternative curves are not suitable from an
   implementation and ecosystem standpoint.

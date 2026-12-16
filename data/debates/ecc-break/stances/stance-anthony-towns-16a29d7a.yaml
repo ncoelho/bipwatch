@@ -4,7 +4,7 @@ approach: joint
 stance: nack
 parts:
   - switch-off
-statement: Anthony Towns objects to the joint design's expectation that P-521
+statement: Anthony Towns objects to the Core 10 design's expectation that P-521
   spending will be switched off. They argue that disabling a spending path will
   almost certainly confiscate funds, and that the Tripwire does not protect
   anyone's coins. They would rather the engineering time go to a real security

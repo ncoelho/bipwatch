@@ -5,7 +5,7 @@ stance: nack
 parts:
   - switch-off
 statement: Sjors Provoost argues that, if Tim's analysis of an imminent
-  elliptic-curve break holds, the mandatory Tripwire switch-off in the joint
+  elliptic-curve break holds, the mandatory Tripwire switch-off in the Core 10
   design no longer makes sense. They say a plan to keep a taproot-like
   experience and then fire a tripwire should return only if the threat turns out
   to be nothing.

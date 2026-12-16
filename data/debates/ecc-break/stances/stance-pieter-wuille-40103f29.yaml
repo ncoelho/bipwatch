@@ -2,7 +2,7 @@ id: stance-pieter-wuille-40103f29
 debate: ecc-break
 approach: joint
 stance: approach-ack
-statement: Pieter Wuille, a co-author of the joint design, defends its mandatory
+statement: Pieter Wuille, a co-author of the Core 10 design, defends its mandatory
   Tripwire as codifying the expectation that non-hybridized P-521 will be
   disabled if broken, so that SHA256 remains the only long-term assumption and a
   second painful migration is avoided.

@@ -5,7 +5,7 @@ stance: nack
 parts:
   - switch-off
   - p521
-statement: reardencode believes the joint design as written will not be adopted.
+statement: reardencode believes the Core 10 design as written will not be adopted.
   reardencode objects to its mandatory Tripwire, which lets attackers or a
   future coalition disable spending paths. reardencode also objects to choosing
   P-521 as the transitional curve and to dropping plain secp256k1 from the new

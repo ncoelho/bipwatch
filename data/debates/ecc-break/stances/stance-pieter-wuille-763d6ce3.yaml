@@ -4,6 +4,8 @@ approach: opt-in-tripwire
 stance: conditional
 condition: Only sufficient for removing the ecosystem's reliance on the curve if
   the opt-in tripwire is widely adopted; he prefers a mandatory one.
+parts:
+  - opt-in
 statement: Pieter Wuille says an opt-in tripwire is enough for individual
   protection, but for making disabling broadly non-confiscatory it only suffices
   if widely adopted, and they prefer a mandatory tripwire.

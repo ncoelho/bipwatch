@@ -14,7 +14,7 @@ summary: >-
   stays allowed in the new output type, and whether elliptic-curve spending in
   it should be switched off later.
 started: 2026-12-03
-updated: 2026-12-14
+updated: 2026-12-16
 related_bips: [340, 341, 360, 361]
 context:
   - label: Joint statement on post-quantum signature prioritization
@@ -33,6 +33,10 @@ threads:
   - https://gnusha.org/pi/bitcoindev/TFovB6Dw5oivezJm_SNCtkVmMVA_sQTLcqg_sFgAaBTJNT4_e-i06PVcfN1FfXrK0RJSQHAbQq-MfnoqdWQ2Ax3Rf7FiTzGAaMWVrETw240=@proton.me/
   - https://delvingbitcoin.org/t/a-two-phases-approach-to-the-potential-cryptography-upgrade/3495/1
   - https://delvingbitcoin.org/t/simply-modernized-bitcoin-cryptography/3459/1
+  - https://delvingbitcoin.org/t/golditree-a-modular-non-coercive-soft-fork-proposal-for-hardening-bitcoin-cryptography-6-draft-bips-bip-54/3663/1
+  - https://gnusha.org/pi/bitcoindev/42973529-dda2-4f6f-bb10-a7e1006369dbn@googlegroups.com/
+  - https://delvingbitcoin.org/t/hiding-pqc-delegation-in-ec-private-keys/3665/1
+  - https://delvingbitcoin.org/t/tripwire-vault-an-application-layer-opt-in-mechanism-for-disabling-ecc-spending-paths/3698/1
 spectrum:
   label: What happens to elliptic-curve spending in the new output type
   from: Wallets decide
@@ -42,6 +46,8 @@ spectrum:
       label: Never switched off
     - key: opt-in
       label: Switched off for outputs that opt in
+    - key: delegated
+      label: Needs a PQ key too, after the Tripwire
     - key: mandatory
       label: Switched off for everyone
 axes:
@@ -63,9 +69,53 @@ path_stages:
     label: Tripwire trips
   - key: broken
     label: Curve broken
+playground:
+  paths:
+    - key: secp
+      name: secp256k1
+      kind: curve
+      secp_only: true
+    - key: p521
+      name: P-521
+      kind: curve
+    - key: p521-secp
+      name: P-521 + secp
+      kind: curve
+    - key: decaf448
+      name: Decaf448
+      kind: curve
+    - key: secp-shrincs
+      name: secp + SHRINCS
+      kind: hybrid
+    - key: shrincs
+      name: SHRINCS
+      kind: hash
+    - key: rescue
+      name: Rescue key
+      kind: rescue
+    - key: vault
+      name: Vault rescue
+      kind: vault
+  moments:
+    today:
+      label: Today
+      text: >-
+        The new output type is live. Any one of your coin's paths can spend it,
+        so the coin is only as safe as its weakest path.
+    tripwire:
+      label: A Tripwire trips
+      text: >-
+        Someone signs for a Tripwire key that nobody should be able to sign
+        for: public proof that a curve is broken. Each proposal reacts in its
+        own way, or not at all.
+    broken:
+      label: secp256k1 broken quietly
+      text: >-
+        An attacker can now sign for any secp256k1 key. They spend quietly
+        instead of tripping a wire, so nothing gets switched off.
 approaches:
   - id: joint
-    name: Joint design
+    name: Core 10 design
     by: [AntoineP, Andrew, Cory, Greg, Jonas, Matt, Michael, Murch, Pieter, Tim]
     by_note: Posted by AntoineP; the post names the co-authors by first name only.
     date: 2026-12-07
@@ -154,6 +204,11 @@ approaches:
         by: reardencode
         url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/62
         stance: against
+    playground:
+      paths: [p521, p521-secp, shrincs]
+      blocked:
+        secp: Plain secp256k1 is only allowed paired with P-521 here.
+      tripwire: all
   - id: hashcover
     name: Hashcover
     by: [jamesob, reardencode, jonatack, rijndael, portlandhodl]
@@ -165,6 +220,24 @@ approaches:
       new curve is added; users opt in to hash-based signatures as extra
       security. A follow-up suggests a bigger curve and opt-in tripwires as
       later, separate forks.
+    parts:
+      - id: no-switch-off
+        label: No switch-off
+        text: >-
+          That nothing in the new output type is ever switched off and plain
+          secp256k1 stays fully usable, with hash-based signatures only as an
+          opt-in. Objections that want a Tripwire, mandatory post-quantum
+          signatures, or a way to disable secp256k1 later are about this part.
+      - id: no-curve
+        label: No bigger curve
+        text: >-
+          Leaving out a bigger elliptic curve such as P-521, or deferring it to a
+          later fork.
+      - id: shrincs
+        label: SHRINCS
+        text: >-
+          SHRINCS as the hash-based signature: its design, maturity, size or how
+          carefully it is specified.
     position: never
     values:
       disabling: Never
@@ -198,7 +271,7 @@ approaches:
           by: jamesob
     reception: supportive
     reception_note: >-
-      Mostly welcomed as a minimal subset of the joint design. The main
+      Mostly welcomed as a minimal subset of the Core 10 design. The main
       objection is that without a bigger curve, users fall back to much larger
       hash-based signatures.
     quotes:
@@ -214,21 +287,44 @@ approaches:
         by: gmaxwell
         url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/12
         stance: against
+    playground:
+      paths: [secp, secp-shrincs, shrincs]
+      blocked:
+        p521: No bigger curve in this proposal.
+      tripwire: none
   - id: opt-in-tripwire
     name: Opt-in Tripwire
     by: [erickcestari, '0300dbdd1b', nothingmuch]
-    by_note: erickcestari proposed it in the joint design's thread; 0300dbdd1b made the case for it in its own thread, and nothingmuch proposed the variants.
+    by_note: erickcestari proposed it in the Core 10 design's thread; 0300dbdd1b made the case for it in its own thread, and nothingmuch proposed the variants.
     date: 2026-12-09
     url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/122
     summary: >-
       Keeps a Tripwire but lets each output choose it, instead of making it
       mandatory. Variants include requiring several broken keys before it
       fires, or opt-in now and mandatory later.
+    parts:
+      - id: tripwire
+        label: A Tripwire at all
+        text: >-
+          Having any protocol rule that switches off elliptic-curve spending, even
+          for outputs that chose it. Objections that want no Tripwire, opt-in or
+          not, are about this part.
+      - id: opt-in
+        label: Opt-in, not mandatory
+        text: >-
+          That each output chooses the Tripwire rather than it applying to
+          everyone. Objections that want it mandatory or on by default are about
+          this part.
+      - id: mechanism
+        label: How outputs opt in
+        text: >-
+          How an output opts in and what the Tripwire depends on: leaf types,
+          script contents, CHECKSIGMUX flags or several broken keys.
     position: opt-in
     values:
       disabling: Only for outputs that opt in
       secp256k1: Allowed, with its own Tripwire
-      curve: As in the joint design
+      curve: As in the Core 10 design
       forks: One
     levels: {disabling: 1, secp256k1: 2, curve: 2}
     path:
@@ -266,6 +362,9 @@ approaches:
         by: '0300dbdd1b'
         url: https://delvingbitcoin.org/t/some-thoughts-on-tripwire/3527/1
         stance: describes
+    playground:
+      paths: [secp, p521, p521-secp, shrincs]
+      tripwire: opt-in
   - id: two-phases
     name: Two phases
     by: [pyth]
@@ -275,6 +374,17 @@ approaches:
       First, a new output type that commits to new kinds of public key without
       checking them yet, while secp256k1 keeps spending. Second, a later soft
       fork turns on the new signature checks only if a real threat appears.
+    parts:
+      - id: delayed-checks
+        label: Checks turned on later
+        text: >-
+          That the new output type commits to new kinds of public key without
+          checking their signatures until a later soft fork.
+      - id: second-fork
+        label: A second fork on a threat
+        text: >-
+          That a second soft fork, turned on only if a real threat appears, is
+          needed before the new signatures work.
     position: never
     values:
       disabling: Never
@@ -321,6 +431,11 @@ approaches:
         by: shinobi
         url: https://delvingbitcoin.org/t/a-two-phases-approach-to-the-potential-cryptography-upgrade/3495/4
         stance: against
+    playground:
+      paths: [secp, rescue]
+      blocked:
+        shrincs: SHRINCS checks only start in a second soft fork, through the rescue key.
+      tripwire: none
   - id: curve-first
     name: Bigger curve first
     by: [sjors, pinheadmz]
@@ -330,6 +445,17 @@ approaches:
       If the threat is a near-term break of elliptic curves rather than a
       quantum computer, do the minimum now: the new output type with a bigger
       curve, and hash-based signatures in a later fork.
+    parts:
+      - id: bigger-curve
+        label: Bigger curve
+        text: >-
+          Adding a bigger elliptic curve now, such as P-521, or relying on it to
+          last.
+      - id: two-forks
+        label: Hash-based signatures later
+        text: >-
+          Leaving hash-based signatures such as SHRINCS to a later fork, so coins
+          migrate twice.
     position: never
     values:
       disabling: Never
@@ -372,15 +498,39 @@ approaches:
         by: real-or-random
         url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/48
         stance: against
+    playground:
+      paths: [secp, p521, p521-secp]
+      blocked:
+        shrincs: SHRINCS comes in a later soft fork here.
+      tripwire: none
   - id: simply-modernized
-    name: Simply modernized
+    name: Golditree
     by: [dr-orlovsky]
     date: 2026-12-08
-    url: https://delvingbitcoin.org/t/simply-modernized-bitcoin-cryptography/3459/1
+    url: https://delvingbitcoin.org/t/golditree-a-modular-non-coercive-soft-fork-proposal-for-hardening-bitcoin-cryptography-6-draft-bips-bip-54/3663/1
     summary: >-
       A toolbox of opt-in signature checks, SHRINCS and Schnorr signatures on
       the Decaf448 curve instead of P-521, with no switch-off. Wallets choose
-      which signatures they trust.
+      which signatures they trust. It started on 8 Dec as Simply modernized and
+      was written up on 14 Dec as six draft BIPs, which also bundle a Taproot
+      cleanup and the BIP 54 consensus fixes.
+    parts:
+      - id: decaf448
+        label: Decaf448 curve
+        text: >-
+          The choice of Decaf448 (Ed448) instead of P-521 for the bigger curve:
+          its software, its cofactor wrapper, its key derivation or its security
+          margin.
+      - id: wallets-choose
+        label: Wallets choose
+        text: >-
+          That each wallet or user picks which signatures it trusts, with nothing
+          switched off for everyone.
+      - id: bundle
+        label: Bundled cleanups
+        text: >-
+          Bundling a Taproot cleanup and the BIP 54 consensus fixes into the same
+          soft fork.
     position: never
     values:
       disabling: Never
@@ -413,12 +563,129 @@ approaches:
           url: https://delvingbitcoin.org/t/simply-modernized-bitcoin-cryptography/3459/1
           by: dr-orlovsky
     reception: little
-    reception_note: A small thread, mostly about opcode design. Critics call Decaf448's software too immature.
+    reception_note: The Simply modernized thread was small, mostly about opcode design, and critics called Decaf448's software too immature. The Golditree write-up of 14 Dec has no replies yet.
     quotes:
       - text: People (wallets) decide which types of sigs are safe to use
         by: dr-orlovsky
         url: https://delvingbitcoin.org/t/simply-modernized-bitcoin-cryptography/3459/1
         stance: describes
+      - text: There are no UTXO freeze heights, burn deadlines, fee penalties, quantum tripwires, or MUST_SIGNAL activation pressure.
+        by: dr-orlovsky
+        url: https://delvingbitcoin.org/t/golditree-a-modular-non-coercive-soft-fork-proposal-for-hardening-bitcoin-cryptography-6-draft-bips-bip-54/3663/1
+        stance: describes
+    playground:
+      paths: [secp, decaf448, shrincs]
+      blocked:
+        p521: Golditree uses Decaf448 instead of P-521.
+      tripwire: none
+  - id: pq-delegation
+    name: Hidden PQ delegation
+    by: [moonsettler]
+    date: 2026-12-14
+    url: https://delvingbitcoin.org/t/hiding-pqc-delegation-in-ec-private-keys/3665/1
+    summary: >-
+      Every new key commits, hidden like a Taproot tweak, to a post-quantum
+      public key. When the Tripwire trips, elliptic-curve spending is not
+      switched off: a spend must also open that commitment and sign with the
+      post-quantum key, so wallets that made the commitment keep their coins.
+    position: delegated
+    values:
+      disabling: Not switched off; needs the PQ key after the Tripwire
+      secp256k1: Allowed
+      curve: None yet; a bigger one could use the same idea
+      forks: Not said
+    levels: {disabling: 1, secp256k1: 2, curve: 0}
+    path:
+      today:
+        text: secp256k1 spends as today; each key hides a commitment to a PQ key
+        short: secp256k1 as today, with a hidden PQ key
+        level: ok
+        quote:
+          text: We could easily commit, in a succinctly provable way, to a Q PQ-pubkey when we are generating a private key.
+          url: https://delvingbitcoin.org/t/hiding-pqc-delegation-in-ec-private-keys/3665/1
+          by: moonsettler
+      tripwire:
+        text: An elliptic-curve spend must also open the commitment and sign with the PQ key
+        short: Also needs the hidden PQ key's signature
+        level: owner
+        quote:
+          text: Tripwire in the new output type instead of disabling the EC signature could simply require opening this hidden commitment (same as the taproot tweak) and also signing with Q.
+          url: https://delvingbitcoin.org/t/hiding-pqc-delegation-in-ec-private-keys/3665/1
+          by: moonsettler
+      broken:
+        text: Safe if the key committed to a PQ key; exposed if it did not
+        short: Safe with a committed PQ key
+        level: owner
+        quote:
+          text: Good wallet hygene is rewarded
+          url: https://delvingbitcoin.org/t/hiding-pqc-delegation-in-ec-private-keys/3665/1
+          by: moonsettler
+    reception: little
+    reception_note: One post on 14 Dec, with no replies yet. It keeps the Tripwire but changes what it does.
+    quotes:
+      - text: A softer touch for the post-quantum migration period.
+        by: moonsettler
+        url: https://delvingbitcoin.org/t/hiding-pqc-delegation-in-ec-private-keys/3665/1
+        stance: describes
+      - text: Compatible with opt-in tripwire, but might be less controversial as mandatory
+        by: moonsettler
+        url: https://delvingbitcoin.org/t/hiding-pqc-delegation-in-ec-private-keys/3665/1
+        stance: describes
+    playground:
+      paths: [secp, shrincs]
+      tripwire: delegated
+  - id: tripwire-vault
+    name: Tripwire Vault
+    by: [light]
+    date: 2026-12-15
+    url: https://delvingbitcoin.org/t/tripwire-vault-an-application-layer-opt-in-mechanism-for-disabling-ecc-spending-paths/3698/1
+    summary: >-
+      No Tripwire in consensus; users who want one build it themselves. A vault
+      is an output with three ways to spend: SHRINCS only, elliptic-curve only,
+      and a presigned rescue that can only move the coins to the owner's
+      SHRINCS-only address, usable once a NUMS key's private key is published.
+      A watchtower sends the rescue.
+    position: never
+    values:
+      disabling: Never by the protocol; opt-in in wallets
+      secp256k1: Allowed
+      curve: P-521, as in the Core 10 design
+      forks: Not said
+    levels: {disabling: 0, secp256k1: 2, curve: 2}
+    path:
+      today:
+        text: secp256k1 or P-521 spends as usual
+        level: ok
+        quote:
+          text: While ECC is assumed secure, the user spends from the vault using the cheaper ECC path.
+          url: https://delvingbitcoin.org/t/tripwire-vault-an-application-layer-opt-in-mechanism-for-disabling-ecc-spending-paths/3698/1
+          by: light
+      tripwire:
+        text: A watchtower sweeps vaults to their SHRINCS addresses; other coins unchanged
+        short: Vaults swept to SHRINCS; others unchanged
+        level: owner
+        quote:
+          text: If the private key of the NUMS public key is cracked and published, a watchtower can spend the rescue transaction and sweep the user's funds into the user's SHRINCS-only address.
+          url: https://delvingbitcoin.org/t/tripwire-vault-an-application-layer-opt-in-mechanism-for-disabling-ecc-spending-paths/3698/1
+          by: light
+      broken:
+        text: Safe in a vault swept in time; coins outside a vault exposed
+        short: Safe if vaulted and swept in time
+        level: owner
+        quote:
+          text: as long as either the rescue transaction or the SHRINCS spend migration are confirmed before the attacker can crack the user's ECC private key and confirm their own spend, the funds in the vault are safe.
+          url: https://delvingbitcoin.org/t/tripwire-vault-an-application-layer-opt-in-mechanism-for-disabling-ecc-spending-paths/3698/1
+          by: light
+    reception: little
+    reception_note: One post on 15 Dec, with no replies yet. It is the Core 10 design without the Tripwire in consensus.
+    quotes:
+      - text: I don't believe it is the place of consensus to judge the (in)security of people's spending conditions and react to or otherwise intervene in them.
+        by: light
+        url: https://delvingbitcoin.org/t/tripwire-vault-an-application-layer-opt-in-mechanism-for-disabling-ecc-spending-paths/3698/1
+        stance: describes
+    playground:
+      paths: [secp, p521, shrincs, vault]
+      tripwire: vault
 settled:
   - text: The new output type commits to a tree of scripts with no key path, as in BIP 360, and SHRINCS is the hash-based fallback.
     quote:

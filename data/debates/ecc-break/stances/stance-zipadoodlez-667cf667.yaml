@@ -5,6 +5,8 @@ stance: conditional
 condition: Ship only the new output type (P2MR) with SLH-DSA/SPHINCS+ in the
   first step, and leave SHRINCS out until its security analysis and parameters
   mature.
+parts:
+  - shrincs
 statement: zipadoodlez backs Hashcover's new output type (P2MR) as the first
   step but is wary of bundling SHRINCS into it, because its security analysis is
   only weeks old and its parameters are unsettled. They suggest pairing P2MR

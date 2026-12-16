@@ -2,6 +2,8 @@ id: stance-specter1-66ff2697
 debate: ecc-break
 approach: hashcover
 stance: nack
+parts:
+  - no-switch-off
 statement: Specter1 objects to leaving plain secp256k1 spendable next to a
   SHRINCS leaf. Anyone who obtains the EC public key can spend through the EC
   leaf, and most users lack the key hygiene and attentiveness to move in time.

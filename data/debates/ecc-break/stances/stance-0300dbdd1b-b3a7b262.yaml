@@ -4,7 +4,7 @@ approach: joint
 stance: nack
 parts:
   - switch-off
-statement: The author objects to the joint design's mandatory Tripwire. They
+statement: The author objects to the Core 10 design's mandatory Tripwire. They
   argue that secure-by-default wallet policies do not need mandatory disabling
   at the consensus level, and that a mandatory Tripwire could discourage
   migration to the new output type altogether.

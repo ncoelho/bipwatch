@@ -4,7 +4,7 @@ approach: joint
 stance: nack
 parts:
   - switch-off
-statement: Gregory Maxwell objects to the joint design's mandatory Tripwire,
+statement: Gregory Maxwell objects to the Core 10 design's mandatory Tripwire,
   calling it an unacceptable concession to freeze proposals that adds needless
   technical and political complexity. Gregory Maxwell also wants it to allow
   hybrid signatures with secp256k1 and a hidden secp256k1 branch with recourse

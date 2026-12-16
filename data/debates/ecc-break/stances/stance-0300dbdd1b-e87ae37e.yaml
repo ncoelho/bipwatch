@@ -4,7 +4,7 @@ approach: joint
 stance: nack
 parts:
   - switch-off
-statement: The author opposes the mandatory Tripwire in the joint design. They
+statement: The author opposes the mandatory Tripwire in the Core 10 design. They
   argue that a UTXO's security should remain its owner's responsibility at the
   application layer, and they find the case for forcing disabling semantics on
   users of the new elliptic-curve functionality inconclusive.

@@ -2,6 +2,8 @@ id: stance-specter1-7059ee1c
 debate: ecc-break
 approach: hashcover
 stance: nack
+parts:
+  - no-switch-off
 statement: Specter1 opposes Hashcover because it keeps secp256k1 usable on its
   own as the cheapest default and leaves SHRINCS optional, so a secp256k1 break
   would be a disaster requiring a crisis soft fork.

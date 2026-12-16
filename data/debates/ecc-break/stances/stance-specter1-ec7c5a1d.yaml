@@ -6,7 +6,7 @@ condition: The switch-off of secp256k1 is left out of consensus or made an
   explicit opt-in, and plain secp256k1 stays available as an opt-in leaf.
 parts:
   - switch-off
-statement: Specter1 backs the joint design's use of P-521 as the cheap default
+statement: Specter1 backs the Core 10 design's use of P-521 as the cheap default
   and its SHRINCS + P-521 hybrid for savings, since both signatures must verify.
   They want secp256k1 kept as an opt-in leaf rather than switched off by
   consensus.

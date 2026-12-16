@@ -238,6 +238,76 @@
         }
       }
     },
+    "playground": {
+      "description": "What the playground on the debate page offers: the kinds of spend path a coin can have, and what each moment (a key of path_stages) means. Approaches say which paths they allow and what their Tripwire does in their own playground. One reading by BipWatch, pending review.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "paths",
+        "moments"
+      ],
+      "properties": {
+        "paths": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "name",
+              "kind"
+            ],
+            "properties": {
+              "key": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 24
+              },
+              "kind": {
+                "description": "curve: an elliptic-curve signature; hash: a hash-based one; hybrid: both must sign; rescue: a key whose checks a later fork turns on; vault: a presigned rescue that sweeps the coin when a Tripwire trips.",
+                "enum": [
+                  "curve",
+                  "hash",
+                  "hybrid",
+                  "rescue",
+                  "vault"
+                ]
+              },
+              "secp_only": {
+                "description": "Plain secp256k1, the path an attacker who breaks it can spend.",
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "moments": {
+          "description": "Per path stage: the label on its button and one sentence on what happens.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label",
+              "text"
+            ],
+            "properties": {
+              "label": {
+                "type": "string",
+                "maxLength": 32
+              },
+              "text": {
+                "type": "string",
+                "maxLength": 260
+              }
+            }
+          }
+        }
+      }
+    },
     "approaches": {
       "type": "array",
       "minItems": 2,
@@ -384,6 +454,42 @@
             "minItems": 1,
             "items": {
               "$ref": "#/$defs/quote"
+            }
+          },
+          "playground": {
+            "description": "This approach in the playground: the paths a coin may have, why others are not allowed, and what its Tripwire does.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "paths",
+              "tripwire"
+            ],
+            "properties": {
+              "paths": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "blocked": {
+                "description": "Paths of the debate's playground this approach does not allow, with the reason.",
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string",
+                  "maxLength": 120
+                }
+              },
+              "tripwire": {
+                "description": "none: nothing changes; all: every elliptic-curve path switches off; opt-in: only paths whose owner opted in; delegated: elliptic-curve paths also need a hidden post-quantum key; vault: a vault's presigned rescue sweeps the coin.",
+                "enum": [
+                  "none",
+                  "all",
+                  "opt-in",
+                  "delegated",
+                  "vault"
+                ]
+              }
             }
           }
         }

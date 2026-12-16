@@ -4,7 +4,7 @@ approach: joint
 stance: nack
 parts:
   - switch-off
-statement: Ben Carman objects to the joint design's switching off of
+statement: Ben Carman objects to the Core 10 design's switching off of
   elliptic-curve spending in the new output type, calling it paternalistic and
   unneeded since ECC is not being disabled globally, and a mere forcing function
   to add a post-quantum leaf.

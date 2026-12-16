@@ -2,6 +2,8 @@ id: stance-shinobi-59140942
 debate: ecc-break
 approach: two-phases
 stance: nack
+parts:
+  - delayed-checks
 statement: Shinobi agrees with the general shape but opposes the defining split
   of committing to new key types without implementing verification, arguing that
   delaying full SHRINCS verification is paternalistic and unjustified.

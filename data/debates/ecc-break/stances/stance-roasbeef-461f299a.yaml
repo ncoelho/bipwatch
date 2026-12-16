@@ -2,7 +2,7 @@ id: stance-roasbeef-461f299a
 debate: ecc-break
 approach: joint
 stance: approach-ack
-statement: roasbeef backs the joint design's choice of P-521 as the curve. They
+statement: roasbeef backs the Core 10 design's choice of P-521 as the curve. They
   argue that existing HSMs and smart cards can already sign with it, which would
   make the transition much easier for exchanges and custodians than a custom
   512-bit curve would.

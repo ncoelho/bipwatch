@@ -4,7 +4,7 @@ approach: joint
 stance: nack
 parts:
   - switch-off
-statement: David A. Harding doubts the joint design's Tripwire is logically
+statement: David A. Harding doubts the Core 10 design's Tripwire is logically
   sound. Harding argues that people who fear an elliptic-curve break will add a
   non-ECC spend path anyway, and people who don't will ignore the Tripwire, so
   it does not change behavior. Their objection is to the Tripwire, not to the

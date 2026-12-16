@@ -4,7 +4,7 @@ approach: joint
 stance: nack
 parts:
   - switch-off
-statement: Shinobi objects to the joint design's rule that elliptic-curve keys
+statement: Shinobi objects to the Core 10 design's rule that elliptic-curve keys
   may only be used combined with another scheme. Shinobi calls it soft coercion
   rather than a real choice for users.
 subject:

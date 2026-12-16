@@ -4,7 +4,7 @@ approach: joint
 stance: nack
 parts:
   - switch-off
-statement: Calle objects to the joint design's plan to disable secp256k1
+statement: Calle objects to the Core 10 design's plan to disable secp256k1
   spending in the new output type, calling it too close to confiscation and
   arguing that whether new outputs use secp256k1 is the user's choice, not the
   protocol's. They still support upgrading to a bigger curve or adding

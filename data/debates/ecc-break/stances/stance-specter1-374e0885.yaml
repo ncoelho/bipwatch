@@ -2,6 +2,8 @@ id: stance-specter1-374e0885
 debate: ecc-break
 approach: opt-in-tripwire
 stance: nack
+parts:
+  - opt-in
 statement: Specter1 objects to leaving the protection to each output's choice.
   They argue that most people never change defaults, so the safe option should
   be the default and riskier choices the explicit opt-in.

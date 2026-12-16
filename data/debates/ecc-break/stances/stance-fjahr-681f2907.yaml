@@ -4,7 +4,7 @@ approach: joint
 stance: nack
 parts:
   - switch-off
-statement: fjahr opposes the joint design's Tripwire. They argue that P2MR does
+statement: fjahr opposes the Core 10 design's Tripwire. They argue that P2MR does
   not expose public keys before spending, which removes the main reason for it,
   and that it could push users to stay on older outputs. They favor a variant of
   the design without the Tripwire.

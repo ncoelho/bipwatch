@@ -5,7 +5,7 @@ stance: nack
 parts:
   - switch-off
 statement: reardencode objects to the mandatory Tripwire on plain elliptic-curve
-  script types in the joint design, saying they would not migrate to such an
+  script types in the Core 10 design, saying they would not migrate to such an
   output type because it lets outside forces force a switch to much costlier
   spending without a separate consensus activation.
 subject:

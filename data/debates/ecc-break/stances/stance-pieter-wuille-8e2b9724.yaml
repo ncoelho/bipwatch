@@ -2,6 +2,8 @@ id: stance-pieter-wuille-8e2b9724
 debate: ecc-break
 approach: hashcover
 stance: nack
+parts:
+  - shrincs
 statement: Pieter Wuille objects to only offering an opt-in SHRINCS option. They
   argue it would not move people off secp256k1, because SHRINCS is too large and
   lacks features for practical use.

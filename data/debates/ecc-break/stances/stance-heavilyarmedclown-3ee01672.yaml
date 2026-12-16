@@ -2,7 +2,7 @@ id: stance-heavilyarmedclown-3ee01672
 debate: ecc-break
 approach: joint
 stance: concept-ack
-statement: heavilyarmedclown supports the joint design's mechanism for disabling
+statement: heavilyarmedclown supports the Core 10 design's mechanism for disabling
   a presumably compromised elliptic-curve spending path, calling it a smart,
   reasonable mitigation, as long as the path is not deprecated preemptively
   without evidence of compromise.

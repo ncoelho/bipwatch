@@ -2,6 +2,8 @@ id: stance-specter1-30205ad7
 debate: ecc-break
 approach: hashcover
 stance: nack
+parts:
+  - no-switch-off
 statement: Specter1 opposes leaving secp256k1 usable on its own in the new
   output type. They argue the cheapest leaf becomes the wallet default and keeps
   exposing secp256k1 keys, users will take it as safe, and a P-521 tripwire

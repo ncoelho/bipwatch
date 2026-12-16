@@ -2,7 +2,7 @@ id: stance-pieter-wuille-2cd38260
 debate: ecc-break
 approach: joint
 stance: concept-ack
-statement: Pieter Wuille backs the joint design's rule that the new output type
+statement: Pieter Wuille backs the Core 10 design's rule that the new output type
   allows secp256k1 only as an additive-security hybrid. Their reason is that any
   attack better than n/2 would expose exploitable structure in elliptic curves,
   and stronger attacks would likely follow.

@@ -2,6 +2,7 @@ id: stance-fjahr-4ff45b53
 debate: ecc-break
 approach: opt-in-tripwire
 stance: nack
+parts: []
 statement: fjahr argues that a tripwire opcode that outputs can opt into is not
   worth adding. Its only benefit arises when the attacker knows an output's
   script leaves, and they doubt it would be used in the settings where leaves

@@ -5,7 +5,7 @@ stance: nack
 parts:
   - switch-off
 statement: kloaec opposes the Tripwire that switches off elliptic-curve spending
-  in the joint design. They call it a slippery slope that frames valid secp256k1
+  in the Core 10 design. They call it a slippery slope that frames valid secp256k1
   coins as harmful and could lead toward freezing them, and say they cannot be
   convinced it is a good idea.
 subject:

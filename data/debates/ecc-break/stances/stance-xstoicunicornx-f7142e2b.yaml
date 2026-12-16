@@ -3,6 +3,8 @@ debate: ecc-break
 approach: hashcover
 stance: conditional
 condition: P-521 is added in the same soft fork rather than deferred to a later one
+parts:
+  - no-curve
 statement: xstoicunicornx likes Hashcover but wants P-521 included now rather
   than in a later fork. Their reason is that deferring it would delay migration
   and split it into two waves, and that a scenario where secp256k1 breaks but

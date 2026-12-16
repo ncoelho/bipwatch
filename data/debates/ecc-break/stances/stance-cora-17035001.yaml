@@ -2,6 +2,8 @@ id: stance-cora-17035001
 debate: ecc-break
 approach: simply-modernized
 stance: nack
+parts:
+  - decaf448
 statement: Cora objects to using Decaf448 instead of P-521, the curve choice
   that defines the simply-modernized toolbox. Cora's reason is that Decaf448
   software libraries are limited, immature and not ready, and reviewed

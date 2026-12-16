@@ -2,7 +2,7 @@ id: stance-conduition-8c0254db
 debate: ecc-break
 approach: joint
 stance: approach-ack
-statement: conduition agrees with the spirit of the joint design. They defend
+statement: conduition agrees with the spirit of the Core 10 design. They defend
   its mandatory Tripwire as what makes a later switch-off of elliptic-curve
   spending practically possible, and they back leaving secp256k1 out in favour
   of P-521.

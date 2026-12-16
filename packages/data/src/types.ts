@@ -368,6 +368,11 @@ export interface Debate {
   axes: { key: string; label: string; scale?: [string, string, string] }[];
   /** Stages a coin goes through, drawn as columns; approaches describe each in `path`. */
   path_stages?: { key: string; label: string }[];
+  /** The playground: kinds of spend path a coin can have, and what each moment (a path stage) means. */
+  playground?: {
+    paths: { key: string; name: string; kind: 'curve' | 'hash' | 'hybrid' | 'rescue' | 'vault'; secp_only?: boolean }[];
+    moments: Record<string, { label: string; text: string }>;
+  };
   approaches: {
     id: string;
     name: string;
@@ -389,6 +394,8 @@ export interface Debate {
     reception: 'supportive' | 'mixed' | 'polarised' | 'little';
     reception_note: string;
     quotes: DebateQuote[];
+    /** In the playground: the paths a coin may have, why others are not allowed, and what the Tripwire does. */
+    playground?: { paths: string[]; blocked?: Record<string, string>; tripwire: 'none' | 'all' | 'opt-in' | 'delegated' | 'vault' };
   }[];
   settled: { text: string; quote?: DebateQuote }[];
   open: { text: string; quote?: DebateQuote }[];

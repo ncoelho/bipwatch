@@ -5,6 +5,8 @@ stance: conditional
 condition: The nature of the alleged secp256k1 problem must indicate that a
   bigger curve would last substantially longer than about a year; otherwise go
   straight to SHRINCS.
+parts:
+  - bigger-curve
 statement: Sjors Provoost says they are starting to lean towards adding a bigger
   curve, but only if it would last long enough to justify the engineering
   effort. If it would be broken a year later, they would rather go straight to

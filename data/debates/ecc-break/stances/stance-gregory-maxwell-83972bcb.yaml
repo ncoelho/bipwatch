@@ -2,6 +2,8 @@ id: stance-gregory-maxwell-83972bcb
 debate: ecc-break
 approach: hashcover
 stance: nack
+parts:
+  - no-curve
 statement: Gregory Maxwell argues that offering only a multi-kilobyte hash-based
   signature with no space-efficient alternative such as a bigger curve would
   block most users from getting the mitigation in time. They also say it leaves

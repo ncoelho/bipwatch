@@ -2,6 +2,8 @@ id: stance-specter1-771678a6
 debate: ecc-break
 approach: hashcover
 stance: nack
+parts:
+  - no-switch-off
 statement: Specter1 objects to leaving plain secp256k1 as a default with SHRINCS
   protection only as an opt-in choice. Most users won't be ready, and many
   wallets wouldn't implement the SHRINCS path unless they had to.

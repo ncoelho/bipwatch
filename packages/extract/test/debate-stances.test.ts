@@ -23,7 +23,8 @@ describe('toStances', () => {
     expect(toStances(out([s({ parts: ['tripwire'] })]), debate, post, ctx).errors.join()).toMatch(/unknown parts tripwire/);
     // Support carries no parts, and an approach without parts takes none.
     expect(toStances(out([s({ stance: 'concept-ack', parts: ['switch-off'] })]), debate, post, ctx).stances[0]!.parts).toBeUndefined();
-    expect(toStances(out([s({ approach: 'hashcover', quote: 'Hashcover looks fine to me though.', parts: null })]), debate, post, ctx).stances[0]!.parts).toBeUndefined();
+    const noParts = { ...debate, approaches: debate.approaches.map((a) => (a.id === 'hashcover' ? { ...a, parts: undefined } : a)) };
+    expect(toStances(out([s({ approach: 'hashcover', quote: 'Hashcover looks fine to me though.', parts: null })]), noParts, post, ctx).stances[0]!.parts).toBeUndefined();
   });
   it('keeps a stance whose quote is in the post, with the author as subject', () => {
     const { stances, errors } = toStances(out([s({}), s({ approach: 'hashcover', stance: 'concept-ack', quote: 'Hashcover looks fine to me though.' })]), debate, post, ctx);

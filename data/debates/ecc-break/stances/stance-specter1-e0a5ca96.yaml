@@ -2,7 +2,7 @@ id: stance-specter1-e0a5ca96
 debate: ecc-break
 approach: joint
 stance: concept-ack
-statement: Specter1 defends the joint design's mandatory Tripwire and SHRINCS
+statement: Specter1 defends the Core 10 design's mandatory Tripwire and SHRINCS
   fallback, arguing that without the tripwire everyone stays exposed until an
   unschedulable soft fork, and that the protocol rather than wallets should make
   the call.

@@ -3,7 +3,7 @@ debate: ecc-break
 approach: joint
 stance: concept-ack
 statement: Pieter Wuille defends the Tripwire that switches off elliptic-curve
-  spending in the joint design. They argue that a Tripwire firing means someone
+  spending in the Core 10 design. They argue that a Tripwire firing means someone
   has actually computed a discrete log and shown that theft is feasible, and at
   that point confidence in the scheme would be gone anyway.
 subject:

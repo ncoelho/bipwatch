@@ -4,7 +4,7 @@ approach: joint
 stance: nack
 parts:
   - switch-off
-statement: Shehzan Maredia objects to the joint design leaving out a standalone
+statement: Shehzan Maredia objects to the Core 10 design leaving out a standalone
   secp256k1 spending path. They say this pushes secp256k1 users onto outdated
   output types, and they oppose designing the change around unverified rumors.
   They would keep its P2MR and SHRINCS base but add secp256k1 leaves, make P-521

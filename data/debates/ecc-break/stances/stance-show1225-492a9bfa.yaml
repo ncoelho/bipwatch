@@ -2,6 +2,8 @@ id: stance-show1225-492a9bfa
 debate: ecc-break
 approach: simply-modernized
 stance: nack
+parts:
+  - wallets-choose
 statement: show1225 objects to letting users or wallets choose the security
   level of their public keys. They argue that key security must be guaranteed
   globally, and that making it a per-user choice would turn Bitcoin into a

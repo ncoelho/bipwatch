@@ -5,7 +5,7 @@ stance: nack
 parts:
   - p521
   - switch-off
-statement: "rijndael objects to two defining parts of the joint design: bundling
+statement: "rijndael objects to two defining parts of the Core 10 design: bundling
   a new elliptic curve and not allowing plain secp256k1 on its own. rijndael
   calls the curve switch smuggling unrelated functionality into a must-pass
   change. rijndael also questions whether SHRINCS has had enough cryptanalysis

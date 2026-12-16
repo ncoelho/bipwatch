@@ -1,6 +1,7 @@
 ---
 import { loadDebateStances, type Debate } from '@bipwatch/data';
 import DebatePositions from './DebatePositions.astro';
+import DebatePlayground from './DebatePlayground.astro';
 import SentimentBar from './SentimentBar.astro';
 import ApproachPath from './ApproachPath.astro';
 import PositionDialog from './explorer/PositionDialog.astro';
@@ -60,7 +61,12 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
     </header>
 
     <section aria-labelledby="spec-h" class="block">
-      <h2 id="spec-h">{d.spectrum.label}</h2>
+      <div class="spechead">
+        <h2 id="spec-h">Proposal map</h2>
+        <p class="muted">{d.spectrum.label}</p>
+      </div>
+      <div class="specbox">
+      {d.spectrum.from && <p class="end from"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>{d.spectrum.from}</p>}
       <div class="spectrum" style={`--cols: ${main.length}`}>
         {main.map((p, i) => (
           <div class:list={['stop', { last: i === main.length - 1 }]} style={`--i: ${i}`}>
@@ -85,9 +91,8 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
             </ul>
           </div>
         ))}
-        {(d.spectrum.from || d.spectrum.to) && (
-          <div class="ends muted" aria-hidden="true"><span>← {d.spectrum.from}</span><span>{d.spectrum.to} →</span></div>
-        )}
+      </div>
+      {d.spectrum.to && <p class="end to">{d.spectrum.to}<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></p>}
       </div>
       {asides.map((p) => at(p.key).length > 0 && (
         <div class="aside">
@@ -176,14 +181,14 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
       </div>
     </section>}
 
-    <section aria-labelledby="each-h" class="block">
+    <section aria-labelledby="each-h" class="block" data-approaches>
       <h2 id="each-h">Each approach</h2>
       {ordered.map((a) => (
         <article class:list={['approach', { haspath: !!a.path, minor: isMinor(a) }]} id={`a-${a.id}`}>
           <div class="amain">
           <header class="ahead">
             <div>
-              <h3>{a.name}</h3>
+              <h3 id={`a-${a.id}-h`}>{a.name}</h3>
               <p class="muted small">
                 Proposed by {handles(a.by)} on {day(a.date)}{a.by_note && <>. {a.by_note}</>} · <a href={a.url} rel="noopener">Read the proposal ↗</a>
               </p>
@@ -227,6 +232,17 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
       ))}
     </section>
 
+    {d.playground && <DebatePlayground debate={d} order={ordered} />}
+
+    <dialog class="adialog" data-approach-dialog>
+      <form method="dialog" class="mbar">
+        <button type="submit" class="mx" aria-label="Close">
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+        </button>
+      </form>
+      <div class="mbody" data-body></div>
+    </dialog>
+
     <div data-words-dialog><PositionDialog /></div>
 
     <p class="muted small foot">Written by a model from the threads on Delving Bitcoin and the bitcoin-dev list, {isPending(d) ? 'and not yet reviewed by a person' : `reviewed by ${d.provenance.reviewed_by}`}. Every quote is copied from the linked post. <a href={`https://github.com/ncoelho/bipwatch/blob/main/data/debates/${d.slug}.yaml`}>See or correct the data ↗</a></p>
@@ -253,6 +269,47 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
     dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
     dialog.addEventListener('close', () => last?.focus());
   }
+
+  // Each approach opens in a modal from its card, its row in "Where people
+  // stand" or a link to #a-<id>, so the page stays short. The section stays
+  // in the HTML for search and for browsers without JavaScript, where the
+  // links scroll to it as before. The article moves into the modal and back.
+  const modal = document.querySelector<HTMLDialogElement>('[data-approach-dialog]');
+  const mbody = modal?.querySelector<HTMLElement>('[data-body]');
+  const section = document.querySelector<HTMLElement>('[data-approaches]');
+  if (modal && mbody && section && typeof modal.showModal === 'function') {
+    section.hidden = true;
+    let open: { article: HTMLElement; marker: Comment; from: Element | null } | null = null;
+    const show = (id: string, from: Element | null) => {
+      const article = document.getElementById(`a-${id}`);
+      if (!article || !section.contains(article)) return false;
+      const marker = document.createComment('approach');
+      article.replaceWith(marker);
+      mbody.replaceChildren(article);
+      modal.setAttribute('aria-labelledby', `a-${id}-h`);
+      open = { article, marker, from };
+      modal.showModal();
+      modal.scrollTop = 0;
+      history.replaceState(null, '', `#a-${id}`);
+      return true;
+    };
+    document.addEventListener('click', (e) => {
+      const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#a-"]');
+      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      if (show(a.getAttribute('href')!.slice(3), a)) e.preventDefault();
+    });
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.close(); });
+    modal.addEventListener('close', () => {
+      if (!open) return;
+      open.marker.replaceWith(open.article);
+      history.replaceState(null, '', location.pathname + location.search);
+      (open.from as HTMLElement | null)?.focus();
+      open = null;
+    });
+    const fromHash = () => { if (location.hash.startsWith('#a-') && !open) show(location.hash.slice(3), null); };
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
+  }
 </script>
 
 <style>
@@ -276,6 +333,8 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
   .links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; }
   .block { display: flex; flex-direction: column; gap: 14px; }
   .block h2 { font-size: 20px; }
+  .spechead { display: flex; flex-direction: column; gap: 4px; }
+  .spechead p { margin: 0; font-size: 14px; }
   /* The spectrum: a track with one node per position, the approaches at a
      position stacked above its node, the position's name below. */
   .spectrum { position: relative; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 0 14px; }
@@ -299,9 +358,23 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
   .aname { font-weight: 600; font-size: 16px; }
   .aby { font-size: 12.5px; }
   .empty { font-size: 13px; padding: 4px 2px; text-align: center; }
-  .ends { grid-column: 1 / -1; order: -1; display: flex; justify-content: space-between; font-size: 12.5px; padding-bottom: 8px; }
-  .acard.minor { padding: 8px 12px; gap: 2px; background: transparent; border: 1px dashed var(--line-strong); }
-  .acard.minor:hover, .acard.minor:focus-visible { background: transparent; border-color: var(--muted); }
+  /* The spectrum's box: a dotted ground like the playground's, the dots
+     taking the wallets' colour toward the top-left corner and the
+     protocol's toward the bottom-right, where each end is named. */
+  .specbox { --from-c: #59C3F0; --to-c: #FF8A5B; --dots: 20px; position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 14px; padding: 18px 20px; border-radius: 16px; overflow: hidden;
+    background: radial-gradient(circle at 2px 2px, #232328 1px, transparent 1.6px) 0 0 / var(--dots) var(--dots), #0A0A0B; }
+  .specbox::before, .specbox::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-size: var(--dots) var(--dots); }
+  .specbox::before { background-image: radial-gradient(circle at 2px 2px, var(--from-c) 1.2px, transparent 1.8px); -webkit-mask-image: radial-gradient(ellipse 70% 90% at 0 0, #000 0%, rgba(0,0,0,.35) 40%, transparent 75%); mask-image: radial-gradient(ellipse 70% 90% at 0 0, #000 0%, rgba(0,0,0,.35) 40%, transparent 75%); }
+  .specbox::after { background-image: radial-gradient(circle at 2px 2px, var(--to-c) 1.2px, transparent 1.8px); -webkit-mask-image: radial-gradient(ellipse 70% 90% at 100% 100%, #000 0%, rgba(0,0,0,.35) 40%, transparent 75%); mask-image: radial-gradient(ellipse 70% 90% at 100% 100%, #000 0%, rgba(0,0,0,.35) 40%, transparent 75%); }
+  /* A soft, see-through label over the dots, its arrow pointing to its end. */
+  .end { margin: 0; display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 9px; border-radius: 999px; font-size: 15px; font-weight: 650; letter-spacing: -0.01em; line-height: 1.2;
+    background: color-mix(in srgb, currentColor 12%, rgba(10, 10, 11, 0.72)); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 22%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .end.from { color: var(--from-c); align-self: flex-start; }
+  .end.to { color: var(--to-c); align-self: flex-end; text-align: right; padding: 5px 9px 5px 12px; }
+  .end .arrow { width: 17px; height: 17px; flex: none; }
+  .end.to .arrow { transform: rotate(180deg); }
+  .acard.minor { padding: 8px 12px; gap: 2px; background: #0A0A0B; border: 1px dashed var(--line-strong); }
+  .acard.minor:hover, .acard.minor:focus-visible { background: #0A0A0B; border-color: var(--muted); }
   .acard.minor .aname { font-size: 14px; font-weight: 550; color: var(--fg-2); }
   .acard.minor .aby { font-size: 12px; }
   .acard.row.minor { gap: 2px 10px; align-items: baseline; }
@@ -321,6 +394,17 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
   tbody th { font-weight: 600; white-space: nowrap; }
   tbody th a { color: var(--fg); text-decoration: none; }
   tbody th a:hover { color: var(--link); }
+  /* The approach modal: wide enough for the summary and the coin path side by side. */
+  .adialog { width: min(920px, calc(100vw - 24px)); max-height: calc(100dvh - 48px); padding: 0; border: 1px solid var(--panel-border); border-radius: 18px; background: var(--panel); color: var(--fg); overflow: auto; }
+  .adialog::backdrop { background: rgb(0 0 0 / 0.6); }
+  .mbar { position: sticky; top: 0; z-index: 1; display: flex; justify-content: flex-end; padding: 8px 8px 0; background: var(--panel); }
+  .mx { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); cursor: pointer; }
+  .mx:hover { background: var(--inset); color: var(--fg); }
+  .mbody { padding: 0 6px 6px; }
+  .mbody .approach { border: 0; background: transparent; padding-top: 0; }
+  @media (max-width: 640px) {
+    .adialog { width: 100vw; max-width: 100vw; margin: auto 0 0; border-radius: 18px 18px 0 0; max-height: 88dvh; }
+  }
   .approach { scroll-margin-top: 24px; display: flex; flex-direction: column; gap: 12px; padding: 22px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px; }
   .approach:target { border-color: var(--accent); }
   .approach.haspath { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); gap: 32px; align-items: start; }
@@ -360,7 +444,11 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
     .stoplabel { order: -1; text-align: left; }
     .stack { justify-content: flex-start; }
     .empty { text-align: left; }
-    .ends { display: none; }
+    .specbox { padding: 16px 14px; }
+    .end { font-size: 14px; }
+    /* The track runs down here, so the arrows point up and down. */
+    .end.from .arrow { transform: rotate(90deg); }
+    .end.to .arrow { transform: rotate(-90deg); }
     .two { grid-template-columns: minmax(0, 1fr); }
     .quotes li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   }

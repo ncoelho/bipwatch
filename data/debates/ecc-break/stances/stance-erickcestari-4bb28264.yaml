@@ -4,7 +4,7 @@ approach: joint
 stance: nack
 parts:
   - switch-off
-statement: erickcestari objects to the joint design's mandatory tripwire. They
+statement: erickcestari objects to the Core 10 design's mandatory tripwire. They
   argue it freezes unsafe ECC-only trees rather than saving them, protects
   little since older outputs stay stealable, and discourages migration. They
   prefer flexible consensus with wallet-level templates.

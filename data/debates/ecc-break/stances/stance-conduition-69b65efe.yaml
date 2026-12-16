@@ -2,6 +2,8 @@ id: stance-conduition-69b65efe
 debate: ecc-break
 approach: hashcover
 stance: nack
+parts:
+  - no-switch-off
 statement: conduition objects to deploying ECC on P2MR with no tripwire, as
   Hashcover does. They argue that after a demonstrated break, disabling ECC
   would then count as confiscation, so the weak primitive would stay enabled and

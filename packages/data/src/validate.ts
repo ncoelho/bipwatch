@@ -362,8 +362,21 @@ if (existsSync(debateDir)) {
         for (const [k, st] of Object.entries(a.path)) if (!st.quote && !st.note) report('warn', rel(file), `approach "${a.id}" path stage "${k}" has neither a quote nor a note saying why`);
       }
       for (const k of Object.keys(a.levels ?? {})) if (!d.axes.find((x) => x.key === k)?.scale) report('error', rel(file), `approach "${a.id}" has a level for axis "${k}", which has no scale`);
+      if (a.playground) {
+        const pg = new Set((d.playground?.paths ?? []).map((x) => x.key));
+        if (!d.playground) report('error', rel(file), `approach "${a.id}" has a playground but the debate has none`);
+        for (const k of [...a.playground.paths, ...Object.keys(a.playground.blocked ?? {})]) if (!pg.has(k)) report('error', rel(file), `approach "${a.id}" playground path "${k}" is not in the debate's playground paths`);
+        for (const k of Object.keys(a.playground.blocked ?? {})) if (a.playground.paths.includes(k)) report('error', rel(file), `approach "${a.id}" playground path "${k}" is both allowed and blocked`);
+      } else if (d.playground) report('warn', rel(file), `approach "${a.id}" is left out of the playground`);
       const partIds = (a.parts ?? []).map((p) => p.id);
       if (new Set(partIds).size !== partIds.length) report('error', rel(file), `approach "${a.id}" repeats a part id`);
+    }
+    if (d.playground) {
+      const stages = (d.path_stages ?? []).map((x) => x.key);
+      for (const k of stages) if (!d.playground.moments[k]) report('error', rel(file), `playground has no moment for path stage "${k}"`);
+      for (const k of Object.keys(d.playground.moments)) if (!stages.includes(k)) report('error', rel(file), `playground moment "${k}" is not a path stage`);
+      const pk = d.playground.paths.map((x) => x.key);
+      if (new Set(pk).size !== pk.length) report('error', rel(file), 'playground path keys repeat');
     }
     for (const b of d.related_bips ?? []) if (!existsSync(join(dataDir, 'bips', String(b).padStart(4, '0')))) report('error', rel(file), `related BIP ${b} has no folder`);
     const stanceDir = join(debateDir, d.slug, 'stances');

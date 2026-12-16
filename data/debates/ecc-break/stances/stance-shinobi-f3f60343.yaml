@@ -2,6 +2,8 @@ id: stance-shinobi-f3f60343
 debate: ecc-break
 approach: curve-first
 stance: nack
+parts:
+  - bigger-curve
 statement: shinobi does not think doing a new output type with only a bigger
   curve first is a logical move. Without a true post-quantum signature scheme it
   mainly raises attack cost, which bunker-mode use of existing hashed outputs

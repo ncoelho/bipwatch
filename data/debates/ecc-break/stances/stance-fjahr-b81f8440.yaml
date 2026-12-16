@@ -4,7 +4,7 @@ approach: joint
 stance: nack
 parts:
   - switch-off
-statement: fjahr objects to the mandatory Tripwire in the joint design, which
+statement: fjahr objects to the mandatory Tripwire in the Core 10 design, which
   exists to force outputs to include the post-quantum leaf. They argue this
   should be left to auditable open-source wallets, as seed entropy is today,
   rather than enforced by consensus.

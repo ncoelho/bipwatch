@@ -5,7 +5,7 @@ stance: nack
 parts:
   - switch-off
   - p521
-statement: cmd opposes the joint design as over-engineered. They question
+statement: cmd opposes the Core 10 design as over-engineered. They question
   excluding secp256k1 without proof it is broken, replacing it with a different
   curve, forcing simple spends into a hybrid construction, and the mandatory
   tripwire.

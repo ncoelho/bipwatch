@@ -2,6 +2,8 @@ id: stance-pieter-wuille-7855be8e
 debate: ecc-break
 approach: hashcover
 stance: nack
+parts:
+  - no-switch-off
 statement: Pieter Wuille objects to keeping plain secp256k1 fully usable in the
   new output type. Pieter Wuille argues this will not move users off secp256k1,
   and that removing it later is much harder than adding it later.

@@ -5,7 +5,7 @@ stance: nack
 parts:
   - switch-off
   - p521
-statement: "moonsettler objects to defining parts of the joint design: they want
+statement: "moonsettler objects to defining parts of the Core 10 design: they want
   ECC-only spends allowed, including plain secp256k1, P-521 replaced by
   Decaf448, and the Tripwire made opt-in rather than mandatory. They ask for a
   more freely composable design with tighter-scoped primitives."

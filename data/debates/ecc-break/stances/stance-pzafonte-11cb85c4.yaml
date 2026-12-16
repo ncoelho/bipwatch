@@ -2,6 +2,8 @@ id: stance-pzafonte-11cb85c4
 debate: ecc-break
 approach: simply-modernized
 stance: nack
+parts:
+  - decaf448
 statement: pzafonte objects to using Ed448/Decaf448 instead of P-521. They argue
   that the cofactor-4 curve needs a wrapper that every implementation must get
   exactly right forever, that batch and single verification could disagree, and

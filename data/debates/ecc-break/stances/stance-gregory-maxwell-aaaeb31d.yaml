@@ -5,6 +5,8 @@ stance: conditional
 condition: Only if the scope really has to be narrowed to the current concern
   about classical attacks on smaller curves; otherwise deploying only P-521
   would be wasteful.
+parts:
+  - two-forks
 statement: Gregory Maxwell says that if scope had to be narrowed, the right move
   would be to keep the bigger curve and drop the hash-based signature, since the
   curve covers the current concern and existing use cases without capacity

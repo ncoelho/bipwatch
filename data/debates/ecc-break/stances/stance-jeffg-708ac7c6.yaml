@@ -5,7 +5,7 @@ stance: nack
 parts:
   - shrincs
   - switch-off
-statement: jeffg opposes the joint design's commitment to SHRINCS and hybrids
+statement: jeffg opposes the Core 10 design's commitment to SHRINCS and hybrids
   together with a switch-off of elliptic-curve spending. They argue there is no
   proof that security has weakened, and they want options rather than a mandated
   output type.

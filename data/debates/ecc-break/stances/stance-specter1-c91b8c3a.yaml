@@ -4,7 +4,7 @@ approach: joint
 stance: nack
 parts:
   - switch-off
-statement: Specter1 objects to the joint design's exclusion of secp256k1 from
+statement: Specter1 objects to the Core 10 design's exclusion of secp256k1 from
   hybrid leaves. They argue that a SHRINCS + secp256k1 hybrid is no weaker,
   reuses audited consensus code, and lets users keep a long-tested scheme, so
   disallowing it makes migration harder. They also question whether adding P-521

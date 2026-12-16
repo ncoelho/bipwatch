@@ -5,7 +5,7 @@ stance: nack
 parts:
   - switch-off
 statement: Gregory Maxwell objects to consensus rules that confine how outputs
-  can be used, such as the joint design's restrictions on secp256k1 use and its
+  can be used, such as the Core 10 design's restrictions on secp256k1 use and its
   expected switch-off. Gregory Maxwell calls such proposals straightjacketing
   users rather than avoiding footguns, and argues that permissive protocol rules
   serve users better and fit Bitcoin's ethos.

@@ -5,7 +5,7 @@ stance: nack
 parts:
   - shrincs
   - p521
-statement: Andrew Chow objects to the joint design's choice of algorithms,
+statement: Andrew Chow objects to the Core 10 design's choice of algorithms,
   mainly SHRINCS's stateful component. They argue that self-custody users who
   restore from backups would be forced onto roughly 10x larger stateless
   signatures, while custodial HSM users benefit, which penalizes self custody.

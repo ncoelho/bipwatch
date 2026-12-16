@@ -4,7 +4,7 @@ approach: joint
 stance: nack
 parts:
   - switch-off
-statement: zkchesterton questions the Tripwire in the joint design as a way to
+statement: zkchesterton questions the Tripwire in the Core 10 design as a way to
   reach consensus on switching off elliptic-curve spending. They argue it is
   useful only when it is least trustworthy to have been tripped honestly, and
   most trustworthy only when it is least useful. The objection is to the

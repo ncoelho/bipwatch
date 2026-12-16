@@ -3,7 +3,7 @@ debate: ecc-break
 approach: joint
 stance: concept-ack
 statement: Weikeng Chen supports including the P-521 curve, a defining part of
-  the joint design. They think secp256k1's security may well be weakened and
+  the Core 10 design. They think secp256k1's security may well be weakened and
   that P-521 could stay usable for more than 100 years.
 subject:
   name: weikengchen

@@ -4,7 +4,7 @@ approach: joint
 stance: nack
 parts:
   - switch-off
-statement: James O'Beirne objects to the joint design's Tripwire, which treats
+statement: James O'Beirne objects to the Core 10 design's Tripwire, which treats
   elliptic-curve security as either intact or broken. They argue a costly break
   could leave secp256k1 viable, perhaps the only practical option, for many
   users, especially those holding small amounts, so switching it off would be
