@@ -1,0 +1,17 @@
+id: ev-implementation-sjors-3a576339
+idea: shrincs-subaccounts-after-a-seed-restore
+kind: implementation
+note: Sjors Provoost announces a working web demo on a custom signet. It signs
+  statefully, falls back to one stateless signature after a seed restore, and
+  shows the OP_RETURN in an explorer.
+by: sjors
+source:
+  url: https://delvingbitcoin.org/t/shrincs-subaccounts-for-stateful-signatures-after-a-seed-restore/3666/10
+  date: 2026-12-15
+  quote: Each transaction links to an explorer tab where you can see the
+    signature, op_return, etc. This all runs a real custom signet, so you can
+    inspect and use it from your own node too.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null

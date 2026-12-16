@@ -365,6 +365,12 @@ threads:
     reason: Announces a merged Bitcoin Core PR on transaction relay rate-limiting and recounts its history; it is an implementation change, not a proposal for a BIP.
     checked: 2026-12-14
     verdict: not-idea
+  - url: https://delvingbitcoin.org/t/tripwire-work-factor-and-two-phase-opt-in-then-mandatory-tripwire/3571/1
+    title: Tripwire work factor and two-phase opt-in-then-mandatory tripwire
+    reason: Proposes a tripwire variant that needs proof of many broken NUMS discrete logs, plus an opt-in n=1 phase before a mandatory one.
+    checked: 2026-12-16
+    verdict: idea
+    idea: tripwire-work-factor-and-two-phase
   - url: https://delvingbitcoin.org/t/unspendable-keys-in-descriptors/304/1
     title: Unspendable keys in descriptors
     reason: Proposes a descriptor convention (new KEY expression or fragment) for provably unspendable taproot internal keys, which no numbered BIP specifies.

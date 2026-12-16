@@ -1,0 +1,16 @@
+id: ev-analysis-bruce-104-5b82c1ee
+idea: bounded-irreversible-loss-for-exposed
+kind: analysis
+note: Bruce ran the partial-approval case in the model and found that the cap
+  held in either claim order, but claiming the larger piece first leaves the
+  remaining piece usable only as a fee.
+by: bruce-104
+source:
+  url: https://delvingbitcoin.org/t/what-survives-an-elliptic-curve-break-ownership-recovery-and-migration-of-existing-coins/3637/19
+  date: 2026-12-15
+  quote: Claiming the 80 first left 5 on that claim and used up the cap, so
+    claiming the remaining 10 would turn the whole piece into a fee.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null
