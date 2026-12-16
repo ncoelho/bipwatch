@@ -1,0 +1,30 @@
+id: objection-light-e9f24d91
+bip: 360
+kind: objection
+status: open
+area: design
+part_of: ec disabling tripwire
+statement: Address the concern that an in-consensus tripwire disabling ECC
+  spending could be effectively confiscatory for small UTXOs that are
+  uneconomical to attack but also uneconomical to spend with larger post-quantum
+  signatures, removing users' own risk judgement.
+subject:
+  name: light
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/tripwire-vault-an-application-layer-opt-in-mechanism-for-disabling-ecc-spending-paths/3698/1
+  type: forum
+  title: Tripwire Vault - An application-layer, opt-in mechanism for disabling ECC
+    spending paths
+  date: 2026-12-15
+  retrieved: 2026-12-16
+  quote: such a tripwire could be *effectively* confiscatory in the situation
+    where ECC is broken, but not economical to attack smaller UTXOs, while
+    simultaneously those UTXOs are uneconomical to spend using a larger PQC
+    signature.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null
