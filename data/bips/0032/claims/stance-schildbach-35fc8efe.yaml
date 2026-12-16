@@ -1,0 +1,27 @@
+id: stance-schildbach-35fc8efe
+bip: 32
+kind: stance
+stance: concept-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/94
+  title: "BIP43: Block usage 0 because it's already used in BIP32."
+statement: "schildbach supports removing as much as possible of the default
+  wallet hierarchy from BIP32, noting he had earlier tried to do so in pull
+  request #61 but met plenty of disagreement."
+subject:
+  name: schildbach
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/94#issuecomment-52402754
+  type: github
+  title: "BIP43: Block usage 0 because it's already used in BIP32."
+  date: 2014-08-16
+  retrieved: 2026-12-16
+  quote: I agree with you we should remove as much as possible of BIP32-hierarchy.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null

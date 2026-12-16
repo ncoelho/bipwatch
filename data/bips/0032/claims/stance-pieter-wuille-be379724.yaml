@@ -1,0 +1,27 @@
+id: stance-pieter-wuille-be379724
+bip: 32
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Pieter Wuille supports bringing BIP32 hierarchical deterministic
+  wallets to Bitcoin-Qt. He says he is working on it so that wallets avoid
+  handling private keys directly, avoid constant backups and stop exposing users
+  to individual addresses.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/17#issuecomment-34595263
+  type: github
+  title: BIP39 changes
+  date: 2014-02-10
+  retrieved: 2026-12-16
+  quote: I'm completely with you that we should try to avoid handling private keys
+    directly, avoid requiring constant backups, and avoid exposing users to
+    individual addresses. that's also why I'm working on BIP32 support in it.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null
