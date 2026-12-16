@@ -2,7 +2,7 @@ id: stance-pieter-wuille-42820661
 debate: ecc-break
 approach: joint
 stance: approach-ack
-statement: Pieter Wuille defends the joint design's expected disabling of P-521
+statement: Pieter Wuille defends the Core 10 design's expected disabling of P-521
   spending through a Tripwire. Pieter Wuille argues that because every output
   has a SHRINCS backup path, P-521 can be switched off if an ECDLP break is
   shown, which limits systemic risk to the ecosystem.

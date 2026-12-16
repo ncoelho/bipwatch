@@ -2,7 +2,7 @@ id: stance-matthew-zipkin-ed3b8829
 debate: ecc-break
 approach: joint
 stance: concept-ack
-statement: Matthew Zipkin backs the joint design, read as a post-quantum upgrade
+statement: Matthew Zipkin backs the Core 10 design, read as a post-quantum upgrade
   with a temporary elliptic-curve bridge. Matthew Zipkin expects elliptic-curve
   spending in the new outputs to be disabled later, to protect other users'
   coins, and Matthew Zipkin has not been convinced that temporarily keeping

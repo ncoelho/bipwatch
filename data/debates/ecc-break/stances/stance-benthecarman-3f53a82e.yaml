@@ -2,7 +2,7 @@ id: stance-benthecarman-3f53a82e
 debate: ecc-break
 approach: joint
 stance: concept-ack
-statement: benthecarman likes the joint design overall and its use of leaf
+statement: benthecarman likes the Core 10 design overall and its use of leaf
   versions. They would prefer a secp512k1-like curve instead of the NIST P-521
   curve, and they would drop the Tripwire, which they call overcooked because it
   barely limits theft and mainly helps multi-party protocols.

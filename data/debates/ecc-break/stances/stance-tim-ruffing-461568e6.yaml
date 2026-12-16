@@ -2,7 +2,7 @@ id: stance-tim-ruffing-461568e6
 debate: ecc-break
 approach: joint
 stance: approach-ack
-statement: Tim Ruffing defends the joint design's choice of P-521. They say it
+statement: Tim Ruffing defends the Core 10 design's choice of P-521. They say it
   lets the ecosystem migrate quickly because many credible off-the-shelf
   implementations exist, and that it has a larger security margin than Curve448.
 subject:

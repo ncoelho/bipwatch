@@ -2,7 +2,7 @@ id: stance-specter1-940357e6
 debate: ecc-break
 approach: joint
 stance: approach-ack
-statement: "Specter1 backs a layout matching the joint design: secp256k1 allowed
+statement: "Specter1 backs a layout matching the Core 10 design: secp256k1 allowed
   only combined with another scheme, P-521 + secp256k1 as the cheap everyday
   leaf that the tripwire can cut, and a SHRINCS hybrid as the post-quantum leaf.
   Specter1 argues each part covers the other's weakness at small cost."

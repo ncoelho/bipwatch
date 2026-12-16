@@ -5,7 +5,7 @@ stance: nack
 parts:
   - switch-off
 statement: Maxim Orlovsky rejects consensus-enforced safety wires that switch
-  off elliptic-curve spending. That switch-off is a defining part of the joint
+  off elliptic-curve spending. That switch-off is a defining part of the Core 10
   design, and they say it saves people from themselves.
 subject:
   name: Maxim Orlovsky

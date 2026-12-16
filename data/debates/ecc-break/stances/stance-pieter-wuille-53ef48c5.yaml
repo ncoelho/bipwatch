@@ -2,7 +2,7 @@ id: stance-pieter-wuille-53ef48c5
 debate: ecc-break
 approach: joint
 stance: approach-ack
-statement: Pieter Wuille defends the mandatory Tripwire in the joint design.
+statement: Pieter Wuille defends the mandatory Tripwire in the Core 10 design.
   They argue that tying all secp521r1 use to a required SHRINCS path is how
   users collectively agree to guard against a sudden cryptographic break, which
   no one can secure alone because of a tragedy of the commons.

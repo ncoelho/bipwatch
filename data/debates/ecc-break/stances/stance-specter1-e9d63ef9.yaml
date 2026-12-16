@@ -2,7 +2,7 @@ id: stance-specter1-e9d63ef9
 debate: ecc-break
 approach: joint
 stance: approach-ack
-statement: Specter1 backs the joint design's pairing of P-521 with secp256k1 as
+statement: Specter1 backs the Core 10 design's pairing of P-521 with secp256k1 as
   the cheap everyday path, because an attacker would need to break both curves.
   They also back a tripwire that cuts off that leaf if the curves weaken,
   leaving coins safe behind the post-quantum leaf.

@@ -2,7 +2,7 @@ id: stance-specter1-5654b809
 debate: ecc-break
 approach: joint
 stance: concept-ack
-statement: "Specter1 backs the joint design's safe default: no standalone
+statement: "Specter1 backs the Core 10 design's safe default: no standalone
   secp256k1 path, a tripwire, and P-521 for small outputs. They argue that P-521
   is only about 2x a secp256k1 spend, so small amounts stay spendable, and that
   the tripwire costs nothing for wallets that add a backup leaf."

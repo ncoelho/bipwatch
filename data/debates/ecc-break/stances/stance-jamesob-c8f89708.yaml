@@ -5,7 +5,7 @@ stance: nack
 parts:
   - switch-off
   - p521
-statement: jamesob objects to the joint design's mandatory Tripwire as complex,
+statement: jamesob objects to the Core 10 design's mandatory Tripwire as complex,
   novel and of unclear motivation, warning it could be abused to disable
   secp256k1 for P2MR coins. jamesob also calls including P-521 unnecessary at
   this time.

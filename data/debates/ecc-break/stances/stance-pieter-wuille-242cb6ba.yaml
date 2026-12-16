@@ -2,7 +2,7 @@ id: stance-pieter-wuille-242cb6ba
 debate: ecc-break
 approach: joint
 stance: approach-ack
-statement: Pieter Wuille defends the joint design's P-521 Tripwire. Pieter
+statement: Pieter Wuille defends the Core 10 design's P-521 Tripwire. Pieter
   Wuille says it is not a security feature but a way to set a clear expectation
   that elliptic-curve spending will be disabled once the curve is broken, with
   the actual disabling left to the future ecosystem.

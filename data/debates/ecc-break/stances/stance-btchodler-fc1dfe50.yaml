@@ -2,7 +2,7 @@ id: stance-btchodler-fc1dfe50
 debate: ecc-break
 approach: joint
 stance: concept-ack
-statement: "btchodler supports the Tripwire in the joint design. They worry
+statement: "btchodler supports the Tripwire in the Core 10 design. They worry
   about 'decrypt later' attacks on public keys, since wallets do not treat them
   as secret, and say they may not use an elliptic-curve leaf without a Tripwire.
   They add that the Tripwire needs better communication: a soft fork is expected

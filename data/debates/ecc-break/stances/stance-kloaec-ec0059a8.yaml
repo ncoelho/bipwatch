@@ -4,7 +4,7 @@ approach: joint
 stance: nack
 parts:
   - switch-off
-statement: kloaec objects to the joint design's Tripwire. They expect it never
+statement: kloaec objects to the Core 10 design's Tripwire. They expect it never
   to fire, so switching off elliptic curves would come down to a contentious
   political soft fork, and users would wrongly believe the new addresses are
   safe.

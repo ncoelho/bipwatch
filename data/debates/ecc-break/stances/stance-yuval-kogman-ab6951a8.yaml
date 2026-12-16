@@ -2,7 +2,7 @@ id: stance-yuval-kogman-ab6951a8
 debate: ecc-break
 approach: joint
 stance: concept-ack
-statement: Yuval Kogman backs the joint design's mandatory Tripwire as currently
+statement: Yuval Kogman backs the Core 10 design's mandatory Tripwire as currently
   specified, where publishing the discrete log of a single NUMS point is enough
   to fire it. Yuval explores higher thresholds only to find a least-bad
   compromise in case the single-key trigger proves controversial.

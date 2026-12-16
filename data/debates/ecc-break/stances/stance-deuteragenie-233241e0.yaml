@@ -3,7 +3,7 @@ debate: ecc-break
 approach: joint
 stance: needs-research
 statement: deuteragenie is not convinced that the origins of P-521's parameters,
-  the curve in the joint design, have been satisfactorily explained. They want
+  the curve in the Core 10 design, have been satisfactorily explained. They want
   independent statistical validation and suggest investigating a transparently
   generated 512k1 curve instead.
 subject:

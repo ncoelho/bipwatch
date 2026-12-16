@@ -3,7 +3,7 @@ debate: ecc-break
 approach: joint
 stance: concept-ack
 statement: conduition strongly supports the Tripwire that switches off
-  elliptic-curve spending in the joint design. They argue it codifies that
+  elliptic-curve spending in the Core 10 design. They argue it codifies that
   broken cryptography gets phased out and so heads off a future consensus fight
   over disabling it. Late in the post they also float deploying P2MR + SHRINCS
   without any ECC as a less controversial path.

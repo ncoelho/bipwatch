@@ -4,7 +4,7 @@ approach: joint
 stance: nack
 parts:
   - switch-off
-statement: Specter1 objects to the joint design's restriction that secp256k1 may
+statement: Specter1 objects to the Core 10 design's restriction that secp256k1 may
   only be used combined with another scheme. Specter1 argues that standalone
   secp256k1 should stay available as a deliberate opt-in setting next to SHRINCS
   and P-521, because keeping it costs nothing if unused, while adding it back

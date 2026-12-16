@@ -4,7 +4,7 @@ approach: joint
 stance: nack
 parts:
   - p521
-statement: JackH objects to the joint design's layering of a P-521 curve and
+statement: JackH objects to the Core 10 design's layering of a P-521 curve and
   combined signature schemes. JackH argues that stacking curves as multiple
   locks enlarges the attack surface and turns the protocol into a software stack
   built against threats nobody yet understands.

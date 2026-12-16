@@ -4,7 +4,7 @@ approach: joint
 stance: nack
 parts:
   - switch-off
-statement: Shinobi objects to the joint design's mandatory Tripwire, calling it
+statement: Shinobi objects to the Core 10 design's mandatory Tripwire, calling it
   a deal-breaker for their personal use. They want secp256k1 Schnorr signatures
   kept without a kill switch.
 subject:

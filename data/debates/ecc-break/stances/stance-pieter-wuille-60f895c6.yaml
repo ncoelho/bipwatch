@@ -2,7 +2,7 @@ id: stance-pieter-wuille-60f895c6
 debate: ecc-break
 approach: joint
 stance: approach-ack
-statement: Pieter Wuille defends the joint design's pairing of SHRINCS with
+statement: Pieter Wuille defends the Core 10 design's pairing of SHRINCS with
   P-521. Pieter Wuille says SHRINCS is as secure as SHA256, but because it is
   new and its stateful mode carries implementation risk, a hybrid that stays
   secure if either scheme holds is warranted.

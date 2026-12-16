@@ -4,7 +4,7 @@ approach: joint
 stance: nack
 parts:
   - switch-off
-statement: fjahr objects to the Tripwire consensus rule in the joint design.
+statement: fjahr objects to the Tripwire consensus rule in the Core 10 design.
   They argue it would not change how wallet developers behave compared with a
   clear BIP warning plus a possible later deactivation soft fork, so its added
   consensus complexity should be avoided. They say they still need to weigh

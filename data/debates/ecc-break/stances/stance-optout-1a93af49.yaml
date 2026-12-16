@@ -2,7 +2,7 @@ id: stance-optout-1a93af49
 debate: ecc-break
 approach: joint
 stance: concept-ack
-statement: optout values the joint design because it ensures every new P2MR
+statement: optout values the Core 10 design because it ensures every new P2MR
   output has a non-elliptic-curve fallback. They argue this makes a later
   decision to disable elliptic-curve spending free of the confiscation dilemma
   that legacy outputs face today.

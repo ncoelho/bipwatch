@@ -2,7 +2,7 @@ id: stance-specter1-f1c86874
 debate: ecc-break
 approach: joint
 stance: concept-ack
-statement: Specter1 backs the original joint design, arguing that P-521 +
+statement: Specter1 backs the original Core 10 design, arguing that P-521 +
   secp256k1 leaves cover each other and the mandatory tripwire plus SHRINCS
   backup makes an ECC break something planned for rather than confiscation.
 subject:

@@ -2,7 +2,7 @@ id: stance-antoine-poinsot-00be012f
 debate: ecc-break
 approach: joint
 stance: approach-ack
-statement: Antoine Poinsot, a co-author of the joint design, keeps backing it.
+statement: Antoine Poinsot, a co-author of the Core 10 design, keeps backing it.
   Antoine Poinsot has updated it to add secp256k1 hybrids (P-521 + secp256k1 in
   the elliptic-curve leaf, and SHRINCS + P-521 + secp256k1 in the post-quantum
   leaf), saying this is a more practical way to keep using secp256k1 than

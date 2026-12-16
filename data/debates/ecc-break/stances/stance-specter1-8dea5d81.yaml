@@ -2,7 +2,7 @@ id: stance-specter1-8dea5d81
 debate: ecc-break
 approach: joint
 stance: concept-ack
-statement: Specter1 defends the joint design's Tripwire that switches off
+statement: Specter1 defends the Core 10 design's Tripwire that switches off
   elliptic-curve spending. They argue it coerces no one, since owners keep their
   SHRINCS path. In their view, disabling a broken signature path only stops
   impersonators.

@@ -3,7 +3,7 @@ debate: ecc-break
 approach: joint
 stance: concept-ack
 statement: Pieter Wuille prefers a mandatory tripwire covering all secp521r1
-  usage, as in the joint design, so that disabling is expected and a sudden
+  usage, as in the Core 10 design, so that disabling is expected and a sudden
   break does not force confiscation or an ecosystem split.
 subject:
   name: Pieter Wuille

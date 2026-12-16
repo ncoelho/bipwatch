@@ -4,7 +4,7 @@ approach: joint
 stance: nack
 parts:
   - switch-off
-statement: shinobi objects to the joint design's mandatory Tripwire and its
+statement: shinobi objects to the Core 10 design's mandatory Tripwire and its
   removal of secp256k1 from the new output type. They argue that, with no
   factual information about the threat, the prudent course is to add options
   rather than take them away, and that forcing this choice at the consensus

@@ -4,7 +4,7 @@ approach: joint
 stance: nack
 parts:
   - switch-off
-statement: kloaec opposes the joint design, objecting that secp256k1 is not
+statement: kloaec opposes the Core 10 design, objecting that secp256k1 is not
   allowed alone in the new output type and calling the mandatory Tripwire a red
   flag that would disable elliptic-curve spending for small outputs.
 subject:

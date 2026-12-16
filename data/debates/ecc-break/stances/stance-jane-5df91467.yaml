@@ -3,7 +3,7 @@ debate: ecc-break
 approach: joint
 stance: nack
 parts: []
-statement: Jane argues the joint design does not work as proposed. Jane doubts
+statement: Jane argues the Core 10 design does not work as proposed. Jane doubts
   block sizes can accommodate SHRINCS plus P-521, and suggests going straight to
   lattice-based schemes with large keys and signatures instead of a bigger
   elliptic curve.

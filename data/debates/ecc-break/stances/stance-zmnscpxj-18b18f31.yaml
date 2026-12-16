@@ -4,7 +4,7 @@ approach: joint
 stance: nack
 parts:
   - switch-off
-statement: ZmnSCPxj objects to the Tripwire in the joint design that would
+statement: ZmnSCPxj objects to the Tripwire in the Core 10 design that would
   disable elliptic-curve spending. They argue there is no public proof of any
   ECC break, even against weaker curves, so a tripwire to switch off ECC on
   secp256k1 is unjustified.

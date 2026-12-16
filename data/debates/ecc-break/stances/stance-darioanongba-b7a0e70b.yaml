@@ -4,7 +4,7 @@ approach: joint
 stance: nack
 parts:
   - switch-off
-statement: darioAnongba objects to the joint design's expectation that
+statement: darioAnongba objects to the Core 10 design's expectation that
   elliptic-curve spending will be switched off. They argue that disabling valid
   spending paths to protect Bitcoin's market value and outside confidence is
   unprecedented, and that it flips the principle of a neutral consensus layer.

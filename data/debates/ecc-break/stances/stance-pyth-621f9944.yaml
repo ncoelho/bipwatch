@@ -4,7 +4,7 @@ approach: joint
 stance: nack
 parts:
   - switch-off
-statement: pyth objects to the joint design's goal of not allowing
+statement: pyth objects to the Core 10 design's goal of not allowing
   secp256k1-only leaves so as to move off secp256k1 as soon as possible. They
   call this a conceptual NACK until there is proof that secp256k1 is really
   broken.

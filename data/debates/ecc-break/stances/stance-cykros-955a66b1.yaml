@@ -4,7 +4,7 @@ approach: joint
 stance: nack
 parts:
   - switch-off
-statement: cykros objects to the joint design leaving plain secp256k1 out of the
+statement: cykros objects to the Core 10 design leaving plain secp256k1 out of the
   new output type. They argue that this, together with two more experimental
   signing methods and larger transactions, is likely to hold back adoption of
   the address type.

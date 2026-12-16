@@ -2,7 +2,7 @@ id: stance-jonas-nick-4d9cb5f4
 debate: ecc-break
 approach: joint
 stance: approach-ack
-statement: Jonas Nick defends the joint design's position that elliptic-curve
+statement: Jonas Nick defends the Core 10 design's position that elliptic-curve
   script leaves in the new output type should be disableable. They argue the
   Tripwire sets the expectation that such leaves can be switched off at any
   time, so disabling them would not count as confiscation.

@@ -4,7 +4,7 @@ approach: joint
 stance: nack
 parts:
   - switch-off
-statement: niftynei objects to the mandatory ECC tripwire in the joint design
+statement: niftynei objects to the mandatory ECC tripwire in the Core 10 design
   and calls it unnecessary. Their reasoning is that a user whose faulty wallet
   left out any post-quantum leaf would find their funds effectively burned once
   the tripwire fires, whereas a weakened but still-enabled scheme leaves better

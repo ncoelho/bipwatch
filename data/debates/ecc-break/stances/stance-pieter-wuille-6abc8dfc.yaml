@@ -2,7 +2,7 @@ id: stance-pieter-wuille-6abc8dfc
 debate: ecc-break
 approach: joint
 stance: approach-ack
-statement: Pieter Wuille, a co-author of the joint design, defends its
+statement: Pieter Wuille, a co-author of the Core 10 design, defends its
   structure. Pieter Wuille argues for P-521 in the short term with SHRINCS as
   the mandatory backup branch, and for an expected disabling with a tripwire so
   that P-521 does not become a permanent assumption and everyone is pushed to

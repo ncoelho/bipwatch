@@ -6,7 +6,7 @@ condition: The set of allowed leaf combinations is cut from five to two, P-521 +
   secp256k1 for everyday spending and SHRINCS + secp256k1 as the post-quantum
   fallback.
 parts: []
-statement: Specter1 welcomes the joint design's additive secp256k1 hybrids and
+statement: Specter1 welcomes the Core 10 design's additive secp256k1 hybrids and
   its tripwire. Specter1 objects to the growing number of leaf combinations,
   which they say add consensus code, audit surface and fingerprinting risk. They
   propose only two leaves, each paired with secp256k1, so that a bug in a new
