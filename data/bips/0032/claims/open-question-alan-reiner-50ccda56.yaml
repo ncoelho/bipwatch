@@ -1,0 +1,30 @@
+id: open-question-alan-reiner-50ccda56
+bip: 32
+kind: open-question
+status: open
+area: coordination
+part_of: BIP 45
+statement: "Agree on one standard path layout for multisig HD wallets that keeps
+  cosigners from generating colliding addresses: BIP 45's per-cosigner branch
+  merged with BIP 44, or Alan Reiner's 2N change-branch scheme."
+subject:
+  name: Alan Reiner
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/552734CB.4070903@gmail.com/
+  type: mailing-list
+  title: Request For Discussion / BIP number - Multi-Currency Hierarchy For Use In
+    Multisignature Deterministic Wallets
+  date: 2015-04-10
+  retrieved: 2026-12-16
+  quote: |-
+    it would be nice to have a standard
+    everyone agrees to.  BIP44 vs original-BIP32 doesn't really matter since
+    you only transfer the account branches, but this particular decision
+    with how the consigners avoid "collisions" does affect it.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null

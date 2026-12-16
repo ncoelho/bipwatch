@@ -1,0 +1,28 @@
+id: objection-thomas-voegtlin-332bc64a
+bip: 32
+kind: objection
+status: open
+area: design
+part_of: BIP 39
+statement: BIP39's checksum depends on a fixed wordlist even though key
+  derivation hashes the phrase, so the scheme gets neither wordlist flexibility
+  nor Shamir secret sharing; the checksum design should be reconsidered.
+subject:
+  name: Thomas Voegtlin
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/550057FD.6030402@electrum.org/
+  type: mailing-list
+  title: Electrum 2.0 has been tagged
+  date: 2015-03-11
+  retrieved: 2026-12-16
+  quote: |-
+    The BIP39 checksum uses (1), and it does requires a fixed
+    wordlist. This is just plainly inconsistent. As a result, you have
+    neither wordlist flexibility, nor Shamir secret sharing.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null

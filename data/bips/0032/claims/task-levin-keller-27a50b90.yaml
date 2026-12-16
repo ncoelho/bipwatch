@@ -1,0 +1,27 @@
+id: task-levin-keller-27a50b90
+bip: 32
+kind: task
+status: open
+area: design
+part_of: xpub export format
+statement: "Decide which parameters the xpub export format should carry: a
+  required gap limit, plus optional derivation path, subchain indices for
+  external and internal use, and creation date as a unix timestamp."
+subject:
+  name: Levin Keller
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAG86ZOzt2q4eF8YrPjV6POVkawFAC+Co4n_eZ=rQo2BgMtVn8g@mail.gmail.com/
+  type: mailing-list
+  title: Export format for xpub
+  date: 2015-02-03
+  retrieved: 2026-12-16
+  quote: |-
+    bitcoin-pub-export:xpub[gibberish]?gaplimit=[number]&path=[path in
+    derivation tree]&subchains=[numbers]&creationdate=[unixtimestamp]
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null

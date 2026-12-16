@@ -1,0 +1,29 @@
+id: objection-jochen-hoenicke-ac1ed86c
+bip: 32
+kind: objection
+status: open
+area: design
+statement: "Replace the rule that invalid derived keys are skipped with a
+  deterministic retry: re-hash with different input until a valid key is found,
+  in the child derivation functions and in master key generation. Skipping
+  pushes error handling onto applications and leaves it unclear what to do when
+  an intermediate node such as m/44' is invalid."
+subject:
+  name: Jochen Hoenicke
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/5717AF19.1030102@gmail.com/
+  type: mailing-list
+  title: Proposal to update BIP-32
+  date: 2016-04-20
+  retrieved: 2026-12-16
+  quote: |-
+    BIP-32 is hard to use right (due to its requirement to skip
+    addresses).  This proposal suggests a modification such that the
+    difficulty can be encapsulated in the library.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null

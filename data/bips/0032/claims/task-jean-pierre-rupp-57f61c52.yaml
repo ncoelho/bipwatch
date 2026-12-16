@@ -1,0 +1,28 @@
+id: task-jean-pierre-rupp-57f61c52
+bip: 32
+kind: task
+status: open
+area: writing
+part_of: BIP 45
+statement: Add a note to BIP 45 warning that reusing the same m/45' extended
+  public key across multiple multisig accounts reuses public keys, degrading
+  privacy and weakening protection against poor signature nonces.
+subject:
+  name: Jean-Pierre Rupp
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/560FCD30.9020902@haskoin.com/
+  type: mailing-list
+  title: New BIP32 structure for P2SH multisig wallets [BIP-45]
+  date: 2015-10-03
+  retrieved: 2026-12-16
+  quote: |-
+    I suggest that privacy & potential security degradation due to increased
+    public key reuse in the case of users with multiple multisig accounts
+    should get a mention in the BIP-45 document.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null

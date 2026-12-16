@@ -1,0 +1,25 @@
+id: open-question-pavol-rusnak-daf95443
+bip: 32
+kind: open-question
+status: open
+area: design
+part_of: xpub export format
+statement: Decide whether the xpub export format should describe how addresses
+  are discovered (which chains to scan and what gap limit to use, e.g.
+  ?t=01&g=20) instead of naming the derivation scheme with ?h=bip32.
+subject:
+  name: Pavol Rusnak
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/54CF9016.5070206@gk2.sk/
+  type: mailing-list
+  title: Export format for xpub
+  date: 2015-02-02
+  retrieved: 2026-12-16
+  quote: What do you thing about changing ?h=bip32 to something like
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-16
+  reviewed_by: null
