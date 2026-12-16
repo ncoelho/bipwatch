@@ -69,6 +69,50 @@ path_stages:
     label: Tripwire trips
   - key: broken
     label: Curve broken
+playground:
+  paths:
+    - key: secp
+      name: secp256k1
+      kind: curve
+      secp_only: true
+    - key: p521
+      name: P-521
+      kind: curve
+    - key: p521-secp
+      name: P-521 + secp
+      kind: curve
+    - key: decaf448
+      name: Decaf448
+      kind: curve
+    - key: secp-shrincs
+      name: secp + SHRINCS
+      kind: hybrid
+    - key: shrincs
+      name: SHRINCS
+      kind: hash
+    - key: rescue
+      name: Rescue key
+      kind: rescue
+    - key: vault
+      name: Vault rescue
+      kind: vault
+  moments:
+    today:
+      label: Today
+      text: >-
+        The new output type is live. Any one of your coin's paths can spend it,
+        so the coin is only as safe as its weakest path.
+    tripwire:
+      label: A Tripwire trips
+      text: >-
+        Someone signs for a Tripwire key that nobody should be able to sign
+        for: public proof that a curve is broken. Each proposal reacts in its
+        own way, or not at all.
+    broken:
+      label: secp256k1 broken quietly
+      text: >-
+        An attacker can now sign for any secp256k1 key. They spend quietly
+        instead of tripping a wire, so nothing gets switched off.
 approaches:
   - id: joint
     name: Core 10 design
@@ -160,6 +204,11 @@ approaches:
         by: reardencode
         url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/62
         stance: against
+    playground:
+      paths: [p521, p521-secp, shrincs]
+      blocked:
+        secp: Plain secp256k1 is only allowed paired with P-521 here.
+      tripwire: all
   - id: hashcover
     name: Hashcover
     by: [jamesob, reardencode, jonatack, rijndael, portlandhodl]
@@ -238,6 +287,11 @@ approaches:
         by: gmaxwell
         url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/12
         stance: against
+    playground:
+      paths: [secp, secp-shrincs, shrincs]
+      blocked:
+        p521: No bigger curve in this proposal.
+      tripwire: none
   - id: opt-in-tripwire
     name: Opt-in Tripwire
     by: [erickcestari, '0300dbdd1b', nothingmuch]
@@ -308,6 +362,9 @@ approaches:
         by: '0300dbdd1b'
         url: https://delvingbitcoin.org/t/some-thoughts-on-tripwire/3527/1
         stance: describes
+    playground:
+      paths: [secp, p521, p521-secp, shrincs]
+      tripwire: opt-in
   - id: two-phases
     name: Two phases
     by: [pyth]
@@ -374,6 +431,11 @@ approaches:
         by: shinobi
         url: https://delvingbitcoin.org/t/a-two-phases-approach-to-the-potential-cryptography-upgrade/3495/4
         stance: against
+    playground:
+      paths: [secp, rescue]
+      blocked:
+        shrincs: SHRINCS checks only start in a second soft fork, through the rescue key.
+      tripwire: none
   - id: curve-first
     name: Bigger curve first
     by: [sjors, pinheadmz]
@@ -436,6 +498,11 @@ approaches:
         by: real-or-random
         url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/48
         stance: against
+    playground:
+      paths: [secp, p521, p521-secp]
+      blocked:
+        shrincs: SHRINCS comes in a later soft fork here.
+      tripwire: none
   - id: simply-modernized
     name: Golditree
     by: [dr-orlovsky]
@@ -506,6 +573,11 @@ approaches:
         by: dr-orlovsky
         url: https://delvingbitcoin.org/t/golditree-a-modular-non-coercive-soft-fork-proposal-for-hardening-bitcoin-cryptography-6-draft-bips-bip-54/3663/1
         stance: describes
+    playground:
+      paths: [secp, decaf448, shrincs]
+      blocked:
+        p521: Golditree uses Decaf448 instead of P-521.
+      tripwire: none
   - id: pq-delegation
     name: Hidden PQ delegation
     by: [moonsettler]
@@ -559,6 +631,9 @@ approaches:
         by: moonsettler
         url: https://delvingbitcoin.org/t/hiding-pqc-delegation-in-ec-private-keys/3665/1
         stance: describes
+    playground:
+      paths: [secp, shrincs]
+      tripwire: delegated
   - id: tripwire-vault
     name: Tripwire Vault
     by: [light]
@@ -608,6 +683,9 @@ approaches:
         by: light
         url: https://delvingbitcoin.org/t/tripwire-vault-an-application-layer-opt-in-mechanism-for-disabling-ecc-spending-paths/3698/1
         stance: describes
+    playground:
+      paths: [secp, p521, shrincs, vault]
+      tripwire: vault
 settled:
   - text: The new output type commits to a tree of scripts with no key path, as in BIP 360, and SHRINCS is the hash-based fallback.
     quote:

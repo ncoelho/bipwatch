@@ -1,6 +1,7 @@
 ---
 import { loadDebateStances, type Debate } from '@bipwatch/data';
 import DebatePositions from './DebatePositions.astro';
+import DebatePlayground from './DebatePlayground.astro';
 import SentimentBar from './SentimentBar.astro';
 import ApproachPath from './ApproachPath.astro';
 import PositionDialog from './explorer/PositionDialog.astro';
@@ -110,6 +111,8 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
         ? <>Bars count the people who stated a position on each approach, by their latest one (<a href="#positions">where people stand</a>). Approaches nobody took a position on show a reading of the replies instead.</>
         : 'How each approach was received is a reading of the replies in its threads, not a count.'}</p>
     </section>
+
+    {d.playground && <DebatePlayground debate={d} order={ordered} />}
 
     <section aria-label="Settled and open" class="two">
       <div class="checks">
