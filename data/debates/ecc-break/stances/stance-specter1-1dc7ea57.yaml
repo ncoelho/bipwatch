@@ -1,0 +1,24 @@
+id: stance-specter1-1dc7ea57
+debate: ecc-break
+approach: joint
+stance: approach-ack
+statement: Specter1 supports the Core 10 update that allows secp256k1 only when
+  paired with P-521. They call it a reasonable compromise that keeps secp256k1
+  as part of a user's security without relying on it alone.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/63
+  type: forum
+  title: Why Bitcoin needs to move off secp256k1 quickly
+  date: 2026-12-16
+  retrieved: 2026-12-17
+  quote: The P-521 + secp256k1 hybrid seems like a pretty reasonable compromise to
+    me. You get to keep secp256k1 as part of your security without having to
+    rely on it alone.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

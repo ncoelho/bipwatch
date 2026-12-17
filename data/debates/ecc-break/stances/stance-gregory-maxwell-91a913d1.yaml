@@ -1,0 +1,28 @@
+id: stance-gregory-maxwell-91a913d1
+debate: ecc-break
+approach: hashcover
+stance: nack
+parts:
+  - no-curve
+statement: Gregory Maxwell disagrees with leaving out a stronger elliptic curve.
+  Gregory Maxwell argues that adding one needs no justification from rumors,
+  because cryptosystems break and high-value, rarely moved coins would benefit,
+  and says Bitcoin should have added one long ago.
+subject:
+  name: Gregory Maxwell
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/48
+  type: forum
+  title: "Hashcover: safeguard ECC break with mimimal change"
+  date: 2026-12-16
+  retrieved: 2026-12-17
+  quote: I don't view inclusion of a stronger curve as requiring any justification
+    based on rumors. Cryptosystems break-- and the stability of prime field ecc
+    has been a total abnormality--, Bitcoin should have added a stronger option
+    LONG ago
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

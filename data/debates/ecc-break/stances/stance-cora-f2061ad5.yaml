@@ -1,0 +1,23 @@
+id: stance-cora-f2061ad5
+debate: ecc-break
+approach: curve-first
+stance: concept-ack
+statement: Cora points to a new classical attack paper on elliptic-curve
+  discrete logarithms and argues that secp256k1 is especially exposed to it.
+  Cora concludes that Bitcoin needs to switch to the bigger P-521 curve.
+subject:
+  name: cora
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/61
+  type: forum
+  title: Why Bitcoin needs to move off secp256k1 quickly
+  date: 2026-12-16
+  retrieved: 2026-12-17
+  quote: hopefully this is enough for folks to realize secp256k1 and similar
+    curves are deeply problematic, and why we need to switch to P-521.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

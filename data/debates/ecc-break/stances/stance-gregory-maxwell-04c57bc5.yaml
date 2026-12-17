@@ -1,0 +1,28 @@
+id: stance-gregory-maxwell-04c57bc5
+debate: ecc-break
+approach: hashcover
+stance: nack
+parts:
+  - no-curve
+statement: Gregory Maxwell objects to Hashcover leaving out a bigger elliptic
+  curve. They argue this would force everyone worried about secp256k1 onto very
+  large hash-based signatures, whose traffic would use up the capacity needed
+  for coins to move, when small, secure curve-based options should be offered
+  instead.
+subject:
+  name: Gregory Maxwell
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/44
+  type: forum
+  title: "Hashcover: safeguard ECC break with mimimal change"
+  date: 2026-12-16
+  retrieved: 2026-12-17
+  quote: In lieu of granting people a large curve which many (if not all!) want to
+    use, you'd prefer to force all concerned with k1's security onto gigantic
+    signatures
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

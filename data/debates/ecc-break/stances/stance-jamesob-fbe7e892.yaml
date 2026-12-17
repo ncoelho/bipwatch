@@ -1,0 +1,23 @@
+id: stance-jamesob-fbe7e892
+debate: ecc-break
+approach: hashcover
+stance: concept-ack
+statement: jamesob defends Hashcover as a minimal change made now, while
+  information about the threat is poor. They are open to adding P-521 later, but
+  do not want new cryptography rushed in on the strength of rumors.
+subject:
+  name: jamesob
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/45
+  type: forum
+  title: "Hashcover: safeguard ECC break with mimimal change"
+  date: 2026-12-16
+  retrieved: 2026-12-17
+  quote: The whole point is a minimal change *now*, in an environment where
+    there's no good information.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null
