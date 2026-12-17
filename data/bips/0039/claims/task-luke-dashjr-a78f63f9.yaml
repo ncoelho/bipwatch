@@ -1,0 +1,24 @@
+id: task-luke-dashjr-a78f63f9
+bip: 39
+kind: task
+status: addressed
+area: writing
+statement: Move the list of BIP 39 wordlists out of the BIP text into a separate
+  index document (bip-0039-wordlists.md) so new wordlists don't require revising
+  the BIP.
+subject:
+  name: Luke Dashjr
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/92#issuecomment-52299865
+  type: github
+  title: BIP0039 Added Japanese wordlist
+  date: 2014-08-15
+  retrieved: 2026-12-17
+  quote: Maybe there should be a separate index of word lists (bip-0039-wordlists.md?)
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

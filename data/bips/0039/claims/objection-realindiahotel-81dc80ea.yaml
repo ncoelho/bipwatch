@@ -1,0 +1,29 @@
+id: objection-realindiahotel-81dc80ea
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: chinese wordlist
+statement: Resolve the ambiguity where a mnemonic made only of words shared by
+  the simplified and traditional Chinese wordlists cannot be identified as one
+  or the other, for example by regenerating traditional mnemonics until they
+  contain at least one traditional-only word.
+subject:
+  name: realindiahotel
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/114#issuecomment-67572830
+  type: github
+  title: Update bip-0039-wordlists.md
+  date: 2014-12-18
+  retrieved: 2026-12-17
+  quote: there is no way to determine from the mnemonic if it is a simplified or
+    traditional one as the characters are common in both sets. Do you see what I
+    mean? I propose that we force one traditional char in all generated
+    traditional mnemonics.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

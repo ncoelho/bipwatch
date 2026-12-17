@@ -1,0 +1,26 @@
+id: open-question-bip39jp-50aba95f
+bip: 39
+kind: open-question
+status: addressed
+area: design
+part_of: japanese wordlist
+statement: Decide whether Japanese mnemonics should separate words with the
+  ideographic space rather than the ASCII space, and whether that choice affects
+  seed derivation.
+subject:
+  name: bip39JP
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/92#issuecomment-52299739
+  type: github
+  title: BIP0039 Added Japanese wordlist
+  date: 2014-08-15
+  retrieved: 2026-12-17
+  quote: Does anyone have any comment on the separating by UTF-8 ideographic space
+    and not ascii space?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

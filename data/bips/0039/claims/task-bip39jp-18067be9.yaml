@@ -1,0 +1,24 @@
+id: task-bip39jp-18067be9
+bip: 39
+kind: task
+status: open
+area: writing
+statement: Document the word separator for each wordlist, for example the
+  ideographic space used by the Japanese list, in a table in the wordlists file.
+subject:
+  name: bip39JP
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/92#issuecomment-52402508
+  type: github
+  title: BIP0039 Added Japanese wordlist
+  date: 2014-08-16
+  retrieved: 2026-12-17
+  quote: maybe the wordlists.md file will require a table for the wordlists
+    including info of the separator.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

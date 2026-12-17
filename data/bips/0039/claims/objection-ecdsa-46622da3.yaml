@@ -1,0 +1,25 @@
+id: objection-ecdsa-46622da3
+bip: 39
+kind: objection
+status: addressed
+area: design
+statement: Decide whether whitespace should be stripped from the mnemonic before
+  hashing it to a seed, given that keeping spaces may confuse Chinese and
+  Japanese users.
+subject:
+  name: ecdsa
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/92#issuecomment-55272505
+  type: github
+  title: BIP0039 Added Japanese wordlist
+  date: 2014-09-11
+  retrieved: 2026-12-17
+  quote: I think it is better to remove them before hashing, because it might
+    confuse chinese and japanese users.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

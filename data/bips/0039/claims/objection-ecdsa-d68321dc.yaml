@@ -1,0 +1,26 @@
+id: objection-ecdsa-d68321dc
+bip: 39
+kind: objection
+status: addressed
+area: design
+statement: Decide whether whitespace should be stripped from the mnemonic before
+  seed derivation so that Japanese and Chinese users who omit spaces still get
+  the same seed.
+subject:
+  name: ecdsa
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/92#issuecomment-55258804
+  type: github
+  title: BIP0039 Added Japanese wordlist
+  date: 2014-09-11
+  retrieved: 2026-12-17
+  quote: I think whitespaces should be stripped off the mnemonic string before it
+    is hashed. This would make the seed tolerant to japanese/chinese users
+    forgetting to type the whitespaces.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

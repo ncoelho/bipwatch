@@ -1,0 +1,24 @@
+id: task-wladimir-j-van-der-laan-661f1dbf
+bip: 39
+kind: task
+status: addressed
+area: review
+part_of: spanish wordlist
+statement: Have a BIP 39 author review the proposed Spanish wordlist addition.
+subject:
+  name: Wladimir J. van der Laan
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/100#issuecomment-59170175
+  type: github
+  title: BIP0039 added Spanish wordlist
+  date: 2014-10-15
+  retrieved: 2026-12-17
+  quote: Paging @voisine as (one of) the authors of BIP39, can you have a look at
+    this change?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

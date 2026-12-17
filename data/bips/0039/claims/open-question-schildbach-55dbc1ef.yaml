@@ -1,0 +1,27 @@
+id: open-question-schildbach-55dbc1ef
+bip: 39
+kind: open-question
+status: open
+area: design
+statement: Specify whether and how whitespace in a mnemonic is normalized before
+  seed derivation, for example collapsing consecutive Unicode whitespace to a
+  single space and trimming leading and trailing whitespace.
+subject:
+  name: schildbach
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/92#issuecomment-55384004
+  type: github
+  title: BIP0039 Added Japanese wordlist
+  date: 2014-09-12
+  retrieved: 2026-12-17
+  quote: For those languages we keep whitespaces, will they be normalized somehow?
+    E.g. one or more consecutive Unicode whitespace characters replaced by a
+    single regular space, and any whitespace at start or end or the phrase
+    stripped?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

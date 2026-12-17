@@ -1,0 +1,24 @@
+id: objection-y75qmo-4bb1962f
+bip: 39
+kind: objection
+status: addressed
+area: design
+statement: Avoid removing spaces from the mnemonic before deriving the seed,
+  because different word sequences (e.g. "act orange lend" and "actor angel
+  end") would collapse to the same string and produce the same seed.
+subject:
+  name: Y75QMO
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/92#issuecomment-55274626
+  type: github
+  title: BIP0039 Added Japanese wordlist
+  date: 2014-09-11
+  retrieved: 2026-12-17
+  quote: Removing spaces can be dangerous.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

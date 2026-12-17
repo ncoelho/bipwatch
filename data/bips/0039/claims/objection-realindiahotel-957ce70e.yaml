@@ -1,0 +1,27 @@
+id: objection-realindiahotel-957ce70e
+bip: 39
+kind: objection
+status: addressed
+area: testing
+part_of: japanese wordlist
+statement: Decide whether the Japanese wordlist test vectors should use ASCII
+  spaces matching normalized output instead of ideographic spaces that require
+  manipulation before tests pass.
+subject:
+  name: realindiahotel
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/130#issuecomment-67734689
+  type: github
+  title: "BIP39: Clarify necessity for ideographic spaces."
+  date: 2014-12-20
+  retrieved: 2026-12-17
+  quote: Make the test vectors with ASCII space as is expected by the output and
+    simply leave the comment about displaying the mnemonic with ideographic
+    space there.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

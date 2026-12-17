@@ -1,0 +1,25 @@
+id: open-question-y75qmo-7435cbe5
+bip: 39
+kind: open-question
+status: open
+area: design
+statement: Specify, for each wordlist language, whether whitespace should be
+  removed from the passphrase before seed derivation (e.g. Japanese versus
+  English or Spanish).
+subject:
+  name: Y75QMO
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/92#issuecomment-55383772
+  type: github
+  title: BIP0039 Added Japanese wordlist
+  date: 2014-09-12
+  retrieved: 2026-12-17
+  quote: Should be clear for each language if spaces should be removed from the
+    password as well.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

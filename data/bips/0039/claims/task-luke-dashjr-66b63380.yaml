@@ -1,0 +1,24 @@
+id: task-luke-dashjr-66b63380
+bip: 39
+kind: task
+status: addressed
+area: writing
+statement: Move wordlist management out of the BIP 39 text into a separate
+  document so the BIP can leave Draft before every language has a wordlist.
+subject:
+  name: Luke Dashjr
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/92#issuecomment-52328265
+  type: github
+  title: BIP0039 Added Japanese wordlist
+  date: 2014-08-15
+  retrieved: 2026-12-17
+  quote: I can see it being desirable to move it beyond Draft before every
+    language has a word list...
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

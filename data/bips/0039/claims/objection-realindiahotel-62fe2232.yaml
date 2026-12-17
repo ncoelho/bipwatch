@@ -1,0 +1,28 @@
+id: objection-realindiahotel-62fe2232
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: chinese wordlist
+statement: Address the 1275 words shared between the simplified and traditional
+  Chinese wordlists, which make it hard to tell which list a mnemonic came from
+  when auto-detecting language.
+subject:
+  name: realindiahotel
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/114#issuecomment-67598940
+  type: github
+  title: Update bip-0039-wordlists.md
+  date: 2014-12-19
+  retrieved: 2026-12-17
+  quote: There is exactly 1275 words shared common between the cn-simplified and
+    cn-traditional wordlists posted here, well over half of each wordlist making
+    the odds of deriving mnemonics that are simplified/traditional
+    indeterminate, very feasible.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

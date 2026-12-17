@@ -1,0 +1,27 @@
+id: task-realindiahotel-b869a1a9
+bip: 39
+kind: task
+status: open
+area: design
+part_of: chinese wordlist
+statement: Ensure that words shared by the Chinese Simplified and Chinese
+  Traditional wordlists sit at the same index in both lists, so a mnemonic maps
+  to the same entropy whichever list is detected.
+subject:
+  name: realindiahotel
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/114#issuecomment-67619605
+  type: github
+  title: Update bip-0039-wordlists.md
+  date: 2014-12-19
+  retrieved: 2026-12-17
+  quote: as long as the Chinese Simplified words that match the Chinese
+    Traditional words are in the exact same position in each wordlist, the
+    entropy bytes should be same no matter which language is used
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

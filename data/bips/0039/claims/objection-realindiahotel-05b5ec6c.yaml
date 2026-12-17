@@ -1,0 +1,28 @@
+id: objection-realindiahotel-05b5ec6c
+bip: 39
+kind: objection
+status: open
+area: ux
+part_of: chinese wordlist
+statement: Address that wallets cannot reliably auto-detect whether a mnemonic
+  uses the Chinese Simplified or Traditional wordlist, because a mnemonic may
+  contain only words shared by both lists, and consider documenting this in the
+  spec.
+subject:
+  name: realindiahotel
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/114#issuecomment-67478520
+  type: github
+  title: Update bip-0039-wordlists.md
+  date: 2014-12-18
+  retrieved: 2026-12-17
+  quote: But it may well be worth mentioning this in the spec? But then I just
+    realise it is possible to create pure chinese simplified string even when
+    targeting traditional so that doesn't solve,
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null
