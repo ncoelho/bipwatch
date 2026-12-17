@@ -1,0 +1,30 @@
+id: stance-antoine-poinsot-4f8803e2
+bip: 32
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/921
+  title: "added test vector #5 for invalid extended keys"
+statement: Antoine Poinsot approved the change adding test vector 5 for invalid
+  extended keys to BIP 32, noting he implemented it in python-bip32, which had
+  been too lax in parsing.
+subject:
+  name: Antoine Poinsot
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/921#issuecomment-910091028
+  type: github
+  title: "added test vector #5 for invalid extended keys"
+  date: 2021-09-01
+  retrieved: 2026-12-17
+  quote: |-
+    ACK
+
+    Implemented in python-bip32, which was too lax on parsing.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

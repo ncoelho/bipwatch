@@ -1,0 +1,30 @@
+id: stance-nym-zone-16bcc7b3
+bip: 32
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/581
+  title: Add a sentence explaining a risk with unsecure money receivers.
+statement: nym-zone opposed adding a sentence to BIP 32 warning that someone who
+  compromises a webserver can divert payments to their own address. They argued
+  this is an elementary general fact, not specific to BIP 32 or Bitcoin, and
+  stating it would make the standard look dumb.
+subject:
+  name: nym-zone
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/581#issuecomment-355903657
+  type: github
+  title: Add a sentence explaining a risk with unsecure money receivers.
+  date: 2018-01-08
+  retrieved: 2026-12-17
+  quote: This is not a BIP 32-specific or Bitcoin-specific issue.  To explain such
+    an elementary general fact in the standard would make the standard look
+    dumb, and insult the intelligence of the reader.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: stance-schildbach-04bd22f6
+bip: 32
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/497
+  title: "BIP 32: Test vectors for leading zeros"
+statement: schildbach approved the change adding a BIP 32 test vector for keys
+  with leading zeros, having added the same test vector to bitcoinj.
+subject:
+  name: schildbach
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/497#issuecomment-282479094
+  type: github
+  title: "BIP 32: Test vectors for leading zeros"
+  date: 2017-02-25
+  retrieved: 2026-12-17
+  quote: ACK. I just added this test vector to bitcoinj
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

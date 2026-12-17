@@ -1,0 +1,26 @@
+id: stance-braydonf-0f908374
+bip: 32
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/497
+  title: "BIP 32: Test vectors for leading zeros"
+statement: braydonf approved the change adding BIP 32 test vectors for keys with
+  leading zeros, noting the vectors were also added to bitcore-lib.
+subject:
+  name: braydonf
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/497#issuecomment-283277875
+  type: github
+  title: "BIP 32: Test vectors for leading zeros"
+  date: 2017-03-01
+  retrieved: 2026-12-17
+  quote: ACK. Also added in https://github.com/bitpay/bitcore-lib/pull/97
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null
