@@ -1,0 +1,16 @@
+id: ev-implementation-jonathanbulkeley-4c7be99a
+idea: bounded-irreversible-loss-for-exposed
+kind: implementation
+note: jonathanbulkeley reports commits that fix the flaw Faycal found and add
+  the §19 v2.5 changes, with the attack case added as a test.
+by: jonathanbulkeley
+source:
+  url: https://delvingbitcoin.org/t/what-survives-an-elliptic-curve-break-ownership-recovery-and-migration-of-existing-coins/3637/29
+  date: 2026-12-17
+  quote: "Both fixes are in: main `e645986` (revision 8.5.2: committed carriers
+    must verify against their declared prevouts, and U must be signed
+    SIGHASH_ALL in whole-transaction evidence)"
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null
