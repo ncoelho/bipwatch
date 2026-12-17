@@ -14,7 +14,7 @@ import { basename, join, resolve } from 'node:path';
 import { parse } from 'yaml';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
-import { canonicalName, evidenceKinds, findDataDir, folderFor, loadPeople } from './index.ts';
+import { WALKTHROUGH_TOKENS, canonicalName, evidenceKinds, findDataDir, folderFor, loadPeople, walkthroughTokenRe } from './index.ts';
 import type { BipRecord, Claim, Fixes, NeedsAssessment, Road, Topics, LeadStory, Debate, DebateStance, Idea, IdeaEvidence, IdeaScreen } from './types.ts';
 
 type Level = 'error' | 'warn';
@@ -334,6 +334,65 @@ if (existsSync(leadDir)) {
   }
 }
 
+/**
+ * A debate's walkthrough: step keys unique, every reference resolves, every
+ * {token} is known and names something that exists, and every step quote is
+ * one already in the debate (so npm run debate-quotes covers it).
+ */
+function checkWalkthrough(d: Debate, file: string) {
+  const w = d.walkthrough!;
+  const stages = new Set((d.path_stages ?? []).map((x) => x.key));
+  if (!d.playground) report('error', file, 'a walkthrough needs a playground');
+  for (const k of ['today', 'tripwire', 'broken']) if (!stages.has(k)) report('error', file, `a walkthrough needs path stage "${k}"`);
+  const steps = w.steps.map((s) => s.key);
+  if (new Set(steps).size !== steps.length) report('error', file, 'walkthrough step keys repeat');
+  for (const l of w.learn) if (!steps.includes(l.after)) report('error', file, `walkthrough learn "${l.text}" is after unknown step "${l.after}"`);
+  const pathKeys = new Set((d.playground?.paths ?? []).map((x) => x.key));
+  const withPlayground = new Set(d.approaches.filter((a) => a.playground).map((a) => a.id));
+  const ids = new Set(d.approaches.map((a) => a.id));
+  const positions = new Set(d.spectrum.positions.map((p) => p.key));
+  const sameQuote = (q: { text: string; url: string }) => (x?: { text: string; url: string }) => !!x && x.text === q.text && x.url === q.url;
+  const known = [
+    ...d.approaches.flatMap((a) => [...a.quotes, ...Object.values(a.path ?? {}).map((st) => st.quote)]),
+    ...d.settled.map((p) => p.quote),
+    ...d.open.map((p) => p.quote),
+  ];
+  const tokens = (where: string, text: string) => {
+    for (const m of text.matchAll(walkthroughTokenRe())) {
+      const [all, name, arg] = m;
+      if (!(name! in WALKTHROUGH_TOKENS)) { report('error', file, `walkthrough ${where}: unknown token ${all}`); continue; }
+      const takes = WALKTHROUGH_TOKENS[name as keyof typeof WALKTHROUGH_TOKENS];
+      const ok = takes === null ? arg === undefined
+        : takes === 'all' ? arg === 'all'
+        : takes === 'approach' ? !!arg && ids.has(arg)
+        : takes === 'approach-or-all' ? !!arg && (arg === 'all' || ids.has(arg))
+        : !!arg && positions.has(arg);
+      if (!ok) report('error', file, `walkthrough ${where}: token ${all} does not resolve`);
+    }
+    if (/[{}]/.test(text.replace(walkthroughTokenRe(), ''))) report('error', file, `walkthrough ${where}: a brace outside a token`);
+  };
+  tokens('title', w.title);
+  tokens('subtitle', w.subtitle);
+  for (const s of w.steps) {
+    const at = `step "${s.key}"`;
+    s.body.forEach((p, i) => tokens(`${at} body ${i + 1}`, p));
+    if (s.callout) {
+      tokens(`${at} callout title`, s.callout.title);
+      s.callout.lines.forEach((l, i) => tokens(`${at} callout line ${i + 1}`, l.text));
+    }
+    if (s.quote && !known.some(sameQuote(s.quote))) report('error', file, `walkthrough ${at}: its quote is not one found elsewhere in the debate (same text and url)`);
+    if (s.approach && !withPlayground.has(s.approach)) report('error', file, `walkthrough ${at}: approach "${s.approach}" is unknown or has no playground`);
+    if (s.scene.kind === 'coin') {
+      if ('approach' in s.scene) {
+        if (!withPlayground.has(s.scene.approach)) report('error', file, `walkthrough ${at}: scene approach "${s.scene.approach}" is unknown or has no playground`);
+        if (s.approach && s.approach !== s.scene.approach) report('error', file, `walkthrough ${at}: scene approach "${s.scene.approach}" is not the step's approach "${s.approach}"`);
+      } else {
+        for (const k of s.scene.paths) if (!pathKeys.has(k)) report('error', file, `walkthrough ${at}: path "${k}" is not in the playground paths`);
+      }
+    }
+  }
+}
+
 // ---- debates (quotes are checked against the archive by npm run debate-quotes) ---
 const debateDir = join(dataDir, 'debates');
 let debateCount = 0;
@@ -378,6 +437,7 @@ if (existsSync(debateDir)) {
       const pk = d.playground.paths.map((x) => x.key);
       if (new Set(pk).size !== pk.length) report('error', rel(file), 'playground path keys repeat');
     }
+    if (d.walkthrough) checkWalkthrough(d, rel(file));
     for (const b of d.related_bips ?? []) if (!existsSync(join(dataDir, 'bips', String(b).padStart(4, '0')))) report('error', rel(file), `related BIP ${b} has no folder`);
     const stanceDir = join(debateDir, d.slug, 'stances');
     if (existsSync(stanceDir)) {

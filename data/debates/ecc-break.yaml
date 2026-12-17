@@ -113,6 +113,202 @@ playground:
       text: >-
         An attacker can now sign for any secp256k1 key. They spend quietly
         instead of tripping a wire, so nothing gets switched off.
+# The walkthrough on the debate page. {tokens} in its text are filled in at
+# build time from the approaches and stances, so no count is written here; a
+# step quote must equal one found elsewhere in this file.
+walkthrough:
+  title: What could break your coin, and the fixes on the table
+  subtitle: A claimed break of elliptic curves, the Tripwire, and the ways to answer it.
+  learn:
+    - { text: Why one curve matters for every coin, after: one-curve }
+    - { text: What every proposal already agrees on, after: new-output }
+    - { text: "What a Tripwire does, and what it can't", after: quiet-break }
+    - { text: Four ways to answer it, after: hide-second-key }
+    - { text: Where people stand, after: where-people-stand }
+  steps:
+    - key: one-curve
+      tag: setup
+      title: One curve holds every key
+      body:
+        - Every bitcoin is locked to a key on one elliptic curve, secp256k1. A signature proves you hold the key, and nobody can forge one without it.
+        - Bitcoin's safety rests on that staying true.
+      callout:
+        title: Today
+        lines:
+          - { text: every key lives on secp256k1, mark: key }
+          - { text: signatures are small and cheap }
+          - { text: nobody signs without the key }
+      scene: { kind: coin, paths: [secp], tripwire: none, moment: today, wire: none, attacker: none, secp: { label: Holds, tone: good } }
+
+    - key: claimed-break
+      tag: problem
+      title: A claimed break
+      body:
+        - In December 2026 developers began weighing a claimed cryptanalysis breakthrough against elliptic curves.
+        - If it holds, someone could sign for keys they do not own. The debate is about what a new output type should do before that day.
+      callout:
+        title: If it holds
+        lines:
+          - { text: "someone signs for keys they don't own", mark: key }
+          - { text: every secp256k1-only coin is exposed }
+          - { text: "so: what should a new output do?" }
+      scene: { kind: coin, paths: [secp], tripwire: none, moment: broken, wire: none, attacker: claim, crack: true, secp: { label: Claimed broken, tone: danger } }
+
+    - key: new-output
+      tag: settled
+      title: A new kind of output
+      body:
+        - "Every proposal starts from one shape: an output that commits to a tree of scripts with no key path, as in BIP 360. Each script is one way to spend the coin."
+        - SHRINCS, a hash-based signature that does not rely on curves, is the fallback everyone accepts.
+      quote:
+        text: The largest set of changes that nobody seems to object to is P2MR with stateless SHRINCS, optionally hybrid with secp256k1.
+        by: joostjager
+        url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/140
+      callout:
+        title: Settled so far
+        lines:
+          - { text: "a tree of scripts, no key path", mark: key }
+          - { text: SHRINCS as the hash-based fallback, mark: key }
+          - { text: "a bigger curve: still open" }
+      scene: { kind: coin, paths: [secp, p521, shrincs], tripwire: none, moment: today, wire: none, attacker: none, secp: { label: "Holds, for now", tone: neutral } }
+
+    - key: weakest-path
+      tag: concept
+      title: Only as safe as its weakest path
+      body:
+        - Any one path can spend the coin. If an attacker can sign for secp256k1, the secp256k1 path alone is enough to take the whole coin, however strong the other paths are.
+      callout:
+        title: The weakest path
+        lines:
+          - { text: "secp256k1: the attacker signs here", mark: danger }
+          - { text: "P-521: still safe" }
+          - { text: "SHRINCS: still safe" }
+      scene: { kind: coin, paths: [secp, p521, shrincs], tripwire: none, moment: broken, wire: none, attacker: real, secp: { label: Broken, tone: danger } }
+
+    - key: tripwire
+      tag: concept
+      title: The Tripwire
+      body:
+        - A Tripwire is a key that nobody should be able to sign for. A signature for it on chain is public proof that a curve is broken.
+        - When it trips, the elliptic-curve paths tied to it switch off, and coins can move only through SHRINCS.
+      callout:
+        title: Tripwire tripped
+        lines:
+          - { text: "public proof of a break, on chain", mark: key }
+          - { text: "curve paths tied to the wire: off" }
+          - { text: "SHRINCS: still spends" }
+      scene: { kind: coin, paths: [secp, p521, shrincs], tripwire: all, moment: tripwire, wire: tripped, attacker: none, secp: { label: Proven broken, tone: danger } }
+
+    - key: quiet-break
+      tag: problem
+      title: The quiet break
+      body:
+        - Whoever breaks a curve gains more by spending quietly than by signing for the Tripwire key. The wire never fires, and nothing switches off.
+      quote:
+        text: "It isn't a security mechanism in itself, as no adversary is going to trip it."
+        by: sipa
+        url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/1
+      callout:
+        title: Quiet break
+        lines:
+          - { text: the wire is never touched, mark: key }
+          - { text: "secp256k1: the attacker signs", mark: danger }
+          - { text: "a Tripwire rescues; it does not shield" }
+      scene: { kind: coin, paths: [secp, p521, shrincs], tripwire: all, moment: broken, wire: quiet, attacker: real, secp: { label: "Broken, quietly", tone: danger } }
+
+    - key: switch-off-everyone
+      tag: option
+      title: Switch it off for everyone
+      approach: joint
+      body:
+        - The Core 10 design adds P-521 for small signatures and keeps SHRINCS as the permanent base. Elliptic-curve paths are expected to switch off, by a Tripwire or a later soft fork, and plain secp256k1 is only allowed paired with P-521.
+        - "{people:joint} people have a position on it: {for:joint} for, {against:joint} against, {against_part:joint} of them against a part, not the whole. The mandatory Tripwire draws the strongest objections."
+      quote:
+        text: "The goal is getting to move off secp256k1. That won't happen by giving an option to keep using it."
+        by: sipa
+        url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/186
+      callout:
+        title: "{name:joint}"
+        lines:
+          - { text: switched off for everyone, mark: key }
+          - { text: no plain secp256k1 path }
+          - { text: "{people:joint} people: {for:joint} for, {against:joint} against" }
+      scene: { kind: coin, approach: joint }
+
+    - key: never-switch-off
+      tag: option
+      title: Never switch it off
+      approach: hashcover
+      body:
+        - "{count:never} proposals never switch elliptic curves off in the protocol. Hashcover is the smallest: the new output type plus a SHRINCS check, with plain secp256k1 still allowed."
+        - Wallets decide. A coin that keeps a secp256k1-only path stays exposed to a quiet break.
+      quote:
+        text: Hashcover is a proposal that a few of us have been working on that prepares Bitcoin for the possibility of an ECC weakness in the least invasive way.
+        by: jamesob
+        url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/1
+      callout:
+        title: Wallets decide
+        lines:
+          - { text: "{names:never}", mark: key }
+          - { text: secp256k1 stays allowed }
+          - { text: "Hashcover: {people:hashcover} people, {for:hashcover} for" }
+      scene: { kind: coin, approach: hashcover }
+
+    - key: each-coin-chooses
+      tag: option
+      title: Let each coin choose
+      approach: opt-in-tripwire
+      body:
+        - "Opt-in Tripwire keeps the wire but lets each path choose it. Paths that opt in switch off when it trips; the rest keep working."
+        - People who oppose a mandatory Tripwire raised it, and it may be where the two sides meet.
+      quote:
+        text: "I'm opposed to mandatory Tripwire, but not fundamentally opposed to an opt-in mechanism."
+        by: "0300dbdd1b"
+        url: https://delvingbitcoin.org/t/some-thoughts-on-tripwire/3527/1
+      callout:
+        title: "{name:opt-in-tripwire}"
+        lines:
+          - { text: your paths opt in to the wire, mark: key }
+          - { text: others keep working when it trips }
+          - { text: "{people:opt-in-tripwire} people: {for:opt-in-tripwire} for, {against:opt-in-tripwire} against" }
+      scene: { kind: coin, approach: opt-in-tripwire }
+
+    - key: hide-second-key
+      tag: option
+      title: Hide a second key
+      approach: pq-delegation
+      body:
+        - "Hidden PQ delegation: each key secretly commits to a post-quantum key, like a Taproot tweak. When the Tripwire trips, an elliptic-curve spend must also sign with that key."
+        - "Tripwire Vault does something similar in wallets: a presigned rescue sweeps a vault to SHRINCS once the Tripwire key is cracked."
+      quote:
+        text: Good wallet hygene is rewarded
+        by: moonsettler
+        url: https://delvingbitcoin.org/t/hiding-pqc-delegation-in-ec-private-keys/3665/1
+      callout:
+        title: Delegate or vault
+        lines:
+          - { text: curve paths stay on after the trip, mark: key }
+          - { text: but need a hidden PQ key too }
+          - { text: "{reception:pq-delegation}" }
+      scene: { kind: coin, approach: pq-delegation }
+
+    - key: where-people-stand
+      tag: evidence
+      title: Where people stand
+      body:
+        - "{people:all} people have taken a position across the approaches, in {posts:all} posts. {most_people.name} draws the most: {most_people.for} for, {most_people.against} against."
+        - "{least_opposed.name} draws the fewest objections for its size: {least_opposed.against} of {least_opposed.people}."
+      callout: null
+      scene: { kind: dots }
+
+    - key: scorecard
+      tag: recap
+      title: The scorecard
+      body:
+        - "When a Tripwire trips, every proposal keeps the coin spendable. In a quiet break, only the proposals with no plain secp256k1 path protect a coin with every path they allow; the others leave it to wallets to drop that path."
+        - "Still open: whether to switch off at all, whether plain secp256k1 is allowed, which bigger curve, and how many soft forks."
+      callout: null
+      scene: { kind: scorecard }
 approaches:
   - id: joint
     name: Core 10 design
