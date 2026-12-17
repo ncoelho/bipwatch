@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock · Public sentiment · BipWatch</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400;500;600&display=swap">
+<!--
+  Design mock for docs/plans/public-sentiment.md. Not shipped. The debate
+  dots are the real ecc-break counts on 17 Dec 2026; every reader, handle
+  and post below is made up. The "Check post" step fakes the endpoint.
+-->
+<style>
+  :root {
+    --bg: #000; --panel: #161619; --card: #202024; --inset: #1C1C20; --line: #26262B; --line-strong: #303036; --hover: #28282D;
+    --fg: #F2F2F3; --fg-2: #D4D4D8; --muted: #A1A1AA; --faint: #8A8A93;
+    --accent: #FF8F45; --accent-ink: #FFB88A; --good: #3FBF9A; --good-ink: #7FDDBF; --warn: #F5D76E; --layer: #D4CAFF;
+    --link: #9CC2FF; --nack: #FF7A6B;
+    --sans: 'Geist', ui-sans-serif, system-ui, sans-serif; --mono: 'Geist Mono', ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); padding: 32px 20px 80px; }
+  a { color: var(--link); text-decoration: none; } a:hover { color: #C8DCFF; }
+  .shell { max-width: 1200px; margin: 0 auto; }
+  .note { font: 12px/1.5 var(--mono); color: var(--faint); margin: 0 0 16px; }
+  .note b { color: var(--warn); font-weight: 600; }
+
+  /* The box, as on the debate page */
+  .panel { background: var(--panel); border: 1px solid #ffffff10; border-radius: 18px; padding: 22px 24px; }
+  .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  h2 { margin: 0; font-size: 18px; font-weight: 650; }
+  h2 .sub { font-weight: 400; color: var(--muted); font-size: 14px; }
+  .pill { font-size: 11.5px; padding: 3px 9px; border-radius: 999px; color: var(--warn); background: rgba(245,215,110,.14); }
+  .lede { margin: 8px 0 14px; font-size: 13.5px; color: var(--muted); }
+
+  .grid { --name: 170px; display: grid; grid-template-columns: var(--name) minmax(0, 7fr) minmax(0, 3fr); column-gap: 0; }
+  .colhead { display: contents; }
+  .colhead span { font: 600 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); padding: 0 0 10px; }
+  .colhead .c2 { padding-right: 16px; }
+  .colhead .c3 { padding-left: 16px; border-left: 1.5px dashed var(--line-strong); color: var(--layer); display: flex; gap: 6px; align-items: center; }
+  .colhead .c3 em { font-style: normal; color: var(--faint); font-weight: 400; letter-spacing: 0; text-transform: none; }
+  .row { display: contents; }
+  .row > div { padding: 10px 0; border-top: 1px solid var(--line); }
+  .name b { display: block; font-size: 14px; font-weight: 600; }
+  .name small { font-size: 12px; color: var(--faint); }
+  .dots { display: flex; flex-wrap: wrap; gap: 5px; align-content: flex-start; padding-right: 16px !important; padding-top: 13px !important; }
+  .d { width: 13px; height: 13px; border-radius: 50%; }
+  .d.f { background: var(--good); } .d.c { background: var(--warn); } .d.r { background: var(--layer); }
+  .d.p { box-shadow: inset 0 0 0 2px var(--nack); } .d.a { background: var(--nack); }
+  .pub { border-left: 1.5px dashed var(--line-strong); padding-left: 16px !important; display: flex; flex-wrap: wrap; gap: 5px; align-content: flex-start; padding-top: 9px !important; }
+  .empty { font-size: 12px; color: #5A5A63; padding-top: 3px; }
+  .av { width: 22px; height: 22px; border-radius: 50%; border: 0; padding: 0; cursor: pointer; display: grid; place-items: center; font: 700 9px var(--sans); color: #0A0A0B; box-shadow: 0 0 0 1.5px var(--panel); transition: transform .15s ease, box-shadow .15s ease; }
+  .av:hover, .av:focus-visible { transform: scale(1.18); box-shadow: 0 0 0 1.5px var(--panel), 0 0 0 3px var(--layer); outline: none; }
+  .more { height: 22px; padding: 0 7px; border-radius: 999px; background: var(--card); color: var(--muted); font: 600 10.5px var(--mono); border: 0; cursor: pointer; }
+
+  .foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .legend span { display: inline-flex; gap: 6px; align-items: center; }
+  .legend .d { width: 10px; height: 10px; }
+  .legend .avk { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, #9CC2FF, #D4CAFF); }
+  .share { height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid rgba(212,202,255,.35); background: rgba(184,166,255,.12); color: var(--layer); font: 600 14px var(--sans); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+  .share:hover { background: rgba(184,166,255,.2); }
+  .share span { font-size: 18px; line-height: 0; }
+
+  /* Modals */
+  dialog { border: 1px solid #ffffff10; border-radius: 18px; background: var(--panel); color: var(--fg); padding: 0; width: min(460px, calc(100vw - 24px)); }
+  dialog::backdrop { background: rgb(0 0 0 / .6); }
+  .mbar { display: flex; justify-content: space-between; align-items: center; padding: 16px 18px 0 22px; }
+  .mbar span { font: 600 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+  .x { width: 36px; height: 36px; border-radius: 10px; border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 18px; }
+  .x:hover { background: var(--hover); color: var(--fg); }
+  .mbody { padding: 10px 22px 22px; display: flex; flex-direction: column; gap: 14px; }
+  .who { display: flex; gap: 12px; align-items: center; }
+  .who .av { width: 48px; height: 48px; font-size: 16px; cursor: default; }
+  .who .av:hover { transform: none; }
+  .who b { display: block; font-size: 16px; }
+  .who small { color: var(--muted); font-size: 13px; }
+  .leans { font-size: 14px; color: var(--fg-2); display: flex; align-items: center; gap: 8px; }
+  .leans b { color: var(--fg); }
+  .zone { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: 0 0 9px; }
+  blockquote { margin: 0; padding: 10px 12px; border-left: 2px solid var(--layer); background: var(--inset); border-radius: 0 8px 8px 0; font-size: 14px; line-height: 1.5; }
+  .meta { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--faint); }
+  .fine { font-size: 12px; color: var(--faint); margin: 0; line-height: 1.5; }
+
+  /* Share form */
+  .steps { display: flex; gap: 6px; }
+  .steps i { flex: 1; height: 3px; border-radius: 2px; background: var(--line-strong); }
+  .steps i.on { background: var(--layer); }
+  .q { font-size: 17px; font-weight: 650; margin: 0; }
+  .opts { display: flex; flex-direction: column; gap: 6px; max-height: min(430px, 55vh); overflow: auto; }
+  .opt { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--inset); border: 1px solid transparent; cursor: pointer; font-size: 14px; }
+  .opt:hover { background: var(--card); }
+  .opt input { accent-color: #B8A6FF; margin: 0; }
+  .opt:has(input:checked) { border-color: rgba(212,202,255,.5); background: rgba(184,166,255,.08); }
+  .opt small { margin-left: auto; color: var(--faint); font: 11px var(--mono); }
+  .draft { padding: 12px 14px; border-radius: 10px; background: var(--inset); font-size: 14px; line-height: 1.5; border: 1px dashed var(--line-strong); }
+  .draft a { pointer-events: none; }
+  label.f { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+  input[type=url] { height: 44px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--inset); color: var(--fg); padding: 0 12px; font: 14px var(--mono); }
+  input[type=url]:focus { outline: 2px solid var(--layer); outline-offset: 1px; }
+  .turnstile { height: 54px; border-radius: 8px; border: 1px solid var(--line-strong); background: #1a1a1d; display: flex; align-items: center; gap: 10px; padding: 0 12px; font-size: 13px; color: var(--muted); }
+  .turnstile i { width: 20px; height: 20px; border-radius: 4px; background: var(--good); display: grid; place-items: center; color: #0A0A0B; font-style: normal; font-weight: 700; font-size: 13px; }
+  .turnstile small { margin-left: auto; font: 10px var(--mono); color: var(--faint); }
+  .row2 { display: flex; gap: 8px; }
+  .btn { height: 44px; padding: 0 16px; border-radius: 10px; font: 600 14px var(--sans); cursor: pointer; border: 1px solid var(--line-strong); background: var(--panel); color: var(--fg); }
+  .btn.primary { flex: 1; border: 0; background: #D4CAFF; color: #14102A; }
+  .btn.x-btn { flex: 1; border: 0; background: var(--fg); color: #0A0A0B; display: inline-flex; justify-content: center; align-items: center; gap: 8px; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .err { margin: 0; font-size: 13px; color: var(--accent-ink); background: #3A1D0A; padding: 8px 10px; border-radius: 8px; }
+  .card { display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--inset); }
+  .card .who .av { width: 36px; height: 36px; font-size: 13px; }
+  .card p { margin: 0; font-size: 14px; line-height: 1.5; }
+  .ok { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--good-ink); }
+  .done { text-align: center; padding: 10px 0 4px; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+  .done .tick { width: 48px; height: 48px; border-radius: 50%; background: rgba(63,191,154,.16); display: grid; place-items: center; color: var(--good); font-size: 24px; }
+  .done p { margin: 0; color: var(--fg-2); font-size: 14px; line-height: 1.5; }
+  [hidden] { display: none !important; }
+
+  /* Narrow: the public column moves under the dots */
+  @media (max-width: 700px) {
+    .grid { grid-template-columns: 1fr; }
+    .colhead { display: none; }
+    .row > div { border-top: 0; padding: 4px 0; }
+    .row > .name { border-top: 1px solid var(--line); padding-top: 12px; }
+    .dots { padding-right: 0 !important; }
+    .pub { border-left: 0; border-top: 1.5px dashed var(--line-strong); padding-left: 0 !important; padding-top: 8px !important; margin-top: 4px; }
+    .pub::before { content: 'Public'; font: 600 10px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--layer); width: 100%; }
+    .share { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <p class="note"><b>MOCK</b> · Debate dots are the real ECC break counts. Every reader, handle and post is made up. "Check post" fakes the endpoint; try a link that doesn't start with https://x.com/ to see an error.</p>
+
+  <section class="panel" aria-labelledby="stand-h">
+    <div class="head">
+      <h2 id="stand-h">Where people stand <span class="sub">· 85 people · 282 posts</span></h2>
+      <span class="pill">All pending review</span>
+    </div>
+    <p class="lede">One circle per person in the debate, by their latest position. On the right, readers who shared where they lean on X. Tap any of them for their words.</p>
+
+    <div class="grid" data-grid>
+      <div class="colhead"><span></span><span class="c2">In the debate · 85 people</span><span class="c3">Public sentiment <em data-total></em></span></div>
+    </div>
+
+    <div class="foot">
+      <div class="legend">
+        <span><i class="d f"></i>For</span><span><i class="d c"></i>Conditional</span><span><i class="d r"></i>Wants more research</span>
+        <span><i class="d p"></i>Against a part</span><span><i class="d a"></i>Against the whole</span>
+        <span><i class="avk"></i>Reader who leans to it (self-reported on X)</span>
+      </div>
+      <button type="button" class="share" data-open-share><span>+</span> Share your opinion</button>
+    </div>
+  </section>
+</div>
+
+<!-- A reader's details -->
+<dialog data-reader>
+  <div class="mbar"><span>Public sentiment</span><button class="x" data-close aria-label="Close">✕</button></div>
+  <div class="mbody">
+    <div class="who"><span class="av" data-r-av></span><div><b data-r-name></b><small data-r-handle></small></div></div>
+    <p class="leans">Leans to <span class="zone" data-r-zone></span><b data-r-approach></b></p>
+    <blockquote data-r-text></blockquote>
+    <div class="meta"><span data-r-date></span><a data-r-url rel="noopener">View on X ↗</a></div>
+    <p class="fine">Self-reported on X and checked automatically that the post exists. Not counted in the debate's positions.</p>
+  </div>
+</dialog>
+
+<!-- Share your opinion: three steps -->
+<dialog data-share aria-labelledby="share-h">
+  <div class="mbar"><span id="share-h">Share your opinion</span><button class="x" data-close aria-label="Close">✕</button></div>
+  <div class="mbody">
+    <div class="steps" aria-hidden="true"><i data-bar="1"></i><i data-bar="2"></i><i data-bar="3"></i></div>
+
+    <form data-step="1">
+      <div class="mbody" style="padding: 0">
+        <p class="q">Which proposal do you lean to?</p>
+        <div class="opts" data-opts></div>
+        <div class="row2"><button type="submit" class="btn primary" data-next1 disabled>Next</button></div>
+      </div>
+    </form>
+
+    <div data-step="2" hidden>
+      <div class="mbody" style="padding: 0">
+        <p class="q">Post it on X</p>
+        <p class="fine" style="font-size: 13.5px; color: var(--muted)">Your post is the proof: it shows the choice is yours. Edit it as you like, but keep the link to the debate.</p>
+        <div class="draft" data-draft></div>
+        <div class="row2"><button type="button" class="btn" data-back>Back</button><a class="btn x-btn" data-intent target="_blank" rel="noopener">Open X to post <span aria-hidden="true">↗</span></a></div>
+        <button type="button" class="btn" data-next2>I've posted it, next</button>
+      </div>
+    </div>
+
+    <form data-step="3" hidden>
+      <div class="mbody" style="padding: 0">
+        <p class="q">Paste your post's link</p>
+        <label class="f">Link to your post on X<input type="url" required placeholder="https://x.com/you/status/…" data-url></label>
+        <div class="turnstile"><i>✓</i> Success! <small>Cloudflare Turnstile</small></div>
+        <p class="err" data-err hidden></p>
+        <div class="card" data-preview hidden>
+          <div class="who"><span class="av" style="background: linear-gradient(135deg,#7FDDBF,#9CC2FF)">YO</span><div><b>You Online</b><small>@you_online</small></div></div>
+          <p data-preview-text></p>
+          <span class="ok">✓ Public post by @you_online · has the debate link · leans to <b data-preview-ap></b></span>
+        </div>
+        <div class="row2"><button type="button" class="btn" data-back3>Back</button><button type="submit" class="btn primary" data-check>Check post</button></div>
+      </div>
+    </form>
+
+    <div data-step="4" hidden>
+      <div class="done">
+        <span class="tick">✓</span>
+        <p class="q">Thanks, @you_online</p>
+        <p>You'll appear under Public sentiment, next to <b data-done-ap></b>, after the next update, usually within the hour.</p>
+        <p class="fine">Changed your mind? Post again and share the new link: it replaces this one. Delete the post and you're removed at the next daily check.</p>
+        <button type="button" class="btn" data-close style="margin-top: 6px">Close</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  // Real dot strings for ecc-break (f for, c conditional, r research, p against a part, a against the whole).
+  const ROWS = [
+    { id: 'hashcover', name: 'Hashcover', zone: '#59C3F0', dots: 'fffffffffffcccpppppp' },
+    { id: 'two-phases', name: 'Two phases', zone: '#59C3F0', dots: 'fffp' },
+    { id: 'curve-first', name: 'Bigger curve first', zone: '#59C3F0', dots: 'ffffcccpppp' },
+    { id: 'simply-modernized', name: 'Golditree', zone: '#59C3F0', dots: 'fffffppppp' },
+    { id: 'opt-in-tripwire', name: 'Opt-in Tripwire', zone: 'color-mix(in srgb, #59C3F0 67%, #FF8A5B)', dots: 'fffffffffffffccppp' },
+    { id: 'joint', name: 'Core 10 design', zone: '#FF8A5B', dots: 'ffffffffffffffffffffffffffffr' + 'p'.repeat(44) },
+    { id: 'pq-delegation', name: 'Hidden PQ delegation', zone: 'color-mix(in srgb, #59C3F0 33%, #FF8A5B)', dots: '' },
+    { id: 'tripwire-vault', name: 'Tripwire Vault', zone: '#59C3F0', dots: '' },
+  ];
+  // Made-up readers.
+  const G = ['#7FDDBF,#9CC2FF', '#FFB88A,#F5D76E', '#D4CAFF,#9CC2FF', '#F5D76E,#7FDDBF', '#9CC2FF,#FFB88A', '#FF7A6B,#D4CAFF'];
+  const READERS = [
+    ['hodlnode', 'Hodl Node', 'hashcover', 'Least invasive option on the table. I lean to Hashcover in the ECC break debate. bipwatch.com/ideas/ecc-break #BipWatch'],
+    ['satsandsun', 'Sats and Sun', 'hashcover', 'I lean to Hashcover in the ECC break debate. bipwatch.com/ideas/ecc-break #BipWatch'],
+    ['cold_storage_carla', 'Carla', 'hashcover', 'Nobody should freeze my coins. Hashcover. bipwatch.com/ideas/ecc-break'],
+    ['plebdev', 'pleb dev', 'joint', 'Move off secp256k1 for real. I lean to the Core 10 design. bipwatch.com/ideas/ecc-break #BipWatch'],
+    ['blockcount', 'Block Count', 'joint', 'I lean to Core 10 design in the ECC break debate. bipwatch.com/ideas/ecc-break #BipWatch'],
+    ['nodeinthewoods', 'Node in the Woods', 'joint', 'Tripwire for everyone, sooner rather than later. bipwatch.com/ideas/ecc-break'],
+    ['mempoolwatcher', 'mempool watcher', 'joint', 'Core 10 design. bipwatch.com/ideas/ecc-break #BipWatch'],
+    ['lightning_lu', 'Lu', 'opt-in-tripwire', 'Opt-in feels like where both sides can meet. bipwatch.com/ideas/ecc-break #BipWatch'],
+    ['merkle_mo', 'Mo', 'opt-in-tripwire', 'I lean to Opt-in Tripwire in the ECC break debate. bipwatch.com/ideas/ecc-break #BipWatch'],
+    ['ecc_skeptic', 'ECC skeptic', 'curve-first', 'Get a bigger curve in first. bipwatch.com/ideas/ecc-break'],
+    ['vaultbuilder', 'Vault Builder', 'tripwire-vault', 'Do it in wallets, not consensus. Tripwire Vault. bipwatch.com/ideas/ecc-break #BipWatch'],
+    ['taprootfan', 'taproot fan', 'pq-delegation', 'Hidden PQ delegation is clever: good hygiene rewarded. bipwatch.com/ideas/ecc-break'],
+    ['goldi_g', 'G', 'simply-modernized', 'I lean to Golditree in the ECC break debate. bipwatch.com/ideas/ecc-break #BipWatch'],
+    ['utxo_ursula', 'Ursula', 'hashcover', 'Hashcover, keep it small. bipwatch.com/ideas/ecc-break'],
+  ].map(([handle, name, approach, text], i) => ({ handle, name, approach, text, grad: G[i % G.length], date: `${10 + (i % 7)} Dec 2026` }));
+
+  const $ = (s, el = document) => el.querySelector(s);
+  const initials = (n) => n.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+  const avatar = (r, el) => { el.textContent = initials(r.name); el.style.background = `linear-gradient(135deg, ${r.grad})`; };
+  const ap = (id) => ROWS.find((r) => r.id === id);
+  const MAX = 9;
+
+  // Board
+  const grid = $('[data-grid]');
+  $('[data-total]').textContent = `· ${READERS.length} readers`;
+  for (const row of ROWS) {
+    const mine = READERS.filter((r) => r.approach === row.id);
+    const people = row.dots.length;
+    const name = Object.assign(document.createElement('div'), { className: 'name' });
+    name.innerHTML = `<b>${row.name}</b><small>${people ? `${people} ${people === 1 ? 'person' : 'people'}` : 'No positions yet'}${mine.length ? ` · ${mine.length} ${mine.length === 1 ? 'reader' : 'readers'}` : ''}</small>`;
+    const dots = Object.assign(document.createElement('div'), { className: 'dots' });
+    for (const k of row.dots) dots.append(Object.assign(document.createElement('i'), { className: `d ${k}` }));
+    const pub = Object.assign(document.createElement('div'), { className: 'pub' });
+    if (!mine.length) pub.append(Object.assign(document.createElement('span'), { className: 'empty', textContent: 'No one yet' }));
+    mine.slice(0, MAX).forEach((r) => {
+      const b = Object.assign(document.createElement('button'), { type: 'button', className: 'av' });
+      b.setAttribute('aria-label', `${r.name} (@${r.handle}) leans to ${row.name}`);
+      avatar(r, b);
+      b.addEventListener('click', () => openReader(r, b));
+      pub.append(b);
+    });
+    if (mine.length > MAX) pub.append(Object.assign(document.createElement('button'), { type: 'button', className: 'more', textContent: `+${mine.length - MAX}` }));
+    const wrap = Object.assign(document.createElement('div'), { className: 'row' });
+    wrap.append(name, dots, pub);
+    grid.append(wrap);
+  }
+
+  // Reader modal
+  const rd = $('[data-reader]');
+  function openReader(r) {
+    avatar(r, $('[data-r-av]'));
+    $('[data-r-name]').textContent = r.name;
+    $('[data-r-handle]').textContent = `@${r.handle}`;
+    $('[data-r-approach]').textContent = ap(r.approach).name;
+    $('[data-r-zone]').style.background = ap(r.approach).zone;
+    $('[data-r-text]').textContent = `“${r.text}”`;
+    $('[data-r-date]').textContent = `Posted ${r.date}`;
+    $('[data-r-url]').href = `https://x.com/${r.handle}`;
+    rd.showModal();
+  }
+  for (const d of document.querySelectorAll('dialog')) {
+    d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
+  }
+
+  // Share modal
+  const sh = $('[data-share]');
+  let choice = null;
+  const step = (n) => {
+    for (const el of sh.querySelectorAll('[data-step]')) el.hidden = el.dataset.step !== String(n);
+    for (const b of sh.querySelectorAll('[data-bar]')) b.classList.toggle('on', Number(b.dataset.bar) <= n);
+  };
+  const opts = $('[data-opts]');
+  for (const row of ROWS) {
+    const l = document.createElement('label');
+    l.className = 'opt';
+    l.innerHTML = `<input type="radio" name="ap" value="${row.id}"><span class="zone" style="background:${row.zone}"></span>${row.name}<small>${READERS.filter((r) => r.approach === row.id).length || ''}</small>`;
+    opts.append(l);
+  }
+  opts.addEventListener('change', (e) => { choice = ap(e.target.value); $('[data-next1]').disabled = false; });
+  const postText = () => `I lean to ${choice.name} in the ECC break debate. Where do you stand? bipwatch.com/ideas/ecc-break #BipWatch`;
+  $('[data-open-share]').addEventListener('click', () => {
+    choice = null; opts.querySelectorAll('input').forEach((i) => (i.checked = false)); $('[data-next1]').disabled = true;
+    $('[data-url]').value = ''; $('[data-err]').hidden = true; $('[data-preview]').hidden = true; $('[data-check]').textContent = 'Check post';
+    step(1); sh.showModal();
+  });
+  $('[data-step="1"]').addEventListener('submit', (e) => {
+    e.preventDefault();
+    $('[data-draft]').innerHTML = postText().replace('bipwatch.com/ideas/ecc-break', '<a>bipwatch.com/ideas/ecc-break</a>');
+    $('[data-intent]').href = `https://x.com/intent/post?text=${encodeURIComponent(postText())}`;
+    step(2);
+  });
+  $('[data-back]').addEventListener('click', () => step(1));
+  $('[data-next2]').addEventListener('click', () => { step(3); $('[data-url]').focus(); });
+  $('[data-back3]').addEventListener('click', () => step(2));
+  $('[data-step="3"]').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const btn = $('[data-check]');
+    if (!$('[data-preview]').hidden) { $('[data-done-ap]').textContent = choice.name; step(4); return; }
+    const url = $('[data-url]').value.trim();
+    const err = $('[data-err]');
+    err.hidden = true;
+    btn.disabled = true; btn.textContent = 'Checking…';
+    setTimeout(() => {
+      btn.disabled = false;
+      if (!/^https:\/\/(x|twitter)\.com\/[A-Za-z0-9_]+\/status\/\d+/.test(url)) {
+        err.textContent = "That isn't a link to a post on X. Open your post, copy the address and paste it here.";
+        err.hidden = false; btn.textContent = 'Check post'; return;
+      }
+      $('[data-preview-text]').textContent = postText();
+      $('[data-preview-ap]').textContent = choice.name;
+      $('[data-preview]').hidden = false;
+      btn.textContent = 'Submit';
+    }, 700);
+  });
+</script>
+</body>
+</html>
