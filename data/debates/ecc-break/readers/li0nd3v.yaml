@@ -1,0 +1,16 @@
+# Public sentiment: a reader's self-reported lean, from their post on X.
+# Written by the share form; not counted in the debate's positions.
+id: x-li0nd3v
+debate: ecc-break
+approach: joint
+handle: "li0nd3v"
+name: "Li0nd3v"
+post:
+  url: "https://x.com/li0nd3v/status/2133599879632957660"
+  text: "I lean to Core 10 design in the debate on preparing for an ECC break. Where do you stand? https://bipwatch.com/ideas/ecc-break #BipWatch"
+  date: 2026-12-17
+provenance:
+  method: x-post
+  submitted_at: "2026-12-17T16:27:34Z"
+  checked_at: "2026-12-17T16:27:34Z"
+  reviewed_by: null
