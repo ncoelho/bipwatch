@@ -93,6 +93,22 @@ The deploy step uploads `site/dist` to Cloudflare Pages (project `bipwatch`, cre
 
 The site is then at `https://bipwatch.pages.dev`. For `bipwatch.com`, add it as a custom domain on the Pages project (Workers & Pages → bipwatch → Custom domains); Cloudflare sets the DNS record if the domain's DNS is on Cloudflare.
 
+## Public sentiment
+
+A debate with `public_sentiment: { open: true }` lets readers say which approach they lean to. They post on X with the debate's link, then paste the post's link into the form on the page. The endpoint `functions/api/sentiment.ts` (a Cloudflare Pages Function, deployed with the site) reads the post and opens a pull request through a GitHub App. The pull request merges itself once `validate` passes. Readers show in their own column under "Where people stand" and never count in the debate's positions. Plan: `docs/plans/public-sentiment.md`.
+
+**What is stored**, in `data/debates/<slug>/readers/<handle>.yaml`, public in this repository: the X handle, display name and profile picture link, the approach, and the post's text, link and date. Pictures are copied to the site at build time, so visitors load nothing from X. **To be removed**, delete the post: `readers-recheck` (daily) removes the entry. The owner can also delete the file, or add the handle to the debate's `public_sentiment.blocked`.
+
+Setup, once, by the owner:
+
+1. Create a GitHub App (Settings → Developer settings → GitHub Apps). Turn the webhook off. Give it the repository permissions **Contents: write** and **Pull requests: write**, and install it on this repository only. Note its App ID and generate a private key.
+2. Create a Turnstile widget in Cloudflare (Turnstile → Add widget, domain `bipwatch.com`, managed mode).
+3. On the Cloudflare Pages project `bipwatch` (Settings → Variables and secrets), add the secrets `GITHUB_APP_ID`, `GITHUB_APP_PRIVATE_KEY` (the whole `.pem` file) and `TURNSTILE_SECRET`. Optionally bind a KV namespace as `SENTIMENT_KV` for a per-IP rate limit (20 tries an hour). Also consider a Cloudflare rate-limiting rule on `/api/sentiment`.
+4. Add the repository variable `TURNSTILE_SITE_KEY` (the widget's site key). The "Share your opinion" button shows only once it is set.
+5. Check that `main` allows auto-merge with `validate` as a required check, as the other bot pull requests use, and that merged branches are deleted.
+
+To try it locally: `npm run build`, then `npx wrangler pages dev site/dist --binding SENTIMENT_DRY_RUN=1`. This reads real posts but opens nothing; build with `PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA` (Cloudflare's test key) to show the button.
+
 ## Commands
 
 Data and site:
@@ -177,6 +193,7 @@ A claim is reviewed when a person sets `provenance.reviewed_by` to their handle 
 - [x] Track the focus BIPs: 54, 448, 360, 352, 77, 353 + 321 (records; claims and needs assessments to come)
 - [ ] Chain and network series for consensus BIPs
 - [ ] Signed contribution intake
+- [ ] Public sentiment on debates (built; waits for the GitHub App, Turnstile and the Cloudflare secrets)
 
 ## Licence
 

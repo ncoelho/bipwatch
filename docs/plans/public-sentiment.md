@@ -1,6 +1,6 @@
 # Plan: public sentiment on a debate
 
-Status: approved by the owner, 17 Dec 2026 (decisions in section 6). Mock: `docs/plans/public-sentiment-mock.html`.
+Status: built on branch `debates/public-sentiment` (17 Dec 2026); it goes live once the owner does the setup in the README ("Public sentiment"). Approved by the owner the same day (decisions in section 6). Mock: `docs/plans/public-sentiment-mock.html`.
 
 Readers say which proposal they lean to by posting on X, then paste that post's link into a form on the debate page. BipWatch checks the post and adds the reader to a **Public sentiment** column in "Where people stand". The reader never sees GitHub: a small endpoint opens the pull request for them.
 
@@ -60,7 +60,7 @@ daily job: recheck every reader post; deleted or edited-away posts → a PR that
 
 - **Endpoint:** a Cloudflare Pages Function, `functions/api/sentiment.ts`, deployed by the same `wrangler pages deploy` in `build.yml`. Pages is already the host, and Functions are free up to 100,000 requests a day. **This needs the owner's OK** (AGENTS.md: hosting).
 - **Fetching the post:** X's public oEmbed (`publish.twitter.com/oembed?url=…`) gives the author's name, handle and post text, with no API key. It doesn't give the avatar or the exact time. The unofficial syndication endpoint that embedded tweets use does give both. We read it at submission time and fall back to an initials avatar if it fails. Both endpoints can change without notice; the paid X API is the fallback.
-- **Avatars:** the endpoint saves the avatar URL. The build downloads each avatar to `site/public/avatars/x/<handle>.jpg` at 96 px, so readers' browsers never load anything from X.
+- **Avatars:** the endpoint saves the avatar URL. The build (`npm run reader-avatars`) downloads each avatar to `site/public/avatars/x/<handle>.jpg` at 200 px, so readers' browsers never load anything from X.
 - **Opening the PR:** a GitHub App installed only on this repository, with `contents` and `pull_requests` write access. Its private key and the Turnstile secret are Cloudflare secrets. The function creates the branch `sentiment/<debate>/<handle>`, writes one file and opens the PR. PR text goes through `noMentions` and `noBacklink`, with X handles in code spans, so a handle that matches a GitHub login pings nobody.
 - **Merging (decided):** the PR merges automatically once `validate` passes. A merge by an App token triggers `build.yml` (merges by `GITHUB_TOKEN` don't), so the entry is live within minutes. The owner can still revert any entry.
 - **Abuse:** these limits keep spam out:
