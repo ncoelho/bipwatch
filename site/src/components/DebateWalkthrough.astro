@@ -1,0 +1,340 @@
+---
+// The debate walkthrough: a guided story in steps, with one coin scene that
+// animates between them, a step panel and a stepper. Steps 11 and 12 swap
+// the scene for stance dots and a scorecard. Text, scenes and counts come
+// from lib/walkthrough.ts (tokens filled from the stances at build time);
+// lib/walkthrough-client.ts drives it. Without JavaScript every step shows
+// as a list, with the first scene as a still picture.
+import type { Debate, DebateStance } from '@bipwatch/data';
+import { buildWalkthrough, sceneSvg, sceneLabel, type DotKind } from '../lib/walkthrough.ts';
+
+interface Props { debate: Debate; stances: DebateStance[] }
+const { debate: d, stances } = Astro.props;
+const w = buildWalkthrough(d, stances);
+const n = w.steps.length;
+const first = w.steps.find((s) => s.scene.kind === 'coin')!;
+const firstScene = first.scene.kind === 'coin' ? first.scene.tripwire : null;
+const TAG_WORD = { setup: 'SETUP', problem: 'PROBLEM', settled: 'SETTLED', concept: 'CONCEPT', option: 'OPTION', evidence: 'EVIDENCE', recap: 'RECAP' } as const;
+const DOT_WORD: Record<DotKind, string> = { for: 'for', conditional: 'conditional', research: 'wants more research', part: 'against a part', against: 'against the whole' };
+const reviewer = d.provenance.reviewed_by;
+---
+<section class="wt" id="walkthrough" aria-labelledby="wt-h" data-walkthrough>
+  <div class="wt-app" data-wt-app hidden>
+    <div class="wt-main">
+      <section class="wt-card wt-titlecard">
+        <div class="wt-titlerow">
+          <div class="wt-titletext">
+            <span class="eyebrow">Walk through it, step by step</span>
+            <h2 id="wt-h">{w.title}</h2>
+            <p class="wt-sub">{w.subtitle}</p>
+          </div>
+        </div>
+
+        <div class="wt-scene" data-wt-scene>
+          <div class="wt-top">
+            <div class="wt-hud" data-wt-hud>
+              {[0, 1, 2].map(() => (
+                <div class="wt-huditem" data-wt-huditem>
+                  <span class="wt-cap" data-wt-hudlabel></span>
+                  <span class="wt-hudvalue wt-enter" data-wt-hudvalue></span>
+                </div>
+              ))}
+            </div>
+            <div class="wt-moments" role="group" aria-label="Moment" data-wt-moments hidden>
+              <button type="button" data-wt-moment="tripwire" aria-pressed="true">Tripwire trips</button>
+              <button type="button" data-wt-moment="broken" aria-pressed="false">Quiet break</button>
+            </div>
+          </div>
+
+          <div class="wt-svgwrap" data-wt-svg></div>
+
+          <div class="wt-dots wt-pop" data-wt-dots hidden>
+            <div class="wt-key">
+              <span><i class="wt-dot for"></i>For</span>
+              <span><i class="wt-dot conditional"></i>Conditional</span>
+              <span><i class="wt-dot research"></i>Wants more research</span>
+              <span><i class="wt-dot part"></i>Against a part</span>
+              <span><i class="wt-dot against"></i>Against the whole</span>
+            </div>
+            <p class="wt-keynote">One dot per person, by their latest stance. BipWatch's reading, pending review.</p>
+            <ul class="wt-dotrows">
+              {w.dots.map((r) => (
+                <li>
+                  <div class="wt-dotname"><span>{r.name}</span><span class="wt-dotsub">{r.people} {r.people === 1 ? 'person' : 'people'} · {r.for} for</span></div>
+                  <div class="wt-dotset" role="img" aria-label={`${r.name}: ${Object.entries(DOT_WORD).map(([k, word]) => [r.dots.filter((x) => x === k).length, word] as const).filter(([c]) => c).map(([c, word]) => `${c} ${word}`).join(', ')}`}>
+                    {r.dots.map((k) => <i class={`wt-dot ${k}`}></i>)}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="wt-score wt-pop" data-wt-score hidden>
+            <div class="wt-scorehead wt-cap"><span>Proposal, with every path it allows</span><span>Tripwire trips</span><span>Quiet break</span></div>
+            <ul>
+              {w.score.map((r) => (
+                <li>
+                  <span class="wt-scorename"><i style={`background: ${r.zone}`}></i>{r.name}</span>
+                  <span><span class="wt-chip" style={`background: ${r.tripwire.bg}; color: ${r.tripwire.ink}`}><span class="sr-only">Tripwire trips: </span>{r.tripwire.label}</span></span>
+                  <span><span class="wt-chip" style={`background: ${r.quiet.bg}; color: ${r.quiet.ink}`}><span class="sr-only">Quiet break: </span>{r.quiet.label}</span></span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="wt-bottom">
+            <div class="wt-legend" data-wt-legend>
+              <span><i class="sq" style="background: #3FBF9A"></i>works</span>
+              <span><i class="sq" style="background: #52525B"></i>switched off</span>
+              <span><i class="sq" style="background: #FF8F45"></i>attacker can spend</span>
+              <span><i class="ln"></i>Tripwire</span>
+            </div>
+            <div class="wt-callout" data-wt-callout>
+              <span class="wt-cap wt-enter" data-wt-calltitle></span>
+              <div class="wt-calllines" data-wt-calllines></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wt-card wt-stepper" aria-label="Steps">
+        <div class="wt-row"><span class="wt-cap">In this walkthrough</span><span class="wt-mono wt-muted" data-wt-count></span></div>
+        <div class="wt-track">
+          <div class="wt-dotline">
+            <span class="wt-line"></span>
+            <span class="wt-progress" data-wt-progress></span>
+            {w.steps.map((s, i) => (
+              <button type="button" class="wt-num" data-wt-go={i} aria-label={`Step ${i + 1}: ${s.title}`}><span>{i + 1}</span></button>
+            ))}
+          </div>
+        </div>
+        <div class="wt-row"><span class="wt-mono wt-steptitle" data-wt-steptitle></span><span class="wt-mono wt-muted" data-wt-steptag></span></div>
+      </section>
+    </div>
+
+    <aside class="wt-aside">
+      <section class="wt-card wt-panel">
+        <div class="wt-row"><span class="wt-mono wt-muted" data-wt-stepno></span><span class="wt-tag" data-wt-tag></span></div>
+        <div class="wt-panelbody wt-enter" data-wt-panelbody>
+          <h3 data-wt-title></h3>
+          <div class="wt-body" data-wt-body></div>
+          <blockquote class="wt-quote" data-wt-quote hidden><span data-wt-quotetext></span> <a class="wt-mono" data-wt-quoteby rel="noopener"></a></blockquote>
+        </div>
+        <div class="wt-buttons">
+          <button type="button" class="wt-back" data-wt-back>← Back</button>
+          <button type="button" class="wt-next" data-wt-next><span data-wt-nextlabel></span><span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+      <section class="wt-card wt-learn">
+        <span class="wt-cap">You'll learn</span>
+        <ul>
+          {w.learn.map((l, i) => (
+            <li data-wt-learn={l.after}><span class="wt-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" /></svg></span><span>{l.text}<span class="sr-only" data-wt-learnstate></span></span></li>
+          ))}
+        </ul>
+        <a href="#positions">Where people stand, with every quote and source</a>
+      </section>
+    </aside>
+    <p class="sr-only" aria-live="polite" data-wt-live></p>
+  </div>
+
+  <noscript>
+    <div class="wt-card wt-static">
+      <span class="eyebrow">Walk through it, step by step</span>
+      <h2>{w.title}</h2>
+      <p class="wt-sub">{w.subtitle}</p>
+      <p class="wt-sub">The animated walkthrough needs JavaScript.</p>
+      {firstScene && <div class="wt-scene"><Fragment set:html={sceneSvg(firstScene, sceneLabel(first.title, firstScene), 'wtn')} /></div>}
+      <ol>
+        {w.steps.map((s) => (
+          <li>
+            <span class="wt-tag" data-tag={s.tag}>{TAG_WORD[s.tag]}</span>
+            <h3>{s.title}</h3>
+            {s.body.map((p) => <p>{p}</p>)}
+            {s.quote && <blockquote class="wt-quote">“{s.quote.text}” <a class="wt-mono" href={s.quote.url} rel="noopener">{s.quote.by}</a></blockquote>}
+            {s.callout && <ul class="wt-staticcall">{s.callout.lines.map((l) => <li>{l.text}</li>)}</ul>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </noscript>
+
+  <p class="wt-foot">One reading of each proposal, from BipWatch's summary of the debate on Delving Bitcoin and the bitcoin-dev list, pending review. Positions count people by their latest stance. The moments are separate scenarios: an attacker who breaks secp256k1 quietly does not trip a Tripwire. Not a security assessment.{reviewer && ` Reviewed by ${reviewer}.`}</p>
+  <script type="application/json" data-wt-data set:html={JSON.stringify({ ...w, tags: TAG_WORD }).replace(/</g, '\\u003c')} />
+</section>
+
+<script>
+  import { mountWalkthrough } from '../lib/walkthrough-client.ts';
+  for (const el of document.querySelectorAll<HTMLElement>('[data-walkthrough]')) mountWalkthrough(el);
+</script>
+
+<style is:global>
+  .wt { --wt-ease: cubic-bezier(.2, .8, .2, 1); margin-top: 48px; scroll-margin-top: 80px; }
+  .wt-app { display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch; }
+  .wt-app[hidden] { display: none; }
+  .wt-main { flex: 999 1 720px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  .wt-aside { flex: 1 1 340px; max-width: 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  @media (max-width: 1099px) { .wt-aside { max-width: none; } }
+  .wt-card { background: var(--panel); border-radius: 18px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .wt-titlecard { padding: 20px 22px 18px; gap: 14px; }
+  .wt-titlerow { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+  .wt-titletext { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .wt h2 { margin: 0; font-size: 28px; line-height: 1.15; font-weight: 650; letter-spacing: -0.02em; }
+  .wt-sub { margin: 0; font-size: 14px; color: var(--muted); }
+  .wt-mono { font-family: var(--mono); font-size: 12px; }
+  .wt-muted { color: var(--muted); }
+  .wt-cap { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+  .wt-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .wt .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+  /* Scene card, with the HUD, toggle, callout and legend over the SVG. */
+  .wt-scene { position: relative; background: #0A0A0B; border-radius: 14px; overflow: hidden; }
+  .wt-svg { display: block; width: 100%; height: auto; }
+  .wt-top { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-start; z-index: 2; pointer-events: none; }
+  .wt-top > * { pointer-events: auto; }
+  .wt-hud { display: flex; gap: 8px; flex-wrap: wrap; }
+  .wt-huditem { background: var(--panel); border: 1px solid var(--line-strong); border-bottom: 3px solid var(--wt-bar, var(--line-strong)); border-radius: 10px; padding: 8px 12px 7px; display: flex; flex-direction: column; gap: 3px; min-width: 132px; box-shadow: 0 8px 18px -6px rgba(0, 0, 0, .65); transition: border-color .45s ease; }
+  .wt-huditem[hidden] { display: none; }
+  .wt-hudvalue { font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--wt-ink, var(--fg)); transition: color .45s ease; }
+  .wt-moments { margin-left: auto; display: flex; gap: 4px; background: var(--panel); border-radius: 10px; padding: 4px; }
+  .wt-moments[hidden] { display: none; }
+  .wt-moments button { height: 34px; padding: 0 12px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); font: 600 12px var(--mono); cursor: pointer; }
+  .wt-moments button[aria-pressed='true'] { background: var(--fg); color: #0A0A0B; }
+  .wt-moments button:focus-visible, .wt button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  .wt-bottom { position: absolute; left: 14px; right: 12px; bottom: 12px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; z-index: 2; pointer-events: none; }
+  .wt-bottom > * { pointer-events: auto; }
+  .wt-legend { display: flex; gap: 12px; flex-wrap: wrap; font: 11px var(--mono); color: var(--muted); }
+  .wt-legend span { display: inline-flex; gap: 6px; align-items: center; }
+  .wt-legend .sq { width: 10px; height: 10px; border-radius: 3px; }
+  .wt-legend .ln { width: 14px; height: 2px; background: var(--warn); }
+  .wt-callout { width: 272px; max-width: calc(100% - 24px); flex: 0 0 auto; margin-left: auto; background: var(--panel); border: 1px solid var(--line-strong); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+  .wt-callout[hidden] { display: none; }
+  .wt-callout .wt-cap { color: var(--fg-2, #D4D4D8); }
+  .wt-calllines { display: flex; flex-direction: column; gap: 6px; }
+  .wt-calllines span { font: 12px/1.35 var(--mono); padding: 3px 6px; border-radius: 5px; color: var(--muted); }
+  .wt-calllines span[data-mark='key'] { background: var(--accent-soft); color: var(--fg); }
+  .wt-calllines span[data-mark='danger'] { background: #3A1D0A; color: var(--accent-ink); }
+  .wt-scene.flat .wt-svgwrap, .wt-scene.flat .wt-bottom { display: none; }
+
+  /* Dots and scorecard, in place of the SVG. */
+  .wt-dots, .wt-score { padding: 84px 24px 24px; display: flex; flex-direction: column; gap: 14px; min-height: 360px; box-sizing: border-box; }
+  .wt-dots[hidden], .wt-score[hidden] { display: none; }
+  .wt-key { display: flex; gap: 14px; flex-wrap: wrap; font: 11px var(--mono); color: var(--muted); }
+  .wt-key span { display: inline-flex; gap: 6px; align-items: center; }
+  .wt-keynote { margin: -6px 0 0; font: 11px var(--mono); color: var(--faint); }
+  .wt-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: 0 0 10px; }
+  .wt-dot.for { background: var(--good); }
+  .wt-dot.conditional { background: var(--warn); }
+  .wt-dot.research { background: var(--layer); }
+  .wt-dot.part { box-shadow: inset 0 0 0 2px #FF7A6B; }
+  .wt-dot.against { background: #FF7A6B; }
+  .wt-dotrows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  .wt-dotrows li { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+  .wt-dotname { flex: 0 0 170px; display: flex; flex-direction: column; gap: 2px; font-size: 14px; font-weight: 600; }
+  .wt-dotsub { font: 400 11px var(--mono); color: var(--faint); }
+  .wt-dotset { flex: 1 1 300px; display: flex; flex-wrap: wrap; gap: 4px; padding-top: 3px; }
+  .wt-score { padding: 84px 20px 22px; gap: 6px; }
+  .wt-score ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .wt-scorehead, .wt-score li { display: flex; gap: 12px; align-items: center; }
+  .wt-scorehead { padding: 0 12px; }
+  .wt-score li { background: var(--panel); border-radius: 10px; padding: 9px 12px; }
+  .wt-scorehead > :first-child, .wt-scorename { flex: 1 1 200px; }
+  .wt-scorehead > :not(:first-child), .wt-score li > :not(:first-child) { flex: 0 0 150px; }
+  .wt-scorename { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+  .wt-scorename i { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 8px; }
+  .wt-chip { display: inline-flex; height: 24px; padding: 0 10px; align-items: center; border-radius: 999px; font: 600 11.5px var(--mono); white-space: nowrap; }
+
+  /* Stepper. Circles are 30px, with hit padding to 44. */
+  .wt-stepper { padding: 16px 22px 18px; }
+  .wt-stepper .wt-cap { color: var(--fg-2, #D4D4D8); }
+  .wt-track { overflow-x: auto; margin: 0 -7px; padding: 0 7px; }
+  .wt-dotline { position: relative; display: flex; justify-content: space-between; align-items: center; min-width: 440px; }
+  .wt-line, .wt-progress { position: absolute; left: 15px; top: 21px; height: 2px; }
+  .wt-line { right: 15px; background: var(--line-strong); }
+  .wt-progress { width: 0; background: var(--accent); transition: width .5s var(--wt-ease); }
+  .wt-num { position: relative; width: 44px; height: 44px; margin: 0 -7px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+  .wt-num span { width: 30px; height: 30px; border-radius: 50%; box-sizing: border-box; display: grid; place-items: center; font: 600 12px var(--mono); border: 2px solid var(--line-strong); background: var(--panel); color: var(--muted); transition: background .35s ease, border-color .35s ease, color .35s ease; }
+  .wt-num[data-state='past'] span { background: #1F140B; border-color: var(--accent); color: var(--accent-ink); }
+  .wt-num[data-state='current'] span { background: var(--accent); border-color: var(--accent); color: #1F140B; }
+  .wt-steptitle { color: var(--accent-ink); }
+
+  /* Step panel. */
+  .wt-panel { flex: 1 1 auto; }
+  .wt-tag { height: 24px; padding: 0 10px; border-radius: 999px; display: inline-flex; align-items: center; font: 600 11px var(--mono); letter-spacing: .06em; background: var(--card); color: var(--fg-2, #D4D4D8); }
+  .wt-tag[data-tag='problem'] { background: #3A1D0A; color: var(--accent-ink); }
+  .wt-tag[data-tag='settled'] { background: #0B2019; color: var(--good-ink); }
+  .wt-tag[data-tag='concept'] { background: var(--info-ground); color: var(--info-ink); }
+  .wt-tag[data-tag='option'] { background: #2A2410; color: var(--warn); }
+  .wt-tag[data-tag='evidence'] { background: var(--layer-soft); color: var(--layer); }
+  .wt-tag[data-tag='recap'] { background: var(--fg); color: #0A0A0B; }
+  .wt-panelbody { display: flex; flex-direction: column; gap: 12px; }
+  .wt h3 { margin: 0; font-size: 24px; line-height: 1.2; font-weight: 650; letter-spacing: -0.01em; }
+  .wt-body { display: flex; flex-direction: column; gap: 12px; }
+  .wt-body p, .wt-static li p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--fg-2, #D4D4D8); }
+  .wt-quote { margin: 0; padding: 10px 12px; border-left: 2px solid var(--accent); background: var(--inset); border-radius: 0 8px 8px 0; font-size: 14px; line-height: 1.5; color: var(--fg); }
+  .wt-quote[hidden] { display: none; }
+  .wt-buttons { margin-top: auto; display: flex; gap: 8px; padding-top: 8px; }
+  .wt-back, .wt-next { height: 46px; padding: 0 16px; border-radius: 12px; font: 600 14px var(--sans); cursor: pointer; }
+  .wt-back { flex: 0 0 auto; border: 1px solid var(--line-strong); background: var(--panel); color: var(--fg); }
+  .wt-back:disabled { color: var(--faint); cursor: default; }
+  .wt-next { flex: 1 1 auto; border: 0; background: var(--accent); color: #1F140B; font-weight: 650; display: flex; justify-content: space-between; align-items: center; gap: 8px; text-align: left; }
+  .wt-back:not(:disabled):hover { background: var(--hover); }
+  .wt-next:hover { filter: brightness(1.08); }
+
+  /* You'll learn. */
+  .wt-learn { padding: 18px 22px; gap: 10px; }
+  .wt-learn .wt-cap { color: var(--fg-2, #D4D4D8); }
+  .wt-learn ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .wt-learn li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.4; color: var(--muted); }
+  .wt-learn li[data-done] { color: var(--fg); }
+  .wt-box { flex: 0 0 18px; height: 18px; box-sizing: border-box; border-radius: 5px; border: 1.5px solid var(--line-strong); display: inline-flex; align-items: center; justify-content: center; transition: background .35s ease, border-color .35s ease; }
+  .wt-box svg { width: 12px; height: 12px; fill: none; stroke: #0A0A0B; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+  .wt-learn li[data-done] .wt-box { background: var(--good); border-color: var(--good); }
+  .wt-learn li[data-done] .wt-box svg { opacity: 1; }
+  .wt-learn a { font-size: 13px; padding-top: 4px; }
+
+  .wt-foot { margin: 14px 0 0; font-size: 12px; line-height: 1.5; color: var(--faint); }
+
+  /* Without JavaScript. */
+  .wt-static ol { margin: 0; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 18px; }
+  .wt-static li { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+  .wt-static h3 { font-size: 18px; }
+  .wt-staticcall { margin: 0; padding-left: 18px; font: 12px/1.5 var(--mono); color: var(--muted); }
+
+  /* Motion (SPEC 8). */
+  .wt-enter { transition: opacity .4s ease, transform .4s ease; }
+  .wt-enter.pre { opacity: 0; transform: translateY(6px); transition: none; }
+  .wt-tile { transition: transform .55s var(--wt-ease); }
+  .wt-col { transition: fill .45s ease, stroke .45s ease; }
+  .wt-fade { transition: opacity .4s ease; }
+  .wt-tile.out { opacity: 0; transition: opacity .25s ease; }
+  .wt-move { transition: transform .55s var(--wt-ease), opacity .3s ease; }
+  .wt-atk { transition: opacity .45s ease, transform .55s var(--wt-ease); }
+  .wt-pop { animation: wt-pop .5s var(--wt-ease) both; }
+  .wt-flow { animation: wt-flow 1s linear infinite, wt-in .5s ease both; }
+  .wt-spark { animation: wt-spark 1.2s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+  @keyframes wt-pop { from { opacity: 0; transform: translateY(-8px); } }
+  @keyframes wt-in { from { opacity: 0; } }
+  @keyframes wt-flow { to { stroke-dashoffset: -12; } }
+  @keyframes wt-spark { 50% { opacity: .35; transform: scale(1.25); } }
+  @media (prefers-reduced-motion: reduce) {
+    .wt *, .wt *::before, .wt *::after { transition: none !important; animation: none !important; }
+  }
+
+  /* Narrow screens: the HUD, toggle, legend and callout leave the picture. */
+  @media (max-width: 699px) {
+    .wt h2 { font-size: 22px; }
+    .wt-card { padding: 16px; }
+    .wt-top { position: static; padding: 12px 12px 0; }
+    .wt-huditem { min-width: 0; flex: 1 1 120px; }
+    .wt-moments { margin-left: 0; width: 100%; }
+    .wt-moments button { flex: 1 1 0; }
+    .wt-bottom { position: static; flex-direction: column-reverse; align-items: stretch; padding: 0 12px 12px; }
+    .wt-callout { width: auto; max-width: none; margin-left: 0; }
+    .wt-dots, .wt-score { padding: 16px 12px; min-height: 0; }
+    .wt-dotname { flex-basis: 100%; }
+    .wt-scorehead > :not(:first-child), .wt-score li > :not(:first-child) { flex: 0 0 auto; }
+    .wt-score li, .wt-scorehead { flex-wrap: wrap; }
+    .wt-scorehead > :first-child, .wt-scorename { flex-basis: 100%; }
+  }
+</style>

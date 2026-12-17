@@ -1,0 +1,99 @@
+import { describe, expect, it } from 'vitest';
+import { loadDebateStances, loadDebates, type Debate } from '@bipwatch/data';
+import { buildWalkthrough, resolveTokens, tokenContext, type CoinScene } from '../src/lib/walkthrough.ts';
+import { split } from '../src/lib/debates.ts';
+import { pathStatus, verdict, type PathDef } from '../src/lib/playground.ts';
+
+const d = loadDebates().find((x) => x.slug === 'ecc-break') as Debate;
+const stances = loadDebateStances('ecc-break');
+const view = buildWalkthrough(d, stances);
+const step = (n: number) => view.steps[n - 1]!;
+const coin = (n: number, m: 'tripwire' | 'broken' = 'tripwire'): CoinScene => {
+  const s = step(n).scene;
+  if (s.kind !== 'coin') throw new Error(`step ${n} is not a coin step`);
+  return m === 'broken' ? s.broken! : s.tripwire;
+};
+const tile = (s: CoinScene, key: string) => s.tiles.find((t) => t.key === key)!;
+
+describe('walkthrough scenes (ecc-break)', () => {
+  it('step 1: one curve, nothing else', () => {
+    const s = coin(1);
+    expect(s.tiles.map((t) => [t.name, t.look.label])).toEqual([['secp256k1', 'WORKS']]);
+    expect(s.coin.look.label).toBe('Works');
+    expect(s.wire).toBe('none');
+    expect(s.attacker).toBe('none');
+    expect(s.bus).toBeNull();
+  });
+
+  it('step 4: three tiles, the attacker spends through secp256k1', () => {
+    const s = coin(4);
+    expect(s.tiles.map((t) => t.x)).toEqual([140, 300, 460]);
+    expect(tile(s, 'secp').look.label).toBe('ATTACKER CAN SPEND');
+    expect(tile(s, 'p521').look.label).toBe('SAFE');
+    expect(tile(s, 'shrincs').look.label).toBe('SAFE');
+    expect(s.attacks).toEqual([{ tileKey: 'secp', d: 'M640 258V320H140V336' }]);
+  });
+
+  it('step 5: the wire trips, the curve paths switch off', () => {
+    const s = coin(5);
+    expect(s.wire).toBe('tripped');
+    for (const k of ['secp', 'p521']) {
+      expect(tile(s, k).look.label).toBe('SWITCHED OFF');
+      expect(tile(s, k).tied).toBe(true);
+    }
+    expect(tile(s, 'shrincs').look.label).toBe('WORKS');
+    expect(s.coin.look.label).toBe('Moves via SHRINCS');
+  });
+
+  it('step 6: a quiet break', () => {
+    const s = coin(6);
+    expect(s.wire).toBe('quiet');
+    expect(s.attacker).toBe('real');
+    expect(s.coin.look.label).toBe('At risk');
+  });
+
+  it('step 7: the Core 10 design at both moments', () => {
+    expect(coin(7).coin.look.label).toBe('Moves via SHRINCS');
+    expect(coin(7).momentToggle).toBe(true);
+    expect(coin(7, 'broken').coin.look.label).toBe('Safe');
+    expect(coin(7, 'broken').attacks).toEqual([]);
+  });
+
+  it('step 9: Opt-in Tripwire has four tiles', () => {
+    expect(coin(9).tiles.map((t) => t.x)).toEqual([75, 225, 375, 525]);
+  });
+
+  it('step 12: the scorecard equals verdict() for every path each approach allows', () => {
+    const paths = new Map(d.playground!.paths.map((p) => [p.key, p as PathDef]));
+    const withPg = d.approaches.filter((a) => a.playground);
+    expect(view.score.map((r) => r.id)).toEqual(withPg.map((a) => a.id));
+    for (const a of withPg) {
+      const defs = a.playground!.paths.map((k) => paths.get(k)!);
+      const vaulted = defs.some((p) => p.kind === 'vault');
+      const at = (m: string) => verdict(defs.map((p) => pathStatus(a.playground!.tripwire, m, p, { wired: a.playground!.tripwire === 'opt-in', vaulted })), m, defs);
+      const row = view.score.find((r) => r.id === a.id)!;
+      expect([row.tripwire.verdict, row.quiet.verdict]).toEqual([at('tripwire'), at('broken')]);
+    }
+    const row = (id: string) => view.score.find((r) => r.id === id)!;
+    expect([row('joint').tripwire.label, row('joint').quiet.label]).toEqual(['Moves via SHRINCS', 'Safe']);
+    expect([row('hashcover').tripwire.label, row('hashcover').quiet.label]).toEqual(['Works', 'At risk']);
+  });
+});
+
+describe('walkthrough tokens', () => {
+  const ctx = tokenContext(d, stances);
+  it('{people:joint} is split() over that approach', () => {
+    expect(resolveTokens('{people:joint}', ctx)).toBe(String(split(stances.filter((s) => s.approach === 'joint')).people));
+  });
+  it('{people:all} and {posts:all} count people and posts', () => {
+    expect(resolveTokens('{people:all} · {posts:all}', ctx)).toBe(`${new Set(stances.map((s) => s.subject.name)).size} · ${stances.length}`);
+  });
+  it('throws on an unknown token', () => {
+    expect(() => resolveTokens('{nope:joint}', ctx)).toThrow();
+    expect(() => resolveTokens('{people:nope}', ctx)).toThrow();
+  });
+  it('leaves no token in any rendered text', () => {
+    const texts = [view.title, view.subtitle, ...view.learn.map((l) => l.text), ...view.steps.flatMap((s) => [s.title, ...s.body, s.callout?.title ?? '', ...(s.callout?.lines.map((l) => l.text) ?? [])])];
+    for (const t of texts) expect(t).not.toMatch(/\{[a-z_.:-]+\}/);
+  });
+});

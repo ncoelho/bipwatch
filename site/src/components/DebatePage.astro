@@ -1,7 +1,7 @@
 ---
 import { loadDebateStances, type Debate } from '@bipwatch/data';
 import DebatePositions from './DebatePositions.astro';
-import DebatePlayground from './DebatePlayground.astro';
+import DebateWalkthrough from './DebateWalkthrough.astro';
 import SentimentBar from './SentimentBar.astro';
 import ApproachPath from './ApproachPath.astro';
 import PositionDialog from './explorer/PositionDialog.astro';
@@ -232,7 +232,7 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
       ))}
     </section>
 
-    {d.playground && <DebatePlayground debate={d} order={ordered} />}
+    {d.walkthrough && d.playground && <DebateWalkthrough debate={d} stances={stances} />}
 
     <dialog class="adialog" data-approach-dialog>
       <form method="dialog" class="mbar">
@@ -358,7 +358,7 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
   .aname { font-weight: 600; font-size: 16px; }
   .aby { font-size: 12.5px; }
   .empty { font-size: 13px; padding: 4px 2px; text-align: center; }
-  /* The spectrum's box: a dotted ground like the playground's, the dots
+  /* The spectrum's box: a dotted ground like the walkthrough's, the dots
      taking the wallets' colour toward the top-left corner and the
      protocol's toward the bottom-right, where each end is named. */
   .specbox { --from-c: #59C3F0; --to-c: #FF8A5B; --dots: 20px; position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 14px; padding: 18px 20px; border-radius: 16px; overflow: hidden;
