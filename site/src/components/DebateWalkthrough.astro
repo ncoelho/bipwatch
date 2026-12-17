@@ -177,6 +177,8 @@ const reviewer = d.provenance.reviewed_by;
   @media (max-width: 1099px) { .wt-aside { max-width: none; } }
   .wt-card { background: var(--panel); border-radius: 18px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
   .wt-titlecard { padding: 20px 22px 18px; gap: 14px; }
+  /* When the walkthrough is held at its tallest step's height (desktop), the scene takes the spare room. */
+  .wt-titlecard { flex: 1 1 auto; }
   .wt-titlerow { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
   .wt-titletext { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
   .wt h2 { margin: 0; font-size: 28px; line-height: 1.15; font-weight: 650; letter-spacing: -0.02em; }
@@ -188,7 +190,8 @@ const reviewer = d.provenance.reviewed_by;
   .wt .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 
   /* Scene card, with the HUD, toggle, callout and legend over the SVG. */
-  .wt-scene { position: relative; background: #0A0A0B; border-radius: 14px; overflow: hidden; }
+  .wt-scene { position: relative; background: #0A0A0B; border-radius: 14px; overflow: hidden; flex: 1 1 auto; display: flex; flex-direction: column; }
+  .wt-svgwrap { margin: auto 0; }
   .wt-svg { display: block; width: 100%; height: auto; }
   .wt-top { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-start; z-index: 2; pointer-events: none; }
   .wt-top > * { pointer-events: auto; }
@@ -217,7 +220,7 @@ const reviewer = d.provenance.reviewed_by;
   .wt-scene.flat .wt-svgwrap, .wt-scene.flat .wt-bottom { display: none; }
 
   /* Dots and scorecard, in place of the SVG. */
-  .wt-dots, .wt-score { padding: 84px 24px 24px; display: flex; flex-direction: column; gap: 14px; min-height: 360px; box-sizing: border-box; }
+  .wt-dots, .wt-score { padding: 84px 24px 24px; display: flex; flex-direction: column; gap: 14px; min-height: 360px; box-sizing: border-box; flex: 1 1 auto; }
   .wt-dots[hidden], .wt-score[hidden] { display: none; }
   .wt-key { display: flex; gap: 14px; flex-wrap: wrap; font: 11px var(--mono); color: var(--muted); }
   .wt-key span { display: inline-flex; gap: 6px; align-items: center; }

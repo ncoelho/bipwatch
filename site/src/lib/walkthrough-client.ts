@@ -3,6 +3,10 @@
  * coin scene is built once and then updated in place, so tiles, the coin,
  * the wire and the attacker animate between steps instead of re-mounting.
  * State is { step, moment }, kept in the URL (?step=7&moment=broken).
+ *
+ * On desktop, where the scene and the step panel sit side by side, the
+ * walkthrough keeps one height: that of its tallest step (see steady()), so
+ * nothing below it jumps while stepping through.
  */
 import { TONE, attackSvg, attackerName, attackerSub, sceneLabel, sceneSvg, tileSvg, type CoinScene, type HudItem, type TileModel, type WalkthroughView } from './walkthrough.ts';
 
@@ -143,7 +147,8 @@ export function mountWalkthrough(root: HTMLElement) {
     });
   }
 
-  function render() {
+  /** measuring: only the text and panels that set the height; no animation, URL or announcement. */
+  function render(measuring = false) {
     const s = data.steps[step]!;
     const scene = s.scene;
     const sceneEl = $('[data-wt-scene]');
@@ -155,7 +160,7 @@ export function mountWalkthrough(root: HTMLElement) {
       sceneEl.classList.remove('flat');
       dots.hidden = true;
       score.hidden = true;
-      updateScene(cs, sceneLabel(s.title, cs));
+      if (!measuring) updateScene(cs, sceneLabel(s.title, cs));
       hud(cs.hud);
       const mo = $('[data-wt-moments]');
       mo.hidden = !cs.momentToggle;
@@ -165,8 +170,8 @@ export function mountWalkthrough(root: HTMLElement) {
       $('[data-wt-moments]').hidden = true;
       dots.hidden = scene.kind !== 'dots';
       score.hidden = scene.kind !== 'scorecard';
-      if (scene.kind === 'dots' && !wasDots) replay(dots);
-      if (scene.kind === 'scorecard' && !wasScore) replay(score);
+      if (!measuring && scene.kind === 'dots' && !wasDots) replay(dots);
+      if (!measuring && scene.kind === 'scorecard' && !wasScore) replay(score);
       hud(scene.hud);
     }
 
@@ -226,6 +231,7 @@ export function mountWalkthrough(root: HTMLElement) {
     $('[data-wt-steptitle]').textContent = s.title;
     $('[data-wt-steptag]').textContent = data.tags[s.tag] ?? s.tag.toUpperCase();
 
+    if (measuring) return;
     if (!first) {
       $('[data-wt-live]').textContent = `Step ${step + 1} of ${n}: ${s.title}`;
       enter();
@@ -269,5 +275,42 @@ export function mountWalkthrough(root: HTMLElement) {
     if (e.key === 'ArrowLeft' && step > 0) { e.preventDefault(); go(step - 1); }
   });
 
+  /**
+   * Desktop: draw every step (and both moments where there are two) into
+   * the real layout, keep the tallest height and hold the walkthrough at it.
+   * It all happens between two paints, so nothing flickers. Stacked (narrow)
+   * layouts keep their natural height.
+   */
+  const main = $('.wt-main'), aside = $('.wt-aside');
+  function steady() {
+    app.style.minHeight = '';
+    if (Math.abs(main.getBoundingClientRect().top - aside.getBoundingClientRect().top) > 1) return;
+    const keep = { step, moment };
+    let tallest = 0;
+    data.steps.forEach((s, i) => {
+      const moments: MomentChoice[] = s.scene.kind === 'coin' && s.scene.broken ? ['tripwire', 'broken'] : ['tripwire'];
+      for (const m of moments) {
+        step = i;
+        moment = m;
+        render(true);
+        tallest = Math.max(tallest, app.getBoundingClientRect().height);
+      }
+    });
+    step = keep.step;
+    moment = keep.moment;
+    render(true);
+    app.style.minHeight = `${Math.ceil(tallest)}px`;
+  }
+
   render();
+  steady();
+  let width = window.innerWidth;
+  let timer = 0;
+  window.addEventListener('resize', () => {
+    if (window.innerWidth === width) return;
+    width = window.innerWidth;
+    clearTimeout(timer);
+    timer = window.setTimeout(steady, 150);
+  });
+  document.fonts?.ready.then(steady);
 }
