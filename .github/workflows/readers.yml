@@ -1,0 +1,59 @@
+name: readers-recheck
+
+# Public sentiment (docs/plans/public-sentiment.md): every day, read each
+# reader's post on X again. Entries whose post is deleted, private or no
+# longer links the debate are removed; changed names, pictures or text are
+# updated. One pull request with the changes, which merges itself once
+# validation passes. No paid service: X's public embed endpoints only.
+
+on:
+  schedule:
+    - cron: '41 4 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: readers-recheck
+  cancel-in-progress: false
+
+jobs:
+  recheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+
+      - name: Recheck every reader's post
+        id: run
+        run: |
+          npm run readers-recheck -- --summary "$RUNNER_TEMP/summary.md"
+          if [ -f "$RUNNER_TEMP/summary.md" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Fetch bitcoin/bips history
+        if: steps.run.outputs.changed == 'true'
+        run: git clone --no-checkout https://github.com/bitcoin/bips.git ../bips
+
+      - name: Validate
+        if: steps.run.outputs.changed == 'true'
+        run: npm run validate -- --bips ../bips
+
+      - name: Open the pull request
+        id: cpr
+        if: steps.run.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v8
+        with:
+          token: ${{ secrets.BOT_TOKEN }}
+          branch: bot/readers-recheck/run-${{ github.run_id }}
+          add-paths: data/debates/*/readers/*.yaml
+          commit-message: 'Public sentiment: daily recheck of readers'' posts'
+          title: 'Public sentiment: daily recheck of readers'' posts'
+          body-path: ${{ runner.temp }}/summary.md
+          labels: public-sentiment, auto-accept
+
+      - name: Enable auto-merge
+        if: steps.cpr.outputs.pull-request-number && steps.cpr.outputs.pull-request-operation != 'closed'
+        env:
+          GH_TOKEN: ${{ secrets.BOT_TOKEN }}
+        run: gh pr merge "${{ steps.cpr.outputs.pull-request-number }}" --repo "$GITHUB_REPOSITORY" --auto --squash --delete-branch

@@ -12,6 +12,8 @@
     "prioritise": "tsx src/prioritise.ts",
     "typecheck": "tsc --noEmit",
     "tracked": "tsx src/tracked.ts",
+    "readers-recheck": "tsx src/readers-recheck.ts",
+    "reader-avatars": "tsx src/reader-avatars.ts",
     "test": "vitest run"
   },
   "dependencies": {

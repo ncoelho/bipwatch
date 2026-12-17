@@ -30,7 +30,7 @@
       "properties": {
         "method": { "const": "x-post" },
         "submitted_at": { "type": "string", "format": "date-time" },
-        "checked_at": { "description": "When the post was last read and still met the rules.", "type": "string", "format": "date-time" },
+        "checked_at": { "description": "When the entry was last written from its post: at submission, or when the daily recheck found a change.", "type": "string", "format": "date-time" },
         "reviewed_by": { "description": "Machine-checked: null unless a person looks at it.", "type": ["string", "null"] }
       }
     }
