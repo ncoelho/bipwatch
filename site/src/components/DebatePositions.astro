@@ -20,8 +20,10 @@ import { GROUP, GROUP_CLS, GROUP_LABEL, GROUP_ORDER, day, groupClass, isPartial,
 
 interface Props { debate: Debate; stances: DebateStance[]; order: Debate['approaches']; readers?: DebateReader[] }
 const { debate: d, stances, order, readers = [] } = Astro.props;
-const pub = !!d.public_sentiment;
-const sharing = pub && d.public_sentiment!.open && !!import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+// The share button needs the Turnstile site key in the build; the column
+// shows once sharing is on or someone has shared, never as an empty promise.
+const sharing = !!d.public_sentiment?.open && !!import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+const pub = !!d.public_sentiment && (sharing || readers.length > 0);
 /** Avatars shown in a row before a "+N" chip. */
 const MAX_AVATARS = 18;
 const main = d.spectrum.positions.filter((p) => !p.aside);
