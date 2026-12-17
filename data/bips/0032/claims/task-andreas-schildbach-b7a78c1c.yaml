@@ -1,0 +1,29 @@
+id: task-andreas-schildbach-b7a78c1c
+bip: 32
+kind: task
+status: open
+area: design
+part_of: xpub export format
+statement: Specify that the extended serialization's script-type field is
+  present whenever a chain is limited to one script type (even at non-zero
+  depth), and is omitted for chains that mix script types so wallets scan for
+  all known types.
+subject:
+  name: Andreas Schildbach
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/oos72e$rjp$1@blaine.gmane.org/
+  type: mailing-list
+  title: "Proposal: Extended serialization format for BIP-32 wallets"
+  date: 2017-09-07
+  retrieved: 2026-12-17
+  quote: |-
+    There is however the case where even on one chain, script types are
+    mixed. In this case the field should be omitted and the wallet needs to
+    scan for all (known) types.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

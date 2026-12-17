@@ -1,0 +1,24 @@
+id: task-daniel-weigl-46daa18b
+bip: 32
+kind: task
+status: open
+area: testing
+part_of: BIP 49
+statement: Finish the test vectors for the P2WPKH-nested-in-P2SH account
+  derivation scheme once it has a BIP number.
+subject:
+  name: Daniel Weigl
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/516ecb1e-d8a8-719d-629b-59af808c1b6b@mycelium.com/
+  type: mailing-list
+  title: "[cont'd] Derivation scheme for P2WPKH-nested-in-P2SH based accounts"
+  date: 2016-09-07
+  retrieved: 2026-12-17
+  quote: If not, can I get one, so I can finish up the test vectors.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

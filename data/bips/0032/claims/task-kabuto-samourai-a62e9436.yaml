@@ -1,0 +1,23 @@
+id: task-kabuto-samourai-a62e9436
+bip: 32
+kind: task
+status: open
+area: testing
+part_of: xpub export format
+statement: Add test vectors for the extended serialization format for BIP 32 wallets.
+subject:
+  name: Kabuto Samourai
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CA+_kfXLvTKwkuYmtt94OPUEPPwsEzhRoryy7srKMbLxYDxnmFA@mail.gmail.com/
+  type: mailing-list
+  title: "Proposal: Extended serialization format for BIP-32 wallets"
+  date: 2017-09-07
+  retrieved: 2026-12-17
+  quote: Could you also add some test vectors?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

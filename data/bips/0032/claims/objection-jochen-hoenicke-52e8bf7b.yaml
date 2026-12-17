@@ -1,0 +1,25 @@
+id: objection-jochen-hoenicke-52e8bf7b
+bip: 32
+kind: objection
+status: addressed
+area: design
+statement: Decide whether BIP 32 should handle invalid derived keys by having
+  the library retry derivation, rather than skipping the index and leaving it to
+  app developers to handle missing addresses.
+subject:
+  name: Jochen Hoenicke
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/5719EB7E.5000203@gmail.com/
+  type: mailing-list
+  title: Proposal to update BIP-32
+  date: 2016-04-22
+  retrieved: 2026-12-17
+  quote: The library would then just retry instead of returning an error (that
+    most app developers would then ignore).
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

@@ -1,0 +1,24 @@
+id: open-question-jonas-schnelli-39e71bc2
+bip: 32
+kind: open-question
+status: open
+area: design
+part_of: xpub export format
+statement: Decide whether the extended serialization format should include a
+  version bit to allow future extensions.
+subject:
+  name: Jonas Schnelli
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/A806D2EB-744F-41A9-91C1-603F89E9005B@jonasschnelli.ch/
+  type: mailing-list
+  title: "Proposal: Extended serialization format for BIP-32 wallets"
+  date: 2017-09-07
+  retrieved: 2026-12-17
+  quote: Would adding a version bit make sense to allow future extensions?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

@@ -1,0 +1,29 @@
+id: open-question-pavol-rusnak-28396caf
+bip: 32
+kind: open-question
+status: open
+area: design
+part_of: xpub export format
+statement: Decide whether the extended serialization format should signal its
+  new format through a changed human-readable prefix rather than version bytes,
+  so wallets can tell whether they understand it without parsing the binary
+  data.
+subject:
+  name: Pavol Rusnak
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/e4cb31ca-7552-760e-5029-d017f2616778@satoshilabs.com/
+  type: mailing-list
+  title: "Proposal: Extended serialization format for BIP-32 wallets"
+  date: 2017-09-07
+  retrieved: 2026-12-17
+  quote: |-
+    I think changing the human-readable part is the way to go. That way the
+    wallet can immediately say if it understands the format or not, without
+    parsing the binary data contents.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

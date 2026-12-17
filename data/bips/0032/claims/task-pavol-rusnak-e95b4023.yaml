@@ -1,0 +1,28 @@
+id: task-pavol-rusnak-e95b4023
+bip: 32
+kind: task
+status: open
+area: design
+part_of: BIP 49
+statement: Write a separate BIP defining derivation paths for segwit addresses,
+  so wallets can state clearly whether they are compatible with BIP 44, with the
+  segwit scheme, or with both.
+subject:
+  name: Pavol Rusnak
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/57361577.7060207@satoshilabs.com/
+  type: mailing-list
+  title: Bip44 extension for P2SH/P2WSH/...
+  date: 2016-05-13
+  retrieved: 2026-12-17
+  quote: |-
+    For this reason I would like to see
+    another BIPXX for segwit, so a wallet can claim it is BIP44, BIP44+BIPXX
+    or BIPXX compatible
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

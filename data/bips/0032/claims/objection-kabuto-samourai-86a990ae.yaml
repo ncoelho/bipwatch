@@ -1,0 +1,27 @@
+id: objection-kabuto-samourai-86a990ae
+bip: 32
+kind: objection
+status: open
+area: design
+part_of: xpub export format
+statement: Address the privacy implications of revealing the derivation path in
+  the extended serialization format for HD nodes that do not follow BIP 44, 45
+  or 49.
+subject:
+  name: Kabuto Samourai
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CA+_kfXLvTKwkuYmtt94OPUEPPwsEzhRoryy7srKMbLxYDxnmFA@mail.gmail.com/
+  type: mailing-list
+  title: "Proposal: Extended serialization format for BIP-32 wallets"
+  date: 2017-09-07
+  retrieved: 2026-12-17
+  quote: |-
+    Aside from potential privacy implications of
+    revealing the derivation path for non BIP-44, 45, 49 HD nodes
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

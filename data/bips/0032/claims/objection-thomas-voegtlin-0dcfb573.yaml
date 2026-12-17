@@ -1,0 +1,28 @@
+id: objection-thomas-voegtlin-0dcfb573
+bip: 32
+kind: objection
+status: open
+area: design
+part_of: BIP 44
+statement: Resolve the objection that BIP 44's hardened account derivation
+  forces software wallets to prompt for the password to detect new accounts,
+  which breaks automatic multi-device synchronization.
+subject:
+  name: Thomas Voegtlin
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/90bf12f2-e109-28b4-e93e-54bbc8002cb4@electrum.org/
+  type: mailing-list
+  title: BIP Status updates (including to Active/Final Status) - BIP 39, BIP 43,
+    BIP 44, BIP 67, BIP 111, BIP 125, BIP 130
+  date: 2016-08-24
+  retrieved: 2026-12-17
+  quote: |-
+    with hardened derivations, software wallets need
+    to ask the user's password in order to derive new accounts.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null
