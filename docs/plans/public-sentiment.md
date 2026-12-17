@@ -1,6 +1,6 @@
 # Plan: public sentiment on a debate
 
-Status: draft for the owner, 17 Dec 2026. Mock: `docs/plans/public-sentiment-mock.html`.
+Status: approved by the owner, 17 Dec 2026 (decisions in section 6). Mock: `docs/plans/public-sentiment-mock.html`.
 
 Readers say which proposal they lean to by posting on X, then paste that post's link into a form on the debate page. BipWatch checks the post and adds the reader to a **Public sentiment** column in "Where people stand". The reader never sees GitHub: a small endpoint opens the pull request for them.
 
@@ -62,7 +62,7 @@ daily job: recheck every reader post; deleted or edited-away posts → a PR that
 - **Fetching the post:** X's public oEmbed (`publish.twitter.com/oembed?url=…`) gives the author's name, handle and post text, with no API key. It doesn't give the avatar or the exact time. The unofficial syndication endpoint that embedded tweets use does give both. We read it at submission time and fall back to an initials avatar if it fails. Both endpoints can change without notice; the paid X API is the fallback.
 - **Avatars:** the endpoint saves the avatar URL. The build downloads each avatar to `site/public/avatars/x/<handle>.jpg` at 96 px, so readers' browsers never load anything from X.
 - **Opening the PR:** a GitHub App installed only on this repository, with `contents` and `pull_requests` write access. Its private key and the Turnstile secret are Cloudflare secrets. The function creates the branch `sentiment/<debate>/<handle>`, writes one file and opens the PR. PR text goes through `noMentions` and `noBacklink`, with X handles in code spans, so a handle that matches a GitHub login pings nobody.
-- **Merging:** the PR merges automatically once `validate` passes. A merge by an App token triggers `build.yml` (merges by `GITHUB_TOKEN` don't), so the entry is live within minutes. The owner can still revert any entry.
+- **Merging (decided):** the PR merges automatically once `validate` passes. A merge by an App token triggers `build.yml` (merges by `GITHUB_TOKEN` don't), so the entry is live within minutes. The owner can still revert any entry.
 - **Abuse:** these limits keep spam out:
   - Turnstile on the form;
   - a per-IP rate limit (Cloudflare's built-in rule, or a KV counter);
@@ -106,9 +106,9 @@ In one commit, as AGENTS.md asks for schema changes: `debate-reader.schema.json`
 
 That's about 4 days of work, plus the owner's setup.
 
-## 6. Questions for the owner
+## 6. Decisions (owner, 17 Dec 2026)
 
-1. OK to add a Cloudflare Pages Function and a GitHub App (both free) on the current host?
-2. Auto-merge, or should each reader PR wait for a person? Auto-merge is fast; review is safer while volume is low.
-3. Only "leans to" (support), or also "against"? The plan and mock show support only.
-4. Should the X post have to mention the proposal by name, or only the debate link?
+1. **Hosting:** yes to a Cloudflare Pages Function and a GitHub App on the current host.
+2. **Merging:** reader PRs merge automatically once `validate` passes; no person reviews them first.
+3. **Lean only:** readers say which proposal they lean to. There is no "against".
+4. **The post:** the debate link is enough. The post doesn't have to name the proposal; the proposal comes from the form.
