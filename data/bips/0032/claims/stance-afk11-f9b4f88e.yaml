@@ -1,0 +1,30 @@
+id: stance-afk11-f9b4f88e
+bip: 32
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/680
+  title: Version prefixes for Segwit xpubs
+statement: afk11 opposes a pull request adding segwit xpub version prefixes to
+  BIP 32, arguing that finalized BIPs should not be widened in scope since
+  complete implementations exist, and that the prefixes belong in SLIP-0132 or a
+  standalone BIP.
+subject:
+  name: afk11
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/680#issuecomment-389493743
+  type: github
+  title: Version prefixes for Segwit xpubs
+  date: 2018-05-16
+  retrieved: 2026-12-17
+  quote: I think this PR is not acceptable due the above (though it's certainly
+    not my place to decide that), but it may be acceptable if presented as a new
+    BIP.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null
