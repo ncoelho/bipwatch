@@ -1,11 +1,12 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { parse } from 'yaml';
-import type { BipBundle, BipRecord, Claim, Fixes, Freshness, NeedsAssessment, People, PrStates, Road, SpecHistory, Topics, WeekData, LeadStory, Debate, DebateStance, Idea, IdeaEvidence, IdeaScreen, IdeasActivity } from './types.ts';
+import type { BipBundle, BipRecord, Claim, Fixes, Freshness, NeedsAssessment, People, PrStates, Road, SpecHistory, Topics, WeekData, LeadStory, Debate, DebateReader, DebateStance, Idea, IdeaEvidence, IdeaScreen, IdeasActivity } from './types.ts';
 
 export * from './types.ts';
 export { dataChecks, type DataCheck } from './checks.ts';
 export { noBacklink, noMentions } from './github-safe.ts';
+export * from './readers.ts';
 export { DISCUSSED_PEOPLE, EVIDENCE_KINDS, GATES, GATE_TEXT, evidenceKinds, ideaGates, type EvidenceKind, type Gate, type GateId } from './idea-gates.ts';
 
 /**
@@ -130,6 +131,16 @@ export function loadDebateStances(slug: string, dataDir = findDataDir()): Debate
     .filter((f) => f.endsWith('.yaml'))
     .map((f) => readYaml<DebateStance>(join(dir, f)))
     .sort((a, b) => (b.source.date ?? '').localeCompare(a.source.date ?? '') || a.id.localeCompare(b.id));
+}
+
+/** A debate's readers (data/debates/<slug>/readers), newest post first. */
+export function loadDebateReaders(slug: string, dataDir = findDataDir()): DebateReader[] {
+  const dir = join(dataDir, 'debates', slug, 'readers');
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((f) => f.endsWith('.yaml'))
+    .map((f) => readYaml<DebateReader>(join(dir, f)))
+    .sort((a, b) => b.post.date.localeCompare(a.post.date) || a.id.localeCompare(b.id));
 }
 
 /** Every idea in data/ideas/<slug>/idea.yaml, newest first. */

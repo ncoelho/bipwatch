@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bipwatch.com/schemas/debate-reader.schema.json",
+  "title": "Debate reader",
+  "description": "A reader who leans to one approach in a debate, self-reported in a public post on X that links the debate. Shown under Public sentiment, apart from the debate's own positions, and never counted in them. Written by the share form's endpoint (functions/api/sentiment.ts) after it reads the post, and removed by npm run readers-recheck once the post is gone. debates/<slug>/readers/<lower-case handle>.yaml.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "debate", "approach", "handle", "name", "post", "provenance"],
+  "properties": {
+    "id": { "description": "x-<lower-case handle>.", "type": "string", "pattern": "^x-[a-z0-9_]{1,15}$" },
+    "debate": { "description": "The debate's slug; also the folder.", "type": "string" },
+    "approach": { "description": "The approach id the reader leans to.", "type": "string" },
+    "handle": { "description": "The X handle, without @, as X writes it.", "type": "string", "pattern": "^[A-Za-z0-9_]{1,15}$" },
+    "name": { "description": "The display name on X.", "type": "string", "minLength": 1, "maxLength": 80 },
+    "avatar": { "description": "The profile picture on X; the build copies it to site/public/avatars/x/.", "type": "string", "pattern": "^https://pbs\\.twimg\\.com/" },
+    "post": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "text", "date"],
+      "properties": {
+        "url": { "type": "string", "pattern": "^https://x\\.com/[A-Za-z0-9_]{1,15}/status/[0-9]{1,25}$" },
+        "text": { "description": "The post, verbatim, with its short links expanded.", "type": "string", "minLength": 1, "maxLength": 300 },
+        "date": { "type": "string", "format": "date" }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "submitted_at", "checked_at", "reviewed_by"],
+      "properties": {
+        "method": { "const": "x-post" },
+        "submitted_at": { "type": "string", "format": "date-time" },
+        "checked_at": { "description": "When the post was last read and still met the rules.", "type": "string", "format": "date-time" },
+        "reviewed_by": { "description": "Machine-checked: null unless a person looks at it.", "type": ["string", "null"] }
+      }
+    }
+  }
+}

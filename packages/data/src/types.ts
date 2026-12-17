@@ -424,6 +424,8 @@ export interface Debate {
     paths: { key: string; name: string; kind: 'curve' | 'hash' | 'hybrid' | 'rescue' | 'vault'; secp_only?: boolean }[];
     moments: Record<string, { label: string; text: string }>;
   };
+  /** Readers may say which approach they lean to on X (debates/<slug>/readers). open: the share form shows; blocked: lower-case handles refused. */
+  public_sentiment?: { open: boolean; blocked?: string[] };
   /** A guided walkthrough, shown on the debate page in place of a playground. Text may hold {tokens}, filled in at build time. */
   walkthrough?: DebateWalkthrough;
   approaches: {
@@ -468,6 +470,25 @@ export interface DebateStance {
   subject: NonNullable<Claim['subject']>;
   source: Claim['source'];
   provenance: Provenance;
+}
+
+/**
+ * A reader who leans to one approach, self-reported in a public post on X that
+ * links the debate (debates/<slug>/readers/<lower-case handle>.yaml). Shown
+ * under Public sentiment and never counted in the debate's positions.
+ */
+export interface DebateReader {
+  /** x-<lower-case handle>. */
+  id: string;
+  debate: string;
+  approach: string;
+  /** Without @, as X writes it. */
+  handle: string;
+  name: string;
+  /** https://pbs.twimg.com/…; the build copies it to site/public/avatars/x/. */
+  avatar?: string;
+  post: { url: string; text: string; date: string };
+  provenance: { method: 'x-post'; submitted_at: string; checked_at: string; reviewed_by: string | null };
 }
 
 /** A proposal with no BIP number yet (data/ideas/<slug>/idea.yaml). */

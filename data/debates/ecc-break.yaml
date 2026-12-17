@@ -113,6 +113,11 @@ playground:
       text: >-
         An attacker can now sign for any secp256k1 key. They spend quietly
         instead of tripping a wire, so nothing gets switched off.
+# Public sentiment: readers say which approach they lean to by posting on X
+# with the debate's link (readers/, written by the share form). Shown apart
+# from the positions above and never counted in them.
+public_sentiment:
+  open: true
 # The walkthrough on the debate page. {tokens} in its text are filled in at
 # build time from the approaches and stances, so no count is written here; a
 # step quote must equal one found elsewhere in this file.

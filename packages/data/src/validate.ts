@@ -14,8 +14,8 @@ import { basename, join, resolve } from 'node:path';
 import { parse } from 'yaml';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
-import { WALKTHROUGH_TOKENS, canonicalName, evidenceKinds, findDataDir, folderFor, loadPeople, walkthroughTokenRe } from './index.ts';
-import type { BipRecord, Claim, Fixes, NeedsAssessment, Road, Topics, LeadStory, Debate, DebateStance, Idea, IdeaEvidence, IdeaScreen } from './types.ts';
+import { READER_PROBLEM_TEXT, WALKTHROUGH_TOKENS, canonicalName, evidenceKinds, findDataDir, folderFor, loadPeople, readerProblems, walkthroughTokenRe } from './index.ts';
+import type { BipRecord, Claim, Fixes, NeedsAssessment, Road, Topics, LeadStory, Debate, DebateReader, DebateStance, Idea, IdeaEvidence, IdeaScreen } from './types.ts';
 
 type Level = 'error' | 'warn';
 const findings: { level: Level; file: string; msg: string }[] = [];
@@ -61,6 +61,7 @@ const validators = {
   topics: ajv.getSchema('topics.schema.json')!,
   debate: ajv.getSchema('debate.schema.json')!,
   debateStance: ajv.getSchema('debate-stance.schema.json')!,
+  debateReader: ajv.getSchema('debate-reader.schema.json')!,
   idea: ajv.getSchema('idea.schema.json')!,
   ideaScreen: ajv.getSchema('idea-screen.schema.json')!,
   ideaEvidence: ajv.getSchema('idea-evidence.schema.json')!,
@@ -397,6 +398,7 @@ function checkWalkthrough(d: Debate, file: string) {
 const debateDir = join(dataDir, 'debates');
 let debateCount = 0;
 let debateStanceCount = 0;
+let debateReaderCount = 0;
 if (existsSync(debateDir)) {
   for (const f of readdirSync(debateDir).filter((f) => f.endsWith('.yaml'))) {
     const file = join(debateDir, f);
@@ -459,6 +461,19 @@ if (existsSync(debateDir)) {
           else for (const p of st.parts) if (!parts.has(p)) report('error', rel(sfile), `unknown part "${p}" of approach "${st.approach}"`);
           if (st.stance !== 'nack' && st.stance !== 'conditional') report('error', rel(sfile), 'only an objection or a conditional stance names parts');
         }
+      }
+    }
+    // Public sentiment (readers): written by the share form's endpoint with the
+    // same rules (readers.ts), so a hand edit that breaks one fails here too.
+    const readerDir = join(debateDir, d.slug, 'readers');
+    if (existsSync(readerDir)) {
+      for (const rf of readdirSync(readerDir).filter((n) => n.endsWith('.yaml'))) {
+        const rfile = join(readerDir, rf);
+        const r = check<DebateReader>('debateReader', rfile);
+        if (!r) continue;
+        debateReaderCount++;
+        if (`${r.handle.toLowerCase()}.yaml` !== rf) report('error', rel(rfile), `handle ${r.handle} does not match the file name`);
+        for (const p of readerProblems(r, d)) report('error', rel(rfile), READER_PROBLEM_TEXT[p]);
       }
     }
   }
@@ -525,7 +540,7 @@ const errors = findings.filter((f) => f.level === 'error');
 const warns = findings.filter((f) => f.level === 'warn');
 for (const f of [...errors, ...warns]) console.log(`${f.level === 'error' ? 'ERROR' : 'warn '}  ${f.file}  ${f.msg}`);
 console.log(
-  `\n${folders.length} BIPs, ${claimCount} claims, ${debateCount} debates (${debateStanceCount} stances), ${ideaCount} ideas (${evidenceCount} evidence)` +
+  `\n${folders.length} BIPs, ${claimCount} claims, ${debateCount} debates (${debateStanceCount} stances, ${debateReaderCount} readers), ${ideaCount} ideas (${evidenceCount} evidence)` +
     (bipsRepo ? `, ${quotesMatched} spec quotes matched` : ' (spec quotes not checked; pass --bips <path>)') +
     ` · ${errors.length} errors, ${warns.length} warnings`,
 );

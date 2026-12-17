@@ -1,0 +1,15 @@
+# TEST DATA: a made-up reader for the tests. Not in data/, so never built.
+id: x-satsandsun
+debate: ecc-break
+approach: joint
+handle: "satsandsun"
+name: "Sats & Sun 🌞"
+post:
+  url: "https://x.com/satsandsun/status/1870000000000000001"
+  text: "Core 10 design for me.\nbipwatch.com/ideas/ecc-break"
+  date: 2026-12-18
+provenance:
+  method: x-post
+  submitted_at: "2026-12-18T09:00:00Z"
+  checked_at: "2026-12-18T09:00:00Z"
+  reviewed_by: null
