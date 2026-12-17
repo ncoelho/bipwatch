@@ -1,0 +1,34 @@
+id: stance-pavol-rusnak-190691ac
+bip: 39
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/472
+  title: "BIP39: 'recommended size' -> 'allowed size'"
+statement: Pavol Rusnak supports changing BIP 39's 'recommended' mnemonic sizes
+  to 'allowed' sizes. He argues that limiting sizes is what keeps mnemonics
+  portable between wallets and avoids vendor lock-in. He suggests wallets keep
+  importing out-of-range mnemonics but change their defaults to fall within the
+  range.
+subject:
+  name: Pavol Rusnak
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/472#issuecomment-259637980
+  type: github
+  title: "BIP39: 'recommended size' -> 'allowed size'"
+  date: 2016-11-10
+  retrieved: 2026-12-17
+  quote: |-
+    I think wallets that are generating stuff outside of the range, should
+    allow importing this stuff for foreseeable future, but should change the
+    defaults to be in the range.
+
+    I see this as the only way how to fix this situation.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

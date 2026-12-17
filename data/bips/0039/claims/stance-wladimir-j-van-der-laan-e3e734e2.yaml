@@ -1,0 +1,29 @@
+id: stance-wladimir-j-van-der-laan-e3e734e2
+bip: 39
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/472
+  title: "BIP39: 'recommended size' -> 'allowed size'"
+statement: Wladimir J. van der Laan opposes changing BIP39's 'recommended size'
+  of entropy into a hard 'allowed size' restriction, arguing it is wrong to turn
+  a recommendation into a restriction years after the BIP was established; a new
+  BIP should add such a restriction instead.
+subject:
+  name: Wladimir J. van der Laan
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/472#issuecomment-258815644
+  type: github
+  title: "BIP39: 'recommended size' -> 'allowed size'"
+  date: 2016-11-07
+  retrieved: 2026-12-17
+  quote: Changing a recommendation to a hard restriction so long after the fact is
+    wrong.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

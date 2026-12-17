@@ -1,0 +1,29 @@
+id: stance-slush0-835f0ee5
+bip: 39
+kind: stance
+stance: conditional
+condition: The Czech wordlist must still pass the BIP 39 tests.
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/493
+  title: Czech wordlist for BIP0039
+statement: slush0 is fine with the proposed Czech wordlist change to BIP 39,
+  provided the wordlist still passes the BIP 39 tests. He notes he has not
+  tested it himself.
+subject:
+  name: slush0
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/493#issuecomment-409766762
+  type: github
+  title: Czech wordlist for BIP0039
+  date: 2018-08-02
+  retrieved: 2026-12-17
+  quote: If the wordlist still passes bip39 tests, I'm fine with that (I didn't
+    test it myself).
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

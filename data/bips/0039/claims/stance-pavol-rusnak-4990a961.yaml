@@ -1,0 +1,28 @@
+id: stance-pavol-rusnak-4990a961
+bip: 39
+kind: stance
+stance: concept-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/471
+  title: "BIP39: mention hard limit of 1024 bytes"
+statement: "Pavol Rusnak favours strictly limiting BIP39 entropy to 128–256 bits
+  (the fix in #472) rather than allowing longer mnemonics, arguing that making
+  users write down more than 24 words points to bad application design."
+subject:
+  name: Pavol Rusnak
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/471#issuecomment-258552798
+  type: github
+  title: "BIP39: mention hard limit of 1024 bytes"
+  date: 2016-11-04
+  retrieved: 2026-12-17
+  quote: If you are forcing user to write down more than 256 bits of entropy (24
+    words), then something is really wrong with your application design
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

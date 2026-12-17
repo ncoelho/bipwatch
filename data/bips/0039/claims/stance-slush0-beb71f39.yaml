@@ -1,0 +1,28 @@
+id: stance-slush0-beb71f39
+bip: 39
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/493
+  title: Czech wordlist for BIP0039
+statement: slush0 approved the pull request adding a Czech wordlist to BIP 39,
+  noting that it passed the python-mnemonic unit tests and that he likes the
+  words avoiding diacritics.
+subject:
+  name: slush0
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/493#issuecomment-276235800
+  type: github
+  title: Czech wordlist for BIP0039
+  date: 2017-01-31
+  retrieved: 2026-12-17
+  quote: Wordlist passed our unit test in python-mnemonic. I especially like that
+    words don't use diacritic. ACK for me.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

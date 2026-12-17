@@ -1,0 +1,29 @@
+id: stance-iancoleman-a3524a4a
+bip: 39
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/663
+  title: add Number related wordlists
+statement: Ian Coleman opposes the proposed number-based wordlist for BIP39. He
+  argues that, because it is a numeric translation of the English list, it
+  changes how BIP39 derives seeds rather than just adding a wordlist, and that
+  it adds unwarranted complexity.
+subject:
+  name: iancoleman
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/663#issuecomment-376774960
+  type: github
+  title: add Number related wordlists
+  date: 2018-03-28
+  retrieved: 2026-12-17
+  quote: I do not support this proposal. A mnemonic is an encoding of entropy, not
+    an encoding of another mnemonic.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

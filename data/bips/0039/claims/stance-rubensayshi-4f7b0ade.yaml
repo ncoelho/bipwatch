@@ -1,0 +1,31 @@
+id: stance-rubensayshi-4f7b0ade
+bip: 39
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/471
+  title: "BIP39: mention hard limit of 1024 bytes"
+statement: Ruben Somsen... rubensayshi opposes the change that adds a hard size
+  limit to BIP39. He argues the BIP only ever gave recommended sizes, so
+  imposing a limit now would retroactively make existing wallets that exceeded
+  those sizes non-compliant, and the BIP should instead be adjusted to match
+  actual usage.
+subject:
+  name: rubensayshi
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/471#issuecomment-258409169
+  type: github
+  title: "BIP39: mention hard limit of 1024 bytes"
+  date: 2016-11-04
+  retrieved: 2026-12-17
+  quote: instead of suddenly making a whole bunch of "BIP39 compatible
+    wallets"  become no longer BIP39 compatible because you are fixing the BIP
+    to match what was in your head!
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

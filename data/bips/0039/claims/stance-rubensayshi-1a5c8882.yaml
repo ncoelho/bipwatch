@@ -1,0 +1,30 @@
+id: stance-rubensayshi-1a5c8882
+bip: 39
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/472
+  title: "BIP39: 'recommended size' -> 'allowed size'"
+statement: rubensayshi objects to the change that turned BIP39's recommended
+  entropy size into an allowed (mandatory) size. He argues it breaks
+  compatibility for people who already use more than 256 bits of entropy and
+  rely on BIPs not changing.
+subject:
+  name: rubensayshi
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/472#issuecomment-258793598
+  type: github
+  title: "BIP39: 'recommended size' -> 'allowed size'"
+  date: 2016-11-07
+  retrieved: 2026-12-17
+  quote: "fact: you just carelessly broke that, completely ignoring the fact you
+    might actually fuck people over down the line who rely on BIPs not randomly
+    changing."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: stance-rodasmith-655cb120
+bip: 39
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/721
+  title: Add German word list for BIP0039
+statement: rodasmith approved the pull request adding a German word list to BIP
+  39, now that homophone pairs were removed, while noting he is not a native
+  German speaker and welcoming native review.
+subject:
+  name: rodasmith
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/721#issuecomment-421823514
+  type: github
+  title: Add German word list for BIP0039
+  date: 2018-09-16
+  retrieved: 2026-12-17
+  quote: Ack (now that those pairs of homophones are removed)
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

@@ -1,0 +1,31 @@
+id: stance-pavol-rusnak-9b98c076
+bip: 39
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/472
+  title: "BIP39: 'recommended size' -> 'allowed size'"
+statement: Pavol Rusnak opposes amending BIP 39 to treat entropy sizes as
+  'allowed' rather than 'recommended', which would permit larger entropy. He
+  says that anyone with a legitimate use case should write a separate BIP
+  raising the entropy limit instead of changing BIP 39.
+subject:
+  name: Pavol Rusnak
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/472#issuecomment-258792478
+  type: github
+  title: "BIP39: 'recommended size' -> 'allowed size'"
+  date: 2016-11-07
+  retrieved: 2026-12-17
+  quote: |-
+    if you DO have legitimate usecase, just create BIP-139 which
+    says "this is BIP-39 with entropy upper limit raised to 1024 bits" and
+    use that.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null
