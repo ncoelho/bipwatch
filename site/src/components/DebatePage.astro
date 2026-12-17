@@ -1,5 +1,5 @@
 ---
-import { loadDebateStances, type Debate } from '@bipwatch/data';
+import { loadDebateReaders, loadDebateStances, type Debate } from '@bipwatch/data';
 import DebatePositions from './DebatePositions.astro';
 import DebateWalkthrough from './DebateWalkthrough.astro';
 import SentimentBar from './SentimentBar.astro';
@@ -21,6 +21,8 @@ const asides = d.spectrum.positions.filter((p) => p.aside);
 const at = (key: string) => d.approaches.filter((a) => a.position === key);
 const ordered = [...main, ...asides].flatMap((p) => at(p.key));
 const stances = loadDebateStances(d.slug);
+// Public sentiment: readers' self-reported leans, shown apart and never counted.
+const readers = d.public_sentiment ? loadDebateReaders(d.slug) : [];
 const stancesOf = (id: string) => stances.filter((s) => s.approach === id);
 const tally = (id: string) => split(stancesOf(id));
 /** The proposer's own words and one reply up front; the rest folded away. */
@@ -148,7 +150,7 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
       </div>
     </section>
 
-    <DebatePositions debate={d} stances={stances} order={ordered} />
+    <DebatePositions debate={d} stances={stances} order={ordered} readers={readers} />
 
 
     {!hasPath && <section aria-labelledby="side-h" class="block">

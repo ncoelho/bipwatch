@@ -5,13 +5,32 @@
 // for that person's statement and quote, and any earlier posts of theirs on
 // the approach (lib/position-modal.ts). Without JavaScript the statements
 // show in a disclosure under the rows.
-import type { Debate, DebateStance } from '@bipwatch/data';
+//
+// With public sentiment on (debate.public_sentiment), each row splits at a
+// dashed line: the debate's people on the left, and on the right readers
+// who said on X that they lean to that approach (debates/<slug>/readers).
+// Readers never count in the tallies; tap an avatar for their post.
+import type { Debate, DebateReader, DebateStance } from '@bipwatch/data';
 import PositionDialog from './explorer/PositionDialog.astro';
+import ReaderAvatar from './ReaderAvatar.astro';
+import ShareOpinion from './ShareOpinion.astro';
+import { zoneColor } from '../lib/walkthrough.ts';
 import { STANCE_LABEL } from '../lib/view.ts';
 import { GROUP, GROUP_CLS, GROUP_LABEL, GROUP_ORDER, day, groupClass, isPartial, split } from '../lib/debates.ts';
 
-interface Props { debate: Debate; stances: DebateStance[]; order: Debate['approaches']; }
-const { debate: d, stances, order } = Astro.props;
+interface Props { debate: Debate; stances: DebateStance[]; order: Debate['approaches']; readers?: DebateReader[] }
+const { debate: d, stances, order, readers = [] } = Astro.props;
+// The share button needs the Turnstile site key in the build; the column
+// shows once sharing is on or someone has shared, never as an empty promise.
+const sharing = !!d.public_sentiment?.open && !!import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+const pub = !!d.public_sentiment && (sharing || readers.length > 0);
+/** Avatars shown in a row before a "+N" chip. */
+const MAX_AVATARS = 18;
+const main = d.spectrum.positions.filter((p) => !p.aside);
+const zone = (a: Debate['approaches'][number]) => {
+  const i = main.findIndex((p) => p.key === a.position);
+  return zoneColor(i < 0 ? null : i / Math.max(1, main.length - 1));
+};
 const name = new Map(d.approaches.map((a) => [a.id, a.name]));
 const partLabel = (approach: string, id: string) => d.approaches.find((a) => a.id === approach)?.parts?.find((p) => p.id === id)?.label ?? id;
 const partly = (s: DebateStance) => (isPartial(s) ? ` (objects to: ${s.parts!.map((p) => partLabel(s.approach, p)).join(', ')})` : '');
@@ -21,22 +40,29 @@ const rows = order.map((a) => {
   const people = [...t.latest.values()]
     .sort((x, y) => GROUP_ORDER.indexOf(GROUP[x.stance]) - GROUP_ORDER.indexOf(GROUP[y.stance]) || Number(isPartial(y)) - Number(isPartial(x)) || x.subject.name.localeCompare(y.subject.name))
     .map((latest) => ({ latest, earlier: mine.filter((s) => s.subject.name === latest.subject.name && s.id !== latest.id) }));
-  return { a, t, people };
-}).filter((r) => r.people.length);
+  return { a, t, people, readers: pub ? readers.filter((r) => r.approach === a.id) : [] };
+}).filter((r) => r.people.length || r.readers.length);
 const people = new Set(stances.map((s) => s.subject.name)).size;
 const present = new Set(stances.map((s) => GROUP[s.stance]));
 const anyPartial = rows.some((r) => r.people.some((p) => isPartial(p.latest)));
 ---
-{stances.length > 0 && (
-<section class="block panel" id="positions" aria-labelledby="stand-h" data-posmap>
+{(stances.length > 0 || (pub && readers.length > 0)) && (
+<section class:list={['block', 'panel', { pub }]} id="positions" aria-labelledby="stand-h" data-posmap>
   <div class="head">
     <h2 id="stand-h">Where people stand <span class="sub">· {people} people · {stances.length} posts</span></h2>
     {stances.every((s) => !s.provenance.reviewed_by) && <span class="pill warn">All pending review</span>}
   </div>
-  <p class="lede">One circle per person, by their latest position on each approach. Tap one for their words.</p>
+  {pub
+    ? <p class="lede">One circle per person in the debate, by their latest position on each approach. Past the dashed line, readers who shared on X which one they lean to. Tap any of them for their words.</p>
+    : <p class="lede">One circle per person, by their latest position on each approach. Tap one for their words.</p>}
 
   <div class="rows">
-    {rows.map(({ a, t, people }) => (
+    {pub && (
+      <div class="row colhead" aria-hidden="true">
+        <span></span><span class="c2">In the debate · {people} people</span><span class="c3">Public sentiment <em>· {readers.length} {readers.length === 1 ? 'reader' : 'readers'}</em></span>
+      </div>
+    )}
+    {rows.map(({ a, t, people, readers: mine }) => (
       <div class="row">
         <div class="rname"><a href={`#a-${a.id}`}>{a.name}</a><span class="rmeta">{t.people} {t.people === 1 ? 'person' : 'people'}</span></div>
         <div class="dots">
@@ -44,6 +70,17 @@ const anyPartial = rows.some((r) => r.people.some((p) => isPartial(p.latest)));
             <button type="button" class:list={['pdot', groupClass(latest.stance), { part: isPartial(latest) }]} data-item={latest.id} aria-pressed="false" aria-label={`${latest.subject.name}, ${STANCE_LABEL[latest.stance]}${partly(latest)}`} title={`${latest.subject.name}: ${STANCE_LABEL[latest.stance]}${partly(latest)}`}></button>
           ))}
         </div>
+        {pub && (
+          <div class="pubcell" aria-label={`Public sentiment for ${a.name}: ${mine.length} ${mine.length === 1 ? 'reader' : 'readers'}`}>
+            {!mine.length && <span class="empty">No one yet</span>}
+            {mine.map((r, i) => (
+              <button type="button" class:list={['av', { over: i >= MAX_AVATARS }]} data-item={r.id} aria-pressed="false" aria-label={`${r.name} (@${r.handle}), leans to ${a.name}`} title={`${r.name} · @${r.handle}`}>
+                <ReaderAvatar handle={r.handle} name={r.name} size={22} />
+              </button>
+            ))}
+            {mine.length > MAX_AVATARS && <button type="button" class="more" data-more aria-label={`Show ${mine.length - MAX_AVATARS} more readers`}>+{mine.length - MAX_AVATARS}</button>}
+          </div>
+        )}
       </div>
     ))}
   </div>
@@ -75,20 +112,44 @@ const anyPartial = rows.some((r) => r.people.some((p) => isPartial(p.latest)));
         )}
       </div>
     ))}
+    {rows.flatMap(({ a, readers: mine }) => mine.map((r) => ({ a, r }))).map(({ a, r }) => (
+      <div class="detail reader" data-detail={r.id} data-label={`${r.name}, leans to ${a.name}`}>
+        <div class="eyebrow2">Public sentiment</div>
+        <div class="rwho">
+          <ReaderAvatar handle={r.handle} name={r.name} size={48} />
+          <div><div class="who">{r.name}</div><div class="handle">@{r.handle}</div></div>
+        </div>
+        <div class="leans">Leans to <span class="zone" style={`background:${zone(a)}`}></span><b>{a.name}</b></div>
+        <blockquote class="post">“{r.post.text}”</blockquote>
+        <div class="pmeta"><span>Posted {day(r.post.date)}</span><a href={r.post.url} rel="noopener nofollow ugc">View on X ↗</a></div>
+        <p class="fine">Self-reported on X. BipWatch checked that the post is public and links this debate. Not counted in the debate's positions.</p>
+      </div>
+    ))}
   </details>
-  <ul class="stance-legend" aria-label="Colour key">
-    {GROUP_ORDER.filter((g) => present.has(g)).flatMap((g) => [
-      ...(g === 'against' && anyPartial ? [<li><span class:list={['sc-swatch', GROUP_CLS[g], 'part']}></span>Against a part</li>] : []),
-      <li><span class:list={['sc-swatch', GROUP_CLS[g]]}></span>{g === 'against' && anyPartial ? 'Against the whole' : GROUP_LABEL[g]}</li>,
-    ])}
-  </ul>
+  <div class="foot">
+    <ul class="stance-legend" aria-label="Colour key">
+      {GROUP_ORDER.filter((g) => present.has(g)).flatMap((g) => [
+        ...(g === 'against' && anyPartial ? [<li><span class:list={['sc-swatch', GROUP_CLS[g], 'part']}></span>Against a part</li>] : []),
+        <li><span class:list={['sc-swatch', GROUP_CLS[g]]}></span>{g === 'against' && anyPartial ? 'Against the whole' : GROUP_LABEL[g]}</li>,
+      ])}
+      {pub && <li><span class="avk"></span>Reader who leans to it (self-reported on X)</li>}
+    </ul>
+    {sharing && <button type="button" class="share" data-share-open hidden><span aria-hidden="true">+</span> Share your opinion</button>}
+  </div>
   <PositionDialog />
+  {sharing && <ShareOpinion debate={d} order={order} zone={Object.fromEntries(order.map((a) => [a.id, zone(a)]))} counts={Object.fromEntries(order.map((a) => [a.id, readers.filter((r) => r.approach === a.id).length]))} />}
 </section>
 )}
 
 <script>
   import { initPositionMaps } from '../lib/position-modal.ts';
   initPositionMaps();
+  // "+N" in a busy public-sentiment cell shows the rest of its avatars.
+  for (const b of document.querySelectorAll<HTMLButtonElement>('[data-more]'))
+    b.addEventListener('click', () => {
+      b.parentElement?.classList.add('all');
+      b.remove();
+    });
 </script>
 
 <style>
@@ -125,6 +186,47 @@ const anyPartial = rows.some((r) => r.people.some((p) => isPartial(p.latest)));
   .earlier ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
   .earlier a { color: var(--fg-2); }
   .when { color: var(--faint); font-size: 12px; }
+  /* Public sentiment: the row splits about 70/30 at a dashed line. */
+  .pub .row { grid-template-columns: 180px minmax(0, 7fr) minmax(0, 3fr); column-gap: 0; align-items: stretch; }
+  .pub .rname { padding-right: 16px; justify-content: center; }
+  .pub .dots { padding-right: 16px; align-content: center; }
+  .colhead { padding: 0 0 8px; border-top: 0; }
+  .colhead span { font: 600 10.5px var(--mono, ui-monospace, monospace); letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+  .colhead .c3, .pubcell { border-left: 1.5px dashed var(--line-strong, var(--line)); padding-left: 16px; }
+  .colhead .c3 { color: var(--layer, #d4caff); }
+  .colhead .c3 em { font-style: normal; color: var(--faint); font-weight: 400; letter-spacing: 0; text-transform: none; }
+  .pubcell { display: flex; flex-wrap: wrap; gap: 5px; align-content: center; align-items: center; min-height: 22px; }
+  .empty { font-size: 12px; color: var(--faint); opacity: 0.7; }
+  .av { width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; display: inline-grid; place-items: center; box-shadow: 0 0 0 1.5px var(--panel); transition: transform 0.15s ease, box-shadow 0.15s ease; position: relative; }
+  .av::after { content: ''; position: absolute; inset: -4px; }
+  .av:hover, .av:focus-visible, .av.on { transform: scale(1.18); box-shadow: 0 0 0 1.5px var(--panel), 0 0 0 3px var(--layer, #d4caff); outline: none; }
+  .av.over { display: none; }
+  .pubcell.all .av.over { display: inline-grid; }
+  .more { height: 22px; padding: 0 7px; border-radius: 999px; background: var(--card); color: var(--muted); font: 600 10.5px var(--mono, ui-monospace, monospace); border: 0; cursor: pointer; }
+  .more:hover { color: var(--fg); }
+  .foot { display: flex; justify-content: space-between; align-items: center; gap: 12px 16px; flex-wrap: wrap; }
+  .foot .stance-legend { margin: 0; }
+  .avk { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, #9cc2ff, #d4caff); vertical-align: -1px; margin-right: 6px; }
+  .share { min-height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid rgb(212 202 255 / 0.35); background: rgb(184 166 255 / 0.12); color: var(--layer, #d4caff); font: 600 14px var(--sans, system-ui); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+  .share:hover { background: rgb(184 166 255 / 0.2); }
+  .share span { font-size: 18px; line-height: 0; }
+  .rwho { display: flex; gap: 12px; align-items: center; }
+  .handle { color: var(--muted); font-size: 13.5px; }
+  .leans { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--fg-2); }
+  .leans b { color: var(--fg); }
+  .zone { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 9px; }
+  .post { white-space: pre-line; border-left: 2px solid var(--layer, #d4caff); border-radius: 0 10px 10px 0; font-size: 14px; line-height: 1.5; }
+  .pmeta { display: flex; justify-content: space-between; gap: 12px; font-size: 12.5px; color: var(--faint); }
+  .fine { margin: 0; font-size: 12px; color: var(--faint); line-height: 1.5; }
+  @media (max-width: 700px) {
+    .pub .row { grid-template-columns: minmax(0, 1fr); }
+    .pub .colhead { display: none; }
+    .pub .rname, .pub .dots { padding-right: 0; }
+    .pub .rname { justify-content: flex-start; }
+    .pubcell { border-left: 0; padding-left: 0; border-top: 1.5px dashed var(--line-strong, var(--line)); padding-top: 8px; margin-top: 4px; }
+    .pubcell::before { content: 'Public'; font: 600 10px var(--mono, ui-monospace, monospace); text-transform: uppercase; letter-spacing: 0.08em; color: var(--layer, #d4caff); width: 100%; }
+    .share { width: 100%; justify-content: center; }
+  }
   @media (max-width: 640px) {
     .row { grid-template-columns: minmax(0, 1fr); }
     .rname { flex-direction: row; align-items: baseline; gap: 8px; }

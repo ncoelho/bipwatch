@@ -1,0 +1,14 @@
+---
+// A reader's round picture (lib/readers.ts), or their initials.
+import { avatarSrc, avatarTint, initials } from '../lib/readers.ts';
+interface Props { handle: string; name: string; size?: number }
+const { handle, name, size = 22 } = Astro.props;
+const src = avatarSrc(handle);
+---
+{src
+  ? <img class="rav" src={src} alt="" width={size} height={size} loading="lazy" decoding="async" style={`--s:${size}px`} />
+  : <span class="rav" aria-hidden="true" style={`--s:${size}px;background:${avatarTint(handle)}`}>{initials(name, handle)}</span>}
+
+<style>
+  .rav { width: var(--s); height: var(--s); border-radius: 50%; display: inline-grid; place-items: center; flex: 0 0 var(--s); object-fit: cover; font: 700 calc(var(--s) * 0.38) / 1 var(--sans, system-ui); color: #0a0a0b; background: var(--card); }
+</style>

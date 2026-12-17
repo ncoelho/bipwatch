@@ -308,6 +308,16 @@
         }
       }
     },
+    "public_sentiment": {
+      "description": "Readers may say which approach they lean to, by posting on X (debates/<slug>/readers). open: the share form is shown; false keeps the column but takes no new entries. blocked: X handles, lower case, whose entries are refused.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["open"],
+      "properties": {
+        "open": { "type": "boolean" },
+        "blocked": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z0-9_]{1,15}$" } }
+      }
+    },
     "walkthrough": {
       "description": "A guided walkthrough of the debate, shown on the debate page in place of a playground: steps that each tell one part in a short text, with an animated coin scene, stance dots or a scorecard. Body and callout text may hold {tokens} filled in at build time from the approaches and stances, so no count is written by hand. A step quote must equal a quote found elsewhere in this file. One reading by BipWatch, pending review.",
       "type": "object",

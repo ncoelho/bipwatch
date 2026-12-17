@@ -1,0 +1,16 @@
+# TEST DATA: a made-up reader for the tests. Not in data/, so never built.
+id: x-hodlnode
+debate: ecc-break
+approach: hashcover
+handle: "HodlNode"
+name: "Hodl Node"
+avatar: "https://pbs.twimg.com/profile_images/1/abc_normal.jpg"
+post:
+  url: "https://x.com/HodlNode/status/1869999999999999999"
+  text: "I lean to Hashcover in the ECC break debate. https://bipwatch.com/ideas/ecc-break #BipWatch"
+  date: 2026-12-17
+provenance:
+  method: x-post
+  submitted_at: "2026-12-17T13:02:00Z"
+  checked_at: "2026-12-17T13:02:00Z"
+  reviewed_by: null

@@ -1,0 +1,143 @@
+---
+// "+ Share your opinion" on a debate's positions board: a three-step dialog.
+// 1. pick an approach; 2. post on X (x.com/intent/post, no X API);
+// 3. paste the post's link, check it, then submit. The endpoint
+// (functions/api/sentiment.ts) reads the post and opens the pull request
+// that adds the reader, so the reader never sees GitHub. Turnstile guards
+// the submit. Driven by lib/share-opinion.ts.
+import type { Debate } from '@bipwatch/data';
+import { debateLink } from '@bipwatch/data';
+
+interface Props { debate: Debate; order: Debate['approaches']; zone: Record<string, string>; counts: Record<string, number> }
+const { debate: d, order, zone, counts } = Astro.props;
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
+---
+<dialog class="share-dlg" data-share aria-labelledby="share-h" data-debate={d.slug} data-title={d.title} data-link={debateLink(d.slug)} data-sitekey={siteKey}>
+  <div class="mbar">
+    <span id="share-h">Share your opinion</span>
+    <button type="button" class="x" data-close aria-label="Close">
+      <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+    </button>
+  </div>
+  <div class="mbody">
+    <div class="steps" aria-hidden="true"><i data-bar="1"></i><i data-bar="2"></i><i data-bar="3"></i></div>
+
+    <form class="step" data-step="1">
+      <p class="q">Which proposal do you lean to?</p>
+      <fieldset class="opts">
+        <legend class="sr-only">Proposals</legend>
+        {order.map((a) => (
+          <label class="opt">
+            <input type="radio" name="approach" value={a.id} data-name={a.name} required />
+            <span class="zone" style={`background:${zone[a.id]}`}></span>{a.name}
+            {counts[a.id] > 0 && <small>{counts[a.id]}</small>}
+          </label>
+        ))}
+      </fieldset>
+      <div class="row2"><button type="submit" class="btn primary" data-next1 disabled>Next</button></div>
+    </form>
+
+    <div class="step" data-step="2" hidden>
+      <p class="q">Post it on X</p>
+      <p class="hint">Your post is the proof that the choice is yours. Change the words as you like, but keep the link to this debate.</p>
+      <div class="draft" data-draft></div>
+      <div class="row2">
+        <button type="button" class="btn" data-back="1">Back</button>
+        <a class="btn x-btn" data-intent target="_blank" rel="noopener">Open X to post <span aria-hidden="true">↗</span></a>
+      </div>
+      <button type="button" class="btn" data-next2>I've posted it, next</button>
+    </div>
+
+    <form class="step" data-step="3" hidden>
+      <p class="q">Paste your post's link</p>
+      <label class="f">Link to your post on X
+        <input type="url" name="url" required inputmode="url" autocomplete="off" placeholder="https://x.com/you/status/…" data-url />
+      </label>
+      <div class="ts" data-turnstile></div>
+      <p class="err" data-err role="alert" hidden></p>
+      <div class="card" data-preview hidden>
+        <div class="rwho"><span class="pav" data-p-av aria-hidden="true"></span><div><b data-p-name></b><small data-p-handle></small></div></div>
+        <p class="ptext" data-p-text></p>
+        <span class="ok">✓ Public post · has the debate link · leans to <b data-p-ap></b></span>
+        <span class="note" data-p-replaces hidden>This replaces your earlier one.</span>
+      </div>
+      <div class="row2">
+        <button type="button" class="btn" data-back="2">Back</button>
+        <button type="submit" class="btn primary" data-go>Check post</button>
+      </div>
+    </form>
+
+    <div class="step" data-step="4" hidden>
+      <div class="done">
+        <span class="tick" aria-hidden="true">✓</span>
+        <p class="q" data-d-thanks>Thanks</p>
+        <p>You'll appear under Public sentiment, next to <b data-d-ap></b>, after the next update, usually within the hour.</p>
+        <p class="hint">Changed your mind? Post again and share the new link: it replaces this one. Delete the post and you're removed at the next daily check.</p>
+        <button type="button" class="btn" data-close>Close</button>
+      </div>
+    </div>
+
+    <p class="fine">BipWatch keeps your handle, display name, picture and the post's text and link, shown on this page. It doesn't count in the debate's positions. To be removed, delete the post.</p>
+  </div>
+</dialog>
+
+<script>
+  import { initShareOpinion } from '../lib/share-opinion.ts';
+  initShareOpinion();
+</script>
+
+<style>
+  .share-dlg { width: min(460px, calc(100vw - 24px)); max-height: calc(100dvh - 48px); padding: 0; border: 1px solid var(--panel-border); border-radius: 18px; background: var(--panel); color: var(--fg); overflow: auto; }
+  .share-dlg::backdrop { background: rgb(0 0 0 / 0.6); }
+  .mbar { display: flex; justify-content: space-between; align-items: center; padding: 10px 10px 0 22px; }
+  .mbar span { font: 600 10.5px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+  .x { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; border: 0; background: none; color: var(--muted); cursor: pointer; }
+  .x:hover { background: var(--hover, var(--inset)); color: var(--fg); }
+  .mbody, .step { display: flex; flex-direction: column; gap: 14px; }
+  .mbody { padding: 6px 22px 22px; }
+  .step[hidden], [hidden] { display: none !important; }
+  .steps { display: flex; gap: 6px; }
+  .steps i { flex: 1; height: 3px; border-radius: 2px; background: var(--line-strong); }
+  .steps i.on { background: var(--layer); }
+  .q { margin: 0; font-size: 17px; font-weight: 650; }
+  .hint { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+  .opts { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: min(430px, 55vh); overflow: auto; }
+  .opt { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: 10px; background: var(--inset); border: 1px solid transparent; cursor: pointer; font-size: 14px; }
+  .opt:hover { background: var(--card); }
+  .opt input { accent-color: #b8a6ff; margin: 0; }
+  .opt:has(input:checked) { border-color: rgb(212 202 255 / 0.5); background: rgb(184 166 255 / 0.08); }
+  .opt:has(input:focus-visible) { outline: 2px solid var(--layer); outline-offset: 1px; }
+  .opt small { margin-left: auto; color: var(--faint); font: 11px var(--mono); }
+  .zone { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 9px; }
+  .draft { padding: 12px 14px; border-radius: 10px; background: var(--inset); font-size: 14px; line-height: 1.5; border: 1px dashed var(--line-strong); overflow-wrap: anywhere; }
+  .draft :global(b) { color: var(--link); font-weight: 400; }
+  label.f { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+  input[type='url'] { height: 44px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--inset); color: var(--fg); padding: 0 12px; font: 14px var(--mono); }
+  input[type='url']:focus { outline: 2px solid var(--layer); outline-offset: 1px; }
+  .ts:empty { display: none; }
+  .row2 { display: flex; gap: 8px; }
+  .btn { min-height: 44px; padding: 0 16px; border-radius: 10px; font: 600 14px var(--sans); cursor: pointer; border: 1px solid var(--line-strong); background: var(--panel); color: var(--fg); display: inline-flex; justify-content: center; align-items: center; gap: 8px; text-decoration: none; }
+  .btn:hover { background: var(--card); color: var(--fg); }
+  .btn.primary { flex: 1; border: 0; background: #d4caff; color: #14102a; }
+  .btn.primary:hover { background: #e2dbff; color: #14102a; }
+  .btn.x-btn { flex: 1; border: 0; background: var(--fg); color: #0a0a0b; }
+  .btn.x-btn:hover { background: #fff; color: #0a0a0b; }
+  .btn:disabled { opacity: 0.5; cursor: default; }
+  .err { margin: 0; font-size: 13px; color: var(--accent-ink); background: rgb(255 143 69 / 0.14); padding: 8px 10px; border-radius: 8px; }
+  .card { display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--inset); }
+  .rwho { display: flex; gap: 10px; align-items: center; }
+  .rwho b { display: block; font-size: 15px; }
+  .rwho small { color: var(--muted); font-size: 13px; }
+  .pav { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font: 700 13px var(--sans); color: #0a0a0b; flex: 0 0 36px; }
+  .ptext { margin: 0; font-size: 14px; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+  .ok { font-size: 12.5px; color: var(--good-ink); }
+  .note { font-size: 12.5px; color: var(--warn); }
+  .done { text-align: center; padding: 6px 0 0; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+  .done p { margin: 0; color: var(--fg-2); font-size: 14px; line-height: 1.5; }
+  .tick { width: 48px; height: 48px; border-radius: 50%; background: rgb(63 191 154 / 0.16); display: grid; place-items: center; color: var(--good); font-size: 24px; }
+  .fine { margin: 0; font-size: 12px; color: var(--faint); line-height: 1.5; border-top: 1px solid var(--line); padding-top: 12px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (max-width: 640px) {
+    .share-dlg { width: 100vw; max-width: 100vw; margin: auto 0 0; border-radius: 18px 18px 0 0; max-height: 90dvh; }
+  }
+</style>

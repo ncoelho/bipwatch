@@ -35,9 +35,14 @@ jobs:
       # clone or the secret the pages build without them.
       - name: Fetch bitcoin/bips history
         run: git clone --no-checkout https://github.com/bitcoin/bips.git ../bips
+      # The "Share your opinion" button on debate pages shows only when the
+      # Turnstile site key is set (repository variable TURNSTILE_SITE_KEY;
+      # its secret half and the GitHub App's key are Cloudflare secrets, see
+      # functions/api/sentiment.ts).
       - name: Build
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
         run: npm run build
       - uses: actions/upload-artifact@v7
         with:
