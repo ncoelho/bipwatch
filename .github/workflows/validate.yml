@@ -22,4 +22,6 @@ jobs:
       - run: npm run typecheck --workspace @bipwatch/data
       - run: npm run typecheck --workspace @bipwatch/collect
       - run: npm run typecheck --workspace @bipwatch/extract
+      # The share form's endpoint (Cloudflare Pages Function).
+      - run: npx tsc --noEmit -p functions
       - run: npm test

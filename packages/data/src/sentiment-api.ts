@@ -30,6 +30,8 @@ export interface SentimentDeps {
   /** Opens or updates the pull request; null when the endpoint runs without GitHub (a dry run). */
   open: ((pr: { path: string; content: string; branch: string; title: string; body: string; message: string }) => Promise<{ number: number; url: string }>) | null;
   now?: () => Date;
+  /** Told why opening the pull request failed; the reader only hears that it did. */
+  log?: (e: unknown) => void;
 }
 
 export type SentimentError =
@@ -126,7 +128,8 @@ export async function handleSentiment(req: SentimentRequest, deps: SentimentDeps
   if (deps.open) {
     try {
       pr = await deps.open({ path: readerPath(d.slug, p.handle), content: readerYaml(reader), branch: readerBranch(d.slug, p.handle), ...readerPrText(reader, d, replaces) });
-    } catch {
+    } catch (e) {
+      deps.log?.(e);
       return fail('failed');
     }
   }

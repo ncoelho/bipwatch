@@ -11,3 +11,8 @@ data/generated/
 
 # Local Claude Code settings (preview launch config)
 .claude/
+
+# Cloudflare wrangler (pages dev) state
+.wrangler/
+# Readers' X pictures, copied at build time (npm run reader-avatars)
+site/public/avatars/
