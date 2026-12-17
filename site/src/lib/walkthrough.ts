@@ -514,3 +514,54 @@ export function sceneSvg(s: CoinScene, label: string, prefix = 'wt'): string {
 
 export const attackerName = (s: CoinScene) => (s.attacker === 'claim' ? 'Attacker?' : 'Attacker');
 export const attackerSub = (s: CoinScene) => (s.attacker === 'claim' ? 'if the claim holds' : s.attacks.length ? 'signs for secp256k1' : 'nothing to sign for');
+
+/* ------------------------------------------------------------------ */
+/* A thumbnail of one proposal's coin, for its card                    */
+/* ------------------------------------------------------------------ */
+
+/** What a proposal's Tripwire does, in a few words. */
+export const TRIPWIRE_WORDS: Record<Tripwire, string> = {
+  none: 'No Tripwire: nothing switches off',
+  all: 'Tripwire switches curve paths off for everyone',
+  'opt-in': 'Tripwire switches off the paths that opt in',
+  delegated: 'After the Tripwire, curve paths also need a hidden PQ key',
+  vault: 'Tripwire: a vault sweeps the coin to SHRINCS',
+};
+
+/**
+ * The essentials of one proposal's design as a small picture: the coin, the
+ * paths it may have (as today: all of them spend) and, when it has one, the
+ * Tripwire with a dashed tie to each path it reaches. Static; no motion.
+ */
+export function miniSvg(a: ApproachLite, paths: Map<string, PathDef>, prefix: string): string {
+  const defs = a.playground.paths.map((k) => paths.get(k)!);
+  const tw = a.playground.tripwire;
+  const n = defs.length;
+  const gap = n > 3 ? 74 : 92;
+  const xs = defs.map((_, i) => 160 + (i - (n - 1) / 2) * gap);
+  const coin = isoBox(160, 66, 34, 24, 6);
+  const wired = tw !== 'none';
+  const wireY = 98;
+  const tiles = defs.map((p, i) => {
+    const x = xs[i]!;
+    const lk = STATUS_LOOK[pathStatus(tw, 'today', p)];
+    const b = isoBox(x, 134, 26, 8, 4);
+    const tied = wired && tiesTo(p, tw);
+    const words = p.name.includes(' + ') ? p.name.split(/ (?=\+ )/) : [p.name];
+    return (tied ? `<path d="M${x + 12} ${wireY + 1}V128" fill="none" stroke="#F5D76E" stroke-width="1.2" stroke-dasharray="2.5 3"/>` : '') +
+      `<path d="M${x} 90V118" fill="none" stroke="${lk.line}" stroke-width="1.6"/>` +
+      `<clipPath id="${prefix}-${i}"><path d="${b.outline}"/></clipPath><g clip-path="url(#${prefix}-${i})"><path d="${b.left}" fill="${lk.left}"/><path d="${b.right}" fill="${lk.right}"/><path d="${b.top}" fill="${lk.top}"/></g>` +
+      `<path d="${b.topLine}" fill="none" stroke="${lk.stroke}" stroke-width="1.2"/><path d="${b.outline}" fill="none" stroke="${lk.stroke}" stroke-width="1.2"/>` +
+      `<path d="${GLYPH[p.kind]}" transform="matrix(0.4 -0.23 0.4 0.23 ${x - 8.3} 125.8)" fill="none" stroke="${lk.ink}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>` +
+      words.map((w, j) => `<text x="${x}" y="${162 + j * 13}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#F2F2F3">${esc(w)}</text>`).join('');
+  }).join('');
+  const label = `${a.name}: a coin with ${defs.map((p) => p.name).join(', ')}. ${TRIPWIRE_WORDS[tw]}.`;
+  return `<svg class="mini-svg" viewBox="0 0 320 ${defs.some((p) => p.name.includes(' + ')) ? 182 : 170}" role="img" aria-label="${esc(label)}">` +
+    `<path d="M160 82V90${n > 1 ? `M${xs[0]} 90H${xs.at(-1)}` : ''}" fill="none" stroke="#3F3F46" stroke-width="1.6"/>` +
+    (wired ? `<path d="M8 ${wireY}H312" fill="none" stroke="#F5D76E" stroke-width="1.8"/><text x="10" y="${wireY - 5}" font-family="Geist Mono, ui-monospace, monospace" font-size="9" font-weight="600" fill="#F5D76E">${tw === 'opt-in' ? 'OPT-IN TRIPWIRE' : 'TRIPWIRE'}</text>` : '') +
+    tiles +
+    `<clipPath id="${prefix}-coin"><path d="${coin.outline}"/></clipPath><g clip-path="url(#${prefix}-coin)"><path d="${coin.left}" fill="#1C1C20"/><path d="${coin.right}" fill="#26262B"/><path d="${coin.top}" fill="#16352B"/></g>` +
+    `<path d="${coin.topLine}" fill="none" stroke="#3FBF9A" stroke-width="1.6"/><path d="${coin.outline}" fill="none" stroke="#3FBF9A" stroke-width="1.6"/>` +
+    `<text transform="${coin.topText}" text-anchor="middle" y="2.5" font-family="Geist Mono, ui-monospace, monospace" font-size="7" font-weight="600" fill="#F2F2F3">COIN</text>` +
+    `</svg>`;
+}

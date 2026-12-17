@@ -4,6 +4,7 @@ import DebatePositions from './DebatePositions.astro';
 import DebateWalkthrough from './DebateWalkthrough.astro';
 import SentimentBar from './SentimentBar.astro';
 import ApproachPath from './ApproachPath.astro';
+import ApproachMini from './ApproachMini.astro';
 import PositionDialog from './explorer/PositionDialog.astro';
 import Base from '../layouts/Base.astro';
 import { bipHref } from '../lib/view.ts';
@@ -227,7 +228,10 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
             </details>
           )}
           </div>
-          <ApproachPath debate={d} approach={a} />
+          <div class="acol">
+            <ApproachPath debate={d} approach={a} />
+            <ApproachMini debate={d} approach={a} />
+          </div>
         </article>
       ))}
     </section>
@@ -410,6 +414,7 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
   .approach.haspath { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); gap: 32px; align-items: start; }
   .approach.minor { background: transparent; border: 1px dashed var(--line-strong); }
   .approach.minor h3 { color: var(--fg-2); }
+  .acol { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
   .amain { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
   @media (max-width: 760px) { .approach.haspath { display: flex; gap: 0; } }
   .ahead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
