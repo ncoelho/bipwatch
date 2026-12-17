@@ -1,0 +1,29 @@
+id: objection-thomas-voegtlin-45c39051
+bip: 32
+kind: objection
+status: open
+area: design
+part_of: xpub export format
+statement: Make the script-type flag in the extended key serialization visible
+  to users through distinct version bytes (xpub/ypub/zpub) instead of a hidden
+  extra byte field, so multisig cosigners can see that all master keys share the
+  same script type.
+subject:
+  name: Thomas Voegtlin
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/9e74dc17-105c-b43c-7780-4fa690043fe2@electrum.org/
+  type: mailing-list
+  title: "Proposal: Extended serialization format for BIP-32 wallets"
+  date: 2017-09-07
+  retrieved: 2026-12-17
+  quote: |-
+    If you create an extra byte
+    field, and then use base58 or bech32 encoding, the value will not be
+    user visible anymore.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

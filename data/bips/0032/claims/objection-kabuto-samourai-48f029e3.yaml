@@ -1,0 +1,27 @@
+id: objection-kabuto-samourai-48f029e3
+bip: 32
+kind: objection
+status: open
+area: design
+part_of: xpub export format
+statement: "Reconsider adding an OutputType byte to the extended key
+  serialization format: it duplicates the purpose path field and lets
+  implementations assign an output type that contradicts the purpose."
+subject:
+  name: Kabuto Samourai
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CA+_kfXLjeQJbJGy5=ssynGOTaGkzvzWQ2RMdhcqCG1DNjqvFWA@mail.gmail.com/
+  type: mailing-list
+  title: "Proposal: Extended serialization format for BIP-32 wallets"
+  date: 2017-09-07
+  retrieved: 2026-12-17
+  quote: OutputType byte solution is nearly equivalent to {x,y,z} and adds
+    redundant data. Implementations could erroneously (maliciously) assign the
+    wrong output type for the given purpose field.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

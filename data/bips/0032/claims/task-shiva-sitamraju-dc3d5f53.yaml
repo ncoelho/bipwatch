@@ -1,0 +1,25 @@
+id: task-shiva-sitamraju-dc3d5f53
+bip: 32
+kind: task
+status: open
+area: design
+part_of: xpub export format
+statement: Decide on new extended key version bytes (and resulting base58
+  prefixes) that distinguish segwit xpub/xprv keys from legacy ones, for mainnet
+  and testnet.
+subject:
+  name: shiva sitamraju
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CABuOfuiz9U=ZPWRUfVXHgBekZ74B4zkUikg6Svxbr6jrJA5Vyw@mail.gmail.com/
+  type: mailing-list
+  title: BIP49 Derivation scheme changes
+  date: 2017-09-05
+  retrieved: 2026-12-17
+  quote: to differentiate segwit xpub/xprv. Below the list of new version bytes,
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

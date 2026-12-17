@@ -1,0 +1,27 @@
+id: task-pavol-rusnak-876c6c1c
+bip: 32
+kind: task
+status: open
+area: design
+part_of: xpub export format
+statement: Consider a revised extended key serialization format that drops the
+  parent fingerprint and stores the full BIP32 derivation path (depth × 4 bytes)
+  instead of only the last child number.
+subject:
+  name: Pavol Rusnak
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/64a6ae8c-f553-8930-50b0-5681ab7ca75b@satoshilabs.com/
+  type: mailing-list
+  title: "Proposal: bip32 version bytes for segwit scripts"
+  date: 2017-09-06
+  retrieved: 2026-12-17
+  quote: |-
+    If I were designing the serialization format today, I would drop the
+    fingerprint and expand child number to full BIP32 path.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

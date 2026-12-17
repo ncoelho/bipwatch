@@ -1,0 +1,27 @@
+id: open-question-pavol-rusnak-a070de28
+bip: 32
+kind: open-question
+status: open
+area: design
+part_of: xpub export format
+statement: Decide whether the extended serialization format should add an
+  output-type byte for wallets that do not follow BIP 43, and whether it should
+  be present only for depth-zero keys or for keys at every depth.
+subject:
+  name: Pavol Rusnak
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/84f4a4b8-fcbd-433b-9556-174ec5475f61@satoshilabs.com/
+  type: mailing-list
+  title: "Proposal: Extended serialization format for BIP-32 wallets"
+  date: 2017-09-07
+  retrieved: 2026-12-17
+  quote: |-
+    The question is whether this field should be present only if depth==0x00
+    or at all times.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

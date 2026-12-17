@@ -1,0 +1,26 @@
+id: objection-marek-palatinus-a4896e37
+bip: 32
+kind: objection
+status: open
+area: design
+statement: Replace the proposed retry for invalid child keys, which can loop
+  when a retry gives the same I_R, with one that always converges, such as
+  appending an iteration count to the HMAC input.
+subject:
+  name: Marek Palatinus
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAJna-HjiN9-KbVgUVFeaDWeFgQV9o5o_omEV5bh4drEyEALdnw@mail.gmail.com/
+  type: mailing-list
+  title: Proposal to update BIP-32
+  date: 2016-05-08
+  retrieved: 2026-12-17
+  quote: The chance for failure is a bit higher than that, as it only requires a
+    failed key (one in 2^128) in the first step, followed by an iteration that
+    results in the same I_R to cause a cycle.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

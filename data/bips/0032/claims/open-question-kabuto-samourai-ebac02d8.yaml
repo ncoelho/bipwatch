@@ -1,0 +1,24 @@
+id: open-question-kabuto-samourai-ebac02d8
+bip: 32
+kind: open-question
+status: addressed
+area: design
+part_of: xpub export format
+statement: Decide whether the wallet birthday field in the extended key
+  serialization format should be a block height instead of a timestamp.
+subject:
+  name: Kabuto Samourai
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CA+_kfXL7bkV+PqR7GdQ9GdDz9AnEBoRXFCgYyJdMJQ8zuCKOEA@mail.gmail.com/
+  type: mailing-list
+  title: "Proposal: Extended serialization format for BIP-32 wallets"
+  date: 2017-09-07
+  retrieved: 2026-12-17
+  quote: Why not make this block height, rather than a timestamp?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: task-shiva-sitamraju-7f019a62
+bip: 32
+kind: task
+status: open
+area: writing
+part_of: xpub export format
+statement: Formalize Thomas's proposal for an extended BIP-32 key serialization
+  format based on BIP 173 (bech32) into a specification, so that segwit wallets
+  can export extended keys.
+subject:
+  name: shiva sitamraju
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CABuOfugNbyF-O0p42ghHm546XvV3FcMscb-pb4MeQA_akNHipw@mail.gmail.com/
+  type: mailing-list
+  title: "Proposal: Extended serialization format for BIP-32"
+  date: 2017-09-12
+  retrieved: 2026-12-17
+  quote: we should go forward with formalizing Thomas' proposal asap
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null
