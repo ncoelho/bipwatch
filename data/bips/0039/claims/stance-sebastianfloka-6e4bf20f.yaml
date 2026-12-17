@@ -1,0 +1,29 @@
+id: stance-sebastianfloka-6e4bf20f
+bip: 39
+kind: stance
+stance: concept-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/721
+  title: Add German word list for BIP0039
+statement: SebastianFloKa supports the idea of adding a German BIP39 wordlist
+  with few letters per word, which would save time when engraving mnemonics into
+  stone or steel. He thinks the proposed list still has room for improvement in
+  its word choices.
+subject:
+  name: SebastianFloKa
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/721#issuecomment-440738998
+  type: github
+  title: Add German word list for BIP0039
+  date: 2018-11-21
+  retrieved: 2026-12-17
+  quote: I fully agree with his intention to achieve a BIP0039 German wordlist
+    with low number of letters per word.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

@@ -1,0 +1,29 @@
+id: stance-thomasmaxon-bf2e7129
+bip: 39
+kind: stance
+stance: concept-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/663
+  title: add Number related wordlists
+statement: ThomasMaxon argues for their pull request adding number-based
+  wordlists to BIP 39. They say BIP 39 relies too heavily on English, and that
+  their users have found numbers to be a workable compromise for non-English
+  speakers that keeps seeds compatible with other wallets.
+subject:
+  name: ThomasMaxon
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/663#issuecomment-377515729
+  type: github
+  title: add Number related wordlists
+  date: 2018-03-30
+  retrieved: 2026-12-17
+  quote: This problem with BIP39 and its over-reliance on the English language
+    must be addressed.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

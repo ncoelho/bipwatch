@@ -1,0 +1,28 @@
+id: stance-gnujoow-d436a95b
+bip: 39
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/570
+  title: Add Korean Wordlist
+statement: gnujoow approved the pull request adding a Korean wordlist to BIP 39,
+  finding the words easy to remember and consistent with the BIP's wordlist
+  rules, and judged it better than a competing Korean wordlist proposal.
+subject:
+  name: gnujoow
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/570#issuecomment-321509202
+  type: github
+  title: Add Korean Wordlist
+  date: 2017-08-10
+  retrieved: 2026-12-17
+  quote: All words on the list are not difficult, easy to remember and
+    well-following the rule mentioned by @Annyonghaseyo, and [bip39]
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

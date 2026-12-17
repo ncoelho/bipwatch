@@ -1,0 +1,29 @@
+id: stance-pavol-rusnak-e40d1124
+bip: 39
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/471
+  title: "BIP39: mention hard limit of 1024 bytes"
+statement: Pavol Rusnak opposes loosening BIP 39 to allow entropy outside the
+  128-256 bit range (as with a 1024-byte limit). He argues the standard should
+  instead be made tighter for interoperability, since most BIP 39 wallets cannot
+  import mnemonics outside that range.
+subject:
+  name: Pavol Rusnak
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/471#issuecomment-258503943
+  type: github
+  title: "BIP39: mention hard limit of 1024 bytes"
+  date: 2016-11-04
+  retrieved: 2026-12-17
+  quote: is to make the standard more tight/specific (=interoperability) not more
+    loose (=another meaningless standard which does not guarantee anything).
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

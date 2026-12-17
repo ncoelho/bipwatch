@@ -1,0 +1,28 @@
+id: stance-rubensayshi-4ba94a5c
+bip: 39
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/472
+  title: "BIP39: 'recommended size' -> 'allowed size'"
+statement: rubensayshi objects to the merged edit turning BIP 39's 'recommended
+  size' into an 'allowed size' restriction. He argues it is a
+  backward-compatibility break that a BIP author should not be able to make
+  unilaterally.
+subject:
+  name: rubensayshi
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/472#issuecomment-258786173
+  type: github
+  title: "BIP39: 'recommended size' -> 'allowed size'"
+  date: 2016-11-07
+  retrieved: 2026-12-17
+  quote: I really don't feel it's right to just merge a BC break in like that.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

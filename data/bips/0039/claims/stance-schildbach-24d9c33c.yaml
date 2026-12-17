@@ -1,0 +1,29 @@
+id: stance-schildbach-24d9c33c
+bip: 39
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/472
+  title: "BIP39: 'recommended size' -> 'allowed size'"
+statement: Andreas Schildbach objects to the change rewording BIP 39's
+  'recommended size' as 'allowed size'. He argues that accepted BIPs cannot be
+  changed, even by their authors, and that this is not a trivial change.
+subject:
+  name: schildbach
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/472#issuecomment-258794458
+  type: github
+  title: "BIP39: 'recommended size' -> 'allowed size'"
+  date: 2016-11-07
+  retrieved: 2026-12-17
+  quote: Afaik, accepted BIPs can't be changed, even by the original authors.
+    Trivial changes like fixing typos may be an exception, but this doesn't
+    sound like a trivial change.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

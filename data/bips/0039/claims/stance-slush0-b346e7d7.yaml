@@ -1,0 +1,30 @@
+id: stance-slush0-b346e7d7
+bip: 39
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/472
+  title: "BIP39: 'recommended size' -> 'allowed size'"
+statement: slush0, a BIP39 co-author, supports the change rewording 'recommended
+  size' to 'allowed size', which limits entropy to 128-256 bits (12-24 words).
+  He says this range was always the authors' intention, that longer mnemonics
+  have no real use case and are more error-prone, and that the spec mistake
+  should be fixed before it causes wider damage.
+subject:
+  name: slush0
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/472#issuecomment-259428602
+  type: github
+  title: "BIP39: 'recommended size' -> 'allowed size'"
+  date: 2016-11-09
+  retrieved: 2026-12-17
+  quote: I see that as our mistake in specs, which should be fixed before bigger
+    damage will happen.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

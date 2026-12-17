@@ -1,0 +1,26 @@
+id: stance-paveljanik-09328fa1
+bip: 39
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/493
+  title: Czech wordlist for BIP0039
+statement: paveljanik approved the proposed Czech wordlist for BIP 39 after the
+  author's updates, asking only for the commits to be squashed.
+subject:
+  name: paveljanik
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/493#issuecomment-279126002
+  type: github
+  title: Czech wordlist for BIP0039
+  date: 2017-02-11
+  retrieved: 2026-12-17
+  quote: I'm fine with the list now. Great work, BTW!
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

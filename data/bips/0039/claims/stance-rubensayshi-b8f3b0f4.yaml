@@ -1,0 +1,30 @@
+id: stance-rubensayshi-b8f3b0f4
+bip: 39
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/472
+  title: "BIP39: 'recommended size' -> 'allowed size'"
+statement: Ruben de Vries opposes the change restricting BIP39 entropy from a
+  recommended to an allowed size, arguing it breaks backwards compatibility for
+  wallets already using more than 256 bits and claiming BIP39 compatibility.
+subject:
+  name: rubensayshi
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/472#issuecomment-258790918
+  type: github
+  title: "BIP39: 'recommended size' -> 'allowed size'"
+  date: 2016-11-07
+  retrieved: 2026-12-17
+  quote: you now break backwards compatibility of this BIP, turning wallets that
+    have advocated being "BIP39 compatible" (which unfortunately is a "thing"
+    people consider to be good / important) into no longer being BIP39
+    compatible.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

@@ -1,0 +1,28 @@
+id: stance-btcdrak-3442916f
+bip: 39
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/471
+  title: "BIP39: mention hard limit of 1024 bytes"
+statement: BtcDrak objects to the change adding a 1024-byte hard limit to BIP
+  39. He argues that the written specification is what counts, and a limit that
+  was intended but never written down cannot be declared part of it afterwards.
+subject:
+  name: BtcDrak
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/471#issuecomment-258409996
+  type: github
+  title: "BIP39: mention hard limit of 1024 bytes"
+  date: 2016-11-04
+  retrieved: 2026-12-17
+  quote: the written specification is the specification, you can't declare the
+    specification is whatever you _intended_ but didn't write down.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

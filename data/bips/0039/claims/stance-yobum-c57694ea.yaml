@@ -1,0 +1,29 @@
+id: stance-yobum-c57694ea
+bip: 39
+kind: stance
+stance: concept-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/663
+  title: add Number related wordlists
+statement: yobum argues for their proposed change to BIP 39, which adds a
+  numeric mapping of the English wordlist. They say it simplifies the process
+  and improves user experience, because users can convert their seed words by
+  hand without any device.
+subject:
+  name: yobum
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/663#issuecomment-377514405
+  type: github
+  title: add Number related wordlists
+  date: 2018-03-30
+  retrieved: 2026-12-17
+  quote: New functionality to the English wordlist is not a bad thing, but rather
+    an small improvement to the overall user-experience.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null
