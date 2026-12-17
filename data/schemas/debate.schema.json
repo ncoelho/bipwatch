@@ -308,6 +308,288 @@
         }
       }
     },
+    "walkthrough": {
+      "description": "A guided walkthrough of the debate, shown on the debate page in place of a playground: steps that each tell one part in a short text, with an animated coin scene, stance dots or a scorecard. Body and callout text may hold {tokens} filled in at build time from the approaches and stances, so no count is written by hand. A step quote must equal a quote found elsewhere in this file. One reading by BipWatch, pending review.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "subtitle",
+        "learn",
+        "steps"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "subtitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "learn": {
+          "description": "What the reader learns; each item is ticked once the step named in `after` is reached.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "text",
+              "after"
+            ],
+            "properties": {
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60
+              },
+              "after": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              }
+            }
+          }
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 16,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "tag",
+              "title",
+              "body",
+              "callout",
+              "scene"
+            ],
+            "properties": {
+              "key": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              "tag": {
+                "enum": [
+                  "setup",
+                  "problem",
+                  "settled",
+                  "concept",
+                  "option",
+                  "evidence",
+                  "recap"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 48
+              },
+              "approach": {
+                "description": "Option steps: an approach id with a playground.",
+                "type": "string",
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              "body": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 2,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 600
+                }
+              },
+              "quote": {
+                "$ref": "#/$defs/quote"
+              },
+              "callout": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "title",
+                      "lines"
+                    ],
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 60
+                      },
+                      "lines": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 3,
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "text"
+                          ],
+                          "properties": {
+                            "text": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 120
+                            },
+                            "mark": {
+                              "enum": [
+                                "key",
+                                "danger"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "scene": {
+                "description": "coin with approach: paths, Tripwire and the moment toggle come from that approach's playground. coin without: the scene written out. dots: where people stand. scorecard: every approach at both moments.",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "kind",
+                      "approach"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "const": "coin"
+                      },
+                      "approach": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "kind",
+                      "paths",
+                      "tripwire",
+                      "moment",
+                      "wire",
+                      "attacker",
+                      "secp"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "const": "coin"
+                      },
+                      "paths": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 4,
+                        "items": {
+                          "type": "string",
+                          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                        }
+                      },
+                      "tripwire": {
+                        "enum": [
+                          "none",
+                          "all",
+                          "opt-in",
+                          "delegated",
+                          "vault"
+                        ]
+                      },
+                      "moment": {
+                        "enum": [
+                          "today",
+                          "tripwire",
+                          "broken"
+                        ]
+                      },
+                      "wire": {
+                        "enum": [
+                          "none",
+                          "tripped",
+                          "quiet"
+                        ]
+                      },
+                      "attacker": {
+                        "enum": [
+                          "none",
+                          "claim",
+                          "real"
+                        ]
+                      },
+                      "crack": {
+                        "type": "boolean"
+                      },
+                      "secp": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "label",
+                          "tone"
+                        ],
+                        "properties": {
+                          "label": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 24
+                          },
+                          "tone": {
+                            "enum": [
+                              "good",
+                              "danger",
+                              "warn",
+                              "neutral",
+                              "quiet"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "kind"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "const": "dots"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "kind"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "const": "scorecard"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
     "approaches": {
       "type": "array",
       "minItems": 2,

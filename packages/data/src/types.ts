@@ -349,6 +349,57 @@ export interface DebateQuote {
   stance?: 'describes' | 'for' | 'against' | 'question';
 }
 
+/** How a walkthrough step draws the secp256k1 HUD item, and other tones the scene uses. */
+export type WalkthroughTone = 'good' | 'danger' | 'warn' | 'neutral' | 'quiet';
+
+/** One walkthrough step's scene. A coin with `approach` takes its paths and Tripwire from that approach's playground. */
+export type WalkthroughScene =
+  | { kind: 'coin'; approach: string }
+  | {
+      kind: 'coin';
+      paths: string[];
+      tripwire: 'none' | 'all' | 'opt-in' | 'delegated' | 'vault';
+      moment: 'today' | 'tripwire' | 'broken';
+      wire: 'none' | 'tripped' | 'quiet';
+      attacker: 'none' | 'claim' | 'real';
+      crack?: boolean;
+      secp: { label: string; tone: WalkthroughTone };
+    }
+  | { kind: 'dots' }
+  | { kind: 'scorecard' };
+
+export interface DebateWalkthrough {
+  title: string;
+  subtitle: string;
+  /** `after`: a step key; the item is ticked once that step is reached. */
+  learn: { text: string; after: string }[];
+  steps: {
+    key: string;
+    tag: 'setup' | 'problem' | 'settled' | 'concept' | 'option' | 'evidence' | 'recap';
+    title: string;
+    /** Option steps: an approach id with a playground. */
+    approach?: string;
+    body: string[];
+    /** Must equal, text and url, a quote found elsewhere in the same debate. */
+    quote?: DebateQuote;
+    callout: { title: string; lines: { text: string; mark?: 'key' | 'danger' }[] } | null;
+    scene: WalkthroughScene;
+  }[];
+}
+
+/**
+ * The {tokens} walkthrough text may hold, and what each takes: an approach
+ * id, a spectrum position, "all", or a field of a computed approach.
+ */
+export const WALKTHROUGH_TOKENS = {
+  name: 'approach', people: 'approach-or-all', for: 'approach', against: 'approach', against_part: 'approach',
+  posts: 'all', count: 'position', names: 'position', reception: 'approach',
+  'most_people.name': null, 'most_people.for': null, 'most_people.against': null,
+  'least_opposed.name': null, 'least_opposed.against': null, 'least_opposed.people': null,
+} as const;
+/** A fresh matcher for {name} or {name:arg}; group 1 is the name, group 2 the argument. */
+export const walkthroughTokenRe = () => /\{([a-z_.]+)(?::([a-z0-9-]+))?\}/g;
+
 /** data/debates/<slug>.yaml: one problem and the competing ideas that answer it, for /ideas/<slug>/. */
 export interface Debate {
   slug: string;
@@ -373,6 +424,8 @@ export interface Debate {
     paths: { key: string; name: string; kind: 'curve' | 'hash' | 'hybrid' | 'rescue' | 'vault'; secp_only?: boolean }[];
     moments: Record<string, { label: string; text: string }>;
   };
+  /** A guided walkthrough, shown on the debate page in place of a playground. Text may hold {tokens}, filled in at build time. */
+  walkthrough?: DebateWalkthrough;
   approaches: {
     id: string;
     name: string;

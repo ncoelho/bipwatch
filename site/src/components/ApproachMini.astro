@@ -1,0 +1,41 @@
+---
+// A thumbnail of one proposal's design, under its coin path in the card:
+// the coin, the paths it may have and its Tripwire, then what happens to it
+// when a Tripwire trips and in a quiet break (lib/walkthrough.ts), with a
+// link to that proposal's step in the walkthrough when it has one.
+import type { Debate } from '@bipwatch/data';
+import { TRIPWIRE_WORDS, miniSvg, scorecard, type ApproachLite } from '../lib/walkthrough.ts';
+import type { PathDef } from '../lib/playground.ts';
+
+interface Props { debate: Debate; approach: Debate['approaches'][number] }
+const { debate: d, approach: a } = Astro.props;
+const pg = a.playground;
+const paths = new Map((d.playground?.paths ?? []).map((p) => [p.key, p as PathDef]));
+const lite: ApproachLite | null = pg && d.playground ? { id: a.id, name: a.name, position: a.position, playground: { paths: pg.paths, tripwire: pg.tripwire } } : null;
+const row = lite ? scorecard([lite], paths)[0]! : null;
+const stepAt = d.walkthrough?.steps.findIndex((s) => s.scene.kind === 'coin' && 'approach' in s.scene && s.scene.approach === a.id) ?? -1;
+---
+{lite && row && (
+  <figure class="mini">
+    <figcaption class="h">The design, in short</figcaption>
+    <div class="pic"><Fragment set:html={miniSvg(lite, paths, `mini-${a.id}`)} /></div>
+    <p class="tw">{TRIPWIRE_WORDS[pg!.tripwire]}</p>
+    <dl class="out">
+      <div><dt>Tripwire trips</dt><dd style={`background: ${row.tripwire.bg}; color: ${row.tripwire.ink}`}>{row.tripwire.label}</dd></div>
+      <div><dt>Quiet break</dt><dd style={`background: ${row.quiet.bg}; color: ${row.quiet.ink}`}>{row.quiet.label}</dd></div>
+    </dl>
+    {d.walkthrough && <a class="go" href={stepAt >= 0 ? `?step=${stepAt + 1}#walkthrough` : '#walkthrough'}>{stepAt >= 0 ? 'See it step by step →' : 'Walk through every proposal →'}</a>}
+  </figure>
+)}
+
+<style>
+  .mini { margin: 0; display: flex; flex-direction: column; gap: 8px; padding: 12px; background: #0A0A0B; border: 1px solid var(--line); border-radius: 12px; }
+  .h { font-size: 12px; color: var(--muted); }
+  .pic :global(.mini-svg) { display: block; width: 100%; height: auto; }
+  .tw { margin: 0; font-size: 12.5px; line-height: 1.4; color: var(--fg-2); }
+  .out { margin: 0; display: flex; flex-direction: column; gap: 4px; }
+  .out div { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .out dt { font: 11px var(--mono); color: var(--faint); }
+  .out dd { margin: 0; height: 22px; padding: 0 9px; display: inline-flex; align-items: center; border-radius: 999px; font: 600 11px var(--mono); white-space: nowrap; }
+  .go { font-size: 13px; }
+</style>

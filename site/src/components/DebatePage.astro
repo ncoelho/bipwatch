@@ -1,9 +1,10 @@
 ---
 import { loadDebateStances, type Debate } from '@bipwatch/data';
 import DebatePositions from './DebatePositions.astro';
-import DebatePlayground from './DebatePlayground.astro';
+import DebateWalkthrough from './DebateWalkthrough.astro';
 import SentimentBar from './SentimentBar.astro';
 import ApproachPath from './ApproachPath.astro';
+import ApproachMini from './ApproachMini.astro';
 import PositionDialog from './explorer/PositionDialog.astro';
 import Base from '../layouts/Base.astro';
 import { bipHref } from '../lib/view.ts';
@@ -227,12 +228,15 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
             </details>
           )}
           </div>
-          <ApproachPath debate={d} approach={a} />
+          <div class="acol">
+            <ApproachPath debate={d} approach={a} />
+            <ApproachMini debate={d} approach={a} />
+          </div>
         </article>
       ))}
     </section>
 
-    {d.playground && <DebatePlayground debate={d} order={ordered} />}
+    {d.walkthrough && d.playground && <DebateWalkthrough debate={d} stances={stances} />}
 
     <dialog class="adialog" data-approach-dialog>
       <form method="dialog" class="mbar">
@@ -358,7 +362,7 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
   .aname { font-weight: 600; font-size: 16px; }
   .aby { font-size: 12.5px; }
   .empty { font-size: 13px; padding: 4px 2px; text-align: center; }
-  /* The spectrum's box: a dotted ground like the playground's, the dots
+  /* The spectrum's box: a dotted ground like the walkthrough's, the dots
      taking the wallets' colour toward the top-left corner and the
      protocol's toward the bottom-right, where each end is named. */
   .specbox { --from-c: #59C3F0; --to-c: #FF8A5B; --dots: 20px; position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 14px; padding: 18px 20px; border-radius: 16px; overflow: hidden;
@@ -410,6 +414,7 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
   .approach.haspath { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); gap: 32px; align-items: start; }
   .approach.minor { background: transparent; border: 1px dashed var(--line-strong); }
   .approach.minor h3 { color: var(--fg-2); }
+  .acol { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
   .amain { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
   @media (max-width: 760px) { .approach.haspath { display: flex; gap: 0; } }
   .ahead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
