@@ -1,0 +1,26 @@
+id: objection-realindiahotel-58e5ab8a
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: chinese wordlist
+statement: Resolve the overlap between the Chinese simplified and traditional
+  wordlists, which share many words and can make automatic language detection of
+  a mnemonic pick the wrong language.
+subject:
+  name: realindiahotel
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/114#issuecomment-67478012
+  type: github
+  title: Update bip-0039-wordlists.md
+  date: 2014-12-18
+  retrieved: 2026-12-17
+  quote: did we think about Chinese simplified and chinese traditional sharing
+    characters and how that effects Language Auto Detect?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: open-question-dabura667-704d88ff
+bip: 39
+kind: open-question
+status: addressed
+area: design
+part_of: chinese wordlist
+statement: Determine whether NFKD maps Traditional and Simplified Chinese
+  characters to the same code points, and how to handle users who type the other
+  script, which was resolved by publishing separate Simplified and Traditional
+  wordlists.
+subject:
+  name: dabura667
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/114#issuecomment-59942580
+  type: github
+  title: Update bip-0039-wordlists.md
+  date: 2014-10-21
+  retrieved: 2026-12-17
+  quote: have you looked into whether or not NFKD normalizes Traditional and
+    Simplified to the same symbol?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

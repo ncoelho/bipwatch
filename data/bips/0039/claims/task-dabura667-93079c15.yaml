@@ -1,0 +1,24 @@
+id: task-dabura667-93079c15
+bip: 39
+kind: task
+status: addressed
+area: testing
+statement: Provide test vectors that use non-ASCII UTF-8 passphrases (such as
+  Japanese text) to check NFKD normalization, beyond the "TREZOR" passphrase.
+subject:
+  name: dabura667
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/98#issuecomment-54137409
+  type: github
+  title: Passphrase for test vectors + haskell implementation
+  date: 2014-09-02
+  retrieved: 2026-12-17
+  quote: if you have some tests for UTF-8 passphrases (instead of "TREZOR") then I
+    would appreciate it.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

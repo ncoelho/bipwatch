@@ -1,0 +1,26 @@
+id: open-question-bip39jp-1b1f2233
+bip: 39
+kind: open-question
+status: open
+area: design
+part_of: japanese wordlist
+statement: Decide how words in Japanese mnemonics should be separated (spaces or
+  none) so that word-wrapping cannot split words, and document it in the
+  Japanese wordlist's special considerations.
+subject:
+  name: bip39JP
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/92#issuecomment-55277981
+  type: github
+  title: BIP0039 Added Japanese wordlist
+  date: 2014-09-11
+  retrieved: 2026-12-17
+  quote: I will have to decide how to set this, and add into the special
+    considerations list.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

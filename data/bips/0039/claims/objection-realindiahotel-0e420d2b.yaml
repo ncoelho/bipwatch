@@ -1,0 +1,27 @@
+id: objection-realindiahotel-0e420d2b
+bip: 39
+kind: objection
+status: addressed
+area: testing
+part_of: japanese wordlist
+statement: Decide whether the Japanese test vectors should keep phrases
+  separated by ideographic spaces, which the unmodified reference code fails, or
+  use the ASCII-spaced phrases the reference code produces.
+subject:
+  name: realindiahotel
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/130#issuecomment-67736979
+  type: github
+  title: "BIP39: Clarify necessity for ideographic spaces."
+  date: 2014-12-20
+  retrieved: 2026-12-17
+  quote: someone SHOULD be able to copy and paste it into the reference code and
+    it should pass without modification. You do not use the test data to make a
+    point, the test data should ALWAYS represent EXPECTED OUTPUT.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

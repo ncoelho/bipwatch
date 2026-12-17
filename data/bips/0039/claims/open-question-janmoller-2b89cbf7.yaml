@@ -1,0 +1,26 @@
+id: open-question-janmoller-2b89cbf7
+bip: 39
+kind: open-question
+status: open
+area: design
+part_of: japanese wordlist
+statement: Decide whether non-English wordlists such as Japanese may use
+  whitespace separators other than the ASCII space, and how that affects seed
+  derivation.
+subject:
+  name: janmoller
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/92#issuecomment-55268453
+  type: github
+  title: BIP0039 Added Japanese wordlist
+  date: 2014-09-11
+  retrieved: 2026-12-17
+  quote: I don't think it is a disaster to have other whitespace characters
+    (blank) for other languages.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

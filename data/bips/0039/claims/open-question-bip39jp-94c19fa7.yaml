@@ -1,0 +1,25 @@
+id: open-question-bip39jp-94c19fa7
+bip: 39
+kind: open-question
+status: open
+area: design
+statement: Decide whether each BIP 39 wordlist, and any language-specific
+  special exceptions such as those for Japanese, should carry a status like
+  Draft or Accepted.
+subject:
+  name: bip39JP
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/92#issuecomment-52330683
+  type: github
+  title: BIP0039 Added Japanese wordlist
+  date: 2014-08-15
+  retrieved: 2026-12-17
+  quote: However, I wonder if each wordlist should be given a status? (like
+    "draft" or "finished")
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

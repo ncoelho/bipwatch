@@ -1,0 +1,26 @@
+id: task-bip39cn-885fea79
+bip: 39
+kind: task
+status: addressed
+area: design
+part_of: chinese wordlist
+statement: Provide a separate Traditional Chinese wordlist, since many
+  traditional characters have different code points than their simplified forms,
+  or else build a single list of characters shared by both scripts.
+subject:
+  name: bip39CN
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/114#issuecomment-59944347
+  type: github
+  title: Update bip-0039-wordlists.md
+  date: 2014-10-21
+  retrieved: 2026-12-17
+  quote: A different list must be used for traditional Chinese which is treated as
+    a different locale.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

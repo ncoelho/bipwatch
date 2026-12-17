@@ -1,0 +1,25 @@
+id: objection-christophebiocca-71a34b12
+bip: 39
+kind: objection
+status: addressed
+area: design
+statement: Keep spaces in the mnemonic when deriving the seed, because
+  implementations that strip spaces would be incompatible with spec-following
+  ones and seeds could not move between wallets.
+subject:
+  name: christophebiocca
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/92#issuecomment-55279876
+  type: github
+  title: BIP0039 Added Japanese wordlist
+  date: 2014-09-11
+  retrieved: 2026-12-17
+  quote: an implementation that strips spaces is not compatible with one that
+    follows the spec
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

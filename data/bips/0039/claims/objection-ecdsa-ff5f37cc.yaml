@@ -1,0 +1,25 @@
+id: objection-ecdsa-ff5f37cc
+bip: 39
+kind: objection
+status: open
+area: design
+statement: Address the objection that the BIP 39 checksum depends on the
+  wordlist, so a mnemonic can only be validated with the same wordlist; the
+  checksum should be wordlist-agnostic like the seed derivation.
+subject:
+  name: ecdsa
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/92#issuecomment-55384802
+  type: github
+  title: BIP0039 Added Japanese wordlist
+  date: 2014-09-12
+  retrieved: 2026-12-17
+  quote: The checksum of BIP39 depends on the wordlist, which the reason why I
+    will not follow this BIP.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: objection-dabura667-013b0821
+bip: 39
+kind: objection
+status: addressed
+area: writing
+part_of: japanese wordlist
+statement: Normalize the Japanese wordlist entries to NFKD so that words from a
+  normalized phrase can be found in the list when computing the checksum.
+subject:
+  name: dabura667
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/130#issuecomment-78422399
+  type: github
+  title: "BIP39: Clarify necessity for ideographic spaces."
+  date: 2015-03-12
+  retrieved: 2026-12-17
+  quote: This is incorrect, as most interpreters will view them as different
+    strings and will not be able to find the word in the list.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

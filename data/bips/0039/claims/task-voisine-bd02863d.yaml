@@ -1,0 +1,24 @@
+id: task-voisine-bd02863d
+bip: 39
+kind: task
+status: open
+area: design
+statement: Define the word separator (spacing) to use for each wordlist, e.g.
+  whether Japanese mnemonics use spaces, so mnemonic-to-seed hashing is
+  unambiguous.
+subject:
+  name: voisine
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/92#issuecomment-55272094
+  type: github
+  title: BIP0039 Added Japanese wordlist
+  date: 2014-09-11
+  retrieved: 2026-12-17
+  quote: my suggestion is that word spacing should be defined for each word list.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null
