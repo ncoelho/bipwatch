@@ -1,0 +1,25 @@
+id: stance-specter1-110ffc8e
+debate: ecc-break
+approach: hashcover
+stance: nack
+parts:
+  - no-switch-off
+statement: Specter1 opposes keeping a plain secp256k1 spend path in the new
+  output type. Their reason is that it is much easier to add secp256k1 later
+  than to remove it once much of the supply relies on it.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/71
+  type: forum
+  title: Why Bitcoin needs to move off secp256k1 quickly
+  date: 2026-12-16
+  retrieved: 2026-12-17
+  quote: I think it’s much easier to add secp256k1 later than to remove it once a
+    significant portion of the supply relies on it.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

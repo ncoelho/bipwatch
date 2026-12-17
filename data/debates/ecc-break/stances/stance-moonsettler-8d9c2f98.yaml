@@ -1,0 +1,27 @@
+id: stance-moonsettler-8d9c2f98
+debate: ecc-break
+approach: curve-first
+stance: conditional
+condition: Only if secp256k1 really turns out to be much weaker than expected;
+  moonsettler is waiting on the cryptographers' debate.
+parts:
+  - bigger-curve
+statement: moonsettler says they would support adding a new, bigger curve and
+  building on it, but only if secp256k1 turns out to be much weaker than
+  expected. They are waiting for the cryptographers' debate before deciding.
+subject:
+  name: moonsettler
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/69
+  type: forum
+  title: Why Bitcoin needs to move off secp256k1 quickly
+  date: 2026-12-16
+  retrieved: 2026-12-17
+  quote: Well if secp256k1 indeed turns out to be much weaker than expected, then
+    I will support adding a new curve and build on that.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

@@ -1,0 +1,24 @@
+id: stance-jamesob-0b500c04
+debate: ecc-break
+approach: hashcover
+stance: concept-ack
+statement: jamesob says they have not changed their mind and still sees
+  Hashcover as the most sensible short-term path. They do not think adding a
+  curve such as P-521 is wise given current information, but would not fight it
+  if others overwhelmingly wanted it.
+subject:
+  name: jamesob
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/47
+  type: forum
+  title: "Hashcover: safeguard ECC break with mimimal change"
+  date: 2026-12-16
+  retrieved: 2026-12-17
+  quote: I haven't! It still seems like the most sensible path forward in the
+    short term to me.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

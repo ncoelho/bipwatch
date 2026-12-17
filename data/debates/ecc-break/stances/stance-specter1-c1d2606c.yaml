@@ -1,0 +1,26 @@
+id: stance-specter1-c1d2606c
+debate: ecc-break
+approach: joint
+stance: approach-ack
+statement: Specter1 is uneasy about relying on secp256k1 but argues against
+  dropping it entirely from the new output type. They favour keeping it only as
+  part of a hybrid with P-521, as in the updated Core 10 design, as extra
+  security in case the new P-521 implementation fails.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/78
+  type: forum
+  title: Why Bitcoin needs to move off secp256k1 quickly
+  date: 2026-12-17
+  retrieved: 2026-12-17
+  quote: I think removing secp256k1 entirely would be counterproductive. It would
+    likely divide the community, and keeping it as part of a hybrid still
+    provides an extra layer of security in case something goes wrong with the
+    new P-521 implementation.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

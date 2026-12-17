@@ -1,0 +1,25 @@
+id: stance-specter1-cdd8c76a
+debate: ecc-break
+approach: joint
+stance: concept-ack
+statement: Specter1 favours taking preventive measures now and leaving a
+  standalone secp256k1 path out of the new output type. They note it could be
+  added later if the caution turns out to be unneeded, which matches the joint
+  design's treatment of secp256k1.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/71
+  type: forum
+  title: Why Bitcoin needs to move off secp256k1 quickly
+  date: 2026-12-16
+  retrieved: 2026-12-17
+  quote: If it turns out we were overly cautious, great. secp256k1 would still be
+    available through existing output types, and we could even consider adding a
+    standalone secp256k1 path to the new output type later.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null
