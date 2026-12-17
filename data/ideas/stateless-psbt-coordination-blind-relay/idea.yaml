@@ -1,0 +1,21 @@
+slug: stateless-psbt-coordination-blind-relay
+name: Stateless PSBT Coordination (Blind Relay)
+summary: Cosigners exchange PSBTs through an ephemeral, end-to-end encrypted WebSocket room that expires on close or after 24 hours. The relay never sees PSBTs, xpubs or signatures, and users pass the room URL and its decryption key fragment out of band, separately.
+problem:
+  text: Multisig signing today needs manual file passing or a central coordinator server that logs IP addresses, xpubs and transaction metadata.
+  quote:
+    text: designed to solve the communication gap in multisig setups without relying on trusted, stateful servers.
+    by: scarlin90
+    url: https://delvingbitcoin.org/t/bip-proposal-stateless-psbt-coordination-blind-relay/2369/1
+layer: applications
+stage: drafting
+threads:
+  - https://delvingbitcoin.org/t/bip-proposal-stateless-psbt-coordination-blind-relay/2369/1
+by:
+  - scarlin90
+date: 2026-04-03
+related_bips: []
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

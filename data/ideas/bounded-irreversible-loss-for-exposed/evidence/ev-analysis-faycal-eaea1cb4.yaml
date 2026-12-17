@@ -1,0 +1,16 @@
+id: ev-analysis-faycal-eaea1cb4
+idea: bounded-irreversible-loss-for-exposed
+kind: analysis
+note: "Faycal finds a flaw: an assembler holding an owner's 0x83-signed pair
+  before T can anchor whole-transaction evidence that pays the escrowed coin to
+  themselves."
+by: Faycal
+source:
+  url: https://delvingbitcoin.org/t/what-survives-an-elliptic-curve-break-ownership-recovery-and-migration-of-existing-coins/3637/27
+  date: 2026-12-16
+  quote: "So whoever holds an owner's pair before T, an assembler for instance,
+    can anchor an `ES/commit` leaf over a transaction of their own:"
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

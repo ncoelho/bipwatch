@@ -1,0 +1,14 @@
+id: ev-implementation-scarlin90-3d404e58
+idea: stateless-psbt-coordination-blind-relay
+kind: implementation
+note: scarlin90 reports building Signing Room, an open-source reference
+  implementation of the Blind Relay model.
+by: scarlin90
+source:
+  url: https://delvingbitcoin.org/t/bip-proposal-stateless-psbt-coordination-blind-relay/2369/1
+  date: 2026-04-03
+  quote: "Implementation (Signing Room): To prove the viability of this BIP"
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-17
+  reviewed_by: null

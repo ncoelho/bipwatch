@@ -38,6 +38,12 @@ threads:
     checked: 2026-12-14
     verdict: idea
     idea: co-signer-spending-policies
+  - url: https://delvingbitcoin.org/t/bip-proposal-stateless-psbt-coordination-blind-relay/2369/1
+    title: "BIP Proposal: Stateless PSBT Coordination (Blind Relay)"
+    reason: A draft BIP proposing a convention for coordinating multisig PSBT signing through an end-to-end encrypted, stateless relay, with no BIP number yet.
+    checked: 2026-12-17
+    verdict: idea
+    idea: stateless-psbt-coordination-blind-relay
   - url: https://delvingbitcoin.org/t/bitcoin-rs-an-independent-bitcoin-full-node-written-in-rust/2918/1
     title: "Bitcoin-rs: an independent Bitcoin full node written in Rust"
     reason: This is a software announcement of an independent Rust full node, with no proposed change or convention for Bitcoin.
