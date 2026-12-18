@@ -1,0 +1,27 @@
+id: stance-murch-5074ee5a
+bip: 32
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2322
+  title: "BIP32: specify the maximum depth of 255"
+statement: Murch approved the change to BIP 32 that specifies a maximum
+  derivation depth of 255, though he would prefer that Pieter Wuille also sign
+  off on it.
+subject:
+  name: Murch
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2322#pullrequestreview-5899595224
+  type: github
+  title: "BIP32: specify the maximum depth of 255"
+  date: 2026-11-13
+  retrieved: 2026-12-18
+  quote: This looks good to me, but I’d prefer if @sipa signed off on this change.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null
