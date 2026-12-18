@@ -432,6 +432,17 @@ if (existsSync(debateDir)) {
       const partIds = (a.parts ?? []).map((p) => p.id);
       if (new Set(partIds).size !== partIds.length) report('error', rel(file), `approach "${a.id}" repeats a part id`);
     }
+    for (const a of d.approaches) {
+      const sup = a.superseded_by;
+      if (!sup) continue;
+      const next = d.approaches.find((x) => x.id === sup.approach);
+      if (!next || next.id === a.id) report('error', rel(file), `approach "${a.id}" is superseded by unknown approach "${sup.approach}"`);
+      else {
+        if (next.superseded_by?.approach === a.id) report('error', rel(file), `approaches "${a.id}" and "${next.id}" supersede each other`);
+        if (sup.date < a.date) report('error', rel(file), `approach "${a.id}" is superseded on ${sup.date}, before it was proposed (${a.date})`);
+        if (next.date > sup.date) report('error', rel(file), `approach "${a.id}" is superseded on ${sup.date}, before "${next.id}" was proposed (${next.date})`);
+      }
+    }
     if (d.playground) {
       const stages = (d.path_stages ?? []).map((x) => x.key);
       for (const k of stages) if (!d.playground.moments[k]) report('error', rel(file), `playground has no moment for path stage "${k}"`);

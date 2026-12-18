@@ -16,7 +16,7 @@ import Dots from '../components/Dots.astro';
 import Freshness from '../components/Freshness.astro';
 import ConsensusHome from '../components/consensus/ConsensusHome.astro';
 import SentimentBar from '../components/SentimentBar.astro';
-import { debateOfThread, isPending as debatePending, mainApproaches, split } from '../lib/debates.ts';
+import { current, debateOfThread, isPending as debatePending, mainApproaches, split } from '../lib/debates.ts';
 import { AREA_LABEL, DIMENSION_LABEL, bipHref, isPending, storyTile, weekRange } from '../lib/view.ts';
 import { raisedLabel } from '../lib/topics.ts';
 import { withoutAge } from '../lib/triage.ts';
@@ -158,7 +158,7 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
               </div>
               <aside class="sside" aria-label="Where people stand">
                 <div class="sblock">
-                  <div class="sk">Where people stand · {dv.d.approaches.length} approaches</div>
+                  <div class="sk">Where people stand · {current(dv.d).length} approaches</div>
                   <ul class="alist">
                     {dv.rows.map(({ a, mine, n, t, pos }) => (
                       <li style={t === null ? undefined : `--t: ${t}`} class:list={{ aside: t === null }}>

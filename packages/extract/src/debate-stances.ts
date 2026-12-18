@@ -8,7 +8,12 @@
  * "debate-stance:<slug>" (bip 0), so the next run starts after the last post
  * this one finished.
  *
- *   npm run debate-stances -- ecc-break [--limit 50] [--budget 600000] [--dry-run] [--summary file.md]
+ *   npm run debate-stances -- ecc-break [--limit 50] [--budget 600000] [--dry-run] [--summary file.md] [--backfill <thread url>]
+ *
+ * A thread added to a debate's threads after its posts were archived may have
+ * posts behind the cursor: --backfill (repeatable) reads every post of that
+ * thread as well. A post already read gives the same stance ids, so files on
+ * disk are kept, and the cursor never moves back.
  */
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -65,7 +70,7 @@ export function userMessage(d: Debate, p: Post): string {
     '',
     'Approaches (id: name, what it is):',
     ...d.approaches.flatMap((a) => [
-      `- ${a.id}: ${a.name}. ${a.summary.replace(/\s+/g, ' ').trim()}`,
+      `- ${a.id}: ${a.name}. ${a.summary.replace(/\s+/g, ' ').trim()}${a.superseded_by ? ` Replaced by ${a.superseded_by.approach} on ${a.superseded_by.date}: a position on the authors' current design from then on is about ${a.superseded_by.approach}; use ${a.id} only for a post about this earlier version.` : ''}`,
       ...(a.parts ?? []).map((p) => `  - part ${p.id}: ${p.text.replace(/\s+/g, ' ').trim()}`),
     ]),
     '',
@@ -145,6 +150,28 @@ export function toStances(
     });
   }
   return { stances, errors };
+}
+
+/**
+ * The --backfill thread URLs that belong to this debate, matched by thread
+ * (any post of a thread names it). Throws on a URL in none of the debate's
+ * threads when only one debate runs, so a typo does not pass silently.
+ */
+/** One key per thread: a Delving Bitcoin topic by its number, anything else without a trailing slash. */
+const threadKey = (url: string) => {
+  const delving = url.match(/delvingbitcoin\.org\/t\/(?:[^/]*[^/\d][^/]*\/)?(\d+)/); // a slug has a non-digit
+  return delving ? `delving:${delving[1]}` : url.replace(/\/+$/, '');
+};
+
+export function backfillFor(d: Pick<Debate, 'slug' | 'threads'>, urls: string[], strict = false): string[] {
+  const mine = new Map((d.threads ?? []).map((u) => [threadKey(u), u]));
+  const out: string[] = [];
+  for (const u of urls) {
+    const hit = mine.get(threadKey(u));
+    if (hit) out.push(hit);
+    else if (strict) throw new Error(`debate-stances: --backfill ${u} is not one of the threads of ${d.slug}`);
+  }
+  return [...new Set(out)];
 }
 
 /**
@@ -259,6 +286,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       budget: { type: 'string', default: '600000' },
       'dry-run': { type: 'boolean', default: false },
       summary: { type: 'string' },
+      backfill: { type: 'string', multiple: true, default: [] },
     },
   });
   const { connect } = await import('@bipwatch/collect');
@@ -278,15 +306,18 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   for (const d of debates) {
     const task = `debate-stance:${d.slug}`;
     const cursor = await lastCursor(db, task, VERSION, 0, CONTINUES_FROM);
+    const backfill = backfillFor(d, values.backfill ?? [], positionals.length === 1);
     const { rows: posts } = await db.query<Post>(
-      `WITH th AS (SELECT DISTINCT source, thread_key FROM documents WHERE url = ANY($1::text[]))
+      `WITH th AS (SELECT DISTINCT source, thread_key FROM documents WHERE url = ANY($1::text[])),
+            bf AS (SELECT DISTINCT source, thread_key FROM documents WHERE url = ANY($4::text[]))
        SELECT d.id::int AS id, d.source, d.external_id, d.author, d.posted_at, d.title, d.body_text, d.url,
               (SELECT t.title FROM documents t WHERE t.source = d.source AND t.thread_key = d.thread_key AND t.title IS NOT NULL ORDER BY t.posted_at NULLS LAST, t.id LIMIT 1) AS thread_title
          FROM documents d JOIN th ON th.source = d.source AND th.thread_key = d.thread_key
-        WHERE d.id > $2 ORDER BY d.id LIMIT $3`,
-      [d.threads, cursor, Number(values.limit)],
+        WHERE d.id > $2 OR EXISTS (SELECT 1 FROM bf WHERE bf.source = d.source AND bf.thread_key = d.thread_key)
+        ORDER BY d.id LIMIT $3`,
+      [d.threads, cursor, Number(values.limit), backfill],
     );
-    console.log(`debate-stances: ${d.slug}: ${posts.length} posts after document ${cursor}.`);
+    console.log(`debate-stances: ${d.slug}: ${posts.length} posts after document ${cursor}${backfill.length ? `, with every post of ${backfill.length} backfilled thread(s)` : ''}.`);
     const runId = dry ? 0 : await startRun(db, { task, version: VERSION, model: MODEL, dryRun: false, cursor, bip: 0 });
     let run: DebateRun;
     try {
@@ -305,7 +336,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       await db.query(
         `UPDATE extract_runs SET finished_at = now(), ok = true, cursor_after = $2, docs_seen = $3, claims_written = $4,
                 input_tokens = $5, output_tokens = $6, stopped_by = $7 WHERE id = $1`,
-        [runId, run.last_post_id ?? cursor, run.posts_seen, run.stances.length, run.usage.input_tokens, run.usage.output_tokens, run.stopped_by],
+        [runId, Math.max(cursor, run.last_post_id ?? cursor), run.posts_seen, run.stances.length, run.usage.input_tokens, run.usage.output_tokens, run.stopped_by],
       );
     }
     console.log(`debate-stances: ${d.slug}: ${run.posts_seen} posts, ${run.stances.length} new stances, ${run.dropped.length} posts with dropped stances, ${billedTokens(run.usage).toLocaleString('en')} billed tokens, stopped by ${run.stopped_by}${dry ? ' (dry run, nothing written)' : ''}.`);

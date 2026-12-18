@@ -15,6 +15,11 @@ on:
   schedule:
     - cron: '53 5 * * *'
   workflow_dispatch:
+    inputs:
+      backfill:
+        description: Thread URLs (space-separated) added to a debate after the cursor passed them; every post in them is read
+        required: false
+        default: ''
 
 concurrency:
   group: debate-stances
@@ -39,11 +44,14 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           BUDGET: ${{ vars.DEBATE_BUDGET_TOKENS || '400000' }}
+          BACKFILL: ${{ inputs.backfill }}
         run: |
           if [ -z "$ANTHROPIC_API_KEY" ] || [ -z "$DATABASE_URL" ]; then
             echo "::error::EXTRACT_ENABLED is true but ANTHROPIC_API_KEY or DATABASE_URL is not set"; exit 1
           fi
-          npm run debate-stances -- --budget "$BUDGET" --summary "$RUNNER_TEMP/summary.md"
+          args=()
+          for url in $BACKFILL; do args+=(--backfill "$url"); done
+          npm run debate-stances -- --budget "$BUDGET" --summary "$RUNNER_TEMP/summary.md" "${args[@]}"
           if [ -f "$RUNNER_TEMP/summary.md" ]; then echo "stances=true" >> "$GITHUB_OUTPUT"; fi
 
       - name: Validate the new stances

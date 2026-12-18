@@ -433,6 +433,8 @@ export interface Debate {
     name: string;
     by: string[];
     by_note?: string;
+    /** The authors replaced it with a revised approach; its positions stay as history. */
+    superseded_by?: { approach: string; date: string };
     date: string;
     url: string;
     summary: string;

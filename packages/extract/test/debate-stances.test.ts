@@ -1,7 +1,7 @@
 import { loadDebates } from '@bipwatch/data';
 import { describe, expect, it } from 'vitest';
 import type { ModelClient } from '../src/model.ts';
-import { fingerprint, runDebate, toStances, type DebateStanceOutput, type Post } from '../src/debate-stances.ts';
+import { backfillFor, fingerprint, runDebate, toStances, userMessage, type DebateStanceOutput, type Post } from '../src/debate-stances.ts';
 
 const debate = loadDebates().find((d) => d.slug === 'ecc-break')!;
 const post: Post = {
@@ -77,5 +77,24 @@ describe('debate-parts', async () => {
     const r = applyParts(debate, batch, { positions: [{ n: 1, parts: ['p521'] }, { n: 2, parts: [] }, { n: 3, parts: ['nope'] }] });
     expect(r.tagged.map((t) => t.parts)).toEqual([['p521'], []]);
     expect(r.errors.join()).toMatch(/position 3: unknown parts nope/);
+  });
+});
+
+describe('backfillFor', () => {
+  const d = { slug: 'x', threads: ['https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/1', 'https://gnusha.org/pi/bitcoindev/abc/'] };
+  it('matches a thread by any post of it and returns the debate\'s own URL', () => {
+    expect(backfillFor(d, ['https://delvingbitcoin.org/t/3789/12', 'https://gnusha.org/pi/bitcoindev/abc'])).toEqual([d.threads[0], d.threads[1]]);
+  });
+  it('skips threads of other debates, and refuses them when one debate runs', () => {
+    expect(backfillFor(d, ['https://delvingbitcoin.org/t/x/3338/1'])).toEqual([]);
+    expect(() => backfillFor(d, ['https://delvingbitcoin.org/t/x/3338/1'], true)).toThrow(/not one of the threads/);
+  });
+});
+
+describe('userMessage', () => {
+  it('tells the model which approach replaced a superseded one', () => {
+    const msg = userMessage(debate, post);
+    expect(msg).toMatch(/- joint: Core 10 design\..*Replaced by waystone on 2026-12-17/);
+    expect(msg).toMatch(/- waystone: Waystone\./);
   });
 });

@@ -8,7 +8,7 @@ import ApproachMini from './ApproachMini.astro';
 import PositionDialog from './explorer/PositionDialog.astro';
 import Base from '../layouts/Base.astro';
 import { bipHref } from '../lib/view.ts';
-import { RECEPTION, STANCE, day, handles, isPending, mainApproaches, shortHandles, split } from '../lib/debates.ts';
+import { RECEPTION, STANCE, carriedOver, current, day, handles, isPending, mainApproaches, predecessor, shortHandles, split, successor } from '../lib/debates.ts';
 
 // One debate: the problem, the approaches on one spectrum, side by side on
 // the points they differ on, each with quotes from the threads, then what
@@ -19,7 +19,8 @@ const { debate: d } = Astro.props;
 const main = d.spectrum.positions.filter((p) => !p.aside);
 const asides = d.spectrum.positions.filter((p) => p.aside);
 const at = (key: string) => d.approaches.filter((a) => a.position === key);
-const ordered = [...main, ...asides].flatMap((p) => at(p.key));
+// A replaced approach follows the one that replaced it, in the lists below the map.
+const ordered = [...main, ...asides].flatMap((p) => at(p.key)).filter((a) => !a.superseded_by).flatMap((a) => [a, ...d.approaches.filter((x) => x.superseded_by?.approach === a.id)]);
 const stances = loadDebateStances(d.slug);
 // Public sentiment: readers' self-reported leans, shown apart and never counted.
 const readers = d.public_sentiment ? loadDebateReaders(d.slug) : [];
@@ -45,7 +46,7 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
     <header class="intro">
       <a class="back" href="/ideas/">← Ideas</a>
       <div class="toprow">
-        <span class="eyebrow">Debate · {d.approaches.length} approaches · updated {day(d.updated).replace(/ \d{4}$/, "")}</span>
+        <span class="eyebrow">Debate · {current(d).length} approaches · updated {day(d.updated).replace(/ \d{4}$/, "")}</span>
         {isPending(d) && <span class="pill warn" title="Written by a model from archived threads; nobody has reviewed it yet">Pending review</span>}
       </div>
       <h1>{d.title}</h1>
@@ -78,11 +79,20 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
             <ul class="stack">
               {at(p.key).map((a) => {
                 const minor = isMinor(a);
+                const next = successor(d, a);
+                if (next) return (
+                  <li>
+                    <a class="acard minor replaced" href={`#a-${a.id}`}>
+                      <span class="aname">{a.name}</span>
+                      <span class="aby muted">{day(a.date)} · replaced by {next.name} on {day(next.date)}</span>
+                    </a>
+                  </li>
+                );
                 return (
                   <li>
                     <a class:list={['acard', { minor }]} href={`#a-${a.id}`}>
                       <span class="aname">{a.name}</span>
-                      <span class="aby muted" title={handles(a.by)}>{shortHandles(a.by)} · {day(a.date)}{minor && <> · {tally(a.id).people ? `${tally(a.id).people} ${tally(a.id).people === 1 ? 'person' : 'people'}: ${tally(a.id).parts.join(', ')}` : 'little discussion'}</>}</span>
+                      <span class="aby muted" title={handles(a.by)}>{shortHandles(a.by)} · {day(a.date)}{minor && <> · {tally(a.id).people ? `${tally(a.id).people} ${tally(a.id).people === 1 ? 'person' : 'people'}: ${tally(a.id).parts.join(', ')}` : RECEPTION[a.reception].label.toLowerCase()}</>}</span>
                       {!minor && (tally(a.id).people > 0
                         ? <SentimentBar stances={stancesOf(a.id)} compact />
                         : <span class={`pill ${RECEPTION[a.reception].cls}`}>{RECEPTION[a.reception].label}</span>)}
@@ -105,7 +115,7 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
             return (
               <a class:list={['acard', 'row', { minor }]} href={`#a-${a.id}`}>
                 <span class="aname">{a.name}</span>
-                <span class="aby muted" title={handles(a.by)}>{shortHandles(a.by)} · {day(a.date)}{minor && <> · {tally(a.id).people ? `${tally(a.id).people} ${tally(a.id).people === 1 ? 'person' : 'people'}: ${tally(a.id).parts.join(', ')}` : 'little discussion'}</>}</span>
+                <span class="aby muted" title={handles(a.by)}>{shortHandles(a.by)} · {day(a.date)}{minor && <> · {tally(a.id).people ? `${tally(a.id).people} ${tally(a.id).people === 1 ? 'person' : 'people'}: ${tally(a.id).parts.join(', ')}` : RECEPTION[a.reception].label.toLowerCase()}</>}</span>
                 {!minor && (tally(a.id).people > 0
                   ? <SentimentBar stances={stancesOf(a.id)} compact />
                   : <span class={`pill ${RECEPTION[a.reception].cls}`}>{RECEPTION[a.reception].label}</span>)}
@@ -150,7 +160,7 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
       </div>
     </section>
 
-    <DebatePositions debate={d} stances={stances} order={ordered} readers={readers} />
+    <DebatePositions debate={d} stances={stances} order={[...ordered.filter((a) => !a.superseded_by), ...ordered.filter((a) => a.superseded_by)]} readers={readers} />
 
 
     {!hasPath && <section aria-labelledby="side-h" class="block">
@@ -187,7 +197,7 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
     <section aria-labelledby="each-h" class="block" data-approaches>
       <h2 id="each-h">Each approach</h2>
       {ordered.map((a) => (
-        <article class:list={['approach', { haspath: !!a.path, minor: isMinor(a) }]} id={`a-${a.id}`}>
+        <article class:list={['approach', { haspath: !!a.path, minor: isMinor(a), replaced: !!a.superseded_by }]} id={`a-${a.id}`}>
           <div class="amain">
           <header class="ahead">
             <div>
@@ -198,6 +208,14 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
             </div>
             <span class="pill quiet">{positionLabel(a.position)}</span>
           </header>
+          {successor(d, a) && <p class="lineage"><strong>Replaced by <a href={`#a-${successor(d, a)!.id}`}>{successor(d, a)!.name}</a> on {day(a.superseded_by!.date)}.</strong> Its authors revised it; the positions below are on this earlier version.</p>}
+          {predecessor(d, a) && (() => {
+            const old = predecessor(d, a)!;
+            const c = carriedOver(stances, old.id, a.id);
+            return (
+              <p class="lineage">Revises the <a href={`#a-${old.id}`}>{old.name}</a> of {day(old.date)}.{c.both > 0 && <> Of the {c.before} people with a position on that version, {c.both} have taken one on this: {c.nowFor} for it{c.wasAgainst > 0 && <>, {c.wasAgainstNowFor} of the {c.wasAgainst} who had objected</>}.</>}</p>
+            );
+          })()}
           <p>{a.summary}</p>
           {tally(a.id).people > 0
             ? <div class="abar"><SentimentBar stances={stancesOf(a.id)} parts={a.parts} /></div>
@@ -416,6 +434,10 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
   .approach.haspath { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); gap: 32px; align-items: start; }
   .approach.minor { background: transparent; border: 1px dashed var(--line-strong); }
   .approach.minor h3 { color: var(--fg-2); }
+  .acard.replaced .aname { text-decoration: line-through; text-decoration-color: var(--muted); text-decoration-thickness: 1px; }
+  .approach.replaced { opacity: 0.85; }
+  .lineage { font-size: 14.5px; color: var(--fg-2); padding: 10px 12px; border-left: 2px solid var(--line-strong); background: var(--inset, rgb(255 255 255 / 0.03)); border-radius: 0 8px 8px 0; }
+  .lineage a { color: var(--fg); }
   .acol { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
   .amain { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
   @media (max-width: 760px) { .approach.haspath { display: flex; gap: 0; } }
