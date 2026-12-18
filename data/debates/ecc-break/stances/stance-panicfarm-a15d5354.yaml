@@ -1,0 +1,29 @@
+id: stance-panicfarm-a15d5354
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-switch-off
+statement: panicfarm criticises Waystone for making the SHRINCS backup optional
+  and dropping the Tripwire. Because of that, unspent bc1z outputs give no
+  on-chain visibility into how much supply would survive a general
+  elliptic-curve break, and Waystone's security claim rests on wallet defaults
+  rather than consensus.
+subject:
+  name: panicfarm
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/34
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-18
+  retrieved: 2026-12-18
+  quote: because SHRINCS is optional and hidden behind the Merkle root under the
+    same `bc1z` prefix (with no mandatory PQ fallback or tripwire anymore),
+    unspent `bc1z` gives zero on-chain visibility into how much supply would
+    survive a general ECC break
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null
