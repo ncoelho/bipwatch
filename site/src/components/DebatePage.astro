@@ -373,14 +373,11 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
   .aname { font-weight: 600; font-size: 16px; }
   .aby { font-size: 12.5px; }
   .empty { font-size: 13px; padding: 4px 0; }
-  /* The spectrum's box: a dotted ground like the walkthrough's, the dots
-     taking the wallets' colour toward the top-left corner and the
-     protocol's toward the bottom-right, where each end is named. */
-  .specbox { --from-c: #59C3F0; --to-c: #FF8A5B; --dots: 20px; position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 14px; padding: 18px 20px; border-radius: 16px; overflow: hidden;
-    background: radial-gradient(circle at 2px 2px, #232328 1px, transparent 1.6px) 0 0 / var(--dots) var(--dots), #0A0A0B; }
-  .specbox::before, .specbox::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-size: var(--dots) var(--dots); }
-  .specbox::before { background-image: radial-gradient(circle at 2px 2px, var(--from-c) 1.2px, transparent 1.8px); -webkit-mask-image: radial-gradient(ellipse 70% 90% at 0 0, #000 0%, rgba(0,0,0,.35) 40%, transparent 75%); mask-image: radial-gradient(ellipse 70% 90% at 0 0, #000 0%, rgba(0,0,0,.35) 40%, transparent 75%); }
-  .specbox::after { background-image: radial-gradient(circle at 2px 2px, var(--to-c) 1.2px, transparent 1.8px); -webkit-mask-image: radial-gradient(ellipse 70% 90% at 100% 100%, #000 0%, rgba(0,0,0,.35) 40%, transparent 75%); mask-image: radial-gradient(ellipse 70% 90% at 100% 100%, #000 0%, rgba(0,0,0,.35) 40%, transparent 75%); }
+  /* The spectrum's box: the soft panel of the page's other main sections;
+     the cards inside sit a step lighter so they read on it. */
+  .specbox { display: flex; flex-direction: column; gap: 14px; padding: 18px 20px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px; }
+  .specbox .acard:not(.minor) { background: var(--card); }
+  .specbox .acard:not(.minor):hover, .specbox .acard:not(.minor):focus-visible { background: var(--hover); }
   /* The two ends, named above the bar in their own colours. */
   .ends { margin: 0; display: flex; justify-content: space-between; gap: 16px; font-size: 15px; font-weight: 650; letter-spacing: -0.01em; }
   .ends .from { color: #59C3F0; }
