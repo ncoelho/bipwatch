@@ -4,7 +4,7 @@ layer: Applications
 type: Specification
 status: Draft
 status_since: 2025-01-13
-version: 0.1.4
+version: 0.2.0
 assigned: 2025-01-08
 license: BSD-2-Clause
 authors:
@@ -17,8 +17,8 @@ discussion:
 spec:
   repo: bitcoin/bips
   path: bip-0375.mediawiki
-  revision: ec7f9b44aa9e151f1add1fcaf1d575392886a05e
-  synced: 2026-11-14
+  revision: 60fdd3bec8a265d097b288b157398c55aeab78bc
+  synced: 2026-12-18
 bipwatch:
   tracked: true
   category: in-development
