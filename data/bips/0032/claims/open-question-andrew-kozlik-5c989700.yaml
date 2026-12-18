@@ -1,0 +1,26 @@
+id: open-question-andrew-kozlik-5c989700
+bip: 32
+kind: open-question
+status: open
+area: design
+part_of: shamir secret sharing bip
+statement: Choose which of the several proposed master secret derivation
+  functions SLIP-0039 should use for splitting BIP-32 master seeds into Shamir
+  shares.
+subject:
+  name: Andrew Kozlik
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/4e2c7b41-1e16-b89a-04d8-776f3469141a@satoshilabs.com/
+  type: mailing-list
+  title: "SLIP-0039: Shamir's Secret-Sharing for Mnemonic Codes"
+  date: 2018-09-20
+  retrieved: 2026-12-18
+  quote: Please focus your attention on the section entitled "Master secret
+    derivation functions", which proposes several different solutions.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

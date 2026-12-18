@@ -1,0 +1,27 @@
+id: objection-zmnscpxj-f1fa5122
+bip: 32
+kind: objection
+status: open
+area: design
+part_of: pay-to-contract bip43 application
+statement: Address the risk that BIP 32's rule to "proceed with the next value
+  for i" on invalid keys lets an attacker with enough compute find two contracts
+  whose pay-to-contract derivations alias each other.
+subject:
+  name: ZmnSCPxj
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/SkOWAXn3N6gldZ75_ilatRtYejTWfdra7MltS567InRXSy__m-PV0I4j2zYYfA3-7FqeqeM5IlwOegyn_AiUmXvhyy6v8HSuWO7HcU8q7SQ=@protonmail.com/
+  type: mailing-list
+  title: BIP proposal, Pay to Contract BIP43 Application
+  date: 2019-03-12
+  retrieved: 2026-12-18
+  quote: This seems to suggest that it is possible for an attacker with sufficient
+    compute power to find two contracts whose derivations alias each other if we
+    "proceed with the next value for i".
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

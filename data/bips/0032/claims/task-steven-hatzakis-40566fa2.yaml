@@ -1,0 +1,27 @@
+id: task-steven-hatzakis-40566fa2
+bip: 32
+kind: task
+status: open
+area: writing
+part_of: BIP 39
+statement: Specify in more detail in BIP 39 exactly how the mnemonic checksum is
+  computed (hashing bits vs bytes vs hex strings) so different wallets agree on
+  which mnemonics are valid.
+subject:
+  name: Steven Hatzakis
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CABsxsG1QZ7h9Cxs=rzuBEOsMY+oJ1n4q5zhRxVE1JsS1e-hgew@mail.gmail.com/
+  type: mailing-list
+  title: BIP- & SLIP-0039 -- better multi-language support
+  date: 2018-11-19
+  retrieved: 2026-12-18
+  quote: |-
+    There is perhaps an opportunity to add greater detail to the BIP39
+    spec in terms of standards/best-practices for computing checksum values
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

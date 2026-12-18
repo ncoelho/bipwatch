@@ -1,0 +1,27 @@
+id: open-question-paul-brown-af10c90d
+bip: 32
+kind: open-question
+status: addressed
+area: design
+part_of: multi-signature multi-coin derivation path bip
+statement: Decide whether the multi-signature multi-coin derivation path should
+  add a level below coin type for the address format, backed by a separate
+  registry of formats, instead of fixing bech32 addresses.
+subject:
+  name: Paul Brown
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/HE1PR09MB0266CE6FDFE63FD368AD8E20988E0@HE1PR09MB0266.eurprd09.prod.outlook.com/
+  type: mailing-list
+  title: Multi-signature and multi-coin HD wallet in one BIP32 derivation path
+    (new BIP)
+  date: 2018-04-26
+  retrieved: 2026-12-18
+  quote: I wonder whether there is some merit in extending the derivation path
+    with an additional level below coin type to represent the address format
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null
