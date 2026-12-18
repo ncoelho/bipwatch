@@ -1,0 +1,22 @@
+id: stance-adamisz-738ad3f2
+debate: ecc-break
+approach: waystone
+stance: concept-ack
+statement: AdamISZ supports the Waystone proposal. They would have preferred a
+  secp256k1 leaf to be included, but think a separate second output type
+  combining secp256k1 with a hash-based signature is the better way to get that.
+subject:
+  name: AdamISZ
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/35
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-18
+  retrieved: 2026-12-18
+  quote: That doesn't mean I don't want *this* proposal.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

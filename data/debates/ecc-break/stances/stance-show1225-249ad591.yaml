@@ -1,0 +1,25 @@
+id: stance-show1225-249ad591
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-switch-off
+statement: show1225 disagrees with Waystone, arguing that without an expected
+  switch-off of elliptic-curve spending, coins with exposed keys stay at risk if
+  AI breaks secp521r1, and that the expectation ECC will be invalidated without
+  migration is important.
+subject:
+  name: show1225
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/45
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-18
+  retrieved: 2026-12-18
+  quote: I disagree with the updated proposal and strongly prefer the previous one.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

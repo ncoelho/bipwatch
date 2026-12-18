@@ -1,0 +1,23 @@
+id: stance-show1225-a91c4cb6
+debate: ecc-break
+approach: joint
+stance: concept-ack
+statement: show1225 strongly prefers the earlier Core 10 design with its
+  expected switch-off of elliptic-curve spending, though they acknowledge it may
+  not reach consensus fast enough, and suggest deploying both designs side by
+  side.
+subject:
+  name: show1225
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/45
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-18
+  retrieved: 2026-12-18
+  quote: Expectation that ECC will be invalidated without migration is important.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

@@ -1,0 +1,28 @@
+id: stance-joostjager-d599c531
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: Joost Jager argues that Waystone should allow a secp256k1-only leaf
+  next to a SHRINCS leaf. With the secp256k1 key kept secret, such an output
+  protects coins at rest and gives a safe exit, and allowing it would bring the
+  SHRINCS exit to more users, including those not yet convinced they need a
+  stronger curve.
+subject:
+  name: joostjager
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/37
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-18
+  retrieved: 2026-12-18
+  quote: maximizing adoption of outputs with a SHRINCS exit seems like a
+    worthwhile objective in itself, even among users who aren't yet convinced
+    they need stronger ECC.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: stance-moonsettler-02fd0a43
+debate: ecc-break
+approach: waystone
+stance: conditional
+condition: Allow the existing c0 (tapscript) leaves in the new P2MR output type
+  and put Waystone's new key rules in a separate c2 leaf version.
+parts:
+  - no-secp
+statement: "moonsettler suggests an easy fix for Waystone: allow ordinary c0
+  leaves in P2MR and move the new rules to a separate c2 leaf version. That
+  would restore a plain secp256k1 spend path, which Waystone currently rules
+  out."
+subject:
+  name: moonsettler
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/43
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-18
+  retrieved: 2026-12-18
+  quote: This is an easy fix. Allow c0 leaves in P2MR and move these new rules to c2!
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

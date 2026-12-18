@@ -1,0 +1,25 @@
+id: stance-specter1-4e1ccff6
+debate: ecc-break
+approach: waystone
+stance: concept-ack
+statement: Specter1 backs the Waystone design and urges the authors to stand
+  firm on its core goals, in particular not allowing standalone secp256k1, which
+  they see as a systemic risk to Bitcoin's long-term security.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/38
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-18
+  retrieved: 2026-12-18
+  quote: I think the authors should stand firm on the core design goals of this
+    proposal. My concern is that in trying to accommodate everyone in the short
+    term, we could end up compromising Bitcoin long-term security, particularly
+    given the systemic risks of allowing standalone secp256k1
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null
