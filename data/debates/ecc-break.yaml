@@ -185,7 +185,7 @@ walkthrough:
 
     - key: weakest-path
       tag: concept
-      title: Only as safe as its weakest path
+      title: The weakest path decides
       body:
         - Any one path can spend the coin. If an attacker can sign for secp256k1, the secp256k1 path alone is enough to take the whole coin, however strong the other paths are.
       callout:
@@ -248,7 +248,7 @@ walkthrough:
 
     - key: pair-not-switch
       tag: option
-      title: Never switch it off, never use secp256k1 alone
+      title: secp256k1 only in pairs
       approach: waystone
       body:
         - "Waystone is the same group's revision. It keeps P-521 and SHRINCS but drops the Tripwire, so nothing switches off. secp256k1 can only be added on top of another key, never used on its own, so a quiet break of secp256k1 alone cannot take the coin."

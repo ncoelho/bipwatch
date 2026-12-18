@@ -121,7 +121,7 @@ const reviewer = d.provenance.reviewed_by;
           <blockquote class="wt-quote" data-wt-quote hidden><span data-wt-quotetext></span> <a class="wt-mono" data-wt-quoteby rel="noopener"></a></blockquote>
         </div>
         <div class="wt-buttons">
-          <button type="button" class="wt-back" data-wt-back>← Back</button>
+          <button type="button" class="wt-back" data-wt-back aria-label="Back" title="Back"><span aria-hidden="true">←</span></button>
           <button type="button" class="wt-next" data-wt-next><span data-wt-nextlabel></span><span aria-hidden="true">→</span></button>
         </div>
       </section>
@@ -278,11 +278,14 @@ const reviewer = d.provenance.reviewed_by;
   .wt-quote[hidden] { display: none; }
   .wt-buttons { margin-top: auto; display: flex; gap: 8px; padding-top: 8px; }
   .wt-back, .wt-next { height: 46px; padding: 0 16px; border-radius: 12px; font: 600 14px var(--sans); cursor: pointer; }
-  .wt-back { flex: 0 0 auto; border: 1px solid var(--line-strong); background: var(--panel); color: var(--fg); }
+  .wt-back { flex: 0 0 46px; padding: 0; font-size: 18px; border: 1px solid var(--line-strong); background: var(--panel); color: var(--fg); }
   .wt-back:disabled { color: var(--faint); cursor: default; }
   .wt-next { flex: 1 1 auto; border: 0; background: var(--accent); color: #1F140B; font-weight: 650; display: flex; justify-content: space-between; align-items: center; gap: 8px; text-align: left; }
   .wt-back:not(:disabled):hover { background: var(--hover); }
   .wt-next:hover { filter: brightness(1.08); }
+  /* One line at any title length: the label ellipsizes; the button's accessible name and title keep it whole. */
+  .wt-next { min-width: 0; }
+  .wt-next [data-wt-nextlabel] { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
   /* You'll learn. */
   .wt-learn { padding: 18px 22px; gap: 10px; }
