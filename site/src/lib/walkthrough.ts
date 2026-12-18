@@ -155,8 +155,25 @@ export const LAYOUT = {
   attacker: { cx: 640, cy: 240, s: 36, h: 40, r: 6, tag: { x: 572, y: 120, w: 136, h: 40 } },
   /** The attacker's arrow: down from the attacker, across under the bus, down into the tile. */
   attackPath: (tileX: number) => `M640 258V320H${tileX}V346`,
-  crack: { curve: 'M560 56c26 0 40-18 46-44', crack: 'M590 22l8 10-6 5 9 11', label: [616, 46] as Pt },
+  /** The claimed break, in the top-right corner. */
+  crack: { curve: 'M740 56c26 0 40-18 46-44', crack: 'M770 22l8 10-6 5 9 11', label: [796, 46] as Pt },
+  /** The crack step moves the coin and its path up and left, clear of the crack. */
+  crackStage: [-150, -70] as Pt,
 } as const;
+
+/**
+ * Where the picture sits. With the crack, the rest moves up-left (stage) and
+ * the crack takes the top right. Otherwise the picture rides up until its top
+ * (the chain, or the coin and its tag) is near the scene's top edge, leaving
+ * room for the moments toggle on steps that have it.
+ */
+export function frame(s: Pick<CoinScene, 'chain' | 'crack' | 'momentToggle'>): { stage: Pt; lift: number } {
+  if (s.crack) return { stage: LAYOUT.crackStage, lift: 0 };
+  if (s.chain) return { stage: [0, 0], lift: 20 };
+  const C = LAYOUT.coin;
+  const top = Math.min(C.cy - C.s / 2 - C.h, LAYOUT.coinTag.y, LAYOUT.attacker.tag.y);
+  return { stage: [0, 0], lift: top - (s.momentToggle ? 56 : 28) };
+}
 
 /** tan 30°: the slope of the background grid's lines. */
 const ISO = 0.57735;
@@ -209,6 +226,11 @@ export interface CoinScene {
   crack: boolean;
   /** The chain of blocks behind the coin: on the first step only, where it sets the scene. */
   chain: boolean;
+  /** How the picture sits in the scene: `stage` shifts everything but the
+   *  crack (SVG units); `lift` raises the whole picture by that many units of
+   *  empty band at its top. See frame(). */
+  stage: Pt;
+  lift: number;
   hud: HudItem[];
 }
 
@@ -258,7 +280,7 @@ export function coinScene(spec: CoinSpec, paths: Map<string, PathDef>, approache
     kind: 'coin', moment, momentToggle: option, tiles,
     bus: xs.length > 1 ? { x1: xs[0]!, x2: xs.at(-1)! } : null,
     coin: { verdict: vk, look: VERDICT_LOOK[vk] },
-    wire, attacker, attacks, crack: !!fixed?.crack, chain: false,
+    wire, attacker, attacks, crack: !!fixed?.crack, chain: false, stage: [0, 0], lift: 0,
     hud: [
       { label: 'secp256k1', value: secp.label, tone: secp.tone },
       { label: 'Tripwire', ...wireHud[wire] },
@@ -405,7 +427,7 @@ export function buildWalkthrough(d: Debate, stances: DebateStance[]) {
     let scene: StepView['scene'];
     if (s.scene.kind === 'coin') {
       const option = 'approach' in s.scene;
-      const coin = (m: 'tripwire' | 'broken') => ({ ...coinScene(s.scene as CoinSpec, paths, byId, m), chain: i === 0 });
+      const coin = (m: 'tripwire' | 'broken') => { const c = { ...coinScene(s.scene as CoinSpec, paths, byId, m), chain: i === 0 }; return { ...c, ...frame(c) }; };
       scene = { kind: 'coin', tripwire: coin('tripwire'), broken: option ? coin('broken') : null };
     } else scene = { kind: s.scene.kind, hud: s.scene.kind === 'dots' ? evidenceHud : [] }; // the scorecard needs no counts above it
     const title = fill(s.title);
@@ -504,6 +526,7 @@ export function sceneSvg(s: CoinScene, label: string, prefix = 'wt'): string {
   return `<svg class="wt-svg" viewBox="0 0 ${LAYOUT.viewBox.w} ${LAYOUT.viewBox.h}" role="img" aria-label="${esc(label)}">` +
     `<defs>` +
     `<marker id="${prefix}-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FF8F45"/></marker></defs>` +
+    `<g data-r="stage" class="wt-move" style="transform:translate(${s.stage[0]}px,${s.stage[1]}px)">` +
     `<g data-r="chain" class="wt-fade" style="opacity:${on(s.chain)}"><path d="M${LAYOUT.chain.map(pt).join('L')}" fill="none" stroke="#303036" stroke-width="3"/>${chain}</g>` +
     arms.map((tr, i) => `<rect data-r="arm${i}" class="wt-move" x="0" y="-1" width="1" height="2" fill="#3F3F46" style="transform-origin:0 0;transform:${tr}"/>`).join('') +
     `<g data-r="wire" class="wt-fade" style="opacity:${on(s.wire !== 'none')}">${posts}` +
@@ -528,7 +551,7 @@ export function sceneSvg(s: CoinScene, label: string, prefix = 'wt'): string {
     `<path d="M632 199a8 8 0 0 1 16 0v4h-16z" fill="#1F140B"/>` +
     `<rect x="${atk.tag.x}" y="${atk.tag.y}" width="${atk.tag.w}" height="${atk.tag.h}" rx="8" fill="#161619" stroke="#FF8F45"/>` +
     `<text data-r="atkname" x="${atk.cx}" y="${atk.tag.y + 16}" text-anchor="middle" font-size="12.5" font-weight="600" fill="#FFB88A">${attackerName(s)}</text>` +
-    `<text data-r="atksub" x="${atk.cx}" y="${atk.tag.y + 32}" text-anchor="middle" ${MONO} font-size="10" fill="#A1A1AA">${attackerSub(s)}</text></g>` +
+    `<text data-r="atksub" x="${atk.cx}" y="${atk.tag.y + 32}" text-anchor="middle" ${MONO} font-size="10" fill="#A1A1AA">${attackerSub(s)}</text></g></g>` +
     `<g data-r="crack" class="wt-fade" style="opacity:${on(s.crack)}"><path d="${LAYOUT.crack.curve}" fill="none" stroke="#A9C9FF" stroke-width="2" opacity="0.5"/><path d="${LAYOUT.crack.crack}" fill="none" stroke="#FF8F45" stroke-width="2.5" stroke-linejoin="round"/><text x="${LAYOUT.crack.label[0]}" y="${LAYOUT.crack.label[1]}" ${MONO} font-size="10.5" fill="#FFB88A">secp256k1?</text></g>` +
     `</svg>`;
 }

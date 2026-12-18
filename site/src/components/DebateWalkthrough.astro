@@ -193,10 +193,9 @@ const reviewer = d.provenance.reviewed_by;
   /* The isometric grid covers the whole scene, not only the picture in it. */
   .wt-scene { position: relative; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34.64' height='20'%3E%3Cpath d='M0 10L17.32 0L34.64 10L17.32 20Z' fill='none' stroke='%2318181B' stroke-width='1'/%3E%3C/svg%3E") 0 0 / 34.64px 20px, #0A0A0B; border-radius: 14px; overflow: hidden; flex: 1 1 auto; display: flex; flex-direction: column; }
   /* The picture sits at the top of the scene, leaving the room below for the
-     callout. Its top 20 of 490 units are empty unless the crack shows, so it
-     rides up by them (a margin in % is of the width: 20/900). */
-  .wt-svgwrap { margin: 0 0 auto; transition: margin-top .45s var(--wt-ease); }
-  .wt-scene:not(.crack) .wt-svgwrap { margin-top: calc(-20 / 900 * 100%); }
+     callout. It rides up by its empty top band, --wt-lift SVG units, set per
+     step (a margin in % is of the width: units/900). */
+  .wt-svgwrap { --wt-lift: 20; margin: calc(var(--wt-lift) / -900 * 100%) 0 auto; transition: margin-top .45s var(--wt-ease); }
   @media (prefers-reduced-motion: reduce) { .wt-svgwrap { transition: none; } }
   .wt-svg { display: block; width: 100%; height: auto; }
   .wt-top { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; align-items: flex-start; z-index: 2; pointer-events: none; }
