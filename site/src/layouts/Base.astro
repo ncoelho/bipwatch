@@ -121,8 +121,8 @@ const NAV = [
   .top { position: sticky; top: 0; z-index: 50; padding-top: env(safe-area-inset-top, 0px); view-transition-name: site-header;
     background: var(--panel); border-bottom: 1px solid var(--panel-border); }
   :global(html) { scroll-padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 12px); }
-  :global(:root) { --header-h: 71px; }
-  .bar { display: flex; align-items: center; gap: 12px 28px; flex-wrap: wrap; padding-block: 14px; }
+  :global(:root) { --header-h: 67px; }
+  .bar { display: flex; align-items: center; gap: 12px 28px; flex-wrap: wrap; padding-block: 12px; }
   .mark { display: flex; align-items: center; color: var(--fg); text-decoration: none; }
   .mark :global(svg) { display: block; height: 30px; width: auto; }
   /* The words BIP and WATCH are grey and turn white on hover, with the nav's fade; the owl stays white. */
@@ -185,8 +185,8 @@ const NAV = [
   .icon:hover, .icon[aria-expanded='true'] { background: var(--hover); color: var(--fg); }
   .icon:focus-visible { outline: 2px solid var(--info); outline-offset: 2px; }
   @media (max-width: 860px) {
-    :global(:root) { --header-h: 63px; }
-    :global(html.js) .bar { position: relative; flex-wrap: nowrap; padding-block: 10px; }
+    :global(:root) { --header-h: 59px; }
+    :global(html.js) .bar { position: relative; flex-wrap: nowrap; padding-block: 8px; }
     :global(html.js) .desk { display: none; }
     :global(html.js) .tools { display: flex; gap: 8px; margin-left: auto; }
     :global(html.js) .search {
