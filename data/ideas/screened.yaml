@@ -60,6 +60,12 @@ threads:
     reason: A comparative research report on covenant-based vault constructions, with no new proposal of its own.
     checked: 2026-12-14
     verdict: not-idea
+  - url: https://delvingbitcoin.org/t/crabs-an-idea-for-dealerless-coalition-signatures-for-shrincs/3754/1
+    title: "CRABS: An idea for dealerless coalition signatures for SHRINCS"
+    reason: Proposes a concrete off-chain protocol for dealerless multiparty and coalition signing under a single SHRINCS key, with no consensus change.
+    checked: 2026-12-18
+    verdict: idea
+    idea: crabs
   - url: https://delvingbitcoin.org/t/decentralized-coinbase-payout-protocols-dcpp-a-framework-for-discussion/3060/1
     title: "Decentralized Coinbase Payout Protocols (DCPP): A Framework for Discussion"
     reason: A discussion write-up that analyses payout-griefing attacks on existing decentralized pool payout schemes and weighs options without settling on a concrete proposal.
@@ -173,6 +179,12 @@ threads:
     checked: 2026-12-14
     verdict: idea
     idea: p2share
+  - url: https://delvingbitcoin.org/t/post-quantum-recovery-framework/3099/1
+    title: Post Quantum Recovery Framework
+    reason: "Beyond a taxonomy of recovery secrets, the post proposes recovery eras: essential secrets first after Q-day, then accidental secrets, as a consensus rule for recovering old coins."
+    checked: 2026-12-18
+    verdict: idea
+    idea: pq-recovery-eras-essential-then
   - url: https://delvingbitcoin.org/t/pqc-output-type-discussion/2749/1
     title: PQC output type discussion
     reason: The first post surveys and compares several proposed post-quantum output types and variants to gather discussion in one place, rather than proposing one design.
@@ -383,6 +395,12 @@ threads:
     checked: 2026-12-14
     verdict: idea
     idea: unspendable-keys-in-descriptors
+  - url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/1
+    title: "Waystone: Bitcoin cryptography upgrade proposal"
+    reason: Proposes Waystone, a revised soft fork that adds a P2MR output with prefixed key types for P-521, SHRINCS and hybrids, and drops Tripwire. It has no BIP number yet.
+    checked: 2026-12-18
+    verdict: idea
+    idea: waystone
   - url: https://delvingbitcoin.org/t/we-made-the-bitcoin-dev-mailing-list-readable-15-years-24-699-messages/2985/1
     title: "We made the bitcoin-dev mailing list readable: 15 years, 24,699 messages"
     reason: Announces a readable mirror of the bitcoin-dev archive, a tool for reading the list rather than a proposal for Bitcoin.

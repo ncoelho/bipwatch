@@ -1,0 +1,16 @@
+id: ev-analysis-chilichilton-b51fe011
+idea: p2mr-output-with-shrincs-and-p-521
+kind: analysis
+note: ChiliChilton, relaying bot-assisted review, describes a witness-bloat
+  attack in which the last co-signer of a 2-of-2 multisig or vault signs
+  statelessly and forces a CPFP rescue.
+by: ChiliChilton
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/233
+  date: 2026-12-17
+  quote: the last co-signer in a 2-of-2 multisig or vault can unilaterally sign
+    statelessly (+1,307 vB) and force a CPFP rescue
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null
