@@ -144,7 +144,8 @@ export const LAYOUT = {
   coinTag: { x: 366, y: 176, w: 140, h: 40 },
   trunk: { x: 300, y1: 267, y2: 300 },
   busY: 300,
-  tile: { cy: 372, s: 40, h: 12, r: 5, dropTop: 300, dropBottom: 340, tagY: 402, tagW: 140, tagH: 40 },
+  /** Path leaves: slabs as deep as the chain blocks are, in proportion; the drop ends at the top face's back corner (cy - s/2 - h). */
+  tile: { cy: 372, s: 40, h: 24, r: 5, dropTop: 300, dropBottom: 328, tagY: 402, tagW: 140, tagH: 40 },
   /** Gap between path tiles: 160 for up to three, 150 for four. Centred on the coin. */
   tileGap: (n: number) => (n > 3 ? 150 : 160),
   wire: { y: 282, x1: 42, x2: 858, snapGap: [588, 612] as [number, number], tieDx: 22, tieY2: 350, labelAt: [52, 276] as Pt },
@@ -448,7 +449,7 @@ export function tileSvg(t: TileModel, prefix: string): string {
     `<path data-p="edge" class="wt-col" d="${b.edge}" fill="none" opacity="0.6" style="stroke:${lk.stroke}"/>` +
     `<path data-p="topline" class="wt-col" d="${b.topLine}" fill="none" stroke-width="1.5" style="stroke:${lk.stroke}"/>` +
     `<path data-p="outline" class="wt-col" d="${b.outline}" fill="none" stroke-width="1.5" style="stroke:${lk.stroke}"/>` +
-    `<path data-p="glyph" class="wt-col" d="${GLYPH[t.kind]}" transform="matrix(0.6 -0.35 0.6 0.35 -12.5 359.5)" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="stroke:${lk.ink}"/>` +
+    `<path data-p="glyph" class="wt-col" d="${GLYPH[t.kind]}" transform="matrix(0.6 -0.35 0.6 0.35 -12.5 ${L.cy - L.h - 0.5})" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="stroke:${lk.ink}"/>` +
     `<rect data-p="tag" class="wt-col" x="${-L.tagW / 2}" y="${L.tagY}" width="${L.tagW}" height="${L.tagH}" rx="8" fill="#161619" style="stroke:${lk.stroke}"/>` +
     `<text data-p="name" x="0" y="${L.tagY + 16}" text-anchor="middle" font-size="12.5" font-weight="600" fill="#F2F2F3" text-decoration="${t.struck ? 'line-through' : 'none'}">${esc(t.name)}</text>` +
     `<text data-p="status" class="wt-col" x="0" y="${L.tagY + 32}" text-anchor="middle" ${MONO} font-size="10.5" font-weight="600" style="fill:${lk.ink}">${lk.label}</text>` +
@@ -482,9 +483,8 @@ export function sceneSvg(s: CoinScene, label: string, prefix = 'wt'): string {
   const bus = s.bus ?? { x1: C.cx, x2: C.cx };
   const on = (b: boolean) => (b ? 1 : 0);
   return `<svg class="wt-svg" viewBox="0 0 ${LAYOUT.viewBox.w} ${LAYOUT.viewBox.h}" role="img" aria-label="${esc(label)}">` +
-    `<defs><pattern id="${prefix}-iso" width="34.64" height="20" patternUnits="userSpaceOnUse"><path d="M0 10L17.32 0L34.64 10L17.32 20Z" fill="none" stroke="#18181B" stroke-width="1"/></pattern>` +
+    `<defs>` +
     `<marker id="${prefix}-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FF8F45"/></marker></defs>` +
-    `<rect width="${LAYOUT.viewBox.w}" height="${LAYOUT.viewBox.h}" fill="url(#${prefix}-iso)"/>` +
     `<path d="M${LAYOUT.chain.map(pt).join('L')}" fill="none" stroke="#303036" stroke-width="3"/>${chain}` +
     `<path d="M${LAYOUT.trunk.x} ${LAYOUT.trunk.y1}V${LAYOUT.trunk.y2}" fill="none" stroke="#3F3F46" stroke-width="2"/>` +
     `<rect data-r="bus" class="wt-move" x="0" y="-1" width="1" height="2" fill="#3F3F46" style="transform-origin:0 0;transform:translate(${bus.x1}px,${LAYOUT.busY}px) scaleX(${bus.x2 - bus.x1});opacity:${on(!!s.bus)}"/>` +

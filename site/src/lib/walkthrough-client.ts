@@ -133,6 +133,8 @@ export function mountWalkthrough(root: HTMLElement) {
       arrows.replaceChildren(...s.attacks.map((a) => fromMarkup(attackSvg(a, PREFIX))));
     }
     style(r('crack'), { opacity: s.crack ? '1' : '0' });
+    // Only the crack uses the picture's top band; without it the picture rides up (CSS).
+    $('[data-wt-scene]').classList.toggle('crack', !!s.crack);
   }
 
   function hud(items: HudItem[]) {
