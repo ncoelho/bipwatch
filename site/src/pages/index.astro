@@ -48,7 +48,8 @@ const dv = debate && (() => {
       const mine = stances.filter((s) => s.approach === a.id);
       return { a, mine, n: split(mine).people, t: at(a.position), pos: d.spectrum.positions.find((p) => p.key === a.position)?.label ?? a.position };
     }),
-    pending: !story!.provenance.reviewed_by || debatePending(d),
+    // The card shows the debate's own title, question and positions, not the story's text.
+    pending: debatePending(d),
   };
 })();
 // The latest drafts whenever proposed; an older export only has this week's.
@@ -144,16 +145,14 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
               <div class="smain">
                 <div class="eyebrow">Lead story · Debate</div>
                 <div class="schips">
-                  <span class="sname">{dv.d.title}</span>
                   {(dv.d.related_bips ?? []).map((n) => byNumber.has(n) ? <a class="pill mono bip" href={bipHref(n)}>BIP {n}</a> : <span class="pill mono">BIP {n}</span>)}
                 </div>
-                <h2 id="h-story">{story.headline}</h2>
-                <p class="q"><span class="qk">The question</span>{dv.d.question}</p>
-                <p class="slead">{dv.d.summary}</p>
+                <h2 id="h-story">{dv.d.title}</h2>
+                <p class="q">{dv.d.question}</p>
                 <div class="actions">
                   <a class="btn primary" href={dv.href}>Open the debate</a>
                   <a class="btn" href={story.link.url} rel="noopener">{story.link.label}</a>
-                  <span class="prov">Written {dated(story.date)} from the last 7 days of the archive and the debate's {dv.d.threads?.length ?? 0} threads{dv.pending && <> · <span class="warn" title="Written by a model; nobody has reviewed it yet">pending review</span></>}</span>
+                  <span class="prov">Updated {dated(dv.d.updated)} from {dv.d.threads?.length ?? 0} threads{dv.pending && <> · <span class="warn" title="Positions read by a model; nobody has reviewed them yet">pending review</span></>}</span>
                 </div>
               </div>
               <aside class="sside" aria-label="Where people stand">
@@ -167,7 +166,7 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
                           <span class="ap">{pos}</span>
                         </div>
                         {n > 0
-                          ? <SentimentBar stances={mine} compact />
+                          ? <SentimentBar stances={mine} compact bare />
                           : <span class="ap">No stated positions yet</span>}
                       </li>
                     ))}
@@ -424,8 +423,7 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
   .debate { --from-c: #59C3F0; --to-c: #FF8A5B; }
   .bip { text-decoration: none; color: var(--fg); }
   .bip:hover { background: var(--hover); }
-  .q { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 2px 0 2px 14px; border-left: 3px solid; border-image: linear-gradient(var(--from-c), var(--to-c)) 1; font-size: 18px; line-height: 1.4; color: var(--fg); max-width: 660px; }
-  .qk { font-size: 12px; color: var(--faint); }
+  .q { margin: 0; padding: 2px 0 2px 14px; border-left: 3px solid; border-image: linear-gradient(var(--from-c), var(--to-c)) 1; font-size: 18px; line-height: 1.4; color: var(--fg-2, var(--fg)); max-width: 560px; }
   .alist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
   .alist li { --c: color-mix(in srgb, var(--from-c) calc(100% - var(--t, 0) * 100%), var(--to-c)); display: flex; flex-direction: column; gap: 8px; padding: 10px 12px 12px; border-radius: 10px; background: var(--card); }
   .alist li.aside { --c: var(--muted); }
