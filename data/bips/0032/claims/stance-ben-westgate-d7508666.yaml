@@ -1,0 +1,26 @@
+id: stance-ben-westgate-d7508666
+bip: 32
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2322
+  title: "BIP32: specify the maximum depth of 255"
+statement: Ben Westgate approved the pull request amending BIP 32 to specify
+  that the maximum derivation depth is 255.
+subject:
+  name: Ben Westgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2322#issuecomment-6459330561
+  type: github
+  title: "BIP32: specify the maximum depth of 255"
+  date: 2026-10-28
+  retrieved: 2026-12-18
+  quote: crACK
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null
