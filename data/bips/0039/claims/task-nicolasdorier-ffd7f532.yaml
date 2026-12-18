@@ -1,0 +1,24 @@
+id: task-nicolasdorier-ffd7f532
+bip: 39
+kind: task
+status: addressed
+area: research
+part_of: french wordlist
+statement: Run word analysis on the proposed French wordlist to check for
+  similar words and other problems.
+subject:
+  name: NicolasDorier
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/152#issuecomment-102200207
+  type: github
+  title: BIP39 French Wordlist - My proposal
+  date: 2015-05-14
+  retrieved: 2026-12-18
+  quote: I'll run some word analysis to check everything is fine.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

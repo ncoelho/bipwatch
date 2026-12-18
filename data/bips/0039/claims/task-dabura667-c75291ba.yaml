@@ -1,0 +1,24 @@
+id: task-dabura667-c75291ba
+bip: 39
+kind: task
+status: addressed
+area: review
+part_of: chinese wordlist
+statement: Check that the Chinese wordlists are NFKD-normalized, as was done for
+  the Spanish wordlist.
+subject:
+  name: dabura667
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/147#issuecomment-78429764
+  type: github
+  title: NFKD normalize BIP39 spanish word list
+  date: 2015-03-12
+  retrieved: 2026-12-18
+  quote: This should also be done for Chinese...
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

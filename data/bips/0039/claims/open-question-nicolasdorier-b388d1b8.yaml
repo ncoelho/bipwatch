@@ -1,0 +1,25 @@
+id: open-question-nicolasdorier-b388d1b8
+bip: 39
+kind: open-question
+status: addressed
+area: design
+part_of: french wordlist
+statement: Needed to decide whether rare or commonly misspelled words such as
+  'zircon' and 'wapiti' should be replaced in the French wordlist.
+subject:
+  name: NicolasDorier
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/152#issuecomment-100541179
+  type: github
+  title: BIP39 French Wordlist - My proposal
+  date: 2015-05-09
+  retrieved: 2026-12-18
+  quote: I'm not sure about some words which are either very unknown, or often
+    misspelled. (like zircon and wapiti
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

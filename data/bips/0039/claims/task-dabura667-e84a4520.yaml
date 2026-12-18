@@ -1,0 +1,24 @@
+id: task-dabura667-e84a4520
+bip: 39
+kind: task
+status: addressed
+area: engineering
+part_of: japanese wordlist
+statement: Submit a pull request to python-mnemonic, the reference
+  implementation, carrying the NFKD-normalized Japanese wordlist.
+subject:
+  name: dabura667
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/130#issuecomment-78425709
+  type: github
+  title: "BIP39: Clarify necessity for ideographic spaces."
+  date: 2015-03-12
+  retrieved: 2026-12-18
+  quote: All I need to do now is make a pull request with python-mnemonic.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

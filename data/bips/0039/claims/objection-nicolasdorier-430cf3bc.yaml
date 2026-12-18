@@ -1,0 +1,25 @@
+id: objection-nicolasdorier-430cf3bc
+bip: 39
+kind: objection
+status: addressed
+area: ux
+part_of: french wordlist
+statement: Replace words in the proposed French wordlist that are obscure or
+  commonly misspelled (e.g. jacinthe, phoque, sextuor, wapiti, zircon).
+subject:
+  name: NicolasDorier
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/152#issuecomment-101772670
+  type: github
+  title: BIP39 French Wordlist - My proposal
+  date: 2015-05-13
+  retrieved: 2026-12-18
+  quote: My remark are typical spelling mistake that can be done. Once you agreed
+    on the words to change let me know
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

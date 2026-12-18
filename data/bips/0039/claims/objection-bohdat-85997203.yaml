@@ -1,0 +1,25 @@
+id: objection-bohdat-85997203
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: russian wordlist
+statement: Replace words in the proposed Russian wordlist that form
+  near-identical pairs (e.g. банк/танк, брак/брат), since the wordlist criteria
+  call for avoiding similar words.
+subject:
+  name: Bohdat
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/432#issuecomment-244723628
+  type: github
+  title: "BIP39: Adds Russian word list"
+  date: 2016-09-05
+  retrieved: 2026-12-18
+  quote: "Here is some very familiar words I have found:"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

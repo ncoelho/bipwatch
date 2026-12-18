@@ -1,0 +1,24 @@
+id: objection-nicolasdorier-d26f2a60
+bip: 39
+kind: objection
+status: addressed
+area: design
+part_of: french wordlist
+statement: Remove the French wordlist word 'élixir', which collides with
+  'elixir' in the Spanish wordlist.
+subject:
+  name: NicolasDorier
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/152#issuecomment-104654469
+  type: github
+  title: BIP39 French Wordlist - My proposal
+  date: 2015-05-22
+  retrieved: 2026-12-18
+  quote: "With spanish : elixir, élixir"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

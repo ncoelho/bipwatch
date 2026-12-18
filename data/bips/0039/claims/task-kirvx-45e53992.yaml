@@ -1,0 +1,24 @@
+id: task-kirvx-45e53992
+bip: 39
+kind: task
+status: open
+area: review
+part_of: french wordlist
+statement: Check that the proposed French wordlist is correctly encoded in UTF-8
+  NFKD as BIP 39 requires.
+subject:
+  name: Kirvx
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/152#issuecomment-104805577
+  type: github
+  title: BIP39 French Wordlist - My proposal
+  date: 2015-05-23
+  retrieved: 2026-12-18
+  quote: What about the UTF-8 NFKD encoding? Is that ok?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

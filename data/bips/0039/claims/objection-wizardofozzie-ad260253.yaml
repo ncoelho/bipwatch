@@ -1,0 +1,27 @@
+id: objection-wizardofozzie-ad260253
+bip: 39
+kind: objection
+status: addressed
+area: design
+part_of: french wordlist
+statement: Words such as "abandon" appear in both the French and English
+  wordlists, so the language of a mnemonic cannot always be identified from its
+  words. The issue was whether to change the French wordlist to remove the
+  overlap; the thread decided to leave the merged list as is.
+subject:
+  name: wizardofozzie
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/152#issuecomment-112649171
+  type: github
+  title: BIP39 French Wordlist - My proposal
+  date: 2015-06-17
+  retrieved: 2026-12-18
+  quote: I just think it's prudent to have certainty in knowing what type of
+    mnemonic it is by the words alone.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

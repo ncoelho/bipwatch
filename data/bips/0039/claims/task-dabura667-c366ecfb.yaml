@@ -1,0 +1,27 @@
+id: task-dabura667-c366ecfb
+bip: 39
+kind: task
+status: open
+area: writing
+part_of: russian wordlist
+statement: Apply NFKD normalization to the proposed Russian wordlist and re-sort
+  it after normalization.
+subject:
+  name: dabura667
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/432#issuecomment-247189677
+  type: github
+  title: "BIP39: Adds Russian word list"
+  date: 2016-09-14
+  retrieved: 2026-12-18
+  quote: |-
+    NFKD normalization needed.
+
+    Be sure to resort after normalization.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null
