@@ -1,0 +1,23 @@
+id: task-voisine-f8a24e0e
+bip: 39
+kind: task
+status: open
+area: writing
+part_of: russian wordlist
+statement: Normalize the proposed Russian wordlist to Unicode NFKD before it can be added.
+subject:
+  name: voisine
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/432#issuecomment-246540899
+  type: github
+  title: "BIP39: Adds Russian word list"
+  date: 2016-09-13
+  retrieved: 2026-12-18
+  quote: this needs to be NFKD normalized
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

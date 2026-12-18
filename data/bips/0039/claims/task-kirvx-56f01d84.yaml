@@ -1,0 +1,26 @@
+id: task-kirvx-56f01d84
+bip: 39
+kind: task
+status: addressed
+area: review
+part_of: french wordlist
+statement: Check the updated French wordlist for remaining conflicts (shared
+  four-letter prefixes, near-duplicate words, collisions with the Spanish list)
+  before considering it final.
+subject:
+  name: Kirvx
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/152#issuecomment-104794212
+  type: github
+  title: BIP39 French Wordlist - My proposal
+  date: 2015-05-22
+  retrieved: 2026-12-18
+  quote: Je considérerais la wordlist comme quasiment terminée si elle vous
+    convient, et si l'analyse de @NicolasDorier ne révèle plus de conflits.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: objection-nicolasdorier-7fa1b02b
+bip: 39
+kind: objection
+status: addressed
+area: design
+part_of: french wordlist
+statement: Decide whether to replace rare or easily misspelled words (such as
+  bénigne, bluffer, caduc, embryon) in the first 1024 entries of the French
+  wordlist.
+subject:
+  name: NicolasDorier
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/152#issuecomment-100645396
+  type: github
+  title: BIP39 French Wordlist - My proposal
+  date: 2015-05-10
+  retrieved: 2026-12-18
+  quote: All of that is surely subjective. We don't have to replace if you think I
+    am the only one having those difficulties.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

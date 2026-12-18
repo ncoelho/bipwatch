@@ -1,0 +1,27 @@
+id: task-kirvx-81091822
+bip: 39
+kind: task
+status: addressed
+area: engineering
+part_of: french wordlist
+statement: Filter the large French dictionary against the wordlist restrictions
+  to find replacement candidates, and replace French wordlist words that differ
+  by only one letter from another word.
+subject:
+  name: Kirvx
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/152#issuecomment-103067649
+  type: github
+  title: BIP39 French Wordlist - My proposal
+  date: 2015-05-18
+  retrieved: 2026-12-18
+  quote: Cela permettrait de remplacer facilement les mots différents de 1 lettre,
+    mais aussi d'établir d'autres restrictions comme supprimer les mots de 4
+    lettres (42 mots), les mots contenants les lettres "ô,â,ç,ê" (28 mots)
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: task-kirvx-01b7b41b
+bip: 39
+kind: task
+status: addressed
+area: review
+part_of: french wordlist
+statement: Proofread the French wordlist to remove remaining feminine adjectives
+  and overly complicated words.
+subject:
+  name: Kirvx
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/152#issuecomment-104414844
+  type: github
+  title: BIP39 French Wordlist - My proposal
+  date: 2015-05-21
+  retrieved: 2026-12-18
+  quote: Je vais faire une relecture pour trouver les derniers adjectifs féminins
+    (il est très probable qu'il en reste), ainsi que certains autres mots
+    compliqués.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

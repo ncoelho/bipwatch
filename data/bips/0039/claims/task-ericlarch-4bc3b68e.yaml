@@ -1,0 +1,26 @@
+id: task-ericlarch-4bc3b68e
+bip: 39
+kind: task
+status: open
+area: research
+part_of: french wordlist
+statement: Run an automated check on the proposed French wordlist to find and
+  remove word pairs that differ by only one letter (e.g. 'fog'/'frog'), to
+  reduce costly transcription mistakes.
+subject:
+  name: EricLarch
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/152#issuecomment-100374427
+  type: github
+  title: BIP39 French Wordlist - My proposal
+  date: 2015-05-08
+  retrieved: 2026-12-18
+  quote: I think we have the opportunity to maybe check this rule with an
+    algorithm just to reduce the possibilities of very costly mistakes.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

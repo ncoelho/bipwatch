@@ -1,0 +1,26 @@
+id: task-voisine-25d8e6ce
+bip: 39
+kind: task
+status: addressed
+area: review
+part_of: ukrainian wordlist
+statement: Have a second Ukrainian speaker check that the proposed Ukrainian
+  wordlist meets the BIP 39 wordlist criteria; this was overtaken when the BIP
+  39 authors stopped accepting new wordlists.
+subject:
+  name: voisine
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/442#issuecomment-246764077
+  type: github
+  title: "BIP39: Added ukrainian wordlist"
+  date: 2016-09-13
+  retrieved: 2026-12-18
+  quote: I'd like a second ukranian speaker to go over the list and verify it
+    meets the word list criteria before ACKing
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

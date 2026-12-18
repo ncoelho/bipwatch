@@ -1,0 +1,25 @@
+id: objection-nicolasdorier-d99d3c52
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: french wordlist
+statement: Replace words in the proposed French wordlist that differ from
+  another word by only one letter (ignoring accents), such as the flagged pairs
+  and the obscure word "lover".
+subject:
+  name: NicolasDorier
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/152#issuecomment-103043317
+  type: github
+  title: BIP39 French Wordlist - My proposal
+  date: 2015-05-18
+  retrieved: 2026-12-18
+  quote: Here similar words (separated by 1 letter, accent removed)
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

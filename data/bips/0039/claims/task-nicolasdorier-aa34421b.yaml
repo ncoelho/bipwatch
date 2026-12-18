@@ -1,0 +1,24 @@
+id: task-nicolasdorier-aa34421b
+bip: 39
+kind: task
+status: addressed
+area: review
+part_of: french wordlist
+statement: Review the second part of the proposed French wordlist for words that
+  native speakers may not know or may misspell.
+subject:
+  name: NicolasDorier
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/152#issuecomment-100682388
+  type: github
+  title: BIP39 French Wordlist - My proposal
+  date: 2015-05-10
+  retrieved: 2026-12-18
+  quote: I'll review the next one tomorrow.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null
