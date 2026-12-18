@@ -1,0 +1,31 @@
+id: objection-clark-moody-a498257e
+bip: 32
+kind: objection
+status: addressed
+area: design
+part_of: multi-signature multi-coin derivation path bip
+statement: Make the proposed multisig, multi-coin derivation path BIP's extended
+  public keys identify the scheme and address format, either through new version
+  bytes or the SLIP-0032 serialization, because a plain xpub looks like any
+  other.
+subject:
+  name: Clark Moody
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAHGSxGt649Ok=jp0STnHkYvEhWSOTwMfh0oB+7jqY6MAmr4TKQ@mail.gmail.com/
+  type: mailing-list
+  title: Multi-signature and multi-coin HD wallet in one BIP32 derivation path
+    (new BIP)
+  date: 2018-04-25
+  retrieved: 2026-12-18
+  quote: |-
+    Your solution does not solve your first bullet point, since the xpub
+    encoding looks no different than any other xpub (BIP 44, 45, 49, etc). At
+    the least, you should propose new version bytes to change the "xpub" in the
+    encoding to some other string.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

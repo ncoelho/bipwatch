@@ -1,0 +1,29 @@
+id: open-question-jonas-schnelli-b54116d9
+bip: 32
+kind: open-question
+status: open
+area: research
+part_of: bech32 key encoding format
+statement: Decide whether the proposed Bech32 encoding for extended keys should
+  use a more efficient BCH code instead of Bech32. At 545 or 553 bits, Bech32 no
+  longer guarantees detecting 4 errors.
+subject:
+  name: Jonas Schnelli
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/03557E21-8CFC-4822-8494-F4A78E23860B@jonasschnelli.ch/
+  type: mailing-list
+  title: New serialization/encoding format for key material
+  date: 2018-05-29
+  retrieved: 2026-12-18
+  quote: >-
+    It is possible that there are more efficient BCH codes, especially for
+    encoding
+
+    extended private keys.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

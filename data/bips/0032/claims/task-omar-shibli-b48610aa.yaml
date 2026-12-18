@@ -1,0 +1,29 @@
+id: task-omar-shibli-b48610aa
+bip: 32
+kind: task
+status: open
+area: research
+part_of: pay-to-contract bip43 application
+statement: Produce a formal security argument on whether BIP32's CKD function
+  provides enough entropy for pay-to-contract derivation, which would show
+  whether the added security patch is needed.
+subject:
+  name: Omar Shibli
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAE3EOfisNJS+xkppNvZ-LxAGzP1_aBicFwtQyZ_jS-Y1kSHdCA@mail.gmail.com/
+  type: mailing-list
+  title: BIP proposal, Pay to Contract BIP43 Application
+  date: 2019-03-12
+  retrieved: 2026-12-18
+  quote: |-
+    I believe
+    CKD function (BIP32) does encapsulate sufficient amount of entropy, but due
+    to lack of formal knowledge and assistance, I've not managed to get formal
+    proof
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

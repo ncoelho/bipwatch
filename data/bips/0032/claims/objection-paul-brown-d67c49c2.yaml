@@ -1,0 +1,30 @@
+id: objection-paul-brown-d67c49c2
+bip: 32
+kind: objection
+status: open
+area: design
+part_of: multi-signature multi-coin derivation path bip
+statement: Make exported xpubs in the multi-signature multi-coin derivation path
+  proposal identify their path and address format, for example by adopting the
+  SLIP-0032 serialization or new version bytes, so wallets need not guess which
+  scheme an xpub follows.
+subject:
+  name: Paul Brown
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/HE1PR09MB0266B019ECE16E62CD4E2DE9988F0@HE1PR09MB0266.eurprd09.prod.outlook.com/
+  type: mailing-list
+  title: Multi-signature and multi-coin HD wallet in one BIP32 derivation path
+    (new BIP)
+  date: 2018-04-25
+  retrieved: 2026-12-18
+  quote: Your solution does not solve your first bullet point, since the xpub
+    encoding looks no different than any other xpub (BIP 44, 45, 49, etc). At
+    the least, you should propose new version bytes to change the "xpub" in the
+    encoding to some other string.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

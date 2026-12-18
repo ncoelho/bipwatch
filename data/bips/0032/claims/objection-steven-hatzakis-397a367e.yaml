@@ -1,0 +1,27 @@
+id: objection-steven-hatzakis-397a367e
+bip: 32
+kind: objection
+status: open
+area: design
+part_of: BIP 39
+statement: Decide whether BIP 39 seed derivation should feed the underlying
+  entropy into PBKDF2 instead of the mnemonic words, so the same entropy yields
+  the same seed regardless of wordlist language.
+subject:
+  name: Steven Hatzakis
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CABsxsG1QZ7h9Cxs=rzuBEOsMY+oJ1n4q5zhRxVE1JsS1e-hgew@mail.gmail.com/
+  type: mailing-list
+  title: BIP- & SLIP-0039 -- better multi-language support
+  date: 2018-11-19
+  retrieved: 2026-12-18
+  quote: |-
+    Perhaps a revision is needed to how the BIP39 seed is generated
+    in the first place, such as by hashing the entropy instead of the words.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

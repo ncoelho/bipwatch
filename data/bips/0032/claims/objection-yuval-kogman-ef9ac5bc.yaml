@@ -1,0 +1,30 @@
+id: objection-yuval-kogman-ef9ac5bc
+bip: 32
+kind: objection
+status: open
+area: design
+part_of: change forwarding
+statement: "Resolve the change forwarding proposal's main weakness: it assumes
+  fungibility wallets can accept arbitrary amounts and then tumble and recycle
+  or consolidate them, which in practice only JoinMarket does, and only when
+  used correctly."
+subject:
+  name: Yuval Kogman
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAAQdECC8V4cQxYOPda9+Fuob+n5oMx1vkfcv95sPaDyjTPyQKw@mail.gmail.com/
+  type: mailing-list
+  title: "draft proposal: change forwarding (improved fungibility through wallet
+    interoperability)"
+  date: 2018-12-01
+  retrieved: 2026-12-18
+  quote: The main weakness is the assumptions that fungibility wallets handle
+    arbitrary amounts allowing those funds to be tumbled and
+    recycled/consolidated, which realistically only applies to Join Market and
+    even then only if used correctly.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

@@ -1,0 +1,29 @@
+id: open-question-yuval-kogman-a68ec3da
+bip: 32
+kind: open-question
+status: open
+area: design
+part_of: change forwarding
+statement: Choose which of the proposed formats the change forwarding draft
+  should use to let wallets forward change outputs to specialized privacy
+  wallets.
+subject:
+  name: Yuval Kogman
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAAQdECAGuScCLoG_62g6G__yiyN8KRiPDBGYJ2pDBwxRCNFtZQ@mail.gmail.com/
+  type: mailing-list
+  title: "draft proposal: change forwarding (improved fungibility through wallet
+    interoperability)"
+  date: 2018-11-06
+  retrieved: 2026-12-18
+  quote: |-
+    there are open questions about
+    the particular format to use. In its current form it proposes two viable
+    options
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

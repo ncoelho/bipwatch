@@ -1,0 +1,27 @@
+id: task-paul-brown-a66ff855
+bip: 32
+kind: task
+status: open
+area: writing
+part_of: multi-signature multi-coin derivation path bip
+statement: Revise and re-issue the multi-signature multi-coin derivation path
+  proposal to use the SLIP-0032 extended key serialization, so cosigners can
+  check that an imported xpub comes from a compliant wallet and matches the
+  multisig group size.
+subject:
+  name: Paul Brown
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/HE1PR09MB0266A7981E345BEDE45A330898860@HE1PR09MB0266.eurprd09.prod.outlook.com/
+  type: mailing-list
+  title: Multi-signature and multi-coin HD wallet in one BIP32 derivation path
+    (new BIP)
+  date: 2018-05-04
+  retrieved: 2026-12-18
+  quote: I am going to support SLIP-0032 for the serialization format of extended keys
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

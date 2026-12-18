@@ -1,0 +1,27 @@
+id: objection-zmnscpxj-f84989c5
+bip: 32
+kind: objection
+status: open
+area: design
+part_of: pay-to-contract bip43 application
+statement: Prevent the same committed byte sequence from having valid
+  interpretations under multiple contracting systems, so a victim cannot be
+  tricked into committing to a different contract than intended.
+subject:
+  name: ZmnSCPxj
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/SkOWAXn3N6gldZ75_ilatRtYejTWfdra7MltS567InRXSy__m-PV0I4j2zYYfA3-7FqeqeM5IlwOegyn_AiUmXvhyy6v8HSuWO7HcU8q7SQ=@protonmail.com/
+  type: mailing-list
+  title: BIP proposal, Pay to Contract BIP43 Application
+  date: 2019-03-12
+  retrieved: 2026-12-18
+  quote: It may be possible to have a particular sequence of bytes that has a
+    valid interpretation under one contracting system, that also has a valid
+    interpretation under another contracting system.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

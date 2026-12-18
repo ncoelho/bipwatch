@@ -1,0 +1,29 @@
+id: objection-clark-moody-25191033
+bip: 32
+kind: objection
+status: addressed
+area: design
+part_of: multi-signature multi-coin derivation path bip
+statement: Avoid encoding multiple address formats in the proposed
+  multi-signature multi-coin derivation path BIP, following the
+  one-BIP-per-format approach of BIP 49/84, so that the BIP does not need
+  revising and existing compliant wallets do not become incomplete whenever a
+  new format appears.
+subject:
+  name: Clark Moody
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAHGSxGsyQ7=NdE6x7c+cfJY=3tVCNpTuy971xvqFT7SQ70PrAQ@mail.gmail.com/
+  type: mailing-list
+  title: Multi-signature and multi-coin HD wallet in one BIP32 derivation path
+    (new BIP)
+  date: 2018-05-04
+  retrieved: 2026-12-18
+  quote: I think sticking with the one-BIP-one-format method works. Otherwise, you
+    would need to modify this proposed BIP each time a new format comes along.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null
