@@ -116,7 +116,12 @@ const NAV = [
 
 <style>
   /* The header stays put while the page under it cross-fades. */
-  .top { padding-top: env(safe-area-inset-top, 0px); view-transition-name: site-header; }
+  /* It is pinned to the top on every page, on the panel colour and border of
+     the main containers; anchors land below it (scroll-padding-top). */
+  .top { position: sticky; top: 0; z-index: 50; padding-top: env(safe-area-inset-top, 0px); view-transition-name: site-header;
+    background: var(--panel); border-bottom: 1px solid var(--panel-border); }
+  :global(html) { scroll-padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 12px); }
+  :global(:root) { --header-h: 75px; }
   .bar { display: flex; align-items: center; gap: 12px 28px; flex-wrap: wrap; padding-block: 16px; }
   .mark { display: flex; align-items: center; color: var(--fg); text-decoration: none; }
   .mark :global(svg) { display: block; height: 30px; width: auto; }
@@ -180,13 +185,14 @@ const NAV = [
   .icon:hover, .icon[aria-expanded='true'] { background: var(--hover); color: var(--fg); }
   .icon:focus-visible { outline: 2px solid var(--info); outline-offset: 2px; }
   @media (max-width: 860px) {
+    :global(:root) { --header-h: 67px; }
     :global(html.js) .bar { position: relative; flex-wrap: nowrap; padding-block: 12px; }
     :global(html.js) .desk { display: none; }
     :global(html.js) .tools { display: flex; gap: 8px; margin-left: auto; }
     :global(html.js) .search {
       display: none; position: absolute; left: 0; right: 0; top: 100%; margin: 0; min-width: 0;
       padding: 0 max(20px, env(safe-area-inset-right, 0px)) 12px max(20px, env(safe-area-inset-left, 0px));
-      background: var(--bg);
+      background: var(--panel); border-bottom: 1px solid var(--panel-border);
     }
     :global(html.js) .search[data-open] { display: block; }
     :global(html.js) .glass { left: calc(max(20px, env(safe-area-inset-left, 0px)) + 13px); }
