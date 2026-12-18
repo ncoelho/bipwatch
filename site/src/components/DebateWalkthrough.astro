@@ -159,7 +159,6 @@ const reviewer = d.provenance.reviewed_by;
     </div>
   </noscript>
 
-  <p class="wt-foot">One reading of each proposal, from BipWatch's summary of the debate on Delving Bitcoin and the bitcoin-dev list, pending review. Positions count people by their latest stance. The moments are separate scenarios: an attacker who breaks secp256k1 quietly does not trip a Tripwire. Not a security assessment.{reviewer && ` Reviewed by ${reviewer}.`}</p>
   <script type="application/json" data-wt-data set:html={JSON.stringify({ ...w, tags: TAG_WORD }).replace(/</g, '\\u003c')} />
 </section>
 
@@ -169,7 +168,7 @@ const reviewer = d.provenance.reviewed_by;
 </script>
 
 <style is:global>
-  .wt { --wt-ease: cubic-bezier(.2, .8, .2, 1); margin-top: 48px; scroll-margin-top: 80px; }
+  .wt { --wt-ease: cubic-bezier(.2, .8, .2, 1); margin-top: 48px; }
   .wt-app { display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch; }
   .wt-app[hidden] { display: none; }
   .wt-main { flex: 999 1 720px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
@@ -299,7 +298,6 @@ const reviewer = d.provenance.reviewed_by;
   .wt-learn li[data-done] .wt-box svg { opacity: 1; }
   .wt-learn a { font-size: 13px; padding-top: 4px; }
 
-  .wt-foot { margin: 14px 0 0; font-size: 12px; line-height: 1.5; color: var(--faint); }
 
   /* Without JavaScript. */
   .wt-static ol { margin: 0; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 18px; }
