@@ -50,17 +50,6 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
       </div>
       <h1>{d.title}</h1>
       <p class="q">{d.question}</p>
-      <details class="bg">
-          <summary><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M4 2.5 7.5 6 4 9.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>Background and links</summary>
-          <p>{d.summary}</p>
-          <p class="small">Followed since {day(d.started)}.</p>
-          {(d.related_bips?.length || d.context?.length) && (
-            <ul class="links">
-              {d.related_bips?.map((n) => <li><a href={bipHref(n)}>BIP {n}</a></li>)}
-              {d.context?.map((c) => <li><a href={c.url} rel="noopener">{c.label} ↗</a></li>)}
-            </ul>
-          )}
-      </details>
     </header>
 
     <section aria-labelledby="spec-h" class="block">
@@ -266,6 +255,18 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
 
     <div data-words-dialog><PositionDialog /></div>
 
+    <section aria-labelledby="bg-h" class="block bg">
+      <h2 id="bg-h">Background and links</h2>
+      <p>{d.summary}</p>
+      <p class="small">Followed since {day(d.started)}.</p>
+      {(d.related_bips?.length || d.context?.length) && (
+        <ul class="links">
+          {d.related_bips?.map((n) => <li><a href={bipHref(n)}>BIP {n}</a></li>)}
+          {d.context?.map((c) => <li><a href={c.url} rel="noopener">{c.label} ↗</a></li>)}
+        </ul>
+      )}
+    </section>
+
     <p class="muted small foot">Written by a model from the threads on Delving Bitcoin and the bitcoin-dev list, {isPending(d) ? 'and not yet reviewed by a person' : `reviewed by ${d.provenance.reviewed_by}`}. Every quote is copied from the linked post. <a href={`https://github.com/ncoelho/bipwatch/blob/main/data/debates/${d.slug}.yaml`}>See or correct the data ↗</a></p>
   </div>
 </Base>
@@ -340,15 +341,12 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
   .back:hover { color: var(--fg); }
   .intro h1 { font-size: clamp(26px, 3.4vw, 34px); line-height: 1.1; letter-spacing: -0.02em; }
   .q { font-size: 16px; color: var(--fg-2); line-height: 1.45; }
-  .bg { font-size: 14px; color: var(--muted); line-height: 1.5; }
   .toprow { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; }
-  .bg summary { cursor: pointer; width: fit-content; min-height: 32px; display: flex; align-items: center; gap: 6px; color: var(--link); font-size: 13.5px; list-style: none; }
-  .bg summary::-webkit-details-marker { display: none; }
-  .bg summary svg { transition: transform 0.15s; }
-  .bg[open] summary svg { transform: rotate(90deg); }
-
-  .bg[open] summary { margin-bottom: 4px; }
-  .bg .links { margin-top: 8px; }
+  /* Background and links, open at the foot of the page. */
+  .bg { gap: 8px; font-size: 14.5px; color: var(--fg-2); line-height: 1.55; max-width: 780px; }
+  .bg p { margin: 0; }
+  .bg .small { color: var(--muted); }
+  .bg .links { margin-top: 4px; }
   .meta, .small { font-size: 13px; }
   .warn { color: var(--warn); }
   .links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; }
