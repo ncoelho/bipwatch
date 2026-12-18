@@ -136,26 +136,42 @@ export function isoBox(cx: number, cy: number, s: number, h: number, r: number):
 export const LAYOUT = {
   viewBox: { w: 900, h: 490 },
   /** Four chain blocks, bottom-left to top-right, each labelled with a block height. */
-  chain: [[64, 232], [128, 195], [192, 158], [256, 121]] as Pt[],
+  chain: [[49, 182], [113, 145], [177, 108], [241, 71]] as Pt[],
   /** Placeholder heights for the chain blocks (not live). */
   heights: [979412, 979413, 979414, 979415],
   chainBox: { s: 34, h: 22, r: 5 },
-  coin: { cx: 300, cy: 238, s: 58, h: 44, r: 8 },
-  coinTag: { x: 366, y: 176, w: 140, h: 40 },
-  trunk: { x: 300, y1: 267, y2: 300 },
-  busY: 300,
+  coin: { cx: 300, cy: 188, s: 58, h: 44, r: 8 },
+  coinTag: { x: 366, y: 126, w: 140, h: 40 },
+  /** Where the connectors start: the coin's bottom corner (cy + s/2). They run
+   *  down the grid's 30° lines to each leaf's column, then straight down. */
+  root: [300, 217] as Pt,
   /** Path leaves: slabs as deep as the chain blocks are, in proportion; the drop ends at the top face's back corner (cy - s/2 - h). */
-  tile: { cy: 372, s: 40, h: 24, r: 5, dropTop: 300, dropBottom: 328, tagY: 402, tagW: 140, tagH: 40 },
+  tile: { cy: 382, s: 40, h: 24, r: 5, dropBottom: 338, tagY: 412, tagW: 130, tagH: 40 },
   /** Gap between path tiles: 160 for up to three, 150 for four. Centred on the coin. */
-  tileGap: (n: number) => (n > 3 ? 150 : 160),
-  wire: { y: 282, x1: 42, x2: 858, snapGap: [588, 612] as [number, number], tieDx: 22, tieY2: 350, labelAt: [52, 276] as Pt },
+  tileGap: (n: number) => (n > 3 ? 140 : 150),
+  wire: { y: 282, x1: 42, x2: 858, snapGap: [588, 612] as [number, number], tieDx: 22, tieY2: 360, labelAt: [52, 276] as Pt },
   posts: [[39, 313], [861, 313]] as Pt[],
   postBox: { s: 7, h: 43, r: 2.5 },
   attacker: { cx: 640, cy: 240, s: 36, h: 40, r: 6, tag: { x: 572, y: 120, w: 136, h: 40 } },
   /** The attacker's arrow: down from the attacker, across under the bus, down into the tile. */
-  attackPath: (tileX: number) => `M640 258V320H${tileX}V336`,
+  attackPath: (tileX: number) => `M640 258V320H${tileX}V346`,
   crack: { curve: 'M560 56c26 0 40-18 46-44', crack: 'M590 22l8 10-6 5 9 11', label: [616, 46] as Pt },
 } as const;
+
+/** tan 30°: the slope of the background grid's lines. */
+const ISO = 0.57735;
+/** Where a leaf's drop leaves the diagonal above it. */
+export const dropTop = (x: number) => LAYOUT.root[1] + Math.abs(x - LAYOUT.root[0]) * ISO;
+/** The two diagonal arms, as transforms of a 1-unit bar: left and right of the root. */
+export const armTransforms = (bus: { x1: number; x2: number } | null) => {
+  const [rx, ry] = LAYOUT.root;
+  const len = (dx: number) => Math.max(0, dx) / 0.866;
+  return [
+    `translate(${rx}px,${ry}px) rotate(150deg) scaleX(${len(bus ? rx - bus.x1 : 0)})`,
+    `translate(${rx}px,${ry}px) rotate(30deg) scaleX(${len(bus ? bus.x2 - rx : 0)})`,
+  ];
+};
+export const dropPath = (x: number) => `M0 ${dropTop(x).toFixed(1)}V${LAYOUT.tile.dropBottom}`;
 
 export const tileXs = (n: number) => Array.from({ length: n }, (_, i) => LAYOUT.coin.cx + (i - (n - 1) / 2) * LAYOUT.tileGap(n));
 
@@ -184,7 +200,7 @@ export interface CoinScene {
   /** Show the Tripwire trips / Quiet break toggle (option steps only). */
   momentToggle: boolean;
   tiles: TileModel[];
-  /** Horizontal bus under the coin, from the first to the last tile. Null with one tile. */
+  /** The connectors' span under the coin, from the first to the last tile. Null with one tile. */
   bus: { x1: number; x2: number } | null;
   coin: { verdict: Verdict; look: (typeof VERDICT_LOOK)[Verdict] };
   wire: WireMode;
@@ -443,7 +459,7 @@ export function tileSvg(t: TileModel, prefix: string): string {
   const dim = t.status === 'off' || t.status === 'gone';
   return `<g class="wt-tile" data-tile="${esc(t.key)}" style="transform:translate(${t.x}px,0px)"><g class="wt-pop">` +
     `<path data-p="tie" class="wt-fade" d="M${LAYOUT.wire.tieDx} ${LAYOUT.wire.y + 2}V${LAYOUT.wire.tieY2}" fill="none" stroke="#F5D76E" stroke-width="1.5" stroke-dasharray="3 4" style="opacity:${t.tied ? 0.8 : 0}"/>` +
-    `<path data-p="drop" class="wt-col" d="M0 ${L.dropTop}V${L.dropBottom}" fill="none" stroke-width="2" stroke-dasharray="${dim ? '4 5' : 'none'}" style="stroke:${lk.line}"/>` +
+    `<path data-p="drop" class="wt-col" d="${dropPath(t.x)}" fill="none" stroke-width="2" stroke-dasharray="${dim ? '4 5' : 'none'}" style="stroke:${lk.line}"/>` +
     `<g data-p="body" class="wt-fade" style="opacity:${dim ? 0.6 : 1}">` +
     faces(`${prefix}-t-${esc(t.key)}`, b, [lk.left, lk.right, lk.top], ['data-p="left" class="wt-col"', 'data-p="right" class="wt-col"', 'data-p="top" class="wt-col"']) +
     `<path data-p="edge" class="wt-col" d="${b.edge}" fill="none" opacity="0.6" style="stroke:${lk.stroke}"/>` +
@@ -480,14 +496,13 @@ export function sceneSvg(s: CoinScene, label: string, prefix = 'wt'): string {
       `<text transform="${b.topText}" text-anchor="middle" y="6.5" ${MONO} font-size="8.5" font-weight="600" fill="#D4D4D8">${h.slice(-3)}</text></g>`;
   }).join('');
   const posts = LAYOUT.posts.map(([x, y], i) => faces(`${prefix}-p${i}`, isoBox(x, y, LAYOUT.postBox.s, LAYOUT.postBox.h, LAYOUT.postBox.r), ['#26262B', '#303036', '#3F3F46'])).join('');
-  const bus = s.bus ?? { x1: C.cx, x2: C.cx };
+  const arms = armTransforms(s.bus);
   const on = (b: boolean) => (b ? 1 : 0);
   return `<svg class="wt-svg" viewBox="0 0 ${LAYOUT.viewBox.w} ${LAYOUT.viewBox.h}" role="img" aria-label="${esc(label)}">` +
     `<defs>` +
     `<marker id="${prefix}-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FF8F45"/></marker></defs>` +
     `<path d="M${LAYOUT.chain.map(pt).join('L')}" fill="none" stroke="#303036" stroke-width="3"/>${chain}` +
-    `<path d="M${LAYOUT.trunk.x} ${LAYOUT.trunk.y1}V${LAYOUT.trunk.y2}" fill="none" stroke="#3F3F46" stroke-width="2"/>` +
-    `<rect data-r="bus" class="wt-move" x="0" y="-1" width="1" height="2" fill="#3F3F46" style="transform-origin:0 0;transform:translate(${bus.x1}px,${LAYOUT.busY}px) scaleX(${bus.x2 - bus.x1});opacity:${on(!!s.bus)}"/>` +
+    arms.map((tr, i) => `<rect data-r="arm${i}" class="wt-move" x="0" y="-1" width="1" height="2" fill="#3F3F46" style="transform-origin:0 0;transform:${tr}"/>`).join('') +
     `<g data-r="wire" class="wt-fade" style="opacity:${on(s.wire !== 'none')}">${posts}` +
     `<path data-r="intact" class="wt-fade" d="M${W.x1} ${W.y}L${W.x2} ${W.y}" fill="none" stroke="#F5D76E" stroke-width="2.5" style="opacity:${on(s.wire === 'quiet')}"/>` +
     `<path data-r="snapped" class="wt-fade" d="M${W.x1} ${W.y}L${W.snapGap[0]} ${W.y + 6}M${W.snapGap[1]} ${W.y + 6}L${W.x2} ${W.y}" fill="none" stroke="#F5D76E" stroke-width="2.5" style="opacity:${on(s.wire === 'tripped')}"/>` +

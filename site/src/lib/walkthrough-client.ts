@@ -8,7 +8,7 @@
  * walkthrough keeps one height: that of its tallest step (see steady()), so
  * nothing below it jumps while stepping through.
  */
-import { TONE, attackSvg, attackerName, attackerSub, sceneLabel, sceneSvg, tileSvg, type CoinScene, type HudItem, type TileModel, type WalkthroughView } from './walkthrough.ts';
+import { TONE, armTransforms, attackSvg, dropPath, attackerName, attackerSub, sceneLabel, sceneSvg, tileSvg, type CoinScene, type HudItem, type TileModel, type WalkthroughView } from './walkthrough.ts';
 
 type Data = WalkthroughView & { tags: Record<string, string> };
 type MomentChoice = 'tripwire' | 'broken';
@@ -67,7 +67,12 @@ export function mountWalkthrough(root: HTMLElement) {
     const p = (name: string) => g.querySelector<SVGElement>(`[data-p="${name}"]`);
     style(g, { transform: `translate(${t.x}px, 0px)` });
     style(p('tie'), { opacity: t.tied ? '0.8' : '0' });
-    p('drop')?.setAttribute('stroke-dasharray', dim ? '4 5' : 'none');
+    // The drop starts where the diagonal crosses this leaf's column, so it
+    // follows the leaf as it moves (CSS d animates it where supported).
+    const drop = p('drop');
+    drop?.setAttribute('d', dropPath(t.x));
+    if (drop) drop.style.setProperty('d', `path("${dropPath(t.x)}")`);
+    drop?.setAttribute('stroke-dasharray', dim ? '4 5' : 'none');
     style(p('drop'), { stroke: lk.line });
     style(p('body'), { opacity: dim ? '0.6' : '1' });
     style(p('left'), { fill: lk.left });
@@ -83,8 +88,7 @@ export function mountWalkthrough(root: HTMLElement) {
   function updateScene(s: CoinScene, label: string) {
     if (!svg) return;
     svg.setAttribute('aria-label', label);
-    const bus = s.bus ?? { x1: 300, x2: 300 };
-    style(r('bus'), { transform: `translate(${bus.x1}px, 300px) scaleX(${bus.x2 - bus.x1})`, opacity: s.bus ? '1' : '0' });
+    armTransforms(s.bus).forEach((tr, i) => style(r(`arm${i}`), { transform: tr }));
     style(r('wire'), { opacity: s.wire === 'none' ? '0' : '1' });
     style(r('intact'), { opacity: s.wire === 'quiet' ? '1' : '0' });
     style(r('snapped'), { opacity: s.wire === 'tripped' ? '1' : '0' });
