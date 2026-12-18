@@ -1,0 +1,29 @@
+id: stance-p2w34-64879bb0
+bip: 39
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1037
+  title: Adding Polish wordlist to BIP39
+statement: "p2w34 objects to this pull request adding a Polish wordlist to BIP
+  39. They consider another Polish list unnecessary because their earlier PR
+  #753 already provides one, built from manually chosen dictionary words."
+subject:
+  name: p2w34
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1037#issuecomment-735459771
+  type: github
+  title: Adding Polish wordlist to BIP39
+  date: 2020-11-29
+  retrieved: 2026-12-18
+  quote: I do not think that creating yet another version of the Polish word list
+    was necessary; especially without trying to first comment on the existing PR
+    – what purpose does it serve?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

@@ -1,0 +1,28 @@
+id: stance-junderw-2398270c
+bip: 39
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1047
+  title: "bip39: discourage from using localized wordlists"
+statement: junderw opposed the change to BIP 39 that discourages using localized
+  wordlists, arguing it is inconsistent with the spec's stated design that seed
+  derivation is independent of the wordlist and clients may use their own
+  wordlists.
+subject:
+  name: junderw
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1047#issuecomment-748628032
+  type: github
+  title: "bip39: discourage from using localized wordlists"
+  date: 2020-12-20
+  retrieved: 2026-12-18
+  quote: NACK for inconsistency
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

@@ -1,0 +1,30 @@
+id: stance-bitmover-studio-462279b9
+bip: 39
+kind: stance
+stance: conditional
+condition: Replace the word "mama", which clashes with "mamá" in the Spanish wordlist.
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1037
+  title: Adding Polish wordlist to BIP39
+statement: bitmover-studio checked the proposed Polish BIP39 wordlist with his
+  own script and found it very good, with no word pair too similar and no rule
+  violations. He would change only "mama", because most software cannot tell it
+  apart from "mamá" in the Spanish list.
+subject:
+  name: bitmover-studio
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1037#issuecomment-729942490
+  type: github
+  title: Adding Polish wordlist to BIP39
+  date: 2020-11-18
+  retrieved: 2026-12-18
+  quote: Your list is very good. levenshtein distance is greater than 1 in every
+    word comparison, and I found no errors in the other rules.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

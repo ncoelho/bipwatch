@@ -1,0 +1,28 @@
+id: stance-bitmover-studio-4a8417ee
+bip: 39
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/998
+  title: Add Portuguese wordlist to BIP39
+statement: "bitmover-studio objects to the Portuguese wordlist proposed for BIP
+  39 in pull request #720. They say it has been inactive for two years, contains
+  duplicate words, words not unique by their first four letters, many
+  near-identical word pairs, and offensive words."
+subject:
+  name: bitmover-studio
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/998#issuecomment-695775468
+  type: github
+  title: Add Portuguese wordlist to BIP39
+  date: 2020-09-20
+  retrieved: 2026-12-18
+  quote: "That list has many problems:"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

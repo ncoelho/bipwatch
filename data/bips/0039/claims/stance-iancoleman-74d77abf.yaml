@@ -1,0 +1,29 @@
+id: stance-iancoleman-74d77abf
+bip: 39
+kind: stance
+stance: concept-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1047
+  title: "bip39: discourage from using localized wordlists"
+statement: Ian Coleman gave a conceptual ACK to the change discouraging
+  localized (non-English) BIP39 wordlists because it reflects the current
+  situation, though he finds it incomplete without an explanation of why and
+  would personally prefer better non-English support.
+subject:
+  name: iancoleman
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1047#issuecomment-749242341
+  type: github
+  title: "bip39: discourage from using localized wordlists"
+  date: 2020-12-21
+  retrieved: 2026-12-18
+  quote: Conceptual ACK since it reflects the current situation with wordlists,
+    but it seems incomplete.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

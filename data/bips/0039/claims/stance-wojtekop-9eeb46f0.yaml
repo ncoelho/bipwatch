@@ -1,0 +1,27 @@
+id: stance-wojtekop-9eeb46f0
+bip: 39
+kind: stance
+stance: concept-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1037
+  title: Adding Polish wordlist to BIP39
+statement: Wojtekop supports the proposed addition of a Polish wordlist to BIP
+  39, saying it would help native Polish speakers like him.
+subject:
+  name: Wojtekop
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1037#issuecomment-751860372
+  type: github
+  title: Adding Polish wordlist to BIP39
+  date: 2020-12-28
+  retrieved: 2026-12-18
+  quote: Polish wordlist will be amazing. It will help every polish native speaker
+    like me.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

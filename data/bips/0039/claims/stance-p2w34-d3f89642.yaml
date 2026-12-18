@@ -1,0 +1,28 @@
+id: stance-p2w34-d3f89642
+bip: 39
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1037
+  title: Adding Polish wordlist to BIP39
+statement: p2w34 opposes the pull request adding a Polish wordlist to BIP 39,
+  citing offensive words, incorrect word ordering, an apparently automatically
+  generated selection rather than manual curation, and the existence of a
+  competing pull request.
+subject:
+  name: p2w34
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1037#issuecomment-751870470
+  type: github
+  title: Adding Polish wordlist to BIP39
+  date: 2020-12-28
+  retrieved: 2026-12-18
+  quote: I am not impressed, it does not look good, hence the NACK.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null
