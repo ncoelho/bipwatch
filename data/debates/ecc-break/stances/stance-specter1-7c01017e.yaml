@@ -1,0 +1,24 @@
+id: stance-specter1-7c01017e
+debate: ecc-break
+approach: joint
+stance: concept-ack
+statement: Specter1 likes the mandatory Tripwire in the Core 10 design because
+  it makes skipping SHRINCS a real risk for wallets and their users. That pushes
+  wallet developers to support SHRINCS rather than only adding P-521.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/231
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-17
+  retrieved: 2026-12-18
+  quote: That’s actually one of the reasons I like the Tripwire. It makes the
+    consequences of not implementing SHRINCS much more tangible for both wallet
+    developers and their users.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null
