@@ -1,0 +1,24 @@
+id: stance-acken2-475a850f
+debate: ecc-break
+approach: waystone
+stance: concept-ack
+statement: ACken2 calls Waystone a good compromise overall if it gets things
+  moving. They are disappointed that the mandatory SHRINCS backup and the
+  Tripwire were dropped, because a bc1z address no longer tells non-technical
+  users whether their funds are quantum-resistant.
+subject:
+  name: ACken2
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/13
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-18
+  retrieved: 2026-12-18
+  quote: Overall, the proposal looks like a good compromise if it can get things
+    moving.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

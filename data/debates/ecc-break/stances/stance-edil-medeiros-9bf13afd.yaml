@@ -1,0 +1,25 @@
+id: stance-edil-medeiros-9bf13afd
+debate: ecc-break
+approach: waystone
+stance: approach-ack
+statement: edil.medeiros supports Waystone's design, agreeing that secp256k1
+  should never be usable on its own in the new output type and that the hybrids
+  sufficiently mitigate concerns about P-521 and SHRINCS. They think having no
+  deprecation mechanism is a long-term mistake, but accept dropping the Tripwire
+  as a reasonable compromise to move the proposal forward.
+subject:
+  name: edil.medeiros
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/25
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-18
+  retrieved: 2026-12-18
+  quote: I think concerns about P-521 and SHRINCS are sufficiently mitigated by
+    the hybrids for as long as 256k1 holds.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

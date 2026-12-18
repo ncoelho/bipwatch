@@ -1,0 +1,27 @@
+id: stance-panicfarm-08a6f735
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-switch-off
+  - p521
+statement: panicfarm objects to Waystone dropping the Tripwire and relying
+  further on elliptic curves, calling it reckless given recent sub-exponential
+  progress against ECC, and warns it would lead to further hasty migrations away
+  from ECC.
+subject:
+  name: panicfarm
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/27
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-18
+  retrieved: 2026-12-18
+  quote: removing the tripwire and doubling down on ECC is a reckless decision in
+    the light of sub-exponential complexity ECC progress
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

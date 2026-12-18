@@ -1,0 +1,23 @@
+id: stance-cora-614b56c7
+debate: ecc-break
+approach: waystone
+stance: concept-ack
+statement: cora welcomes the Waystone updates and fully supports and endorses
+  the proposal without reservations, calling it one of the more solid and
+  concrete proposals and the next step for Bitcoin.
+subject:
+  name: cora
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/28
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-18
+  retrieved: 2026-12-18
+  quote: I greatly welcome the updates, and fully support and endorse the proposal
+    without any reservations.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

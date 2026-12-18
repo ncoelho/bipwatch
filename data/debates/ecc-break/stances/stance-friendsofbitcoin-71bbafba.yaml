@@ -1,0 +1,24 @@
+id: stance-friendsofbitcoin-71bbafba
+debate: ecc-break
+approach: waystone
+stance: concept-ack
+statement: friendsofbitcoin supports Waystone, specifically favouring that
+  secp256k1 is only allowed as part of a hybrid key in the new output type, so
+  users can see which coins and services rely on the riskier curve.
+subject:
+  name: friendsofbitcoin
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/14
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-18
+  retrieved: 2026-12-18
+  quote: you need to use a hybrid key if you want secp256k1 as well if using a
+    bc1z... addresses because it is useful to see how many UTXOs are potentially
+    under a riskier curve
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

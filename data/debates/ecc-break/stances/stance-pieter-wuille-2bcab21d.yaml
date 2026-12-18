@@ -1,0 +1,27 @@
+id: stance-pieter-wuille-2bcab21d
+debate: ecc-break
+approach: hashcover
+stance: nack
+parts:
+  - no-switch-off
+statement: Pieter Wuille rejects keeping a standalone secp256k1 spend in the new
+  output type, arguing that a stronger-cryptography proposal fails if broad
+  adoption still leaves reliance on 256-bit ECC.
+subject:
+  name: Pieter Wuille
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/1
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-17
+  retrieved: 2026-12-18
+  quote: This does not include an option for standalone `secp256k1`. We strongly
+    feel that a proposal whose explicit purpose is introducing stronger
+    cryptography to Bitcoin would fail at its goal if broad adoption of it would
+    still not reduce reliance on 256-bit ECC.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

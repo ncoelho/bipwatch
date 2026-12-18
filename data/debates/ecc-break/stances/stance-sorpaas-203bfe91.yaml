@@ -1,0 +1,23 @@
+id: stance-sorpaas-203bfe91
+debate: ecc-break
+approach: waystone
+stance: ack
+statement: sorpaas supports Waystone as a good compromise. They argue that its
+  no-standalone-secp256k1 rule can be bypassed with a well-known P-521 key, so
+  the rule cannot guarantee safety, but that this bypass also gives the
+  standalone-secp256k1 camp what it wants.
+subject:
+  name: sorpaas
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/30
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-18
+  retrieved: 2026-12-18
+  quote: So honestly, I think this proposal is already a good compromise and ACK.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

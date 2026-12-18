@@ -1,0 +1,26 @@
+id: stance-friendsofbitcoin-e685e590
+debate: ecc-break
+approach: waystone
+stance: approach-ack
+statement: friendsofbitcoin backs Waystone's rule that secp256k1 is never
+  allowed alone in the new output type. Their reason is that this address should
+  signal safety against a weakened secp256k1. A secp256k1-only option aimed at
+  quantum concerns should use a different address format, as a separate
+  proposal.
+subject:
+  name: friendsofbitcoin
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/23
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-18
+  retrieved: 2026-12-18
+  quote: Just don't use the same address as an address that is specifically
+    designed to signify it is secure against a classical attack on  secp256k1
+    curve being degraded.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

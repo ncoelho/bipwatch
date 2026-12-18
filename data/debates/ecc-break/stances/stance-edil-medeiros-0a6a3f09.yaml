@@ -1,0 +1,27 @@
+id: stance-edil-medeiros-0a6a3f09
+debate: ecc-break
+approach: hashcover
+stance: nack
+parts:
+  - no-switch-off
+statement: edil.medeiros objects to keeping a standalone secp256k1 spend path in
+  the new output type with SHRINCS only as an opt-in fallback. They argue such a
+  fallback does not protect coins against an attacker who can satisfy the
+  secp256k1 leaf, and that people who trust secp256k1 can simply keep using
+  Taproot.
+subject:
+  name: edil.medeiros
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/25
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-18
+  retrieved: 2026-12-18
+  quote: What I still don’t get is the insistence on standalone secp256k1 in the
+    new output type.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null
