@@ -197,7 +197,7 @@ const reviewer = d.provenance.reviewed_by;
   .wt-top > * { pointer-events: auto; }
   .wt-hud { display: flex; gap: 8px; flex-wrap: wrap; }
   .wt-huditem { background: var(--panel); border: 1px solid var(--line-strong); border-bottom: 3px solid var(--wt-bar, var(--line-strong)); border-radius: 10px; padding: 8px 12px 7px; display: flex; flex-direction: column; gap: 3px; min-width: 132px; box-shadow: 0 8px 18px -6px rgba(0, 0, 0, .65); transition: border-color .45s ease; }
-  .wt-huditem[hidden] { display: none; }
+  .wt-huditem[hidden], .wt-hud[hidden] { display: none; }
   .wt-hudvalue { font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--wt-ink, var(--fg)); transition: color .45s ease; }
   .wt-moments { margin-left: auto; display: flex; gap: 4px; background: var(--panel); border-radius: 10px; padding: 4px; }
   .wt-moments[hidden] { display: none; }

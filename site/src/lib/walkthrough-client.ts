@@ -136,6 +136,7 @@ export function mountWalkthrough(root: HTMLElement) {
   }
 
   function hud(items: HudItem[]) {
+    $('[data-wt-hud]').hidden = !items.length;
     $$('[data-wt-huditem]').forEach((el, i) => {
       const it = items[i];
       el.hidden = !it;
