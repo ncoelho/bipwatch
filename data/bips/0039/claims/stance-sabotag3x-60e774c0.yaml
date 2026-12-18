@@ -1,0 +1,29 @@
+id: stance-sabotag3x-60e774c0
+bip: 39
+kind: stance
+stance: concept-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/998
+  title: Add Portuguese wordlist to BIP39
+statement: sabotag3x argues for adding a Portuguese wordlist to BIP 39. Their
+  reason is that English words are hard to remember for non-English speakers and
+  invite typos that could lose funds, and Portuguese has more than 250 million
+  speakers.
+subject:
+  name: sabotag3x
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/998#issuecomment-711152010
+  type: github
+  title: Add Portuguese wordlist to BIP39
+  date: 2020-10-18
+  retrieved: 2026-12-18
+  quote: My point is that the BIP-0039 method should be easier for non-english
+    speakers as well.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

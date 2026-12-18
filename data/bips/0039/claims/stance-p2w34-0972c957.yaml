@@ -1,0 +1,26 @@
+id: stance-p2w34-0972c957
+bip: 39
+kind: stance
+stance: nack
+scope: proposal
+statement: p2w34 thinks BIP 39 should not be continued in its current form,
+  arguing that the problem of word lists should be handled separately and more
+  holistically, possibly through a new proposal.
+subject:
+  name: p2w34
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1037#issuecomment-751876678
+  type: github
+  title: Adding Polish wordlist to BIP39
+  date: 2020-12-28
+  retrieved: 2026-12-18
+  quote: I am of opinion that BIP0039 should not be continued in the current form.
+    The problem of word lists should be approached separately, in a more
+    holistic manner.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null
