@@ -1,0 +1,23 @@
+id: stance-specter1-598088a6
+debate: ecc-break
+approach: waystone
+stance: concept-ack
+statement: Specter1 still favours a Tripwire but accepts Waystone's decision to
+  leave it out for now, especially if that helps the proposal move forward. They
+  expect user demand to push wallets to offer a SHRINCS fallback anyway.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/3
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-17
+  retrieved: 2026-12-18
+  quote: I’m still in favour of tripwire, but I can understand the decision to
+    leave it out for now, especially if it helps move things forward.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

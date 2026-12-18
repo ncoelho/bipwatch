@@ -1,0 +1,27 @@
+id: stance-moonsettler-5c1b45cc
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: moonsettler objects to Waystone forbidding secp256k1-only leaves.
+  They argue users must be able to choose at spend time which algorithms to sign
+  with, and that telling secp256k1-only users to stay in legacy outputs
+  undermines the proposal and solves nothing.
+subject:
+  name: moonsettler
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/21
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-18
+  retrieved: 2026-12-18
+  quote: Suggesting that they remain in legacy outputs known to be vulnerable
+    undermines the goals of this proposal even more, besides being a
+    non-solution.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

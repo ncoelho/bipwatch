@@ -1,0 +1,22 @@
+id: stance-dplusplus1024-43be8717
+debate: ecc-break
+approach: waystone
+stance: ack
+statement: dplusplus1024 gives an enthusiastic ACK to the Waystone proposal,
+  defending the choice of P-521 against backdoor concerns and arguing the
+  security update is additive anyway.
+subject:
+  name: dplusplus1024
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/17
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-18
+  retrieved: 2026-12-18
+  quote: INFINITE THANKS TO THE AUTHORS!! **ACK!** LFG! 🚀
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null
