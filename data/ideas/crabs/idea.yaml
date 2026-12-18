@@ -1,0 +1,21 @@
+slug: crabs
+name: CRABS
+summary: Replaces the trusted dealer in the Kelsey-Lang-Lucks distributed hash-based signature construction with honest-majority MPC at key generation. Boolean signing policies compile into coalitions that produce ordinary SHRINCS signatures under one public key.
+problem:
+  text: Hash-based SHRINCS keys lack MuSig2-style aggregation, so multiple signers cannot share one key and one signature without a trusted dealer.
+  quote:
+    text: I began looking into how exactly we can retain the privacy-preserving qualities of MuSig2 (multiple signers sharing a single key and producing a single signature, in particular) without inventing any new cryptographic primitives or signature schemes.
+    by: arbedout
+    url: https://delvingbitcoin.org/t/crabs-an-idea-for-dealerless-coalition-signatures-for-shrincs/3754/1
+layer: applications
+stage: proposed
+threads:
+  - https://delvingbitcoin.org/t/crabs-an-idea-for-dealerless-coalition-signatures-for-shrincs/3754/1
+by:
+  - arbedout
+date: 2026-12-16
+related_bips: []
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null

@@ -1,0 +1,25 @@
+slug: waystone
+name: Waystone
+summary: Adds a BIP 360-style P2MR output with one tapscript-like leaf type in which a prefix byte on each public key selects secp521r1 Schnorr, SHRINCS, or hybrids of them, optionally with secp256k1 added. There is no standalone secp256k1 option and no Tripwire.
+problem:
+  text: Bitcoin relies on 256-bit elliptic-curve signatures that may be weakened, and needs a stronger output type that wallets can adopt easily.
+  quote:
+    text: a proposal whose explicit purpose is introducing stronger cryptography to Bitcoin would fail at its goal if broad adoption of it would still not reduce reliance on 256-bit ECC
+    by: sipa
+    url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/1
+layer: consensus
+stage: drafting
+threads:
+  - https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/1
+by:
+  - sipa
+date: 2026-12-17
+debate: ecc-break
+approach: joint
+related_bips:
+  - 360
+  - 340
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null
