@@ -136,6 +136,7 @@ export function mountWalkthrough(root: HTMLElement) {
   }
 
   function hud(items: HudItem[]) {
+    $('[data-wt-hud]').hidden = !items.length;
     $$('[data-wt-huditem]').forEach((el, i) => {
       const it = items[i];
       el.hidden = !it;
@@ -209,7 +210,12 @@ export function mountWalkthrough(root: HTMLElement) {
       a.href = s.quote.url;
     }
     $<HTMLButtonElement>('[data-wt-back]').disabled = step === 0;
-    $('[data-wt-nextlabel]').textContent = step === n - 1 ? 'Start again' : `Next: ${data.steps[step + 1]!.title}`;
+    // The arrow says "next"; the visible label is the next step's title, the accessible name says both.
+    const nextTitle = step === n - 1 ? 'Start again' : data.steps[step + 1]!.title;
+    const nextName = step === n - 1 ? 'Start again' : `Next: ${nextTitle}`;
+    $('[data-wt-nextlabel]').textContent = nextTitle;
+    $('[data-wt-next]').title = nextName;
+    $('[data-wt-next]').setAttribute('aria-label', nextName);
 
     // You'll learn.
     data.learn.forEach((l, i) => {

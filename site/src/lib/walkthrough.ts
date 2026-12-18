@@ -387,7 +387,7 @@ export function buildWalkthrough(d: Debate, stances: DebateStance[]) {
     if (s.scene.kind === 'coin') {
       const option = 'approach' in s.scene;
       scene = { kind: 'coin', tripwire: coinScene(s.scene, paths, byId, 'tripwire'), broken: option ? coinScene(s.scene, paths, byId, 'broken') : null };
-    } else scene = { kind: s.scene.kind, hud: evidenceHud };
+    } else scene = { kind: s.scene.kind, hud: s.scene.kind === 'dots' ? evidenceHud : [] }; // the scorecard needs no counts above it
     const title = fill(s.title);
     return {
       key: s.key, tag: s.tag, title,

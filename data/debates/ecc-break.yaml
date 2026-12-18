@@ -135,7 +135,6 @@ walkthrough:
     - { text: What every proposal already agrees on, after: new-output }
     - { text: "What a Tripwire does, and what it can't", after: quiet-break }
     - { text: The ways to answer it, after: hide-second-key }
-    - { text: Where people stand, after: where-people-stand }
   steps:
     - key: one-curve
       tag: setup
@@ -185,7 +184,7 @@ walkthrough:
 
     - key: weakest-path
       tag: concept
-      title: Only as safe as its weakest path
+      title: The weakest path decides
       body:
         - Any one path can spend the coin. If an attacker can sign for secp256k1, the secp256k1 path alone is enough to take the whole coin, however strong the other paths are.
       callout:
@@ -248,7 +247,7 @@ walkthrough:
 
     - key: pair-not-switch
       tag: option
-      title: Never switch it off, never use secp256k1 alone
+      title: secp256k1 only in pairs
       approach: waystone
       body:
         - "Waystone is the same group's revision. It keeps P-521 and SHRINCS but drops the Tripwire, so nothing switches off. secp256k1 can only be added on top of another key, never used on its own, so a quiet break of secp256k1 alone cannot take the coin."
@@ -321,15 +320,6 @@ walkthrough:
           - { text: but need a hidden PQ key too }
           - { text: "{reception:pq-delegation}" }
       scene: { kind: coin, approach: pq-delegation }
-
-    - key: where-people-stand
-      tag: evidence
-      title: Where people stand
-      body:
-        - "{people:all} people have taken a position across the approaches, in {posts:all} posts. {most_people.name} draws the most: {most_people.for} for, {most_people.against} against."
-        - "{least_opposed.name} draws the fewest objections for its size: {least_opposed.against} of {least_opposed.people}."
-      callout: null
-      scene: { kind: dots }
 
     - key: scorecard
       tag: recap
