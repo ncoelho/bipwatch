@@ -207,6 +207,8 @@ export interface CoinScene {
   attacker: AttackerMode;
   attacks: { tileKey: string; d: string }[];
   crack: boolean;
+  /** The chain of blocks behind the coin: on the first step only, where it sets the scene. */
+  chain: boolean;
   hud: HudItem[];
 }
 
@@ -256,7 +258,7 @@ export function coinScene(spec: CoinSpec, paths: Map<string, PathDef>, approache
     kind: 'coin', moment, momentToggle: option, tiles,
     bus: xs.length > 1 ? { x1: xs[0]!, x2: xs.at(-1)! } : null,
     coin: { verdict: vk, look: VERDICT_LOOK[vk] },
-    wire, attacker, attacks, crack: !!fixed?.crack,
+    wire, attacker, attacks, crack: !!fixed?.crack, chain: false,
     hud: [
       { label: 'secp256k1', value: secp.label, tone: secp.tone },
       { label: 'Tripwire', ...wireHud[wire] },
@@ -399,11 +401,12 @@ export function buildWalkthrough(d: Debate, stances: DebateStance[]) {
     { label: 'Approaches', value: `${current(d).length} on the table`, tone: 'accent' },
     { label: 'People with a position', value: `${ctx.people} · ${ctx.posts} posts`, tone: 'layer' },
   ];
-  const steps: StepView[] = w.steps.map((s) => {
+  const steps: StepView[] = w.steps.map((s, i) => {
     let scene: StepView['scene'];
     if (s.scene.kind === 'coin') {
       const option = 'approach' in s.scene;
-      scene = { kind: 'coin', tripwire: coinScene(s.scene, paths, byId, 'tripwire'), broken: option ? coinScene(s.scene, paths, byId, 'broken') : null };
+      const coin = (m: 'tripwire' | 'broken') => ({ ...coinScene(s.scene as CoinSpec, paths, byId, m), chain: i === 0 });
+      scene = { kind: 'coin', tripwire: coin('tripwire'), broken: option ? coin('broken') : null };
     } else scene = { kind: s.scene.kind, hud: s.scene.kind === 'dots' ? evidenceHud : [] }; // the scorecard needs no counts above it
     const title = fill(s.title);
     return {
@@ -501,7 +504,7 @@ export function sceneSvg(s: CoinScene, label: string, prefix = 'wt'): string {
   return `<svg class="wt-svg" viewBox="0 0 ${LAYOUT.viewBox.w} ${LAYOUT.viewBox.h}" role="img" aria-label="${esc(label)}">` +
     `<defs>` +
     `<marker id="${prefix}-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FF8F45"/></marker></defs>` +
-    `<path d="M${LAYOUT.chain.map(pt).join('L')}" fill="none" stroke="#303036" stroke-width="3"/>${chain}` +
+    `<g data-r="chain" class="wt-fade" style="opacity:${on(s.chain)}"><path d="M${LAYOUT.chain.map(pt).join('L')}" fill="none" stroke="#303036" stroke-width="3"/>${chain}</g>` +
     arms.map((tr, i) => `<rect data-r="arm${i}" class="wt-move" x="0" y="-1" width="1" height="2" fill="#3F3F46" style="transform-origin:0 0;transform:${tr}"/>`).join('') +
     `<g data-r="wire" class="wt-fade" style="opacity:${on(s.wire !== 'none')}">${posts}` +
     `<path data-r="intact" class="wt-fade" d="M${W.x1} ${W.y}L${W.x2} ${W.y}" fill="none" stroke="#F5D76E" stroke-width="2.5" style="opacity:${on(s.wire === 'quiet')}"/>` +

@@ -89,6 +89,7 @@ export function mountWalkthrough(root: HTMLElement) {
     if (!svg) return;
     svg.setAttribute('aria-label', label);
     armTransforms(s.bus).forEach((tr, i) => style(r(`arm${i}`), { transform: tr }));
+    style(r('chain'), { opacity: s.chain ? '1' : '0' });
     style(r('wire'), { opacity: s.wire === 'none' ? '0' : '1' });
     style(r('intact'), { opacity: s.wire === 'quiet' ? '1' : '0' });
     style(r('snapped'), { opacity: s.wire === 'tripped' ? '1' : '0' });
