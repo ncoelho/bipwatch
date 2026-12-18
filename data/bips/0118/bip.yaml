@@ -13,7 +13,7 @@ requires: [340, 341, 342]
 spec:
   repo: bitcoin/bips
   path: bip-0118.mediawiki
-  revision: 24e96e870fffaa257b465ce1f0370c14aac588e8
-  synced: 2026-12-07
+  revision: 7f7946e4d1ee5c52472c5cee24cee221f6d4e4ba
+  synced: 2026-12-18
 bipwatch:
   tracked: false
