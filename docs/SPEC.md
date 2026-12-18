@@ -434,7 +434,7 @@ A small Cloudflare Worker that accepts a statement signed with nostr, PGP or BIP
 ### Also pending
 
 - Templates `idea`, `draft`, `deployed`, `closed`, and the consensus signaling module (plan: `docs/CONSENSUS.md`).
-- Deploy step in `build.yml` is built (Cloudflare Pages, wrangler) and on hold (owner, 2026-11-13: not ready to publish). It runs only when the repository variable `DEPLOY_ENABLED` is `true` and needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets; then the bipwatch.com custom domain.
+- Deploy step in `build.yml` (Cloudflare Pages, wrangler) is on: it runs when the repository variable `DEPLOY_ENABLED` is `true`, with the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets. The site is at bipwatch.com (custom domain since 2026-12-18); www and bipwatch.pages.dev redirect there (README, Deployment).
 - Choose the remaining two BIPs, and seed 353, 54 and 448 the same way as 352.
 - Replace the aggregator sources in the 352 seed with primary ones.
 - Review the 352 claims and needs scores (set `reviewed_by`).

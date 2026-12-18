@@ -39,7 +39,7 @@ site/  static pages + JSON API
 - LLM extraction (SPEC 6.2): the `stance` task (v2) ran over the ~1,580 archived documents about BIP 352 and its stances were merged (#3, #5), all pending review. A daily workflow that opens one pull request per tracked BIP with new stances is built and switched off (see Extraction below). Each is scoped to the proposal, one change to its text, or an implementation, so an ACK of an amendment is not shown as support for the BIP. The BIP 352 page shows them under "Who has taken a position". The pull-request bot that opens such PRs on its own is not built yet.
 
 **Not started**
-- Deployment is on hold until the project is ready. The deploy step exists but is switched off (see Deployment below).
+- The site is live at https://bipwatch.com, deployed to Cloudflare Pages on every push to `main` (see Deployment below).
 - The other initial BIPs (353, 54, 448, and two still to choose).
 - Stage templates other than `complete`, and the rest of the consensus signaling module (stakeholder groups, coverage, signed attestations).
 - Chain and network series for consensus BIPs; signed contribution intake.
@@ -82,17 +82,14 @@ npm is pinned to 11.21.1 (`packageManager` in `package.json`; Node 22's bundled 
 
 ## Deployment
 
-**On hold:** the project is not ready to be published. `build.yml` builds the site on every push to `main` and nightly; its deploy step is switched off.
+`build.yml` builds the site on every push to `main` and nightly, and uploads `site/dist` to Cloudflare Pages (project `bipwatch`) with `wrangler`. It deploys only when the repository variable `DEPLOY_ENABLED` is `true`, using the repository secrets `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` (a custom token with **Account · Cloudflare Pages · Edit**, limited to that account).
 
-The deploy step uploads `site/dist` to Cloudflare Pages (project `bipwatch`, created on the first deploy) with `wrangler`. To switch it on:
+The site is at `https://bipwatch.com`. The domain is registered at Namecheap with its DNS on Cloudflare (Namecheap points at Cloudflare's nameservers), which Pages needs to serve the bare domain. The other addresses send readers there:
 
-1. Add the repository secret `CLOUDFLARE_ACCOUNT_ID`: shown in the Cloudflare dashboard (Workers & Pages, right-hand column).
-2. Add the repository secret `CLOUDFLARE_API_TOKEN`: My Profile → API Tokens → Create token → custom token with **Account · Cloudflare Pages · Edit**, limited to that account.
-3. Add the repository variable `DEPLOY_ENABLED` with the value `true` (Settings → Secrets and variables → Actions → Variables). Without it nothing is published, even with the secrets in place; with it, missing secrets fail the build.
-4. Consider building every few hours instead of nightly, so the Sources section stays current on the live site.
+- **`www.bipwatch.com`**: a custom domain on the Pages project, redirected by a Redirect Rule on the `bipwatch.com` zone (the "Redirect from WWW to root" template: `https://www.*` → `https://${1}`, 301, query string kept).
+- **`bipwatch.pages.dev`**: redirected by an account-level Bulk Redirect (Bulk Redirects → create a list with source `bipwatch.pages.dev`, target `https://bipwatch.com`, status 301, and **Preserve query string**, **Subpath matching** and **Preserve path suffix** on; then a Bulk Redirect rule that uses the list). Preview deployments at `<hash>.bipwatch.pages.dev` are not redirected. A Pages Function would work too, but it would run on every request and count against the Functions quota.
 
-The site is then at `https://bipwatch.pages.dev`. For `bipwatch.com`, add it as a custom domain on the Pages project (Workers & Pages → bipwatch → Custom domains); Cloudflare sets the DNS record if the domain's DNS is on Cloudflare.
-
+## Public sentiment
 ## Public sentiment
 
 A debate with `public_sentiment: { open: true }` lets readers say which approach they lean to. They post on X with the debate's link, then paste the post's link into the form on the page. The endpoint `functions/api/sentiment.ts` (a Cloudflare Pages Function, deployed with the site) reads the post and opens a pull request through a GitHub App. The pull request merges itself once `validate` passes. Readers show in their own column under "Where people stand" and never count in the debate's positions. Plan: `docs/plans/public-sentiment.md`.
@@ -102,7 +99,7 @@ A debate with `public_sentiment: { open: true }` lets readers say which approach
 Setup, once, by the owner:
 
 1. Create a GitHub App (Settings → Developer settings → GitHub Apps). Turn the webhook off. Give it the repository permissions **Contents: write** and **Pull requests: write**, and install it on this repository only. Note its App ID and generate a private key.
-2. Create a Turnstile widget in Cloudflare (Turnstile → Add widget, domain `bipwatch.com`, managed mode).
+2. Create a Turnstile widget in Cloudflare (Turnstile → Add widget, managed mode) with the hostnames `bipwatch.com`, `www.bipwatch.com` and `bipwatch.pages.dev`.
 3. On the Cloudflare Pages project `bipwatch` (Settings → Variables and secrets), add the secrets `GITHUB_APP_ID`, `GITHUB_APP_PRIVATE_KEY` (the whole `.pem` file) and `TURNSTILE_SECRET`. Optionally bind a KV namespace as `SENTIMENT_KV` for a per-IP rate limit (20 tries an hour). Also consider a Cloudflare rate-limiting rule on `/api/sentiment`.
 4. Add the repository variable `TURNSTILE_SITE_KEY` (the widget's site key). The "Share your opinion" button shows only once it is set.
 5. Check that `main` allows auto-merge with `validate` as a required check, as the other bot pull requests use, and that merged branches are deleted.
@@ -189,7 +186,7 @@ A claim is reviewed when a person sets `provenance.reviewed_by` to their handle 
 - [x] Header sync with self-merging pull requests
 - [ ] LLM extractors behind a pull-request review queue (stance task and daily PR bot built; bot switched off; other tasks not yet)
 - [ ] Review of the BIP 352 claims
-- [ ] Deployment (workflow ready, on hold until the project is ready)
+- [x] Deployment (Cloudflare Pages, at bipwatch.com)
 - [x] Track the focus BIPs: 54, 448, 360, 352, 77, 353 + 321 (records; claims and needs assessments to come)
 - [ ] Chain and network series for consensus BIPs
 - [ ] Signed contribution intake
