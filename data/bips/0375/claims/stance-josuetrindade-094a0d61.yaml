@@ -1,0 +1,28 @@
+id: stance-josuetrindade-094a0d61
+bip: 375
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2389
+  title: "BIP-375: allow SIGHASH_DEFAULT, harden validator, regenerate vectors"
+statement: josuetrindade tested and approved the BIP 375 pull request that
+  allows SIGHASH_DEFAULT, hardens the reference validator and regenerates the
+  test vectors. They confirmed that all 77 vectors pass and that fees in the
+  regenerated vectors are reasonable.
+subject:
+  name: josuetrindade
+  type: person
+applies_to_version: 0.1.4
+source:
+  url: https://github.com/bitcoin/bips/pull/2389#issuecomment-7815230789
+  type: github
+  title: "BIP-375: allow SIGHASH_DEFAULT, harden validator, regenerate vectors"
+  date: 2026-12-17
+  retrieved: 2026-12-18
+  quote: tACK 60fdd3b.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null
