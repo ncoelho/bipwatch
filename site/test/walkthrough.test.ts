@@ -27,11 +27,11 @@ describe('walkthrough scenes (ecc-break)', () => {
 
   it('step 4: three tiles, the attacker spends through secp256k1', () => {
     const s = coin(4);
-    expect(s.tiles.map((t) => t.x)).toEqual([140, 300, 460]);
+    expect(s.tiles.map((t) => t.x)).toEqual([150, 300, 450]);
     expect(tile(s, 'secp').look.label).toBe('ATTACKER CAN SPEND');
     expect(tile(s, 'p521').look.label).toBe('SAFE');
     expect(tile(s, 'shrincs').look.label).toBe('SAFE');
-    expect(s.attacks).toEqual([{ tileKey: 'secp', d: 'M640 258V320H140V336' }]);
+    expect(s.attacks).toEqual([{ tileKey: 'secp', d: 'M640 258V320H150V346' }]);
   });
 
   it('step 5: the wire trips, the curve paths switch off', () => {
@@ -67,7 +67,7 @@ describe('walkthrough scenes (ecc-break)', () => {
   });
 
   it('step 10: Opt-in Tripwire has four tiles', () => {
-    expect(coin(10).tiles.map((t) => t.x)).toEqual([75, 225, 375, 525]);
+    expect(coin(10).tiles.map((t) => t.x)).toEqual([90, 230, 370, 510]);
   });
 
   it('the last step: the scorecard equals verdict() for every path each approach allows', () => {

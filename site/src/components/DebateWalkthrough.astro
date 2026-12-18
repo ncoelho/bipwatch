@@ -30,16 +30,17 @@ const reviewer = d.provenance.reviewed_by;
           </div>
         </div>
 
+        <div class="wt-hud" data-wt-hud>
+          {[0, 1, 2].map(() => (
+            <div class="wt-huditem" data-wt-huditem>
+              <span class="wt-cap" data-wt-hudlabel></span>
+              <span class="wt-hudvalue wt-enter" data-wt-hudvalue></span>
+            </div>
+          ))}
+        </div>
+
         <div class="wt-scene" data-wt-scene>
           <div class="wt-top">
-            <div class="wt-hud" data-wt-hud>
-              {[0, 1, 2].map(() => (
-                <div class="wt-huditem" data-wt-huditem>
-                  <span class="wt-cap" data-wt-hudlabel></span>
-                  <span class="wt-hudvalue wt-enter" data-wt-hudvalue></span>
-                </div>
-              ))}
-            </div>
             <div class="wt-moments" role="group" aria-label="Moment" data-wt-moments hidden>
               <button type="button" data-wt-moment="tripwire" aria-pressed="true">Tripwire trips</button>
               <button type="button" data-wt-moment="broken" aria-pressed="false">Quiet break</button>
@@ -189,14 +190,22 @@ const reviewer = d.provenance.reviewed_by;
   .wt .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 
   /* Scene card, with the HUD, toggle, callout and legend over the SVG. */
-  .wt-scene { position: relative; background: #0A0A0B; border-radius: 14px; overflow: hidden; flex: 1 1 auto; display: flex; flex-direction: column; }
-  .wt-svgwrap { margin: auto 0; }
+  /* The isometric grid covers the whole scene, not only the picture in it. */
+  .wt-scene { position: relative; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34.64' height='20'%3E%3Cpath d='M0 10L17.32 0L34.64 10L17.32 20Z' fill='none' stroke='%2318181B' stroke-width='1'/%3E%3C/svg%3E") 0 0 / 34.64px 20px, #0A0A0B; border-radius: 14px; overflow: hidden; flex: 1 1 auto; display: flex; flex-direction: column; }
+  /* The picture sits at the top of the scene, leaving the room below for the
+     callout. It rides up by its empty top band, --wt-lift SVG units, set per
+     step (a margin in % is of the width: units/900). */
+  .wt-svgwrap { --wt-lift: 20; margin: calc(var(--wt-lift) / -900 * 100%) 0 auto; transition: margin-top .45s var(--wt-ease); }
+  @media (prefers-reduced-motion: reduce) { .wt-svgwrap { transition: none; } }
   .wt-svg { display: block; width: 100%; height: auto; }
-  .wt-top { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-start; z-index: 2; pointer-events: none; }
+  .wt-top { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; align-items: flex-start; z-index: 2; pointer-events: none; }
   .wt-top > * { pointer-events: auto; }
   .wt-hud { display: flex; gap: 8px; flex-wrap: wrap; }
-  .wt-huditem { background: var(--panel); border: 1px solid var(--line-strong); border-bottom: 3px solid var(--wt-bar, var(--line-strong)); border-radius: 10px; padding: 8px 12px 7px; display: flex; flex-direction: column; gap: 3px; min-width: 132px; box-shadow: 0 8px 18px -6px rgba(0, 0, 0, .65); transition: border-color .45s ease; }
-  .wt-huditem[hidden], .wt-hud[hidden] { display: none; }
+  /* The state of the scene, one line per box, between the title and the picture.
+     A step with no state keeps the row's height, so the picture never jumps. */
+  .wt-huditem { background: var(--panel); border: 1px solid var(--line-strong); border-radius: 10px; padding: 7px 12px; display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+  .wt-huditem[hidden] { display: none; }
+  .wt-hud.wt-hud-empty { visibility: hidden; }
   .wt-hudvalue { font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--wt-ink, var(--fg)); transition: color .45s ease; }
   .wt-moments { margin-left: auto; display: flex; gap: 4px; background: var(--panel); border-radius: 10px; padding: 4px; }
   .wt-moments[hidden] { display: none; }
@@ -219,7 +228,7 @@ const reviewer = d.provenance.reviewed_by;
   .wt-scene.flat .wt-svgwrap, .wt-scene.flat .wt-bottom { display: none; }
 
   /* Dots and scorecard, in place of the SVG. */
-  .wt-dots, .wt-score { padding: 84px 24px 24px; display: flex; flex-direction: column; gap: 14px; min-height: 360px; box-sizing: border-box; flex: 1 1 auto; }
+  .wt-dots, .wt-score { padding: 24px; display: flex; flex-direction: column; gap: 14px; min-height: 360px; box-sizing: border-box; flex: 1 1 auto; }
   .wt-dots[hidden], .wt-score[hidden] { display: none; }
   .wt-key { display: flex; gap: 14px; flex-wrap: wrap; font: 11px var(--mono); color: var(--muted); }
   .wt-key span { display: inline-flex; gap: 6px; align-items: center; }
@@ -235,7 +244,7 @@ const reviewer = d.provenance.reviewed_by;
   .wt-dotname { flex: 0 0 170px; display: flex; flex-direction: column; gap: 2px; font-size: 14px; font-weight: 600; }
   .wt-dotsub { font: 400 11px var(--mono); color: var(--faint); }
   .wt-dotset { flex: 1 1 300px; display: flex; flex-wrap: wrap; gap: 4px; padding-top: 3px; }
-  .wt-score { padding: 84px 20px 22px; gap: 6px; }
+  .wt-score { padding: 20px 20px 22px; gap: 6px; }
   .wt-score ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
   .wt-scorehead, .wt-score li { display: flex; gap: 12px; align-items: center; }
   .wt-scorehead { padding: 0 12px; }
@@ -310,6 +319,7 @@ const reviewer = d.provenance.reviewed_by;
   .wt-enter.pre { opacity: 0; transform: translateY(6px); transition: none; }
   .wt-tile { transition: transform .55s var(--wt-ease); }
   .wt-col { transition: fill .45s ease, stroke .45s ease; }
+  .wt-tile [data-p='drop'] { transition: stroke .45s ease, d .55s var(--wt-ease); }
   .wt-fade { transition: opacity .4s ease; }
   .wt-tile.out { opacity: 0; transition: opacity .25s ease; }
   .wt-move { transition: transform .55s var(--wt-ease), opacity .3s ease; }
@@ -330,7 +340,11 @@ const reviewer = d.provenance.reviewed_by;
     .wt h2 { font-size: 22px; }
     .wt-card { padding: 16px; }
     .wt-top { position: static; padding: 12px 12px 0; }
-    .wt-huditem { min-width: 0; flex: 1 1 120px; }
+    .wt-top:not(:has(> :not([hidden]))) { display: none; }
+    /* One line on phones too: the boxes scroll sideways rather than wrap. */
+    .wt-hud { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
+    .wt-hud::-webkit-scrollbar { display: none; }
+    .wt-huditem { flex: none; padding: 6px 10px; gap: 8px; }
     .wt-moments { margin-left: 0; width: 100%; }
     .wt-moments button { flex: 1 1 0; }
     .wt-bottom { position: static; flex-direction: column-reverse; align-items: stretch; padding: 0 12px 12px; }
