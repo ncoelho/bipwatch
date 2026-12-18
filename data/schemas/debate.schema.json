@@ -639,6 +639,22 @@
             "type": "string",
             "maxLength": 200
           },
+          "superseded_by": {
+            "description": "When the authors replaced this approach with a revised one (another approach in this debate). Its positions stay as history; the page shows the newer one first.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["approach", "date"],
+            "properties": {
+              "approach": {
+                "type": "string"
+              },
+              "date": {
+                "description": "When the revision was posted.",
+                "type": "string",
+                "format": "date"
+              }
+            }
+          },
           "date": {
             "description": "When it was first posted.",
             "type": "string",

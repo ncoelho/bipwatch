@@ -16,7 +16,7 @@ import ReaderAvatar from './ReaderAvatar.astro';
 import ShareOpinion from './ShareOpinion.astro';
 import { zoneColor } from '../lib/walkthrough.ts';
 import { STANCE_LABEL } from '../lib/view.ts';
-import { GROUP, GROUP_CLS, GROUP_LABEL, GROUP_ORDER, day, groupClass, isPartial, split } from '../lib/debates.ts';
+import { GROUP, GROUP_CLS, GROUP_LABEL, GROUP_ORDER, current, day, groupClass, isPartial, split, successor } from '../lib/debates.ts';
 
 interface Props { debate: Debate; stances: DebateStance[]; order: Debate['approaches']; readers?: DebateReader[] }
 const { debate: d, stances, order, readers = [] } = Astro.props;
@@ -64,7 +64,7 @@ const anyPartial = rows.some((r) => r.people.some((p) => isPartial(p.latest)));
     )}
     {rows.map(({ a, t, people, readers: mine }) => (
       <div class="row">
-        <div class="rname"><a href={`#a-${a.id}`}>{a.name}</a><span class="rmeta">{t.people} {t.people === 1 ? 'person' : 'people'}</span></div>
+        <div class="rname"><a href={`#a-${a.id}`}>{a.name}</a><span class="rmeta">{t.people} {t.people === 1 ? 'person' : 'people'}{successor(d, a) && <> · replaced by {successor(d, a)!.name}</>}</span></div>
         <div class="dots">
           {people.map(({ latest }) => (
             <button type="button" class:list={['pdot', groupClass(latest.stance), { part: isPartial(latest) }]} data-item={latest.id} aria-pressed="false" aria-label={`${latest.subject.name}, ${STANCE_LABEL[latest.stance]}${partly(latest)}`} title={`${latest.subject.name}: ${STANCE_LABEL[latest.stance]}${partly(latest)}`}></button>
@@ -137,7 +137,7 @@ const anyPartial = rows.some((r) => r.people.some((p) => isPartial(p.latest)));
     {sharing && <button type="button" class="share" data-share-open hidden><span aria-hidden="true">+</span> Share your opinion</button>}
   </div>
   <PositionDialog />
-  {sharing && <ShareOpinion debate={d} order={order} zone={Object.fromEntries(order.map((a) => [a.id, zone(a)]))} counts={Object.fromEntries(order.map((a) => [a.id, readers.filter((r) => r.approach === a.id).length]))} />}
+  {sharing && <ShareOpinion debate={d} order={order.filter((a) => current(d).includes(a))} zone={Object.fromEntries(order.map((a) => [a.id, zone(a)]))} counts={Object.fromEntries(order.map((a) => [a.id, readers.filter((r) => r.approach === a.id).length]))} />}
 </section>
 )}
 

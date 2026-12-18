@@ -59,13 +59,22 @@ describe('walkthrough scenes (ecc-break)', () => {
     expect(coin(7, 'broken').attacks).toEqual([]);
   });
 
-  it('step 9: Opt-in Tripwire has four tiles', () => {
-    expect(coin(9).tiles.map((t) => t.x)).toEqual([75, 225, 375, 525]);
+  it('step 8: Waystone switches nothing off and keeps the coin safe in a quiet break', () => {
+    expect(coin(8).wire).toBe('none');
+    expect(coin(8).tiles.map((t) => t.look.label)).toEqual(['WORKS', 'WORKS', 'WORKS', 'WORKS']);
+    expect(coin(8, 'broken').coin.look.label).toBe('Safe');
+    expect(coin(8, 'broken').attacks).toEqual([]);
   });
 
-  it('step 12: the scorecard equals verdict() for every path each approach allows', () => {
+  it('step 10: Opt-in Tripwire has four tiles', () => {
+    expect(coin(10).tiles.map((t) => t.x)).toEqual([75, 225, 375, 525]);
+  });
+
+  it('the last step: the scorecard equals verdict() for every path each approach allows', () => {
     const paths = new Map(d.playground!.paths.map((p) => [p.key, p as PathDef]));
-    const withPg = d.approaches.filter((a) => a.playground);
+    // A replaced approach is history and stays off the scorecard.
+    const withPg = d.approaches.filter((a) => a.playground && !a.superseded_by);
+    expect(view.score.some((r) => r.id === 'joint')).toBe(false);
     expect(view.score.map((r) => r.id)).toEqual(withPg.map((a) => a.id));
     for (const a of withPg) {
       const defs = a.playground!.paths.map((k) => paths.get(k)!);
@@ -75,8 +84,21 @@ describe('walkthrough scenes (ecc-break)', () => {
       expect([row.tripwire.verdict, row.quiet.verdict]).toEqual([at('tripwire'), at('broken')]);
     }
     const row = (id: string) => view.score.find((r) => r.id === id)!;
-    expect([row('joint').tripwire.label, row('joint').quiet.label]).toEqual(['Moves via SHRINCS', 'Safe']);
+    expect([row('waystone').tripwire.label, row('waystone').quiet.label]).toEqual(['Works', 'Safe']);
     expect([row('hashcover').tripwire.label, row('hashcover').quiet.label]).toEqual(['Works', 'At risk']);
+  });
+});
+
+describe('a replaced approach', () => {
+  it('goes last in the stance dots, named with what replaced it', () => {
+    const joint = view.dots.find((r) => r.id === 'joint')!;
+    expect(joint.name).toBe('Core 10 design, replaced by Waystone');
+    expect(view.dots.at(-1)!.id).toBe('joint');
+  });
+  it('is left out of the names and counts of its position', () => {
+    const ctx = tokenContext(d, stances);
+    expect(resolveTokens('{names:never}', ctx)).toContain('Waystone');
+    expect(resolveTokens('{count:mandatory}', ctx)).toBe('0');
   });
 });
 

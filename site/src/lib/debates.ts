@@ -91,9 +91,38 @@ export const forksLabel = (f?: string) => f?.replace(/^One\b/, 'One fork').repla
  * discussion". The debate page gives the rest quieter cards.
  */
 export function mainApproaches(d: Debate, stances: DebateStance[], n = 3): Debate['approaches'] {
-  if (!stances.length) return d.approaches.filter((a) => a.reception !== 'little');
+  const live = current(d);
+  if (!stances.length) return live.filter((a) => a.reception !== 'little');
   const people = (id: string) => split(stances.filter((s) => s.approach === id)).people;
-  return [...d.approaches].sort((x, y) => people(y.id) - people(x.id)).slice(0, n);
+  return [...live].sort((x, y) => people(y.id) - people(x.id)).slice(0, n);
+}
+
+type Approach = Debate['approaches'][number];
+/** The approaches still on the table: not replaced by a revision. A replaced one keeps its positions, as history. */
+export const current = (d: Debate): Approach[] => d.approaches.filter((a) => !a.superseded_by);
+/** The approach that replaced `a`, if any. */
+export const successor = (d: Debate, a: Approach): Approach | undefined => (a.superseded_by ? d.approaches.find((x) => x.id === a.superseded_by!.approach) : undefined);
+/** The approach `a` revises, if any. */
+export const predecessor = (d: Debate, a: Approach): Approach | undefined => d.approaches.find((x) => x.superseded_by?.approach === a.id);
+
+/**
+ * How the people with a position on a replaced approach took its revision:
+ * of those who also have one on the new approach, how many are for it, and
+ * how many of them had objected to the old one. Latest position on each.
+ */
+export function carriedOver(stances: DebateStance[], oldId: string, newId: string) {
+  const before = split(stances.filter((s) => s.approach === oldId)).latest;
+  const after = split(stances.filter((s) => s.approach === newId)).latest;
+  const both = [...after.values()].filter((s) => before.has(s.subject.name));
+  const isFor = (s: DebateStance) => GROUP[s.stance] === 'for';
+  const wasAgainst = both.filter((s) => GROUP[before.get(s.subject.name)!.stance] === 'against');
+  return {
+    before: before.size,
+    both: both.length,
+    nowFor: both.filter(isFor).length,
+    wasAgainst: wasAgainst.length,
+    wasAgainstNowFor: wasAgainst.filter(isFor).length,
+  };
 }
 
 /**

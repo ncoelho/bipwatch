@@ -3,7 +3,7 @@ import { ideaGates, loadDebateStances, loadDebates, loadIdeaEvidence, loadIdeas,
 import SentimentBar from '../../components/SentimentBar.astro';
 import Base from '../../layouts/Base.astro';
 import { bipHref } from '../../lib/view.ts';
-import { day, isPending, split } from '../../lib/debates.ts';
+import { current, day, isPending, split } from '../../lib/debates.ts';
 import { DORMANT_DAYS, LAYER, STAGE, isActive, isDormant, numberHref } from '../../lib/ideas.ts';
 
 // Ideas before they have a BIP number (docs/plans/ideas.md): the debates
@@ -31,7 +31,7 @@ const people = (i: Idea) => act(i)?.people ?? 0;
 const mainOf = (slug: string) => {
   const d = debates.find((x) => x.slug === slug)!;
   const st = stances.get(slug)!;
-  return new Set([...d.approaches].sort((a, b) => split(st.filter((s) => s.approach === b.id)).people - split(st.filter((s) => s.approach === a.id)).people).slice(0, 3).map((a) => a.id));
+  return new Set([...current(d)].sort((a, b) => split(st.filter((s) => s.approach === b.id)).people - split(st.filter((s) => s.approach === a.id)).people).slice(0, 3).map((a) => a.id));
 };
 
 // Single ideas: those in a debate are shown there, so they are left out of
@@ -73,9 +73,9 @@ const ago = (d: string) => {
                 </div>
                 <h3>{d.title}</h3>
                 <p class="q">{d.question}</p>
-                <div class="track" style={`--cols: ${main.length}`} aria-label={`${d.approaches.length} approaches`}>
+                <div class="track" style={`--cols: ${main.length}`} aria-label={`${current(d).length} approaches`}>
                   {main.map((p, i) => {
-                    const here = d.approaches.filter((a) => a.position === p.key).sort((x, y) => Number(big.has(y.id)) - Number(big.has(x.id)));
+                    const here = current(d).filter((a) => a.position === p.key).sort((x, y) => Number(big.has(y.id)) - Number(big.has(x.id)));
                     return (
                       <div class:list={['stop', { first: i === 0, last: i === main.length - 1 }]} style={`--t: ${i / Math.max(1, main.length - 1)}`}>
                         <span class="lab">{p.label}</span>
@@ -92,7 +92,7 @@ const ago = (d: string) => {
                     );
                   })}
                 </div>
-                <span class="more">{d.approaches.length} approaches compared →</span>
+                <span class="more">{current(d).length} approaches compared →</span>
               </a>
             </li>
           );

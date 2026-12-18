@@ -10,7 +10,7 @@
  */
 import type { Debate, DebateStance, DebateWalkthrough, WalkthroughScene, WalkthroughTone } from '@bipwatch/data';
 import { pathStatus, verdict, type PathDef, type Status, type Tripwire, type Verdict } from './playground.ts';
-import { GROUP, isPartial, mainApproaches, split } from './debates.ts';
+import { GROUP, current, isPartial, mainApproaches, split, successor } from './debates.ts';
 
 /* ------------------------------------------------------------------ */
 /* Types and looks                                                     */
@@ -277,7 +277,7 @@ export function tokenContext(d: Debate, stances: DebateStance[]) {
     const latest = [...t.latest.values()];
     return [a.id, { people: t.people, for: latest.filter((s) => FOR.has(s.stance)).length, against: t.against.n, againstPart: t.against.partial }];
   }));
-  const ranked = d.approaches.map((a) => ({ a, t: tally.get(a.id)! }));
+  const ranked = current(d).map((a) => ({ a, t: tally.get(a.id)! }));
   const most = [...ranked].sort((x, y) => y.t.people - x.t.people)[0];
   const least = ranked
     .filter((r) => r.t.people >= 10)
@@ -300,7 +300,7 @@ export function resolveTokens(text: string, c: TokenContext): string {
   return text.replace(TOKEN, (all, name: string, arg?: string) => {
     const ap = arg ? c.d.approaches.find((a) => a.id === arg) : undefined;
     const t = ap ? c.tally.get(ap.id)! : undefined;
-    const atPos = arg ? c.d.approaches.filter((a) => a.position === arg) : [];
+    const atPos = arg ? current(c.d).filter((a) => a.position === arg) : [];
     const v: string | number | undefined = (() => {
       switch (name) {
         case 'name': return ap?.name;
@@ -341,9 +341,11 @@ export function dotRows(d: Debate, stances: DebateStance[]) {
     const dots = [...t.latest.values()]
       .map((s): DotKind => (GROUP[s.stance] === 'against' ? (isPartial(s) ? 'part' : 'against') : GROUP[s.stance] as DotKind))
       .sort((x, y) => DOT_ORDER.indexOf(x) - DOT_ORDER.indexOf(y));
-    return { id: a.id, name: a.name, people: t.people, for: dots.filter((x) => x === 'for').length, dots };
+    const next = successor(d, a);
+    return { id: a.id, name: next ? `${a.name}, replaced by ${next.name}` : a.name, people: t.people, for: dots.filter((x) => x === 'for').length, dots, replaced: !!next };
   }).filter((r) => r.people > 0);
-  const rank = (id: string) => (main.includes(id) ? main.indexOf(id) : main.length);
+  // A replaced approach goes last: its positions are history.
+  const rank = (id: string) => (main.includes(id) ? main.indexOf(id) : d.approaches.find((a) => a.id === id)?.superseded_by ? main.length + 1 : main.length);
   return rows.sort((x, y) => rank(x.id) - rank(y.id) || y.people - x.people);
 }
 
@@ -377,7 +379,7 @@ export function buildWalkthrough(d: Debate, stances: DebateStance[]) {
   const ctx = tokenContext(d, stances);
   const fill = (s: string) => resolveTokens(s, ctx);
   const evidenceHud: HudItem[] = [
-    { label: 'Approaches', value: `${d.approaches.length} on the table`, tone: 'accent' },
+    { label: 'Approaches', value: `${current(d).length} on the table`, tone: 'accent' },
     { label: 'People with a position', value: `${ctx.people} · ${ctx.posts} posts`, tone: 'layer' },
   ];
   const steps: StepView[] = w.steps.map((s) => {
@@ -401,7 +403,8 @@ export function buildWalkthrough(d: Debate, stances: DebateStance[]) {
     const i = main.findIndex((p) => p.key === key);
     return i < 0 ? null : i / Math.max(1, main.length - 1);
   };
-  const score = scorecard(lite, paths).map((r) => ({ ...r, zone: zoneColor(tOf(r.position)) }));
+  // The scorecard compares what is on the table, so a replaced approach is left out.
+  const score = scorecard(lite.filter((a) => !d.approaches.find((x) => x.id === a.id)?.superseded_by), paths).map((r) => ({ ...r, zone: zoneColor(tOf(r.position)) }));
   return {
     title: fill(w.title),
     subtitle: fill(w.subtitle),

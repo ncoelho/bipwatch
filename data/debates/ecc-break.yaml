@@ -1,5 +1,5 @@
 # A debate: one problem and the competing ideas that answer it, for /ideas/.
-# Model-written from the archive (Delving Bitcoin and bitcoin-dev, 3 to 14 Dec
+# Model-written from the archive (Delving Bitcoin and bitcoin-dev, 3 to 18 Dec
 # 2026); every quote was checked against the archive by `npm run debate-quotes`.
 # Pending review until provenance.reviewed_by is set.
 slug: ecc-break
@@ -12,9 +12,11 @@ summary: >-
   scripts (as in BIP 360) and a hash-based signature scheme, SHRINCS. They
   disagree on whether to add a bigger elliptic curve, whether plain secp256k1
   stays allowed in the new output type, and whether elliptic-curve spending in
-  it should be switched off later.
+  it should be switched off later. On 17 Dec the authors of the most discussed
+  design replaced it with Waystone, which drops the switch-off but still never
+  allows secp256k1 on its own.
 started: 2026-12-03
-updated: 2026-12-16
+updated: 2026-12-18
 related_bips: [340, 341, 360, 361]
 context:
   - label: Joint statement on post-quantum signature prioritization
@@ -37,6 +39,7 @@ threads:
   - https://gnusha.org/pi/bitcoindev/42973529-dda2-4f6f-bb10-a7e1006369dbn@googlegroups.com/
   - https://delvingbitcoin.org/t/hiding-pqc-delegation-in-ec-private-keys/3665/1
   - https://delvingbitcoin.org/t/tripwire-vault-an-application-layer-opt-in-mechanism-for-disabling-ecc-spending-paths/3698/1
+  - https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/1
 spectrum:
   label: What happens to elliptic-curve spending in the new output type
   from: Wallets decide
@@ -87,6 +90,9 @@ playground:
     - key: secp-shrincs
       name: secp + SHRINCS
       kind: hybrid
+    - key: p521-shrincs
+      name: P-521 + SHRINCS
+      kind: hybrid
     - key: shrincs
       name: SHRINCS
       kind: hash
@@ -128,7 +134,7 @@ walkthrough:
     - { text: Why one curve matters for every coin, after: one-curve }
     - { text: What every proposal already agrees on, after: new-output }
     - { text: "What a Tripwire does, and what it can't", after: quiet-break }
-    - { text: Four ways to answer it, after: hide-second-key }
+    - { text: The ways to answer it, after: hide-second-key }
     - { text: Where people stand, after: where-people-stand }
   steps:
     - key: one-curve
@@ -226,8 +232,8 @@ walkthrough:
       title: Switch it off for everyone
       approach: joint
       body:
-        - The Core 10 design adds P-521 for small signatures and keeps SHRINCS as the permanent base. Elliptic-curve paths are expected to switch off, by a Tripwire or a later soft fork, and plain secp256k1 is only allowed paired with P-521.
-        - "{people:joint} people have a position on it: {for:joint} for, {against:joint} against, {against_part:joint} of them against a part, not the whole. The mandatory Tripwire draws the strongest objections."
+        - The first Core 10 design, posted on 7 Dec, added P-521 for small signatures and kept SHRINCS as the permanent base. Elliptic-curve paths were expected to switch off, by a Tripwire or a later soft fork, and plain secp256k1 was only allowed paired with P-521.
+        - "{people:joint} people took a position on it: {for:joint} for, {against:joint} against, {against_part:joint} of them against a part, not the whole. The mandatory Tripwire drew the strongest objections, and on 17 Dec its authors dropped it."
       quote:
         text: "The goal is getting to move off secp256k1. That won't happen by giving an option to keep using it."
         by: sipa
@@ -237,8 +243,27 @@ walkthrough:
         lines:
           - { text: switched off for everyone, mark: key }
           - { text: no plain secp256k1 path }
-          - { text: "{people:joint} people: {for:joint} for, {against:joint} against" }
+          - { text: "replaced by {name:waystone} on 17 Dec" }
       scene: { kind: coin, approach: joint }
+
+    - key: pair-not-switch
+      tag: option
+      title: Never switch it off, never use secp256k1 alone
+      approach: waystone
+      body:
+        - "Waystone is the same group's revision. It keeps P-521 and SHRINCS but drops the Tripwire, so nothing switches off. secp256k1 can only be added on top of another key, never used on its own, so a quiet break of secp256k1 alone cannot take the coin."
+        - "{people:waystone} people have a position on it so far: {for:waystone} for, {against:waystone} against."
+      quote:
+        text: The most important change is the removal of Tripwire and expected disabling.
+        by: sipa
+        url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/1
+      callout:
+        title: "{name:waystone}"
+        lines:
+          - { text: never switched off, mark: key }
+          - { text: secp256k1 only on top of another key }
+          - { text: "{people:waystone} people: {for:waystone} for, {against:waystone} against" }
+      scene: { kind: coin, approach: waystone }
 
     - key: never-switch-off
       tag: option
@@ -319,6 +344,7 @@ approaches:
     name: Core 10 design
     by: [AntoineP, Andrew, Cory, Greg, Jonas, Matt, Michael, Murch, Pieter, Tim]
     by_note: Posted by AntoineP; the post names the co-authors by first name only.
+    superseded_by: {approach: waystone, date: 2026-12-17}
     date: 2026-12-07
     url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/1
     summary: >-
@@ -410,6 +436,111 @@ approaches:
       blocked:
         secp: Plain secp256k1 is only allowed paired with P-521 here.
       tripwire: all
+  - id: waystone
+    name: Waystone
+    by: [sipa]
+    by_note: Posted by sipa as the revision of the Core 10 design; the post says "we" and names no co-authors.
+    date: 2026-12-17
+    url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/1
+    summary: >-
+      The Core 10 group's revision of their design. It drops the Tripwire and
+      any expected switch-off. The new output type has one kind of script leaf,
+      and every public key in it carries a prefix byte choosing P-521, SHRINCS,
+      a P-521 + SHRINCS hybrid, or any of those with secp256k1 added. A SHRINCS
+      backup is allowed but no longer required. secp256k1 is never allowed on
+      its own, so an address in the new output type means safe against a
+      weakened secp256k1. An opt-in Tripwire could come later, in a separate
+      soft fork.
+    parts:
+      - id: no-secp
+        label: No secp256k1 on its own
+        text: >-
+          That secp256k1 can only be added on top of P-521, SHRINCS or their
+          hybrid, never used alone in the new output type. Objections that want
+          a secp256k1-only spend path are about this part.
+      - id: p521
+        label: P-521 curve
+        text: >-
+          The choice of the NIST P-521 curve, or adding a second curve at all.
+      - id: shrincs
+        label: SHRINCS
+        text: >-
+          SHRINCS as the post-quantum signature: its age, the size of its
+          stateless signatures, or its stateful part.
+      - id: hybrids
+        label: Fixed hybrid key types
+        text: >-
+          Six key types chosen by a prefix byte, with hybrids fixed in
+          consensus, instead of separate key types combined in scripts.
+      - id: no-switch-off
+        label: No switch-off
+        text: >-
+          Dropping the Tripwire and any expected switch-off of elliptic-curve
+          spending. Objections that want elliptic curves switched off, or a
+          way to retire old cryptography, are about this part.
+    position: never
+    values:
+      disabling: Never; an opt-in Tripwire may come in a later fork
+      secp256k1: Only added on top of another key type
+      curve: P-521
+      forks: One
+    levels: {disabling: 0, secp256k1: 1, curve: 2}
+    path:
+      today:
+        text: P-521, SHRINCS or both together, each optionally with secp256k1 added; no secp256k1 alone
+        short: "P-521, SHRINCS or both; secp256k1 only as an extra"
+        level: ok
+        quote:
+          text: This does not include an option for standalone secp256k1.
+          url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/1
+          by: sipa
+      tripwire:
+        text: No Tripwire in this proposal; nothing switches off
+        short: "No Tripwire: nothing switches off"
+        level: ok
+        quote:
+          text: Thus, in the interest of making progress on the core proposal itself, we drop Tripwire entirely from it.
+          url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/1
+          by: sipa
+      broken:
+        text: secp256k1 never stands alone; coins stay safe while P-521 or SHRINCS holds
+        short: "Safe: secp256k1 never stands alone"
+        level: ok
+        quote:
+          text: 'any address starting with "bc1z" will mean "safe against a weakened secp256k1".'
+          url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/1
+          by: sipa
+    reception: supportive
+    reception_note: >-
+      Early replies welcome dropping the Tripwire. Most objections are about
+      one part, leaving out secp256k1 on its own; a few regret losing any
+      switch-off, and some still distrust P-521.
+    quotes:
+      - text: The most important change is the removal of Tripwire and expected disabling.
+        by: sipa
+        url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/1
+        stance: describes
+      - text: I fully support Waystone as proposed.
+        by: jla
+        url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/29
+        stance: for
+      - text: NACK on banning standalone k1.
+        by: darioAnongba
+        url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/8
+        stance: against
+      - text: removing the tripwire and doubling down on ECC is a reckless decision
+        by: panicfarm
+        url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/27
+        stance: against
+      - text: Now can we drop the silliness with mandatory key hybrids
+        by: reardencode
+        url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/12
+        stance: against
+    playground:
+      paths: [p521, p521-secp, p521-shrincs, shrincs]
+      blocked:
+        secp: secp256k1 is only allowed added on top of another key type here.
+      tripwire: none
   - id: hashcover
     name: Hashcover
     by: [jamesob, reardencode, jonatack, rijndael, portlandhodl]
@@ -894,12 +1025,16 @@ settled:
       by: joostjager
       url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/140
 open:
-  - text: Whether elliptic-curve spending in the new output type is switched off, for everyone, by opt-in, or never.
+  - text: Whether elliptic-curve spending in the new output type is switched off, for everyone, by opt-in, or never. Since 17 Dec the most discussed design, now Waystone, switches nothing off.
     quote:
       text: It isn't a security mechanism in itself, as no adversary is going to trip it.
       by: sipa
       url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/1
-  - text: Whether plain secp256k1 is allowed on its own in the new output type.
+  - text: Whether plain secp256k1 is allowed on its own in the new output type. It is now the main split on Waystone.
+    quote:
+      text: NACK on banning standalone k1.
+      by: darioAnongba
+      url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/8
   - text: Which bigger curve, if any, P-521, bk383/bk511 or Decaf448.
   - text: One soft fork or several, and how fast.
   - text: How mature SHRINCS is, given its security analysis is recent.
