@@ -1,0 +1,27 @@
+id: stance-jonatack-69845937
+bip: 375
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2389
+  title: "BIP-375: allow SIGHASH_DEFAULT, harden validator, regenerate vectors"
+statement: Jon Atack tested and approved a pull request amending BIP 375 that
+  allows SIGHASH_DEFAULT, hardens the reference validator and regenerates the
+  test vectors, offering only minor follow-up nits.
+subject:
+  name: jonatack
+  type: person
+applies_to_version: 0.1.4
+source:
+  url: https://github.com/bitcoin/bips/pull/2389#pullrequestreview-6401462152
+  type: github
+  title: "BIP-375: allow SIGHASH_DEFAULT, harden validator, regenerate vectors"
+  date: 2026-12-17
+  retrieved: 2026-12-18
+  quote: tACK 60fdd3b
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-18
+  reviewed_by: null
