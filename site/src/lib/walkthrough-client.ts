@@ -136,14 +136,14 @@ export function mountWalkthrough(root: HTMLElement) {
   }
 
   function hud(items: HudItem[]) {
-    $('[data-wt-hud]').hidden = !items.length;
+    $('[data-wt-hud]').classList.toggle('wt-hud-empty', !items.length);
+    if (!items.length) return; // keep the last boxes, invisible, so the row holds its height
     $$('[data-wt-huditem]').forEach((el, i) => {
       const it = items[i];
       el.hidden = !it;
       if (!it) return;
       el.querySelector('[data-wt-hudlabel]')!.textContent = it.label;
       el.querySelector('[data-wt-hudvalue]')!.textContent = it.value;
-      el.style.setProperty('--wt-bar', TONE[it.tone].bar);
       el.style.setProperty('--wt-ink', TONE[it.tone].ink);
     });
   }
