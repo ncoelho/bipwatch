@@ -1,0 +1,26 @@
+id: objection-juwhankim-aae27eee
+bip: 39
+kind: objection
+status: addressed
+area: design
+part_of: korean wordlist
+statement: Reduce the many ~hada verb forms in the proposed Korean wordlist, for
+  example by using the bare nouns instead, to avoid confusion and repetition.
+subject:
+  name: juwhankim
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/544#issuecomment-305358513
+  type: github
+  title: Create korean.txt
+  date: 2017-06-01
+  retrieved: 2026-12-19
+  quote: Also, there's a lot of ~hada words, which I understand is similar to
+    ~suru in Japanese. These words tend to be of a noun + suru = "do the noun"
+    type verb, so maybe removing the hada and just using the noun might be good.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

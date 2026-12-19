@@ -1,0 +1,25 @@
+id: objection-btcdrak-e9496cb8
+bip: 39
+kind: objection
+status: addressed
+area: writing
+statement: State the allowed entropy and mnemonic length limits explicitly in
+  the BIP 39 text, rather than relying on unwritten author intent to declare
+  longer mnemonics non-compliant.
+subject:
+  name: BtcDrak
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/471#issuecomment-258409996
+  type: github
+  title: "BIP39: mention hard limit of 1024 bytes"
+  date: 2016-11-04
+  retrieved: 2026-12-19
+  quote: the written specification is the specification, you can't declare the
+    specification is whatever you _intended_ but didn't write down
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

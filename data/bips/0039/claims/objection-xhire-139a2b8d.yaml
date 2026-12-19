@@ -1,0 +1,24 @@
+id: objection-xhire-139a2b8d
+bip: 39
+kind: objection
+status: addressed
+area: writing
+part_of: czech wordlist
+statement: Remove the word "peleton" from the proposed Czech wordlist, since the
+  normative reference marks it as an incorrect form.
+subject:
+  name: xHire
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/493#issuecomment-276295302
+  type: github
+  title: Czech wordlist for BIP0039
+  date: 2017-01-31
+  retrieved: 2026-12-19
+  quote: even referenced SSJČ states that "peleton" is incorrect form
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

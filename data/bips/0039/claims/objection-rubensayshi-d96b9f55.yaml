@@ -1,0 +1,26 @@
+id: objection-rubensayshi-d96b9f55
+bip: 39
+kind: objection
+status: addressed
+area: design
+statement: Resolve the objection that turning the 128-256 bit entropy
+  recommendation into a hard restriction retroactively breaks users who
+  generated mnemonics with more than 256 bits of entropy.
+subject:
+  name: rubensayshi
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/472#issuecomment-258793598
+  type: github
+  title: "BIP39: 'recommended size' -> 'allowed size'"
+  date: 2016-11-07
+  retrieved: 2026-12-19
+  quote: people have been using it with more than 256 bits of entropy, thinking
+    that they are compatible with BIP39 and their seeds will (forever) be
+    interoperable with other BIP39 compatible wallets.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: objection-afk11-5fd7c2fb
+bip: 39
+kind: objection
+status: addressed
+area: design
+statement: Decide whether the 128-256 bit entropy range is a hard limit or only
+  a recommendation, given that existing wallets such as Haskoin and GreenAddress
+  already accept larger mnemonics.
+subject:
+  name: afk11
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/471#issuecomment-257932236
+  type: github
+  title: "BIP39: mention hard limit of 1024 bytes"
+  date: 2016-11-02
+  retrieved: 2026-12-19
+  quote: I know if this is to be taken as written, wallets are already not
+    compatible. (haskoin, greenaddress..)
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

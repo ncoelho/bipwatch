@@ -1,0 +1,24 @@
+id: objection-rubensayshi-2ba499b0
+bip: 39
+kind: objection
+status: addressed
+area: engineering
+statement: Make the reference implementation enforce the 128-256 bit entropy
+  limits, since it accepted sizes outside the recommended range.
+subject:
+  name: rubensayshi
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/471#issuecomment-258412533
+  type: github
+  title: "BIP39: mention hard limit of 1024 bytes"
+  date: 2016-11-04
+  retrieved: 2026-12-19
+  quote: even the reference implementation itself does not limit itself to the
+    recommended sizes.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

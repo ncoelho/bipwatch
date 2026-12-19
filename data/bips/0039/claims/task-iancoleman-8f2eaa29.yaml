@@ -1,0 +1,24 @@
+id: task-iancoleman-8f2eaa29
+bip: 39
+kind: task
+status: open
+area: writing
+part_of: korean wordlist
+statement: Document the word separator convention for Korean mnemonics in the
+  BIP 39 wordlists document.
+subject:
+  name: iancoleman
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/570#issuecomment-372163403
+  type: github
+  title: Add Korean Wordlist
+  date: 2018-03-12
+  retrieved: 2026-12-19
+  quote: There is no mention of this in the [bip39 wordlists document]
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

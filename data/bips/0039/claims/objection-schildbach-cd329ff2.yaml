@@ -1,0 +1,26 @@
+id: objection-schildbach-cd329ff2
+bip: 39
+kind: objection
+status: addressed
+area: design
+statement: Resolve the objection that changing BIP 39's entropy size from a
+  recommended range to a hard allowed range of 128-256 bits is a non-trivial
+  retroactive change to an accepted BIP.
+subject:
+  name: schildbach
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/472#issuecomment-258794458
+  type: github
+  title: "BIP39: 'recommended size' -> 'allowed size'"
+  date: 2016-11-07
+  retrieved: 2026-12-19
+  quote: Afaik, accepted BIPs can't be changed, even by the original authors.
+    Trivial changes like fixing typos may be an exception, but this doesn't
+    sound like a trivial change.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: objection-afk11-f65964c2
+bip: 39
+kind: objection
+status: addressed
+area: design
+statement: Decide whether restricting the entropy size to 128-256 bits, instead
+  of only recommending it, is acceptable given that existing implementations
+  interpreted the spec as allowing longer mnemonics.
+subject:
+  name: afk11
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/472#issuecomment-259633823
+  type: github
+  title: "BIP39: 'recommended size' -> 'allowed size'"
+  date: 2016-11-10
+  retrieved: 2026-12-19
+  quote: TREZOR has a strong interest in BIP39 being 128-256 bits only, but I'd
+    suggest you search Github yourself and see how people interpreted your spec.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

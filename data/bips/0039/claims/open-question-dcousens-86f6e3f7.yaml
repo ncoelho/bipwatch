@@ -1,0 +1,23 @@
+id: open-question-dcousens-86f6e3f7
+bip: 39
+kind: open-question
+status: addressed
+area: writing
+statement: State explicitly in the spec that ENT must be between 128 and 256
+  bits, and say whether only 128, 160, 192, 224 and 256 bits are valid.
+subject:
+  name: dcousens
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/472#issuecomment-258254636
+  type: github
+  title: "BIP39: 'recommended size' -> 'allowed size'"
+  date: 2016-11-03
+  retrieved: 2026-12-19
+  quote: if `[128, 160, 192, 224, 256]` are the only suitable options or not.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

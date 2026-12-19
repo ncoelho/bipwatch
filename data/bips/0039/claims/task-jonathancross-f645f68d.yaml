@@ -1,0 +1,23 @@
+id: task-jonathancross-f645f68d
+bip: 39
+kind: task
+status: open
+area: writing
+part_of: russian wordlist
+statement: Normalize the proposed Russian wordlist to UTF-8 NFKD as BIP 39 requires.
+subject:
+  name: jonathancross
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/432#issuecomment-290437834
+  type: github
+  title: "BIP39: Adds Russian word list"
+  date: 2017-03-30
+  retrieved: 2026-12-19
+  quote: Seems this still needs to be normalized?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

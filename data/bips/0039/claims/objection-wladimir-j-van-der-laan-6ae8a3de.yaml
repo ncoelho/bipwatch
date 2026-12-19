@@ -1,0 +1,26 @@
+id: objection-wladimir-j-van-der-laan-6ae8a3de
+bip: 39
+kind: objection
+status: addressed
+area: design
+statement: Resolve the objection that turning the 128-256 bit entropy size from
+  a recommendation into a hard restriction years after deployment is wrong and
+  should instead be done in a new BIP, or at most by documenting the 8192-bit
+  limit.
+subject:
+  name: Wladimir J. van der Laan
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/472#issuecomment-258815644
+  type: github
+  title: "BIP39: 'recommended size' -> 'allowed size'"
+  date: 2016-11-07
+  retrieved: 2026-12-19
+  quote: Changing a recommendation to a hard restriction so long after the fact is
+    wrong.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

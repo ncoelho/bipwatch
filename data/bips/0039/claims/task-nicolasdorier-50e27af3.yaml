@@ -1,0 +1,24 @@
+id: task-nicolasdorier-50e27af3
+bip: 39
+kind: task
+status: open
+area: testing
+part_of: french wordlist
+statement: Add a BIP 39 test vector for the French wordlist that would catch
+  errors such as the two being fixed.
+subject:
+  name: NicolasDorier
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/622#issuecomment-356802855
+  type: github
+  title: Fix two errors in the BIP 39 French wordlist
+  date: 2018-01-11
+  retrieved: 2026-12-19
+  quote: would be nice to add a test vector.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

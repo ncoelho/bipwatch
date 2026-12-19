@@ -1,0 +1,24 @@
+id: objection-paveljanik-06ca4e76
+bip: 39
+kind: objection
+status: addressed
+area: review
+part_of: czech wordlist
+statement: Correct or replace the misspelled or non-standard entries "nynfa",
+  "orchest" and "peleton" in the proposed Czech wordlist.
+subject:
+  name: paveljanik
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/493#issuecomment-276286370
+  type: github
+  title: Czech wordlist for BIP0039
+  date: 2017-01-31
+  retrieved: 2026-12-19
+  quote: Is "nynfa" Czech word? orchest? peleton?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

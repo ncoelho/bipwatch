@@ -1,0 +1,25 @@
+id: objection-sjors-provoost-782fe198
+bip: 39
+kind: objection
+status: addressed
+area: design
+statement: Address the vendor lock-in risk of adding new wordlist languages that
+  only a few wallets support, since mnemonics should remain importable decades
+  later.
+subject:
+  name: Sjors Provoost
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/432#issuecomment-312235647
+  type: github
+  title: "BIP39: Adds Russian word list"
+  date: 2017-06-30
+  retrieved: 2026-12-19
+  quote: If a new language is only supported by a small number of wallets, this
+    could lead to (unintended) vendor-lockin.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

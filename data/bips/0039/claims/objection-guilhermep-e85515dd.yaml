@@ -1,0 +1,25 @@
+id: objection-guilhermep-e85515dd
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: portuguese wordlist
+statement: Revise the Brazilian Portuguese wordlist so it shares no words with
+  the other BIP 39 wordlists, so the language can still be detected from a
+  single word.
+subject:
+  name: guilhermep
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/654#issuecomment-386415502
+  type: github
+  title: Add brazilian portuguese wordlist to BIP39
+  date: 2018-05-03
+  retrieved: 2026-12-19
+  quote: I think this list should not contain words in common with the other wordlists
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null
