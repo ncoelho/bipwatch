@@ -1,0 +1,28 @@
+id: objection-specter1-1e1fbaef
+bip: 360
+kind: objection
+status: open
+area: design
+part_of: waystone
+statement: Resolve the objection that allowing standalone secp256k1 leaves under
+  P2MR signals they are safe and, being cheaper and simpler than SHRINCS, would
+  likely become the default in wallets; consider restricting them at the
+  protocol level.
+subject:
+  name: Specter1
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/71
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-18
+  retrieved: 2026-12-19
+  quote: By including standalone secp256k1 in P2MR, aren’t we implicitly telling
+    both wallet developers and users that we consider it secure enough to
+    deploy?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

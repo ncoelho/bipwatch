@@ -1,0 +1,27 @@
+id: objection-oren-z0-8e6a8607
+bip: 360
+kind: objection
+status: open
+area: design
+part_of: waystone
+statement: Reconsider Waystone's ban on secp256k1-only signers in P2MR multisig
+  setups where other signers already use secp521r1, for example by allowing
+  padded secp256k1 keys.
+subject:
+  name: oren-z0
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/80
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-18
+  retrieved: 2026-12-19
+  quote: you might still find it unnecessarily restrictive to disallow
+    secp256k1-only signers in a multisig setup, where one or more signers
+    already use secp521r1
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null
