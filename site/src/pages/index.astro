@@ -379,7 +379,8 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
 
 <style>
   .home { display: flex; flex-direction: column; }
-  .top { display: flex; flex-direction: column; gap: 12px; }
+  .top { display: flex; flex-direction: column; gap: 12px; padding-top: 40px; }
+  @media (max-width: 640px) { .top { padding-top: 20px; } }
   h1 { font-size: clamp(38px, 6vw, 60px); font-weight: 650; letter-spacing: -0.03em; line-height: 1.02; }
   .yr { font-weight: 500; color: var(--faint); font-size: 0.82em; letter-spacing: -0.04em; }
   .empty { margin-top: 24px; padding: 16px 18px; border-radius: 14px; background: var(--panel); color: var(--muted); }
@@ -435,6 +436,10 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
   .sname { font-size: 13.5px; color: var(--muted); }
   .story h2 { font-size: 36px; line-height: 1.12; letter-spacing: -0.025em; max-width: 720px; }
   .slead { color: var(--muted); font-size: 16px; max-width: 660px; }
+  /* Room above the lead title and below its question (the column's gap is 16px). */
+  .story h2 { margin-top: 18px; }
+  .story .q { margin-bottom: 18px; }
+  @media (max-width: 640px) { .story h2 { margin-top: 10px; } .story .q { margin-bottom: 10px; } }
   .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
   .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 12px; background: var(--card); color: var(--fg); text-decoration: none; font-size: 14px; transition: background-color 160ms ease, color 160ms ease; }
   .btn:hover { background: var(--hover); }
