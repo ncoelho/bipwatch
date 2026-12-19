@@ -1,0 +1,27 @@
+id: task-slush0-22afd072
+bip: 39
+kind: task
+status: addressed
+area: testing
+part_of: ukrainian wordlist
+statement: Make the proposed Ukrainian wordlist pass the BIP 39 validation
+  script (e.g. uniqueness of first four letters), fixing the script for UTF-8 if
+  needed, before it can be added.
+subject:
+  name: slush0
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/442#issuecomment-249308745
+  type: github
+  title: "BIP39: Added ukrainian wordlist"
+  date: 2016-09-23
+  retrieved: 2026-12-19
+  quote: Maybe it will need fixes for UTF-8 (eventually slight rewrite for python3
+    which handle UTF much better), but passing such tests is needed for adding
+    into BIP.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: objection-ubunteroz-1301b8ce
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: indonesian wordlist
+statement: Replace non-root (affixed) words in the proposed Indonesian wordlist,
+  such as peperangan or menyebabkan, with root forms to avoid confusion.
+subject:
+  name: ubunteroz
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/621#issuecomment-392342558
+  type: github
+  title: Add bip39 Indonesian wordlist
+  date: 2018-05-27
+  retrieved: 2026-12-19
+  quote: Also, non-root words can cause another confusion (_peperangan_ ->
+    _perang_, _pedesaan_ -> _desa_, _menyebabkan_ -> _sebab_).
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

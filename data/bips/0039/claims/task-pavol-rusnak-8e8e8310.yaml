@@ -1,0 +1,23 @@
+id: task-pavol-rusnak-8e8e8310
+bip: 39
+kind: task
+status: addressed
+area: writing
+statement: Rephrase BIP 39 to state clearly that entropy length is limited to
+  128-256 bits rather than merely recommended.
+subject:
+  name: Pavol Rusnak
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/471#issuecomment-258212214
+  type: github
+  title: "BIP39: mention hard limit of 1024 bytes"
+  date: 2016-11-03
+  retrieved: 2026-12-19
+  quote: Let's rephrase the BIP if it is not crystal clear to everybody.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

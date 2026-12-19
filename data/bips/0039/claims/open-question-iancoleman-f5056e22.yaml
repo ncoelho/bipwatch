@@ -1,0 +1,25 @@
+id: open-question-iancoleman-f5056e22
+bip: 39
+kind: open-question
+status: addressed
+area: ux
+part_of: korean wordlist
+statement: Decide whether Korean mnemonics should be displayed with ideographic
+  spaces (like Japanese) or ASCII spaces (like Chinese).
+subject:
+  name: iancoleman
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/570#issuecomment-372163403
+  type: github
+  title: Add Korean Wordlist
+  date: 2018-03-12
+  retrieved: 2026-12-19
+  quote: Should Korean mnemonics be displayed with ideographic spaces (as per
+    Japanese) or ASCII spaces (as per Chinese)?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

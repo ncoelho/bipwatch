@@ -1,0 +1,24 @@
+id: task-ubunteroz-d0bb252f
+bip: 39
+kind: task
+status: open
+area: design
+part_of: indonesian wordlist
+statement: Limit the proposed Indonesian wordlist to words of at most 8 or 9
+  letters to aid memorability.
+subject:
+  name: ubunteroz
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/621#issuecomment-392342558
+  type: github
+  title: Add bip39 Indonesian wordlist
+  date: 2018-05-27
+  retrieved: 2026-12-19
+  quote: Limiting wordlist to max. 8/9-letter words can help us to remember easily.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

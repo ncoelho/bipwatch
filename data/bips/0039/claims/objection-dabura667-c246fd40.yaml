@@ -1,0 +1,26 @@
+id: objection-dabura667-c246fd40
+bip: 39
+kind: objection
+status: open
+area: design
+statement: Resolve the conflict between BIP 39's rule that an invalid or
+  unrecognised-wordlist checksum should only produce a warning and common wallet
+  practice of rejecting such mnemonics, which leaves mnemonics from other
+  wordlists unrecoverable in most wallets.
+subject:
+  name: dabura667
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/432#issuecomment-355894478
+  type: github
+  title: "BIP39: Adds Russian word list"
+  date: 2018-01-08
+  retrieved: 2026-12-19
+  quote: It is the fault of BIP39 which was made to contradict developer common
+    sense that is at fault.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

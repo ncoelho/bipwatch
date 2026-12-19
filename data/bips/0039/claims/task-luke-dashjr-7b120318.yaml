@@ -1,0 +1,24 @@
+id: task-luke-dashjr-7b120318
+bip: 39
+kind: task
+status: addressed
+area: review
+part_of: czech wordlist
+statement: Have Marek Palatinus re-review and re-ACK the revised Czech wordlist
+  for BIP 39.
+subject:
+  name: Luke Dashjr
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/493#issuecomment-317950367
+  type: github
+  title: Czech wordlist for BIP0039
+  date: 2017-07-26
+  retrieved: 2026-12-19
+  quote: Can you re-ACK the changed version?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

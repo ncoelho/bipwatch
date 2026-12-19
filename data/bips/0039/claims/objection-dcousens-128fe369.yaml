@@ -1,0 +1,29 @@
+id: objection-dcousens-128fe369
+bip: 39
+kind: objection
+status: addressed
+area: writing
+statement: Clarify whether the 128-256 bit ENT size range is a mandatory rule or
+  only a recommendation, so implementations know whether sizes outside it are
+  BIP 39 compatible.
+subject:
+  name: dcousens
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/471#issuecomment-258042322
+  type: github
+  title: "BIP39: mention hard limit of 1024 bytes"
+  date: 2016-11-03
+  retrieved: 2026-12-19
+  quote: >-
+    It implies a recommendation,  not a rule. 
+
+
+    There is no indication that sizes outside of that range are not BIP39
+    compatible.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

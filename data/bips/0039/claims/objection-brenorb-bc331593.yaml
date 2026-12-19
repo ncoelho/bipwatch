@@ -1,0 +1,25 @@
+id: objection-brenorb-bc331593
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: portuguese wordlist
+statement: Replace "abdome" and other words in the proposed Brazilian Portuguese
+  wordlist that have more than one accepted spelling.
+subject:
+  name: brenorb
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/654#issuecomment-397549375
+  type: github
+  title: Add brazilian portuguese wordlist to BIP39
+  date: 2018-06-15
+  retrieved: 2026-12-19
+  quote: I suggest changing the word "abdome" and other words which have more than
+    one possible orthography in portuguese.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: objection-rubensayshi-8f0803c3
+bip: 39
+kind: objection
+status: addressed
+area: design
+statement: Decide whether BIP 39 entropy should be restricted to the 128–256 bit
+  sizes, which would break existing implementations using larger sizes, or only
+  capped at a 1024-byte hard limit.
+subject:
+  name: rubensayshi
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/471#issuecomment-258201335
+  type: github
+  title: "BIP39: mention hard limit of 1024 bytes"
+  date: 2016-11-03
+  retrieved: 2026-12-19
+  quote: now properly defining that this BIP is restricted to 128, 160, 192, 224
+    and 256 would make it a BC break when libraries implement this limitation.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

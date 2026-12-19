@@ -1,0 +1,26 @@
+id: task-nym-zone-d5ceed7d
+bip: 39
+kind: task
+status: open
+area: review
+part_of: czech wordlist
+statement: Make sure the proposed Czech wordlist is NFKD-normalized and
+  correctly sorted, has no leading BOM, and ends with a newline.
+subject:
+  name: nym-zone
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/493#issuecomment-355914788
+  type: github
+  title: Czech wordlist for BIP0039
+  date: 2018-01-08
+  retrieved: 2026-12-19
+  quote: The *result* has been confirmed to not have any leading BOM, and to have
+    a final line terminated with `'\n'` (#622).  I did not yet examine the
+    source for these issues.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

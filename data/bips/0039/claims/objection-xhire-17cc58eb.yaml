@@ -1,0 +1,26 @@
+id: objection-xhire-17cc58eb
+bip: 39
+kind: objection
+status: addressed
+area: design
+part_of: czech wordlist
+statement: Remove or replace the problematic words in the proposed Czech
+  wordlist (rare words, dual-diacritic spellings, plurals, forced or informal
+  forms) with checked, non-colliding alternatives.
+subject:
+  name: xHire
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/493#issuecomment-279175220
+  type: github
+  title: Czech wordlist for BIP0039
+  date: 2017-02-11
+  retrieved: 2026-12-19
+  quote: I suppose they are so rare that they might not be so good to be in this
+    dictionary.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

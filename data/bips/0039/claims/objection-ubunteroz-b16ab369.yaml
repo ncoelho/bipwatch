@@ -1,0 +1,25 @@
+id: objection-ubunteroz-b16ab369
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: indonesian wordlist
+statement: Remove conjunctions such as atau, tetapi, yaitu and yakni from the
+  proposed Indonesian wordlist to avoid confusion.
+subject:
+  name: ubunteroz
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/621#issuecomment-392342558
+  type: github
+  title: Add bip39 Indonesian wordlist
+  date: 2018-05-27
+  retrieved: 2026-12-19
+  quote: It's better to remove conjuctions (such as _atau_, _tetapi_, _yaitu_, and
+    _yakni_) to avoid confusion.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null
