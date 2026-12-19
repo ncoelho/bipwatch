@@ -1,0 +1,27 @@
+id: stance-b068931cc450442b63f5b3d276ea4297-1d8e682d
+bip: 39
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1071
+  title: BIP39 Add German Wordlist
+statement: The author opposes merging the proposed German wordlist for BIP 39 in
+  its current form, saying the list and the discussion about it are not settled
+  and that merging it now would be a missed opportunity.
+subject:
+  name: b068931cc450442b63f5b3d276ea4297
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1071#issuecomment-826380030
+  type: github
+  title: BIP39 Add German Wordlist
+  date: 2021-04-25
+  retrieved: 2026-12-19
+  quote: If this list get merged in this form, it would be a missed opportunity.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

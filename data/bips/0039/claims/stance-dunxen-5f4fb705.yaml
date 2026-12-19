@@ -1,0 +1,25 @@
+id: stance-dunxen-5f4fb705
+bip: 39
+kind: stance
+stance: concept-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1391
+  title: "feat: add swahili wordlist to bip39"
+statement: dunxen strongly supports the idea of adding a Swahili wordlist to BIP 39.
+subject:
+  name: dunxen
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1391#issuecomment-1333920877
+  type: github
+  title: "feat: add swahili wordlist to bip39"
+  date: 2022-12-01
+  retrieved: 2026-12-19
+  quote: Strong concept ACK
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: stance-junderw-9d67638f
+bip: 39
+kind: stance
+stance: nack
+scope: proposal
+statement: junderw views BIP 39 negatively. He says it is discouraged for use
+  despite being widely used, and treats its merging as a past mistake that shows
+  why BIPs should be merged more carefully.
+subject:
+  name: junderw
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1408#issuecomment-2105426456
+  type: github
+  title: "New BIP: Ordinal Numbers"
+  date: 2024-05-11
+  retrieved: 2026-12-19
+  quote: BIP39 is discouraged for use despite being widely used and is an example
+    of why we need to be more careful with merging BIPs.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

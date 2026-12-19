@@ -1,0 +1,28 @@
+id: stance-rodasmith-a93cf71e
+bip: 39
+kind: stance
+stance: approach-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1071
+  title: BIP39 Add German Wordlist
+statement: rodasmith supports the nouns-only approach for the proposed German
+  BIP39 wordlist, saying it avoids confusion around capitalization and reduces
+  misinterpretation, and sees no reason to revisit it.
+subject:
+  name: rodasmith
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1071#issuecomment-818070717
+  type: github
+  title: BIP39 Add German Wordlist
+  date: 2021-04-12
+  retrieved: 2026-12-19
+  quote: "I'm satisfied with the outcome of the earlier conversation in #942 that
+    concluded to use nouns only, avoiding confusion around capitalization."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

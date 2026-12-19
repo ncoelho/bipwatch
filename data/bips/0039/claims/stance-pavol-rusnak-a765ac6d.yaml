@@ -1,0 +1,26 @@
+id: stance-pavol-rusnak-a765ac6d
+bip: 39
+kind: stance
+stance: concept-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1138
+  title: "Add Hebrew wordlist to BIP39 "
+statement: Pavol Rusnak, in a thread about adding a Hebrew wordlist, supports
+  moving all BIP 39 wordlists out of the BIP into the separate WLIPs repository.
+subject:
+  name: Pavol Rusnak
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1138#issuecomment-873258320
+  type: github
+  title: "Add Hebrew wordlist to BIP39 "
+  date: 2021-07-02
+  retrieved: 2026-12-19
+  quote: +1 for moving all wordlists to wlips repo
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

@@ -1,0 +1,29 @@
+id: stance-murch-3d4915ca
+bip: 39
+kind: stance
+stance: conditional
+condition: All copyright holders of BIP 39 agree to the license change.
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1680
+  title: "BIP39: add license and copyright section"
+statement: Murch supports in concept the change adding a license and copyright
+  section to BIP 39, but expects that all rights holders must agree to a license
+  change.
+subject:
+  name: Murch
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1680#issuecomment-2400484946
+  type: github
+  title: "BIP39: add license and copyright section"
+  date: 2024-10-08
+  retrieved: 2026-12-19
+  quote: Concept ACK, but for a license change, I expect that we need all rights
+    holders to agree.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

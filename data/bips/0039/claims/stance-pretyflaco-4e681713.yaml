@@ -1,0 +1,32 @@
+id: stance-pretyflaco-4e681713
+bip: 39
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1451
+  title: BIP0039 Adding dutch wordlist
+statement: pretyflaco opposes adding a Dutch wordlist to BIP 39, arguing each
+  new wordlist limits space for future ones and languages with more speakers
+  should take priority.
+subject:
+  name: pretyflaco
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1451#issuecomment-1676108840
+  type: github
+  title: BIP0039 Adding dutch wordlist
+  date: 2023-08-12
+  retrieved: 2026-12-19
+  quote: >-
+    NACK 
+
+
+    Every additional wordlist added limits the space for subsequent wordlists in
+    other languages.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null
