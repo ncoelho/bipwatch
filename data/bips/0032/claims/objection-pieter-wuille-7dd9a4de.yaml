@@ -1,0 +1,28 @@
+id: objection-pieter-wuille-7dd9a4de
+bip: 32
+kind: objection
+status: open
+area: design
+part_of: bip340 derivation purpose bip
+statement: Address Pieter Wuille's objection that dedicated purpose branches for
+  Schnorr/Taproot keys only cover the simple single-key case and do not prevent
+  key reuse across multiple distinct multisig groups, or argue why the purpose
+  is still useful.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/AzQAiClGFEDDux7hDtaD3As76nWOJELk9eck-_Ra4lDTwXQz2lYJEwRHjq9Gt65cA7AgKbidpNQlD-U6g5OKM-EaNvPbgva-ASzt-LcBDT8=@wuille.net/
+  type: mailing-list
+  title: BIP32/43-based standard for Schnorr signatures & decentralized identity
+  date: 2021-02-11
+  retrieved: 2026-12-19
+  quote: dedicated branches only help for the simple case. For example, it doesn't
+    address the more general problem of preventing reuse of keys in multiple
+    distinct groups of multisig sets you participate in.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

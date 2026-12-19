@@ -1,0 +1,27 @@
+id: task-dmitry-petukhov-bf1a3d06
+bip: 32
+kind: task
+status: addressed
+area: engineering
+part_of: bip32 path templates
+statement: Provide permissively licensed, quality implementations of the BIP32
+  path template format so hardware and software vendors can adopt it easily.
+subject:
+  name: Dmitry Petukhov
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20200703215344.349376cd@simplexum.com/
+  type: mailing-list
+  title: "BIP draft: BIP32 Path Templates"
+  date: 2020-07-03
+  retrieved: 2026-12-19
+  quote: |-
+    (possibly, in the
+    future) permissibly licensed quality implementations would make
+    adopting such format easier for vendors
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

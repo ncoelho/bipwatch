@@ -1,0 +1,26 @@
+id: task-tim-ruffing-7db1a085
+bip: 32
+kind: task
+status: open
+area: coordination
+part_of: BIP 85
+statement: Reach out to wallet developers and involve them in designing the
+  deterministic-entropy-from-BIP32 standard so wallets actually adopt it.
+subject:
+  name: Tim Ruffing
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/c7b9bd243e7ae6a5a4e55f4b18d7d656c3690380.camel@timruffing.de/
+  type: mailing-list
+  title: "RFC: Deterministic Entropy From BIP32 Keychains"
+  date: 2020-03-24
+  retrieved: 2026-12-19
+  quote: |-
+    But then you need to reach out to wallet devs explicitly and get them
+    involved in creating the standard. Otherwise they won't use it.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

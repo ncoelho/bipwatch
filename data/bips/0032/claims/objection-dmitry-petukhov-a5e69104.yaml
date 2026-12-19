@@ -1,0 +1,29 @@
+id: objection-dmitry-petukhov-a5e69104
+bip: 32
+kind: objection
+status: addressed
+area: design
+part_of: bip340 derivation purpose bip
+statement: Replace the proposed use of unhardened derivation paths for
+  testnet/test software with a scheme that keeps paths hardened, such as
+  changing the purpose or a dedicated hardened value, so test code exercises the
+  same hardened derivation as production.
+subject:
+  name: Dmitry Petukhov
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20210205230029.4dd6fc4d@simplexum.com/
+  type: mailing-list
+  title: BIP32/43-based standard for Schnorr signatures & decentralized identity
+  date: 2021-02-05
+  retrieved: 2026-12-19
+  quote: |-
+    If the derivation path is hardened in 'production
+    code' and is unhardened in 'test code', then: code paths that depend on
+    hardened derivation may not be tested
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null
