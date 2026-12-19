@@ -109,15 +109,15 @@ export function initShareOpinion() {
   $('[data-step="1"]').addEventListener('submit', (e) => {
     e.preventDefault();
     if (!choice) return;
-    // "in the debate on preparing for an ECC break": the title, lower-cased at the start.
-    const on = title.charAt(0).toLowerCase() + title.slice(1);
-    const lead = `I lean to ${choice.name} in the debate on ${on}. Where do you stand? `;
-    const text = `${lead}https://${link} #BipWatch`;
+    // The suggested post doesn't say which approach the reader chose: the
+    // choice goes in the form, and the post only shows the account is theirs.
+    const lead = `I just shared where I stand in the debate "${title}". Where do you stand? `;
+    const text = `${lead}https://${link}`;
     const draft = $('[data-draft]');
     draft.textContent = lead;
     const b = document.createElement('b');
     b.textContent = link;
-    draft.append(b, ' #BipWatch');
+    draft.append(b);
     $<HTMLAnchorElement>('[data-intent]').href = `https://x.com/intent/post?text=${encodeURIComponent(text)}`;
     step(2);
   });
