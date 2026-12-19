@@ -50,10 +50,10 @@ const anyPartial = rows.some((r) => r.people.some((p) => isPartial(p.latest)));
 <section class:list={['block', 'panel', { pub }]} id="positions" aria-labelledby="stand-h" data-posmap>
   <div class="head">
     <h2 id="stand-h">Where people stand <span class="sub">· {people} people · {stances.length} posts</span></h2>
-    {stances.every((s) => !s.provenance.reviewed_by) && <span class="pill warn">All pending review</span>}
+    {sharing && <button type="button" class="share" data-share-open hidden><span aria-hidden="true">+</span> Share your opinion</button>}
   </div>
   {pub
-    ? <p class="lede">One circle per person in the debate, by their latest position on each approach. Past the dashed line, readers who shared on X which one they lean to. Tap any of them for their words.</p>
+    ? <p class="lede">One circle per person in the debate, by their latest position on each approach. Past the dashed line, readers who said here which one they lean to, confirmed with a post on X. Tap any of them for their words.</p>
     : <p class="lede">One circle per person, by their latest position on each approach. Tap one for their words.</p>}
 
   <div class="rows">
@@ -132,9 +132,8 @@ const anyPartial = rows.some((r) => r.people.some((p) => isPartial(p.latest)));
         ...(g === 'against' && anyPartial ? [<li><span class:list={['sc-swatch', GROUP_CLS[g], 'part']}></span>Against a part</li>] : []),
         <li><span class:list={['sc-swatch', GROUP_CLS[g]]}></span>{g === 'against' && anyPartial ? 'Against the whole' : GROUP_LABEL[g]}</li>,
       ])}
-      {pub && <li><span class="avk"></span>Reader who leans to it (self-reported on X)</li>}
+      {pub && <li><span class="avk"></span>Reader who leans to it (self-reported)</li>}
     </ul>
-    {sharing && <button type="button" class="share" data-share-open hidden><span aria-hidden="true">+</span> Share your opinion</button>}
   </div>
   <PositionDialog />
   {sharing && <ShareOpinion debate={d} order={order.filter((a) => current(d).includes(a))} zone={Object.fromEntries(order.map((a) => [a.id, zone(a)]))} counts={Object.fromEntries(order.map((a) => [a.id, readers.filter((r) => r.approach === a.id).length]))} />}

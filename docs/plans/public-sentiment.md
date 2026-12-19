@@ -36,7 +36,7 @@ It holds:
 The form has three steps in one dialog:
 
 1. **Pick a proposal.** One radio button per approach, with its spectrum colour dot.
-2. **Post it on X.** The form shows a suggested post, for example "I lean to Hashcover in the ECC break debate. bipwatch.com/ideas/ecc-break #BipWatch". The **Open X to post** button opens `x.com/intent/post` with that text filled in, so no X API is involved. The reader can edit the post, but it must keep the debate link.
+2. **Post it on X.** The form shows a suggested post that doesn't say which approach the reader chose, for example "I just shared where I stand in the debate "If the curve breaks". Where do you stand? bipwatch.com/ideas/ecc-break". The choice is made in the form; the post shows the account is the reader's. The **Open X to post** button opens `x.com/intent/post` with that text filled in, so no X API is involved. The reader can edit the post, but it must keep the debate link.
 3. **Paste your post's link.** This step has:
    - the link field and a Turnstile check;
    - a **Check post** button, after which the form shows a preview card (avatar, name, handle, text);
@@ -84,7 +84,7 @@ name: Hodl Node
 avatar: https://pbs.twimg.com/profile_images/…_normal.jpg   # copied at build time
 post:
   url: https://x.com/hodlnode/status/1869999999999999999
-  text: I lean to Hashcover in the ECC break debate. bipwatch.com/ideas/ecc-break #BipWatch
+  text: I just shared where I stand in the debate "If the curve breaks". Where do you stand? bipwatch.com/ideas/ecc-break
   date: 2026-12-17
 provenance:
   method: x-post
