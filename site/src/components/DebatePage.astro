@@ -337,8 +337,9 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
 <style>
   .page { padding-block: 24px 80px; display: flex; flex-direction: column; gap: 36px; }
   /* The title area: room above and below, a large title and its question. */
-  .intro { display: flex; flex-direction: column; gap: 12px; max-width: 760px; padding-block: 28px 20px; }
-  .back { font-size: 14px; color: var(--muted); text-decoration: none; margin-bottom: 8px; }
+  .intro { display: flex; flex-direction: column; gap: 20px; max-width: 760px; padding-block: 84px 76px; }
+  .back { font-size: 14px; color: var(--muted); text-decoration: none; margin-bottom: 16px; }
+  @media (max-width: 640px) { .intro { gap: 16px; padding-block: 48px 44px; } }
   .back:hover { color: var(--fg); }
   .intro h1 { font-size: clamp(36px, 5.6vw, 60px); line-height: 1.04; letter-spacing: -0.03em; }
   .q { font-size: clamp(17px, 1.6vw, 19px); color: var(--fg-2); line-height: 1.5; max-width: 640px; }
