@@ -41,7 +41,7 @@ const isMinor = (a: Debate['approaches'][number]) => !mainIds.has(a.id);
 const hasPath = !!d.path_stages?.length && d.approaches.some((a) => a.path);
 const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key === key)?.label ?? key;
 ---
-<Base title={`${d.title} · Ideas · BipWatch`} current="ideas" description={d.question}>
+<Base title={`${d.title} · Ideas · BipWatch`} current="ideas" description={d.question} image={`/og/${d.slug}.png`} imageAlt={`Where people stand in the debate "${d.title}": one dot per person on each approach, by their latest position.`}>
   <div class="shell page">
     <header class="intro">
       <div class="toprow">
