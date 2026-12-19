@@ -33,9 +33,9 @@ const NAV = [
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400;500;600&display=swap" />
+    <!-- Geist and Geist Mono are served from this site (public/fonts, OFL), so visitors load nothing from a font host. -->
+    <link rel="preload" href="/fonts/geist-1.10.0.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/geist-mono-1.10.0.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="alternate" type="application/json" href="/api/bips.json" title="BipWatch open data" />
     <!-- Before first paint: pages style their scripted state under html.js, so
          the first frame already looks like the page after its script runs. -->
