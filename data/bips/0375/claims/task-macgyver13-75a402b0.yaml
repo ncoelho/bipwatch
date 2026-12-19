@@ -1,7 +1,7 @@
 id: task-macgyver13-75a402b0
 bip: 375
 kind: task
-status: open
+status: addressed
 area: engineering
 statement: Extend the BIP 375 reference validator to reject scan-key keydata
   that is not a valid compressed point, matching Bitcoin Core and rust-psbt, not
@@ -20,6 +20,11 @@ source:
     deserialization unless the keydata is a valid compressed point, not just 33
     bytes. I will add point validation in a follow-up PR
   verified: true
+resolution:
+  url: https://github.com/bitcoin/bips/blob/60fdd3bec8a265d097b288b157398c55aeab78bc/bip-0375.mediawiki
+  quote: PSBT_IN_SP_ECDH_SHARE scan key is not a valid point
+  found_by: model:claude-opus-5-5
+  found: 2026-12-19
 provenance:
   extracted_by: model:claude-opus-5-5
   extracted: 2026-12-07

@@ -1,7 +1,7 @@
 id: task-macgyver13-7a5a9c90
 bip: 375
 kind: task
-status: open
+status: addressed
 area: review
 statement: "Review PR #2389 to the BIP 375 validator and test vectors,
   especially commit e93aca3. The PR requires a valid DLEQ proof for every
@@ -18,6 +18,12 @@ source:
   retrieved: 2026-12-07
   quote: "I would appreciate your review of #2389, especially commit e93aca3."
   verified: true
+resolution:
+  url: https://github.com/bitcoin/bips/blob/60fdd3bec8a265d097b288b157398c55aeab78bc/bip-0375.mediawiki
+  quote: invalid proof in PSBT_IN_SP_DLEQ field when PSBT_OUT_SCRIPT not set for
+    sp output
+  found_by: model:claude-opus-5-5
+  found: 2026-12-19
 provenance:
   extracted_by: model:claude-opus-5-5
   extracted: 2026-12-07
