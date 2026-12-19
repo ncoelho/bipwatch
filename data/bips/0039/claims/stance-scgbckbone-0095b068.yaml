@@ -1,0 +1,27 @@
+id: stance-scgbckbone-0095b068
+bip: 39
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1677
+  title: "BIP39: update status from Proposed to Final"
+statement: scgbckbone, who authored the pull request, supports changing BIP 39's
+  status from Proposed to Final, calling it good enough for now after reverting
+  a comment edit.
+subject:
+  name: scgbckbone
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1677#issuecomment-2464369563
+  type: github
+  title: "BIP39: update status from Proposed to Final"
+  date: 2024-11-08
+  retrieved: 2026-12-19
+  quote: Moving to final is "good enough" for now.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

@@ -1,0 +1,28 @@
+id: stance-efecini-da80ab6d
+bip: 39
+kind: stance
+stance: concept-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1613
+  title: Add Turkish wordlist to BIP39
+statement: efecini argues that BIP39 should include a Turkish wordlist. They
+  note that a Portuguese list already exists, that Turkish has a much larger
+  population, and that English proficiency in Turkey is low.
+subject:
+  name: efecini
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1613#issuecomment-2156652353
+  type: github
+  title: Add Turkish wordlist to BIP39
+  date: 2024-06-09
+  retrieved: 2026-12-19
+  quote: Again, if a Portuguese person has the ability to save wealth in 12 words
+    in his/her native language, a Turkish person also should.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

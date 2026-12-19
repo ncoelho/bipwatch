@@ -1,0 +1,28 @@
+id: stance-abellykens-4e4b7b06
+bip: 39
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1451
+  title: BIP0039 Adding dutch wordlist
+statement: AbelLykens opposed the pull request adding a Dutch wordlist to BIP
+  39, arguing that most of its words are rarely used and that the list should be
+  built from frequency analysis of well-known words.
+subject:
+  name: AbelLykens
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1451#issuecomment-1674615110
+  type: github
+  title: BIP0039 Adding dutch wordlist
+  date: 2023-08-11
+  retrieved: 2026-12-19
+  quote: NACK - most of these are rarely used words. Would be better to do some
+    freq analysis and use only well-known/often used words.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

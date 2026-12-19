@@ -1,0 +1,26 @@
+id: stance-russell-o-connor-5470c865
+bip: 39
+kind: stance
+stance: nack
+scope: proposal
+statement: Russell O'Connor says BIP 39 is discouraged for implementation for
+  its Unicode normalization problems and many other reasons. He argues the
+  ecosystem should move to alternatives such as SLIP-39 or Codex32.
+subject:
+  name: Russell O'Connor
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1429#issuecomment-1454767572
+  type: github
+  title: unicode normalization in BIP-39
+  date: 2023-03-04
+  retrieved: 2026-12-19
+  quote: BIP-39 is listed as "Unanimously Discourage for implementation" for this
+    and many other reasons.  We really need to follow that advice and move onto
+    alternatives such as SLIP-39 or [Codex32]
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

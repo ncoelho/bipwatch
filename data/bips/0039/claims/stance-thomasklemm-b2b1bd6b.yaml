@@ -1,0 +1,27 @@
+id: stance-thomasklemm-b2b1bd6b
+bip: 39
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1071
+  title: BIP39 Add German Wordlist
+statement: Thomas Klemm considers the proposed German wordlist addition to BIP
+  39 ready to merge, citing the many iterations and incorporated feedback.
+subject:
+  name: thomasklemm
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1071#issuecomment-815600411
+  type: github
+  title: BIP39 Add German Wordlist
+  date: 2021-04-08
+  retrieved: 2026-12-19
+  quote: IMO it's really good work, has had many iterations already and can get
+    merged.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null
