@@ -1,0 +1,26 @@
+id: open-question-ethan-kosakovsky-5e7764e7
+bip: 32
+kind: open-question
+status: open
+area: writing
+part_of: BIP 85
+statement: Decide whether the "Applications" section of the
+  deterministic-entropy BIP should be split into a separate BIP or kept in the
+  same document.
+subject:
+  name: Ethan Kosakovsky
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/zFuai0P5gVyq4l5fR4jIkmeNLju8IiTKN-FlG56SJsm8aIiPKDiYBt2ViEqT_sIwYiasurlFsuNnXHrXzh6h-jj14tILr9LUUP8mJe6zmuQ=@protonmail.com/
+  type: mailing-list
+  title: Deterministic Entropy From BIP32 Keychains
+  date: 2020-04-16
+  retrieved: 2026-12-19
+  quote: I am still unsure if I should or shouldnt split the BIP's "Applications"
+    into a separate BIP or leave in the current BIP.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

@@ -1,0 +1,24 @@
+id: task-rodolfo-novak-c64e0042
+bip: 32
+kind: task
+status: addressed
+area: coordination
+part_of: BIP 85
+statement: Submit the Deterministic Entropy From BIP32 Keychains draft to the
+  BIPs repository so it can be assigned a BIP number.
+subject:
+  name: Rodolfo Novak
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20200406173617.GI3523@coinkite.com/
+  type: mailing-list
+  title: Deterministic Entropy From BIP32 Keychains
+  date: 2020-04-06
+  retrieved: 2026-12-19
+  quote: Is there a BIP number planned to be assigned
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

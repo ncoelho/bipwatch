@@ -1,0 +1,26 @@
+id: task-dmitry-petukhov-94a5f93d
+bip: 32
+kind: task
+status: open
+area: review
+part_of: bip32 path templates
+statement: Review the BIP32 path templates draft submitted as a pull request to
+  the bips repository.
+subject:
+  name: Dmitry Petukhov
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20201026140350.3756d4f7@simplexum.com/
+  type: mailing-list
+  title: "BIP draft: BIP32 Path Templates"
+  date: 2020-10-26
+  retrieved: 2026-12-19
+  quote: |-
+    I submitted a PR to the bips repo:
+    https://github.com/bitcoin/bips/pull/1025, any comments welcome.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

@@ -1,0 +1,24 @@
+id: task-rodolfo-novak-02f9ed9b
+bip: 32
+kind: task
+status: open
+area: review
+part_of: BIP 85
+statement: Review the Deterministic Entropy From BIP32 Keychains draft
+  specification before wallets such as Coldcard implement it.
+subject:
+  name: Rodolfo Novak
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/20200406173617.GI3523@coinkite.com/
+  type: mailing-list
+  title: Deterministic Entropy From BIP32 Keychains
+  date: 2020-04-06
+  retrieved: 2026-12-19
+  quote: is there any review of this BIP yet?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

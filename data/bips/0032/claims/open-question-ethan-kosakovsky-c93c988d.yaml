@@ -1,0 +1,26 @@
+id: open-question-ethan-kosakovsky-c93c988d
+bip: 32
+kind: open-question
+status: open
+area: design
+part_of: BIP 85
+statement: Decide whether to split the deterministic entropy proposal into two
+  BIPs, one for the entropy derivation and a separate one for the Applications
+  section.
+subject:
+  name: Ethan Kosakovsky
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/KsTUKfABIbG3S3zaUbgrn75uO6-z1LsNZMMyz0pAsW6hlFBq_k5dYXkJxCbXZ9Q5NgDi2XDQPEI4AoKPLlBT0BWcGrJen6-TJfn5tE3nHek=@protonmail.com/
+  type: mailing-list
+  title: Deterministic Entropy From BIP32 Keychains
+  date: 2020-04-11
+  retrieved: 2026-12-19
+  quote: I was also considering to split the BIP into two. One for the the entropy
+    derivation, and the Applications section would be another BIP.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

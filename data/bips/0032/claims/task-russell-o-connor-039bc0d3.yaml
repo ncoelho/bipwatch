@@ -1,0 +1,27 @@
+id: task-russell-o-connor-039bc0d3
+bip: 32
+kind: task
+status: open
+area: design
+part_of: shamir secret sharing bip
+statement: Design a longer checksum than the BIP-173 one for the Bech32-based
+  secret sharing scheme for BIP-32 master seeds, so that it supports error
+  correction and not just error detection.
+subject:
+  name: Russell O'Connor
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAMZUoKnA4cMTDYnvcUQo9N+1T9pZCjGg4WGbFgaox4BaXao2QA@mail.gmail.com/
+  type: mailing-list
+  title: On the compatibility of Bech32 and Shamir's Secret Sharing
+  date: 2020-08-03
+  retrieved: 2026-12-19
+  quote: The main deficiency of the scheme presented here is that we want a longer
+    checksum than used in BIP-173 that is more suitable for error correction,
+    rather than simply error detection.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null
