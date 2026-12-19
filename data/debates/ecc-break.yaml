@@ -3,8 +3,8 @@
 # 2026); every quote was checked against the archive by `npm run debate-quotes`.
 # Pending review until provenance.reviewed_by is set.
 slug: ecc-break
-title: Preparing for an ECC break
-question: If Bitcoin's elliptic-curve signatures can one day be broken, what should a new output type do about them?
+title: If the curve breaks
+question: What should protect bitcoin if its elliptic-curve signatures can be forged? Eight proposals take different paths to an upgrade.
 summary: >-
   After a claimed cryptanalysis breakthrough against elliptic curves, developers
   are weighing how fast to give users signatures that do not rely on them. Every

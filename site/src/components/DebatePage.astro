@@ -44,7 +44,6 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
 <Base title={`${d.title} · Ideas · BipWatch`} current="ideas" description={d.question}>
   <div class="shell page">
     <header class="intro">
-      <a class="back" href="/ideas/">← Ideas</a>
       <div class="toprow">
         <span class="eyebrow">Debate · updated {day(d.updated).replace(/ \d{4}$/, "")}</span>
       </div>
@@ -110,9 +109,7 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
           })}
         </div>
       ))}
-      <p class="muted small">{stances.length
-        ? <>Bars count the people who stated a position on each approach, by their latest one (<a href="#positions">where people stand</a>). Approaches nobody took a position on show a reading of the replies instead.</>
-        : 'How each approach was received is a reading of the replies in its threads, not a count.'}</p>
+      {!stances.length && <p class="muted small">How each approach was received is a reading of the replies in its threads, not a count.</p>}
     </section>
 
     <section aria-label="Settled and open" class="two">
@@ -336,11 +333,11 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
 
 <style>
   .page { padding-block: 24px 80px; display: flex; flex-direction: column; gap: 36px; }
-  .intro { display: flex; flex-direction: column; gap: 6px; max-width: 680px; }
-  .back { font-size: 14px; color: var(--muted); text-decoration: none; }
-  .back:hover { color: var(--fg); }
-  .intro h1 { font-size: clamp(26px, 3.4vw, 34px); line-height: 1.1; letter-spacing: -0.02em; }
-  .q { font-size: 16px; color: var(--fg-2); line-height: 1.45; }
+  /* The title area: room above and below, a large title and its question. */
+  .intro { display: flex; flex-direction: column; gap: 20px; max-width: 760px; padding-block: 84px 76px; }
+  @media (max-width: 640px) { .intro { gap: 16px; padding-block: 48px 44px; } }
+  .intro h1 { font-size: clamp(42px, 7vw, 80px); line-height: 1; letter-spacing: -0.035em; }
+  .q { font-size: clamp(17px, 1.6vw, 19px); color: var(--fg-2); line-height: 1.5; max-width: 640px; }
   .toprow { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; }
   /* Background and links, open at the foot of the page. */
   .bg { gap: 8px; font-size: 14.5px; color: var(--fg-2); line-height: 1.55; max-width: 780px; }
@@ -435,8 +432,10 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
   blockquote { margin: 0; padding-left: 14px; border-left: 2px solid var(--line-strong); display: flex; flex-direction: column; gap: 4px; }
   blockquote p { color: var(--fg-2); }
   blockquote footer { font-size: 13px; }
-  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .checks { display: flex; flex-direction: column; gap: 12px; padding: 18px 20px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px; }
+  /* Settled and open: two plain columns with a soft dashed line between them. */
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; padding-block: 40px; }
+  .checks { display: flex; flex-direction: column; gap: 12px; padding: 4px 36px 4px 0; }
+  .checks + .checks { padding: 4px 0 4px 36px; border-left: 1px dashed var(--line-strong); }
   .checks h2 { font-size: 16px; }
   .points li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 10px; align-items: start; font-size: 14.5px; }
   .points svg { margin-top: 3px; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -455,7 +454,9 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
     .stoplabel { min-height: 0; }
     .specbox { padding: 16px 14px; }
     .ends { font-size: 14px; padding-bottom: 6px; border-bottom: 5px solid; border-image: linear-gradient(90deg, #59C3F0, #FF8A5B) 1; }
-    .two { grid-template-columns: minmax(0, 1fr); }
+    .two { grid-template-columns: minmax(0, 1fr); padding-block: 20px; }
+    .checks { padding: 0 0 24px; }
+    .checks + .checks { padding: 24px 0 0; border-left: 0; border-top: 1px dashed var(--line-strong); }
     .quotes li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   }
 </style>
