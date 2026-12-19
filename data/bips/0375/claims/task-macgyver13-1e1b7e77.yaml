@@ -1,7 +1,7 @@
 id: task-macgyver13-1e1b7e77
 bip: 375
 kind: task
-status: open
+status: addressed
 area: engineering
 statement: Add validation of scan-key keydata lengths for the silent payment
   PSBT fields to the BIP 375 reference validator.
@@ -17,6 +17,11 @@ source:
   retrieved: 2026-12-07
   quote: I will include field length validation in my next PR.
   verified: true
+resolution:
+  url: https://github.com/bitcoin/bips/blob/60fdd3bec8a265d097b288b157398c55aeab78bc/bip-0375.mediawiki
+  quote: incorrect byte length for PSBT_IN_SP_ECDH_SHARE scan key
+  found_by: model:claude-opus-5-5
+  found: 2026-12-19
 provenance:
   extracted_by: model:claude-opus-5-5
   extracted: 2026-12-07

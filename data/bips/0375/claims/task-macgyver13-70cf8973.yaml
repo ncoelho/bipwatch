@@ -1,7 +1,7 @@
 id: task-macgyver13-70cf8973
 bip: 375
 kind: task
-status: open
+status: addressed
 area: review
 statement: "Review pull request #2389, which supersedes this one and carries
   over the BIP 375 scan-key keydata length validation."
@@ -17,6 +17,12 @@ source:
   retrieved: 2026-12-09
   quote: "Review on #2389 appreciated."
   verified: true
+resolution:
+  url: https://github.com/bitcoin/bips/blob/60fdd3bec8a265d097b288b157398c55aeab78bc/bip-0375.mediawiki
+  quote: Regenerate the test vectors with bip375-test-generator (v1.2.0). A task
+    field with the expected outcome replaces the checks field.
+  found_by: model:claude-opus-5-5
+  found: 2026-12-19
 provenance:
   extracted_by: model:claude-opus-5-5
   extracted: 2026-12-09
