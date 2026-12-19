@@ -1,0 +1,16 @@
+id: ev-analysis-gmaxwell-90cadeda
+idea: hashcover
+kind: analysis
+note: Gregory Maxwell explains that reusing a use counter in stateful SHRINCS,
+  the scheme Hashcover adds, makes signature forgery trivial.
+by: gmaxwell
+source:
+  url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/52
+  date: 2026-12-18
+  quote: Stateful shrinks *requires* you to keep a use counter and if you sign
+    twice without incrementing or replaying a old counter because you loaded a
+    backup it becomes trivial to forge signatures -- like R reuse for ECC.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

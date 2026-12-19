@@ -1,0 +1,16 @@
+id: ev-implementation-ram-3e2064e8
+idea: transport-feature-negotiation
+kind: implementation
+note: Ram built a proof-of-concept of the negotiation mechanism in Bitcoin
+  Core's V2Transport, with two dummy features in the experimental range.
+by: Ram
+source:
+  url: https://gnusha.org/pi/bitcoindev/9ff3224f-38df-4ba6-8654-f9ca61013ea2n@googlegroups.com/
+  date: 2026-12-18
+  quote: |-
+    I put together a PoC to see how this fits into Bitcoin Core's existing 
+    V2Transport:
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

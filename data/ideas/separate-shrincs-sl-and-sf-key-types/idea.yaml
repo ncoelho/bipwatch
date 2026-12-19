@@ -1,0 +1,25 @@
+slug: separate-shrincs-sl-and-sf-key-types
+name: Separate SHRINCS SL and SF key types
+summary: Adds a 32-byte stateless-only SHRINCS key type (pk_seed || sl_root) next to the 48-byte combined key, which rejects stateful signatures and drops the indicator byte. It also sketches an SF-only type and a 64-byte paired key joining keys from two wallets.
+problem:
+  text: The combined 48-byte SHRINCS key costs extra bytes for users who will never sign statefully, such as replicated custodial signers.
+  quote:
+    text: If I've deliberately disabled SF by setting `sf_root` to 16 zero bytes, why do I have to send you the zeroes?
+    by: JeremyRubin
+    url: https://delvingbitcoin.org/t/shrincs-sf-sl-key-review/3808/1
+layer: consensus
+stage: drafting
+threads:
+  - https://delvingbitcoin.org/t/shrincs-sf-sl-key-review/3808/1
+by:
+  - JeremyRubin
+date: 2026-12-18
+debate: ecc-break
+related_bips:
+  - 141
+  - 341
+  - 360
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

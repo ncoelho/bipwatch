@@ -1,0 +1,27 @@
+slug: transport-feature-negotiation
+name: Transport Feature Negotiation
+summary: Defines the contents of the BIP 324 version packet as a list of transport features (CompactSize, one-byte header, payload). The responder advertises the features it supports, the initiator selects a subset, and optional feature packets carry follow-up data such as PQ KEM keys.
+problem:
+  text: BIP 324 has no specified way to negotiate transport upgrades such as post-quantum encryption or authentication.
+  quote:
+    text: |-
+      In order to support encryption upgrades 
+      and the addition of authentication to P2P, I propose we specify a Transport 
+      Feature Negotiation protocol, which gives a framework for modifying the 
+      Transport Layer.
+    by: Liam Gilligan
+    url: https://gnusha.org/pi/bitcoindev/29174459-1523-4cf8-a20f-5ce1abc302c3n@googlegroups.com/
+layer: peer-services
+stage: drafting
+threads:
+  - https://gnusha.org/pi/bitcoindev/29174459-1523-4cf8-a20f-5ce1abc302c3n@googlegroups.com/
+by:
+  - Liam Gilligan
+date: 2026-09-17
+related_bips:
+  - 324
+  - 434
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

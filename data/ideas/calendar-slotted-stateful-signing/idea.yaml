@@ -1,0 +1,24 @@
+slug: calendar-slotted-stateful-signing
+name: Calendar-slotted stateful signing for SHRINCS
+summary: After losing its counter, a SHRINCS signer abandons all possibly used slots and signs statefully from per-device slots that open as the device validates block headers. A 24-word phrase format also encodes device role and wallet birthday.
+problem:
+  text: A SHRINCS wallet restored from seed loses its signing state and must fall back to much larger stateless signatures or move funds to a fresh key.
+  quote:
+    text: |-
+      signing state, so that a wallet restored from a seed phrase can
+
+      keep using small signatures without reusing a slot.
+    by: Brian Goss
+    url: https://gnusha.org/pi/bitcoindev/CAMFE_MqQz2A0Y8WXmPqoP17s_pt-nH8rygz13uRggsjc=niFvA@mail.gmail.com/
+layer: applications
+stage: proposed
+threads:
+  - https://gnusha.org/pi/bitcoindev/CAMFE_MqQz2A0Y8WXmPqoP17s_pt-nH8rygz13uRggsjc=niFvA@mail.gmail.com/
+by:
+  - Brian Goss
+date: 2026-12-17
+related_bips: []
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null
