@@ -8,7 +8,7 @@ import ApproachMini from './ApproachMini.astro';
 import PositionDialog from './explorer/PositionDialog.astro';
 import Base from '../layouts/Base.astro';
 import { bipHref } from '../lib/view.ts';
-import { RECEPTION, STANCE, carriedOver, day, handles, isPending, mainApproaches, predecessor, shortHandles, split, successor } from '../lib/debates.ts';
+import { RECEPTION, STANCE, carriedOver, day, handles, isPending, lastUpdated, mainApproaches, predecessor, shortHandles, split, successor } from '../lib/debates.ts';
 
 // One debate: the problem, the approaches on one spectrum, side by side on
 // the points they differ on, each with quotes from the threads, then what
@@ -45,7 +45,7 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
   <div class="shell page">
     <header class="intro">
       <div class="toprow">
-        <span class="eyebrow">Debate · updated {day(d.updated).replace(/ \d{4}$/, "")}</span>
+        <span class="eyebrow">Debate · updated {day(lastUpdated(d, stances)).replace(/ \d{4}$/, "")}</span>
       </div>
       <h1>{d.title}</h1>
       <p class="q">{d.question}</p>
