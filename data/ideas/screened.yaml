@@ -139,6 +139,11 @@ threads:
     checked: 2026-12-14
     verdict: idea
     idea: naest-nested-faest
+  - url: https://delvingbitcoin.org/t/is-public-key-confidentiality-desirable-important-or-even-possible/3802/1
+    title: Is public-key confidentiality desirable, important, or even possible?
+    reason: Jordi frames a discussion question about whether public keys can stay confidential, in order to inform the standalone secp256k1 leaf decision. No concrete proposal is made.
+    checked: 2026-12-19
+    verdict: not-idea
   - url: https://delvingbitcoin.org/t/joint-statement-on-post-quantum-signature-prioritization/3166/1
     title: Joint statement on post-quantum signature prioritization
     reason: A statement of priorities announcing future proposals, with no concrete design yet to adopt or reject.
@@ -224,6 +229,11 @@ threads:
     checked: 2026-12-14
     verdict: idea
     idea: psbt-musig2-coordination-over-nostr
+  - url: https://delvingbitcoin.org/t/public-archive-for-delving-bitcoin/87/1
+    title: Public archive for Delving Bitcoin
+    reason: The thread is meta discussion about archiving Delving Bitcoin forum content, not a proposed change to Bitcoin.
+    checked: 2026-12-19
+    verdict: not-idea
   - url: https://delvingbitcoin.org/t/qcap-a-bitcoin-native-quantum-canary-alert/2498/1
     title: "QCAP: A Bitcoin-Native Quantum Canary Alert"
     reason: Proposes a concrete multi-party protocol for building a Bitcoin taproot canary address that a quantum computer could claim by breaking a weaker curve.
@@ -282,6 +292,12 @@ threads:
     checked: 2026-12-14
     verdict: idea
     idea: shrincs
+  - url: https://delvingbitcoin.org/t/shrincs-sf-sl-key-review/3808/1
+    title: SHRINCS SF+SL Key Review
+    reason: Beyond reviewing SHRINCS (BIP 363), it proposes new SL-only, SF-only and paired SHRINCS key types for Script, plus scoped delegation for sweeps.
+    checked: 2026-12-19
+    verdict: idea
+    idea: separate-shrincs-sl-and-sf-key-types
   - url: https://delvingbitcoin.org/t/shrincs-subaccounts-for-stateful-signatures-after-a-seed-restore/3666/1
     title: "SHRINCS: subaccounts for stateful signatures after a seed restore"
     reason: Proposes a draft BIP for a wallet derivation convention giving restored SHRINCS devices their own subaccount, with on-chain announcement, distinct from listed SHRINCS ideas.
@@ -445,6 +461,12 @@ threads:
     checked: 2026-12-14
     verdict: idea
     idea: native-shrincs-single-key-witness-output
+  - url: https://gnusha.org/pi/bitcoindev/29174459-1523-4cf8-a20f-5ce1abc302c3n@googlegroups.com/
+    title: "[BIP Proposal] Transport Feature Negotiation"
+    reason: Proposes a new framework that specifies the contents of BIP 324's version packet to negotiate transport-layer features; no numbered BIP covers this.
+    checked: 2026-12-19
+    verdict: idea
+    idea: transport-feature-negotiation
   - url: https://gnusha.org/pi/bitcoindev/3cfa2ee0-07ae-43db-8664-a817af477c95@murch.one/
     title: "RFC: Two years of BIP Editing, time for some new faces?"
     reason: Meta discussion about BIP Editor staffing and the BIP process, not a proposal for a change to Bitcoin.
@@ -491,6 +513,18 @@ threads:
     checked: 2026-12-14
     verdict: numbered
     bip: 361
+  - url: https://gnusha.org/pi/bitcoindev/CAHC0vspTpKyzdFNH9k6ZSnO2RdfbP=Arx=FrUm53RaJ3AZxjRQ@mail.gmail.com/
+    title: "Idea vetting: MSE-1, a migration-safety envelope for post-quantum Bitcoin migration"
+    reason: Proposes a wallet-layer standard (MSE-1) for checking post-quantum migration transactions, with a possible Informational BIP, not specified by any numbered BIP.
+    checked: 2026-12-19
+    verdict: idea
+    idea: mse-1-migration-safety-envelope
+  - url: https://gnusha.org/pi/bitcoindev/CAMFE_MqQz2A0Y8WXmPqoP17s_pt-nH8rygz13uRggsjc=niFvA@mail.gmail.com/
+    title: Calendar-slotted stateful signing and role-encoded seed phrases for SHRINCS
+    reason: Proposes a new pseudo-stateful SHRINCS signing mode using block-height calendar slots and a role-encoded seed phrase format, which no numbered BIP specifies.
+    checked: 2026-12-19
+    verdict: idea
+    idea: calendar-slotted-stateful-signing
   - url: https://gnusha.org/pi/bitcoindev/CAO3Pvs_sXvnAVzVbzUmhFggqbYe6jcc571g=YVacoKiDxAqPXQ@mail.gmail.com/
     title: Keeping the Hybrid Dream Alive w/ a Bigger Curve for Bitcoin
     reason: Proposes a concrete new 384-bit Koblitz curve, secp384k1, for hybrid classical+PQ signatures in a new output type, along with a path for migrating keys to it.

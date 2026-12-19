@@ -1,0 +1,24 @@
+slug: mse-1-migration-safety-envelope
+name: MSE-1 (Migration Safety Envelope)
+summary: A wallet/audit-layer predicate with named error codes for PQ migration transactions, covering destination binding, no PQ-to-classical downgrade, a pinned algorithm registry, stateful-signer interlocks and replay binding, plus an off-chain receipt and lifecycle state machine.
+problem:
+  text: No standard checks that a transaction migrating existing UTXOs to post-quantum authorization is safe against substitution, downgrade, replay and stateful-signer misuse.
+  quote:
+    text: |-
+      The narrow gap I believe remains uncovered is a wallet/audit-layer standard
+      for the migration transaction itself
+    by: EslaM HeshAM
+    url: https://gnusha.org/pi/bitcoindev/CAHC0vspTpKyzdFNH9k6ZSnO2RdfbP=Arx=FrUm53RaJ3AZxjRQ@mail.gmail.com/
+layer: applications
+stage: proposed
+threads:
+  - https://gnusha.org/pi/bitcoindev/CAHC0vspTpKyzdFNH9k6ZSnO2RdfbP=Arx=FrUm53RaJ3AZxjRQ@mail.gmail.com/
+by:
+  - EslaM HeshAM
+date: 2026-12-15
+related_bips:
+  - 361
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

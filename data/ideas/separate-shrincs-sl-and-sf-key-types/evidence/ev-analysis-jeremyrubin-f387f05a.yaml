@@ -1,0 +1,18 @@
+id: ev-analysis-jeremyrubin-f387f05a
+idea: separate-shrincs-sl-and-sf-key-types
+kind: analysis
+note: "Jeremy Rubin points out a safety issue with the paired key: reusing one
+  SF key across several pairings shares a single one-time-slot counter, so they
+  suggest a fresh SF key per pairing."
+by: JeremyRubin
+source:
+  url: https://delvingbitcoin.org/t/shrincs-sf-sl-key-review/3808/1
+  date: 2026-12-18
+  quote: Suppose I pair A with B in one descriptor and with C in another. How many
+    SF counters do I get? **One**, if it's the same SF key. Every SF signature
+    for either pair, or for ordinary SHRINCS with that same SF component,
+    consumes a slot from the same tree.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

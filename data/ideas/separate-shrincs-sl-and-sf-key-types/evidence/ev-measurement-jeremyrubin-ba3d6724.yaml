@@ -1,0 +1,15 @@
+id: ev-measurement-jeremyrubin-ba3d6724
+idea: separate-shrincs-sl-and-sf-key-types
+kind: measurement
+note: Jeremy Rubin gives witness sizes and per-block transaction counts for the
+  proposed 64-byte paired key, compared with the shared-seed key, the two-leaf
+  tree and the IF-leaf alternatives.
+by: JeremyRubin
+source:
+  url: https://delvingbitcoin.org/t/shrincs-sf-sl-key-review/3808/1
+  date: 2026-12-18
+  quote: "| Independent pair, 64 B | 622 | 5,851 | 3,409 | 624 |"
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

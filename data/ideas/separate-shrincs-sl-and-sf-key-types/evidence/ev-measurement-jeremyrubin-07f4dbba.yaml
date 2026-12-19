@@ -1,0 +1,17 @@
+id: ev-measurement-jeremyrubin-07f4dbba
+idea: separate-shrincs-sl-and-sf-key-types
+kind: measurement
+note: Jeremy Rubin calculates that the 32-byte SL-only key saves 17 bytes per
+  stateless spend, fitting 627 one-in, two-out transactions per block instead of
+  625.
+by: JeremyRubin
+source:
+  url: https://delvingbitcoin.org/t/shrincs-sf-sl-key-review/3808/1
+  date: 2026-12-18
+  quote: That saves **17 bytes** on each such spend and changes nothing for
+    ordinary SHRINCS. I get 627 transactions in the one-in, two-out block vs.
+    625.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null
