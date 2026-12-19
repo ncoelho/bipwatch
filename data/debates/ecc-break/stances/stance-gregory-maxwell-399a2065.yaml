@@ -1,0 +1,25 @@
+id: stance-gregory-maxwell-399a2065
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: Gregory Maxwell objects to the network imposing a definition of
+  "secure", including Waystone's rule that secp256k1 may never be used alone.
+  They argue this should be left to public advocacy, not consensus.
+subject:
+  name: Gregory Maxwell
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/90
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-18
+  retrieved: 2026-12-19
+  quote: for others it means not allowing k1 by itself.  It shouldn't be the
+    network's business-- that's the job for public advocacy.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

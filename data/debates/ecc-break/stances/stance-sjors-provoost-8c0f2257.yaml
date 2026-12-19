@@ -1,0 +1,28 @@
+id: stance-sjors-provoost-8c0f2257
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: Sjors Provoost questions Waystone's rule that secp256k1 is never
+  allowed on its own. They argue that if secp256k1 later turns out to be fine
+  for a while, people would otherwise migrate back to taproot, and they are very
+  skeptical of steering wallets at the protocol level rather than by
+  recommending k1 + P-521 leaves.
+subject:
+  name: Sjors Provoost
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/84
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-18
+  retrieved: 2026-12-19
+  quote: In a world where we allow k1-only leafs, they could do the same. But at
+    least then it's a lighter lift to cajole them into switching to k1 + p521.
+    In any case, I'm very skeptical about nudging this at the protocol level.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

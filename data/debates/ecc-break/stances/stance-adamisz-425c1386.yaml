@@ -1,0 +1,27 @@
+id: stance-adamisz-425c1386
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: AdamISZ objects to Waystone's rule that secp256k1 may only be
+  combined with other key types. They argue that hybrid-only keys make
+  secp256k1-only users pay substantially more, and that this undercuts the
+  safety argument for the rule. So they prefer a variant with a secp256k1-only
+  leaf.
+subject:
+  name: AdamISZ
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/74
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-18
+  retrieved: 2026-12-19
+  quote: So it's more like 2 different reasons to prefer a variant with a
+    secp256k1 only leaf.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

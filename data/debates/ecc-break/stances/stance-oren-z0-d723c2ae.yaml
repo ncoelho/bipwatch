@@ -1,0 +1,27 @@
+id: stance-oren-z0-d723c2ae
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: oren-z0 objects to Waystone forbidding secp256k1-only signers,
+  calling it unnecessarily restrictive in multisig setups where other signers
+  already use P-521. They propose compromises such as zero-padded secp256k1 keys
+  and signatures, so neither curve is cheaper.
+subject:
+  name: oren-z0
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/80
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-18
+  retrieved: 2026-12-19
+  quote: Even if, like me, you're reluctant to place your trust entirely in a
+    single elliptic curve, you might still find it unnecessarily restrictive to
+    disallow secp256k1-only signers in a multisig setup
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

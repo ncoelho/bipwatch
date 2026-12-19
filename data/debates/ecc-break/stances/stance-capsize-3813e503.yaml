@@ -1,0 +1,20 @@
+id: stance-capsize-3813e503
+debate: ecc-break
+approach: waystone
+stance: concept-ack
+statement: capsize praises the Waystone proposal, calling it simple and brilliant.
+subject:
+  name: capsize
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/55
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-18
+  retrieved: 2026-12-19
+  quote: Simple and brilliant. Nicely done.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

@@ -1,0 +1,24 @@
+id: stance-plutoshine-a534f50a
+debate: ecc-break
+approach: waystone
+stance: concept-ack
+statement: plutoshine supports the Waystone revision. They praise the authors
+  for dropping the controversial Tripwire so the more important part can be
+  adopted quickly, namely giving users security that does not rely on 256-bit
+  elliptic curves, and they want it launched as soon as possible.
+subject:
+  name: plutoshine
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/51
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-18
+  retrieved: 2026-12-19
+  quote: Now let's get this proposal launched ASAP, and revisit the tripwire idea
+    after we already have P-521 and SHRINCS up and running!
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

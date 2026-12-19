@@ -1,0 +1,25 @@
+id: stance-gregory-maxwell-3805448c
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: Gregory Maxwell objects to Waystone allowing secp256k1 only on top of
+  another key type. They argue that a secp256k1-only leaf whose key is still
+  undisclosed is not really an open path, and that its absence is a real loss,
+  including for users who want a spend path a future fork would not disable.
+subject:
+  name: Gregory Maxwell
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/59
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-18
+  retrieved: 2026-12-19
+  quote: So the loss of functional isn't an irrelevancy, it's a real loss.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

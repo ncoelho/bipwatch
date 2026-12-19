@@ -1,0 +1,26 @@
+id: stance-adamisz-0a415087
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: AdamISZ objects to forbidding a weaker spend path in the new output
+  type. They argue that forcing everyone onto the stronger option discourages
+  uptake, and that protocols cannot remove every path from stronger to weaker
+  security without removing all flexibility.
+subject:
+  name: AdamISZ
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/108
+  type: forum
+  title: The need for an expectation of ECC disabling in new output types
+  date: 2026-12-18
+  retrieved: 2026-12-19
+  quote: you can't design protocols to have no footguns from stronger security to
+    weaker security at all, unless you remove any flexibility at all.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

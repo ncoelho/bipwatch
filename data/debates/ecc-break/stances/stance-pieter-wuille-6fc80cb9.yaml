@@ -1,0 +1,24 @@
+id: stance-pieter-wuille-6fc80cb9
+debate: ecc-break
+approach: waystone
+stance: approach-ack
+statement: Pieter Wuille defends the proposal's design of not allowing
+  standalone secp256k1 spend paths in the new output type. Their reasoning is
+  that widespread use of secp256k1-only paths would leave many coins exposed to
+  a sudden break and undermine confidence in Bitcoin as a whole.
+subject:
+  name: Pieter Wuille
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/66
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-18
+  retrieved: 2026-12-19
+  quote: A migration to a new output type where many keep using standalone
+    secp256k1 does not address this.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

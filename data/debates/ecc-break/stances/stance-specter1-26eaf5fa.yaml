@@ -1,0 +1,24 @@
+id: stance-specter1-26eaf5fa
+debate: ecc-break
+approach: waystone
+stance: approach-ack
+statement: Specter1 defends Waystone's rule that secp256k1 is never used alone
+  in the new output type. They estimate the extra P-521 cost at about 15% for a
+  simple transaction and call it a reasonable premium, given the systemic risk
+  of continuing to rely on secp256k1.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/107
+  type: forum
+  title: The need for an expectation of ECC disabling in new output types
+  date: 2026-12-18
+  retrieved: 2026-12-19
+  quote: But given the potential systemic consequences of continued reliance on
+    secp256k1, I think that’s a reasonable premium to pay.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null
