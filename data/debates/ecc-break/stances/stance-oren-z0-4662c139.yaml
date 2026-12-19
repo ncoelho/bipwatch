@@ -1,0 +1,33 @@
+id: stance-oren-z0-4662c139
+debate: ecc-break
+approach: waystone
+stance: conditional
+condition: Either every non-SHRINCS spend must sign with both P-521 and
+  secp256k1, or a cheaper single-curve signature is allowed for either curve,
+  with neither curve getting a fee advantage.
+parts:
+  - p521
+  - no-secp
+statement: "oren-z0 objects that Waystone's fees push users toward P-521-only
+  wallets rather than P-521+secp256k1, and calls P-521 a novel implementation of
+  a curve with politically controversial origins. They propose a compromise:
+  require both curves for non-SHRINCS spends, or allow single-curve signatures
+  on either curve with equal fees."
+subject:
+  name: oren-z0
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/85
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-18
+  retrieved: 2026-12-19
+  quote: A reasonable compromise would be either to require both secp521r1 and
+    secp256k1 for every non-SHRINCS spend or, for those willing to take the
+    risk, to allow a cheaper single-curve signature without giving either curve
+    a fee advantage.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

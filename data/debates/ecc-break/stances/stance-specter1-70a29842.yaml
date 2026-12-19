@@ -1,0 +1,25 @@
+id: stance-specter1-70a29842
+debate: ecc-break
+approach: waystone
+stance: approach-ack
+statement: Specter1 backs Waystone's rule of not allowing standalone secp256k1
+  in the new output type. They argue that leaving the choice to wallet
+  developers would likely make cheap secp256k1-only spending the default and
+  keep users relying on the scheme that prompted the migration.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/71
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-18
+  retrieved: 2026-12-19
+  quote: My concern is that by leaving this entirely up to wallet developers,
+    we’re relying on them to exercise the very restraint we’re unwilling to
+    exercise at the protocol level.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

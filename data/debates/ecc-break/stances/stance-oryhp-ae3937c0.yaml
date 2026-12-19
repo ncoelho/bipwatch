@@ -1,0 +1,22 @@
+id: stance-oryhp-ae3937c0
+debate: ecc-break
+approach: joint
+stance: concept-ack
+statement: oryhp says they personally preferred the earlier joint Core 10 design
+  over its Waystone revision. They nonetheless expect Waystone to be more likely
+  to reach consensus.
+subject:
+  name: oryhp
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/49
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-18
+  retrieved: 2026-12-19
+  quote: I personally preferred the previous proposal
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

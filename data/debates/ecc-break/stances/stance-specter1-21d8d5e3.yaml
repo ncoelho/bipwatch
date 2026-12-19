@@ -1,0 +1,24 @@
+id: stance-specter1-21d8d5e3
+debate: ecc-break
+approach: waystone
+stance: approach-ack
+statement: Specter1 backs Waystone's choice to never allow secp256k1 on its own.
+  They argue standalone secp256k1 should stay out for now because it could
+  become a systemic risk, and that it could be revisited later if confidence in
+  secp256k1 returns.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/86
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-18
+  retrieved: 2026-12-19
+  quote: Personally, I think the best compromise would be to leave standalone
+    secp256k1 out of Waystone for now.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

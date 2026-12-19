@@ -1,0 +1,25 @@
+id: stance-specter1-9caa00b8
+debate: ecc-break
+approach: waystone
+stance: approach-ack
+statement: Specter1 defends Waystone's choice never to allow secp256k1 on its
+  own in the new output type. They accept that this loses some functionality,
+  but argue that widespread key reuse and xpub sharing would make a standalone
+  secp256k1 option a systemic risk.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/65
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-18
+  retrieved: 2026-12-19
+  quote: Personally, I’m uncomfortable with the protocol offering an option to the
+    general public whose safety in the event of a cryptographic break depends so
+    heavily on users understanding the subtleties of public key exposure.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

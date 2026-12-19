@@ -1,0 +1,28 @@
+id: stance-gregory-maxwell-f4856eeb
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: Gregory Maxwell argues that Waystone should not leave out a plain
+  secp256k1 spend path in the new output type. People may want such outputs so
+  they also hold a SHRINCS spend path, and leaving the functionality out is
+  itself designing against a hypothetical future. Gregory Maxwell would rather
+  keep it flexible and let the market decide.
+subject:
+  name: Gregory Maxwell
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/69
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-18
+  retrieved: 2026-12-19
+  quote: I'd counter that leaving out functionality here is exactly the kind of
+    designing against future hypothetical that you're cautioning against.  Being
+    flexible and letting god^wthe market sort it out is the alternative.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

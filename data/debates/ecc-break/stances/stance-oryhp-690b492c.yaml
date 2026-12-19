@@ -1,0 +1,24 @@
+id: stance-oryhp-690b492c
+debate: ecc-break
+approach: waystone
+stance: concept-ack
+statement: oryhp supports Waystone's rule that secp256k1 is never allowed alone,
+  and its move to a bigger curve. They argue that this means more people rely on
+  a stronger one-way function, and that keeping security resting on math alone
+  matters more than letting users weigh whether their coins are worth stealing.
+subject:
+  name: oryhp
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/81
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-18
+  retrieved: 2026-12-19
+  quote: not using solo k1 leaves means more people rely on a stronger function
+    which I think may be a good thing
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

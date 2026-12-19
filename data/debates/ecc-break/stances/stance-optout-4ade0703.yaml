@@ -1,0 +1,24 @@
+id: stance-optout-4ade0703
+debate: ecc-break
+approach: waystone
+stance: approach-ack
+statement: optout supports Waystone's rule that secp256k1 is never allowed alone
+  in the new output type. Their reasoning is that a secp256k1-only spend path
+  left open would also be open to quantum attackers, and users not worried about
+  that can keep using existing address types.
+subject:
+  name: optout
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/56
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-18
+  retrieved: 2026-12-19
+  quote: So I don't see the value of a secp256k1-only option within P2MR, unless I
+    misunderstand some part of the picture.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: stance-gregory-maxwell-3095c06d
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: Gregory Maxwell objects to Waystone never allowing secp256k1 on its
+  own. They argue that users with fee-sensitive uses such as payment channels or
+  petty cash should keep the option to choose a secp256k1-only spend path at
+  spend time, and that guiding users toward good choices is the wallet's job,
+  not the protocol's.
+subject:
+  name: Gregory Maxwell
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/67
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-18
+  retrieved: 2026-12-19
+  quote: They don't need to be foolish or reckless to continue to want the option
+    of a spend time choice to use k1, just economically self-interested.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

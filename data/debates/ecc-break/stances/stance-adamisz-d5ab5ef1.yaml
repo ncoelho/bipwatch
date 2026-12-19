@@ -1,0 +1,28 @@
+id: stance-adamisz-d5ab5ef1
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: AdamISZ objects to the new output type ruling out a cheap
+  secp256k1-only spending style. They argue this pushes cost-sensitive users
+  back to legacy address types, because all the hybrid leaves are too expensive
+  in bytes.
+subject:
+  name: AdamISZ
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/106
+  type: forum
+  title: The need for an expectation of ECC disabling in new output types
+  date: 2026-12-18
+  retrieved: 2026-12-19
+  quote: By the new output type having decided that a certain spending style is
+    not safe enough, you have ejected this user from post-quantum (let's call it
+    that) safety; they have to use legacy address types because all the leaf
+    hybrids in bc1z are too expensive in bytes.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

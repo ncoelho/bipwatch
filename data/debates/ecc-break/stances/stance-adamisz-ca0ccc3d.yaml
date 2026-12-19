@@ -1,0 +1,27 @@
+id: stance-adamisz-ca0ccc3d
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: AdamISZ objects to Waystone ruling out a secp256k1-only spend path.
+  They argue that adding a secp256k1 leaf would satisfy both groups, since those
+  who distrust it can simply never use it, and that the restriction amounts to
+  the proposers stopping others from doing what the proposers consider
+  dangerous.
+subject:
+  name: AdamISZ
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/73
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-18
+  retrieved: 2026-12-19
+  quote: If a secp256k1 leaf is added, both your Group 1 and Group 2 can be
+    satisfied. Group 1 can simply never use the secp256k1 leaf.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null
