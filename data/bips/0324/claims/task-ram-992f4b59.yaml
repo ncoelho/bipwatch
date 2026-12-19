@@ -1,0 +1,29 @@
+id: task-ram-992f4b59
+bip: 324
+kind: task
+status: open
+area: writing
+part_of: transport feature negotiation
+statement: State explicitly in the transport feature negotiation draft that the
+  initiator sends its garbage terminator without waiting for the responder's
+  feature advertisement and delays only its negotiation packet, to avoid a
+  handshake deadlock.
+subject:
+  name: Ram
+  type: person
+applies_to_version: 1.0.2
+source:
+  url: https://gnusha.org/pi/bitcoindev/9ff3224f-38df-4ba6-8654-f9ca61013ea2n@googlegroups.com/
+  type: mailing-list
+  title: "[BIP Proposal] Transport Feature Negotiation"
+  date: 2026-12-18
+  retrieved: 2026-12-19
+  quote: |-
+    I think the draft should explicitly state that the initiator sends its
+    garbage terminator without waiting for the advertisement and delays
+    only its negotiation packet.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null

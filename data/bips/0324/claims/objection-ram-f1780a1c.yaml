@@ -1,0 +1,26 @@
+id: objection-ram-f1780a1c
+bip: 324
+kind: objection
+status: open
+area: design
+part_of: transport feature negotiation
+statement: Bound the size of individual feature payloads and the duration of the
+  Transport Phase in the transport feature negotiation draft.
+subject:
+  name: Ram
+  type: person
+applies_to_version: 1.0.2
+source:
+  url: https://gnusha.org/pi/bitcoindev/9ff3224f-38df-4ba6-8654-f9ca61013ea2n@googlegroups.com/
+  type: mailing-list
+  title: "[BIP Proposal] Transport Feature Negotiation"
+  date: 2026-12-18
+  retrieved: 2026-12-19
+  quote: |-
+    I left two smaller observations on bounding individual payloads and
+    the duration of the Transport Phase
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null
