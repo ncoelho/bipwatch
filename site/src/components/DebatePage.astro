@@ -435,8 +435,10 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
   blockquote { margin: 0; padding-left: 14px; border-left: 2px solid var(--line-strong); display: flex; flex-direction: column; gap: 4px; }
   blockquote p { color: var(--fg-2); }
   blockquote footer { font-size: 13px; }
-  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .checks { display: flex; flex-direction: column; gap: 12px; padding: 18px 20px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px; }
+  /* Settled and open: two plain columns with a soft dashed line between them. */
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
+  .checks { display: flex; flex-direction: column; gap: 12px; padding: 4px 36px 4px 0; }
+  .checks + .checks { padding: 4px 0 4px 36px; border-left: 1px dashed var(--line-strong); }
   .checks h2 { font-size: 16px; }
   .points li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 10px; align-items: start; font-size: 14.5px; }
   .points svg { margin-top: 3px; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -456,6 +458,8 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
     .specbox { padding: 16px 14px; }
     .ends { font-size: 14px; padding-bottom: 6px; border-bottom: 5px solid; border-image: linear-gradient(90deg, #59C3F0, #FF8A5B) 1; }
     .two { grid-template-columns: minmax(0, 1fr); }
+    .checks { padding: 0 0 24px; }
+    .checks + .checks { padding: 24px 0 0; border-left: 0; border-top: 1px dashed var(--line-strong); }
     .quotes li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   }
 </style>
