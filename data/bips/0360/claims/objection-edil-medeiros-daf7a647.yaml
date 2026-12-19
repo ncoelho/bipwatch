@@ -1,0 +1,29 @@
+id: objection-edil-medeiros-daf7a647
+bip: 360
+kind: objection
+status: open
+area: design
+part_of: waystone
+statement: Decide whether Waystone should allow standalone secp256k1-only
+  spending paths, given the risk that wallets adopt P2MR while relying only on
+  secp256k1 and leave coins apparently migrated but unprotected against a
+  secp256k1 break.
+subject:
+  name: edil.medeiros
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/77
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-18
+  retrieved: 2026-12-19
+  quote: My concern is that wallets may adopt P2MR while continuing to rely
+    exclusively on 256k1, so we end up with a lot of coins supposedly migrated
+    to stronger cryptography that aren't really protected against a break of
+    256k1.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null
