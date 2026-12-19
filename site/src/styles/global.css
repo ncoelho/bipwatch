@@ -1,6 +1,11 @@
 /* Dark palette from the page templates spec (B dark boards). Dark only for
    now (decision 2); the old names are kept so existing components work.
    Separate things by fill steps (--bg, --panel, --card), not borders. */
+/* Geist and Geist Mono 1.10.0 (vercel/geist-font, SIL OFL 1.1: public/fonts/LICENSE.txt),
+   variable weights. The version is in the file name, so the files can be cached forever. */
+@font-face { font-family: 'Geist'; src: url('/fonts/geist-1.10.0.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Geist Mono'; src: url('/fonts/geist-mono-1.10.0.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+
 :root {
   --bg: #000000;
   --panel: #161619;
@@ -83,6 +88,10 @@ p { margin: 0; }
 
 .shell { max-width: 1240px; margin: 0 auto; padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px)); }
 .mono { font-family: var(--mono); }
+/* Geist Mono for metadata, technical labels and numbers, site-wide: eyebrows,
+   chips and pills, and the byline, date, source and count lines. Prose stays
+   in Geist, even when it is small. */
+.eyebrow, .eyebrow2, .pill, .tchip, .ft, .prov, .when, .age, .src, .who, .md, .iw, .hm, .aby, .times, .words, .matched, .sk { font-family: var(--mono); }
 .eyebrow { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; color: var(--accent); }
 .muted { color: var(--muted); }
 .tnum { font-variant-numeric: tabular-nums; }

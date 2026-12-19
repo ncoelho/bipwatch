@@ -11,6 +11,10 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
+# The fonts carry their version in the file name.
+/fonts/*.woff2
+  Cache-Control: public, max-age=31536000, immutable
+
 # The open data is CC0: let any site read it from the browser.
 /api/*
   Access-Control-Allow-Origin: *
