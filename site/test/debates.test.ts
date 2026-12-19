@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { debateOfThread, threadKey } from '../src/lib/debates.ts';
+import { debateOfThread, lastUpdated, threadKey } from '../src/lib/debates.ts';
 
 describe('threadKey', () => {
   it('keys a Delving Bitcoin topic by its number, whichever post the URL names', () => {
@@ -26,5 +26,16 @@ describe('debateOfThread', () => {
   });
   it('finds none for a thread no debate lists', () => {
     expect(debateOfThread('https://delvingbitcoin.org/t/two/200/1', debates)).toBeUndefined();
+  });
+});
+
+describe('lastUpdated', () => {
+  const s = (extracted: string) => ({ provenance: { extracted_by: 'model:x', extracted, reviewed_by: null } });
+  it('takes the day positions were last added when it is later than the debate edit', () => {
+    expect(lastUpdated({ updated: '2026-12-18' }, [s('2026-12-17'), s('2026-12-19')])).toBe('2026-12-19');
+  });
+  it('keeps the debate edit date when it is the latest, or there are no positions', () => {
+    expect(lastUpdated({ updated: '2026-12-18' }, [s('2026-12-10')])).toBe('2026-12-18');
+    expect(lastUpdated({ updated: '2026-12-18' }, [])).toBe('2026-12-18');
   });
 });

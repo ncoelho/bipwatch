@@ -16,7 +16,7 @@ import Dots from '../components/Dots.astro';
 import Freshness from '../components/Freshness.astro';
 import ConsensusHome from '../components/consensus/ConsensusHome.astro';
 import SentimentBar from '../components/SentimentBar.astro';
-import { current, debateOfThread, isPending as debatePending, mainApproaches, split } from '../lib/debates.ts';
+import { current, debateOfThread, isPending as debatePending, lastUpdated, mainApproaches, split } from '../lib/debates.ts';
 import { AREA_LABEL, DIMENSION_LABEL, bipHref, isPending, storyTile, weekRange } from '../lib/view.ts';
 import { raisedLabel } from '../lib/topics.ts';
 import { withoutAge } from '../lib/triage.ts';
@@ -152,7 +152,7 @@ const year = week ? week.to.slice(0, 4) : String(now.getUTCFullYear());
                 <div class="actions">
                   <a class="btn primary" href={dv.href}>Open the debate</a>
                   <a class="btn" href={story.link.url} rel="noopener">{story.link.label}</a>
-                  <span class="prov">Updated {dated(dv.d.updated)} from {dv.d.threads?.length ?? 0} threads{dv.pending && <> · <span class="warn" title="Positions read by a model; nobody has reviewed them yet">pending review</span></>}</span>
+                  <span class="prov">Updated {dated(lastUpdated(dv.d, dv.stances))} from {dv.d.threads?.length ?? 0} threads{dv.pending && <> · <span class="warn" title="Positions read by a model; nobody has reviewed them yet">pending review</span></>}</span>
                 </div>
               </div>
               <aside class="sside" aria-label="Where people stand">

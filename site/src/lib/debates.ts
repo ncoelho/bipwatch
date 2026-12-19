@@ -17,6 +17,10 @@ export const STANCE: Record<NonNullable<DebateQuote['stance']>, { cls: string; l
 };
 
 export const isPending = (d: Debate) => !d.provenance.reviewed_by;
+/** When the debate last changed: its own `updated` date (set when the summary
+ *  or approaches are edited) or the day positions were last added, if later. */
+export const lastUpdated = (d: Pick<Debate, 'updated'>, stances: Pick<DebateStance, 'provenance'>[]) =>
+  stances.reduce((m, s) => (s.provenance.extracted > m ? s.provenance.extracted : m), d.updated);
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 export const day = (d: string) => `${Number(d.slice(8, 10))} ${MONTHS[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}`;
