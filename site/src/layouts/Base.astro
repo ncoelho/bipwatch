@@ -135,7 +135,9 @@ const NAV = [
   .desk a:hover { background: var(--line-strong); color: var(--fg); }
   .desk a[aria-current='page'] { background: var(--fg); color: #000; }
   @media (prefers-reduced-motion: reduce) { .desk a, .mark :global(.word) { transition: none; } }
-  main { padding-block: 28px 64px; }
+  /* Room between the header and each page's title; the same on every page. */
+  main { padding-block: 68px 64px; }
+  @media (max-width: 640px) { main { padding-top: 48px; } }
   /* Search (lib/search.ts): the input is in the HTML, so it is there on the
      first frame; Pagefind loads on first use and the results drop down. */
   .search { margin-left: auto; flex: 0 1 320px; min-width: 180px; position: relative; z-index: 5; }
