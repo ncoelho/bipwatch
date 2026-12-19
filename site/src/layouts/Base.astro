@@ -14,8 +14,14 @@ interface Props {
   current?: 'week' | 'proposals' | 'ideas' | 'consensus' | 'work';
   /** Keep the page out of search engines (unlisted, feature-flagged pages). */
   noindex?: boolean;
+  /** Social preview image, a path on this site (1200×630). */
+  image?: string;
+  /** What the image shows, for people who can't see it. */
+  imageAlt?: string;
 }
-const { title, description = 'An open layer of data, metadata and evidence on top of the Bitcoin BIP repository.', current, noindex = false } = Astro.props;
+const { title, description = 'An open layer of data, metadata and evidence on top of the Bitcoin BIP repository.', current, noindex = false, image = '/og.png', imageAlt = 'BipWatch: Bitcoin proposals, tracked in the open.' } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+const imageUrl = new URL(image, Astro.site);
 const logo = logoSvg.replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
 const NAV = [
   { key: 'proposals', label: 'BIPs', href: '/proposals/', flag: undefined },
@@ -33,6 +39,18 @@ const NAV = [
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={url} />
+    <!-- Link previews on X, Mastodon, Slack, iMessage and the rest. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BipWatch" />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <!-- Geist and Geist Mono are served from this site (public/fonts, OFL), so visitors load nothing from a font host. -->
     <link rel="preload" href="/fonts/geist-1.10.0.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/geist-mono-1.10.0.woff2" as="font" type="font/woff2" crossorigin />
