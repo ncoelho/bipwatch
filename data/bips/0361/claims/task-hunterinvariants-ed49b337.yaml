@@ -1,0 +1,30 @@
+id: task-hunterinvariants-ed49b337
+bip: 361
+kind: task
+status: open
+area: research
+part_of: exposure classification
+statement: Confirm whether the exposure census counts outputs whose key was
+  revealed through a sibling script type (such as a P2WPKH output exposed via a
+  nested P2SH-P2WPKH spend) as exposed, and document how disclosures are matched
+  across script types so the estimate can be reproduced.
+subject:
+  name: hunterinvariants
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CADdN2+R0O6sn_X6a9dmwAZf9_F2QhUCXViPFt-FGi8nS2PYryw@mail.gmail.com/
+  type: mailing-list
+  title: "Survey: exposure measurement and combination scoring for post-quantum
+    migration (BIP-360/BIP-361)"
+  date: 2026-12-18
+  retrieved: 2026-12-19
+  quote: |-
+    Can you confirm whether the census counts that output as exposed?
+    If it does, a short note on how it matches disclosures across script
+    types would make that part of the estimate easier to reproduce.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-19
+  reviewed_by: null
