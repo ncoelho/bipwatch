@@ -147,8 +147,12 @@ export const LAYOUT = {
   root: [300, 217] as Pt,
   /** Path leaves: slabs as deep as the chain blocks are, in proportion; the drop ends at the top face's back corner (cy - s/2 - h). */
   tile: { cy: 382, s: 40, h: 24, r: 5, dropBottom: 338, tagY: 412, tagW: 130, tagH: 40 },
-  /** Gap between path tiles: 160 for up to three, 150 for four. Centred on the coin. */
+  /** Gap between path tiles: 150 for up to three, 140 for more. Centred on the coin. */
   tileGap: (n: number) => (n > 3 ? 140 : 150),
+  /** More than four tiles is a wide row: the picture moves right by `shift`
+   *  (the step box moves to the top left), and the diagonals stop at `flat`
+   *  and carry on level, so the outer tiles hang from a straight line. */
+  wide: { from: 5, shift: 150, flat: 300 },
   wire: { y: 282, x1: 42, x2: 858, snapGap: [588, 612] as [number, number], tieDx: 22, tieY2: 360, labelAt: [52, 276] as Pt },
   posts: [[39, 313], [861, 313]] as Pt[],
   postBox: { s: 7, h: 43, r: 2.5 },
@@ -167,28 +171,44 @@ export const LAYOUT = {
  * (the chain, or the coin and its tag) is near the scene's top edge, leaving
  * room for the moments toggle on steps that have it.
  */
-export function frame(s: Pick<CoinScene, 'chain' | 'crack' | 'momentToggle'>): { stage: Pt; lift: number } {
+export function frame(s: Pick<CoinScene, 'chain' | 'crack' | 'momentToggle' | 'tiles'>): { stage: Pt; lift: number } {
   if (s.crack) return { stage: LAYOUT.crackStage, lift: 0 };
-  if (s.chain) return { stage: [0, 0], lift: 20 };
+  const dx = isWide(s.tiles.length) ? LAYOUT.wide.shift : 0;
+  if (s.chain) return { stage: [dx, 0], lift: 20 };
   const C = LAYOUT.coin;
   const top = Math.min(C.cy - C.s / 2 - C.h, LAYOUT.coinTag.y, LAYOUT.attacker.tag.y);
-  return { stage: [0, 0], lift: top - (s.momentToggle ? 56 : 28) };
+  return { stage: [dx, 0], lift: top - (s.momentToggle ? 56 : 28) };
 }
+
+/** Whether a row of `n` tiles is wide (see LAYOUT.wide). */
+export const isWide = (n: number) => n >= LAYOUT.wide.from;
 
 /** tan 30°: the slope of the background grid's lines. */
 const ISO = 0.57735;
-/** Where a leaf's drop leaves the diagonal above it. */
-export const dropTop = (x: number) => LAYOUT.root[1] + Math.abs(x - LAYOUT.root[0]) * ISO;
-/** The two diagonal arms, as transforms of a 1-unit bar: left and right of the root. */
-export const armTransforms = (bus: { x1: number; x2: number } | null) => {
+/** Where a leaf's drop leaves the diagonal above it, or the level line below `flat`. */
+export const dropTop = (x: number, flat?: number) => Math.min(LAYOUT.root[1] + Math.abs(x - LAYOUT.root[0]) * ISO, flat ?? Infinity);
+/** How far the diagonals reach sideways before a wide row's level line takes over. */
+const reach = (flat?: number) => (flat === undefined ? Infinity : (flat - LAYOUT.root[1]) / ISO);
+/**
+ * The connectors as transforms of a 1-unit bar: the two diagonal arms, left
+ * and right of the root, then the two level lines a wide row carries on
+ * with (zero long otherwise).
+ */
+export const armTransforms = (bus: { x1: number; x2: number; flat?: number } | null) => {
   const [rx, ry] = LAYOUT.root;
-  const len = (dx: number) => Math.max(0, dx) / 0.866;
+  const r = reach(bus?.flat);
+  const left = bus ? rx - bus.x1 : 0, right = bus ? bus.x2 - rx : 0;
+  const len = (dx: number) => Math.max(0, Math.min(dx, r)) / 0.866;
+  const y = bus?.flat ?? ry;
+  const lx = Number.isFinite(r) ? rx - r : rx, rxx = Number.isFinite(r) ? rx + r : rx;
   return [
-    `translate(${rx}px,${ry}px) rotate(150deg) scaleX(${len(bus ? rx - bus.x1 : 0)})`,
-    `translate(${rx}px,${ry}px) rotate(30deg) scaleX(${len(bus ? bus.x2 - rx : 0)})`,
+    `translate(${rx}px,${ry}px) rotate(150deg) scaleX(${len(left)})`,
+    `translate(${rx}px,${ry}px) rotate(30deg) scaleX(${len(right)})`,
+    `translate(${lx}px,${y}px) rotate(180deg) scaleX(${Math.max(0, left - r) || 0})`,
+    `translate(${rxx}px,${y}px) rotate(0deg) scaleX(${Math.max(0, right - r) || 0})`,
   ];
 };
-export const dropPath = (x: number) => `M0 ${dropTop(x).toFixed(1)}V${LAYOUT.tile.dropBottom}`;
+export const dropPath = (x: number, flat?: number) => `M0 ${dropTop(x, flat).toFixed(1)}V${LAYOUT.tile.dropBottom}`;
 
 export const tileXs = (n: number) => Array.from({ length: n }, (_, i) => LAYOUT.coin.cx + (i - (n - 1) / 2) * LAYOUT.tileGap(n));
 
@@ -207,6 +227,8 @@ export interface TileModel {
   /** A dashed yellow line ties this path to the wire. */
   tied: boolean;
   struck: boolean;
+  /** In a wide row, the level the connectors run at (see LAYOUT.wide). */
+  flat?: number;
 }
 
 export interface HudItem { label: string; value: string; tone: Tone }
@@ -217,8 +239,8 @@ export interface CoinScene {
   /** Show the Tripwire trips / Quiet break toggle (option steps only). */
   momentToggle: boolean;
   tiles: TileModel[];
-  /** The connectors' span under the coin, from the first to the last tile. Null with one tile. */
-  bus: { x1: number; x2: number } | null;
+  /** The connectors' span under the coin, from the first to the last tile, and in a wide row the level they run at. Null with one tile. */
+  bus: { x1: number; x2: number; flat?: number } | null;
   coin: { verdict: Verdict; look: (typeof VERDICT_LOOK)[Verdict] };
   wire: WireMode;
   attacker: AttackerMode;
@@ -262,9 +284,10 @@ export function coinScene(spec: CoinSpec, paths: Map<string, PathDef>, approache
   const wire: WireMode = ap ? (tw === 'none' ? 'none' : moment === 'tripwire' ? 'tripped' : 'quiet') : fixed!.wire;
   const attacker: AttackerMode = ap ? (moment === 'broken' ? 'real' : 'none') : fixed!.attacker;
 
+  const flat = isWide(defs.length) ? LAYOUT.wide.flat : undefined;
   const tiles: TileModel[] = defs.map((p, i) => ({
     key: p.key, name: p.name, kind: p.kind, x: xs[i]!, status: sts[i]!, look: STATUS_LOOK[sts[i]!],
-    tied: wire !== 'none' && tiesTo(p, tw), struck: sts[i] === 'off',
+    tied: wire !== 'none' && tiesTo(p, tw), struck: sts[i] === 'off', ...(flat !== undefined ? { flat } : {}),
   }));
   const attacks = attacker === 'none' ? [] : tiles.filter((t) => t.status === 'exposed').map((t) => ({ tileKey: t.key, d: LAYOUT.attackPath(t.x) }));
 
@@ -278,7 +301,7 @@ export function coinScene(spec: CoinSpec, paths: Map<string, PathDef>, approache
 
   return {
     kind: 'coin', moment, momentToggle: option, tiles,
-    bus: xs.length > 1 ? { x1: xs[0]!, x2: xs.at(-1)! } : null,
+    bus: xs.length > 1 ? { x1: xs[0]!, x2: xs.at(-1)!, ...(flat !== undefined ? { flat } : {}) } : null,
     coin: { verdict: vk, look: VERDICT_LOOK[vk] },
     wire, attacker, attacks, crack: !!fixed?.crack, chain: false, stage: [0, 0], lift: 0,
     hud: [
@@ -484,7 +507,7 @@ export function tileSvg(t: TileModel, prefix: string): string {
   const dim = t.status === 'off' || t.status === 'gone';
   return `<g class="wt-tile" data-tile="${esc(t.key)}" style="transform:translate(${t.x}px,0px)"><g class="wt-pop">` +
     `<path data-p="tie" class="wt-fade" d="M${LAYOUT.wire.tieDx} ${LAYOUT.wire.y + 2}V${LAYOUT.wire.tieY2}" fill="none" stroke="#F5D76E" stroke-width="1.5" stroke-dasharray="3 4" style="opacity:${t.tied ? 0.8 : 0}"/>` +
-    `<path data-p="drop" class="wt-col" d="${dropPath(t.x)}" fill="none" stroke-width="2" stroke-dasharray="${dim ? '4 5' : 'none'}" style="stroke:${lk.line}"/>` +
+    `<path data-p="drop" class="wt-col" d="${dropPath(t.x, t.flat)}" fill="none" stroke-width="2" stroke-dasharray="${dim ? '4 5' : 'none'}" style="stroke:${lk.line}"/>` +
     `<g data-p="body" class="wt-fade" style="opacity:${dim ? 0.6 : 1}">` +
     faces(`${prefix}-t-${esc(t.key)}`, b, [lk.left, lk.right, lk.top], ['data-p="left" class="wt-col"', 'data-p="right" class="wt-col"', 'data-p="top" class="wt-col"']) +
     `<path data-p="edge" class="wt-col" d="${b.edge}" fill="none" opacity="0.6" style="stroke:${lk.stroke}"/>` +

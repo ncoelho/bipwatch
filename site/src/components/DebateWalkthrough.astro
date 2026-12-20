@@ -220,6 +220,10 @@ const reviewer = d.provenance.reviewed_by;
   .wt-legend .ln { width: 14px; height: 2px; background: var(--warn); }
   .wt-callout { width: 272px; max-width: calc(100% - 24px); flex: 0 0 auto; margin-left: auto; background: var(--panel); border: 1px solid var(--line-strong); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
   .wt-callout[hidden] { display: none; }
+  /* A wide row of paths (lib/walkthrough.ts, LAYOUT.wide) fills the bottom of
+     the scene: the step box moves to the top left, the legend stays below. */
+  .wt-scene.wt-wide .wt-bottom { top: 12px; flex-direction: column-reverse; justify-content: space-between; align-items: flex-start; }
+  .wt-scene.wt-wide .wt-callout { margin-left: 0; }
   .wt-callout .wt-cap { color: var(--fg-2, #D4D4D8); }
   .wt-calllines { display: flex; flex-direction: column; gap: 6px; }
   .wt-calllines span { font: 12px/1.35 var(--mono); padding: 3px 6px; border-radius: 5px; color: var(--muted); }
@@ -349,6 +353,7 @@ const reviewer = d.provenance.reviewed_by;
     .wt-moments button { flex: 1 1 0; }
     .wt-bottom { position: static; flex-direction: column-reverse; align-items: stretch; padding: 0 12px 12px; }
     .wt-callout { width: auto; max-width: none; margin-left: 0; }
+    .wt-scene.wt-wide .wt-bottom { align-items: stretch; }
     .wt-dots, .wt-score { padding: 16px 12px; min-height: 0; }
     .wt-dotname { flex-basis: 100%; }
     .wt-scorehead > :not(:first-child), .wt-score li > :not(:first-child) { flex: 0 0 auto; }
