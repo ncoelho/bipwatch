@@ -1,0 +1,27 @@
+id: open-question-mtnk2005-ea88d475
+bip: 361
+kind: open-question
+status: open
+area: design
+statement: Decide how Phase A determines which destination addresses count as
+  post-quantum, given that a new output type committing to hidden scripts (such
+  as a bc1z address that might contain only a standalone secp256k1 path) cannot
+  be classified from the address alone.
+subject:
+  name: mtnk2005
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/110
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-19
+  retrieved: 2026-12-20
+  quote: if a `bc1z` address corresponds to a script that contains **only**
+    standalone `secp256k1`, there is no way to determine whether that address
+    should be allowed to receive coins.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null
