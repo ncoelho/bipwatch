@@ -1,0 +1,16 @@
+id: ev-analysis-jonathanbulkeley-7fb6435e
+idea: 5-year-p2pk-exit-line
+kind: analysis
+note: jonathanbulkeley notes that claims posted without proving the key would
+  let a thief pre-claim every P2PK coin and hold the front of the line.
+by: jonathanbulkeley
+source:
+  url: https://delvingbitcoin.org/t/2009-a-5-year-exit-for-the-early-p2pk-coins-instead-of-a-freeze-and-p2pk-spend-stats-2018-2026/3199/11
+  date: 2026-12-20
+  quote: If it can be posted without knowing the key, a thief who expects a break
+    could post claims on every P2PK coin early and hold the front of the line
+    before the real owners arrive.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

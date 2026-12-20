@@ -1,0 +1,18 @@
+id: ev-analysis-jonathanbulkeley-ef59fb1b
+idea: 5-year-p2pk-exit-line
+kind: analysis
+note: jonathanbulkeley describes an attack where a thief fills the
+  script-hash-ordered line with claims, delaying prepared owners up to five
+  years.
+by: jonathanbulkeley
+source:
+  url: https://delvingbitcoin.org/t/2009-a-5-year-exit-for-the-early-p2pk-coins-instead-of-a-freeze-and-p2pk-spend-stats-2018-2026/3199/9
+  date: 2026-12-19
+  quote: once keys can be broken a thief can post claims for every unclaimed coin
+    and fill the line. An owner who posted years before the break keeps his
+    destination, but he may still wait behind all of those claims for up to five
+    years.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

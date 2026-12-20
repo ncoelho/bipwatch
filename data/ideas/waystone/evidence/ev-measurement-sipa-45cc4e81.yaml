@@ -1,0 +1,14 @@
+id: ev-measurement-sipa-45cc4e81
+idea: waystone
+kind: measurement
+note: Pieter Wuille itemises the witness size of a secp521r1+SHRINCS hybrid key
+  spend under Waystone and totals it at 6029 or 6030 weight units.
+by: sipa
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/107
+  date: 2026-12-19
+  quote: So 6029 or 6030 WU altogether.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

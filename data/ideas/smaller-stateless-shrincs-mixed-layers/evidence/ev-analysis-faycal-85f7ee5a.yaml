@@ -1,0 +1,15 @@
+id: ev-analysis-faycal-85f7ee5a
+idea: smaller-stateless-shrincs-mixed-layers
+kind: analysis
+note: Faycal publishes a first attempt at accounting for the few-time security
+  term of the shared-certificate construction, comparing coverage curves of FORS
+  variants.
+by: Faycal
+source:
+  url: https://delvingbitcoin.org/t/reducing-the-stateless-shrincs-signature-size-constructions-trade-offs-and-open-research/3454/17
+  date: 2026-12-19
+  quote: a first attempt at one accounting for the few-time term
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

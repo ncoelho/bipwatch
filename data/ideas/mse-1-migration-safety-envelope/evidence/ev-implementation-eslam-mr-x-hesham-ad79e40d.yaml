@@ -1,0 +1,17 @@
+id: ev-implementation-eslam-mr-x-hesham-ad79e40d
+idea: mse-1-migration-safety-envelope
+kind: implementation
+note: EslaM “Mr_X” HeshAM links a GitHub repository with an MSE-1 test suite of
+  33 adversarial tests and a lifecycle model check, updated to implement the new
+  error codes and reorg handling.
+by: EslaM “Mr_X” HeshAM
+source:
+  url: https://gnusha.org/pi/bitcoindev/a96016a7-d5ed-4021-97b9-edb448f8729dn@googlegroups.com/
+  date: 2026-12-19
+  quote: |-
+    Suite is now 33 adversarial tests, all passing; lifecycle model-check
+    covers the reorg variants (26,322 paths, invariants hold):
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

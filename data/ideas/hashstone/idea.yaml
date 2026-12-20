@@ -1,0 +1,24 @@
+slug: hashstone
+name: Hashstone
+summary: "Hashcover plus P-521: a soft fork adding BIP 360 P2MR outputs, a dedicated SHRINCS verification opcode, and secp521r1 Schnorr verification overloaded into CHECKSIG by signature size, while keeping standalone secp256k1 usable in P2MR."
+problem:
+  text: Bitcoin needs a minimal fallback if secp256k1 signatures become forgeable, without forcing users off secp256k1.
+  quote:
+    text: The right approach is the most minimal change that solves for a possible secp256k1 failure.
+    by: jamesob
+    url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/1
+layer: consensus
+stage: proposed
+threads:
+  - https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/1
+by:
+  - jamesob
+date: 2026-12-19
+debate: ecc-break
+related_bips:
+  - 32
+  - 360
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null
