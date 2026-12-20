@@ -1,0 +1,25 @@
+id: stance-hodlinator-fe9b5978
+debate: ecc-break
+approach: waystone
+stance: approach-ack
+statement: "hodlinator favors Waystone's rule of never allowing a secp256k1-only
+  spend path. Their reason is that people may still send to an old,
+  already-spent address, and a secp256k1+P-521 combination would keep those
+  coins safer. They also note a counterpoint: for larger amounts, senders could
+  ask for a fresh address or use silent payments."
+subject:
+  name: hodlinator
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/100
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-19
+  retrieved: 2026-12-20
+  quote: As we cannot fully prevent people sending to us via an old address we've
+    already spent from, including a k1-only path seems less preferable to me.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

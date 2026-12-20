@@ -1,0 +1,24 @@
+id: stance-mtnk2005-c7d979b9
+debate: ecc-break
+approach: waystone
+stance: approach-ack
+statement: mtnk2005 leans toward Waystone's rule of never allowing standalone
+  secp256k1 in the new output type, because otherwise a bc1z address cannot show
+  whether it is safe, which would make BIP-361's Phase A (only allowing sends
+  from legacy scripts to PQ scripts) hard to implement.
+subject:
+  name: mtnk2005
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/105
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-19
+  retrieved: 2026-12-20
+  quote: This is one of the reasons why I lean toward not allowing standalone
+    `secp256k1`.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

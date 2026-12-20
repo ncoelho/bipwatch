@@ -1,0 +1,24 @@
+id: stance-thomasv-148596d1
+debate: ecc-break
+approach: opt-in-tripwire
+stance: concept-ack
+statement: ThomasV wants an opt-in Tripwire included in this soft fork, perhaps
+  as a new opcode such as OP_TRIPWIRE_<curve> chosen at the leaf level. They
+  argue it would not affect users who do not want it and so would likely face
+  less opposition than the mandatory Tripwire.
+subject:
+  name: ThomasV
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/104
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-19
+  retrieved: 2026-12-20
+  quote: I think an *opt-in* version would be desirable *in this soft fork*. It
+    could take the form of a new opcode
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

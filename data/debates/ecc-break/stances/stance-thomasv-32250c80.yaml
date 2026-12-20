@@ -1,0 +1,24 @@
+id: stance-thomasv-32250c80
+debate: ecc-break
+approach: opt-in-tripwire
+stance: concept-ack
+statement: ThomasV thinks an opt-in OP_TRIPWIRE would be useful, at least for
+  scripts shared with others, because script leaves known to an attacker are
+  common (Lightning counterparties, multisig cosigners, Ark/Spark operators).
+  ThomasV is surprised it was not proposed in Waystone.
+subject:
+  name: ThomasV
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/236
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-19
+  retrieved: 2026-12-20
+  quote: I think `OP_TRIPWIRE` would be useful, at least for scripts shared with
+    others.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null
