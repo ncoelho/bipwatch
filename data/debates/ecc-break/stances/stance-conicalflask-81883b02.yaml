@@ -1,0 +1,22 @@
+id: stance-conicalflask-81883b02
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: conicalflask defends Hashstone against the objection that keeping
+  plain secp256k1 fails people who want to stop relying on secp256k1, arguing
+  that the proposal already lets them do that.
+subject:
+  name: conicalflask
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/14
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-19
+  retrieved: 2026-12-20
+  quote: This proposal allows that.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

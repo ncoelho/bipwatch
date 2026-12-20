@@ -1,0 +1,25 @@
+id: stance-jamesob-b33085e5
+debate: ecc-break
+approach: hashstone
+stance: approach-ack
+statement: jamesob, a co-author of Hashstone, argues for it as the most minimal
+  change that guards against a secp256k1 failure. They defend keeping standalone
+  secp256k1 usable and checking P-521 through the existing CHECKSIG with a
+  dedicated SHRINCS opcode.
+subject:
+  name: jamesob
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/1
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-19
+  retrieved: 2026-12-20
+  quote: We believe that if users want to make use of k1, it should remain their
+    choice to do so. There is no strong technical benefit or complexity argument
+    for removing it from the new scripting environment.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

@@ -1,0 +1,28 @@
+id: stance-matt-corallo-8015b52c
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: Matt Corallo objects to Hashstone keeping plain secp256k1 usable on
+  its own. Matt argues that its security model wrongly assumes the ecosystem
+  will stop exposing public keys, calls this snake oil, and says extra secp256k1
+  spending paths do not protect against a future fork that disables them.
+subject:
+  name: Matt Corallo
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/5
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-19
+  retrieved: 2026-12-20
+  quote: This proposal does not accomplish this goal. Instead, it doubles down on
+    the popular fallacy that Bitcoin can be "protected" by simply wishing hard
+    enough that the Bitcoin ecosystem will be rewritten to avoid exposing public
+    keys.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

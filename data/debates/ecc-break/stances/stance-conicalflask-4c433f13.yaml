@@ -1,0 +1,24 @@
+id: stance-conicalflask-4c433f13
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: conicalflask gives a concept ACK to Hashstone. They also suggest that
+  the BIP require safe default settings for inexperienced users before a wallet
+  counts as compliant.
+subject:
+  name: conicalflask
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/9
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-19
+  retrieved: 2026-12-20
+  quote: cAck. As I stated in the Waystone proposal, I'd suggest the BIP require
+    safe 'clueless user' defaults for implementations, for a wallet to be
+    considered compliant.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

@@ -1,0 +1,28 @@
+id: stance-matt-corallo-a73856b5
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: Matt Corallo objects that Hashstone's rationale treats keeping public
+  keys private, behind a hash, as a good way to secure coins that rely on plain
+  secp256k1. Matt argues this blesses and encourages a security model that
+  breaks watch-only wallets, xpub sharing and co-signer setups.
+subject:
+  name: Matt Corallo
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/10
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-19
+  retrieved: 2026-12-20
+  quote: This proposal includes some of the same developers arguing that this
+    trust model is something Bitcoin should consider as a "good way" to secure
+    coins. It implicitly, and even explicitly in its stated rationale above,
+    blesses this security model and encourages its use.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null
