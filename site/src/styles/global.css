@@ -92,7 +92,7 @@ p { margin: 0; }
    chips and pills, and the byline, date, source and count lines. Prose stays
    in Geist, even when it is small. */
 .eyebrow, .eyebrow2, .pill, .tchip, .ft, .prov, .when, .age, .src, .who, .md, .iw, .hm, .aby, .times, .words, .matched, .sk { font-family: var(--mono); }
-.eyebrow { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; color: var(--accent); }
+.eyebrow { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; color: var(--accent); }
 .muted { color: var(--muted); }
 .tnum { font-variant-numeric: tabular-nums; }
 
@@ -114,7 +114,7 @@ p { margin: 0; }
 .pill.st-idea { color: var(--fg-2); background: transparent; box-shadow: inset 0 0 0 1px var(--line-strong); }
 .pill.st-draft { color: var(--layer); background: var(--layer-soft); }
 .pill.st-complete { color: var(--info-ink); background: var(--info-ground); }
-.pill.st-deployed { color: #08142B; background: var(--info); font-weight: 600; }
+.pill.st-deployed { color: #08142B; background: var(--info); font-weight: 500; letter-spacing: -.02em; }
 .pill.st-closed { color: var(--muted); background: transparent; border: 1px dashed #5A5A63; padding: 2px 9px; }
 /* Stances, one colour each (lib/view.ts stanceClass): circles take --st as
    their fill, labels its ink on a soft ground. The label always names the

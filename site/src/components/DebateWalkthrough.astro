@@ -206,10 +206,10 @@ const reviewer = d.provenance.reviewed_by;
   .wt-huditem { background: var(--panel); border: 1px solid var(--line-strong); border-radius: 10px; padding: 7px 12px; display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
   .wt-huditem[hidden] { display: none; }
   .wt-hud.wt-hud-empty { visibility: hidden; }
-  .wt-hudvalue { font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--wt-ink, var(--fg)); transition: color .45s ease; }
+  .wt-hudvalue { font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--wt-ink, var(--fg)); transition: color .45s ease; letter-spacing: -.02em; }
   .wt-moments { margin-left: auto; display: flex; gap: 4px; background: var(--panel); border-radius: 10px; padding: 4px; }
   .wt-moments[hidden] { display: none; }
-  .wt-moments button { height: 34px; padding: 0 12px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); font: 600 12px var(--mono); cursor: pointer; }
+  .wt-moments button { height: 34px; padding: 0 12px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); font: 500 12px var(--mono); cursor: pointer; letter-spacing: -.02em; }
   .wt-moments button[aria-pressed='true'] { background: var(--fg); color: #0A0A0B; }
   .wt-moments button:focus-visible, .wt button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
   .wt-bottom { position: absolute; left: 14px; right: 12px; bottom: 12px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; z-index: 2; pointer-events: none; }
@@ -241,7 +241,7 @@ const reviewer = d.provenance.reviewed_by;
   .wt-dot.against { background: #FF7A6B; }
   .wt-dotrows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
   .wt-dotrows li { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
-  .wt-dotname { flex: 0 0 170px; display: flex; flex-direction: column; gap: 2px; font-size: 14px; font-weight: 600; }
+  .wt-dotname { flex: 0 0 170px; display: flex; flex-direction: column; gap: 2px; font-size: 14px; font-weight: 500; letter-spacing: -.02em; }
   .wt-dotsub { font: 400 11px var(--mono); color: var(--faint); }
   .wt-dotset { flex: 1 1 300px; display: flex; flex-wrap: wrap; gap: 4px; padding-top: 3px; }
   .wt-score { padding: 20px 20px 22px; gap: 6px; }
@@ -251,9 +251,9 @@ const reviewer = d.provenance.reviewed_by;
   .wt-score li { background: var(--panel); border-radius: 10px; padding: 9px 12px; }
   .wt-scorehead > :first-child, .wt-scorename { flex: 1 1 200px; }
   .wt-scorehead > :not(:first-child), .wt-score li > :not(:first-child) { flex: 0 0 150px; }
-  .wt-scorename { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+  .wt-scorename { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; letter-spacing: -.02em; }
   .wt-scorename i { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 8px; }
-  .wt-chip { display: inline-flex; height: 24px; padding: 0 10px; align-items: center; border-radius: 999px; font: 600 11.5px var(--mono); white-space: nowrap; }
+  .wt-chip { display: inline-flex; height: 24px; padding: 0 10px; align-items: center; border-radius: 999px; font: 500 11.5px var(--mono); white-space: nowrap; letter-spacing: -.02em; }
 
   /* Stepper. Circles are 30px, with hit padding to 44. */
   .wt-stepper { padding: 16px 22px 18px; }
@@ -264,14 +264,14 @@ const reviewer = d.provenance.reviewed_by;
   .wt-line { right: 15px; background: var(--line-strong); }
   .wt-progress { width: 0; background: var(--accent); transition: width .5s var(--wt-ease); }
   .wt-num { position: relative; width: 44px; height: 44px; margin: 0 -7px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
-  .wt-num span { width: 30px; height: 30px; border-radius: 50%; box-sizing: border-box; display: grid; place-items: center; font: 600 12px var(--mono); border: 2px solid var(--line-strong); background: var(--panel); color: var(--muted); transition: background .35s ease, border-color .35s ease, color .35s ease; }
+  .wt-num span { width: 30px; height: 30px; border-radius: 50%; box-sizing: border-box; display: grid; place-items: center; font: 500 12px var(--mono); border: 2px solid var(--line-strong); background: var(--panel); color: var(--muted); transition: background .35s ease, border-color .35s ease, color .35s ease; letter-spacing: -.02em; }
   .wt-num[data-state='past'] span { background: #1F140B; border-color: var(--accent); color: var(--accent-ink); }
   .wt-num[data-state='current'] span { background: var(--accent); border-color: var(--accent); color: #1F140B; }
   .wt-steptitle { color: var(--accent-ink); }
 
   /* Step panel. */
   .wt-panel { flex: 1 1 auto; }
-  .wt-tag { height: 24px; padding: 0 10px; border-radius: 999px; display: inline-flex; align-items: center; font: 600 11px var(--mono); letter-spacing: .06em; background: var(--card); color: var(--fg-2, #D4D4D8); }
+  .wt-tag { height: 24px; padding: 0 10px; border-radius: 999px; display: inline-flex; align-items: center; font: 500 11px var(--mono); letter-spacing: .06em; background: var(--card); color: var(--fg-2, #D4D4D8); }
   .wt-tag[data-tag='problem'] { background: #3A1D0A; color: var(--accent-ink); }
   .wt-tag[data-tag='settled'] { background: #0B2019; color: var(--good-ink); }
   .wt-tag[data-tag='concept'] { background: var(--info-ground); color: var(--info-ink); }
@@ -285,7 +285,7 @@ const reviewer = d.provenance.reviewed_by;
   .wt-quote { margin: 0; padding: 10px 12px; border-left: 2px solid var(--accent); background: var(--inset); border-radius: 0 8px 8px 0; font-size: 14px; line-height: 1.5; color: var(--fg); }
   .wt-quote[hidden] { display: none; }
   .wt-buttons { margin-top: auto; display: flex; gap: 8px; padding-top: 8px; }
-  .wt-back, .wt-next { height: 46px; padding: 0 16px; border-radius: 12px; font: 600 14px var(--sans); cursor: pointer; }
+  .wt-back, .wt-next { height: 46px; padding: 0 16px; border-radius: 12px; font: 500 14px var(--sans); cursor: pointer; letter-spacing: -.02em; }
   .wt-back { flex: 0 0 46px; padding: 0; font-size: 18px; border: 1px solid var(--line-strong); background: var(--panel); color: var(--fg); }
   .wt-back:disabled { color: var(--faint); cursor: default; }
   .wt-next { flex: 1 1 auto; border: 0; background: var(--accent); color: #1F140B; font-weight: 650; display: flex; justify-content: space-between; align-items: center; gap: 8px; text-align: left; }

@@ -286,7 +286,7 @@ const sel = closest ?? untracked[0];
   .phr { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; }
   .lens { display: inline-flex; padding: 4px; background: #000; border: 1px solid var(--line); border-radius: 12px; gap: 4px; }
   .lens button { min-height: 40px; padding: 8px 14px; border-radius: 9px; border: 0; font: inherit; font-size: 13.5px; background: transparent; color: var(--muted); cursor: pointer; }
-  .lens button[aria-pressed='true'] { background: var(--line-strong); color: var(--fg); font-weight: 600; }
+  .lens button[aria-pressed='true'] { background: var(--line-strong); color: var(--fg); font-weight: 500; letter-spacing: -.02em; }
   /* The lens: both readings render; the panel shows one. */
   [data-lens='bip54'] .l-bits, [data-lens='bits'] .l-bip54 { display: none; }
   /* Top of the chain panel: the chain on the left, its BIP on the right. */
@@ -304,7 +304,7 @@ const sel = closest ?? untracked[0];
   .cbip p { margin: 0; font-size: 13.5px; color: var(--fg-2); line-height: 1.45; }
   .gsum { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
   .gsh { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 12.5px; color: var(--muted); }
-  .gsh > span:last-child { color: var(--fg); font-weight: 600; font-size: 13.5px; }
+  .gsh > span:last-child { color: var(--fg); font-weight: 500; font-size: 13.5px; letter-spacing: -.02em; }
   .gbars { list-style: none; margin: 0; padding: 0; display: flex; gap: 3px; }
   .gb { position: relative; flex: 1 1 0; height: 8px; border-radius: 3px; background: #303036; cursor: help; outline: none; }
   .gb.s-pass { background: #3FBF9A; }
@@ -343,11 +343,11 @@ const sel = closest ?? untracked[0];
   .chip.bad { background: rgba(255, 143, 69, 0.16); color: #FFB88A; }
   .chk { background: var(--panel); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
   .ck { font-size: 12px; color: var(--faint); }
-  .cv { font-size: 14px; font-weight: 600; }
+  .cv { font-size: 14px; font-weight: 500; letter-spacing: -.02em; }
   .cn { font-size: 12px; color: var(--muted); }
   .period { display: flex; flex-direction: column; gap: 10px; padding-top: 18px; border-top: 1px solid var(--line); }
   .pgh { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 20px; flex-wrap: wrap; }
-  .pgt { font-size: 15px; font-weight: 600; }
+  .pgt { font-size: 15px; font-weight: 500; letter-spacing: -.02em; }
   .pgm { font-size: 13px; color: var(--muted); }
   .pgm .mono { color: var(--fg); }
   .pgf { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12.5px; color: var(--faint); }
@@ -371,7 +371,7 @@ const sel = closest ?? untracked[0];
   .c-bip { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 0 10px; }
   .bt { display: flex; gap: 8px; align-items: baseline; min-width: 0; }
   .num { font-size: 12.5px; color: var(--muted); flex: none; }
-  .title { font-size: 14.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .title { font-size: 14.5px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; letter-spacing: -.02em; }
   .meta { font-size: 12px; color: var(--faint); }
   .c-g { display: flex; justify-content: center; align-items: center; }
   .c-who { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 0 10px; }
@@ -403,9 +403,9 @@ const sel = closest ?? untracked[0];
   .detail p { margin: 0; font-size: 14.5px; color: var(--fg-2); }
   .glist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
   .glist li { display: flex; gap: 12px; align-items: center; padding: 9px 12px; border-radius: 12px; background: var(--inset); }
-  .glist .gi { font-size: 11.5px; font-weight: 600; }
+  .glist .gi { font-size: 11.5px; font-weight: 500; letter-spacing: -.02em; }
   .gl { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
-  .gt { font-size: 14px; font-weight: 600; }
+  .gt { font-size: 14px; font-weight: 500; letter-spacing: -.02em; }
   .ge { font-size: 12.5px; color: var(--muted); }
   .gchip { flex: none; font-size: 12px; padding: 3px 10px; border-radius: 999px; background: var(--card); color: var(--faint); }
   .c-pass { background: rgba(63, 191, 154, 0.16); color: #7FDDBF; }

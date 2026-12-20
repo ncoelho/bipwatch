@@ -267,17 +267,17 @@ const msgLink = (url: string) => url;
   .why { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
   .reason { font-size: 12px; color: var(--muted); }
   .reason + .reason::before { content: '· '; color: var(--faint); }
-  .tchip { font-size: 11.5px; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--inset); color: var(--muted); }
+  .tchip { font-size: 11.5px; font-weight: 500; padding: 1px 8px; border-radius: 999px; background: var(--inset); color: var(--muted); letter-spacing: -.02em; }
   .tchip.attention { background: var(--accent-soft); color: var(--accent-ink); }
   .tchip.important { background: var(--info-ground); color: var(--info-ink); }
   /* Set by a person: a ring, so it reads as a decision, not a computation. */
   .tchip.chosen { box-shadow: inset 0 0 0 1.5px currentColor; }
   .area { font-size: 11.5px; padding: 1px 8px; border-radius: 999px; background: var(--card); color: var(--fg-2); }
-  .times { font-size: 12px; font-weight: 600; color: var(--fg-2); }
+  .times { font-size: 12px; font-weight: 500; color: var(--fg-2); letter-spacing: -.02em; }
   .times + .reason::before { content: '· '; color: var(--faint); }
   .anchor { display: block; scroll-margin-top: 16px; }
   .resolved { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 10px; background: var(--good-soft); }
-  .rk { font-size: 12.5px; font-weight: 600; color: var(--good-ink); }
+  .rk { font-size: 12.5px; font-weight: 500; color: var(--good-ink); letter-spacing: -.02em; }
   .mhead { font-size: 12.5px; color: var(--muted); }
   .mentions { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
   .mentions > li { background: var(--inset); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; }
@@ -285,9 +285,9 @@ const msgLink = (url: string) => url;
   :global(html.js-explore) .list .detail { display: none; }
   .side { flex: 2 1 280px; min-width: 0; position: sticky; top: 16px; }
   .side :global(.detail) { margin: 0; padding: 18px; border-radius: 14px; }
-  .eyebrow2 { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); font-weight: 600; }
+  .eyebrow2 { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); font-weight: 500; }
   .dchips { display: flex; gap: 6px; flex-wrap: wrap; }
-  .dt { font-size: 17px; font-weight: 600; line-height: 1.4; color: var(--fg); }
+  .dt { font-size: 17px; font-weight: 500; line-height: 1.4; color: var(--fg); letter-spacing: -.02em; }
   blockquote { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--panel); font-size: 13.5px; color: var(--fg-2); }
   .matched { display: block; margin-top: 4px; font-size: 12px; color: var(--good-ink); }
   .who { font-size: 13px; color: var(--muted); }
@@ -306,12 +306,12 @@ const msgLink = (url: string) => url;
   .fsel { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--faint); max-width: 100%; }
   .selwrap { position: relative; display: inline-flex; align-items: center; max-width: 100%; }
   select { appearance: none; -webkit-appearance: none; height: 36px; padding: 0 32px 0 12px; border-radius: 10px; border: 0; font: inherit; font-size: 13px; width: 190px; max-width: 100%; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; cursor: pointer; background: var(--card); color: var(--fg); }
-  select.on { background: var(--info-ground); color: var(--info-ink); font-weight: 600; }
+  select.on { background: var(--info-ground); color: var(--info-ink); font-weight: 500; letter-spacing: -.02em; }
   select option { background: var(--card); color: var(--fg); }
   .chev { position: absolute; right: 12px; pointer-events: none; color: var(--muted); }
   .kinds { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
   .kpill { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 4px 12px; border-radius: 999px; border: 0; font-size: 13px; white-space: nowrap; background: var(--card); color: var(--fg-2); }
-  .kpill[aria-pressed='true'] { background: var(--fg); color: #000; font-weight: 600; }
+  .kpill[aria-pressed='true'] { background: var(--fg); color: #000; font-weight: 500; letter-spacing: -.02em; }
   .kn { font-size: 11.5px; opacity: 0.8; }
   .wpanel { padding: 24px; gap: 20px; }
   .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px 16px; flex-wrap: wrap; }
@@ -320,10 +320,10 @@ const msgLink = (url: string) => url;
   .tbtn:hover { color: var(--fg); }
   .tn { font-size: 12px; color: var(--faint); }
   .tbtn.attention .tn { color: var(--accent-ink); }
-  .tbtn[aria-pressed='true'] { background: var(--info-ground); color: var(--info-ink); box-shadow: inset 0 0 0 1.5px var(--info); font-weight: 600; }
+  .tbtn[aria-pressed='true'] { background: var(--info-ground); color: var(--info-ink); box-shadow: inset 0 0 0 1.5px var(--info); font-weight: 500; letter-spacing: -.02em; }
   .tbtn[aria-pressed='true'] .tn { color: var(--info-ink); }
   .done { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 14px; border-radius: 999px; border: 0; font-size: 13px; background: var(--card); color: var(--fg-2); }
-  .done[aria-pressed='true'] { background: var(--good-soft); color: var(--good-ink); font-weight: 600; }
+  .done[aria-pressed='true'] { background: var(--good-soft); color: var(--good-ink); font-weight: 500; letter-spacing: -.02em; }
   .split { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
   .listcol { flex: 3 1 420px; min-width: 0; }
   .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
@@ -340,11 +340,11 @@ const msgLink = (url: string) => url;
   .rmeta { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
   .pc { font-size: 12px; color: var(--muted); }
   .age { font-size: 11.5px; margin-left: auto; color: var(--faint); }
-  .st { font-size: 14px; line-height: 1.4; font-weight: 600; color: var(--fg); }
+  .st { font-size: 14px; line-height: 1.4; font-weight: 500; color: var(--fg); letter-spacing: -.02em; }
   .tchip.done { background: var(--good-soft); color: var(--good-ink); }
   .detail { margin: 2px 0 12px 26px; padding: 16px 18px; border-radius: 14px; background: var(--card); display: flex; flex-direction: column; gap: 12px; }
   .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
   .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 12px; background: var(--line-strong); color: var(--fg); text-decoration: none; font-size: 14px; }
-  .btn.primary { background: var(--fg); color: #000; font-weight: 600; }
+  .btn.primary { background: var(--fg); color: #000; font-weight: 500; letter-spacing: -.02em; }
   @media (max-width: 640px) { .side { position: static; } select { width: 100%; } .fsel, .selwrap { width: 100%; } }
 </style>

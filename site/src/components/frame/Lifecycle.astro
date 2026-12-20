@@ -37,7 +37,7 @@ const month = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-G
   .step { display: flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; font-size: 13px; color: var(--faint); background: var(--panel); box-shadow: inset 0 0 0 1px var(--line-strong); }
   .step .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong); }
   /* The current step in its status colour, as everywhere else (global .pill.st-*). */
-  .step.now { font-weight: 600; }
+  .step.now { font-weight: 500; letter-spacing: -.02em; }
   .step.now .dot { background: currentColor; }
   .step.st-idea { color: var(--fg); box-shadow: inset 0 0 0 1px var(--muted); }
   .step.st-draft { color: var(--layer); background: var(--layer-soft); box-shadow: none; }

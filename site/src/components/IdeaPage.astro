@@ -153,7 +153,7 @@ const codeNote = (id: string) =>
   .facts h3 { font-size: 13px; color: var(--muted); font-weight: 500; margin-bottom: 6px; }
   .nums { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; }
   .nums dt { font-size: 12px; color: var(--muted); }
-  .nums dd { margin: 0; font-size: 18px; font-weight: 600; }
+  .nums dd { margin: 0; font-size: 18px; font-weight: 500; letter-spacing: -.02em; }
   .links, .bips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 12px; }
   .foot { max-width: 760px; }
   .grid > .panel:not(.facts) { grid-column: 1; }
@@ -163,7 +163,7 @@ const codeNote = (id: string) =>
   .status.quiet { border-style: dashed; color: var(--fg-2); }
   .gh { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
   .next { font-size: 15px; }
-  .next span { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 7px; border-radius: 6px; margin-right: 6px; background: var(--card); border: 1px solid var(--line-strong); }
+  .next span { display: inline-block; font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 7px; border-radius: 6px; margin-right: 6px; background: var(--card); border: 1px solid var(--line-strong); }
   .checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
   .checks li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); }
   .checks li:first-child { border-top: 0; }
