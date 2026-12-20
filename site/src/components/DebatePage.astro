@@ -78,9 +78,9 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
                   <li>
                     <a class:list={['acard', { minor }]} href={`#a-${a.id}`}>
                       <span class="aname">{a.name}</span>
-                      <span class="aby muted" title={handles(a.by)}>{shortHandles(a.by)} · {day(a.date)}{minor && <> · {tally(a.id).people ? `${tally(a.id).people} ${tally(a.id).people === 1 ? 'person' : 'people'}: ${tally(a.id).parts.join(', ')}` : RECEPTION[a.reception].label.toLowerCase()}</>}</span>
+                      <span class="aby muted" title={handles(a.by)}>{shortHandles(a.by)} · {day(a.date)}{minor && <> · {tally(a.id).people ? `${tally(a.id).people} ${tally(a.id).people === 1 ? 'person' : 'people'}` : RECEPTION[a.reception].label.toLowerCase()}</>}</span>
                       {!minor && (tally(a.id).people > 0
-                        ? <SentimentBar stances={stancesOf(a.id)} compact />
+                        ? <SentimentBar stances={stancesOf(a.id)} compact bare />
                         : <span class={`pill ${RECEPTION[a.reception].cls}`}>{RECEPTION[a.reception].label}</span>)}
                     </a>
                   </li>
@@ -100,9 +100,9 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
             return (
               <a class:list={['acard', 'row', { minor }]} href={`#a-${a.id}`}>
                 <span class="aname">{a.name}</span>
-                <span class="aby muted" title={handles(a.by)}>{shortHandles(a.by)} · {day(a.date)}{minor && <> · {tally(a.id).people ? `${tally(a.id).people} ${tally(a.id).people === 1 ? 'person' : 'people'}: ${tally(a.id).parts.join(', ')}` : RECEPTION[a.reception].label.toLowerCase()}</>}</span>
+                <span class="aby muted" title={handles(a.by)}>{shortHandles(a.by)} · {day(a.date)}{minor && <> · {tally(a.id).people ? `${tally(a.id).people} ${tally(a.id).people === 1 ? 'person' : 'people'}` : RECEPTION[a.reception].label.toLowerCase()}</>}</span>
                 {!minor && (tally(a.id).people > 0
-                  ? <SentimentBar stances={stancesOf(a.id)} compact />
+                  ? <SentimentBar stances={stancesOf(a.id)} compact bare />
                   : <span class={`pill ${RECEPTION[a.reception].cls}`}>{RECEPTION[a.reception].label}</span>)}
               </a>
             );
