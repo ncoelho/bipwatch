@@ -1,0 +1,29 @@
+id: objection-jonas-schnelli-cdb49ef7
+bip: 360
+kind: objection
+status: open
+area: design
+part_of: hashstone
+statement: Reconsider allowing standalone secp256k1 leaves inside bc1z (P2MR)
+  outputs, since wallets may default to them to save vBytes and weaken the
+  post-quantum migration; consider excluding them for now and soft-forking them
+  in later if 256-bit curves hold up.
+subject:
+  name: Jonas Schnelli
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/17
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-20
+  retrieved: 2026-12-20
+  quote: I'm hesitant about allowing standalone k1 inside bc1z. Wallets will
+    naturally default to it to save vBytes, which weakens the actual migration
+    and doesn't really clear the 256-bit ECC risk markets are currently pricing
+    in.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null
