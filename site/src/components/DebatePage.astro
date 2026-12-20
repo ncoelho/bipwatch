@@ -3,12 +3,13 @@ import { loadDebateReaders, loadDebateStances, type Debate } from '@bipwatch/dat
 import DebatePositions from './DebatePositions.astro';
 import DebateWalkthrough from './DebateWalkthrough.astro';
 import SentimentBar from './SentimentBar.astro';
+import DebateOutcomes from './DebateOutcomes.astro';
 import ApproachPath from './ApproachPath.astro';
 import ApproachMini from './ApproachMini.astro';
 import PositionDialog from './explorer/PositionDialog.astro';
 import Base from '../layouts/Base.astro';
 import { bipHref } from '../lib/view.ts';
-import { RECEPTION, byActivity, carriedOver, day, handles, isPending, lastUpdated, mainApproaches, predecessor, shortHandles, split, successor } from '../lib/debates.ts';
+import { RECEPTION, byActivity, carriedOver, day, handles, isPending, lastUpdated, mainApproaches, predecessor, split, successor } from '../lib/debates.ts';
 
 // One debate: the problem, the approaches on one spectrum, side by side on
 // the points they differ on, then what
@@ -16,15 +17,12 @@ import { RECEPTION, byActivity, carriedOver, day, handles, isPending, lastUpdate
 // (npm run debate-quotes checks them against the archive).
 interface Props { debate: Debate }
 const { debate: d } = Astro.props;
-const main = d.spectrum.positions.filter((p) => !p.aside);
-const asides = d.spectrum.positions.filter((p) => p.aside);
 const stances = loadDebateStances(d.slug);
-// Busiest and newest first (byActivity): in each column of the map, in the
+// Busiest and newest first (byActivity): in the outcomes table, in the
 // people table and in the cards below. A replaced approach is history: last
 // in its column and in the table, and right after its revision in the cards.
 const ranked = byActivity(d, stances);
 const replaced = d.approaches.filter((a) => a.superseded_by);
-const at = (key: string) => [...ranked, ...replaced].filter((a) => a.position === key);
 const ordered = ranked.flatMap((a) => [a, ...replaced.filter((x) => x.superseded_by!.approach === a.id)]);
 // Public sentiment: readers' self-reported leans, shown apart and never counted.
 const readers = d.public_sentiment ? loadDebateReaders(d.slug) : [];
@@ -49,63 +47,7 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
     </header>
 
     <section aria-labelledby="spec-h" class="block">
-      <div class="spechead">
-        <h2 id="spec-h">Proposal map</h2>
-        <p class="muted">{d.spectrum.label}</p>
-      </div>
-      <div class="specbox">
-      {(d.spectrum.from || d.spectrum.to) && <p class="ends"><span class="from">{d.spectrum.from}</span><span class="to">{d.spectrum.to}</span></p>}
-      <div class="spectrum" style={`--cols: ${main.length}`}>
-        {main.map((p, i) => (
-          <div class:list={['stop', { last: i === main.length - 1 }]}>
-            <h3 class="stoplabel">{p.label}</h3>
-            <ul class="stack">
-              {at(p.key).map((a) => {
-                const minor = isMinor(a);
-                const next = successor(d, a);
-                if (next) return (
-                  <li>
-                    <a class="acard minor replaced" href={`#a-${a.id}`}>
-                      <span class="aname">{a.name}</span>
-                      <span class="aby muted">{day(a.date)} · replaced by {next.name} on {day(next.date)}</span>
-                    </a>
-                  </li>
-                );
-                return (
-                  <li>
-                    <a class:list={['acard', { minor }]} href={`#a-${a.id}`}>
-                      <span class="aname">{a.name}</span>
-                      <span class="aby muted" title={handles(a.by)}>{shortHandles(a.by)} · {day(a.date)}{minor && <> · {tally(a.id).people ? `${tally(a.id).people} ${tally(a.id).people === 1 ? 'person' : 'people'}` : RECEPTION[a.reception].label.toLowerCase()}</>}</span>
-                      {!minor && (tally(a.id).people > 0
-                        ? <SentimentBar stances={stancesOf(a.id)} compact bare />
-                        : <span class={`pill ${RECEPTION[a.reception].cls}`}>{RECEPTION[a.reception].label}</span>)}
-                    </a>
-                  </li>
-                );
-              })}
-              {!at(p.key).length && <li class="empty muted">None yet</li>}
-            </ul>
-          </div>
-        ))}
-      </div>
-      </div>
-      {asides.map((p) => at(p.key).length > 0 && (
-        <div class="aside">
-          <span class="stoplabel">{p.label}</span>
-          {at(p.key).map((a) => {
-            const minor = isMinor(a);
-            return (
-              <a class:list={['acard', 'row', { minor }]} href={`#a-${a.id}`}>
-                <span class="aname">{a.name}</span>
-                <span class="aby muted" title={handles(a.by)}>{shortHandles(a.by)} · {day(a.date)}{minor && <> · {tally(a.id).people ? `${tally(a.id).people} ${tally(a.id).people === 1 ? 'person' : 'people'}` : RECEPTION[a.reception].label.toLowerCase()}</>}</span>
-                {!minor && (tally(a.id).people > 0
-                  ? <SentimentBar stances={stancesOf(a.id)} compact bare />
-                  : <span class={`pill ${RECEPTION[a.reception].cls}`}>{RECEPTION[a.reception].label}</span>)}
-              </a>
-            );
-          })}
-        </div>
-      ))}
+      <DebateOutcomes headingId="spec-h" debate={d} stances={stances} order={[...ranked, ...replaced]} />
       {!stances.length && <p class="muted small">How each approach was received is a reading of the replies in its threads, not a count.</p>}
     </section>
 
@@ -319,43 +261,14 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
   .links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; }
   .block { display: flex; flex-direction: column; gap: 14px; }
   .block h2 { font-size: 20px; }
-  .spechead { display: flex; flex-direction: column; gap: 4px; }
-  .spechead p { margin: 0; font-size: 14px; }
   /* The spectrum: a track with one node per position, the approaches at a
      position stacked above its node, the position's name below. */
   /* The spectrum: one bar from the wallets' colour to the protocol's, and
      under it a column per position, split by dashed rules, the approaches
      stacked in each. */
-  .spectrum { --from-c: #59C3F0; --to-c: #FF8A5B; position: relative; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
-  .spectrum::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 5px; border-radius: 3px; background: linear-gradient(90deg, var(--from-c), var(--to-c)); }
-  .stop { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 22px 14px 4px; border-left: 1px dashed var(--line-strong); }
-  .stop:first-child { border-left: 0; padding-left: 0; }
-  .stop.last { padding-right: 0; }
-  .stack { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-  .stoplabel { margin: 0; font-size: 14px; font-weight: 500; color: var(--fg-2); text-align: left; line-height: 1.35; min-height: calc(2 * 1.35em); letter-spacing: -.02em; }
-  .acard { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 14px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 12px; color: inherit; text-decoration: none; }
-  .acard:hover, .acard:focus-visible { border-color: var(--line-strong); background: var(--card); }
-  .acard.row { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
-  .acard.row :global(.sbar) { width: auto; flex: 1 1 200px; }
-  .aname { font-weight: 500; font-size: 16px; letter-spacing: -.02em; }
-  .aby { font-size: 12.5px; }
-  .empty { font-size: 13px; padding: 4px 0; }
   /* The spectrum's box: the soft panel of the page's other main sections;
      the cards inside sit a step lighter so they read on it. */
-  .specbox { display: flex; flex-direction: column; gap: 14px; padding: 18px 20px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px; }
-  .specbox .acard:not(.minor) { background: var(--card); }
-  .specbox .acard:not(.minor):hover, .specbox .acard:not(.minor):focus-visible { background: var(--hover); }
   /* The two ends, named above the bar in their own colours. */
-  .ends { margin: 0; display: flex; justify-content: space-between; gap: 16px; font-size: 15px; font-weight: 650; letter-spacing: -0.01em; }
-  .ends .from { color: #59C3F0; }
-  .ends .to { color: #FF8A5B; text-align: right; }
-  .acard.minor { padding: 8px 12px; gap: 2px; background: #0A0A0B; border: 1px dashed var(--line-strong); }
-  .acard.minor:hover, .acard.minor:focus-visible { background: #0A0A0B; border-color: var(--muted); }
-  .acard.minor .aname { font-size: 14px; font-weight: 550; color: var(--fg-2); }
-  .acard.minor .aby { font-size: 12px; }
-  .acard.row.minor { gap: 2px 10px; align-items: baseline; }
-  .aside { display: flex; flex-direction: column; gap: 8px; padding: 14px; border: 1px dashed var(--line-strong); border-radius: 14px; }
-  .aside .stoplabel { text-align: left; }
   .cell { display: inline-flex; align-items: flex-start; gap: 8px; }
   .mark { flex: none; margin-top: 2px; }
   .mark circle { fill: none; stroke: var(--fg-2); stroke-width: 1.6; }
@@ -386,7 +299,6 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
   .approach.haspath { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 340px); gap: 32px; align-items: start; }
   .approach.minor { background: transparent; border: 1px dashed var(--line-strong); }
   .approach.minor h3 { color: var(--fg-2); }
-  .acard.replaced .aname { text-decoration: line-through; text-decoration-color: var(--muted); text-decoration-thickness: 1px; }
   .approach.replaced { opacity: 0.85; }
   .lineage { font-size: 14.5px; color: var(--fg-2); padding: 10px 12px; border-left: 2px solid var(--line-strong); background: var(--inset, rgb(255 255 255 / 0.03)); border-radius: 0 8px 8px 0; }
   .lineage a { color: var(--fg); }
@@ -417,12 +329,6 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
   .foot { max-width: 780px; }
   @media (max-width: 860px) {
     /* One column: the positions run down, each under a dashed rule. */
-    .spectrum { grid-template-columns: minmax(0, 1fr); }
-    .spectrum::before { display: none; }
-    .stop, .stop:first-child, .stop.last { border-left: 0; padding: 14px 0 4px; border-top: 1px dashed var(--line-strong); }
-    .stoplabel { min-height: 0; }
-    .specbox { padding: 16px 14px; }
-    .ends { font-size: 14px; padding-bottom: 6px; border-bottom: 5px solid; border-image: linear-gradient(90deg, #59C3F0, #FF8A5B) 1; }
     .two { grid-template-columns: minmax(0, 1fr); padding-block: 20px; }
     .checks { padding: 0 0 24px; }
     .checks + .checks { padding: 24px 0 0; border-left: 0; border-top: 1px dashed var(--line-strong); }
