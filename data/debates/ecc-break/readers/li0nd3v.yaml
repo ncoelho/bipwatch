@@ -2,16 +2,15 @@
 # Written by the share form; not counted in the debate's positions.
 id: x-li0nd3v
 debate: ecc-break
-approach: joint
+approach: hashstone
 handle: "li0nd3v"
 name: "Li0nd3v"
-avatar: "https://pbs.twimg.com/profile_images/1966081272142311425/wkCcHWHX_normal.jpg"
 post:
-  url: "https://x.com/li0nd3v/status/2133599879632957660"
-  text: "I lean to Core 10 design in the debate on preparing for an ECC break. Where do you stand? https://bipwatch.com/ideas/ecc-break #BipWatch"
-  date: 2026-12-17
+  url: "https://x.com/li0nd3v/status/2134663662170407358"
+  text: "I just shared where I stand in the debate \"If the curve breaks\". Where do you stand? https://bipwatch.com/the-break"
+  date: 2026-12-20
 provenance:
   method: x-post
-  submitted_at: "2026-12-17T16:27:34Z"
-  checked_at: "2026-12-17T16:31:59Z"
+  submitted_at: "2026-12-20T14:54:29Z"
+  checked_at: "2026-12-20T14:54:29Z"
   reviewed_by: null
