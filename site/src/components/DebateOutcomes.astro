@@ -94,26 +94,24 @@ const id = `oc-${d.slug}`;
             </td>
           </tr>
         ))}
-        {hidden > 0 && (
-          <tr class="moretr">
-            <td colspan="5">
-              <label class="morebtn">
-                <input type="checkbox" class="mt" />
-                <span class="sm">Show {hidden} more</span><span class="sl">Show fewer</span>
-                <span class="hint">no positions yet, or replaced</span>
-              </label>
-            </td>
-          </tr>
-        )}
       </tbody>
     </table>
   </div>
+  <div class="foot">
+  {hidden > 0 && (
+    <label class="morebtn">
+      <input type="checkbox" class="mt" />
+      <span class="sm">Show {hidden} more</span><span class="sl">Show fewer</span>
+      <span class="hint">no positions yet, or replaced</span>
+    </label>
+  )}
   <ul class="key" aria-label="Positions bar">
     <li><span class="sw sc-ack"></span>For</li>
     <li><span class="sw sc-conditional"></span>Conditional</li>
     <li><span class="sw sc-nack"></span>Against</li>
     <li><span class="sw sc-nack part"></span>Against a part</li>
   </ul>
+  </div>
 </div>
 
 <style>
@@ -153,8 +151,8 @@ const id = `oc-${d.slug}`;
   .n { flex: none; min-width: 2.5em; text-align: right; font-size: 13px; color: var(--fg-2); }
   /* Show more: a checkbox, so it works without JavaScript. */
   .oc:not(:has(.mt:checked)) tr.more { display: none; }
-  tbody tr.moretr:hover { background: transparent; }
-  .moretr td { padding: 12px 0 0; border-bottom: 0; }
+  .foot { display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
+  .foot .key { margin-left: auto; justify-content: flex-end; }
   .morebtn { position: relative; display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 16px; border-radius: 12px; background: var(--card); color: var(--fg); font-size: 14px; cursor: pointer; transition: background-color 160ms ease; }
   .morebtn:hover { background: var(--hover); }
   .morebtn input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
@@ -181,7 +179,6 @@ const id = `oc-${d.slug}`;
     td[data-l] { grid-column: 1 / -1; font-size: 13px; }
     td[data-l]::before { content: attr(data-l) ' · '; color: var(--faint); }
     td.pos { grid-column: 1 / -1; width: auto; }
-    tbody tr.moretr { display: block; border-bottom: 0; padding-bottom: 0; }
-    .moretr td { display: block; padding: 0; }
+    .foot .key { margin-left: 0; justify-content: flex-start; }
   }
 </style>
