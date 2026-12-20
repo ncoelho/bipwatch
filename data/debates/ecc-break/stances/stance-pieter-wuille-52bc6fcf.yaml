@@ -1,0 +1,24 @@
+id: stance-pieter-wuille-52bc6fcf
+debate: ecc-break
+approach: waystone
+stance: approach-ack
+statement: Pieter Wuille, a co-author, defends Waystone's design. They say it
+  leaves out a standalone secp256k1 option because it is a migration to
+  secp521r1, and that the point of migrating away from secp256k1 is to avoid
+  ever needing drastic measures like outlawing old cryptography.
+subject:
+  name: Pieter Wuille
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/113
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-19
+  retrieved: 2026-12-20
+  quote: Waystone doesn't include a standalone secp256k1 option simply because it
+    is a proposal to migrate to secp521r1.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

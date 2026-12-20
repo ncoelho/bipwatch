@@ -1,0 +1,25 @@
+id: stance-conicalflask-1f62ea36
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: conicalflask objects to Waystone forbidding secp256k1-only spend
+  paths and would prefer they be allowed, with safe defaults set by convention
+  in the BIP rather than by consensus. They also say they are not against the
+  proposal as a whole, so this objection is limited to that one part.
+subject:
+  name: conicalflask
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/99
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-19
+  retrieved: 2026-12-20
+  quote: I would prefer a proposal which allowed secp256k1-only spend paths.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

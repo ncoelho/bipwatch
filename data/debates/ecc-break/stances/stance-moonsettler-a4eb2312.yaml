@@ -1,0 +1,28 @@
+id: stance-moonsettler-a4eb2312
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: moonsettler disputes the reason for banning secp256k1 on its own in
+  Waystone's new output type. They argue that keeping the existing leaf version
+  (c0) as is and putting the Waystone rules in a separate leaf version (c2)
+  keeps the same future flexibility, so a plain secp256k1 spend path could stay.
+subject:
+  name: moonsettler
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/106
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-19
+  retrieved: 2026-12-20
+  quote: Address type is not the only thing that can be used to differentiate, we
+    also have script leaf versions in P2MR. Allowing c0 as is and implementing
+    waystone rules in c2 still gives you the same discretionary power in the
+    future.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null
