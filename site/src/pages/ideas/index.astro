@@ -1,8 +1,9 @@
 ---
-import { debateHref, ideaGates, loadDebateStances, loadDebates, loadIdeaEvidence, loadIdeas, loadIdeasActivity, type Idea, type IdeaEvidence } from '@bipwatch/data';
+import { ideaGates, loadAll, loadDebateStances, loadDebates, loadIdeaEvidence, loadIdeas, loadIdeasActivity, type Idea, type IdeaEvidence } from '@bipwatch/data';
+import DebateStory from '../../components/DebateStory.astro';
 import Base from '../../layouts/Base.astro';
 import { bipHref } from '../../lib/view.ts';
-import { current, day, isPending, mainApproaches, split } from '../../lib/debates.ts';
+import { day } from '../../lib/debates.ts';
 import { DORMANT_DAYS, LAYER, STAGE, isActive, isDormant, numberHref } from '../../lib/ideas.ts';
 
 // Ideas before they have a BIP number (docs/plans/ideas.md): the debates
@@ -26,40 +27,8 @@ for (const e of loadIdeaEvidence()) evidence.set(e.idea, [...(evidence.get(e.ide
 const gatesOf = (i: Idea) => ideaGates(i, evidence.get(i.slug) ?? [], act(i));
 const people = (i: Idea) => act(i)?.people ?? 0;
 
-// A debate's card is one picture: its spectrum, with each approach still on
-// the table as a circle at its stop. Size is the people with a position on
-// it; the ring is how they split (for, conditional, wants research, against;
-// a lighter red for objections to only a part). The three busiest
-// (mainApproaches, as on the debate page) are named; the rest are dots
-// with their name in a tooltip.
-const RING = { for: '#3FD07F', conditional: '#F5B342', research: '#B8A6FF', 'against-part': '#FF9A9D', against: '#FF5A5F' } as const;
-const circlesOf = (slug: string) => {
-  const d = debates.find((x) => x.slug === slug)!;
-  const st = stances.get(slug)!;
-  const named = new Set(mainApproaches(d, st).map((a) => a.id));
-  const rows = current(d).map((a) => ({ a, t: split(st.filter((s) => s.approach === a.id)) }));
-  const max = Math.max(1, ...rows.map((r) => r.t.people));
-  return rows.map(({ a, t }) => {
-    let at = 0;
-    const stops = t.groups.filter((g) => g.n > 0).map((g) => {
-      const from = at;
-      at += (g.n / t.people) * 100;
-      return `${RING[g.key as keyof typeof RING]} ${from.toFixed(2)}% ${at.toFixed(2)}%`;
-    });
-    return {
-      a, people: t.people, named: named.has(a.id),
-      size: t.people ? Math.round(18 + 42 * Math.sqrt(t.people / max)) : 12,
-      ring: stops.length ? `conic-gradient(${stops.join(', ')})` : '',
-      label: `${a.name}: ${t.people ? `${t.people} ${t.people === 1 ? 'person' : 'people'}, ${t.parts.join(', ')}` : 'no positions yet'}`,
-    };
-  }).sort((x, y) => Number(y.named) - Number(x.named) || y.people - x.people);
-};
-/** The newest approach still on the table, if it came in the last two weeks. */
-const newest = (slug: string) => {
-  const d = debates.find((x) => x.slug === slug)!;
-  const a = [...current(d)].sort((x, y) => y.date.localeCompare(x.date))[0];
-  return a && Date.parse(today) - Date.parse(a.date) <= 14 * 86400e3 ? a : undefined;
-};
+// Each debate is the homepage's lead-story card (DebateStory).
+const tracked = new Set(loadAll().map((b) => b.bip.number));
 
 // Single ideas: those in a debate are shown there, so they are left out of
 // the top and the new list, and marked in the table.
@@ -87,55 +56,9 @@ const ago = (d: string) => {
     <section aria-labelledby="debates-h">
       <h2 id="debates-h" class="sh">Debates</h2>
       <ul class="debates">
-        {debates.map((d) => {
-          const main = d.spectrum.positions.filter((p) => !p.aside);
-          const circles = circlesOf(d.slug);
-          const a = activity?.debates[d.slug];
-          const fresh = newest(d.slug);
-          return (
-            <li>
-              <a class="debate" href={debateHref(d)}>
-                <div class="row">
-                  <span class="muted small">{a ? <>{a.people} people · {a.people_7d} this week</> : <>Since {day(d.started)}</>}{fresh && <> · <span class="new">New: {fresh.name}</span></>}</span>
-                  {isPending(d) && <span class="pill warn tiny" title="Written by a model from archived threads; nobody has reviewed it yet">Pending review</span>}
-                </div>
-                <h3>{d.title}</h3>
-                <p class="q">{d.question.split(/(?<=\?)\s/)[0]}</p>
-                <div class="track" style={`--cols: ${main.length}`}>
-                  {main.map((p, i) => {
-                    const here = circles.filter((c) => c.a.position === p.key);
-                    return (
-                      <div class:list={['stop', { first: i === 0, last: i === main.length - 1 }]} style={`--t: ${i / Math.max(1, main.length - 1)}`}>
-                        <span class="lab">{p.label}</span>
-                        <span class="node" aria-hidden="true"><span></span></span>
-                        <ul class="dots">
-                          {here.map((c) => (
-                            <li class:list={['dot', { named: c.named }]} title={c.label}>
-                              <span class="slot"><span class="disc" role="img" aria-label={c.label} style={`--d: ${c.size}px;${c.ring ? ` --ring: ${c.ring};` : ''}`}>
-                                <span class:list={['ring', { empty: !c.people }]}></span>
-                                {c.named && <span class="n" aria-hidden="true">{c.people}</span>}
-                              </span></span>
-                              {c.named && <span class="nm">{c.a.name}</span>}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    );
-                  })}
-                </div>
-                <div class="foot">
-                  <ul class="key" aria-label="Ring colours">
-                    <li><span class="sw" style="background:#3FD07F"></span>for</li>
-                    <li><span class="sw" style="background:#F5B342"></span>conditional</li>
-                    <li><span class="sw" style="background:#FF5A5F"></span>against</li>
-                    <li class="muted">size: people</li>
-                  </ul>
-                  <span class="more">See the debate →</span>
-                </div>
-              </a>
-            </li>
-          );
-        })}
+        {debates.map((d) => (
+          <li><DebateStory debate={d} stances={stances.get(d.slug)!} eyebrow="Debate" tracked={tracked} level={3} /></li>
+        ))}
       </ul>
     </section>
 
@@ -280,47 +203,9 @@ const ago = (d: string) => {
   .sh { font-size: 20px; margin-bottom: 14px; }
   .sub { margin: -8px 0 14px; font-size: 14px; }
   .debates { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-  .debate { display: flex; flex-direction: column; gap: 12px; padding: 22px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px; color: inherit; text-decoration: none; transition: background-color 160ms ease, border-color 160ms ease; }
-  .debate:hover, .debate:focus-visible { background: var(--card); border-color: var(--line-strong); }
-  .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .debates li { display: flex; }
   .small { font-size: 13px; }
   .tiny { font-size: 12px; }
-  .debate h3 { font-size: 24px; line-height: 1.2; }
-  .q { color: var(--fg-2, var(--muted)); max-width: 780px; }
-  .track { --from-c: #59C3F0; --to-c: #FF8A5B; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 0 12px; }
-  .stop { display: flex; flex-direction: column; gap: 8px; min-width: 0; --c: color-mix(in srgb, var(--from-c) calc(100% - var(--t) * 100%), var(--to-c)); }
-  /* Two lines' room, bottom-aligned, so every stop's dot sits on one line. */
-  .lab { font-size: 12.5px; color: var(--muted); text-align: center; min-height: 2.7em; display: flex; align-items: flex-end; justify-content: center; line-height: 1.35; }
-  .node { position: relative; height: 14px; display: flex; justify-content: center; align-items: center; }
-  .node::before { content: ''; position: absolute; left: -6px; right: -6px; top: 5px; height: 3px; background: var(--c); opacity: 0.6; }
-  .first .node::before { left: 50%; }
-  .last .node::before { right: 50%; }
-  .node span { width: 12px; height: 12px; border-radius: 50%; background: var(--card); border: 3px solid var(--c); position: relative; }
-  .dots { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 8px 12px; }
-  .dot { display: flex; flex-direction: column; align-items: center; gap: 6px; max-width: 110px; }
-  /* Every circle is centred in a box as tall as the largest, so the names under them line up. */
-  .slot { height: 60px; display: grid; place-items: center; }
-  .dot:has(.empty) .slot { height: auto; padding-top: 24px; }
-  .disc { position: relative; width: var(--d); height: var(--d); display: grid; place-items: center; }
-  .ring { position: absolute; inset: 0; border-radius: 50%; background: var(--ring, var(--line-strong)); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5.5px)); mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5.5px)); }
-  /* The count sits in the ring's hole, over the masked ring. */
-  .n { position: relative; font: 500 13px var(--mono); letter-spacing: -.02em; color: var(--fg); }
-  .ring.empty { background: transparent; -webkit-mask: none; mask: none; border: 1.5px dashed var(--line-strong); }
-  .nm { font-size: 13px; font-weight: 500; letter-spacing: -.02em; text-align: center; line-height: 1.25; }
-  .new { color: var(--accent-ink); }
-  .foot { display: flex; justify-content: space-between; align-items: center; gap: 10px 16px; flex-wrap: wrap; margin-top: 4px; }
-  .key { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--muted); }
-  .key li { display: inline-flex; align-items: center; gap: 6px; }
-  .sw { width: 9px; height: 9px; border-radius: 50%; }
-  @media (max-width: 640px) {
-    .track { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-    .node { display: none; }
-    .lab { text-align: left; color: var(--c); min-height: 0; justify-content: flex-start; }
-    .dots { justify-content: flex-start; }
-    .dot:not(.named) .slot { height: auto; padding-top: 0; }
-    .dots { align-items: center; }
-  }
-  .more { color: var(--link); font-size: 14px; }
   .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
   .card { height: 100%; display: flex; flex-direction: column; gap: 8px; padding: 18px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px; color: inherit; text-decoration: none; }
   .card:hover, .card:focus-visible { background: var(--card); border-color: var(--line-strong); }
