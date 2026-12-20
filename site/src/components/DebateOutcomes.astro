@@ -102,10 +102,11 @@ const id = `oc-${d.slug}`;
 </div>
 
 <style>
-  .oc { display: flex; flex-direction: column; gap: 14px; }
+  /* The same panel as the debate's other sections (DebatePositions). */
+  .oc { display: flex; flex-direction: column; gap: 14px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 18px; padding: 20px; }
   .top h2 { font-size: 20px; }
   .top { display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
-  .tabs { display: inline-flex; gap: 2px; padding: 4px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 12px; }
+  .tabs { display: inline-flex; gap: 2px; padding: 4px; background: var(--inset); border: 1px solid var(--line); border-radius: 12px; }
   .tab { position: relative; cursor: pointer; }
   .tab input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
   .tab span { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 9px; font-size: 14px; color: var(--muted); transition: background-color 160ms ease, color 160ms ease; }
@@ -122,7 +123,7 @@ const id = `oc-${d.slug}`;
   tbody th, tbody td { padding: 14px 12px 14px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; font-weight: 400; color: var(--fg-2); }
   tbody th { min-width: 160px; }
   tbody tr { transition: background-color 160ms ease; }
-  tbody tr:hover { background: var(--panel); }
+  tbody tr:hover { background: var(--card); }
   .nm { color: var(--fg); font-size: 18px; font-weight: 500; letter-spacing: -.02em; text-decoration: none; }
   .nm::after { content: ''; position: absolute; inset: 0; }
   tbody tr { position: relative; }
@@ -142,6 +143,7 @@ const id = `oc-${d.slug}`;
   @media (prefers-reduced-motion: reduce) { .tab span, tbody tr { transition: none; } }
   /* Phones: each proposal a block, name and outcome first, its columns as labelled lines. */
   @media (max-width: 760px) {
+    .oc { padding: 16px; }
     .tabs { flex: 1 1 100%; }
     .tab { flex: 1; } .tab span { justify-content: center; width: 100%; padding: 0 8px; font-size: 13px; }
     thead { display: none; }
