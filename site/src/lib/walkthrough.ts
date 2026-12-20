@@ -580,30 +580,53 @@ export const TRIPWIRE_WORDS: Record<Tripwire, string> = {
 export function miniSvg(a: ApproachLite, paths: Map<string, PathDef>, prefix: string): string {
   const defs = a.playground.paths.map((k) => paths.get(k)!);
   const tw = a.playground.tripwire;
-  const n = defs.length;
-  const gap = n > 3 ? 74 : 92;
-  const xs = defs.map((_, i) => 160 + (i - (n - 1) / 2) * gap);
-  const coin = isoBox(160, 66, 34, 24, 6);
   const wired = tw !== 'none';
-  const wireY = 98;
-  const tiles = defs.map((p, i) => {
-    const x = xs[i]!;
-    const lk = STATUS_LOOK[pathStatus(tw, 'today', p)];
-    const b = isoBox(x, 134, 26, 8, 4);
-    const tied = wired && tiesTo(p, tw);
-    const words = p.name.includes(' + ') ? p.name.split(/ (?=\+ )/) : [p.name];
-    return (tied ? `<path d="M${x + 12} ${wireY + 1}V128" fill="none" stroke="#F5D76E" stroke-width="1.2" stroke-dasharray="2.5 3"/>` : '') +
-      `<path d="M${x} 90V118" fill="none" stroke="${lk.line}" stroke-width="1.6"/>` +
-      `<clipPath id="${prefix}-${i}"><path d="${b.outline}"/></clipPath><g clip-path="url(#${prefix}-${i})"><path d="${b.left}" fill="${lk.left}"/><path d="${b.right}" fill="${lk.right}"/><path d="${b.top}" fill="${lk.top}"/></g>` +
-      `<path d="${b.topLine}" fill="none" stroke="${lk.stroke}" stroke-width="1.2"/><path d="${b.outline}" fill="none" stroke="${lk.stroke}" stroke-width="1.2"/>` +
-      `<path d="${GLYPH[p.kind]}" transform="matrix(0.4 -0.23 0.4 0.23 ${x - 8.3} 125.8)" fill="none" stroke="${lk.ink}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>` +
-      words.map((w, j) => `<text x="${x}" y="${162 + j * 13}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#F2F2F3">${esc(w)}</text>`).join('');
-  }).join('');
+  const coin = isoBox(160, 66, 34, 24, 6);
+  const combined = (p: PathDef) => p.name.includes(' + ');
+  // Up to four paths sit in one row. More go in two: the schemes on their
+  // own, then the ones combined (or, failing that split, halves), each row
+  // with its own line; the second row's line hangs off the first's.
+  const rows: PathDef[][] =
+    defs.length <= 4 ? [defs]
+    : defs.some(combined) && !defs.every(combined) && defs.filter(combined).length <= 4 && defs.filter((p) => !combined(p)).length <= 4
+      ? [defs.filter((p) => !combined(p)), defs.filter(combined)]
+      : [defs.slice(0, Math.ceil(defs.length / 2)), defs.slice(Math.ceil(defs.length / 2))];
+  const ROW_H = 112;
+  const gapOf = (n: number) => (n > 3 ? 74 : 92);
+  let out = '';
+  let i = 0;
+  let bottom = 0;
+  rows.forEach((row, r) => {
+    const dy = r * ROW_H;
+    const n = row.length;
+    const xs = row.map((_, j) => 160 + (j - (n - 1) / 2) * gapOf(n));
+    const busY = 90 + dy;
+    const wireY = 98 + dy;
+    // The line each row hangs from: under the coin for the first, and for the
+    // next, down the left edge from the row above.
+    out += r === 0
+      ? `<path d="M160 82V90${n > 1 ? `M${xs[0]} 90H${xs.at(-1)}` : ''}" fill="none" stroke="#3F3F46" stroke-width="1.6"/>`
+      : `<path d="M${Math.min(...xs) - 30} ${busY - ROW_H}V${busY}H${xs.at(-1)}M${160 + (0 - (rows[0]!.length - 1) / 2) * gapOf(rows[0]!.length)} ${busY - ROW_H}H${Math.min(...xs) - 30}" fill="none" stroke="#3F3F46" stroke-width="1.6"/>`;
+    if (wired) out += `<path d="M8 ${wireY}H312" fill="none" stroke="#F5D76E" stroke-width="1.8"/>` + (r === 0 ? `<text x="10" y="${wireY - 5}" font-family="Geist Mono, ui-monospace, monospace" font-size="9" font-weight="600" fill="#F5D76E">${tw === 'opt-in' ? 'OPT-IN TRIPWIRE' : 'TRIPWIRE'}</text>` : '');
+    for (const [j, p] of row.entries()) {
+      const x = xs[j]!;
+      const lk = STATUS_LOOK[pathStatus(tw, 'today', p)];
+      const b = isoBox(x, 134 + dy, 26, 8, 4);
+      const tied = wired && tiesTo(p, tw);
+      const words = combined(p) ? p.name.split(/ (?=\+ )/) : [p.name];
+      out += (tied ? `<path d="M${x + 12} ${wireY + 1}V${128 + dy}" fill="none" stroke="#F5D76E" stroke-width="1.2" stroke-dasharray="2.5 3"/>` : '') +
+        `<path d="M${x} ${busY}V${118 + dy}" fill="none" stroke="${lk.line}" stroke-width="1.6"/>` +
+        `<clipPath id="${prefix}-${i}"><path d="${b.outline}"/></clipPath><g clip-path="url(#${prefix}-${i})"><path d="${b.left}" fill="${lk.left}"/><path d="${b.right}" fill="${lk.right}"/><path d="${b.top}" fill="${lk.top}"/></g>` +
+        `<path d="${b.topLine}" fill="none" stroke="${lk.stroke}" stroke-width="1.2"/><path d="${b.outline}" fill="none" stroke="${lk.stroke}" stroke-width="1.2"/>` +
+        `<path d="${GLYPH[p.kind]}" transform="matrix(0.4 -0.23 0.4 0.23 ${x - 8.3} ${125.8 + dy})" fill="none" stroke="${lk.ink}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>` +
+        words.map((w, k) => `<text x="${x}" y="${162 + dy + k * 13}" text-anchor="middle" font-size="11.5" font-weight="500" letter-spacing="-0.2" fill="#F2F2F3">${esc(w)}</text>`).join('');
+      i++;
+    }
+    bottom = (row.some(combined) ? 182 : 170) + dy;
+  });
   const label = `${a.name}: a coin with ${defs.map((p) => p.name).join(', ')}. ${TRIPWIRE_WORDS[tw]}.`;
-  return `<svg class="mini-svg" viewBox="0 0 320 ${defs.some((p) => p.name.includes(' + ')) ? 182 : 170}" role="img" aria-label="${esc(label)}">` +
-    `<path d="M160 82V90${n > 1 ? `M${xs[0]} 90H${xs.at(-1)}` : ''}" fill="none" stroke="#3F3F46" stroke-width="1.6"/>` +
-    (wired ? `<path d="M8 ${wireY}H312" fill="none" stroke="#F5D76E" stroke-width="1.8"/><text x="10" y="${wireY - 5}" font-family="Geist Mono, ui-monospace, monospace" font-size="9" font-weight="600" fill="#F5D76E">${tw === 'opt-in' ? 'OPT-IN TRIPWIRE' : 'TRIPWIRE'}</text>` : '') +
-    tiles +
+  return `<svg class="mini-svg" viewBox="0 0 320 ${bottom}" role="img" aria-label="${esc(label)}">` +
+    out +
     `<clipPath id="${prefix}-coin"><path d="${coin.outline}"/></clipPath><g clip-path="url(#${prefix}-coin)"><path d="${coin.left}" fill="#1C1C20"/><path d="${coin.right}" fill="#26262B"/><path d="${coin.top}" fill="#16352B"/></g>` +
     `<path d="${coin.topLine}" fill="none" stroke="#3FBF9A" stroke-width="1.6"/><path d="${coin.outline}" fill="none" stroke="#3FBF9A" stroke-width="1.6"/>` +
     `<text transform="${coin.topText}" text-anchor="middle" y="2.5" font-family="Geist Mono, ui-monospace, monospace" font-size="7" font-weight="600" fill="#F2F2F3">COIN</text>` +
