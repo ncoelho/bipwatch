@@ -122,6 +122,12 @@ threads:
     checked: 2026-12-14
     verdict: idea
     idea: hashcover
+  - url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/1
+    title: "Hashstone: Hashcover + P-521"
+    reason: The thread proposes Hashstone, a soft fork adding P2MR, a SHRINCS opcode and P-521 CHECKSIG, which differs from the listed Hashcover by adding P-521.
+    checked: 2026-12-20
+    verdict: idea
+    idea: hashstone
   - url: https://delvingbitcoin.org/t/how-much-btc-sits-behind-keys-or-scripts-already-on-chain-block-975-019/3088/1
     title: How much BTC sits behind keys or scripts already on chain (block 975,019)
     reason: The thread reports measurements of how much BTC sits behind already-exposed keys or scripts, as data for the BIP 362 review, and proposes no new change.
@@ -355,6 +361,12 @@ threads:
     reason: The thread shares measurements of compact block reconstruction rates and timings from monitoring nodes, with no new proposal of its own.
     checked: 2026-12-14
     verdict: not-idea
+  - url: https://delvingbitcoin.org/t/stonehedge-secp256k1-on-waystone-with-spend-time-optional-tripwire/3838/1
+    title: "Stonehedge: secp256k1 on Waystone with spend-time-optional Tripwire"
+    reason: Proposes adding a standalone secp256k1 key type to Waystone with a hidden tripwire override key and an OP_RETURN-proof trigger, which is a concrete consensus design.
+    checked: 2026-12-20
+    verdict: idea
+    idea: stonehedge
   - url: https://delvingbitcoin.org/t/subject-question-about-the-technical-direction-of-bitcoin-s-post-quantum-upgrade/3654/1
     title: "Subject: Question About the Technical Direction of Bitcoin’s Post-Quantum Upgrade"
     reason: A question asking where post-quantum discussions stand, with no concrete proposal of its own.
@@ -484,6 +496,12 @@ threads:
     checked: 2026-12-14
     verdict: idea
     idea: quantum-landmines-and-vulnerable-coin
+  - url: https://gnusha.org/pi/bitcoindev/4927d6bd-fedd-4b1c-9f74-bd087d4dbc77n@googlegroups.com/
+    title: "[RFC] 36- and 48-word Bitcoin wallet backups and ambiguous restores"
+    reason: Proposes a new optional wallet backup convention (36/48-word phrases extending BIP39, with migration preserving 24 words) that no numbered BIP specifies.
+    checked: 2026-12-20
+    verdict: idea
+    idea: 36-and-48-word-bip39-style-recovery
   - url: https://gnusha.org/pi/bitcoindev/9463348c-b2ec-4c6f-b9ec-2e9e2fc7d105n@googlegroups.com/
     title: BIP Draft Post-Quantum Address Format (bc1z) using ML-DSA-65
     reason: Proposes a new witness version 2 output committing to an ML-DSA-65 public key hash, which no numbered BIP specifies.

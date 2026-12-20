@@ -1,0 +1,16 @@
+id: ev-analysis-shridlock-3a1129f6
+idea: 5-year-p2pk-exit-line
+kind: analysis
+note: shridlock works through an example where owners waiting at a break end up
+  behind the thief's lower-hash claims, and proposes earliest-block ordering.
+by: shridlock
+source:
+  url: https://delvingbitcoin.org/t/2009-a-5-year-exit-for-the-early-p2pk-coins-instead-of-a-freeze-and-p2pk-spend-stats-2018-2026/3199/10
+  date: 2026-12-20
+  quote: say owners of 100,000 BTC come in the weeks before a break, that is about
+    107 days of line. then the thief posts his claims, and as rule 4 is written
+    each one with a lower hash goes in front of people who were already waiting.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

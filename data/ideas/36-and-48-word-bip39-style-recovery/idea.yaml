@@ -1,0 +1,25 @@
+slug: 36-and-48-word-bip39-style-recovery
+name: 36- and 48-word BIP39-style recovery phrases
+summary: Optional 36- and 48-word recovery phrases that reuse BIP39 wordlists and seed derivation for 384 or 512 random bits. Two migration variants keep an existing 24-word phrase as the first half and append fresh entropy and checksums.
+problem:
+  text: A 24-word BIP39 backup holds only 256 bits of entropy, which may be too little for larger keys such as P-521, and users want to keep their memorised words.
+  quote:
+    text: |-
+      I'd also like to let someone who has 
+      memorised a 24-word BIP39 phrase, keep those exact words as the first half 
+      of a new backup.
+    by: karmaedv
+    url: https://gnusha.org/pi/bitcoindev/4927d6bd-fedd-4b1c-9f74-bd087d4dbc77n@googlegroups.com/
+layer: applications
+stage: drafting
+threads:
+  - https://gnusha.org/pi/bitcoindev/4927d6bd-fedd-4b1c-9f74-bd087d4dbc77n@googlegroups.com/
+by:
+  - karmaedv
+date: 2026-12-18
+related_bips:
+  - 39
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null
