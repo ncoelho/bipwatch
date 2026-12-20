@@ -1,0 +1,30 @@
+id: stance-ghost-8e5e00c3
+bip: 39
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1925
+  title: "BIP39: Add Arabic Language Support"
+statement: The author (a deleted GitHub account, shown as ghost) objected to the
+  pull request adding an Arabic wordlist to BIP 39. They said the words in the
+  file are reversed, that it is unclear which variant of Arabic is used, and
+  that the change is of questionable value given how few Arabic Bitcoin wallets
+  exist.
+subject:
+  name: ghost
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1925#issuecomment-3178885373
+  type: github
+  title: "BIP39: Add Arabic Language Support"
+  date: 2025-08-12
+  retrieved: 2026-12-20
+  quote: Additionally, there are very few (if any) widely used Arabic Bitcoin
+    wallets, making this change of questionable value.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

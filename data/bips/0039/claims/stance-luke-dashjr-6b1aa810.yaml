@@ -1,0 +1,27 @@
+id: stance-luke-dashjr-6b1aa810
+bip: 39
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/941
+  title: "BIP0039: Introduce WLIPS (Word Lists Improvement Proposals) repository."
+statement: Luke Dashjr opposed a pull request that would add a reference to a
+  separate WLIPS (Word Lists Improvement Proposals) repository to BIP 39, saying
+  such material doesn't belong in the BIP.
+subject:
+  name: Luke Dashjr
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/941#discussion_r463893155
+  type: github
+  title: "BIP0039: Introduce WLIPS (Word Lists Improvement Proposals) repository."
+  date: 2020-08-01
+  retrieved: 2026-12-20
+  quote: This doesn't belong here.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

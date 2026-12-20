@@ -1,0 +1,27 @@
+id: stance-jonatack-cb903e14
+bip: 39
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2184
+  title: "BIP-39: Add shortcomings section, drop comments headers."
+statement: jonatack approved the pull request that adds a shortcomings section
+  to BIP 39 and drops the comments headers, while noting it still awaits
+  feedback or sign-off from the BIP authors.
+subject:
+  name: jonatack
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2184#issuecomment-4640847965
+  type: github
+  title: "BIP-39: Add shortcomings section, drop comments headers."
+  date: 2026-06-07
+  retrieved: 2026-12-20
+  quote: ACK 026964125d282ba80004b4a7ec1d489150b86706
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null
