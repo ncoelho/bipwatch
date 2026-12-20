@@ -1,0 +1,29 @@
+id: open-question-david-a-harding-fbc1e20a
+bip: 32
+kind: open-question
+status: open
+area: design
+part_of: BIP 93
+statement: Decide whether and how codex32 metadata should record version
+  information for wallets using implicit BIP32 derivation paths, which the draft
+  does not specify.
+subject:
+  name: David A. Harding
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/f19acdabd3fbc0ff389669131acbb79e@dtrt.org/
+  type: mailing-list
+  title: Codex32
+  date: 2023-02-19
+  retrieved: 2026-12-20
+  quote: |-
+    Codex32's metadata can store version information for
+      wallets that use implicit BIP32 paths (e.g. BIP44/49/84/86), although
+      this would cut into the space available for users to set their own
+      metadata and it is not specified in the draft BIP.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

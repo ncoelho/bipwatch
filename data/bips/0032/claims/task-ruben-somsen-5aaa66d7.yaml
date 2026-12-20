@@ -1,0 +1,27 @@
+id: task-ruben-somsen-5aaa66d7
+bip: 32
+kind: task
+status: open
+area: design
+part_of: recurrent address derivation scheme
+statement: Explicitly specify gap-limit handling for per-contact xpubs, such as
+  a low default gap limit, to avoid an exponential blowup in wallet scanning
+  during recovery.
+subject:
+  name: Ruben Somsen
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAPv7TjZFN1r84EXON_gpNmJm2=x0x6-=5SqdCP5_n2EaObUEtA@mail.gmail.com/
+  type: mailing-list
+  title: RFC for a BIP32 recurrent address derivation scheme
+  date: 2022-09-29
+  retrieved: 2026-12-20
+  quote: |-
+    It may be OK to
+    define a low default gap limit for these xpubs
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null
