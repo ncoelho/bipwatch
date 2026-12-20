@@ -14,9 +14,11 @@ summary: >-
   stays allowed in the new output type, and whether elliptic-curve spending in
   it should be switched off later. On 17 Dec the authors of the most discussed
   design replaced it with Waystone, which drops the switch-off but still never
-  allows secp256k1 on its own.
+  allows secp256k1 on its own. On 19 Dec Hashcover's authors added P-521 as
+  Hashstone, which keeps secp256k1 allowed on its own: that is now the main
+  difference between the two.
 started: 2026-12-03
-updated: 2026-12-18
+updated: 2026-12-20
 related_bips: [340, 341, 360, 361]
 context:
   - label: Joint statement on post-quantum signature prioritization
@@ -40,6 +42,7 @@ threads:
   - https://delvingbitcoin.org/t/hiding-pqc-delegation-in-ec-private-keys/3665/1
   - https://delvingbitcoin.org/t/tripwire-vault-an-application-layer-opt-in-mechanism-for-disabling-ecc-spending-paths/3698/1
   - https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/1
+  - https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/1
 spectrum:
   label: What happens to elliptic-curve spending in the new output type
   from: Wallets decide
@@ -267,21 +270,21 @@ walkthrough:
     - key: never-switch-off
       tag: option
       title: Never switch it off
-      approach: hashcover
+      approach: hashstone
       body:
-        - "{count:never} proposals never switch elliptic curves off in the protocol. Hashcover is the smallest: the new output type plus a SHRINCS check, with plain secp256k1 still allowed."
+        - "{count:never} proposals never switch elliptic curves off in the protocol. Hashstone, Hashcover with P-521 added, keeps plain secp256k1 allowed on its own, next to P-521 and SHRINCS."
         - Wallets decide. A coin that keeps a secp256k1-only path stays exposed to a quiet break.
       quote:
-        text: Hashcover is a proposal that a few of us have been working on that prepares Bitcoin for the possibility of an ECC weakness in the least invasive way.
+        text: The right approach is the most minimal change that solves for a possible secp256k1 failure.
         by: jamesob
-        url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/1
+        url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/1
       callout:
         title: Wallets decide
         lines:
           - { text: "{names:never}", mark: key }
           - { text: secp256k1 stays allowed }
-          - { text: "Hashcover: {people:hashcover} people, {for:hashcover} for" }
-      scene: { kind: coin, approach: hashcover }
+          - { text: "Hashstone: {people:hashstone} people, {for:hashstone} for" }
+      scene: { kind: coin, approach: hashstone }
 
     - key: each-coin-chooses
       tag: option
@@ -534,6 +537,7 @@ approaches:
   - id: hashcover
     name: Hashcover
     by: [jamesob, reardencode, jonatack, rijndael, portlandhodl]
+    superseded_by: {approach: hashstone, date: 2026-12-19}
     date: 2026-12-10
     url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/1
     summary: >-
@@ -613,6 +617,105 @@ approaches:
       paths: [secp, secp-shrincs, shrincs]
       blocked:
         p521: No bigger curve in this proposal.
+      tripwire: none
+  - id: hashstone
+    name: Hashstone
+    by: [jamesob]
+    by_note: Posted by jamesob as Hashcover with P-521 added; the post says "we" and names no co-authors.
+    date: 2026-12-19
+    url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/1
+    summary: >-
+      Hashcover's authors added the P-521 curve. The new output type gets a
+      SHRINCS check with its own opcode, and P-521 signatures are checked by
+      the existing CHECKSIG, told apart by size. Plain secp256k1 stays fully
+      usable on its own, so a coin can keep a cheap secp256k1 path with P-521
+      or SHRINCS paths as fallbacks. Nothing is switched off, and hybrids are
+      built in scripts rather than fixed in consensus. The only real
+      difference from Waystone is secp256k1 on its own.
+    parts:
+      - id: standalone-secp
+        label: secp256k1 on its own
+        text: >-
+          That plain secp256k1 is allowed on its own in the new output type.
+          Objections that want it left out, for now or for good, so the new
+          address type means safe against a weakened secp256k1, are about
+          this part.
+      - id: p521
+        label: P-521 curve
+        text: >-
+          The choice of the NIST P-521 curve, or adding a second curve at all.
+      - id: shrincs
+        label: SHRINCS
+        text: >-
+          SHRINCS as the hash-based signature, checked by a dedicated opcode:
+          its age, its size or how carefully it is specified.
+      - id: checksig
+        label: P-521 through CHECKSIG
+        text: >-
+          Checking P-521 signatures with the existing CHECKSIG, told apart by
+          size, and building hybrids in scripts instead of fixed key types.
+      - id: no-switch-off
+        label: No switch-off
+        text: >-
+          That nothing in the new output type is ever switched off. Objections
+          that want a Tripwire or a way to retire elliptic curves later are
+          about this part.
+    position: never
+    values:
+      disabling: Never
+      secp256k1: Allowed
+      curve: P-521
+      forks: One
+    levels: {disabling: 0, secp256k1: 2, curve: 2}
+    path:
+      today:
+        text: secp256k1 on its own, P-521 or SHRINCS, combined freely in scripts
+        short: "secp256k1, P-521 or SHRINCS, combined in scripts"
+        level: ok
+        quote:
+          text: Hashstone allows standalone secp256k1 usage in P2MR.
+          url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/1
+          by: jamesob
+      tripwire:
+        text: No Tripwire; nothing is switched off
+        level: ok
+        quote:
+          text: There will be no other major changes included in the proposal.
+          url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/1
+          by: jamesob
+      broken:
+        text: Paths needing P-521 or SHRINCS stay safe; secp256k1-only paths are exposed
+        short: "Safe with P-521 or SHRINCS; secp256k1-only exposed"
+        level: owner
+        quote:
+          text: secp256k1 could still be very useful even under weakened security.
+          url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/1
+          by: jamesob
+    reception: mixed
+    reception_note: >-
+      Hashcover's supporters welcome the added curve, and several people say
+      Waystone and Hashstone are now close. The objections are to one part,
+      allowing secp256k1 on its own, with some asking to leave it out for now
+      and add it later if 256-bit curves hold up.
+    quotes:
+      - text: The right approach is the most minimal change that solves for a possible secp256k1 failure.
+        by: jamesob
+        url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/1
+        stance: describes
+      - text: I support this proposal as is
+        by: FrancisPouliot
+        url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/3
+        stance: for
+      - text: concept ACK from me. I think maximum optionality is the way to go.
+        by: AdamISZ
+        url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/12
+        stance: for
+      - text: I lean toward leaving standalone secp256k1 out of bc1z for now
+        by: jonasschnelli
+        url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/17
+        stance: against
+    playground:
+      paths: [secp, p521, p521-secp, secp-shrincs, p521-shrincs, shrincs]
       tripwire: none
   - id: opt-in-tripwire
     name: Opt-in Tripwire
@@ -1015,17 +1118,17 @@ settled:
       by: joostjager
       url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/140
 open:
-  - text: Whether elliptic-curve spending in the new output type is switched off, for everyone, by opt-in, or never. Since 17 Dec the most discussed design, now Waystone, switches nothing off.
+  - text: Whether elliptic-curve spending in the new output type is switched off, for everyone, by opt-in, or never. Since 17 Dec neither Waystone nor Hashstone, the two leading designs, switches anything off.
     quote:
       text: It isn't a security mechanism in itself, as no adversary is going to trip it.
       by: sipa
       url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/1
-  - text: Whether plain secp256k1 is allowed on its own in the new output type. It is now the main split on Waystone.
+  - text: Whether plain secp256k1 is allowed on its own in the new output type. It is now the main difference between Waystone, which leaves it out, and Hashstone, which allows it.
     quote:
-      text: NACK on banning standalone k1.
-      by: darioAnongba
-      url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/8
-  - text: Which bigger curve, if any, P-521, bk383/bk511 or Decaf448.
+      text: Waystone and Hashstone seem to be converging, with the most contentious issue remaining whether standalone secp256k1 should be allowed in P2MR.
+      by: Specter1
+      url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/2
+  - text: Which bigger curve, if any. Waystone and Hashstone both pick P-521; others propose bk383/bk511 or Decaf448.
   - text: One soft fork or several, and how fast.
   - text: How mature SHRINCS is, given its security analysis is recent.
 provenance:
