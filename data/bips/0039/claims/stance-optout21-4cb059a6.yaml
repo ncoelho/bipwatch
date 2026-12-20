@@ -1,0 +1,30 @@
+id: stance-optout21-4cb059a6
+bip: 39
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2237
+  title: "BIP-39: say what separates two words"
+statement: optout21 opposes changing BIP 39's mandated rules on what separates
+  mnemonic words, especially anything tied to non-English languages. They argue
+  that since BIPs are not versioned, such a change could make compliant
+  implementations non-compliant or yield different wallets for the same input.
+  They would accept only a clarification documenting that whitespace handling is
+  unspecified.
+subject:
+  name: optout21
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2237#issuecomment-5660416239
+  type: github
+  title: "BIP-39: say what separates two words"
+  date: 2026-09-14
+  retrieved: 2026-12-20
+  quote: I'm not in favor of any change to this BIP related to non-English languages
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

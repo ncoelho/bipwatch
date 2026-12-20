@@ -1,0 +1,27 @@
+id: stance-optout21-2adf7f97
+bip: 39
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2237
+  title: "BIP-39: say what separates two words"
+statement: optout21 approved the BIP 39 pull request that specifies what
+  separates two words in a mnemonic, while noting they have little prior BIP
+  review experience.
+subject:
+  name: optout21
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2237#issuecomment-5900368805
+  type: github
+  title: "BIP-39: say what separates two words"
+  date: 2026-09-29
+  retrieved: 2026-12-20
+  quote: ACK 5188a86d2bd97a61b156966205465a5fb4447b3d
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null
