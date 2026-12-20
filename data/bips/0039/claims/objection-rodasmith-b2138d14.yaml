@@ -1,0 +1,25 @@
+id: objection-rodasmith-b2138d14
+bip: 39
+kind: objection
+status: addressed
+area: design
+part_of: german wordlist
+statement: Determine whether the similar-sounding pair 'Staat' and 'Stadt' in
+  the proposed German wordlist is distinct enough to keep.
+subject:
+  name: rodasmith
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/721#issuecomment-421820109
+  type: github
+  title: Add German word list for BIP0039
+  date: 2018-09-16
+  retrieved: 2026-12-20
+  quote: How about 'Staat' and 'Stadt'? The vowel is longer the the former but I
+    don't know whether that is a clear enough distinction.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

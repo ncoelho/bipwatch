@@ -1,0 +1,27 @@
+id: open-question-cr-5a852c55
+bip: 39
+kind: open-question
+status: open
+area: ux
+part_of: german wordlist
+statement: Decide whether the German wordlist should use all-uppercase words for
+  easier reading of handwritten backups or stay lowercase like the other
+  wordlists.
+subject:
+  name: cr
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/942#issuecomment-661939368
+  type: github
+  title: Adding BIP-39 wordlist in German (2nd try)
+  date: 2020-07-21
+  retrieved: 2026-12-20
+  quote: I don't see why the German wordlist shouldn't align with the other
+    languages, but if there's a general preference here to go this way, I'll
+    gladly comply
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

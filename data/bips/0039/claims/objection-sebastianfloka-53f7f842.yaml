@@ -1,0 +1,26 @@
+id: objection-sebastianfloka-53f7f842
+bip: 39
+kind: objection
+status: addressed
+area: design
+part_of: german wordlist
+statement: Limit words in the proposed German wordlist to a maximum of 8
+  letters, matching other wordlists and hardware wallet display limits.
+subject:
+  name: SebastianFloKa
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/942#issuecomment-661555415
+  type: github
+  title: Adding BIP-39 wordlist in German (2nd try)
+  date: 2020-07-21
+  retrieved: 2026-12-20
+  quote: You don't mention a maximum amount of letters. I highly recommend to
+    limit this to 8 letters to be aligned with the common sense of other
+    wordlists
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

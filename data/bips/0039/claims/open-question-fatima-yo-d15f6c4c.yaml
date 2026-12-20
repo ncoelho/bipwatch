@@ -1,0 +1,26 @@
+id: open-question-fatima-yo-d15f6c4c
+bip: 39
+kind: open-question
+status: open
+area: review
+part_of: russian wordlist
+statement: Confirm whether Fatima Castiglione Maldonado's proposed selection
+  rules (4-8 letter words, unique first 4 letters, Russian alphabetical order,
+  no plurals, names or negative words, etc.) are acceptable for adding a Russian
+  wordlist to BIP 39.
+subject:
+  name: Fatima-yo
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/883#issuecomment-590375307
+  type: github
+  title: Add BIP39 Elixir implementation (mnemo)
+  date: 2020-02-24
+  retrieved: 2026-12-20
+  quote: Would that set of rules be OK to add the list to BIP-0039 ?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

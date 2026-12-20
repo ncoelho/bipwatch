@@ -1,0 +1,26 @@
+id: objection-davidmstraub-6242fb92
+bip: 39
+kind: objection
+status: open
+area: ux
+part_of: german wordlist
+statement: Decide whether the proposed German wordlist should use all-caps words
+  or proper German capitalization, since all-caps is less readable and there are
+  no words that differ only by case.
+subject:
+  name: DavidMStraub
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/721#issuecomment-454538381
+  type: github
+  title: Add German word list for BIP0039
+  date: 2019-01-15
+  retrieved: 2026-12-20
+  quote: I don't quite understand why you want to have it all-caps. IMO that makes
+    it much less readable (and quite ugly).
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

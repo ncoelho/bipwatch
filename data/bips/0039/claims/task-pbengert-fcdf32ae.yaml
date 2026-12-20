@@ -1,0 +1,24 @@
+id: task-pbengert-fcdf32ae
+bip: 39
+kind: task
+status: addressed
+area: design
+part_of: german wordlist
+statement: Replace obscure or unclear German wordlist entries such as "Daum",
+  "Faun" and "Spiels" with common words like "Daumen", "Fauna" and "Spiel".
+subject:
+  name: pbengert
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/721#issuecomment-426437810
+  type: github
+  title: Add German word list for BIP0039
+  date: 2018-10-02
+  retrieved: 2026-12-20
+  quote: "\"Daum\"  -> I'm not sure what it means. Maybe use \"Daumen\""
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

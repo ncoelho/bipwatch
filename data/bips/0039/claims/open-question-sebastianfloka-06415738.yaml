@@ -1,0 +1,24 @@
+id: open-question-sebastianfloka-06415738
+bip: 39
+kind: open-question
+status: open
+area: design
+part_of: german wordlist
+statement: Decide whether the German BIP39 wordlist may include verbs and
+  adjectives in addition to nouns.
+subject:
+  name: SebastianFloKa
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/721#issuecomment-448546708
+  type: github
+  title: Add German word list for BIP0039
+  date: 2018-12-19
+  retrieved: 2026-12-20
+  quote: Do you see any concerns using verbs and adjectives?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

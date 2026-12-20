@@ -1,0 +1,27 @@
+id: objection-brenorb-d46d4770
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: french wordlist
+statement: The French wordlist shares about 100 words with the English list,
+  which makes the language of a mnemonic ambiguous; remove the overlap or
+  justify keeping it.
+subject:
+  name: brenorb
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/152#issuecomment-412618598
+  type: github
+  title: BIP39 French Wordlist - My proposal
+  date: 2018-08-13
+  retrieved: 2026-12-20
+  quote: I saw the French wordlist has a lot of words matching the English list. I
+    know it is not on the proposed rules, but I believe it is important to not
+    have words already used in other language mnemonic sets.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

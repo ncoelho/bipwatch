@@ -1,0 +1,23 @@
+id: task-luke-dashjr-4313a22f
+bip: 39
+kind: task
+status: open
+area: writing
+statement: Write a BIP, or amend BIP 39, to link the WLIPs repository as the
+  home for additional mnemonic wordlists.
+subject:
+  name: Luke Dashjr
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/753#issuecomment-649236951
+  type: github
+  title: Polish wordlist for BIP0039
+  date: 2020-06-25
+  retrieved: 2026-12-20
+  quote: I suggest a BIP (or modification to BIP 39) linking this.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

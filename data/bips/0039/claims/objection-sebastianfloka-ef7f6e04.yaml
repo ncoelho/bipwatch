@@ -1,0 +1,26 @@
+id: objection-sebastianfloka-ef7f6e04
+bip: 39
+kind: objection
+status: addressed
+area: design
+part_of: german wordlist
+statement: Limit words in the proposed German wordlist to at most 8 letters so
+  it stays compatible with standard hardware/cold wallets.
+subject:
+  name: SebastianFloKa
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/942#issuecomment-661837387
+  type: github
+  title: Adding BIP-39 wordlist in German (2nd try)
+  date: 2020-07-21
+  retrieved: 2026-12-20
+  quote: Compared to the extreme disadvantage of creating a german wordlist that
+    is incompatible with standard cold wallets (limit to 8 letters per word)
+    it's absolutely worth to accept slightly more uncommon words
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

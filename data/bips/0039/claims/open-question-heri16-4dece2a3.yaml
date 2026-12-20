@@ -1,0 +1,26 @@
+id: open-question-heri16-4dece2a3
+bip: 39
+kind: open-question
+status: open
+area: design
+part_of: indonesian wordlist
+statement: Decide whether to build the Indonesian wordlist from the school
+  dictionary "Sari Kata Bahasa Indonesia" instead of the Wikipedia corpus, which
+  contains too many technical terms.
+subject:
+  name: heri16
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/621#issuecomment-507936473
+  type: github
+  title: Add bip39 Indonesian wordlist
+  date: 2019-07-03
+  retrieved: 2026-12-20
+  quote: Instead of the Wikipedia Corpus (which contain too many technical
+    terminology), have we considered the "Sari Kata Bahasa Indonesia" book?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null
