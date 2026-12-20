@@ -97,8 +97,35 @@ export const forksLabel = (f?: string) => f?.replace(/^One\b/, 'One fork').repla
 export function mainApproaches(d: Debate, stances: DebateStance[], n = 3): Debate['approaches'] {
   const live = current(d);
   if (!stances.length) return live.filter((a) => a.reception !== 'little');
-  const people = (id: string) => split(stances.filter((s) => s.approach === id)).people;
-  return [...live].sort((x, y) => people(y.id) - people(x.id)).slice(0, n);
+  return byActivity(d, stances).slice(0, n);
+}
+
+/** Days counted as recent when ranking approaches by activity. */
+export const RECENT_DAYS = 7;
+
+/**
+ * The approaches still on the table, busiest and newest first: by the people
+ * who took a position in the last RECENT_DAYS days (counted back from the
+ * debate's newest post, so a build gives the same order on any day), then by
+ * all the people with a position, then by the newest post, then by the
+ * newest proposal.
+ */
+export function byActivity(d: Debate, stances: DebateStance[]): Debate['approaches'] {
+  const dated = (s: DebateStance) => s.source.date ?? s.provenance.extracted;
+  const newest = stances.reduce((m, s) => (dated(s) > m ? dated(s) : m), '');
+  const from = newest ? new Date(Date.parse(newest) - (RECENT_DAYS - 1) * 864e5).toISOString().slice(0, 10) : '';
+  const rank = new Map(current(d).map((a) => {
+    const mine = stances.filter((s) => s.approach === a.id);
+    return [a.id, {
+      recent: new Set(mine.filter((s) => dated(s) >= from).map((s) => s.subject.name)).size,
+      people: new Set(mine.map((s) => s.subject.name)).size,
+      last: mine.reduce((m, s) => (dated(s) > m ? dated(s) : m), ''),
+    }];
+  }));
+  return [...current(d)].sort((x, y) => {
+    const a = rank.get(x.id)!, b = rank.get(y.id)!;
+    return b.recent - a.recent || b.people - a.people || b.last.localeCompare(a.last) || y.date.localeCompare(x.date);
+  });
 }
 
 type Approach = Debate['approaches'][number];
