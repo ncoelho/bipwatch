@@ -1,6 +1,6 @@
 ---
-// One approach's coin path, for the right-hand column of its card: the
-// stages top to bottom, each with its level (blue works, amber owner's
+// One approach's coin path: the stages top to bottom (or, with `wide`,
+// left to right across the bottom of its card), each with its level (blue works, amber owner's
 // choice, orange switched off: spectrum colours, not good and bad, since
 // whether switching off is good is the debate) and short text.
 // "Words behind it" shows the proposal's words for each stage: inline
@@ -8,13 +8,13 @@
 import type { Debate } from '@bipwatch/data';
 import { PATH_LEVEL, forksLabel } from '../lib/debates.ts';
 
-interface Props { debate: Debate; approach: Debate['approaches'][number]; }
-const { debate: d, approach: a } = Astro.props;
+interface Props { debate: Debate; approach: Debate['approaches'][number]; wide?: boolean }
+const { debate: d, approach: a, wide = false } = Astro.props;
 const stages = (d.path_stages ?? []).filter((s) => a.path?.[s.key]);
 const forks = forksLabel(a.values.forks);
 ---
 {stages.length > 0 && (
-<aside class="apath" aria-label={`What happens to a coin under ${a.name}`}>
+<aside class:list={['apath', { wide }]} aria-label={`What happens to a coin under ${a.name}`}>
   <p class="h">What happens to a coin</p>
   <ol class="steps">
     {stages.map((s) => {
@@ -83,7 +83,18 @@ const forks = forksLabel(a.values.forks);
   .w blockquote { margin: 8px 0 0; padding-left: 12px; border-left: 2px solid var(--c); font-size: 13.5px; }
   .w blockquote footer { font-size: 12px; margin-top: 4px; }
   .note { font-size: 12.5px; color: var(--muted); margin-top: 6px !important; }
+  /* Wide: the stages side by side, the dot above each one's text and a line on to the next dot. */
+  .apath.wide { padding-left: 0; padding-top: 18px; border-left: 0; border-top: 1px solid var(--line); }
+  .wide .steps { flex-direction: row; gap: 16px; }
+  .wide .st { flex: 1 1 0; grid-template-columns: minmax(0, 1fr); row-gap: 8px; align-content: start; padding-bottom: 0; }
+  .wide .st:not(:last-child)::before { left: 20px; right: -8px; top: 8px; bottom: auto; width: auto; height: 2px; }
+  .wide .dot { margin-top: 2px; }
   @media (max-width: 760px) {
     .apath { padding-left: 0; padding-top: 14px; border-left: 0; border-top: 1px solid var(--line); }
+    .wide .steps { flex-direction: column; gap: 0; }
+    .wide .st { grid-template-columns: 12px minmax(0, 1fr); column-gap: 10px; row-gap: 0; padding-bottom: 12px; }
+    .wide .st:last-child { padding-bottom: 0; }
+    .wide .st:not(:last-child)::before { left: 5px; right: auto; top: 16px; bottom: 2px; width: 2px; height: auto; }
+    .wide .dot { margin-top: 3px; }
   }
 </style>
