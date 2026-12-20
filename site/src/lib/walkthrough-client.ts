@@ -8,7 +8,7 @@
  * walkthrough keeps one height: that of its tallest step (see steady()), so
  * nothing below it jumps while stepping through.
  */
-import { TONE, armTransforms, attackSvg, dropPath, attackerName, attackerSub, sceneLabel, sceneSvg, tileSvg, type CoinScene, type HudItem, type TileModel, type WalkthroughView } from './walkthrough.ts';
+import { TONE, armTransforms, isWide, attackSvg, dropPath, attackerName, attackerSub, sceneLabel, sceneSvg, tileSvg, type CoinScene, type HudItem, type TileModel, type WalkthroughView } from './walkthrough.ts';
 
 type Data = WalkthroughView & { tags: Record<string, string> };
 type MomentChoice = 'tripwire' | 'broken';
@@ -70,8 +70,8 @@ export function mountWalkthrough(root: HTMLElement) {
     // The drop starts where the diagonal crosses this leaf's column, so it
     // follows the leaf as it moves (CSS d animates it where supported).
     const drop = p('drop');
-    drop?.setAttribute('d', dropPath(t.x));
-    if (drop) drop.style.setProperty('d', `path("${dropPath(t.x)}")`);
+    drop?.setAttribute('d', dropPath(t.x, t.flat));
+    if (drop) drop.style.setProperty('d', `path("${dropPath(t.x, t.flat)}")`);
     drop?.setAttribute('stroke-dasharray', dim ? '4 5' : 'none');
     style(p('drop'), { stroke: lk.line });
     style(p('body'), { opacity: dim ? '0.6' : '1' });
@@ -167,6 +167,8 @@ export function mountWalkthrough(root: HTMLElement) {
     if (scene.kind === 'coin') {
       const cs = moment === 'broken' && scene.broken ? scene.broken : scene.tripwire;
       sceneEl.classList.remove('flat');
+      // A wide row of paths takes the scene's width; the step box moves to the top left.
+      sceneEl.classList.toggle('wt-wide', isWide(cs.tiles.length));
       dots.hidden = true;
       score.hidden = true;
       if (!measuring) updateScene(cs, sceneLabel(s.title, cs));
@@ -176,6 +178,7 @@ export function mountWalkthrough(root: HTMLElement) {
       for (const b of $$('[data-wt-moment]')) b.setAttribute('aria-pressed', String(b.dataset.wtMoment === (cs.momentToggle ? moment : '')));
     } else {
       sceneEl.classList.add('flat');
+      sceneEl.classList.remove('wt-wide');
       $('[data-wt-moments]').hidden = true;
       dots.hidden = scene.kind !== 'dots';
       score.hidden = scene.kind !== 'scorecard';
