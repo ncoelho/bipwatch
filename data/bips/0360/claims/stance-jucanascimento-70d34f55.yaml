@@ -1,0 +1,26 @@
+id: stance-jucanascimento-70d34f55
+bip: 360
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Jucanascimento calls moving toward post-quantum security through P2MR
+  and hash-based signatures a well-thought-out direction for Bitcoin. They also
+  raise witness-size overhead as a concern and suggest exploring zk-STARK
+  aggregation as a complement.
+subject:
+  name: Jucanascimento
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/new-quantum-future/3827/1
+  type: forum
+  title: New Quantum Future
+  date: 2026-12-19
+  retrieved: 2026-12-20
+  quote: Transitioning toward post-quantum security via P2MR and hash-based
+    signatures like SHRINCS is a well-thought-out direction for Bitcoin.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null
