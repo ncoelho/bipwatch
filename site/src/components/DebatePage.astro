@@ -362,12 +362,12 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
   .stop:first-child { border-left: 0; padding-left: 0; }
   .stop.last { padding-right: 0; }
   .stack { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-  .stoplabel { margin: 0; font-size: 14px; font-weight: 600; color: var(--fg-2); text-align: left; line-height: 1.35; min-height: calc(2 * 1.35em); }
+  .stoplabel { margin: 0; font-size: 14px; font-weight: 500; color: var(--fg-2); text-align: left; line-height: 1.35; min-height: calc(2 * 1.35em); letter-spacing: -.02em; }
   .acard { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 14px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 12px; color: inherit; text-decoration: none; }
   .acard:hover, .acard:focus-visible { border-color: var(--line-strong); background: var(--card); }
   .acard.row { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
   .acard.row :global(.sbar) { width: auto; flex: 1 1 200px; }
-  .aname { font-weight: 600; font-size: 16px; }
+  .aname { font-weight: 500; font-size: 16px; letter-spacing: -.02em; }
   .aby { font-size: 12.5px; }
   .empty { font-size: 13px; padding: 4px 0; }
   /* The spectrum's box: the soft panel of the page's other main sections;
@@ -395,9 +395,9 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
   .scroll { overflow-x: auto; border: 1px solid var(--panel-border); border-radius: 14px; background: var(--panel); }
   table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 14px; }
   th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  thead th { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+  thead th { font-size: 12.5px; color: var(--muted); font-weight: 500; letter-spacing: -.02em; }
   tbody tr:last-child > * { border-bottom: 0; }
-  tbody th { font-weight: 600; white-space: nowrap; }
+  tbody th { font-weight: 500; white-space: nowrap; letter-spacing: -.02em; }
   tbody th a { color: var(--fg); text-decoration: none; }
   tbody th a:hover { color: var(--link); }
   /* The approach modal: wide enough for the summary and the coin path side by side. */

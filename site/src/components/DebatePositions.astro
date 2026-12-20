@@ -161,7 +161,7 @@ const anyPartial = rows.some((r) => r.people.some((p) => isPartial(p.latest)));
   .row { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 6px 16px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
   .row:first-child { border-top: 0; }
   .rname { display: flex; flex-direction: column; gap: 2px; }
-  .rname a { color: var(--fg); text-decoration: none; font-weight: 600; font-size: 14.5px; }
+  .rname a { color: var(--fg); text-decoration: none; font-weight: 500; font-size: 14.5px; letter-spacing: -.02em; }
   .rname a:hover { color: var(--link); }
   .rmeta { font-size: 12.5px; color: var(--muted); }
   .dots { display: flex; flex-wrap: wrap; gap: 5px; }
@@ -173,7 +173,7 @@ const anyPartial = rows.some((r) => r.people.some((p) => isPartial(p.latest)));
   .all .detail { margin-top: 8px; }
   .panel.js .all { display: none; }
   .detail { padding: 14px 16px; border-radius: 12px; background: var(--card); display: flex; flex-direction: column; gap: 10px; }
-  .eyebrow2 { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); font-weight: 600; }
+  .eyebrow2 { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); font-weight: 500; }
   .who { font-size: 22px; font-weight: 650; line-height: 1.2; color: var(--fg); }
   .dchips { display: flex; gap: 6px; flex-wrap: wrap; }
   .dt { font-size: 14.5px; color: var(--fg); }
@@ -190,7 +190,7 @@ const anyPartial = rows.some((r) => r.people.some((p) => isPartial(p.latest)));
   .pub .rname { padding-right: 16px; justify-content: center; }
   .pub .dots { padding-right: 16px; align-content: center; }
   .colhead { padding: 0 0 8px; border-top: 0; }
-  .colhead span { font: 600 10.5px var(--mono, ui-monospace, monospace); letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+  .colhead span { font: 500 10.5px var(--mono, ui-monospace, monospace); letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
   .colhead .c3, .pubcell { border-left: 1.5px dashed var(--line-strong, var(--line)); padding-left: 16px; }
   .colhead .c3 { color: var(--layer, #d4caff); }
   .colhead .c3 em { font-style: normal; color: var(--faint); font-weight: 400; letter-spacing: 0; text-transform: none; }
@@ -201,12 +201,12 @@ const anyPartial = rows.some((r) => r.people.some((p) => isPartial(p.latest)));
   .av:hover, .av:focus-visible, .av.on { transform: scale(1.18); box-shadow: 0 0 0 1.5px var(--panel), 0 0 0 3px var(--layer, #d4caff); outline: none; }
   .av.over { display: none; }
   .pubcell.all .av.over { display: inline-grid; }
-  .more { height: 22px; padding: 0 7px; border-radius: 999px; background: var(--card); color: var(--muted); font: 600 10.5px var(--mono, ui-monospace, monospace); border: 0; cursor: pointer; }
+  .more { height: 22px; padding: 0 7px; border-radius: 999px; background: var(--card); color: var(--muted); font: 500 10.5px var(--mono, ui-monospace, monospace); border: 0; cursor: pointer; letter-spacing: -.02em; }
   .more:hover { color: var(--fg); }
   .foot { display: flex; justify-content: space-between; align-items: center; gap: 12px 16px; flex-wrap: wrap; }
   .foot .stance-legend { margin: 0; }
   .avk { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, #9cc2ff, #d4caff); vertical-align: -1px; margin-right: 6px; }
-  .share { min-height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid rgb(212 202 255 / 0.35); background: rgb(184 166 255 / 0.12); color: var(--layer, #d4caff); font: 600 14px var(--sans, system-ui); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+  .share { min-height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid rgb(212 202 255 / 0.35); background: rgb(184 166 255 / 0.12); color: var(--layer, #d4caff); font: 500 14px var(--sans, system-ui); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; letter-spacing: -.02em; }
   .share:hover { background: rgb(184 166 255 / 0.2); }
   .share span { font-size: 18px; line-height: 0; }
   .rwho { display: flex; gap: 12px; align-items: center; }
@@ -223,7 +223,7 @@ const anyPartial = rows.some((r) => r.people.some((p) => isPartial(p.latest)));
     .pub .rname, .pub .dots { padding-right: 0; }
     .pub .rname { justify-content: flex-start; }
     .pubcell { border-left: 0; padding-left: 0; border-top: 1.5px dashed var(--line-strong, var(--line)); padding-top: 8px; margin-top: 4px; }
-    .pubcell::before { content: 'Public'; font: 600 10px var(--mono, ui-monospace, monospace); text-transform: uppercase; letter-spacing: 0.08em; color: var(--layer, #d4caff); width: 100%; }
+    .pubcell::before { content: 'Public'; font: 500 10px var(--mono, ui-monospace, monospace); text-transform: uppercase; letter-spacing: 0.08em; color: var(--layer, #d4caff); width: 100%; }
     .share { width: 100%; justify-content: center; }
   }
   @media (max-width: 640px) {

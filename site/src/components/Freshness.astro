@@ -61,10 +61,10 @@ const utc = (iso: string) => `${iso.slice(0, 16).replace('T', ' ')} UTC`;
   .srcs { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
   .src { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border-radius: 14px; background: var(--panel); border: 1px solid var(--panel-border); min-width: 0; }
   .sh { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
-  .name { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+  .name { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; letter-spacing: -.02em; }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--good); flex: none; }
   .dot.late { background: var(--warn); }
-  .num { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+  .num { font-size: 28px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; }
   .unit { color: var(--muted); font-size: 13px; }
   .sf { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; margin-top: auto; padding-top: 12px; color: var(--faint); font-size: 12.5px; }
   .gen { margin-top: 14px; color: var(--faint); font-size: 12px; }

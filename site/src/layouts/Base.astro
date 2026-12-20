@@ -152,11 +152,11 @@ const NAV = [
   .mark :global(.word) { fill: var(--muted); transition: fill 160ms ease; }
   .mark:hover :global(.word), .mark:focus-visible :global(.word) { fill: var(--fg); }
   .desk ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; flex-wrap: wrap; font-size: 14px; }
-  /* One weight in every state, so a label never changes width; the hover
-     background fades in and out. */
-  .desk a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 9px; color: var(--muted); font-weight: 500; text-decoration: none; transition: background-color 160ms ease, color 160ms ease; }
-  .desk a:hover { background: var(--line-strong); color: var(--fg); }
-  .desk a[aria-current='page'] { background: var(--fg); color: #000; }
+  /* Text only, no background: grey, white for the current page, orange on
+     hover. One weight in every state, so a label never changes width. */
+  .desk a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 9px; color: var(--muted); font-weight: 500; text-decoration: none; transition: color 160ms ease; }
+  .desk a[aria-current='page'] { color: var(--fg); }
+  .desk a:hover { color: var(--accent); }
   @media (prefers-reduced-motion: reduce) { .desk a, .mark :global(.word) { transition: none; } }
   /* Room between the header and each page's title; the same on every page. */
   main { padding-block: 68px 64px; }
@@ -185,10 +185,10 @@ const NAV = [
   .results :global(a) { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border-radius: 10px; color: var(--fg); text-decoration: none; }
   .results :global(a.sub) { margin-left: 16px; padding-block: 6px; }
   .results :global(a:hover), .results :global(a[aria-selected='true']) { background: var(--hover); }
-  .results :global(.t) { font-size: 14px; font-weight: 600; line-height: 1.35; }
+  .results :global(.t) { font-size: 14px; font-weight: 500; line-height: 1.35; letter-spacing: -.02em; }
   .results :global(a.sub .t) { font-size: 13px; font-weight: 500; color: var(--fg-2); }
   .results :global(.ex) { font-size: 13px; line-height: 1.45; color: var(--muted); }
-  .results :global(mark) { background: none; color: var(--accent-ink); font-weight: 600; }
+  .results :global(mark) { background: none; color: var(--accent-ink); font-weight: 500; letter-spacing: -.02em; }
   .results :global(.note) { margin: 0; padding: 10px 12px; font-size: 13px; color: var(--muted); }
   .foot {
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 20px;
@@ -204,7 +204,7 @@ const NAV = [
   .tools { display: none; }
   .icon {
     display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border-radius: 12px;
-    border: 1px solid var(--line-strong); background: var(--panel); color: var(--muted); cursor: pointer;
+    border: 0; background: var(--panel); color: var(--muted); cursor: pointer;
     transition: background-color 160ms ease, color 160ms ease;
   }
   .icon:hover, .icon[aria-expanded='true'] { background: var(--hover); color: var(--fg); }
@@ -243,15 +243,15 @@ const NAV = [
     padding: max(12px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) 16px;
   }
   .drawer-head { display: flex; align-items: center; justify-content: space-between; }
-  .drawer-title { font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--faint); }
+  .drawer-title { font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--faint); }
   .drawer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
   .drawer nav a {
     display: flex; align-items: center; min-height: 48px; padding: 0 14px; border-radius: 10px;
     color: var(--muted); font-size: 16px; font-weight: 500; text-decoration: none;
-    transition: background-color 160ms ease, color 160ms ease;
+    transition: color 160ms ease;
   }
-  .drawer nav a:hover { background: var(--hover); color: var(--fg); }
-  .drawer nav a[aria-current='page'] { background: var(--fg); color: #000; }
+  .drawer nav a[aria-current='page'] { color: var(--fg); }
+  .drawer nav a:hover { color: var(--accent); }
   .drawer nav a:focus-visible { outline: 2px solid var(--info); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) {
     .icon, .drawer nav a { transition: none; }
