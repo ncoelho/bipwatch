@@ -1,0 +1,25 @@
+id: stance-adamisz-46700c1a
+debate: ecc-break
+approach: hashstone
+stance: approach-ack
+statement: AdamISZ defends letting plain secp256k1 be used on its own in the new
+  output type. They argue that users who accept a weaker upgrade, such as
+  keeping a cheap secp256k1 leaf for existing Taproot functionality, should not
+  be prevented from choosing it.
+subject:
+  name: AdamISZ
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/18
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-20
+  retrieved: 2026-12-20
+  quote: Then the question is why do you want to *prevent* them doing that if they
+    are choosing to do a 'weaker' upgrade, i.e. one that defends against some
+    threats but not others.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null
