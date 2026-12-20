@@ -8,7 +8,7 @@ import ApproachMini from './ApproachMini.astro';
 import PositionDialog from './explorer/PositionDialog.astro';
 import Base from '../layouts/Base.astro';
 import { bipHref } from '../lib/view.ts';
-import { RECEPTION, STANCE, carriedOver, day, handles, isPending, lastUpdated, mainApproaches, predecessor, shortHandles, split, successor } from '../lib/debates.ts';
+import { RECEPTION, STANCE, byActivity, carriedOver, day, handles, isPending, lastUpdated, mainApproaches, predecessor, shortHandles, split, successor } from '../lib/debates.ts';
 
 // One debate: the problem, the approaches on one spectrum, side by side on
 // the points they differ on, each with quotes from the threads, then what
@@ -18,10 +18,14 @@ interface Props { debate: Debate }
 const { debate: d } = Astro.props;
 const main = d.spectrum.positions.filter((p) => !p.aside);
 const asides = d.spectrum.positions.filter((p) => p.aside);
-const at = (key: string) => d.approaches.filter((a) => a.position === key);
-// A replaced approach follows the one that replaced it, in the lists below the map.
-const ordered = [...main, ...asides].flatMap((p) => at(p.key)).filter((a) => !a.superseded_by).flatMap((a) => [a, ...d.approaches.filter((x) => x.superseded_by?.approach === a.id)]);
 const stances = loadDebateStances(d.slug);
+// Busiest and newest first (byActivity): in each column of the map, in the
+// people table and in the cards below. A replaced approach is history: last
+// in its column and in the table, and right after its revision in the cards.
+const ranked = byActivity(d, stances);
+const replaced = d.approaches.filter((a) => a.superseded_by);
+const at = (key: string) => [...ranked, ...replaced].filter((a) => a.position === key);
+const ordered = ranked.flatMap((a) => [a, ...replaced.filter((x) => x.superseded_by!.approach === a.id)]);
 // Public sentiment: readers' self-reported leans, shown apart and never counted.
 const readers = d.public_sentiment ? loadDebateReaders(d.slug) : [];
 const stancesOf = (id: string) => stances.filter((s) => s.approach === id);
@@ -143,7 +147,7 @@ const positionLabel = (key: string) => d.spectrum.positions.find((p) => p.key ==
       </div>
     </section>
 
-    <DebatePositions debate={d} stances={stances} order={[...ordered.filter((a) => !a.superseded_by), ...ordered.filter((a) => a.superseded_by)]} readers={readers} />
+    <DebatePositions debate={d} stances={stances} order={[...ranked, ...replaced]} readers={readers} />
 
 
     {!hasPath && <section aria-labelledby="side-h" class="block">
