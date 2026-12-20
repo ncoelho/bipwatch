@@ -1,5 +1,5 @@
 ---
-import { ideaGates, loadDebateStances, loadDebates, loadIdeaEvidence, loadIdeas, loadIdeasActivity, type Idea, type IdeaEvidence } from '@bipwatch/data';
+import { debateHref, ideaGates, loadDebateStances, loadDebates, loadIdeaEvidence, loadIdeas, loadIdeasActivity, type Idea, type IdeaEvidence } from '@bipwatch/data';
 import SentimentBar from '../../components/SentimentBar.astro';
 import Base from '../../layouts/Base.astro';
 import { bipHref } from '../../lib/view.ts';
@@ -66,7 +66,7 @@ const ago = (d: string) => {
           const a = activity?.debates[d.slug];
           return (
             <li>
-              <a class="debate" href={`/ideas/${d.slug}/`}>
+              <a class="debate" href={debateHref(d)}>
                 <div class="row">
                   <span class="muted small">Since {day(d.started)} · updated {day(d.updated)}{a && <> · {a.people} people, {a.people_7d} this week</>}</span>
                   {isPending(d) && <span class="pill warn" title="Written by a model from archived threads; nobody has reviewed it yet">Pending review</span>}

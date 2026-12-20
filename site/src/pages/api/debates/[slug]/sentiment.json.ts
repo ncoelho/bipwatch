@@ -17,6 +17,7 @@ export function GET({ params }: { params: { slug: string } }) {
   const body = {
     api_version: API_VERSION,
     slug: d.slug,
+    path: d.path,
     title: d.title,
     started: d.started,
     public_sentiment: d.public_sentiment,

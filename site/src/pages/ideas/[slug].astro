@@ -4,10 +4,11 @@ import DebatePage from '../../components/DebatePage.astro';
 import IdeaPage from '../../components/IdeaPage.astro';
 
 // /ideas/<slug>/ is a debate (one problem, competing approaches) or a single
-// idea; the validator keeps their slugs apart.
+// idea; the validator keeps their slugs apart. A debate with a short address
+// is built at /<path>/ instead ([debatePath].astro).
 export function getStaticPaths() {
   return [
-    ...loadDebates().map((debate) => ({ params: { slug: debate.slug }, props: { debate } })),
+    ...loadDebates().filter((debate) => !debate.path).map((debate) => ({ params: { slug: debate.slug }, props: { debate } })),
     ...loadIdeas().map((idea) => ({ params: { slug: idea.slug }, props: { idea } })),
   ];
 }

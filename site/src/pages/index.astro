@@ -10,7 +10,7 @@
 // JavaScript; the feed tabs and "Show more" need it and keep ?feed= in the URL.
 import StatusPill from '../components/StatusPill.astro';
 import StatusChange from '../components/StatusChange.astro';
-import { NEED_DIMENSIONS, canonicalName, loadAll, loadDebateStances, loadDebates, loadLead, loadPeople, loadPrStates, loadWeek } from '@bipwatch/data';
+import { NEED_DIMENSIONS, canonicalName, debateHref, loadAll, loadDebateStances, loadDebates, loadLead, loadPeople, loadPrStates, loadWeek } from '@bipwatch/data';
 import Base from '../layouts/Base.astro';
 import Dots from '../components/Dots.astro';
 import Freshness from '../components/Freshness.astro';
@@ -41,7 +41,7 @@ const dv = debate && (() => {
   const at = (key: string) => { const i = main.findIndex((p) => p.key === key); return i < 0 ? null : i / Math.max(1, main.length - 1); };
   return {
     d,
-    href: `/ideas/${d.slug}/`,
+    href: debateHref(d),
     stances,
     people: new Set(stances.map((s) => s.subject.name)).size,
     rows: mainApproaches(d, stances).map((a) => {
