@@ -1,0 +1,26 @@
+id: objection-sebastianfloka-e67e0909
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: german wordlist
+statement: Decide whether to avoid inflected word forms in the German wordlist,
+  since they risk confusion (e.g. spreche vs sprechen) without real memorability
+  benefit.
+subject:
+  name: SebastianFloKa
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/942#issuecomment-661837387
+  type: github
+  title: Adding BIP-39 wordlist in German (2nd try)
+  date: 2020-07-21
+  retrieved: 2026-12-20
+  quote: I think inflections would rather be a risk of misunderstanding (spreche -
+    sprechen etc.) than an advantage.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

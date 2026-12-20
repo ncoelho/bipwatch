@@ -1,0 +1,25 @@
+id: open-question-rodasmith-b29481fc
+bip: 39
+kind: open-question
+status: addressed
+area: ux
+part_of: german wordlist
+statement: Determine whether 'Abfall' and 'Apfel' in the proposed German
+  wordlist sound too similar for a listener to tell apart, and replace one if
+  so.
+subject:
+  name: rodasmith
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/721#issuecomment-421808723
+  type: github
+  title: Add German word list for BIP0039
+  date: 2018-09-16
+  retrieved: 2026-12-20
+  quote: Are 'Abfall' and 'Apfel' too phonetically similar?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

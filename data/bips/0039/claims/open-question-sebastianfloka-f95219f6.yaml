@@ -1,0 +1,27 @@
+id: open-question-sebastianfloka-f95219f6
+bip: 39
+kind: open-question
+status: open
+area: design
+part_of: german wordlist
+statement: Decide whether the German wordlist should use all-uppercase words, so
+  that nouns and homonyms are unambiguous and physical backups need fewer letter
+  forms.
+subject:
+  name: SebastianFloKa
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/721#issuecomment-462795478
+  type: github
+  title: Add German word list for BIP0039
+  date: 2019-02-12
+  retrieved: 2026-12-20
+  quote: As the intention of a BIP0039 Wordlist is to provide an easy to handle
+    solution to users, the amount of potential characters should be kept as low
+    as possible - which would be fulfilled by using all-caps only.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

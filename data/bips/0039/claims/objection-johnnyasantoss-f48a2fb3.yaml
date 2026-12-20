@@ -1,0 +1,24 @@
+id: objection-johnnyasantoss-f48a2fb3
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: portuguese wordlist
+statement: Replace words in the proposed Brazilian Portuguese wordlist that can
+  be confused with others (alternate spellings or identical sounds).
+subject:
+  name: johnnyasantoss
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/654#issuecomment-408294231
+  type: github
+  title: Add brazilian portuguese wordlist to BIP39
+  date: 2018-07-27
+  retrieved: 2026-12-20
+  quote: I agree with @brenorb argument about having words that may cause confusion.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

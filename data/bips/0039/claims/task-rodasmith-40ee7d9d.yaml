@@ -1,0 +1,24 @@
+id: task-rodasmith-40ee7d9d
+bip: 39
+kind: task
+status: addressed
+area: review
+part_of: german wordlist
+statement: Have a native German speaker review the proposed German BIP 39 wordlist.
+subject:
+  name: rodasmith
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/721#issuecomment-421823514
+  type: github
+  title: Add German word list for BIP0039
+  date: 2018-09-16
+  retrieved: 2026-12-20
+  quote: I am not a native German speaker, so review by a native speaker would be
+    welcome
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

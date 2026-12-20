@@ -1,0 +1,28 @@
+id: objection-pbengert-8040c5b5
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: german wordlist
+statement: Reconsider including both "Abart" and "Abort" in the German wordlist,
+  since they differ only by one vowel and could be confused when recovering a
+  seed from handwriting.
+subject:
+  name: pbengert
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/721#issuecomment-426420269
+  type: github
+  title: Add German word list for BIP0039
+  date: 2018-10-02
+  retrieved: 2026-12-20
+  quote: |-
+    Abart  <-> Abort
+    While beeing pronounced differently the only differ in a vs o.
+    Could be a problem when you recreate the seed from handwriting
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

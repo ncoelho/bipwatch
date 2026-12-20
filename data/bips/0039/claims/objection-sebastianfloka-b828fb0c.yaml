@@ -1,0 +1,27 @@
+id: objection-sebastianfloka-b828fb0c
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: german wordlist
+statement: Remove or justify inflected verbs, past-tense forms and declined
+  adjectives in the German wordlist, which create near-duplicate words with low
+  edit distance.
+subject:
+  name: SebastianFloKa
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/942#issuecomment-661555415
+  type: github
+  title: Adding BIP-39 wordlist in German (2nd try)
+  date: 2020-07-21
+  retrieved: 2026-12-20
+  quote: In your list you allow inflected verbs like the word "sagt" (="says") or
+    "spreche" (=similar to he "speaks") next to the word "sprache" (="language")
+    in your list.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

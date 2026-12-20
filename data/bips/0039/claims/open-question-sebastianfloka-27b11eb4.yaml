@@ -1,0 +1,25 @@
+id: open-question-sebastianfloka-27b11eb4
+bip: 39
+kind: open-question
+status: open
+area: design
+part_of: german wordlist
+statement: Decide whether the German wordlist accepts a Levenshtein addition
+  distance of 1 between words (e.g. Hut and Haut) or requires a minimum of 2.
+subject:
+  name: SebastianFloKa
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/942#issuecomment-661555415
+  type: github
+  title: Adding BIP-39 wordlist in German (2nd try)
+  date: 2020-07-21
+  retrieved: 2026-12-20
+  quote: "Main question: Is levenshtein distance **addition** of 1 (Hut & HAUT) OK
+    or do we request 2?"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

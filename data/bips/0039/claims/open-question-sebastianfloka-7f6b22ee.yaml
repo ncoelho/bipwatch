@@ -1,0 +1,25 @@
+id: open-question-sebastianfloka-7f6b22ee
+bip: 39
+kind: open-question
+status: open
+area: ux
+part_of: german wordlist
+statement: Decide whether German wordlist words should be presented in all caps
+  rather than lower case, given German noun capitalization habits and legibility
+  on physical backups.
+subject:
+  name: SebastianFloKa
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/942#issuecomment-661837387
+  type: github
+  title: Adding BIP-39 wordlist in German (2nd try)
+  date: 2020-07-21
+  retrieved: 2026-12-20
+  quote: What's your opinion on all caps after this explanation?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

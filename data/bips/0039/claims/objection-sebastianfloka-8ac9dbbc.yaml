@@ -1,0 +1,25 @@
+id: objection-sebastianfloka-8ac9dbbc
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: german wordlist
+statement: Use consistent spelling (old or new orthography, e.g. ph vs f)
+  throughout the German wordlist.
+subject:
+  name: SebastianFloKa
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/942#issuecomment-661555415
+  type: github
+  title: Adding BIP-39 wordlist in German (2nd try)
+  date: 2020-07-21
+  retrieved: 2026-12-20
+  quote: There's an inconsistency regarding the ph & f. E. g. the Duden recommends
+    "Biografie" instead of "Biographie".
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

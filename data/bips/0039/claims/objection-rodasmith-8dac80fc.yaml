@@ -1,0 +1,24 @@
+id: objection-rodasmith-8dac80fc
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: german wordlist
+statement: Replace one of the homophones 'Graf' and 'Graph' in the proposed
+  German BIP 39 wordlist.
+subject:
+  name: rodasmith
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/721#issuecomment-421814789
+  type: github
+  title: Add German word list for BIP0039
+  date: 2018-09-16
+  retrieved: 2026-12-20
+  quote: The words 'Graf' and 'Graph' are homophones, so one should be replaced.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null
