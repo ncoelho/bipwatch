@@ -1,0 +1,26 @@
+id: objection-mtnk2005-66d73a8e
+bip: 361
+kind: objection
+status: open
+area: design
+statement: Define how Phase A determines whether an output counts as a permitted
+  PQ script when an address such as bc1z commits only to a Merkle root and may
+  hide quantum-vulnerable leaves such as standalone secp256k1.
+subject:
+  name: mtnk2005
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/105
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-19
+  retrieved: 2026-12-20
+  quote: from a `bc1z` address alone, there is no way to tell whether it contains
+    standalone `secp256k1` or not, making it difficult to determine whether
+    sending to that address should be permitted.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null
