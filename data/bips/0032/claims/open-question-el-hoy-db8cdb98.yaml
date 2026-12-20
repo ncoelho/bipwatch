@@ -1,0 +1,26 @@
+id: open-question-el-hoy-db8cdb98
+bip: 32
+kind: open-question
+status: open
+area: design
+part_of: recurrent address derivation scheme
+statement: Decide how the proposed contact-based derivation path
+  (master/purpose'/coin_type'/contact'/index) should be adjusted to support
+  different Bitcoin address types.
+subject:
+  name: El_Hoy
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAPapNH28iCxEcTOKt3YC+zuZzxbM=AudbbYByjS3aUZAgFHUag@mail.gmail.com/
+  type: mailing-list
+  title: RFC for a BIP32 recurrent address derivation scheme
+  date: 2022-09-22
+  retrieved: 2026-12-20
+  quote: Also, the derivation path might need some adjustments for different
+    address types on bitcoin.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

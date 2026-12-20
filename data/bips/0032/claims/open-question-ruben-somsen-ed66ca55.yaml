@@ -1,0 +1,26 @@
+id: open-question-ruben-somsen-ed66ca55
+bip: 32
+kind: open-question
+status: addressed
+area: design
+part_of: recurrent address derivation scheme
+statement: Define how the "contact" index is chosen (e.g. as a simple counter
+  set by the receiver) so that payments can be recovered from the seed alone.
+subject:
+  name: Ruben Somsen
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAPv7TjZFN1r84EXON_gpNmJm2=x0x6-=5SqdCP5_n2EaObUEtA@mail.gmail.com/
+  type: mailing-list
+  title: RFC for a BIP32 recurrent address derivation scheme
+  date: 2022-09-29
+  retrieved: 2026-12-20
+  quote: |-
+    it's still not fully clear to me how "contact" is
+    defined, but I assume it's just a counter?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

@@ -1,0 +1,28 @@
+id: task-conduition-b862683c
+bip: 32
+kind: task
+status: open
+area: design
+part_of: post-quantum xpub wrapper
+statement: Design a new extended-key standard that wraps a regular BIP32 xpub
+  together with the tap leaf hash of a post-quantum fallback script. This would
+  let an untrusted third party derive P2TR addresses that carry the PQ fallback
+  leaf.
+subject:
+  name: conduition
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/0f6e4dd0-30c2-489a-8f90-a9507dbeb5a7n@googlegroups.com/
+  type: mailing-list
+  title: Trivial QC signatures with clean upgrade path
+  date: 2024-12-17
+  retrieved: 2026-12-20
+  quote: Sounds like we may need a new standard for that too. Perhaps some kind of
+    'wrapper' which embeds a regular BIP32 xpub, plus the tap leaf hash of the
+    OP_SUCCESS script?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null
