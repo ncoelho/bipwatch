@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import satori from 'satori';
 import sharp from 'sharp';
-import type { Debate, DebateStance } from '@bipwatch/data';
+import { debateLink, type Debate, type DebateStance } from '@bipwatch/data';
 import { GROUP, GROUP_ORDER, current, day, isPartial, lastUpdated, split } from './debates.ts';
 import logoSvg from '../assets/bipwatch-logo.svg?raw';
 
@@ -107,7 +107,7 @@ export function debateImage(d: Debate, stances: DebateStance[]): Promise<Uint8Ar
       .filter((g) => shown.some((s) => GROUP[s.stance] === g && !isPartial(s)))
       .map((g) => h('div', { alignItems: 'center', gap: 8 }, h('div', { width: 12, height: 12, borderRadius: 6, background: STANCE_COLOR[g] }), { for: 'For', conditional: 'Conditional', research: 'More research', against: 'Against' }[g])),
     shown.some(isPartial) && h('div', { alignItems: 'center', gap: 8 }, h('div', { width: 12, height: 12, borderRadius: '50%', border: `2.5px solid ${STANCE_COLOR.against}` }), 'Against a part'),
-    h('div', { marginLeft: 'auto', fontFamily: 'Geist Mono', color: C.faint }, `bipwatch.com/ideas/${d.slug}`),
+    h('div', { marginLeft: 'auto', fontFamily: 'Geist Mono', color: C.faint }, debateLink(d)),
   );
   return png(
     frame(

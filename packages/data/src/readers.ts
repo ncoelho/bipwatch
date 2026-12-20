@@ -10,11 +10,17 @@ import { noMentions } from './github-safe.ts';
 /** The longest post BipWatch keeps, in characters after trimming. */
 export const READER_TEXT_MAX = 300;
 
-/** The link every post has to hold, without the scheme. */
-export const debateLink = (slug: string) => `bipwatch.com/ideas/${slug}`;
+/** Where a debate's page lives: /<path>/ when it has a short address, else /ideas/<slug>/. */
+export const debateHref = (d: Pick<Debate, 'slug' | 'path'>) => (d.path ? `/${d.path}/` : `/ideas/${d.slug}/`);
+
+/** The link a new post holds, without the scheme or the closing slash. */
+export const debateLink = (d: Pick<Debate, 'slug' | 'path'>) => `bipwatch.com${debateHref(d).slice(0, -1)}`;
+
+/** Every link a post may hold: the current one and, for a debate that moved to a short address, /ideas/<slug>, so earlier posts still count. */
+export const debateLinks = (d: Pick<Debate, 'slug' | 'path'>) => [...new Set([debateLink(d), `bipwatch.com/ideas/${d.slug}`])];
 
 /** What the endpoint and the validator need from a debate. */
-export type ReaderDebate = Pick<Debate, 'slug' | 'title' | 'started' | 'public_sentiment'> & { approaches: { id: string; name: string }[] };
+export type ReaderDebate = Pick<Debate, 'slug' | 'path' | 'title' | 'started' | 'public_sentiment'> & { approaches: { id: string; name: string }[] };
 
 /** x-<lower-case handle>, the entry's id. */
 export const readerId = (handle: string) => `x-${handle.toLowerCase()}`;
@@ -41,10 +47,12 @@ export function parsePostUrl(raw: string): { handle: string; id: string } | null
 /** The canonical link BipWatch stores. */
 export const postUrl = (handle: string, id: string) => `https://x.com/${handle}/status/${id}`;
 
-/** Whether the text holds the debate's link (and not a longer slug that starts the same). */
-export function hasDebateLink(text: string, slug: string): boolean {
-  const esc = debateLink(slug).replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
-  return new RegExp(`(^|[^\\w.-])(?:https?://)?(?:www\\.)?${esc}(?![\\w-])`, 'i').test(text);
+/** Whether the text holds one of the debate's links (and not a longer slug that starts the same). */
+export function hasDebateLink(text: string, d: Pick<Debate, 'slug' | 'path'>): boolean {
+  return debateLinks(d).some((link) => {
+    const esc = link.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
+    return new RegExp(`(^|[^\\w.-])(?:https?://)?(?:www\\.)?${esc}(?![\\w-])`, 'i').test(text);
+  });
 }
 
 /** What went wrong with an entry, as codes; the endpoint words them for the reader. */
@@ -88,7 +96,7 @@ export function readerProblems(r: DebateReader, d: ReaderDebate): ReaderProblem[
   if (!u || r.post.url !== postUrl(u.handle, u.id)) out.push('bad-url');
   else if (u.handle.toLowerCase() !== r.handle.toLowerCase()) out.push('handle-mismatch');
   if (r.id !== readerId(r.handle)) out.push('bad-id');
-  if (!hasDebateLink(r.post.text, d.slug)) out.push('no-link');
+  if (!hasDebateLink(r.post.text, d)) out.push('no-link');
   if (r.post.text.trim().length > READER_TEXT_MAX) out.push('too-long');
   if (r.post.date < d.started) out.push('too-early');
   return out;
@@ -131,7 +139,7 @@ export function readerPrText(r: DebateReader, d: ReaderDebate, replaces: boolean
   const title = `Public sentiment: a reader leans to ${approach} (${d.title})`;
   const body = noMentions(
     [
-      `A reader shared where they lean on the [${d.title}](https://${debateLink(d.slug)}) debate, from the form on the page.`,
+      `A reader shared where they lean on the [${d.title}](https://${debateLink(d)}) debate, from the form on the page.`,
       '',
       `- Reader: \`${r.handle}\` on X`,
       `- Leans to: ${approach}`,

@@ -1,0 +1,6 @@
+# Cloudflare Pages redirects (copied to dist/ by the build).
+# A debate that moved to a short address (path in data/debates/<slug>.yaml):
+# its old /ideas/<slug> address, with and without the slash. A site test
+# checks there is a line for every debate with a path.
+/ideas/ecc-break /the-break/ 301
+/ideas/ecc-break/ /the-break/ 301

@@ -3,6 +3,7 @@
 # 2026); every quote was checked against the archive by `npm run debate-quotes`.
 # Pending review until provenance.reviewed_by is set.
 slug: ecc-break
+path: the-break
 title: If the curve breaks
 question: What should protect bitcoin if its elliptic-curve signatures can be forged? Eight proposals take different paths to an upgrade.
 summary: >-

@@ -4,7 +4,7 @@
 // Model-written from the first post (npm run ideas), pending review. The
 // checklist is its layer's gates (idea-gates.ts), ticked by code or by
 // evidence quoted from its threads (npm run idea-evidence).
-import { GATE_TEXT, ideaGates, loadDebates, loadIdeaEvidence, loadIdeasActivity, type Idea } from '@bipwatch/data';
+import { GATE_TEXT, debateHref, ideaGates, loadDebates, loadIdeaEvidence, loadIdeasActivity, type Idea } from '@bipwatch/data';
 import Base from '../layouts/Base.astro';
 import { bipHref } from '../lib/view.ts';
 import { current, day, handles } from '../lib/debates.ts';
@@ -51,7 +51,7 @@ const codeNote = (id: string) =>
     )}
 
     {debate && (
-      <a class="debate" href={`/ideas/${debate.slug}/${approach ? `#a-${approach.id}` : ''}`}>
+      <a class="debate" href={`${debateHref(debate)}${approach ? `#a-${approach.id}` : ''}`}>
         <span class="muted small">Part of a debate</span>
         <strong>{debate.title}</strong>
         <span class="muted small">{approach ? <>As the approach “{approach.name}”, compared with {current(debate).length - 1} others →</> : <>{current(debate).length} approaches compared →</>}</span>

@@ -1,0 +1,14 @@
+---
+import { loadDebates, type Debate } from '@bipwatch/data';
+import DebatePage from '../components/DebatePage.astro';
+
+// A debate with a short address (path in data/debates/<slug>.yaml) lives at
+// /<path>/; its old /ideas/<slug>/ redirects here (public/_redirects).
+export function getStaticPaths() {
+  return loadDebates()
+    .filter((d) => d.path)
+    .map((debate) => ({ params: { debatePath: debate.path }, props: { debate } }));
+}
+const { debate } = Astro.props as { debate: Debate };
+---
+<DebatePage debate={debate} />

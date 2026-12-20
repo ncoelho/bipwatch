@@ -5,7 +5,7 @@ import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import { parse } from 'yaml';
 import { describe, expect, it } from 'vitest';
-import { hasDebateLink, parsePostUrl, readerPrText, readerProblems, readerYaml, type DebateReader, type ReaderDebate } from '../src/index.ts';
+import { debateHref, debateLink, hasDebateLink, parsePostUrl, readerPrText, readerProblems, readerYaml, type DebateReader, type ReaderDebate } from '../src/index.ts';
 import { appJwt } from '../src/github-app.ts';
 import { fetchXPost, syndicationToken } from '../src/x-post.ts';
 import { handleSentiment, parseSentimentRequest, type SentimentDebate, type SentimentDeps } from '../src/sentiment-api.ts';
@@ -72,11 +72,20 @@ describe('reader entries', () => {
   });
 
   it('finds the debate link with or without a scheme, but not a longer slug', () => {
-    expect(hasDebateLink('see bipwatch.com/ideas/ecc-break', 'ecc-break')).toBe(true);
-    expect(hasDebateLink('see https://www.bipwatch.com/ideas/ecc-break/?x=1', 'ecc-break')).toBe(true);
-    expect(hasDebateLink('BIPWATCH.COM/IDEAS/ECC-BREAK.', 'ecc-break')).toBe(true);
-    expect(hasDebateLink('bipwatch.com/ideas/ecc-break-2', 'ecc-break')).toBe(false);
-    expect(hasDebateLink('notbipwatch.com/ideas/ecc-break', 'ecc-break')).toBe(false);
+    const d = { slug: 'ecc-break' };
+    expect(hasDebateLink('see bipwatch.com/ideas/ecc-break', d)).toBe(true);
+    expect(hasDebateLink('see https://www.bipwatch.com/ideas/ecc-break/?x=1', d)).toBe(true);
+    expect(hasDebateLink('BIPWATCH.COM/IDEAS/ECC-BREAK.', d)).toBe(true);
+    expect(hasDebateLink('bipwatch.com/ideas/ecc-break-2', d)).toBe(false);
+    expect(hasDebateLink('notbipwatch.com/ideas/ecc-break', d)).toBe(false);
+  });
+  it('takes the short address of a debate that moved, and still its old one', () => {
+    const d = { slug: 'ecc-break', path: 'the-break' };
+    expect(debateLink(d)).toBe('bipwatch.com/the-break');
+    expect(debateHref(d)).toBe('/the-break/');
+    expect(hasDebateLink('Where do you stand? https://bipwatch.com/the-break', d)).toBe(true);
+    expect(hasDebateLink('earlier post: bipwatch.com/ideas/ecc-break', d)).toBe(true);
+    expect(hasDebateLink('bipwatch.com/the-breakdown', d)).toBe(false);
   });
 
   it('pull request text pings no one', () => {

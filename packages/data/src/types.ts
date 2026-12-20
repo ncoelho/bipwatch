@@ -400,9 +400,11 @@ export const WALKTHROUGH_TOKENS = {
 /** A fresh matcher for {name} or {name:arg}; group 1 is the name, group 2 the argument. */
 export const walkthroughTokenRe = () => /\{([a-z_.]+)(?::([a-z0-9-]+))?\}/g;
 
-/** data/debates/<slug>.yaml: one problem and the competing ideas that answer it, for /ideas/<slug>/. */
+/** data/debates/<slug>.yaml: one problem and the competing ideas that answer it, for /ideas/<slug>/ or /<path>/. */
 export interface Debate {
   slug: string;
+  /** A short address, bipwatch.com/<path>/, in place of /ideas/<slug>/ (which then redirects). */
+  path?: string;
   title: string;
   question: string;
   summary: string;

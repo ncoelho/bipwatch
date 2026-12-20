@@ -399,6 +399,12 @@ const debateDir = join(dataDir, 'debates');
 let debateCount = 0;
 let debateStanceCount = 0;
 let debateReaderCount = 0;
+// A debate's short address (path) sits at the top of the site, so it must not
+// take a name the site already uses: its pages and the folders it serves.
+const sitePages = join(dataDir, '..', 'site', 'src', 'pages');
+const takenPaths = new Set(['api', 'bip', 'consensus', 'ideas', 'og', 'proposals', 'work', 'fonts', 'pagefind', '_astro', 'cdn-cgi']);
+if (existsSync(sitePages)) for (const n of readdirSync(sitePages)) if (!n.startsWith('[')) takenPaths.add(n.replace(/\.(astro|ts)$/, '').replace(/\.(xml|txt|png)$/, ''));
+const debatePaths = new Map<string, string>();
 if (existsSync(debateDir)) {
   for (const f of readdirSync(debateDir).filter((f) => f.endsWith('.yaml'))) {
     const file = join(debateDir, f);
@@ -406,6 +412,12 @@ if (existsSync(debateDir)) {
     if (!d) continue;
     debateCount++;
     if (`${d.slug}.yaml` !== f) report('error', rel(file), `slug ${d.slug} does not match the file name`);
+    if (d.path) {
+      if (takenPaths.has(d.path)) report('error', rel(file), `path "${d.path}" is already a page or folder of the site`);
+      const other = debatePaths.get(d.path);
+      if (other) report('error', rel(file), `path "${d.path}" is also the debate ${other}'s`);
+      debatePaths.set(d.path, d.slug);
+    }
     if (d.started > d.updated) report('error', rel(file), `started ${d.started} is after updated ${d.updated}`);
     const keys = d.axes.map((a) => a.key);
     if (new Set(keys).size !== keys.length) report('error', rel(file), 'axis keys repeat');

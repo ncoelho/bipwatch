@@ -12,7 +12,7 @@ interface Props { debate: Debate; order: Debate['approaches']; zone: Record<stri
 const { debate: d, order, zone, counts } = Astro.props;
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 ---
-<dialog class="share-dlg" data-share aria-labelledby="share-h" data-debate={d.slug} data-title={d.title} data-link={debateLink(d.slug)} data-sitekey={siteKey}>
+<dialog class="share-dlg" data-share aria-labelledby="share-h" data-debate={d.slug} data-title={d.title} data-link={debateLink(d)} data-sitekey={siteKey}>
   <div class="mbar">
     <span id="share-h">Share your opinion</span>
     <button type="button" class="x" data-close aria-label="Close">
