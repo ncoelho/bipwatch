@@ -1,0 +1,159 @@
+---
+// The debate's proposals in one table, compared at three moments: today, when
+// a Tripwire trips, and in a quiet break of secp256k1. The columns say what
+// each proposal allows (secp256k1 on its own, its bigger curve); the outcome is the same scorecard as each proposal's "The
+// design, in short" (lib/walkthrough.ts), and the tabs' words are the
+// debate's own moments. Tabs are radio buttons, so it works without
+// JavaScript. Clicking a row opens that proposal's card (its name links to #a-<id>).
+import type { Debate, DebateStance } from '@bipwatch/data';
+import SentimentBar from './SentimentBar.astro';
+import { day, handles, shortHandles, split, successor } from '../lib/debates.ts';
+import { VERDICT_LOOK, scorecard, type ApproachLite } from '../lib/walkthrough.ts';
+import type { PathDef } from '../lib/playground.ts';
+
+interface Props { debate: Debate; stances: DebateStance[]; order: Debate['approaches']; headingId: string }
+const { debate: d, stances, order, headingId } = Astro.props;
+const paths = new Map((d.playground?.paths ?? []).map((p) => [p.key, p as PathDef]));
+const axis = (key: string) => d.axes.find((x) => x.key === key);
+const scale = (key: string, a: Debate['approaches'][number]) => {
+  const lv = a.levels?.[key];
+  return lv === undefined ? a.values[key] : axis(key)?.scale?.[lv] ?? a.values[key];
+};
+// The bigger curve by name where the design has one, else the axis' word for it ("None", "To be chosen").
+const curve = (a: Debate['approaches'][number]) => {
+  const names = (a.playground?.paths ?? []).map((k) => paths.get(k)).filter((p) => p && p.kind === 'curve' && !p.secp_only && !p.name.includes('+')).map((p) => p!.name);
+  return names.length ? [...new Set(names)].join(', ') : scale('curve', a);
+};
+const MOMENTS = [
+  { key: 'today', label: 'Today' },
+  { key: 'tripwire', label: 'Tripwire trips' },
+  { key: 'quiet', label: 'Quiet break' },
+] as const;
+const words = { today: d.playground?.moments?.today?.text, tripwire: d.playground?.moments?.tripwire?.text, quiet: d.playground?.moments?.broken?.text };
+const rows = order.map((a) => {
+  const lite: ApproachLite | null = a.playground && d.playground ? { id: a.id, name: a.name, position: a.position, playground: { paths: a.playground.paths, tripwire: a.playground.tripwire } } : null;
+  const sc = lite ? scorecard([lite], paths)[0]! : null;
+  const mine = stances.filter((s) => s.approach === a.id);
+  return {
+    a, mine, people: split(mine).people, next: successor(d, a),
+    out: {
+      today: sc ? VERDICT_LOOK.works : null,
+      tripwire: sc ? sc.tripwire : null,
+      quiet: sc ? sc.quiet : null,
+    },
+  };
+});
+const id = `oc-${d.slug}`;
+---
+<div class="oc" id={id}>
+  <div class="top">
+  <h2 id={headingId}>Compare outcomes</h2>
+  <div class="tabs" role="radiogroup" aria-label="Moment">
+    {MOMENTS.map((m, i) => (
+      <label class="tab"><input type="radio" name={`${id}-m`} value={m.key} class={`r-${m.key}`} checked={i === 0} /><span>{m.label}</span></label>
+    ))}
+  </div>
+  </div>
+  {MOMENTS.map((m) => words[m.key] && <p class={`desc m-${m.key}`}>{words[m.key]}</p>)}
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Proposal</th>
+          <th scope="col">secp256k1 alone</th>
+          <th scope="col">Bigger curve</th>
+          <th scope="col">Outcome</th>
+          <th scope="col">Positions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(({ a, mine, people, next, out }) => (
+          <tr class:list={{ replaced: !!next }}>
+            <th scope="row"><a class="nm" href={`#a-${a.id}`}>{a.name}</a><span class="by" title={handles(a.by)}>{shortHandles(a.by)} · {day(a.date)}{next && <> · replaced by {next.name}</>}</span></th>
+            <td data-l="secp256k1 alone">{scale('secp256k1', a)}</td>
+            <td data-l="Bigger curve">{curve(a)}</td>
+            <td class="out">
+              {MOMENTS.map((m) => {
+                const o = out[m.key];
+                return o
+                  ? <span class={`chip m-${m.key}`} style={`background: ${o.bg}; color: ${o.ink}`}>{o.label}</span>
+                  : <span class={`chip none m-${m.key}`}>–</span>;
+              })}
+            </td>
+            <td class="pos">
+              <div class="pw">
+                {people > 0
+                  ? <span class="bar"><SentimentBar stances={mine} compact bare /></span>
+                  : <span class="bar faint">–</span>}
+                <span class="n mono">{people > 0 ? people : ''}</span>
+              </div>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <ul class="key" aria-label="Positions bar">
+    <li><span class="sw sc-ack"></span>For</li>
+    <li><span class="sw sc-conditional"></span>Conditional</li>
+    <li><span class="sw sc-nack"></span>Against</li>
+    <li><span class="sw sc-nack part"></span>Against a part</li>
+  </ul>
+</div>
+
+<style>
+  /* The same panel as the debate's other sections (DebatePositions). */
+  .oc { display: flex; flex-direction: column; gap: 14px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 18px; padding: 20px; }
+  .top h2 { font-size: 20px; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
+  .tabs { display: inline-flex; gap: 2px; padding: 4px; background: var(--inset); border: 1px solid var(--line); border-radius: 12px; }
+  .tab { position: relative; cursor: pointer; }
+  .tab input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .tab span { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 9px; font-size: 14px; color: var(--muted); transition: background-color 160ms ease, color 160ms ease; }
+  .tab:hover span { color: var(--fg); }
+  .tab input:checked + span { background: var(--card); color: var(--fg); font-weight: 500; letter-spacing: -.02em; }
+  .tab input:focus-visible + span { outline: 2px solid var(--link); outline-offset: 2px; }
+  .desc { margin: 0; max-width: 720px; color: var(--muted); font-size: 14.5px; }
+  .desc, .chip { display: none; }
+  .oc:has(.r-today:checked) .m-today, .oc:has(.r-tripwire:checked) .m-tripwire, .oc:has(.r-quiet:checked) .m-quiet { display: inline-flex; }
+  .oc:has(.r-today:checked) p.m-today, .oc:has(.r-tripwire:checked) p.m-tripwire, .oc:has(.r-quiet:checked) p.m-quiet { display: block; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  thead th { text-align: left; font: 12px var(--mono); color: var(--faint); font-weight: 400; padding: 0 12px 10px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  tbody th, tbody td { padding: 14px 12px 14px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; font-weight: 400; color: var(--fg-2); }
+  tbody th { min-width: 160px; }
+  tbody tr { transition: background-color 160ms ease; }
+  tbody tr:hover { background: var(--card); }
+  .nm { color: var(--fg); font-size: 18px; font-weight: 500; letter-spacing: -.02em; text-decoration: none; }
+  .nm::after { content: ''; position: absolute; inset: 0; }
+  tbody tr { position: relative; }
+  .by { display: block; margin-top: 3px; font-size: 12.5px; color: var(--muted); }
+  .replaced .nm, .replaced td { color: var(--muted); }
+  .chip { height: 24px; padding: 0 10px; align-items: center; border-radius: 999px; font: 500 12px var(--mono); white-space: nowrap; letter-spacing: -.02em; }
+  .chip.none { color: var(--faint); padding: 0; }
+  /* Positions takes the room left over, so the table runs the full width. */
+  .pos { width: 34%; padding-right: 0; }
+  .pw { display: flex; align-items: center; gap: 12px; }
+  .pw .bar { flex: 1 1 auto; min-width: 0; }
+  .n { flex: none; min-width: 2.5em; text-align: right; font-size: 13px; color: var(--fg-2); }
+  .key { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font: 12px var(--mono); color: var(--muted); }
+  .key li { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 9px; height: 9px; border-radius: 2px; background: var(--st); }
+  .sw.part { background: repeating-linear-gradient(135deg, var(--st) 0 2px, transparent 2px 4px); }
+  @media (prefers-reduced-motion: reduce) { .tab span, tbody tr { transition: none; } }
+  /* Phones: each proposal a block, name and outcome first, its columns as labelled lines. */
+  @media (max-width: 760px) {
+    .oc { padding: 16px; }
+    .tabs { flex: 1 1 100%; }
+    .tab { flex: 1; } .tab span { justify-content: center; width: 100%; padding: 0 8px; font-size: 13px; }
+    thead { display: none; }
+    table, tbody, tr { display: block; }
+    tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    tbody th, tbody td { padding: 0; border: 0; }
+    tbody th { grid-column: 1; min-width: 0; }
+    td.out { grid-column: 2; grid-row: 1; justify-self: end; }
+    td[data-l] { grid-column: 1 / -1; font-size: 13px; }
+    td[data-l]::before { content: attr(data-l) ' · '; color: var(--faint); }
+    td.pos { grid-column: 1 / -1; width: auto; }
+  }
+</style>
