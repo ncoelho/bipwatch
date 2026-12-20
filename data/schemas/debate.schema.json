@@ -471,7 +471,7 @@
                 ]
               },
               "scene": {
-                "description": "coin with approach: paths, Tripwire and the moment toggle come from that approach's playground. coin without: the scene written out. dots: where people stand. scorecard: every approach at both moments.",
+                "description": "coin with approach: paths, Tripwire and the moment toggle come from that approach's playground; paths, if given, picks up to four of the approach's paths to draw (the scene fits four). coin without: the scene written out. dots: where people stand. scorecard: every approach at both moments.",
                 "oneOf": [
                   {
                     "type": "object",
@@ -487,6 +487,15 @@
                       "approach": {
                         "type": "string",
                         "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                      },
+                      "paths": {
+                        "type": "array",
+                        "minItems": 1,
+                        "maxItems": 4,
+                        "items": {
+                          "type": "string",
+                          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                        }
                       }
                     }
                   },

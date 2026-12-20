@@ -352,9 +352,9 @@ export interface DebateQuote {
 /** How a walkthrough step draws the secp256k1 HUD item, and other tones the scene uses. */
 export type WalkthroughTone = 'good' | 'danger' | 'warn' | 'neutral' | 'quiet';
 
-/** One walkthrough step's scene. A coin with `approach` takes its paths and Tripwire from that approach's playground. */
+/** One walkthrough step's scene. A coin with `approach` takes its paths and Tripwire from that approach's playground; `paths` picks up to four of them (the scene fits four). */
 export type WalkthroughScene =
-  | { kind: 'coin'; approach: string }
+  | { kind: 'coin'; approach: string; paths?: string[] }
   | {
       kind: 'coin';
       paths: string[];

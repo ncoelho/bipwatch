@@ -387,6 +387,10 @@ function checkWalkthrough(d: Debate, file: string) {
       if ('approach' in s.scene) {
         if (!withPlayground.has(s.scene.approach)) report('error', file, `walkthrough ${at}: scene approach "${s.scene.approach}" is unknown or has no playground`);
         if (s.approach && s.approach !== s.scene.approach) report('error', file, `walkthrough ${at}: scene approach "${s.scene.approach}" is not the step's approach "${s.approach}"`);
+        const own = d.approaches.find((a) => a.id === (s.scene as { approach: string }).approach)?.playground?.paths ?? [];
+        if (s.scene.paths) {
+          for (const k of s.scene.paths) if (!own.includes(k)) report('error', file, `walkthrough ${at}: path "${k}" is not one of approach "${s.scene.approach}"'s playground paths`);
+        } else if (own.length > 4) report('error', file, `walkthrough ${at}: approach "${s.scene.approach}" has ${own.length} playground paths and the scene fits four; pick up to four with paths`);
       } else {
         for (const k of s.scene.paths) if (!pathKeys.has(k)) report('error', file, `walkthrough ${at}: path "${k}" is not in the playground paths`);
       }

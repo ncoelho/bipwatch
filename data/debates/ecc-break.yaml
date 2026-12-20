@@ -285,7 +285,7 @@ walkthrough:
           - { text: "{names:never}", mark: key }
           - { text: secp256k1 stays allowed }
           - { text: "Hashstone: {people:hashstone} people, {for:hashstone} for" }
-      scene: { kind: coin, approach: hashstone }
+      scene: { kind: coin, approach: hashstone, paths: [secp, p521, shrincs] }
 
     - key: each-coin-chooses
       tag: option

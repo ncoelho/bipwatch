@@ -248,7 +248,7 @@ export function coinScene(spec: CoinSpec, paths: Map<string, PathDef>, approache
   const option = !!ap;
   const moment: Moment = ap ? momentChoice : fixed!.moment;
   const tw: Tripwire = ap ? ap.playground.tripwire : fixed!.tripwire;
-  const keys: string[] = ap ? ap.playground.paths : fixed!.paths;
+  const keys: string[] = ap ? ((spec as { paths?: string[] }).paths ?? ap.playground.paths) : fixed!.paths;
   const defs: PathDef[] = keys.map((k) => {
     const p = paths.get(k);
     if (!p) throw new Error(`walkthrough: unknown path "${k}"`);
