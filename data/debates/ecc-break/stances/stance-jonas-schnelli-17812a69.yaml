@@ -1,0 +1,25 @@
+id: stance-jonas-schnelli-17812a69
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: Jonas Schnelli welcomes adding P-521 but objects to allowing
+  standalone secp256k1 in the new output type. They argue that wallets would
+  default to it to save vBytes, which weakens the migration, and that it is
+  easier to soft-fork it in later than to remove it.
+subject:
+  name: Jonas Schnelli
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/17
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-20
+  retrieved: 2026-12-20
+  quote: I lean toward leaving standalone secp256k1 out of bc1z for now
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

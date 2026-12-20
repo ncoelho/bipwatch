@@ -1,0 +1,22 @@
+id: stance-adamisz-a7d817b2
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: AdamISZ gives Hashstone a concept ACK, arguing that maximum
+  optionality is the right path even if figuring out how to use it will be
+  messy, because it leaves room to adjust over time.
+subject:
+  name: AdamISZ
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/12
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-19
+  retrieved: 2026-12-20
+  quote: concept ACK from me. I think maximum optionality is the way to go.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: stance-specter1-a13e10cc
+debate: ecc-break
+approach: hashstone
+stance: conditional
+condition: Standalone secp256k1 is left out of the new output type for about a
+  year, to be revisited by a later soft fork if no serious weakness appears.
+parts:
+  - standalone-secp
+statement: Specter1 welcomes Hashstone's addition of P-521 but asks that
+  standalone secp256k1 be left out of P2MR for a year. Their reasoning is that
+  it can be added later if confidence in secp256k1 holds, whereas removing it
+  after wide adoption would be much harder.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/2
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-19
+  retrieved: 2026-12-20
+  quote: Would you be open to leaving standalone secp256k1 out of P2MR for a year
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

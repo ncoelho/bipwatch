@@ -1,0 +1,26 @@
+id: stance-conicalflask-efde124e
+debate: ecc-break
+approach: hashstone
+stance: approach-ack
+statement: conicalflask defends Hashstone allowing plain secp256k1 on its own.
+  They argue that users who can avoid leaking their public key should be allowed
+  to keep the cheap secp256k1 path, with P-521 or SHRINCS fallbacks ready. They
+  also suggest wallet defaults should not include a secp256k1-only spend path.
+subject:
+  name: conicalflask
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/16
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-19
+  retrieved: 2026-12-20
+  quote: The *only* difference between this proposal, and Waystone, is this
+    proposal allows users who have use-cases which don't require leaking their
+    public key to continue to do so use secp256k1, with a fallback spend-path at
+    the ready for if/when they longer feel safe using secp256k1.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

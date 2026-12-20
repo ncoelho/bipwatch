@@ -1,0 +1,25 @@
+id: stance-matt-corallo-e9f83b1b
+debate: ecc-break
+approach: waystone
+stance: approach-ack
+statement: Matt Corallo, a co-author of Waystone, defends its design. They argue
+  that a new address type clearly identified as safe from the claimed 256-bit
+  elliptic-curve attack is a very useful property, since 521-bit curves are not
+  affected by those breakthroughs.
+subject:
+  name: Matt Corallo
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/7
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-19
+  retrieved: 2026-12-20
+  quote: having an address type which is clearly identified as safe from the
+    256-bit EC attack Anthropic, OpenAI, and others say they have is a very
+    useful property
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null

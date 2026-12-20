@@ -1,0 +1,28 @@
+id: stance-jamesob-87ea738a
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+  - hybrids
+statement: jamesob objects to Waystone requiring every key in the new output
+  type to include P-521 or SHRINCS, saying this effectively retires secp256k1
+  though it has no known weakness. They also call Waystone's fixed combined key
+  and signature types needlessly complicated and constrained.
+subject:
+  name: jamesob
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/1
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-19
+  retrieved: 2026-12-20
+  quote: Its changes effectively retire secp256k1 in new output types, despite the
+    fact that there are currently no known weaknesses with Bitcoin's existing
+    ECC scheme.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null
