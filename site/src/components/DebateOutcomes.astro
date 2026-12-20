@@ -1,14 +1,13 @@
 ---
 // The debate's proposals in one table, compared at three moments: today, when
 // a Tripwire trips, and in a quiet break of secp256k1. The columns say what
-// each proposal allows (where it sits on the spectrum, secp256k1 on its own,
-// its bigger curve); the outcome is the same scorecard as each proposal's "The
+// each proposal allows (secp256k1 on its own, its bigger curve); the outcome is the same scorecard as each proposal's "The
 // design, in short" (lib/walkthrough.ts), and the tabs' words are the
 // debate's own moments. Tabs are radio buttons, so it works without
 // JavaScript. Clicking a row opens that proposal's card (its name links to #a-<id>).
 import type { Debate, DebateStance } from '@bipwatch/data';
 import SentimentBar from './SentimentBar.astro';
-import { split, successor } from '../lib/debates.ts';
+import { day, handles, shortHandles, split, successor } from '../lib/debates.ts';
 import { VERDICT_LOOK, scorecard, type ApproachLite } from '../lib/walkthrough.ts';
 import type { PathDef } from '../lib/playground.ts';
 
@@ -61,7 +60,6 @@ const id = `oc-${d.slug}`;
       <thead>
         <tr>
           <th scope="col">Proposal</th>
-          <th scope="col">Switched off</th>
           <th scope="col">secp256k1 alone</th>
           <th scope="col">Bigger curve</th>
           <th scope="col">Outcome</th>
@@ -71,8 +69,7 @@ const id = `oc-${d.slug}`;
       <tbody>
         {rows.map(({ a, mine, people, next, out }) => (
           <tr class:list={{ replaced: !!next }}>
-            <th scope="row"><a class="nm" href={`#a-${a.id}`}>{a.name}</a>{next && <span class="rep">replaced by {next.name}</span>}</th>
-            <td data-l="Switched off">{scale('disabling', a)}</td>
+            <th scope="row"><a class="nm" href={`#a-${a.id}`}>{a.name}</a><span class="by" title={handles(a.by)}>{shortHandles(a.by)} · {day(a.date)}{next && <> · replaced by {next.name}</>}</span></th>
             <td data-l="secp256k1 alone">{scale('secp256k1', a)}</td>
             <td data-l="Bigger curve">{curve(a)}</td>
             <td class="out">
@@ -84,10 +81,12 @@ const id = `oc-${d.slug}`;
               })}
             </td>
             <td class="pos">
-              {people > 0
-                ? <span class="bar"><SentimentBar stances={mine} compact bare /></span>
-                : <span class="bar faint">–</span>}
-              <span class="n mono">{people > 0 ? people : ''}</span>
+              <div class="pw">
+                {people > 0
+                  ? <span class="bar"><SentimentBar stances={mine} compact bare /></span>
+                  : <span class="bar faint">–</span>}
+                <span class="n mono">{people > 0 ? people : ''}</span>
+              </div>
             </td>
           </tr>
         ))}
@@ -127,13 +126,15 @@ const id = `oc-${d.slug}`;
   .nm { color: var(--fg); font-size: 18px; font-weight: 500; letter-spacing: -.02em; text-decoration: none; }
   .nm::after { content: ''; position: absolute; inset: 0; }
   tbody tr { position: relative; }
-  .rep { display: block; margin-top: 2px; font-size: 12px; color: var(--faint); }
+  .by { display: block; margin-top: 3px; font-size: 12.5px; color: var(--muted); }
   .replaced .nm, .replaced td { color: var(--muted); }
   .chip { height: 24px; padding: 0 10px; align-items: center; border-radius: 999px; font: 500 12px var(--mono); white-space: nowrap; letter-spacing: -.02em; }
   .chip.none { color: var(--faint); padding: 0; }
-  .pos { white-space: nowrap; }
-  .pos .bar { display: inline-block; width: 140px; vertical-align: middle; }
-  .n { display: inline-block; min-width: 2.5em; margin-left: 10px; font-size: 13px; color: var(--fg-2); }
+  /* Positions takes the room left over, so the table runs the full width. */
+  .pos { width: 34%; padding-right: 0; }
+  .pw { display: flex; align-items: center; gap: 12px; }
+  .pw .bar { flex: 1 1 auto; min-width: 0; }
+  .n { flex: none; min-width: 2.5em; text-align: right; font-size: 13px; color: var(--fg-2); }
   .key { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font: 12px var(--mono); color: var(--muted); }
   .key li { display: inline-flex; align-items: center; gap: 6px; }
   .sw { width: 9px; height: 9px; border-radius: 2px; background: var(--st); }
@@ -151,7 +152,6 @@ const id = `oc-${d.slug}`;
     td.out { grid-column: 2; grid-row: 1; justify-self: end; }
     td[data-l] { grid-column: 1 / -1; font-size: 13px; }
     td[data-l]::before { content: attr(data-l) ' · '; color: var(--faint); }
-    td.pos { grid-column: 1 / -1; }
-    .pos .bar { width: calc(100% - 3.5em); }
+    td.pos { grid-column: 1 / -1; width: auto; }
   }
 </style>
