@@ -5,7 +5,7 @@
 // its bigger curve); the outcome is the same scorecard as each proposal's "The
 // design, in short" (lib/walkthrough.ts), and the tabs' words are the
 // debate's own moments. Tabs are radio buttons, so it works without
-// JavaScript. Every row opens that proposal's card (a link to #a-<id>).
+// JavaScript. Clicking a row opens that proposal's card (its name links to #a-<id>).
 import type { Debate, DebateStance } from '@bipwatch/data';
 import SentimentBar from './SentimentBar.astro';
 import { split, successor } from '../lib/debates.ts';
@@ -66,7 +66,6 @@ const id = `oc-${d.slug}`;
           <th scope="col">Bigger curve</th>
           <th scope="col">Outcome</th>
           <th scope="col">Positions</th>
-          <th scope="col"><span class="sr">Open</span></th>
         </tr>
       </thead>
       <tbody>
@@ -90,7 +89,6 @@ const id = `oc-${d.slug}`;
                 : <span class="bar faint">–</span>}
               <span class="n mono">{people > 0 ? people : ''}</span>
             </td>
-            <td class="go"><a href={`#a-${a.id}`} aria-label={`Open ${a.name}`} tabindex="-1">↗</a></td>
           </tr>
         ))}
       </tbody>
@@ -126,7 +124,7 @@ const id = `oc-${d.slug}`;
   tbody th { min-width: 160px; }
   tbody tr { transition: background-color 160ms ease; }
   tbody tr:hover { background: var(--panel); }
-  .nm { color: var(--fg); font-size: 15.5px; font-weight: 500; letter-spacing: -.02em; text-decoration: none; }
+  .nm { color: var(--fg); font-size: 18px; font-weight: 500; letter-spacing: -.02em; text-decoration: none; }
   .nm::after { content: ''; position: absolute; inset: 0; }
   tbody tr { position: relative; }
   .rep { display: block; margin-top: 2px; font-size: 12px; color: var(--faint); }
@@ -136,10 +134,6 @@ const id = `oc-${d.slug}`;
   .pos { white-space: nowrap; }
   .pos .bar { display: inline-block; width: 140px; vertical-align: middle; }
   .n { display: inline-block; min-width: 2.5em; margin-left: 10px; font-size: 13px; color: var(--fg-2); }
-  .go { width: 24px; padding-right: 0; text-align: right; }
-  .go a { color: var(--muted); text-decoration: none; position: relative; }
-  tbody tr:hover .go a { color: var(--fg); }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .key { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font: 12px var(--mono); color: var(--muted); }
   .key li { display: inline-flex; align-items: center; gap: 6px; }
   .sw { width: 9px; height: 9px; border-radius: 2px; background: var(--st); }
@@ -159,6 +153,5 @@ const id = `oc-${d.slug}`;
     td[data-l]::before { content: attr(data-l) ' · '; color: var(--faint); }
     td.pos { grid-column: 1 / -1; }
     .pos .bar { width: calc(100% - 3.5em); }
-    .go { display: none; }
   }
 </style>
