@@ -43,6 +43,10 @@ const rows = order.map((a) => {
     },
   };
 });
+// The rest fold away behind "Show more": proposals nobody has taken a
+// position on yet, and replaced ones. byActivity already puts them last.
+const quiet = (r: (typeof rows)[number]) => !!r.next || r.people === 0;
+const hidden = rows.filter(quiet).length;
 const id = `oc-${d.slug}`;
 ---
 <div class="oc" id={id}>
@@ -67,8 +71,8 @@ const id = `oc-${d.slug}`;
         </tr>
       </thead>
       <tbody>
-        {rows.map(({ a, mine, people, next, out }) => (
-          <tr class:list={{ replaced: !!next }}>
+        {rows.map((r) => [r, quiet(r)] as const).map(([{ a, mine, people, next, out }, q]) => (
+          <tr class:list={{ replaced: !!next, more: q }}>
             <th scope="row"><a class="nm" href={`#a-${a.id}`}>{a.name}</a><span class="by" title={handles(a.by)}>{shortHandles(a.by)} · {day(a.date)}{next && <> · replaced by {next.name}</>}</span></th>
             <td data-l="secp256k1 alone">{scale('secp256k1', a)}</td>
             <td data-l="Bigger curve">{curve(a)}</td>
@@ -93,12 +97,21 @@ const id = `oc-${d.slug}`;
       </tbody>
     </table>
   </div>
+  <div class="foot">
+  {hidden > 0 && (
+    <label class="morebtn">
+      <input type="checkbox" class="mt" />
+      <span class="sm">Show {hidden} more</span><span class="sl">Show fewer</span>
+      <span class="hint">no positions yet, or replaced</span>
+    </label>
+  )}
   <ul class="key" aria-label="Positions bar">
     <li><span class="sw sc-ack"></span>For</li>
     <li><span class="sw sc-conditional"></span>Conditional</li>
     <li><span class="sw sc-nack"></span>Against</li>
     <li><span class="sw sc-nack part"></span>Against a part</li>
   </ul>
+  </div>
 </div>
 
 <style>
@@ -136,6 +149,17 @@ const id = `oc-${d.slug}`;
   .pw { display: flex; align-items: center; gap: 12px; }
   .pw .bar { flex: 1 1 auto; min-width: 0; }
   .n { flex: none; min-width: 2.5em; text-align: right; font-size: 13px; color: var(--fg-2); }
+  /* Show more: a checkbox, so it works without JavaScript. */
+  .oc:not(:has(.mt:checked)) tr.more { display: none; }
+  .foot { display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
+  .foot .key { margin-left: auto; justify-content: flex-end; }
+  .morebtn { position: relative; display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 16px; border-radius: 12px; background: var(--card); color: var(--fg); font-size: 14px; cursor: pointer; transition: background-color 160ms ease; }
+  .morebtn:hover { background: var(--hover); }
+  .morebtn input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .morebtn:has(input:focus-visible) { outline: 2px solid var(--link); outline-offset: 2px; }
+  .morebtn .hint { font-size: 12.5px; color: var(--muted); }
+  .sl, .morebtn:has(input:checked) .sm, .morebtn:has(input:checked) .hint { display: none; }
+  .morebtn:has(input:checked) .sl { display: inline; }
   .key { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font: 12px var(--mono); color: var(--muted); }
   .key li { display: inline-flex; align-items: center; gap: 6px; }
   .sw { width: 9px; height: 9px; border-radius: 2px; background: var(--st); }
@@ -155,5 +179,6 @@ const id = `oc-${d.slug}`;
     td[data-l] { grid-column: 1 / -1; font-size: 13px; }
     td[data-l]::before { content: attr(data-l) ' · '; color: var(--faint); }
     td.pos { grid-column: 1 / -1; width: auto; }
+    .foot .key { margin-left: 0; justify-content: flex-start; }
   }
 </style>
