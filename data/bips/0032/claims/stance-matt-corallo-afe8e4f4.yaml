@@ -1,0 +1,25 @@
+id: stance-matt-corallo-afe8e4f4
+bip: 32
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: Matt Corallo credits BIP 32 with making watch-only wallets practical.
+  He argues that freely shareable xpubs are critical, for example to build
+  address whitelists without address reuse.
+subject:
+  name: Matt Corallo
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/10
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-19
+  retrieved: 2026-12-20
+  quote: the transition to things like BIP 32 is what enabled things like
+    watch-only wallets to be practical.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-20
+  reviewed_by: null
