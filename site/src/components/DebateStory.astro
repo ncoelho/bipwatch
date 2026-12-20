@@ -1,0 +1,107 @@
+---
+// One debate as a story card: its title and question on the left with a way
+// in, and where people stand on its main approaches on the right (the three
+// busiest, mainApproaches), each with its position in the spectrum's colours.
+// The homepage's lead story and the debate cards on /ideas are this card, so
+// a debate looks the same wherever it is listed.
+import { debateHref, type Debate, type DebateStance } from '@bipwatch/data';
+import SentimentBar from './SentimentBar.astro';
+import { current, isPending, lastUpdated, mainApproaches, split } from '../lib/debates.ts';
+import { bipHref } from '../lib/view.ts';
+
+interface Props {
+  debate: Debate;
+  stances: DebateStance[];
+  /** Small line above the BIP chips, e.g. "Lead story · Debate". */
+  eyebrow: string;
+  /** BIPs with a page on the site; others are plain chips. */
+  tracked: Set<number>;
+  /** A second button, e.g. the thread that made it the lead story. */
+  link?: { url: string; label: string };
+  /** Heading level: h2 on the homepage, h3 inside a list. */
+  level?: 2 | 3;
+  id?: string;
+}
+const { debate: d, stances, eyebrow, tracked, link, level = 2, id = `story-${d.slug}` } = Astro.props;
+const H = `h${level}` as 'h2' | 'h3';
+const href = debateHref(d);
+const main = d.spectrum.positions.filter((p) => !p.aside);
+const at = (key: string) => { const i = main.findIndex((p) => p.key === key); return i < 0 ? null : i / Math.max(1, main.length - 1); };
+const rows = mainApproaches(d, stances).map((a) => {
+  const mine = stances.filter((s) => s.approach === a.id);
+  return { a, mine, n: split(mine).people, t: at(a.position), pos: d.spectrum.positions.find((p) => p.key === a.position)?.label ?? a.position };
+});
+const people = new Set(stances.map((s) => s.subject.name)).size;
+const dated = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', ...(s.slice(0, 4) === String(new Date().getUTCFullYear()) ? {} : { year: 'numeric' }), timeZone: 'UTC' });
+---
+<article class="story" aria-labelledby={id}>
+  <div class="smain">
+    <div class="eyebrow">{eyebrow}</div>
+    {(d.related_bips ?? []).length > 0 && (
+      <div class="schips">
+        {(d.related_bips ?? []).map((n) => tracked.has(n) ? <a class="pill mono bip" href={bipHref(n)}>BIP {n}</a> : <span class="pill mono">BIP {n}</span>)}
+      </div>
+    )}
+    <H id={id}>{d.title}</H>
+    <p class="q">{d.question}</p>
+    <div class="actions">
+      <a class="btn primary" href={href}>Open the debate</a>
+      {link && <a class="btn" href={link.url} rel="noopener">{link.label}</a>}
+      <span class="prov">Updated {dated(lastUpdated(d, stances))} from {d.threads?.length ?? 0} threads{isPending(d) && <> · <span class="warn" title="Positions read by a model; nobody has reviewed them yet">pending review</span></>}</span>
+    </div>
+  </div>
+  <aside class="sside" aria-label="Where people stand">
+    <div class="sblock">
+      <div class="sk">Where people stand · {current(d).length} approaches</div>
+      <ul class="alist">
+        {rows.map(({ a, mine, n, t, pos }) => (
+          <li style={t === null ? undefined : `--t: ${t}`} class:list={{ aside: t === null }}>
+            <div class="ah">
+              <span class="an">{a.name}</span>
+              <span class="ap">{pos}</span>
+            </div>
+            {n > 0
+              ? <SentimentBar stances={mine} compact bare />
+              : <span class="ap">No stated positions yet</span>}
+          </li>
+        ))}
+      </ul>
+    </div>
+    <a class="bwork" href={`${href}#positions`}>
+      <span><strong class="mono">{people}</strong> people · <strong class="mono">{stances.length}</strong> posts</span>
+      <span aria-hidden="true">→</span>
+    </a>
+  </aside>
+</article>
+
+<style>
+  /* Position labels take the debate spectrum's colours. */
+  .story { --from-c: #59C3F0; --to-c: #FF8A5B; flex: 1 1 100%; min-width: 0; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 18px; padding: 28px; display: flex; flex-wrap: wrap; gap: 24px 28px; }
+  .smain { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+  .sside { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 18px; padding-left: 28px; border-left: 1px solid var(--line-strong); }
+  .sblock { display: flex; flex-direction: column; gap: 10px; }
+  .sk { font-size: 12px; color: var(--faint); }
+  .schips { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .bip { text-decoration: none; color: var(--fg); }
+  .bip:hover { background: var(--hover); }
+  h2, h3 { font-size: 36px; line-height: 1.12; letter-spacing: -0.025em; max-width: 720px; margin-top: 36px; }
+  .q { margin: 0 0 36px; font-size: 18px; line-height: 1.4; color: var(--fg-2, var(--fg)); max-width: 560px; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 12px; background: var(--card); color: var(--fg); text-decoration: none; font-size: 14px; transition: background-color 160ms ease, color 160ms ease; }
+  .btn:hover { background: var(--hover); }
+  .btn.primary { background: var(--fg); color: #000; font-weight: 500; letter-spacing: -.02em; }
+  .btn.primary:hover { background: var(--fg-2); }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+  .prov { font-size: 12.5px; color: var(--faint); }
+  .warn { color: var(--warn); }
+  .alist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .alist li { --c: color-mix(in srgb, var(--from-c) calc(100% - var(--t, 0) * 100%), var(--to-c)); display: flex; flex-direction: column; gap: 8px; padding: 10px 12px 12px; border-radius: 10px; background: var(--card); }
+  .alist li.aside { --c: var(--muted); }
+  .ah { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; min-width: 0; }
+  .an { font-size: 14px; font-weight: 500; white-space: nowrap; letter-spacing: -.02em; }
+  .ap { font-size: 12px; color: var(--c, var(--muted)); text-align: right; }
+  .bwork { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 44px; padding: 10px 14px; border-radius: 12px; background: var(--card); color: var(--fg); text-decoration: none; font-size: 13.5px; margin-top: auto; }
+  .bwork:hover { background: var(--hover); }
+  @media (max-width: 860px) { .sside { padding-left: 0; padding-top: 20px; border-left: 0; border-top: 1px solid var(--line-strong); } }
+  @media (max-width: 640px) { .story { padding: 20px; } h2, h3 { font-size: 28px; margin-top: 20px; } .q { margin-bottom: 20px; } }
+</style>

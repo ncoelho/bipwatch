@@ -1,9 +1,9 @@
 ---
-import { debateHref, ideaGates, loadDebateStances, loadDebates, loadIdeaEvidence, loadIdeas, loadIdeasActivity, type Idea, type IdeaEvidence } from '@bipwatch/data';
-import SentimentBar from '../../components/SentimentBar.astro';
+import { ideaGates, loadAll, loadDebateStances, loadDebates, loadIdeaEvidence, loadIdeas, loadIdeasActivity, type Idea, type IdeaEvidence } from '@bipwatch/data';
+import DebateStory from '../../components/DebateStory.astro';
 import Base from '../../layouts/Base.astro';
 import { bipHref } from '../../lib/view.ts';
-import { current, day, isPending, split } from '../../lib/debates.ts';
+import { day } from '../../lib/debates.ts';
 import { DORMANT_DAYS, LAYER, STAGE, isActive, isDormant, numberHref } from '../../lib/ideas.ts';
 
 // Ideas before they have a BIP number (docs/plans/ideas.md): the debates
@@ -27,12 +27,8 @@ for (const e of loadIdeaEvidence()) evidence.set(e.idea, [...(evidence.get(e.ide
 const gatesOf = (i: Idea) => ideaGates(i, evidence.get(i.slug) ?? [], act(i));
 const people = (i: Idea) => act(i)?.people ?? 0;
 
-// The three approaches most people took a position on stand out on a debate's card.
-const mainOf = (slug: string) => {
-  const d = debates.find((x) => x.slug === slug)!;
-  const st = stances.get(slug)!;
-  return new Set([...current(d)].sort((a, b) => split(st.filter((s) => s.approach === b.id)).people - split(st.filter((s) => s.approach === a.id)).people).slice(0, 3).map((a) => a.id));
-};
+// Each debate is the homepage's lead-story card (DebateStory).
+const tracked = new Set(loadAll().map((b) => b.bip.number));
 
 // Single ideas: those in a debate are shown there, so they are left out of
 // the top and the new list, and marked in the table.
@@ -60,43 +56,9 @@ const ago = (d: string) => {
     <section aria-labelledby="debates-h">
       <h2 id="debates-h" class="sh">Debates</h2>
       <ul class="debates">
-        {debates.map((d) => {
-          const main = d.spectrum.positions.filter((p) => !p.aside);
-          const big = mainOf(d.slug);
-          const a = activity?.debates[d.slug];
-          return (
-            <li>
-              <a class="debate" href={debateHref(d)}>
-                <div class="row">
-                  <span class="muted small">Since {day(d.started)} · updated {day(d.updated)}{a && <> · {a.people} people, {a.people_7d} this week</>}</span>
-                  {isPending(d) && <span class="pill warn" title="Written by a model from archived threads; nobody has reviewed it yet">Pending review</span>}
-                </div>
-                <h3>{d.title}</h3>
-                <p class="q">{d.question}</p>
-                <div class="track" style={`--cols: ${main.length}`} aria-label={`${current(d).length} approaches`}>
-                  {main.map((p, i) => {
-                    const here = current(d).filter((a) => a.position === p.key).sort((x, y) => Number(big.has(y.id)) - Number(big.has(x.id)));
-                    return (
-                      <div class:list={['stop', { first: i === 0, last: i === main.length - 1 }]} style={`--t: ${i / Math.max(1, main.length - 1)}`}>
-                        <span class="lab">{p.label}</span>
-                        <span class="node" aria-hidden="true"><span></span></span>
-                        <ul class="names">
-                          {here.map((a) => (
-                            <li class:list={{ minor: !big.has(a.id) }}>
-                              <span class="nm">{a.name}</span>
-                              {big.has(a.id) && <SentimentBar stances={stances.get(d.slug)!.filter((s) => s.approach === a.id)} compact bare />}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    );
-                  })}
-                </div>
-                <span class="more">{current(d).length} approaches compared →</span>
-              </a>
-            </li>
-          );
-        })}
+        {debates.map((d) => (
+          <li><DebateStory debate={d} stances={stances.get(d.slug)!} eyebrow="Debate" tracked={tracked} level={3} /></li>
+        ))}
       </ul>
     </section>
 
@@ -241,32 +203,9 @@ const ago = (d: string) => {
   .sh { font-size: 20px; margin-bottom: 14px; }
   .sub { margin: -8px 0 14px; font-size: 14px; }
   .debates { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-  .debate { display: flex; flex-direction: column; gap: 12px; padding: 22px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px; color: inherit; text-decoration: none; transition: background-color 160ms ease, border-color 160ms ease; }
-  .debate:hover, .debate:focus-visible { background: var(--card); border-color: var(--line-strong); }
-  .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .debates li { display: flex; }
   .small { font-size: 13px; }
   .tiny { font-size: 12px; }
-  .debate h3 { font-size: 24px; line-height: 1.2; }
-  .q { color: var(--fg-2, var(--muted)); max-width: 780px; }
-  .track { --from-c: #59C3F0; --to-c: #FF8A5B; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 0 12px; }
-  .stop { display: flex; flex-direction: column; gap: 8px; min-width: 0; --c: color-mix(in srgb, var(--from-c) calc(100% - var(--t) * 100%), var(--to-c)); }
-  .lab { font-size: 12.5px; color: var(--muted); text-align: center; }
-  .node { position: relative; height: 14px; display: flex; justify-content: center; align-items: center; }
-  .node::before { content: ''; position: absolute; left: -6px; right: -6px; top: 5px; height: 3px; background: var(--c); opacity: 0.6; }
-  .first .node::before { left: 50%; }
-  .last .node::before { right: 50%; }
-  .node span { width: 12px; height: 12px; border-radius: 50%; background: var(--card); border: 3px solid var(--c); position: relative; }
-  .names { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
-  .names li { display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; background: var(--inset); border-radius: 8px; }
-  .names li.minor { padding: 5px 10px; background: transparent; border: 1px dashed var(--line-strong); font-size: 13px; color: var(--fg-2); }
-  .nm { font-weight: 550; }
-  .minor .nm { font-weight: 500; }
-  @media (max-width: 640px) {
-    .track { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-    .node { display: none; }
-    .lab { text-align: left; color: var(--c); }
-  }
-  .more { color: var(--link); font-size: 14px; }
   .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
   .card { height: 100%; display: flex; flex-direction: column; gap: 8px; padding: 18px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 14px; color: inherit; text-decoration: none; }
   .card:hover, .card:focus-visible { background: var(--card); border-color: var(--line-strong); }
