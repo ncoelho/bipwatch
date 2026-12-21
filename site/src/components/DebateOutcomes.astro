@@ -6,10 +6,11 @@
 // debate's own moments. Tabs are radio buttons, so it works without
 // JavaScript. Clicking a row opens that proposal's card (its name links to #a-<id>).
 import type { Debate, DebateStance } from '@bipwatch/data';
-import SentimentBar from './SentimentBar.astro';
 import { day, handles, shortHandles, split, successor } from '../lib/debates.ts';
 import { VERDICT_LOOK, scorecard, type ApproachLite } from '../lib/walkthrough.ts';
 import type { PathDef } from '../lib/playground.ts';
+import { approachIcon, approachTint } from '../lib/approach-icons.ts';
+
 
 interface Props { debate: Debate; stances: DebateStance[]; order: Debate['approaches']; headingId: string }
 const { debate: d, stances, order, headingId } = Astro.props;
@@ -67,13 +68,12 @@ const id = `oc-${d.slug}`;
           <th scope="col">secp256k1 alone</th>
           <th scope="col">Bigger curve</th>
           <th scope="col">Outcome</th>
-          <th scope="col">Positions</th>
         </tr>
       </thead>
       <tbody>
-        {rows.map((r) => [r, quiet(r)] as const).map(([{ a, mine, people, next, out }, q]) => (
+        {rows.map((r) => [r, quiet(r)] as const).map(([{ a, next, out }, q]) => (
           <tr class:list={{ replaced: !!next, more: q }}>
-            <th scope="row"><a class="nm" href={`#a-${a.id}`}>{a.name}</a><span class="by" title={handles(a.by)}>{shortHandles(a.by)} · {day(a.date)}{next && <> · replaced by {next.name}</>}</span></th>
+            <th scope="row"><div class="pname"><span class="ic" style={approachTint(a.id)}>{approachIcon(a.id) && <Fragment set:html={approachIcon(a.id)} />}</span><div><a class="nm" href={`#a-${a.id}`}>{a.name}</a><span class="by" title={handles(a.by)}>{shortHandles(a.by)} · {day(a.date)}{next && <> · replaced by {next.name}</>}</span></div></div></th>
             <td data-l="secp256k1 alone">{scale('secp256k1', a)}</td>
             <td data-l="Bigger curve">{curve(a)}</td>
             <td class="out">
@@ -84,34 +84,20 @@ const id = `oc-${d.slug}`;
                   : <span class={`chip none m-${m.key}`}>–</span>;
               })}
             </td>
-            <td class="pos">
-              <div class="pw">
-                {people > 0
-                  ? <span class="bar"><SentimentBar stances={mine} compact bare /></span>
-                  : <span class="bar faint">–</span>}
-                <span class="n mono">{people > 0 ? people : ''}</span>
-              </div>
-            </td>
           </tr>
         ))}
       </tbody>
     </table>
   </div>
-  <div class="foot">
   {hidden > 0 && (
+  <div class="foot">
     <label class="morebtn">
       <input type="checkbox" class="mt" />
       <span class="sm">Show {hidden} more</span><span class="sl">Show fewer</span>
       <span class="hint">no positions yet, or replaced</span>
     </label>
-  )}
-  <ul class="key" aria-label="Positions bar">
-    <li><span class="sw sc-ack"></span>For</li>
-    <li><span class="sw sc-conditional"></span>Conditional</li>
-    <li><span class="sw sc-nack"></span>Against</li>
-    <li><span class="sw sc-nack part"></span>Against a part</li>
-  </ul>
   </div>
+  )}
 </div>
 
 <style>
@@ -140,19 +126,19 @@ const id = `oc-${d.slug}`;
   .nm { color: var(--fg); font-size: 18px; font-weight: 500; letter-spacing: -.02em; text-decoration: none; }
   .nm::after { content: ''; position: absolute; inset: 0; }
   tbody tr { position: relative; }
+  .pname { display: flex; align-items: center; gap: 14px; }
+  .ic { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--card); }
+  .ic :global(svg) { display: block; width: 26px; height: 26px; }
+  /* A touch heavier than drawn, so the lines hold at this size. */
+  .ic :global([stroke-width]) { stroke-width: 1.75; }
+  .replaced .ic { opacity: .5; }
   .by { display: block; margin-top: 3px; font-size: 12.5px; color: var(--muted); }
   .replaced .nm, .replaced td { color: var(--muted); }
   .chip { height: 24px; padding: 0 10px; align-items: center; border-radius: 999px; font: 500 12px var(--mono); white-space: nowrap; letter-spacing: -.02em; }
   .chip.none { color: var(--faint); padding: 0; }
-  /* Positions takes the room left over, so the table runs the full width. */
-  .pos { width: 34%; padding-right: 0; }
-  .pw { display: flex; align-items: center; gap: 12px; }
-  .pw .bar { flex: 1 1 auto; min-width: 0; }
-  .n { flex: none; min-width: 2.5em; text-align: right; font-size: 13px; color: var(--fg-2); }
   /* Show more: a checkbox, so it works without JavaScript. */
   .oc:not(:has(.mt:checked)) tr.more { display: none; }
   .foot { display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; }
-  .foot .key { margin-left: auto; justify-content: flex-end; }
   .morebtn { position: relative; display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 16px; border-radius: 12px; background: var(--card); color: var(--fg); font-size: 14px; cursor: pointer; transition: background-color 160ms ease; }
   .morebtn:hover { background: var(--hover); }
   .morebtn input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
@@ -160,10 +146,6 @@ const id = `oc-${d.slug}`;
   .morebtn .hint { font-size: 12.5px; color: var(--muted); }
   .sl, .morebtn:has(input:checked) .sm, .morebtn:has(input:checked) .hint { display: none; }
   .morebtn:has(input:checked) .sl { display: inline; }
-  .key { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font: 12px var(--mono); color: var(--muted); }
-  .key li { display: inline-flex; align-items: center; gap: 6px; }
-  .sw { width: 9px; height: 9px; border-radius: 2px; background: var(--st); }
-  .sw.part { background: repeating-linear-gradient(135deg, var(--st) 0 2px, transparent 2px 4px); }
   @media (prefers-reduced-motion: reduce) { .tab span, tbody tr { transition: none; } }
   /* Phones: each proposal a block, name and outcome first, its columns as labelled lines. */
   @media (max-width: 760px) {
@@ -178,7 +160,5 @@ const id = `oc-${d.slug}`;
     td.out { grid-column: 2; grid-row: 1; justify-self: end; }
     td[data-l] { grid-column: 1 / -1; font-size: 13px; }
     td[data-l]::before { content: attr(data-l) ' · '; color: var(--faint); }
-    td.pos { grid-column: 1 / -1; width: auto; }
-    .foot .key { margin-left: 0; justify-content: flex-start; }
   }
 </style>
