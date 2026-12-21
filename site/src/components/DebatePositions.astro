@@ -151,7 +151,7 @@ const anyPartial = rows.some((r) => r.people.some((p) => isPartial(p.latest)));
   // "+N" in a busy public-sentiment cell shows the rest of its avatars.
   for (const b of document.querySelectorAll<HTMLButtonElement>('[data-more]'))
     b.addEventListener('click', () => {
-      b.parentElement?.classList.add('all');
+      b.parentElement?.classList.add('expanded');
       b.remove();
     });
 </script>
@@ -205,7 +205,7 @@ const anyPartial = rows.some((r) => r.people.some((p) => isPartial(p.latest)));
   .av::after { content: ''; position: absolute; inset: -4px; }
   .av:hover, .av:focus-visible, .av.on { transform: scale(1.18); box-shadow: 0 0 0 1.5px var(--panel), 0 0 0 3px var(--layer, #d4caff); outline: none; }
   .av.over { display: none; }
-  .pubcell.all .av.over { display: inline-grid; }
+  .pubcell.expanded .av.over { display: inline-grid; }
   .more { height: 22px; padding: 0 7px; border-radius: 999px; background: var(--card); color: var(--muted); font: 500 10.5px var(--mono, ui-monospace, monospace); border: 0; cursor: pointer; letter-spacing: -.02em; }
   .more:hover { color: var(--fg); }
   .foot { display: flex; justify-content: space-between; align-items: center; gap: 12px 16px; flex-wrap: wrap; }
