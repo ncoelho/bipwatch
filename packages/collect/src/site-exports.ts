@@ -23,7 +23,7 @@
  * --optional: a missing bips clone or database skips that export with a
  * note instead of failing (as predev and prebuild run it).
  */
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { findDataDir, loadAll, loadDebates, loadIdeas } from '@bipwatch/data';
@@ -76,16 +76,34 @@ async function main() {
   mkdirSync(join(out, 'spec-history'), { recursive: true });
   const bundles = loadAll(dataDir);
 
-  const db = process.env.DATABASE_URL ? connect() : null;
-  if (!db) console.log('site-exports: no DATABASE_URL, so no PR labels or states.');
+  let db = process.env.DATABASE_URL ? connect() : null;
+  // With --optional, a database that does not answer (or refuses, say over its
+  // monthly transfer) counts as none: the archive exports keep their last files.
+  if (db && values.optional) {
+    const answer = await Promise.race([
+      db.query('SELECT 1').then(() => null, (e: Error) => e.message.split('\n')[0]),
+      new Promise<string>((r) => setTimeout(() => r('no answer within 20 s'), 20_000).unref()),
+    ]);
+    if (answer) {
+      console.log(`site-exports: database unavailable (${answer}); keeping the existing archive exports.`);
+      await db.end().catch(() => {});
+      db = null;
+    }
+  }
+  if (!db) console.log('site-exports: no database, so no new PR labels or states.');
 
   // PR records from the archive, newest stored version per PR.
   const prRecords = async (ids: string[]) => {
     if (!db || !ids.length)
       return new Map<string, { state: string; created_at: string; merged_at: string | null; labels: string[]; reviews?: { author: string | null; state: string; submitted_at: string }[] }>();
     const { rows } = await db.query<{ external_id: string; body: string }>(
-      `SELECT DISTINCT ON (external_id) external_id, body FROM raw_items
-        WHERE source = 'github' AND external_id = ANY($1) ORDER BY external_id, id DESC`,
+      // Only the fields used here: the stored record also has the description
+      // and every review's text, and this runs on every build.
+      `SELECT external_id, jsonb_build_object('state', b->'state', 'created_at', b->'created_at', 'merged_at', b->'merged_at', 'labels', b->'labels',
+              'reviews', (SELECT coalesce(jsonb_agg(jsonb_build_object('author', v->'author', 'state', v->'state', 'submitted_at', v->'submitted_at') ORDER BY i), '[]'::jsonb)
+                            FROM jsonb_array_elements(CASE WHEN jsonb_typeof(b->'reviews') = 'array' THEN b->'reviews' ELSE '[]'::jsonb END) WITH ORDINALITY AS r(v, i)))::text AS body
+         FROM (SELECT DISTINCT ON (external_id) external_id, body::jsonb AS b FROM raw_items
+                WHERE source = 'github' AND external_id = ANY($1) ORDER BY external_id, id DESC) x`,
       [ids],
     );
     return new Map(rows.map((r) => [r.external_id, JSON.parse(r.body)]));
@@ -112,13 +130,20 @@ async function main() {
       if (!text) continue;
       const history = await specHistory(bipsDir, 'origin/master', bip.spec.path, text);
       const prs = await prRecords([...new Set(history.flatMap((c) => (c.pr ? [`bitcoin/bips#${c.pr}`] : [])))]);
+      const file = join(out, 'spec-history', `${bip.number}.json`);
+      // No database: the labels this file had last time (a build after a
+      // merge reuses the last scheduled build's files).
+      const before = new Map<number, string[]>();
+      if (!db && existsSync(file))
+        for (const c of (JSON.parse(readFileSync(file, 'utf8')) as { changes: { pr?: number; labels?: string[] }[] }).changes)
+          if (c.pr && c.labels) before.set(c.pr, c.labels);
       const versions = changelogEntries(text);
       const changes = history.map((c, i) => {
-        const labels = c.pr ? prs.get(`bitcoin/bips#${c.pr}`)?.labels : undefined;
+        const labels = c.pr ? (prs.get(`bitcoin/bips#${c.pr}`)?.labels ?? before.get(c.pr)) : undefined;
         return { ...c, ...changeType(c, labels, i === 0, versions[0]?.date), ...(labels ? { labels } : {}) };
       });
       writeFileSync(
-        join(out, 'spec-history', `${bip.number}.json`),
+        file,
         `${JSON.stringify({ bip: bip.number, path: bip.spec.path, versions, changes }, null, 1)}\n`,
       );
     }
