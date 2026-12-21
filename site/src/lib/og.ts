@@ -39,7 +39,7 @@ const img = (src: string, style: Record<string, unknown>): Node => ({ type: 'img
 
 const logo = `data:image/svg+xml;base64,${Buffer.from(logoSvg.replaceAll('currentColor', C.fg)).toString('base64')}`;
 const LOGO_H = 30;
-const LOGO_W = Math.round((237 / 60) * LOGO_H);
+const LOGO_W = Math.round((291 / 61) * LOGO_H);
 
 async function png(tree: Node): Promise<Uint8Array> {
   const svg = await satori(tree as Parameters<typeof satori>[0], { ...OG, fonts: loadFonts() });

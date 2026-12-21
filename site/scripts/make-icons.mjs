@@ -9,8 +9,8 @@ import sharp from 'sharp';
 const site = join(dirname(fileURLToPath(import.meta.url)), '..');
 const logo = readFileSync(join(site, 'src/assets/bipwatch-logo.svg'), 'utf8');
 const inner = logo.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replaceAll('currentColor', '#F2F2F3');
-// The owl's box in the logo's 237×60 drawing, with half a unit to spare.
-const OWL = { x: 65.4, y: 0.8, w: 42.6, h: 58 };
+// The owl's box in the logo's 291×61 drawing, with half a unit to spare.
+const OWL = { x: 6.3, y: 4.05, w: 40.4, h: 55.05 };
 
 const icon = ({ size = 72, radius = 16, owl = 58 } = {}) => {
   const k = owl / OWL.h;
