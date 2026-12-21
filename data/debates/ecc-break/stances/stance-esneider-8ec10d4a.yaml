@@ -1,0 +1,24 @@
+id: stance-esneider-8ec10d4a
+debate: ecc-break
+approach: opt-in-tripwire
+stance: concept-ack
+statement: esneider supports an opt-in Tripwire. They argue wallet users cannot
+  avoid address reuse in practice, so an opt-in Tripwire would keep their coins
+  safe after q-day without making them pay for SHRINCS spends today.
+subject:
+  name: esneider
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/120
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-20
+  retrieved: 2026-12-21
+  quote: "An opt-in tripwire gives them a clear way out: even under address reuse,
+    after q-day, their coins are safe. Many users are looking for this kind of
+    assurance today."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null

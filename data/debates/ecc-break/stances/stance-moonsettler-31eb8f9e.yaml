@@ -1,0 +1,26 @@
+id: stance-moonsettler-31eb8f9e
+debate: ecc-break
+approach: hashstone
+stance: approach-ack
+statement: moonsettler defends Hashstone's allowance of secp256k1-only leaves,
+  arguing that scripts can stay quantum-hard at rest. Such a leaf only exposes
+  that address once used, which gives desirable spend-time optionality while the
+  timing of a full post-quantum migration is uncertain.
+subject:
+  name: moonsettler
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/23
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-20
+  retrieved: 2026-12-21
+  quote: This proposal allows for constructing quantum hard at rest scripts (with
+    all the details public) containing secp256k1 only leaves that kill quantum
+    hardness on that particular address once used. This creates a spend time
+    optionality that is highly desirable
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null

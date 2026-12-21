@@ -1,0 +1,30 @@
+id: stance-rgrant-d44e51e9
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: rgrant rejects the argument that the new address type should
+  guarantee safety against a weakened secp256k1. rgrant calls it a surveillance
+  argument and says individual users have enough incentive to get their own
+  security right without others knowing.
+subject:
+  name: rgrant
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/37
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-21
+  retrieved: 2026-12-21
+  quote: >-
+    This is a surveillance argument.  Did this bc1z wallet properly vaccinate
+    its user?
+
+
+    I don't think surveillance arguments should be used in Bitcoin.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null

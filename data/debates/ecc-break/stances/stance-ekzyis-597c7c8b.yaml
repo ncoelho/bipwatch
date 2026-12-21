@@ -1,0 +1,28 @@
+id: stance-ekzyis-597c7c8b
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: ekzyis objects to Waystone's exclusion of a standalone secp256k1
+  leaf, calling it too prescriptive for consensus. They also see using the new
+  address prefix to mark coins safe against a weakened secp256k1 as antithetical
+  to bitcoin.
+subject:
+  name: ekzyis
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/122
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-20
+  retrieved: 2026-12-21
+  quote: not including a standalone secp256k1 leaf is too prescriptive for
+    consensus, an (optional) standalone secp256k1 leaf would ease migration, and
+    using the bc1z prefix to distinguish vulnerable coins seems antithetical to
+    bitcoin to me
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null
