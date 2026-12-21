@@ -1,0 +1,28 @@
+id: stance-jonatack-b463e2d4
+bip: 360
+kind: stance
+stance: concept-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2431
+  title: "bip360: note the tapscript sigops budget difference and leaf version 0x50"
+statement: Jon Atack gave a concept ACK to the BIP 360 change noting the
+  tapscript sigops budget difference and leaf version 0x50. He added that the
+  existing backward-compatibility claim is slightly too strong and that the
+  0x50/0x51 interaction deserves mention.
+subject:
+  name: jonatack
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2431#pullrequestreview-6431618762
+  type: github
+  title: "bip360: note the tapscript sigops budget difference and leaf version 0x50"
+  date: 2026-12-20
+  retrieved: 2026-12-21
+  quote: Concept ACK, modulo suggestions below by an LLM.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null
