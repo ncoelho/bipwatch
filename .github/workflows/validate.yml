@@ -24,4 +24,5 @@ jobs:
       - run: npm run typecheck --workspace @bipwatch/extract
       # The share form's endpoint (Cloudflare Pages Function).
       - run: npx tsc --noEmit -p functions
+      - run: npx tsc --noEmit -p workers/presence
       - run: npm test

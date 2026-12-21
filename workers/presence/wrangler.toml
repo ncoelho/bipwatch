@@ -1,0 +1,17 @@
+# The "online now" counter (src/index.ts): everyone with the site open. Deployed by
+# .github/workflows/build.yml when the repository variable PRESENCE_ENABLED
+# is "true". The Pages project "bipwatch" binds to its class as PRESENCE
+# (Settings → Bindings → Durable Object, Worker "bipwatch-presence").
+name = "bipwatch-presence"
+main = "src/index.ts"
+compatibility_date = "2025-09-01"
+workers_dev = false
+
+[[durable_objects.bindings]]
+name = "PRESENCE"
+class_name = "Presence"
+
+# SQLite-backed, the kind the Workers Free plan offers. It stores nothing.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Presence"]
