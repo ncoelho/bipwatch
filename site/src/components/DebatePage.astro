@@ -3,6 +3,7 @@ import { loadDebateReaders, loadDebateStances, type Debate } from '@bipwatch/dat
 import DebatePositions from './DebatePositions.astro';
 import DebateWalkthrough from './DebateWalkthrough.astro';
 import DebateOutcomes from './DebateOutcomes.astro';
+import DebateGlance from './DebateGlance.astro';
 import ApproachCard from './ApproachCard.astro';
 import PositionDialog from './explorer/PositionDialog.astro';
 import Base from '../layouts/Base.astro';
@@ -35,11 +36,14 @@ const hasPath = !!d.path_stages?.length && d.approaches.some((a) => a.path);
 <Base title={`${d.title} · Ideas · BipWatch`} current="ideas" description={d.question} image={`/og/${d.slug}.png`} imageAlt={`Where people stand in the debate "${d.title}": one dot per person on each approach, by their latest position.`}>
   <div class="shell page">
     <header class="intro">
-      <div class="toprow">
-        <span class="eyebrow">Debate · updated {day(lastUpdated(d, stances)).replace(/ \d{4}$/, "")}</span>
+      <div class="itext">
+        <div class="toprow">
+          <span class="eyebrow">Debate · updated {day(lastUpdated(d, stances)).replace(/ \d{4}$/, "")}</span>
+        </div>
+        <h1>{d.title}</h1>
+        <p class="q">{d.question}</p>
       </div>
-      <h1>{d.title}</h1>
-      <p class="q">{d.question}</p>
+      <DebateGlance debate={d} stances={stances} ranked={ranked} readers={readers} />
     </header>
 
     <section aria-labelledby="spec-h" class="block">
@@ -212,8 +216,12 @@ const hasPath = !!d.path_stages?.length && d.approaches.some((a) => a.path);
 <style>
   .page { padding-block: 24px 80px; display: flex; flex-direction: column; gap: 36px; }
   /* The title area: room above and below, a large title and its question. */
-  .intro { display: flex; flex-direction: column; gap: 20px; max-width: 760px; padding-block: 44px 76px; }
-  @media (max-width: 640px) { .intro { gap: 16px; padding-block: 28px 44px; } }
+  .intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 40px 56px; padding-block: 44px 76px; }
+  .itext { display: flex; flex-direction: column; gap: 20px; max-width: 760px; container-type: inline-size; }
+  /* Beside the chart the title takes its column's width, so a short title stays on one line. */
+  @media (min-width: 1021px) { .intro h1 { font-size: clamp(44px, 11.6cqi, 80px) !important; } }
+  @media (max-width: 1020px) { .intro { grid-template-columns: minmax(0, 1fr); } .intro > :global(.glance) { max-width: 620px; } }
+  @media (max-width: 640px) { .intro { gap: 32px; padding-block: 28px 44px; } .itext { gap: 16px; } }
   .intro h1 { font-size: clamp(42px, 7vw, 80px); line-height: 1; letter-spacing: -0.035em; }
   .q { font-size: clamp(17px, 1.6vw, 19px); color: var(--fg-2); line-height: 1.5; max-width: 640px; }
   .toprow { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; }
