@@ -1,0 +1,25 @@
+id: stance-benthecarman-46147e05
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: benthecarman, who earlier supported Waystone, now objects to it
+  never allowing secp256k1 on its own, saying it controls how other people
+  custody coins. They add that they would be fine if either Waystone or
+  Hashstone activates.
+subject:
+  name: benthecarman
+  type: person
+source:
+  url: https://x.com/benthecarman/status/2134377476717785493
+  type: social
+  title: benthecarman on X
+  date: 2026-12-19
+  retrieved: 2026-12-21
+  quote: The only reason to prefer waystone is if you want to control how other
+    people custody coins which is against bitcoin's ethos imo.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null

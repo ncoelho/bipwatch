@@ -42,6 +42,7 @@ export const SOURCE_LABEL: Record<Claim['source']['type'], string> = {
   chain: 'Chain data',
   aggregator: 'Aggregator',
   press: 'Press',
+  social: 'Social post',
 };
 
 export const isSecondary = (c: Claim) => c.source.type === 'aggregator' || c.source.type === 'press';
