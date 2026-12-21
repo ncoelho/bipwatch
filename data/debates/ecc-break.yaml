@@ -970,7 +970,7 @@ approaches:
       disabling: Never
       secp256k1: Allowed
       curve: Decaf448
-      forks: One
+      forks: Two, SHRINCS about six months later
     levels: {disabling: 0, secp256k1: 2, curve: 2}
     path:
       today:
