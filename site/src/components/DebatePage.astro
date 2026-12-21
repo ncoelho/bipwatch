@@ -4,6 +4,7 @@ import DebatePositions from './DebatePositions.astro';
 import DebateWalkthrough from './DebateWalkthrough.astro';
 import DebateOutcomes from './DebateOutcomes.astro';
 import DebateGlance from './DebateGlance.astro';
+import ReadingNow from './ReadingNow.astro';
 import ApproachCard from './ApproachCard.astro';
 import PositionDialog from './explorer/PositionDialog.astro';
 import Base from '../layouts/Base.astro';
@@ -39,6 +40,7 @@ const hasPath = !!d.path_stages?.length && d.approaches.some((a) => a.path);
       <div class="itext">
         <div class="toprow">
           <span class="eyebrow">Debate · updated {day(lastUpdated(d, stances)).replace(/ \d{4}$/, "")}</span>
+          <ReadingNow room={d.slug} />
         </div>
         <h1>{d.title}</h1>
         <p class="q">{d.question}</p>
@@ -224,7 +226,7 @@ const hasPath = !!d.path_stages?.length && d.approaches.some((a) => a.path);
   @media (max-width: 640px) { .intro { gap: 32px; padding-block: 28px 44px; } .itext { gap: 16px; } }
   .intro h1 { font-size: clamp(42px, 7vw, 80px); line-height: 1; letter-spacing: -0.035em; }
   .q { font-size: clamp(17px, 1.6vw, 19px); color: var(--fg-2); line-height: 1.5; max-width: 640px; }
-  .toprow { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; }
+  .toprow { display: flex; align-items: center; gap: 6px 18px; flex-wrap: wrap; }
   /* Background and links, open at the foot of the page. */
   .bg { gap: 8px; font-size: 14.5px; color: var(--fg-2); line-height: 1.55; max-width: 780px; }
   .bg p { margin: 0; }
