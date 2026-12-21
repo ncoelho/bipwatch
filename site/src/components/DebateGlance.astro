@@ -5,14 +5,25 @@
 // shared which one they lean to as avatars outside it, then a line on who
 // leads and the button to share where you stand. The full, tappable
 // version is "Where people stand" further down (DebatePositions).
+//
+// With `link` (story cards on the homepage and /ideas) it is a picture that
+// links there: no button, and the marks open nothing of their own.
 import type { Debate, DebateReader, DebateStance } from '@bipwatch/data';
 import ReaderAvatar from './ReaderAvatar.astro';
 import { GROUP, GROUP_CLS, GROUP_ORDER, current, isPartial, split } from '../lib/debates.ts';
 import { STANCE_LABEL } from '../lib/view.ts';
 import { GEO, VIEW, at, centreOut, layout, pct } from '../lib/glance.ts';
 
-interface Props { debate: Debate; stances: DebateStance[]; ranked: Debate['approaches']; readers: DebateReader[] }
-const { debate: d, stances, ranked, readers } = Astro.props;
+interface Props {
+  debate: Debate; stances: DebateStance[]; ranked: Debate['approaches']; readers: DebateReader[];
+  /** Compact: the whole chart links here (the debate's positions). */
+  link?: string;
+}
+const { debate: d, stances, ranked, readers, link } = Astro.props;
+const tid = `glance-t-${d.slug}`;
+const Plot = link ? 'a' : 'div';
+const Tag = link ? 'div' : 'aside';
+const Av = link ? 'span' : 'button';
 const live = new Set(current(d).map((a) => a.id));
 const rows = ranked
   .filter((a) => live.has(a.id))
@@ -37,10 +48,10 @@ const label = (a: number) => {
 };
 ---
 {geo && (
-<aside class="glance" aria-label="Where people stand">
-  <div class="plot" style={`--av:${(av / VIEW.w) * 100}cqw`}>
-    <svg viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`} role="img" aria-labelledby="glance-t">
-      <title id="glance-t">{ordered.map(({ a, latest, readers: rs }) => `${a.name}: ${latest.length} ${latest.length === 1 ? 'person' : 'people'}${rs.length ? `, ${rs.length} ${rs.length === 1 ? 'reader' : 'readers'}` : ''}`).join('. ')}.</title>
+<Tag class:list={['glance', { compact: !!link }]} aria-label={link ? undefined : 'Where people stand'}>
+  <Plot class="plot" href={link} aria-label={link ? `Where people stand in ${d.title}` : undefined} style={`--av:${(av / VIEW.w) * 100}cqw`}>
+    <svg viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`} role="img" aria-labelledby={tid}>
+      <title id={tid}>{ordered.map(({ a, latest, readers: rs }) => `${a.name}: ${latest.length} ${latest.length === 1 ? 'person' : 'people'}${rs.length ? `, ${rs.length} ${rs.length === 1 ? 'reader' : 'readers'}` : ''}`).join('. ')}.</title>
       <path class="arc" d={`M${GEO.cx - GEO.outer} ${GEO.cy} A${GEO.outer} ${GEO.outer} 0 0 1 ${GEO.cx + GEO.outer} ${GEO.cy}`} />
       {readers.length > 0 && <path class="arc dash" d={`M${GEO.cx - GEO.dashed} ${GEO.cy} A${GEO.dashed} ${GEO.dashed} 0 0 1 ${GEO.cx + GEO.dashed} ${GEO.cy}`} />}
       {geo.sectors.slice(1).map((s) => {
@@ -51,7 +62,7 @@ const label = (a: number) => {
       {geo.sectors.flatMap((s, i) => ordered[i].latest.map((st, j) => {
         const p = s.people[j];
         return (
-          <circle class:list={['dot', GROUP_CLS[GROUP[st.stance]], { part: isPartial(st) }]} data-open={st.id} cx={p.x} cy={p.y} r={isPartial(st) ? dot / 2 - 1 : dot / 2}>
+          <circle class:list={['dot', GROUP_CLS[GROUP[st.stance]], { part: isPartial(st) }]} data-open={link ? undefined : st.id} cx={p.x} cy={p.y} r={isPartial(st) ? dot / 2 - 1 : dot / 2}>
             <title>{st.subject.name}: {STANCE_LABEL[st.stance]}{isPartial(st) ? ' (a part)' : ''}</title>
           </circle>
         );
@@ -61,25 +72,26 @@ const label = (a: number) => {
       const { a } = ordered[i];
       const l = label(s.mid);
       const at2 = pct(l);
-      return <a href={`#a-${a.id}`} class:list={['lab', l.anchor]} style={`left:${at2.left}%;top:${at2.top}%`}>{a.name}</a>;
+      const Lab = link ? 'span' : 'a';
+      return <Lab href={link ? undefined : `#a-${a.id}`} class:list={['lab', l.anchor]} style={`left:${at2.left}%;top:${at2.top}%`}>{a.name}</Lab>;
     })}
     {geo.sectors.flatMap((s, i) => ordered[i].readers.map((r, j) => {
       const at2 = pct(s.readers[j]);
       return (
-        <button type="button" class="av" data-open={r.id} aria-label={`${r.name} (@${r.handle}), leans to ${ordered[i].a.name}`} style={`left:${at2.left}%;top:${at2.top}%`} title={`${r.name} (@${r.handle}) leans to ${ordered[i].a.name}`}>
+        <Av type={link ? undefined : 'button'} class="av" data-open={link ? undefined : r.id} aria-label={`${r.name} (@${r.handle}), leans to ${ordered[i].a.name}`} style={`left:${at2.left}%;top:${at2.top}%`} title={`${r.name} (@${r.handle}) leans to ${ordered[i].a.name}`}>
           <ReaderAvatar handle={r.handle} name={r.name} size={24} />
-        </button>
+        </Av>
       );
     }))}
-  </div>
+  </Plot>
   {(topFor || topRead) && (
     <p class="say">
       {topFor && <>Most developer support: <b>{topFor.a.name}</b>.</>}
       {topRead && <> Readers lean most to <b class="rd-name">{topRead.a.name}</b>.</>}
     </p>
   )}
-  <a href="#positions" class="cta" data-glance-share hidden={!d.public_sentiment?.open}>Where do you stand? <span aria-hidden="true">→</span></a>
-</aside>
+  {!link && <a href="#positions" class="cta" data-glance-share hidden={!d.public_sentiment?.open}>Where do you stand? <span aria-hidden="true">→</span></a>}
+</Tag>
 )}
 
 <script>
@@ -146,5 +158,22 @@ const label = (a: number) => {
   .say .rd-name { color: #F2D46B; }
   .cta { align-self: center; display: inline-flex; gap: 8px; align-items: center; padding: 12px 24px; border-radius: 12px; background: #FF8F45; color: #0a0a0b; font-weight: 650; font-size: 16px; text-decoration: none; }
   .cta:hover { background: #ffa264; }
+  /* In a story card: a picture that links to the debate, set on the card's panel. */
+  .compact { gap: 10px; }
+  .compact .plot { margin: 26px 60px 0; color: inherit; text-decoration: none; display: block; }
+  .compact .dot { cursor: inherit; stroke: var(--panel); }
+  .compact .dot.part { fill: var(--panel); stroke: var(--st); }
+  .compact .dot:hover { transform: none; }
+  .compact .av { cursor: inherit; box-shadow: 0 0 0 1.5px var(--panel); }
+  .compact .av:hover { transform: translate(-50%, -50%); }
+  .compact .lab { font-size: 12.5px; max-width: 64px; }
+  .compact .lab.middle { max-width: 120px; }
+  .compact .lab:hover { text-decoration: none; color: var(--fg-2); }
+  .compact .say { font-size: 14px; }
+  @media (max-width: 560px) {
+    .compact .plot { margin: 24px 46px 0; }
+    .compact .lab { font-size: 10.5px; max-width: 62px; }
+    .compact .lab.middle { max-width: 100px; }
+  }
   .cta[hidden] { display: none; }
 </style>

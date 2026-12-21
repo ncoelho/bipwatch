@@ -1,12 +1,12 @@
 ---
 // One debate as a story card: its title and question on the left with a way
-// in, and where people stand on its main approaches on the right (the three
-// busiest, mainApproaches), each with its position in the spectrum's colours.
+// in, and where people stand on the right: the debate page's half-circle
+// chart (DebateGlance), small and linking to the debate's positions.
 // The homepage's lead story and the debate cards on /ideas are this card, so
 // a debate looks the same wherever it is listed.
-import { debateHref, type Debate, type DebateStance } from '@bipwatch/data';
-import SentimentBar from './SentimentBar.astro';
-import { current, isPending, lastUpdated, mainApproaches, split } from '../lib/debates.ts';
+import { debateHref, loadDebateReaders, type Debate, type DebateStance } from '@bipwatch/data';
+import DebateGlance from './DebateGlance.astro';
+import { byActivity, current, isPending, lastUpdated } from '../lib/debates.ts';
 import { bipHref } from '../lib/view.ts';
 
 interface Props {
@@ -25,12 +25,7 @@ interface Props {
 const { debate: d, stances, eyebrow, tracked, link, level = 2, id = `story-${d.slug}` } = Astro.props;
 const H = `h${level}` as 'h2' | 'h3';
 const href = debateHref(d);
-const main = d.spectrum.positions.filter((p) => !p.aside);
-const at = (key: string) => { const i = main.findIndex((p) => p.key === key); return i < 0 ? null : i / Math.max(1, main.length - 1); };
-const rows = mainApproaches(d, stances).map((a) => {
-  const mine = stances.filter((s) => s.approach === a.id);
-  return { a, mine, n: split(mine).people, t: at(a.position), pos: d.spectrum.positions.find((p) => p.key === a.position)?.label ?? a.position };
-});
+const readers = d.public_sentiment ? loadDebateReaders(d.slug) : [];
 const people = new Set(stances.map((s) => s.subject.name)).size;
 const dated = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', ...(s.slice(0, 4) === String(new Date().getUTCFullYear()) ? {} : { year: 'numeric' }), timeZone: 'UTC' });
 ---
@@ -51,22 +46,8 @@ const dated = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('en-G
     </div>
   </div>
   <aside class="sside" aria-label="Where people stand">
-    <div class="sblock">
-      <div class="sk">Where people stand · {current(d).length} approaches</div>
-      <ul class="alist">
-        {rows.map(({ a, mine, n, t, pos }) => (
-          <li style={t === null ? undefined : `--t: ${t}`} class:list={{ aside: t === null }}>
-            <div class="ah">
-              <span class="an">{a.name}</span>
-              <span class="ap">{pos}</span>
-            </div>
-            {n > 0
-              ? <SentimentBar stances={mine} compact bare />
-              : <span class="ap">No stated positions yet</span>}
-          </li>
-        ))}
-      </ul>
-    </div>
+    <div class="sk">Where people stand · {current(d).length} approaches</div>
+    <DebateGlance debate={d} stances={stances} ranked={byActivity(d, stances)} readers={readers} link={`${href}#positions`} />
     <a class="bwork" href={`${href}#positions`}>
       <span><strong class="mono">{people}</strong> people · <strong class="mono">{stances.length}</strong> posts</span>
       <span aria-hidden="true">→</span>
@@ -75,11 +56,9 @@ const dated = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('en-G
 </article>
 
 <style>
-  /* Position labels take the debate spectrum's colours. */
-  .story { --from-c: #59C3F0; --to-c: #FF8A5B; flex: 1 1 100%; min-width: 0; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 18px; padding: 28px; display: flex; flex-wrap: wrap; gap: 24px 28px; }
+  .story { flex: 1 1 100%; min-width: 0; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 18px; padding: 28px; display: flex; flex-wrap: wrap; gap: 24px 28px; }
   .smain { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
-  .sside { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 18px; padding-left: 28px; border-left: 1px solid var(--line-strong); }
-  .sblock { display: flex; flex-direction: column; gap: 10px; }
+  .sside { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 18px; padding-left: 28px; border-left: 1px solid var(--line-strong); }
   .sk { font-size: 12px; color: var(--faint); }
   .schips { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .bip { text-decoration: none; color: var(--fg); }
@@ -94,12 +73,6 @@ const dated = (s: string) => new Date(`${s}T00:00:00Z`).toLocaleDateString('en-G
   @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
   .prov { font-size: 12.5px; color: var(--faint); }
   .warn { color: var(--warn); }
-  .alist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-  .alist li { --c: color-mix(in srgb, var(--from-c) calc(100% - var(--t, 0) * 100%), var(--to-c)); display: flex; flex-direction: column; gap: 8px; padding: 10px 12px 12px; border-radius: 10px; background: var(--card); }
-  .alist li.aside { --c: var(--muted); }
-  .ah { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; min-width: 0; }
-  .an { font-size: 14px; font-weight: 500; white-space: nowrap; letter-spacing: -.02em; }
-  .ap { font-size: 12px; color: var(--c, var(--muted)); text-align: right; }
   .bwork { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 44px; padding: 10px 14px; border-radius: 12px; background: var(--card); color: var(--fg); text-decoration: none; font-size: 13.5px; margin-top: auto; }
   .bwork:hover { background: var(--hover); }
   @media (max-width: 860px) { .sside { padding-left: 0; padding-top: 20px; border-left: 0; border-top: 1px solid var(--line-strong); } }
