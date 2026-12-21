@@ -86,20 +86,32 @@ export function initShareOpinion() {
     go.textContent = 'Check post';
   };
 
-  opener.addEventListener('click', () => {
+  // Opened from the head of the table, or from a row's "+" with that
+  // approach already picked.
+  let from: HTMLElement = opener;
+  const open = (by: HTMLElement, approach?: string) => {
+    from = by;
     choice = null;
-    for (const i of dlg.querySelectorAll<HTMLInputElement>('input[name=approach]')) i.checked = false;
-    $<HTMLButtonElement>('[data-next1]').disabled = true;
+    for (const i of dlg.querySelectorAll<HTMLInputElement>('input[name=approach]')) {
+      i.checked = i.value === approach;
+      if (i.checked) choice = { id: i.value, name: i.dataset.name ?? i.value };
+    }
+    $<HTMLButtonElement>('[data-next1]').disabled = !choice;
     url.value = '';
     resetCheck();
     step(1);
     dlg.showModal();
-  });
+  };
+  opener.addEventListener('click', () => open(opener));
+  for (const b of document.querySelectorAll<HTMLButtonElement>('[data-share-for]')) {
+    b.hidden = false;
+    b.addEventListener('click', () => open(b, b.dataset.shareFor));
+  }
   dlg.addEventListener('click', (e) => {
     const t = e.target as HTMLElement;
     if (t === dlg || t.closest('[data-close]')) dlg.close();
   });
-  dlg.addEventListener('close', () => opener.focus());
+  dlg.addEventListener('close', () => from.focus());
 
   $('[data-step="1"]').addEventListener('change', (e) => {
     const i = e.target as HTMLInputElement;

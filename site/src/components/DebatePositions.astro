@@ -60,7 +60,7 @@ const anyPartial = rows.some((r) => r.people.some((p) => isPartial(p.latest)));
       </div>
     )}
     {rows.map(({ a, t, people, readers: mine }) => (
-      <div class="row">
+      <div class:list={['row', { replaced: !!successor(d, a) }]}>
         <div class="rname"><a href={`#a-${a.id}`}>{a.name}</a><span class="rmeta">{t.people} {t.people === 1 ? 'person' : 'people'}{successor(d, a) && <> · replaced by {successor(d, a)!.name}</>}</span></div>
         <div class="dots">
           {people.map(({ latest }) => (
@@ -76,6 +76,11 @@ const anyPartial = rows.some((r) => r.people.some((p) => isPartial(p.latest)));
               </button>
             ))}
             {mine.length > MAX_AVATARS && <button type="button" class="more" data-more aria-label={`Show ${mine.length - MAX_AVATARS} more readers`}>+{mine.length - MAX_AVATARS}</button>}
+            {sharing && !successor(d, a) && (
+              <button type="button" class="addme" data-share-for={a.id} hidden aria-label={`Share that you lean to ${a.name}`} title={`Lean to ${a.name}? Share it`}>
+                <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+              </button>
+            )}
           </div>
         )}
       </div>
@@ -208,6 +213,13 @@ const anyPartial = rows.some((r) => r.people.some((p) => isPartial(p.latest)));
   .avk { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, #9cc2ff, #d4caff); vertical-align: -1px; margin-right: 6px; }
   .share { min-height: 40px; padding: 0 16px; border-radius: 10px; border: 0; background: var(--accent); color: #0a0a0b; font: 600 14px var(--sans, system-ui); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; letter-spacing: -.02em; }
   .share:hover { background: #ffa264; }
+  /* A replaced approach is history: dimmed, still readable and tappable. */
+  .row.replaced { opacity: 0.45; transition: opacity .15s; }
+  .row.replaced:hover, .row.replaced:focus-within { opacity: 1; }
+  .addme { width: 22px; height: 22px; flex: 0 0 22px; border-radius: 50%; border: 1.5px dashed rgb(255 143 69 / 0.6); background: none; color: var(--accent); display: inline-grid; place-items: center; cursor: pointer; padding: 0; }
+  .addme:hover { border-style: solid; background: var(--accent-soft); }
+  .addme[hidden] { display: none; }
+  .pubcell:has(.addme:not([hidden])) .empty { display: none; }
   .share span { font-size: 18px; line-height: 0; }
   .rwho { display: flex; gap: 12px; align-items: center; }
   .handle { color: var(--muted); font-size: 13.5px; }
