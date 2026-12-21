@@ -7,6 +7,10 @@
  * is rewritten. Writes nothing for posts X didn't answer about. With
  * --summary, writes a pull request description when anything changed. Run
  * daily by .github/workflows/readers.yml.
+ *
+ * X's free endpoints no longer give profile pictures, so a reader with none
+ * on file gets one from the paid X API (x-user.ts) when X_BEARER_TOKEN is
+ * set: once per reader, since the picture is then kept.
  */
 import { readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -15,6 +19,7 @@ import { noMentions } from './github-safe.ts';
 import { READER_PROBLEM_TEXT, parsePostUrl, postUrl, readerProblems, readerYaml } from './readers.ts';
 import type { DebateReader } from './types.ts';
 import { fetchXPost } from './x-post.ts';
+import { fetchXAvatar, type XAvatarResult } from './x-user.ts';
 
 type Fetch = (input: string, init?: RequestInit) => Promise<Response>;
 
@@ -23,10 +28,22 @@ export interface RecheckResult {
   updated: { reader: DebateReader; what: string[] }[];
   unanswered: DebateReader[];
   kept: number;
+  /** Readers still without a picture after asking the X API, and why. */
+  noPicture: { reader: DebateReader; why: string }[];
 }
 
+/** Asks for a missing picture; null when there is no way to (no token). */
+export type AvatarLookup = ((handle: string) => Promise<XAvatarResult>) | null;
+
 /** What to do with one entry, given its post as X serves it now. */
-export async function recheckReader(r: DebateReader, d: Parameters<typeof readerProblems>[1], f: Fetch, now: Date): Promise<{ remove: string } | { update: DebateReader; what: string[] } | { keep: true } | { unanswered: true }> {
+export async function recheckReader(
+  r: DebateReader,
+  d: Parameters<typeof readerProblems>[1],
+  f: Fetch,
+  now: Date,
+  avatar: AvatarLookup = null,
+  noPicture: (why: string) => void = () => {},
+): Promise<{ remove: string } | { update: DebateReader; what: string[] } | { keep: true } | { unanswered: true }> {
   const link = parsePostUrl(r.post.url);
   if (!link) return { remove: READER_PROBLEM_TEXT['bad-url'] };
   const got = await fetchXPost(link.id, link.handle, f);
@@ -42,6 +59,11 @@ export async function recheckReader(r: DebateReader, d: Parameters<typeof reader
     post: { url: postUrl(p.handle, p.id), text: p.text, date: p.date },
   };
   if (!p.avatar && r.avatar) next.avatar = r.avatar;
+  if (!next.avatar && avatar) {
+    const a = await avatar(next.handle);
+    if (a.ok && a.avatar) next.avatar = a.avatar;
+    else noPicture(a.ok ? 'the account has no picture' : a.error);
+  }
   const problems = readerProblems(next, d);
   if (problems.length) return { remove: READER_PROBLEM_TEXT[problems[0]] };
   const what = [
@@ -61,13 +83,13 @@ export async function recheckReader(r: DebateReader, d: Parameters<typeof reader
  * once (more than half, and more than three), it is more likely X changed
  * than that readers left, so nothing is written and the run fails.
  */
-export async function recheckAll(dataDir = findDataDir(), f: Fetch = fetch, pause = 1000, now = new Date()): Promise<RecheckResult> {
-  const out: RecheckResult = { removed: [], updated: [], unanswered: [], kept: 0 };
+export async function recheckAll(dataDir = findDataDir(), f: Fetch = fetch, pause = 1000, now = new Date(), avatar: AvatarLookup = null): Promise<RecheckResult> {
+  const out: RecheckResult = { removed: [], updated: [], unanswered: [], kept: 0, noPicture: [] };
   const todo: { dir: string; r: DebateReader; v: Awaited<ReturnType<typeof recheckReader>> }[] = [];
   for (const d of loadDebates(dataDir).filter((x) => x.public_sentiment)) {
     const dir = join(dataDir, 'debates', d.slug, 'readers');
     for (const r of loadDebateReaders(d.slug, dataDir)) {
-      todo.push({ dir, r, v: await recheckReader(r, d, f, now) });
+      todo.push({ dir, r, v: await recheckReader(r, d, f, now, avatar, (why) => out.noPicture.push({ reader: r, why })) });
       if (pause) await new Promise((ok) => setTimeout(ok, pause));
     }
   }
@@ -101,6 +123,7 @@ export function recheckSummary(r: RecheckResult): string {
       ...(r.removed.length ? ['**Removed**', ...r.removed.map((x) => `- ${line(x.reader)}: ${x.why}`), ''] : []),
       ...(r.updated.length ? ['**Updated**', ...r.updated.map((x) => `- ${line(x.reader)}: ${x.what.join(', ')}`), ''] : []),
       `${r.kept} unchanged${r.unanswered.length ? `, ${r.unanswered.length} not answered by X (left as they are)` : ''}.`,
+      ...(r.noPicture.length ? ['', '**No picture yet** (initials until the next run)', ...r.noPicture.map((x) => `- ${line(x.reader)}: ${x.why}`)] : []),
       '',
       'Merges itself once `validate` passes.',
     ].join('\n'),
@@ -121,8 +144,12 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   if (!any) {
     console.log('No readers on file.');
   } else {
-    const r = await recheckAll(dataDir);
+    const token = process.env.X_BEARER_TOKEN;
+    const r = await recheckAll(dataDir, fetch, 1000, new Date(), token ? (h) => fetchXAvatar(h, token) : null);
     console.log(`${r.removed.length} removed, ${r.updated.length} updated, ${r.kept} unchanged, ${r.unanswered.length} unanswered`);
+    for (const x of r.noPicture) console.warn(`::warning::No picture for ${x.reader.handle}: ${x.why}`);
+    const missing = loadDebates(dataDir).filter((d) => d.public_sentiment).flatMap((d) => loadDebateReaders(d.slug, dataDir)).filter((x) => !x.avatar).length;
+    if (!token && missing) console.warn(`::warning::${missing} readers have no picture, and X_BEARER_TOKEN is not set to fetch them.`);
     if (summary && (r.removed.length || r.updated.length)) writeFileSync(summary, recheckSummary(r));
   }
 }

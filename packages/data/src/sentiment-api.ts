@@ -25,6 +25,12 @@ export type SentimentDebate = ReaderDebate & { readers: string[] };
 export interface SentimentDeps {
   debate: (slug: string) => Promise<SentimentDebate | null>;
   post: (id: string, handle: string) => Promise<XPostResult>;
+  /**
+   * The reader's picture from the paid X API, asked only on submit and only
+   * when the post brought none: once per reader. Null on any failure (the
+   * daily recheck tries again). Omitted when X_BEARER_TOKEN isn't set.
+   */
+  avatar?: (handle: string) => Promise<string | null>;
   /** False when the Turnstile token doesn't verify. */
   human: (token: string) => Promise<boolean>;
   /** Opens or updates the pull request; null when the endpoint runs without GitHub (a dry run). */
@@ -121,7 +127,11 @@ export async function handleSentiment(req: SentimentRequest, deps: SentimentDeps
   if (problems.length) return fail(problems[0]);
 
   const replaces = d.readers.includes(p.handle.toLowerCase());
-  const view = { handle: p.handle, name: reader.name, avatar: p.avatar ?? null, text: p.text, date: p.date, url: reader.post.url, approach: approach.id, approach_name: approach.name };
+  if (req.mode === 'submit' && !reader.avatar && deps.avatar) {
+    const a = await deps.avatar(p.handle).catch(() => null);
+    if (a) reader.avatar = a;
+  }
+  const view = { handle: p.handle, name: reader.name, avatar: reader.avatar ?? null, text: p.text, date: p.date, url: reader.post.url, approach: approach.id, approach_name: approach.name };
   if (req.mode === 'check') return { ok: true, mode: 'check', replaces, reader: view };
 
   let pr: { number: number; url: string } | null = null;

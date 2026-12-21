@@ -5,6 +5,7 @@ import { parse } from 'yaml';
 import { describe, expect, it } from 'vitest';
 import { recheckAll, recheckSummary } from '../src/readers-recheck.ts';
 import { biggerAvatar } from '../src/reader-avatars.ts';
+import { fetchXAvatar } from '../src/x-user.ts';
 
 const fixtures = join(import.meta.dirname, 'fixtures', 'readers');
 
@@ -60,6 +61,44 @@ describe('readers-recheck', () => {
     for (let i = 0; i < 4; i++) cpSync(join(readers, 'satsandsun.yaml'), join(readers, `x${i}.yaml`));
     await expect(recheckAll(dir, async () => new Response('', { status: 404 }), 0)).rejects.toThrow(/not trusting/);
     expect(existsSync(join(readers, 'satsandsun.yaml'))).toBe(true);
+  });
+
+  it('fills a missing picture from the X API, once, and says when it cannot', async () => {
+    const dir = dataDir();
+    const noPic = (id: string, handle: string, text: string) => {
+      const j = synd(id, handle, text, handle);
+      delete (j.user as { profile_image_url_https?: string }).profile_image_url_https;
+      return Response.json(j);
+    };
+    const f = async (url: string) => {
+      if (url.includes('id=1869999999999999999')) return noPic('1869999999999999999', 'HodlNode', 'I lean to Hashcover in the ECC break debate. https://bipwatch.com/ideas/ecc-break #BipWatch');
+      if (url.includes('id=1870000000000000001')) return noPic('1870000000000000001', 'satsandsun', 'Core 10 design for me.\nbipwatch.com/ideas/ecc-break');
+      return new Response('', { status: 500 });
+    };
+    const asked: string[] = [];
+    const lookup = async (h: string) => (asked.push(h), { ok: true as const, avatar: 'https://pbs.twimg.com/profile_images/2/sun_normal.jpg' });
+    const r = await recheckAll(dir, f, 0, new Date('2026-12-19T05:00:00Z'), lookup);
+    // hodlnode already has a picture on file: not asked.
+    expect(asked).toEqual(['satsandsun']);
+    expect(r.updated.find((x) => x.reader.handle === 'satsandsun')?.what).toEqual(['name', 'picture']);
+    const sun = parse(readFileSync(join(dir, 'debates', 'ecc-break', 'readers', 'satsandsun.yaml'), 'utf8'));
+    expect(sun.avatar).toBe('https://pbs.twimg.com/profile_images/2/sun_normal.jpg');
+
+    const again = await recheckAll(dataDir(), f, 0, new Date(), async () => ({ ok: false, error: 'X API 401' }));
+    expect(again.noPicture.map((x) => [x.reader.handle, x.why])).toEqual([['satsandsun', 'X API 401']]);
+    expect(recheckSummary(again)).toContain('No picture yet');
+  });
+
+  it('reads the picture from the X API user lookup', async () => {
+    const seen: [string, RequestInit | undefined][] = [];
+    const ok = async (url: string, init?: RequestInit) => (seen.push([url, init]), Response.json({ data: { id: '1', username: 'a', profile_image_url: 'https://pbs.twimg.com/profile_images/1/a_normal.jpg' } }));
+    expect(await fetchXAvatar('satsandsun', 'tok', ok)).toEqual({ ok: true, avatar: 'https://pbs.twimg.com/profile_images/1/a_normal.jpg' });
+    expect(seen[0][0]).toBe('https://api.x.com/2/users/by/username/satsandsun?user.fields=profile_image_url');
+    expect(new Headers(seen[0][1]?.headers).get('authorization')).toBe('Bearer tok');
+    expect(await fetchXAvatar('a', 't', async () => Response.json({ errors: [{ title: 'Not Found Error', detail: 'Could not find user' }] }))).toEqual({ ok: false, error: 'Could not find user' });
+    expect(await fetchXAvatar('a', 't', async () => new Response('', { status: 402 }))).toEqual({ ok: false, error: 'X API 402' });
+    expect(await fetchXAvatar('a', 't', async () => Response.json({ data: { profile_image_url: 'https://evil.example/a.jpg' } }))).toEqual({ ok: true, avatar: null });
+    expect(await fetchXAvatar('../etc', 't', ok)).toEqual({ ok: false, error: 'bad handle' });
   });
 
   it('asks X for the 200 px picture', () => {
