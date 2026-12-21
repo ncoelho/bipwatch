@@ -1,10 +1,10 @@
 # Open work items that ask for the same thing, grouped by `npm run topics`;
 # pending review. Items not listed here stand alone.
 bip: 361
-grouped: 2026-12-14
+grouped: 2026-12-21
 provenance:
   extracted_by: model:claude-opus-5-5
-  extracted: 2026-12-14
+  extracted: 2026-12-21
   reviewed_by: null
 topics:
   - id: replace-phase-a-s-consensus-ban-on-sending-to-quantum-vulner
@@ -14,50 +14,54 @@ topics:
       - objection-conduition-793d1b1c
       - objection-conduition-a50b70c1
       - objection-conduition-ef49703b
-  - id: remove-or-justify-the-rationale-s-framing-of-quantum-recover
-    title: Remove or justify the rationale's framing of quantum-recovered coins as "a theft from everyone"
+  - id: remove-or-justify-the-rationale-s-claim-that-quantum-recover
+    title: Remove or justify the rationale's claim that quantum-recovered coins are 'a theft from
+      everyone'
     items:
       - objection-deficruncher-78081ace
       - objection-deficruncher-ffeb7d75
-  - id: find-ownership-proofs-for-the-rescue-protocol-that-are-not-a
-    title: Find ownership proofs for the rescue protocol that are not attackable through shared xpubs
+  - id: find-rescue-protocol-ownership-proofs-that-cannot-be-attacke
+    title: Find rescue-protocol ownership proofs that cannot be attacked through shared xpubs, unlike
+      hash-preimage ZKPs for unused addresses
     items:
       - objection-hayashi-f1b015e7
       - open-question-hayashi-cd2feb67
-  - id: write-a-full-technical-specification-section-defining-exactl
-    title: Write a full technical Specification section defining exactly what each phase allows and
-      disallows
+  - id: define-how-phase-a-classifies-destinations-as-post-quantum-w
+    title: Define how Phase A classifies destinations as post-quantum when outputs like bc1z commit to
+      hidden scripts
     items:
-      - objection-conduition-695b7c11
-      - task-conduition-e55f9a04
-  - id: define-what-it-means-for-a-spend-to-rely-on-ecdsa-schnorr-an
-    title: Define what it means for a spend to rely on ECDSA/Schnorr and how hybrid PQ plus EC scripts
+      - objection-mtnk2005-66d73a8e
+      - open-question-mtnk2005-ea88d475
+  - id: define-what-relying-on-ecdsa-schnorr-means-and-how-hybrid-pq
+    title: Define what 'relying on' ECDSA/Schnorr means and how hybrid PQ plus elliptic-curve scripts
       are treated
     items:
       - open-question-conduition-bea8cc95
       - open-question-ethan-heilman-bb1e7809
-  - id: specify-the-phase-b-rescue-protocol-and-how-its-proofs-are-v
-    title: Specify the Phase B rescue protocol and how its proofs are verified for restricted
-      ECDSA/Schnorr spends
+  - id: write-a-full-technical-specification-of-exactly-which-transa
+    title: Write a full technical specification of exactly which transactions each phase allows and
+      disallows
     items:
-      - task-conduition-a2851e29
-      - task-conduition-bcaa86b6
+      - objection-conduition-695b7c11
+      - task-conduition-e55f9a04
+  - id: specify-a-concrete-rescue-protocol-for-coins-restricted-in-p
+    title: Specify a concrete rescue protocol for coins restricted in Phase B
+    items:
       - objection-conduition-f51e8cc1
-  - id: decide-whether-the-phase-b-restriction-should-be-a-temporary
-    title: Decide whether the Phase B restriction should be a temporary timelock instead of a permanent
-      freeze
+      - task-conduition-bcaa86b6
+  - id: decide-whether-phase-b-should-timelock-elliptic-curve-spends
+    title: Decide whether Phase B should timelock elliptic-curve spends until a future height instead of
+      disabling them permanently
     items:
       - objection-stwenhao-ce1b97d8
       - open-question-jlopp-28547622
-  - id: research-and-confirm-a-feasible-quantum-resistant-rescue-pro
-    title: Research and confirm a feasible quantum-resistant rescue proof scheme for unmigrated legacy
-      outputs
+  - id: review-the-draft-exposure-classification-spec-and-its-per-ou
+    title: Review the draft exposure classification spec and its per-output-type assignments
     items:
-      - task-conduition-bd453f0e
-      - task-jlopp-352b8daa
-  - id: specify-a-soft-fork-compatible-place-to-carry-recovery-proof
-    title: Specify a soft-fork-compatible place to carry recovery proofs for legacy P2PK and other
-      non-witness inputs
+      - task-duncan0k-41db053d
+      - task-duncan0k-cdf850a3
+  - id: benchmark-ml-dsa-65-signature-verification-cost-in-bitcoin-c
+    title: Benchmark ML-DSA-65 signature verification cost in Bitcoin Core
     items:
-      - objection-das-fda-a8616723
-      - open-question-besiktaspokemon-b0a3c436
+      - task-echelonresearch-77b703b6
+      - task-hans-stringuer-f9dc5d64

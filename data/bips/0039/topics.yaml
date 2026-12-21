@@ -1,52 +1,175 @@
 # Open work items that ask for the same thing, grouped by `npm run topics`;
 # pending review. Items not listed here stand alone.
 bip: 39
-grouped: 2026-12-14
+grouped: 2026-12-21
 provenance:
   extracted_by: model:claude-opus-5-5
-  extracted: 2026-12-14
+  extracted: 2026-12-21
   reviewed_by: null
 topics:
-  - id: remove-or-justify-the-word-satoshi-in-the-english-wordlist-w
-    title: Remove or justify the word "satoshi" in the English wordlist, which makes seeds identifiable
-      as Bitcoin-related
+  - id: decide-whether-the-german-wordlist-may-include-verbs-and-adj
+    title: Decide whether the German wordlist may include verbs and adjectives or only nouns
+    items:
+      - objection-b068931cc450442b63f5b3d276ea4297-31872c9c
+      - objection-b068931cc450442b63f5b3d276ea4297-a104819f
+      - open-question-sebastianfloka-06415738
+      - open-question-sebastianfloka-7f20b345
+      - open-question-tzocker-8c3b529c
+  - id: decide-whether-to-exclude-inflected-word-forms-from-the-germ
+    title: Decide whether to exclude inflected word forms from the German wordlist
+    items:
+      - objection-sebastianfloka-b828fb0c
+      - objection-sebastianfloka-cb4eaf1e
+      - objection-sebastianfloka-e67e0909
+  - id: decide-the-letter-case-all-caps-capitalized-nouns-or-lowerca
+    title: Decide the letter case (all caps, capitalized nouns or lowercase) of German wordlist words
+    items:
+      - objection-davidmstraub-6242fb92
+      - open-question-cr-5a852c55
+      - open-question-sebastianfloka-7f6b22ee
+      - open-question-sebastianfloka-f95219f6
+      - open-question-sebastianfloka-5c493e07
+  - id: replace-one-of-the-homophones-graf-and-graph-in-the-german-w
+    title: Replace one of the homophones Graf and Graph in the German wordlist
+    items:
+      - objection-rodasmith-2d16adc5
+      - objection-rodasmith-8dac80fc
+  - id: revise-the-german-wordlist-so-no-word-exceeds-8-letters
+    title: Revise the German wordlist so no word exceeds 8 letters
+    items:
+      - task-cr-e21b7673
+      - task-cr-f3af0b16
+      - task-sebastianfloka-7fb6464f
+  - id: revise-the-german-wordlist-to-meet-the-required-minimum-edit
+    title: Revise the German wordlist to meet the required minimum edit distance between words
+    items:
+      - task-cr-9562bece
+      - task-cr-b13b0b8f
+      - task-cr-fb9f36c1
+  - id: decide-whether-the-german-wordlist-allows-levenshtein-distan
+    title: Decide whether the German wordlist allows Levenshtein distance 1 or requires a minimum of 2
+    items:
+      - open-question-sebastianfloka-27b11eb4
+      - open-question-sebastianfloka-c2c233a9
+  - id: check-the-german-wordlist-for-substitution-and-permutation-e
+    title: Check the German wordlist for substitution and permutation edit distance violations
+    items:
+      - objection-sebastianfloka-5945c579
+      - task-sebastianfloka-85ed3391
+  - id: decide-whether-the-german-wordlist-may-share-words-with-othe
+    title: Decide whether the German wordlist may share words with other BIP 39 wordlists
+    items:
+      - open-question-sebastianfloka-ac0e6913
+      - open-question-sebastianfloka-db2a8eba
+      - task-sebastianfloka-57aba98e
+  - id: have-native-german-speakers-review-the-proposed-german-wordl
+    title: Have native German speakers review the proposed German wordlist
+    items:
+      - task-thomasklemm-1e6e82cb
+      - task-thomasklemm-39fe9edd
+      - task-thomasklemm-b0466a5b
+  - id: replace-weak-german-wordlist-words-with-candidates-from-the
+    title: Replace weak German wordlist words with candidates from the backup word lists
+    items:
+      - task-sebastianfloka-7e17b921
+      - task-sebastianfloka-9a428f88
+  - id: decide-whether-to-remove-satoshi-from-the-english-wordlist
+    title: Decide whether to remove "satoshi" from the English wordlist
     items:
       - objection-jonathan-sterling-aa86000b
       - objection-ronald-van-der-meer-fde0a9e7
       - objection-weiwu-zhang-bf5cdd63
-  - id: resolve-the-inconsistency-between-hashing-the-phrase-for-the
-    title: Resolve the inconsistency between hashing the phrase for the seed and computing the checksum
-      from fixed wordlist indices
+  - id: resolve-the-wordlist-dependent-checksum-versus-wordlist-inde
+    title: Resolve the wordlist-dependent checksum versus wordlist-independent seed derivation
     items:
+      - objection-ecdsa-ff5f37cc
       - objection-thomas-voegtlin-0163c884
       - objection-thomas-voegtlin-e4240d46
-  - id: add-a-canonical-native-language-name-and-short-ascii-code-fo
-    title: Add a canonical native-language name and short ASCII code for each BIP 39 wordlist to the
-      wordlists document
+  - id: resolve-the-conflict-between-warn-only-checksum-failure-in-t
+    title: Resolve the conflict between warn-only checksum failure in the spec and wallets that reject
+      such mnemonics
+    items:
+      - objection-dabura667-c246fd40
+      - objection-junderw-dc62c35f
+  - id: specify-a-native-language-name-and-short-ascii-code-for-each
+    title: Specify a native-language name and short ASCII code for each BIP 39 wordlist
     items:
       - task-nullius-037f4140
       - task-nullius-9a6b03de
-  - id: settle-the-native-language-identifier-strings-for-each-wordl
-    title: Settle the native-language identifier strings for each wordlist with review by native speakers
+  - id: define-and-document-the-word-separator-for-each-wordlist-inc
+    title: Define and document the word separator for each wordlist, including Japanese ideographic space
     items:
-      - open-question-nullius-5c15d7be
-      - task-nullius-dc85a5f7
-  - id: formalize-the-native-language-display-wordlist-convention-as
-    title: Formalize the native-language display wordlist convention as a BIP for interoperable wallet
-      support
+      - task-bip39jp-18067be9
+      - task-fametrano-32b8cbf6
+      - task-voisine-10005851
+      - task-voisine-bd02863d
+  - id: make-display-mnemonics-distinguishable-from-legacy-non-engli
+    title: Make display mnemonics distinguishable from legacy non-English BIP39 mnemonics
     items:
-      - task-danib-e6ef7a7e
-      - open-question-danib-3693f72d
-  - id: prevent-display-wordlist-phrases-from-being-confused-with-ex
-    title: Prevent display-wordlist phrases from being confused with existing non-English BIP 39 mnemonics
+      - objection-conduition-6199db53
+      - objection-conduition-c21171db
+      - objection-daniel-osemberg-853ca067
+  - id: assess-hidden-risks-of-mapping-display-words-to-english-bip3
+    title: Assess hidden risks of mapping display words to English BIP39 indexes
     items:
-      - objection-optout-be8150b6
-      - open-question-danib-74be3d63
-  - id: prevent-reuse-of-one-fidelity-bond-across-applications-such
-    title: Prevent reuse of one fidelity bond across applications such as JoinMarket and Teleport, e.g.
-      via domain separation
+      - open-question-danib-c085acb8
+      - open-question-daniel-osemberg-b97648b8
+  - id: remove-overlap-between-the-french-and-english-wordlists
+    title: Remove overlap between the French and English wordlists
+    items:
+      - objection-brenorb-d46d4770
+      - objection-wizardofozzie-205ab749
+  - id: find-and-replace-french-wordlist-words-that-differ-by-only-o
+    title: Find and replace French wordlist words that differ by only one letter
+    items:
+      - objection-nicolasdorier-d99d3c52
+      - task-ericlarch-4bc3b68e
+      - task-nicolasdorier-0261b646
+  - id: get-portuguese-speakers-to-review-the-proposed-brazilian-por
+    title: Get Portuguese speakers to review the proposed Brazilian Portuguese wordlist PR
+    items:
+      - task-brenorb-74f2537b
+      - task-brenorb-84f74fca
+      - task-brenorb-94749b93
+      - task-johnnyasantoss-9fde371b
+  - id: replace-portuguese-wordlist-words-with-alternate-spellings-o
+    title: Replace Portuguese wordlist words with alternate spellings or identical sounds
+    items:
+      - objection-brenorb-bc331593
+      - objection-johnnyasantoss-f48a2fb3
+  - id: get-more-native-speakers-to-review-the-proposed-indonesian-w
+    title: Get more native speakers to review the proposed Indonesian wordlist
+    items:
+      - task-nym-zone-1b85c10a
+      - task-perlancar-22cf489e
+  - id: resolve-language-detection-ambiguity-from-words-shared-by-ch
+    title: Resolve language detection ambiguity from words shared by Chinese Simplified and Traditional
+      lists
+    items:
+      - objection-realindiahotel-05b5ec6c
+      - objection-realindiahotel-58e5ab8a
+      - objection-realindiahotel-62fe2232
+      - objection-realindiahotel-81dc80ea
+  - id: get-bip-39-implementations-to-enforce-the-128-256-bit-entrop
+    title: Get BIP 39 implementations to enforce the 128-256 bit entropy limit
+    items:
+      - task-pavol-rusnak-6681fbf9
+      - task-rubensayshi-7403f3b8
+  - id: normalize-the-proposed-russian-wordlist-to-utf-8-nfkd
+    title: Normalize the proposed Russian wordlist to UTF-8 NFKD
+    items:
+      - task-dabura667-c366ecfb
+      - task-jonathancross-f645f68d
+      - task-voisine-f8a24e0e
+  - id: prevent-one-fidelity-bond-from-being-reused-across-applicati
+    title: Prevent one fidelity bond from being reused across applications like JoinMarket and Teleport
     items:
       - objection-zmnscpxj-093ba1ca
       - objection-zmnscpxj-60b1d2b4
       - open-question-adamisz-798f77dd
       - open-question-zmnscpxj-3c1b807d
+  - id: document-how-ideographic-spaces-in-japanese-mnemonics-are-ha
+    title: Document how ideographic spaces in Japanese mnemonics are handled
+    items:
+      - task-voisine-04478313
+      - task-voisine-f8a6ac67
