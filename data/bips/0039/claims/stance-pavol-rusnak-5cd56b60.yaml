@@ -1,0 +1,28 @@
+id: stance-pavol-rusnak-5cd56b60
+bip: 39
+kind: stance
+stance: concept-ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2184
+  title: "BIP-39: Add shortcomings section, drop comments headers."
+statement: Pavol Rusnak, the BIP's author, supports amending BIP 39 to remove
+  the non-English wordlists and encourage wallets to generate only English
+  mnemonics, something he says he has advocated for years.
+subject:
+  name: Pavol Rusnak
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2184#discussion_r3332940229
+  type: github
+  title: "BIP-39: Add shortcomings section, drop comments headers."
+  date: 2026-06-01
+  retrieved: 2026-12-21
+  quote: If there is now editors' will to edit the BIP, I would remove the other
+    wordlists and encourage all wallets to generate only English mnemonics.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null

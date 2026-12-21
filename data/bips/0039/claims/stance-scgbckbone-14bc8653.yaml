@@ -1,0 +1,29 @@
+id: stance-scgbckbone-14bc8653
+bip: 39
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2184
+  title: "BIP-39: Add shortcomings section, drop comments headers."
+statement: scgbckbone objects to the part of the proposed BIP-39 shortcomings
+  section that recommends implementing SLIP-39 instead of BIP-39. They call it
+  subjective and out of scope, given SLIP-39's thin ecosystem support and the
+  need to then discuss alternatives such as codex32.
+subject:
+  name: scgbckbone
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2184#discussion_r3551494346
+  type: github
+  title: "BIP-39: Add shortcomings section, drop comments headers."
+  date: 2026-07-09
+  retrieved: 2026-12-21
+  quote: Recommending to implement it INSTEAD of widely supported BIP-39 is not
+    defensible imo.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null

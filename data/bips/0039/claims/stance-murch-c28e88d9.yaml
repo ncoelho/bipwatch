@@ -1,0 +1,31 @@
+id: stance-murch-c28e88d9
+bip: 39
+kind: stance
+stance: conditional
+condition: The removal of the comment summary is dropped from the change and
+  deferred until a new BIP Process that allows it is adopted.
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/1677
+  title: "BIP39: update status from Proposed to Final"
+statement: Murch agrees with moving BIP 39's status from Proposed to Final, but
+  objects to this pull request also removing the comment summary. He argues that
+  the removal is not in line with the currently active BIP Process.
+subject:
+  name: Murch
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1677#discussion_r1833221404
+  type: github
+  title: "BIP39: update status from Proposed to Final"
+  date: 2024-11-07
+  retrieved: 2026-12-21
+  quote: I would agree with BIP 39 being moved to Final, but I would suggest that
+    you defer the change regarding the comment summary until a new BIP Process
+    is adopted that supports the removal
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null
