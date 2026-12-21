@@ -5,6 +5,7 @@ debate: ecc-break
 approach: waystone
 handle: "bc1nuno"
 name: "Nuno"
+avatar: "https://pbs.twimg.com/profile_images/1364227051444596741/5K4V-wQ0_normal.jpg"
 post:
   url: "https://x.com/bc1nuno/status/2134661416518820113"
   text: "I just shared where I stand in the debate \"If the curve breaks\". Where do you stand? https://bipwatch.com/the-break"
@@ -12,5 +13,5 @@ post:
 provenance:
   method: x-post
   submitted_at: "2026-12-20T14:46:24Z"
-  checked_at: "2026-12-20T14:46:24Z"
+  checked_at: "2026-12-21T09:44:28Z"
   reviewed_by: null
