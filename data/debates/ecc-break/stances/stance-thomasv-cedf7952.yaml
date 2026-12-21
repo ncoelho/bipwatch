@@ -1,0 +1,25 @@
+id: stance-thomasv-cedf7952
+debate: ecc-break
+approach: opt-in-tripwire
+stance: concept-ack
+statement: ThomasV backs a per-key, opt-in route to future disabling of
+  elliptic-curve keys. They propose that Waystone reserve a bit in the key-type
+  prefix byte to record that consent, arguing it costs zero bytes, is tied to
+  the key rather than the script structure, and lets a later tripwire soft fork
+  cover every flagged coin.
+subject:
+  name: ThomasV
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/119
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-20
+  retrieved: 2026-12-21
+  quote: Waystone could reserve one bit of the key-type prefix byte to express
+    opt-in future disabling of a key.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null

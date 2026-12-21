@@ -1,0 +1,24 @@
+id: stance-adamisz-27c69c37
+debate: ecc-break
+approach: hashstone
+stance: approach-ack
+statement: AdamISZ defends Hashstone's choice to allow plain secp256k1 on its
+  own. They reject the claim that it weakens bc1z, arguing that Hashstone offers
+  everything Waystone does and more, so the same strength remains available.
+subject:
+  name: AdamISZ
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/29
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-20
+  retrieved: 2026-12-21
+  quote: I don't believe it's correct to characterize this as weakening bc1z, at
+    all. The same strength is available, for however you define strength, as
+    it's a superset of functionality over Waystone.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null

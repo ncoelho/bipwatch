@@ -1,0 +1,27 @@
+id: stance-bkeroack-86b62adf
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - p521
+statement: bkeroack proposes a variant of Hashstone that keeps secp256k1 and
+  SHRINCS but replaces NIST P-521 with a transparently derived, non-NIST curve
+  of the same size (and adds Decaf448). Their reasons are that P-521's parameter
+  comes from a SHA-1 hash of an unexplained seed and its twist has small
+  factors.
+subject:
+  name: bkeroack
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/25
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-20
+  retrieved: 2026-12-21
+  quote: satp521d1 takes P-521's 66-byte slot as a transparently-derived, non-NIST
+    curve.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null

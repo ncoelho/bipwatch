@@ -1,0 +1,27 @@
+id: stance-pieter-wuille-54601973
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: Pieter Wuille opposes allowing plain secp256k1 in the new output type
+  in a way that hides it. They argue the ecosystem must move off secp256k1 and
+  that being able to see migration at scale is needed to undercut freezing
+  forks.
+subject:
+  name: Pieter Wuille
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/123
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-20
+  retrieved: 2026-12-21
+  quote: I believe the Bitcoin ecosystem needs to move off secp256k1, as a whole,
+    to the extent possible. Options which include using plain secp256k1 while
+    hiding that fact have a high probability of not achieving that.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null

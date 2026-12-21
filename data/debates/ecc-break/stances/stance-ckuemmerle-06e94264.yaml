@@ -1,0 +1,26 @@
+id: stance-ckuemmerle-06e94264
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: ckuemmerle prefers Hashstone over Waystone. They value a standalone
+  secp256k1 path for fee efficiency, which Waystone leaves out, and they see
+  Hashstone as promoting better post-quantum best practices.
+subject:
+  name: ckuemmerle
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/31
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-20
+  retrieved: 2026-12-21
+  quote: I consider Hashstone as a proposal that promotes better post-quantum
+    security best-practices than Waystone, which is another reason why I support
+    such a proposal.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null

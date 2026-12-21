@@ -1,0 +1,30 @@
+id: stance-thomasv-eded50d9
+debate: ecc-break
+approach: opt-in-tripwire
+stance: conditional
+condition: The Tripwire should be tied to a key's curve through the key prefix,
+  not to a separate tripwired leaf type.
+parts:
+  - mechanism
+statement: ThomasV argues that a Tripwire should be a property of a key's curve,
+  carried in the key prefix as Waystone does for other properties. They object
+  to a tripwired leaf type because it would bring back the leaf-type split
+  Waystone removed and tie Tripwire status to how keys are grouped into leaves.
+subject:
+  name: ThomasV
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/126
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-20
+  retrieved: 2026-12-21
+  quote: My point is that the tripwire should be a property of a key's curve, and
+    Waystone already moved such properties from leaf versions into the key
+    prefix. A tripwired leaf type would reintroduce the leaf-type split Waystone
+    removed
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null
