@@ -1,0 +1,25 @@
+id: objection-jonatack-ee5aa78e
+bip: 360
+kind: objection
+status: addressed
+area: writing
+statement: Qualify the Backward Compatibility claim that existing tapscripts
+  work in P2MR without modification, since P2MR's smaller witness changes the
+  tapscript sigops budget and some scripts that pass in P2TR could fail in P2MR.
+subject:
+  name: jonatack
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2431#pullrequestreview-6431618762
+  type: github
+  title: "bip360: note the tapscript sigops budget difference and leaf version 0x50"
+  date: 2026-12-20
+  retrieved: 2026-12-21
+  quote: The existing Backward Compatibility claim ("can be used in P2MR outputs
+    without modification") is slightly too strong
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null
