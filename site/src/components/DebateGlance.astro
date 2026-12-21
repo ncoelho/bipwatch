@@ -153,7 +153,7 @@ const label = (a: number) => {
   .av { position: absolute; width: var(--av); height: var(--av); transform: translate(-50%, -50%); border-radius: 50%; box-shadow: 0 0 0 1.5px var(--bg, #0e0e10); display: grid; padding: 0; border: 0; background: none; cursor: pointer; transition: transform .14s ease; }
   .av:hover, .av:focus-visible { transform: translate(-50%, -50%) scale(1.35); z-index: 1; }
   .av :global(.rav) { --s: var(--av) !important; width: var(--av); height: var(--av); }
-  .say { margin: 0; text-align: center; color: var(--fg-2); font-size: 17px; line-height: 1.4; }
+  .say { margin: 18px 0 0; text-align: center; color: var(--fg-2); font-size: 17px; line-height: 1.4; }
   .say b { color: var(--fg); font-weight: 650; }
   .say .rd-name { color: #F2D46B; }
   .cta { align-self: center; display: inline-flex; gap: 8px; align-items: center; padding: 12px 24px; border-radius: 12px; background: #FF8F45; color: #0a0a0b; font-weight: 650; font-size: 16px; text-decoration: none; }
@@ -169,7 +169,7 @@ const label = (a: number) => {
   .compact .lab { font-size: 12.5px; max-width: 64px; }
   .compact .lab.middle { max-width: 120px; }
   .compact .lab:hover { text-decoration: none; color: var(--fg-2); }
-  .compact .say { font-size: 14px; }
+  .compact .say { font-size: 14px; margin-top: 14px; }
   @media (max-width: 560px) {
     .compact .plot { margin: 24px 46px 0; }
     .compact .lab { font-size: 10.5px; max-width: 62px; }
