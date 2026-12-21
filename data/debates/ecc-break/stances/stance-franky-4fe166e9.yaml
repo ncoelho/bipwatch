@@ -1,0 +1,28 @@
+id: stance-franky-4fe166e9
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: Franky gives Hashstone a concept ACK, calling it the ideal
+  middle-ground proposal with the minimal changes needed, one that can actually
+  get across the finish line.
+subject:
+  name: Franky
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/40
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-21
+  retrieved: 2026-12-21
+  quote: >-
+    cACK
+
+
+    Thank you for this proposal. I think it's the perfect middle-ground proposal
+    concept with the minimal amount of changes necessary that can actually get
+    across the finish line.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null
