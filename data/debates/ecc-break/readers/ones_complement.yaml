@@ -1,0 +1,17 @@
+# Public sentiment: a reader's self-reported lean, from their post on X.
+# Written by the share form; not counted in the debate's positions.
+id: x-ones_complement
+debate: ecc-break
+approach: hashstone
+handle: "ones_complement"
+name: "One's Complement #️⃣🪨"
+avatar: "https://pbs.twimg.com/profile_images/1167308385361911814/nEIz3GEX_normal.png"
+post:
+  url: "https://x.com/ones_complement/status/2135100483153064325"
+  text: "Just put the op codes in the bag.https://bipwatch.com/the-break"
+  date: 2026-12-21
+provenance:
+  method: x-post
+  submitted_at: "2026-12-21T19:50:33Z"
+  checked_at: "2026-12-21T19:50:33Z"
+  reviewed_by: null
