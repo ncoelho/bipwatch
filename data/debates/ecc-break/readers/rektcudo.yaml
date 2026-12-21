@@ -1,0 +1,17 @@
+# Public sentiment: a reader's self-reported lean, from their post on X.
+# Written by the share form; not counted in the debate's positions.
+id: x-rektcudo
+debate: ecc-break
+approach: hashstone
+handle: "rektcudo"
+name: "cudo"
+avatar: "https://pbs.twimg.com/profile_images/2098967697690329088/CYcTL7Iy_normal.jpg"
+post:
+  url: "https://x.com/rektcudo/status/2135048014687526956"
+  text: "I just shared where I stand in the debate \"If the curve breaks\". Where do you stand? https://bipwatch.com/the-break"
+  date: 2026-12-21
+provenance:
+  method: x-post
+  submitted_at: "2026-12-21T16:21:45Z"
+  checked_at: "2026-12-21T16:21:45Z"
+  reviewed_by: null
