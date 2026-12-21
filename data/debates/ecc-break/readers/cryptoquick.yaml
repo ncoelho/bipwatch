@@ -1,0 +1,17 @@
+# Public sentiment: a reader's self-reported lean, from their post on X.
+# Written by the share form; not counted in the debate's positions.
+id: x-cryptoquick
+debate: ecc-break
+approach: hashstone
+handle: "cryptoquick"
+name: "Hunter Beast 🕯️"
+avatar: "https://pbs.twimg.com/profile_images/1907408794952376320/Q058mm2B_normal.jpg"
+post:
+  url: "https://x.com/cryptoquick/status/2135037201759220129"
+  text: "Hashstone is the only sensible proposal here.\nWaystone lacks a sensible bare K-256 migration path.\nGolditree is fun but overcomplicating it.\nA tripwire is nonsense reasoning from multiple dimensions, some of which I've already posted on Delving.https://bipwatch.com/the-break"
+  date: 2026-12-21
+provenance:
+  method: x-post
+  submitted_at: "2026-12-21T15:38:56Z"
+  checked_at: "2026-12-21T15:38:56Z"
+  reviewed_by: null
