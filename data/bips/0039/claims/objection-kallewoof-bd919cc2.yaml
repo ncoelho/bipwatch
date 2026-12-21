@@ -1,0 +1,25 @@
+id: objection-kallewoof-bd919cc2
+bip: 39
+kind: objection
+status: addressed
+area: review
+part_of: catalan wordlist
+statement: Fix the proposed Catalan wordlist so the first four letters of every
+  word are unique (badall/badar, granada/granular) and remove the duplicated
+  word "incendi".
+subject:
+  name: kallewoof
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1061#issuecomment-860160256
+  type: github
+  title: "[BIP 39] Create catalan.txt"
+  date: 2021-06-13
+  retrieved: 2026-12-21
+  quote: Two violations of 4-first-letters-unique, and a duplicate pair.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null

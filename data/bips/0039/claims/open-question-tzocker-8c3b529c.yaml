@@ -1,0 +1,25 @@
+id: open-question-tzocker-8c3b529c
+bip: 39
+kind: open-question
+status: open
+area: design
+part_of: german wordlist
+statement: Decide whether the German wordlist should be restricted to nouns or
+  also include verbs and adjectives, as other wordlists do.
+subject:
+  name: TZocker
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1071#issuecomment-818279663
+  type: github
+  title: BIP39 Add German Wordlist
+  date: 2021-04-12
+  retrieved: 2026-12-21
+  quote: ich bin der Meinung das es nicht als so entscheiden ist ob Verben etc.
+    auch verwendet werden, wir sollten uns an die anderen Bips richten.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null

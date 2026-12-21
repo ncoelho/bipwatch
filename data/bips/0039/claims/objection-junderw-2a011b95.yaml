@@ -1,0 +1,24 @@
+id: objection-junderw-2a011b95
+bip: 39
+kind: objection
+status: open
+area: writing
+statement: Reconcile the new text discouraging non-English wordlists with the
+  existing passage saying seed derivation is independent of mnemonic generation
+  and that clients are free to implement their own wordlists.
+subject:
+  name: junderw
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1047#issuecomment-748628032
+  type: github
+  title: "bip39: discourage from using localized wordlists"
+  date: 2020-12-20
+  retrieved: 2026-12-21
+  quote: NACK for inconsistency
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null

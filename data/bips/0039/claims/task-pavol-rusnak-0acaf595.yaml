@@ -1,0 +1,24 @@
+id: task-pavol-rusnak-0acaf595
+bip: 39
+kind: task
+status: addressed
+area: writing
+statement: Explain in the spec why non-English wordlists are discouraged, namely
+  that most BIP39 wallets support only English.
+subject:
+  name: Pavol Rusnak
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1047#issuecomment-749245490
+  type: github
+  title: "bip39: discourage from using localized wordlists"
+  date: 2020-12-21
+  retrieved: 2026-12-21
+  quote: Vast majority of BIP39 compatible wallets don't support any other
+    language than English. I'll update the wording in the PR
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: open-question-sebastianfloka-5c493e07
+bip: 39
+kind: open-question
+status: open
+area: design
+part_of: german wordlist
+statement: Decide whether German wordlist entries should be written with
+  capitalized nouns or in all lowercase.
+subject:
+  name: SebastianFloKa
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1071#issuecomment-822797309
+  type: github
+  title: BIP39 Add German Wordlist
+  date: 2021-04-19
+  retrieved: 2026-12-21
+  quote: Is there any advantage for people (people, not for the IT behind that can
+    handle capital letters) in the German language area to write words in the
+    more uncommon “all lowercase” that we might haven’t taken into consideration
+    yet?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null

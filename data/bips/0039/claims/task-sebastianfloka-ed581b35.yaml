@@ -1,0 +1,26 @@
+id: task-sebastianfloka-ed581b35
+bip: 39
+kind: task
+status: open
+area: testing
+part_of: german wordlist
+statement: Independently verify that the German wordlist meets the base criteria
+  (word length, Levenshtein distance, uniqueness) to confirm the checking tools
+  work correctly.
+subject:
+  name: SebastianFloKa
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/721#issuecomment-780752589
+  type: github
+  title: Add German word list for BIP0039
+  date: 2021-02-17
+  retrieved: 2026-12-21
+  quote: Same for the base criteria check (levenshtein etc.) we should ask
+    somebody such as @bitmover-studio to ensure our tools work properly.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null

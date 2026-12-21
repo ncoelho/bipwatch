@@ -1,0 +1,25 @@
+id: open-question-cr-6027c7db
+bip: 39
+kind: open-question
+status: open
+area: design
+part_of: german wordlist
+statement: Decide whether the German wordlist should allow inflected forms and
+  all word classes, or be limited to infinitive verbs and nouns.
+subject:
+  name: cr
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/942#issuecomment-670117376
+  type: github
+  title: Adding BIP-39 wordlist in German (2nd try)
+  date: 2020-08-06
+  retrieved: 2026-12-21
+  quote: What, on the other hand, are the advantages of limiting to infinitive
+    verbs and proper nouns?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null

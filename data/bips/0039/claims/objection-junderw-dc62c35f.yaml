@@ -1,0 +1,27 @@
+id: objection-junderw-dc62c35f
+bip: 39
+kind: objection
+status: open
+area: design
+statement: Resolve the gap between BIP 39's rule that an invalid checksum should
+  only trigger a warning and wallets' common practice of hard-failing, for
+  example by splitting the spec into a strict English-only, must-hard-fail
+  version and a separate document for the current any-wordlist-recoverable
+  behaviour.
+subject:
+  name: junderw
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1047#issuecomment-749277098
+  type: github
+  title: "bip39: discourage from using localized wordlists"
+  date: 2020-12-22
+  retrieved: 2026-12-21
+  quote: I suggest we fork BIP39, BIP39 can add breaking changes to say "must hard
+    fail" and "English only" and we split the current BIP39 document
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null

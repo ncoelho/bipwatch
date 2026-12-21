@@ -1,0 +1,27 @@
+id: open-question-sebastianfloka-14e833fd
+bip: 39
+kind: open-question
+status: open
+area: design
+part_of: german wordlist
+statement: Decide whether to replace the ten words in the proposed German
+  wordlist that spellcheckers flag (Allrad, Bauchweh, Gemahl, Kapriole, Kassier,
+  Kubik, Oktagon, Petersil, Vorkehr, Zuhause) or keep some of them as regional
+  variants.
+subject:
+  name: SebastianFloKa
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1071#issuecomment-789238789
+  type: github
+  title: BIP39 Add German Wordlist
+  date: 2021-03-02
+  retrieved: 2026-12-21
+  quote: Shall we replace all of above words or would you say we can / should keep
+    some of them?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null
