@@ -134,3 +134,12 @@ p { margin: 0; }
 .pill.sample { color: #C9C3E8; background: transparent; border: 1px dashed #6A6488; padding: 2px 9px; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* Safari on iPhone and iPad zooms the page in when a field under 16px gets
+   focus. On touch screens every text field and dropdown is at least 16px,
+   so it doesn't; pinch-zoom stays available (no maximum-scale). */
+@media (hover: none) and (pointer: coarse) {
+  input:not([type='radio'], [type='checkbox'], [type='range'], [type='button'], [type='submit']),
+  textarea,
+  select { font-size: max(16px, 1em) !important; }
+}
