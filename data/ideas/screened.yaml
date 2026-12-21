@@ -44,6 +44,12 @@ threads:
     checked: 2026-12-17
     verdict: idea
     idea: stateless-psbt-coordination-blind-relay
+  - url: https://delvingbitcoin.org/t/bip-q-day-discussion-draft-can-bitcoin-s-block-history-serve-as-a-second-factor/3758/1
+    title: "BIP Q-Day discussion draft: Can Bitcoin’s block history serve as a second factor?"
+    reason: Proposes an opt-in output that requires a signature plus a payment-bound second factor committed on-chain before its secret is revealed, which no numbered BIP covers.
+    checked: 2026-12-21
+    verdict: idea
+    idea: bip-q-day-block-history-as-second-factor
   - url: https://delvingbitcoin.org/t/bitcoin-rs-an-independent-bitcoin-full-node-written-in-rust/2918/1
     title: "Bitcoin-rs: an independent Bitcoin full node written in Rust"
     reason: This is a software announcement of an independent Rust full node, with no proposed change or convention for Bitcoin.
@@ -417,6 +423,11 @@ threads:
     checked: 2026-12-16
     verdict: idea
     idea: tripwire-work-factor-and-two-phase
+  - url: https://delvingbitcoin.org/t/unmigrated-coins-getting-the-data-on-the-table/3834/1
+    title: "Unmigrated coins: getting the data on the table"
+    reason: The thread collects and checks data on exposed and unmigrated coins ahead of the freeze debate. It proposes no change.
+    checked: 2026-12-21
+    verdict: not-idea
   - url: https://delvingbitcoin.org/t/unspendable-keys-in-descriptors/304/1
     title: Unspendable keys in descriptors
     reason: Proposes a descriptor convention (new KEY expression or fragment) for provably unspendable taproot internal keys, which no numbered BIP specifies.
@@ -502,6 +513,12 @@ threads:
     checked: 2026-12-20
     verdict: idea
     idea: 36-and-48-word-bip39-style-recovery
+  - url: https://gnusha.org/pi/bitcoindev/61bae6d7-c880-4856-a15e-db0b88b2d4a2n@googlegroups.com/
+    title: "CISA for PQ: Scoped Authorization Delegation"
+    reason: Proposes a concrete consensus mechanism letting P2MR inputs delegate spend authorization to an earlier input in the same transaction.
+    checked: 2026-12-21
+    verdict: idea
+    idea: scoped-authorization-delegation-cisa
   - url: https://gnusha.org/pi/bitcoindev/9463348c-b2ec-4c6f-b9ec-2e9e2fc7d105n@googlegroups.com/
     title: BIP Draft Post-Quantum Address Format (bc1z) using ML-DSA-65
     reason: Proposes a new witness version 2 output committing to an ML-DSA-65 public key hash, which no numbered BIP specifies.

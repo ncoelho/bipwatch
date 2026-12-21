@@ -1,0 +1,16 @@
+id: ev-analysis-shridlock-736d2e03
+idea: 5-year-p2pk-exit-line
+kind: analysis
+note: shridlock argues that because nodes check each posted exit transaction's
+  signature, invalid postings hold no place in the line, so a thief can only
+  post exits for keys already broken.
+by: shridlock
+source:
+  url: https://delvingbitcoin.org/t/2009-a-5-year-exit-for-the-early-p2pk-coins-instead-of-a-freeze-and-p2pk-spend-stats-2018-2026/3199/12
+  date: 2026-12-20
+  quote: a posting that fails counts for nothing and holds no place in the line.
+    so a thief can post only for keys he has already broken
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null
