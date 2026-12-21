@@ -5,8 +5,11 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import satori from 'satori';
 import sharp from 'sharp';
-import { debateLink, type Debate, type DebateStance } from '@bipwatch/data';
-import { GROUP, GROUP_ORDER, current, day, isPartial, lastUpdated, split } from './debates.ts';
+import { debateLink, type Debate, type DebateReader, type DebateStance } from '@bipwatch/data';
+import { GROUP, GROUP_ORDER, byActivity, current, day, isPartial, lastUpdated, split } from './debates.ts';
+import { GEO, VIEW, at } from './glance.ts';
+import { glanceModel, labelAt } from './glance-model.ts';
+import { avatarTint, initials } from './readers.ts';
 import logoSvg from '../assets/bipwatch-logo.svg?raw';
 
 export const OG = { width: 1200, height: 630 } as const;
@@ -145,6 +148,89 @@ export function debateImage(d: Debate, stances: DebateStance[]): Promise<Uint8Ar
       h('div', { marginTop: 28, fontSize: 54, fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 1 }, d.title),
       table,
       legend,
+    ),
+  );
+}
+
+// Readers' pictures, copied into the site before the build (npm run reader-avatars).
+const avatars = [resolve('public/avatars/x'), resolve('site/public/avatars/x')].find((p) => existsSync(p));
+const avatarData = (handle: string): string | null => {
+  const f = avatars && join(avatars, `${handle.toLowerCase()}.jpg`);
+  return f && existsSync(f) ? `data:image/jpeg;base64,${readFileSync(f).toString('base64')}` : null;
+};
+
+/**
+ * The debate's title and its half-circle chart (DebateGlance), as large as
+ * fits: every current approach, its people and the readers who lean to it. Falls back to the table (debateImage) for
+ * a debate nobody has taken a position in yet.
+ */
+export function debateGlanceImage(d: Debate, stances: DebateStance[], readers: DebateReader[]): Promise<Uint8Array> {
+  const { ordered, geo, topFor, topRead } = glanceModel(d, stances, byActivity(d, stances), readers);
+  if (!geo) return debateImage(d, stances);
+  // As large as the room under the title allows: 630 less the frame's
+  // padding, the title row and the names above the arc.
+  const LT = 54; // room above the arc for the top names
+  const PW = Math.min(1200 - 128 - 2 * 116, Math.round(((630 - 100 - 56 - 22 - LT) * VIEW.w) / VIEW.h));
+  const k = PW / VIEW.w;
+  const PH = Math.round(VIEW.h * k);
+  const M = 116; // room each side for the sector names
+  const px = (x: number) => (x - VIEW.x) * k;
+  const py = (y: number) => (y - VIEW.y) * k;
+  const arc = (r: number, extra = '') => `<path d="M${GEO.cx - r} ${GEO.cy} A${r} ${r} 0 0 1 ${GEO.cx + r} ${GEO.cy}" fill="none" stroke="#2C2C30" stroke-width="1.6"${extra}/>`;
+  const shapes = [
+    arc(GEO.outer),
+    readers.length ? arc(GEO.dashed, ' stroke-dasharray="5 6"') : '',
+    ...geo.sectors.slice(1).map((s) => {
+      const p = at(s.from, GEO.inner + 22), q = at(s.from, GEO.outer);
+      return `<line x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" stroke="#2C2C30" stroke-width="1.6"/>`;
+    }),
+    `<circle cx="${GEO.cx}" cy="${GEO.cy}" r="5" fill="#6B6B70"/>`,
+    ...geo.sectors.flatMap((s, i) =>
+      ordered[i].latest.map((st, j) => {
+        const p = s.people[j];
+        const c = STANCE_COLOR[GROUP[st.stance]];
+        return isPartial(st)
+          ? `<circle cx="${p.x}" cy="${p.y}" r="${geo.dot / 2 - 1}" fill="${C.bg}" stroke="${c}" stroke-width="2"/>`
+          : `<circle cx="${p.x}" cy="${p.y}" r="${geo.dot / 2}" fill="${c}" stroke="${C.bg}" stroke-width="1.2"/>`;
+      }),
+    ),
+  ].join('');
+  const chartSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}" width="${PW}" height="${PH}">${shapes}</svg>`;
+  const av = Math.round(geo.avatar * k);
+  const labels = geo.sectors.map((s, i) => {
+    const l = labelAt(s.mid);
+    const x = px(l.x) + M, y = py(l.y) + LT;
+    const text = { fontSize: 21, fontWeight: 600, color: '#D4D4D8', lineHeight: 1.15 };
+    if (l.anchor === 'middle') return h('div', { position: 'absolute', left: x - 110, top: y - LT, width: 220, height: LT, justifyContent: 'center', alignItems: 'flex-end', textAlign: 'center', ...text }, ordered[i].a.name);
+    const w = 110;
+    return h('div', { position: 'absolute', left: l.anchor === 'start' ? x : x - w, top: y - 36, width: w, height: 72, flexDirection: 'column', justifyContent: 'center', alignItems: l.anchor === 'start' ? 'flex-start' : 'flex-end', textAlign: l.anchor === 'start' ? 'left' : 'right', ...text }, ordered[i].a.name);
+  });
+  const faces = geo.sectors.flatMap((s, i) =>
+    ordered[i].readers.map((r, j) => {
+      const p = s.readers[j];
+      const box = { position: 'absolute', left: px(p.x) + M - av / 2, top: py(p.y) + LT - av / 2, width: av, height: av, borderRadius: '50%' };
+      const src = avatarData(r.handle);
+      return src
+        ? img(src, { ...box, objectFit: 'cover' })
+        : h('div', { ...box, backgroundImage: avatarTint(r.handle), alignItems: 'center', justifyContent: 'center', fontSize: Math.round(av * 0.38), fontWeight: 700, color: '#0A0A0B' }, initials(r.name, r.handle));
+    }),
+  );
+  const chart = h(
+    'div',
+    { position: 'relative', width: PW + 2 * M, height: PH + LT, flexShrink: 0 },
+    img(`data:image/svg+xml;base64,${Buffer.from(chartSvg).toString('base64')}`, { position: 'absolute', left: M, top: LT, width: PW, height: PH }),
+    ...labels,
+    ...faces,
+  );
+  return png(
+    frame(
+      h(
+        'div',
+        { justifyContent: 'space-between', alignItems: 'flex-start' },
+        h('div', { fontSize: 56, fontWeight: 700, letterSpacing: '-0.035em', lineHeight: 1, maxWidth: 700 }, d.title),
+        h('div', { flexDirection: 'column', alignItems: 'flex-end', gap: 10 }, img(logo, { width: LOGO_W, height: LOGO_H }), h('div', { fontFamily: 'Geist Mono', fontSize: 17, color: C.faint }, debateLink(d))),
+      ),
+      h('div', { flex: 1, alignItems: 'flex-end', justifyContent: 'center' }, chart),
     ),
   );
 }
