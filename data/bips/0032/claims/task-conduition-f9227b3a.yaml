@@ -1,0 +1,27 @@
+id: task-conduition-f9227b3a
+bip: 32
+kind: task
+status: addressed
+area: engineering
+part_of: post-quantum bip-86 recovery
+statement: Support aggregating the per-signer BIP 32 hardened-derivation proofs
+  into a single proof, so rescuing MuSig2 keys stays efficient for larger
+  groups.
+subject:
+  name: conduition
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/HGkQFMrHgWdd2wMH_rfcA_TrpBdZOqINcFWSamzCvVvtfh_gu7-tH86u1ufHKDftQrKfrY1h5AaJuhf24PPz2ZN4a6rUdpvMva4Y_tHY2Ek=@proton.me/
+  type: mailing-list
+  title: Post-Quantum BIP-86 Recovery via zk-STARK Proof of BIP-32 Seed Knowledge
+  date: 2026-04-17
+  retrieved: 2026-12-21
+  quote: Though you'd need one separate proof for every signer in the MuSig group,
+    so it'd probably be wise to aggregate the proofs together, especially for
+    larger groups.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null

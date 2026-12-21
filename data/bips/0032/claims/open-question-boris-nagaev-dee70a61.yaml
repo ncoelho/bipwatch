@@ -1,0 +1,27 @@
+id: open-question-boris-nagaev-dee70a61
+bip: 32
+kind: open-question
+status: open
+area: research
+part_of: post-quantum bip-86 recovery
+statement: Work out whether the zk-STARK proof of BIP-32 seed knowledge can be
+  extended to rescue MuSig2 and FROST outputs, and give a concrete proof
+  statement for each.
+subject:
+  name: Boris Nagaev
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/2482176b-1ad7-4216-b1e7-2c03265425een@googlegroups.com/
+  type: mailing-list
+  title: Post-Quantum BIP-86 Recovery via zk-STARK Proof of BIP-32 Seed Knowledge
+  date: 2026-04-15
+  retrieved: 2026-12-21
+  quote: Does this idea extend to MuSig2 or FROST outputs, assuming the relevant
+    parties cooperate during proving (or use some MPC) and collectively know the
+    underlying seeds / secret material?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null

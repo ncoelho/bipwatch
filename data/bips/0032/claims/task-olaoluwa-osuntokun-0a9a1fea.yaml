@@ -1,0 +1,26 @@
+id: task-olaoluwa-osuntokun-0a9a1fea
+bip: 32
+kind: task
+status: addressed
+area: engineering
+part_of: post-quantum bip-86 recovery
+statement: Bind the zk-STARK seed-knowledge recovery proof to a specific
+  spending transaction (wtxid/sighash) so it cannot be replayed.
+subject:
+  name: Olaoluwa Osuntokun
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAO3Pvs8ORzYxaNfDZUHdcuimN7NS5ce-Xz0cUa92=GnhMdD8gg@mail.gmail.com/
+  type: mailing-list
+  title: Post-Quantum BIP-86 Recovery via zk-STARK Proof of BIP-32 Seed Knowledge
+  date: 2026-04-29
+  retrieved: 2026-12-21
+  quote: |-
+    it would be straight forward to bind the proof to a given
+    wtxid/sighash.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null
