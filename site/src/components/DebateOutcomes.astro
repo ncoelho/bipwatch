@@ -11,6 +11,12 @@ import { day, handles, shortHandles, split, successor } from '../lib/debates.ts'
 import { VERDICT_LOOK, scorecard, type ApproachLite } from '../lib/walkthrough.ts';
 import type { PathDef } from '../lib/playground.ts';
 
+// One icon per proposal, by its id (site/src/assets/approach-icons/<id>.svg).
+const ICONS = Object.fromEntries(
+  Object.entries(import.meta.glob<string>('../assets/approach-icons/*.svg', { eager: true, query: '?url', import: 'default' }))
+    .map(([path, url]) => [path.split('/').pop()!.replace(/\.svg$/, ''), url]),
+);
+
 interface Props { debate: Debate; stances: DebateStance[]; order: Debate['approaches']; headingId: string }
 const { debate: d, stances, order, headingId } = Astro.props;
 const paths = new Map((d.playground?.paths ?? []).map((p) => [p.key, p as PathDef]));
@@ -73,7 +79,7 @@ const id = `oc-${d.slug}`;
       <tbody>
         {rows.map((r) => [r, quiet(r)] as const).map(([{ a, mine, people, next, out }, q]) => (
           <tr class:list={{ replaced: !!next, more: q }}>
-            <th scope="row"><a class="nm" href={`#a-${a.id}`}>{a.name}</a><span class="by" title={handles(a.by)}>{shortHandles(a.by)} · {day(a.date)}{next && <> · replaced by {next.name}</>}</span></th>
+            <th scope="row"><div class="pname">{ICONS[a.id] ? <img class="ic" src={ICONS[a.id]} alt="" width="32" height="32" /> : <span class="ic" />}<div><a class="nm" href={`#a-${a.id}`}>{a.name}</a><span class="by" title={handles(a.by)}>{shortHandles(a.by)} · {day(a.date)}{next && <> · replaced by {next.name}</>}</span></div></div></th>
             <td data-l="secp256k1 alone">{scale('secp256k1', a)}</td>
             <td data-l="Bigger curve">{curve(a)}</td>
             <td class="out">
@@ -140,6 +146,9 @@ const id = `oc-${d.slug}`;
   .nm { color: var(--fg); font-size: 18px; font-weight: 500; letter-spacing: -.02em; text-decoration: none; }
   .nm::after { content: ''; position: absolute; inset: 0; }
   tbody tr { position: relative; }
+  .pname { display: flex; align-items: center; gap: 14px; }
+  .ic { flex: none; width: 32px; height: 32px; }
+  .replaced .ic { opacity: .5; }
   .by { display: block; margin-top: 3px; font-size: 12.5px; color: var(--muted); }
   .replaced .nm, .replaced td { color: var(--muted); }
   .chip { height: 24px; padding: 0 10px; align-items: center; border-radius: 999px; font: 500 12px var(--mono); white-space: nowrap; letter-spacing: -.02em; }
