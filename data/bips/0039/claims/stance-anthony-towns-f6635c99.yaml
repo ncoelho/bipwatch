@@ -1,0 +1,30 @@
+id: stance-anthony-towns-f6635c99
+bip: 39
+kind: stance
+stance: nack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2184
+  title: "BIP-39: Add shortcomings section, drop comments headers."
+statement: Anthony Towns opposed the suggestion to remove the non-English
+  wordlists from BIP 39, because that would hurt compatibility with old
+  mnemonics created in other languages. Instead, he reworded the text to
+  emphasise focusing on the English wordlist.
+subject:
+  name: Anthony Towns
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2184#discussion_r3334627092
+  type: github
+  title: "BIP-39: Add shortcomings section, drop comments headers."
+  date: 2026-06-01
+  retrieved: 2026-12-21
+  quote: Removing the wordlists seems like it would be annoying for anyone trying
+    to be compatible with old mnemonics that were created with different
+    languages.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null
