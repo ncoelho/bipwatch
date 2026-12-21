@@ -2,7 +2,7 @@
 # Written by the share form; not counted in the debate's positions.
 id: x-civilbtcsaver
 debate: ecc-break
-approach: waystone
+approach: hashstone
 handle: "CivilBtcSaver"
 name: "Bitcoin Is Property"
 avatar: "https://pbs.twimg.com/profile_images/1579565182057172992/dHDOiT3B_normal.jpg"
@@ -12,6 +12,6 @@ post:
   date: 2026-12-21
 provenance:
   method: x-post
-  submitted_at: "2026-12-21T14:38:07Z"
-  checked_at: "2026-12-21T14:38:07Z"
+  submitted_at: "2026-12-21T17:51:39Z"
+  checked_at: "2026-12-21T17:51:39Z"
   reviewed_by: null
