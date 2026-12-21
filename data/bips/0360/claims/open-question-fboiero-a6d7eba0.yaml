@@ -1,0 +1,25 @@
+id: open-question-fboiero-a6d7eba0
+bip: 360
+kind: open-question
+status: open
+area: writing
+statement: Decide whether the BIP's new 'Empty leaf scripts' security section
+  should tell wallets to reject empty leaves unless explicitly asked, or be
+  reduced to the empty-leaf hash constant and the facts without wallet policy.
+subject:
+  name: fboiero
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2420#issuecomment-7897818165
+  type: github
+  title: "BIP360: allow empty leaf scripts in the reference implementation"
+  date: 2026-12-21
+  retrieved: 2026-12-21
+  quote: If you would rather keep the BIP free of wallet policy, I can reduce the
+    section to the constant and the facts.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null

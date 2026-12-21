@@ -1,0 +1,28 @@
+id: objection-jonas-schnelli-51da2ba5
+bip: 360
+kind: objection
+status: open
+area: design
+part_of: hashstone
+statement: Resolve the objection that Hashstone permits standalone
+  secp256k1-only leaves inside bc1z (P2MR) outputs. Jonas Schnelli argues this
+  lowers the minimum security guarantee of the new output type, and that bc1z
+  should instead require a stronger baseline such as P-521/SHRINCS.
+subject:
+  name: Jonas Schnelli
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/28
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-20
+  retrieved: 2026-12-21
+  quote: allowing potentially broken standalone k1 leaves inside bc1z,…
+    effectively shipping a cryptographic fix that isn't actually a fix in all
+    cases,…isn't a tradeoff worth making.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null
