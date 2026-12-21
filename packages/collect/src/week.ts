@@ -72,9 +72,13 @@ export async function weekData(db: pg.Pool, bipsDir: string, to = new Date(), tr
   const commits = Number((await git(bipsDir, 'rev-list', '--count', '--no-merges', `--since=${since}`, 'origin/master')).trim());
 
   // Latest stored version of every bitcoin/bips pull request.
-  const { rows: prs } = await db.query<{ b: { number: number; title: string; url: string; state: string; created_at: string; merged_at: string | null; labels: string[]; files: string[]; kind: string } }>(
-    `SELECT b FROM (SELECT DISTINCT ON (external_id) body::jsonb AS b FROM raw_items
-       WHERE source = 'github' AND external_id ~ '^bitcoin/bips#[0-9]+$' ORDER BY external_id, id DESC) x
+  const { rows: prs } = await db.query<{ b: { number: number; title: string; url: string; state: string; created_at: string; merged_at: string | null; labels: string[]; files: string[] } }>(
+    // Only the fields used here: the stored record also has the description and
+    // every review, about five times the size, and this runs on every build.
+    `SELECT jsonb_build_object('number', b->'number', 'title', b->'title', 'url', b->'url', 'state', b->'state',
+              'created_at', b->'created_at', 'merged_at', b->'merged_at', 'labels', b->'labels', 'files', b->'files') AS b
+       FROM (SELECT DISTINCT ON (external_id) body::jsonb AS b FROM raw_items
+              WHERE source = 'github' AND external_id ~ '^bitcoin/bips#[0-9]+$' ORDER BY external_id, id DESC) x
       WHERE b->>'kind' = 'pr'`,
   );
   const bipsOf = (p: { title: string; files: string[] }) => [

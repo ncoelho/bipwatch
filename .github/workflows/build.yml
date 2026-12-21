@@ -21,18 +21,41 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
-      # data/freshness.json feeds the "Sources" section and /api/freshness.json.
-      # Without the secret the site builds without it.
-      - name: Export collector freshness
+      # The archive exports (Sources, PR states, the week, activity, the chain
+      # period) come from Neon, whose free plan allows 5 GB of transfer a
+      # month. Only the scheduled and manual builds read Neon and cache what
+      # they wrote; a build after a merge reuses the newest cached copy, which
+      # is at most about six hours old. With no cached copy it reads Neon.
+      # Every build restores the copy first, so a build whose Neon read fails
+      # keeps the last files instead of none.
+      - name: Restore the archive exports
+        id: exports
+        uses: actions/cache/restore@v5
+        with:
+          key: archive-exports-none
+          restore-keys: archive-exports-
+          path: |
+            data/freshness.json
+            data/generated/github-prs.json
+            data/generated/week.json
+            data/generated/ideas-activity.json
+            data/generated/chain-period.json
+            data/generated/spec-history
+      - name: Choose whether to read Neon
         env:
+          REUSED: ${{ steps.exports.outputs.cache-matched-key }}
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: |
-          if [ -n "$DATABASE_URL" ]; then
-            npm run freshness -- --export data/freshness.json --no-fail
+          if [ -n "$REUSED" ] && [ "$GITHUB_EVENT_NAME" = push ]; then
+            echo "Reusing $REUSED; not reading Neon."
+          elif [ -n "$DATABASE_URL" ]; then
+            echo "READ_NEON=true" >> "$GITHUB_ENV"
           fi
-      # prebuild writes data/generated/ (npm run site-exports): spec history
-      # from this clone, PR labels and states from the archive. Without the
-      # clone or the secret the pages build without them.
+      # prebuild writes data/freshness.json (the "Sources" section and
+      # /api/freshness.json) and data/generated/ (npm run site-exports): spec
+      # history from this clone, PR labels and states from the archive.
+      # Without the clone or the database the pages build without them, or
+      # with the reused copies.
       - name: Fetch bitcoin/bips history
         run: git clone --no-checkout https://github.com/bitcoin/bips.git ../bips
       # The "Share your opinion" button on debate pages shows only when the
@@ -41,9 +64,21 @@ jobs:
       # functions/api/sentiment.ts).
       - name: Build
         env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DATABASE_URL: ${{ env.READ_NEON == 'true' && secrets.DATABASE_URL || '' }}
           PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
         run: npm run build
+      - name: Cache the archive exports
+        if: env.READ_NEON == 'true' && github.event_name != 'push'
+        uses: actions/cache/save@v5
+        with:
+          key: archive-exports-${{ github.run_id }}
+          path: |
+            data/freshness.json
+            data/generated/github-prs.json
+            data/generated/week.json
+            data/generated/ideas-activity.json
+            data/generated/chain-period.json
+            data/generated/spec-history
       - uses: actions/upload-artifact@v7
         with:
           name: site
