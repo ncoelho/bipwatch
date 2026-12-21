@@ -1,0 +1,29 @@
+id: open-question-conduition-f3e4f0a0
+bip: 32
+kind: open-question
+status: open
+area: research
+part_of: post-quantum bip-86 recovery
+statement: Determine whether letting the prover supply precomputed SHA512
+  midstates (instead of proving the chaincode-keyed HMAC compressions
+  in-circuit) weakens the soundness of the zk-STARK proof of BIP32 hardened
+  derivation.
+subject:
+  name: conduition
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/MIvoK2GkNbJJsK2fXOzHNffNuJGsnNnMpTgQczthUnChXesJMxi249BDV6b5DkIQfvGpBNgDdp5qATbc1tGsUWPHXraBwaosU4Y_09m5pLY=@proton.me/
+  type: mailing-list
+  title: Post-Quantum BIP-86 Recovery via zk-STARK Proof of BIP-32 Seed Knowledge
+  date: 2026-04-08
+  retrieved: 2026-12-21
+  quote: The tradeoff is that this permits malicious provers the flexibility of
+    choosing their starting midstates (though hash input length can be fixed at
+    192 bytes). I'm not entirely sure if this meaningfully weakens the
+    verifier's soundness.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null

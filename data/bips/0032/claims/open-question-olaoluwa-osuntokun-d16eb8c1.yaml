@@ -1,0 +1,27 @@
+id: open-question-olaoluwa-osuntokun-d16eb8c1
+bip: 32
+kind: open-question
+status: open
+area: design
+part_of: post-quantum bip-86 recovery
+statement: Decide whether the proof-aggregation claim tree should switch to a
+  Sparse Merkle Tree or a Merkle Mountain Range, so that incremental aggregation
+  no longer makes inclusion proofs grow.
+subject:
+  name: Olaoluwa Osuntokun
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAO3Pvs-ToXzNDRUa3ZtnEz2t1CN-nPG-8Xt5wNmRE+R6Dy1fVQ@mail.gmail.com/
+  type: mailing-list
+  title: Post-Quantum BIP-86 Recovery via zk-STARK Proof of BIP-32 Seed Knowledge
+  date: 2026-04-29
+  retrieved: 2026-12-21
+  quote: I sketched out two alternative approaches in the repo, namely
+    consideration of switching to either a Sparse Merkle Tree (SMT), or a Merkle
+    Mountain Range (MMR)
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null

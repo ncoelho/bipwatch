@@ -1,0 +1,28 @@
+id: objection-alex-708fa812
+bip: 32
+kind: objection
+status: open
+area: design
+part_of: post-quantum bip-86 recovery
+statement: Address the concern that putting a large zk-STARK verifier, tied to a
+  specific CPU-architecture VM, into consensus adds too much complexity and
+  attack surface to ever be adopted.
+subject:
+  name: Alex
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/bd1f1379-fffa-4a93-a747-c449c2f7265cn@googlegroups.com/
+  type: mailing-list
+  title: Post-Quantum BIP-86 Recovery via zk-STARK Proof of BIP-32 Seed Knowledge
+  date: 2026-04-10
+  retrieved: 2026-12-21
+  quote: |-
+    a multi-million line VM tied to a specific 
+    CPU architecture is absolutely never going to land in Bitcoin just from its 
+    sheer complexity and attack surface it introduces
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null

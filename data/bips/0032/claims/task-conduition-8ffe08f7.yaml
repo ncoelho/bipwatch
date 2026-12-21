@@ -1,0 +1,28 @@
+id: task-conduition-8ffe08f7
+bip: 32
+kind: task
+status: open
+area: research
+part_of: post-quantum bip-86 recovery
+statement: Estimate how much of the Bitcoin supply could be rescued only by
+  hashed-address proofs and not by BIP32 proofs, by indexing P2PKH UTXOs
+  received before BIP32 was published and counting how many still have hidden
+  public keys.
+subject:
+  name: conduition
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/YmXg6QUwLlLB7hYkqL9AnexCHy70dFPVZSZ2GyGrGPlEBna4gc1ZlaHptaVzsVAcEh7gadakxHXTk6CJDZfQ-9Ycjg4BI77qttmgaP1LWtc=@proton.me/
+  type: mailing-list
+  title: Post-Quantum BIP-86 Recovery via zk-STARK Proof of BIP-32 Seed Knowledge
+  date: 2026-04-14
+  retrieved: 2026-12-21
+  quote: I suppose one could estimate by indexing all the P2PKH UTXOs received
+    before BIP32 was published, and counting what portion of them still have
+    (probably) hidden public keys.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null

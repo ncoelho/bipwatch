@@ -1,0 +1,28 @@
+id: task-olaoluwa-osuntokun-762ed342
+bip: 32
+kind: task
+status: open
+area: engineering
+part_of: post-quantum bip-86 recovery
+statement: Build an aggregated proof that composes a merkle tree of individual
+  seed-knowledge statements, so a single proof in a block covers all claims.
+subject:
+  name: Olaoluwa Osuntokun
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAO3Pvs8c1T-5aYqHGp3mc3Mt1TxMBCKzxorBAx3eVpyk0awqUg@mail.gmail.com/
+  type: mailing-list
+  title: Post-Quantum BIP-86 Recovery via zk-STARK Proof of BIP-32 Seed Knowledge
+  date: 2026-04-09
+  retrieved: 2026-12-21
+  quote: |-
+    I added some sketch notes to the repo re constructing an aggregated proof
+    via
+    composition of a merkle tree of individual statements (would enable a single
+    proof in a block for all the statements)
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null

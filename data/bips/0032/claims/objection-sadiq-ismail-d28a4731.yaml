@@ -1,0 +1,26 @@
+id: objection-sadiq-ismail-d28a4731
+bip: 32
+kind: objection
+status: open
+area: design
+part_of: post-quantum bip-86 recovery
+statement: Bind the zk-STARK proof of BIP-32 seed knowledge to the spending
+  transaction and the input being spent, so an observer cannot replay it to
+  redirect the same UTXO.
+subject:
+  name: sadiq Ismail
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/02378fd1-17a4-47aa-89fa-ee87626def65n@googlegroups.com/
+  type: mailing-list
+  title: Post-Quantum BIP-86 Recovery via zk-STARK Proof of BIP-32 Seed Knowledge
+  date: 2026-04-13
+  retrieved: 2026-12-21
+  quote: The zk-STARK proof? or this mechanism should definitely be bound to the
+    spending transaction and the input being spent.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null
