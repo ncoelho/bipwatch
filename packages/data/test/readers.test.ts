@@ -189,6 +189,22 @@ describe('handleSentiment', () => {
     expect(file.provenance).toEqual({ method: 'x-post', submitted_at: '2026-12-17T14:00:00Z', checked_at: '2026-12-17T14:00:00Z', reviewed_by: null });
   });
 
+  it('asks the X API for a picture on submit only, when the post brought none', async () => {
+    const asked: string[] = [];
+    const avatar = async (h: string) => (asked.push(h), 'https://pbs.twimg.com/profile_images/9/x_normal.jpg');
+    const check = await handleSentiment(req(), deps({ avatar }));
+    expect(check).toMatchObject({ ok: true, reader: { avatar: null } });
+    expect(asked).toEqual([]);
+    opened.length = 0;
+    const res = await handleSentiment(req({ mode: 'submit', turnstile: 'good' }), deps({ avatar }));
+    expect(res).toMatchObject({ ok: true, reader: { avatar: 'https://pbs.twimg.com/profile_images/9/x_normal.jpg' } });
+    expect(asked).toEqual(['HodlNode']);
+    expect(parse(opened[0].content).avatar).toBe('https://pbs.twimg.com/profile_images/9/x_normal.jpg');
+    // A failed lookup still adds the reader, with initials.
+    const failed = await handleSentiment(req({ mode: 'submit', turnstile: 'good' }), deps({ avatar: async () => { throw new Error('down'); } }));
+    expect(failed).toMatchObject({ ok: true, reader: { avatar: null } });
+  });
+
   it('refuses with words a reader understands', async () => {
     const err = async (r: ReturnType<typeof req>, d = deps()) => {
       const res = await handleSentiment(r, d);

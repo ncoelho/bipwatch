@@ -8,12 +8,14 @@
  *   GITHUB_APP_ID, GITHUB_APP_PRIVATE_KEY  the App that opens the pull requests
  *   GITHUB_REPO                            owner/name (default ncoelho/bipwatch)
  *   TURNSTILE_SECRET                       Turnstile's secret key
+ *   X_BEARER_TOKEN                         optional: paid X API, for the reader's picture
  *   SENTIMENT_KV                           optional KV binding: per-IP rate limit
  *   SENTIMENT_DRY_RUN = "1"                check and answer, but open nothing
  */
 import { installationToken, openEntryPr } from '../../packages/data/src/github-app.ts';
 import { SENTIMENT_MESSAGE, handleSentiment, parseSentimentRequest, type SentimentDebate, type SentimentResponse } from '../../packages/data/src/sentiment-api.ts';
 import { fetchXPost } from '../../packages/data/src/x-post.ts';
+import { fetchXAvatar } from '../../packages/data/src/x-user.ts';
 
 interface KV {
   get(key: string): Promise<string | null>;
@@ -25,6 +27,7 @@ interface Env {
   GITHUB_APP_PRIVATE_KEY?: string;
   GITHUB_REPO?: string;
   TURNSTILE_SECRET?: string;
+  X_BEARER_TOKEN?: string;
   SENTIMENT_KV?: KV;
   SENTIMENT_DRY_RUN?: string;
 }
@@ -72,6 +75,15 @@ export async function onRequestPost({ request, env }: Ctx): Promise<Response> {
       return r.ok ? ((await r.json()) as SentimentDebate) : null;
     },
     post: (id, handle) => fetchXPost(id, handle),
+    ...(env.X_BEARER_TOKEN
+      ? {
+          avatar: async (handle: string) => {
+            const a = await fetchXAvatar(handle, env.X_BEARER_TOKEN!);
+            if (!a.ok) console.error('sentiment: X picture lookup failed:', a.error);
+            return a.ok ? a.avatar : null;
+          },
+        }
+      : {}),
     human: async (token) => {
       if (dry && !env.TURNSTILE_SECRET) return true;
       const form = new FormData();
