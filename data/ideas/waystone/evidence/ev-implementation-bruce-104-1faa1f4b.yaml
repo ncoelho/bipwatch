@@ -1,0 +1,17 @@
+id: ev-implementation-bruce-104-1faa1f4b
+idea: waystone
+kind: implementation
+note: bruce-104 reports publishing a Waystone regtest fixture in which payments
+  were signed through a modified Gorilla wallet and a separate C++ reference
+  implementation, then mined on regtest.
+by: bruce-104
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/130
+  date: 2026-12-20
+  quote: The first payment was signed through a modified Gorilla wallet. The
+    second used the same restored 10,001-sat output with a different
+    destination, and was signed by a separate C++ reference implementation.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null

@@ -1,0 +1,22 @@
+slug: bip-q-day-block-history-as-second-factor
+name: "BIP Q-Day: block history as second factor"
+summary: An opt-in output that needs both a conventional signature and a payment-specific second-factor authorization recorded on chain before its secret is revealed, with the secret's validity tied to block height. Registration is a standalone transaction or an OP_RETURN commitment.
+problem:
+  text: An attacker able to forge signatures could redirect payments from outputs protected only by elliptic-curve keys.
+  quote:
+    text: If an attacker could forge a Bitcoin signature, could Bitcoin’s own block history still help protect a payment?
+    by: Q-Day
+    url: https://delvingbitcoin.org/t/bip-q-day-discussion-draft-can-bitcoin-s-block-history-serve-as-a-second-factor/3758/1
+layer: consensus
+stage: proposed
+threads:
+  - https://delvingbitcoin.org/t/bip-q-day-discussion-draft-can-bitcoin-s-block-history-serve-as-a-second-factor/3758/1
+by:
+  - Q-Day
+date: 2026-12-16
+debate: ecc-break
+related_bips: []
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null

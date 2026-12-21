@@ -1,0 +1,17 @@
+id: ev-analysis-jeremy-b33b8098
+idea: scoped-authorization-delegation-cisa
+kind: analysis
+note: Sanket Kanjalkar argues that since delegation pays off when many coins
+  share key B, a leak of B compromises the whole group.
+by: jeremy
+source:
+  url: https://gnusha.org/pi/bitcoindev/d521cf77-2408-4165-b4be-21085153af87n@googlegroups.com/
+  date: 2026-12-19
+  quote: |-
+    delegation only pays off when many coins share the same B, so 
+    the natural design is one key for a whole group of coins. If B leaks, the 
+    whole group goes.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null
