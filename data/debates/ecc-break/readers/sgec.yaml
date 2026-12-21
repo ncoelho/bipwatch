@@ -1,0 +1,17 @@
+# Public sentiment: a reader's self-reported lean, from their post on X.
+# Written by the share form; not counted in the debate's positions.
+id: x-sgec
+debate: ecc-break
+approach: hashstone
+handle: "sgec"
+name: "Steve Crozier"
+avatar: "https://pbs.twimg.com/profile_images/1914783553143103491/dGoyk7es_normal.jpg"
+post:
+  url: "https://x.com/sgec/status/2135032630584475715"
+  text: "I just shared where I stand in the debate \"If the curve breaks\". Where do you stand? https://bipwatch.com/the-break"
+  date: 2026-12-21
+provenance:
+  method: x-post
+  submitted_at: "2026-12-21T15:21:22Z"
+  checked_at: "2026-12-21T15:21:22Z"
+  reviewed_by: null
