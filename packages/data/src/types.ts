@@ -440,6 +440,8 @@ export interface Debate {
     date: string;
     url: string;
     summary: string;
+    /** The proposal in one or two plain sentences, for the top of its card. */
+    short?: string;
     /** Parts people object to on their own; a stance names the ones it is about. */
     parts?: { id: string; label: string; text: string }[];
     /** A key from spectrum.positions. */

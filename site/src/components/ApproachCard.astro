@@ -1,0 +1,270 @@
+---
+// One proposal's card, opened as a modal from anywhere on the debate page
+// (DebatePage moves the article into the dialog). Top to bottom: icon, name
+// and lineage; the proposal in plain words; its design as a picture beside
+// what happens to a coin at each moment (tap a row for the proposal's own
+// words); the facts it differs on; where people stand; then the full
+// description and history, folded; and the links.
+import type { Debate, DebateStance } from '@bipwatch/data';
+import SentimentBar from './SentimentBar.astro';
+import { PATH_LEVEL, RECEPTION, carriedOver, day, handles, predecessor, split, successor } from '../lib/debates.ts';
+import { TRIPWIRE_WORDS, miniSvg, type ApproachLite } from '../lib/walkthrough.ts';
+import type { PathDef } from '../lib/playground.ts';
+import { approachIcon, approachTint } from '../lib/approach-icons.ts';
+
+interface Props { debate: Debate; approach: Debate['approaches'][number]; stances: DebateStance[]; allStances: DebateStance[]; minor?: boolean }
+const { debate: d, approach: a, stances, allStances, minor = false } = Astro.props;
+
+const icon = approachIcon(a.id);
+const next = successor(d, a);
+const prev = predecessor(d, a);
+const carried = prev ? carriedOver(allStances, prev.id, a.id) : null;
+
+// The picture: the coin, its paths and its Tripwire (lib/walkthrough.ts).
+const pg = a.playground;
+const paths = new Map((d.playground?.paths ?? []).map((p) => [p.key, p as PathDef]));
+const lite: ApproachLite | null = pg && d.playground ? { id: a.id, name: a.name, position: a.position, playground: { paths: pg.paths, tripwire: pg.tripwire } } : null;
+
+// What happens to a coin, one row per moment.
+const stages = (d.path_stages ?? []).filter((s) => a.path?.[s.key]);
+
+// The facts strip.
+const axis = (key: string) => d.axes.find((x) => x.key === key);
+const scale = (key: string) => {
+  const lv = a.levels?.[key];
+  return lv === undefined ? a.values[key] : axis(key)?.scale?.[lv] ?? a.values[key];
+};
+const curveNames = [...new Set((pg?.paths ?? []).map((k) => paths.get(k)).filter((p) => p && p.kind === 'curve' && !p.secp_only && !p.name.includes('+')).map((p) => p!.name))];
+const TRIPWIRE_SHORT: Record<string, string> = { none: 'None', all: 'For everyone', 'opt-in': 'Opt-in', delegated: 'Needs a hidden PQ key', vault: 'Built by wallets' };
+const facts = [
+  a.values.secp256k1 && { k: 'secp256k1 alone', v: scale('secp256k1') },
+  a.values.curve && { k: 'Bigger curve', v: curveNames.length ? curveNames.join(', ') : scale('curve') },
+  a.values.forks && { k: 'Soft forks', v: a.values.forks.split(/[;:,(]/)[0].trim() },
+  pg && { k: 'Tripwire', v: TRIPWIRE_SHORT[pg.tripwire] ?? pg.tripwire },
+].filter(Boolean) as { k: string; v: string }[];
+
+// Where people stand.
+const t = split(stances);
+const LEGEND: Record<string, (n: number) => string> = {
+  for: (n) => `${n} for`,
+  conditional: (n) => `${n} conditional`,
+  research: (n) => `${n} want${n === 1 ? 's' : ''} more research`,
+  'against-part': (n) => `${n} object${n === 1 ? 's' : ''} to a part`,
+  against: (n) => `${n} against the whole`,
+};
+const partLabel = new Map((a.parts ?? []).map((p) => [p.id, p.label]));
+const objections = [...t.against.objections]
+  .filter(([k]) => k === 'whole' || partLabel.has(k))
+  .sort((x, y) => y[1] - x[1] || Number(x[0] === 'whole') - Number(y[0] === 'whole'))
+  .map(([k, n]) => ({ label: k === 'whole' ? 'The whole approach' : partLabel.get(k)!, n }));
+const main = objections[0];
+
+const stepAt = d.walkthrough?.steps.findIndex((s) => s.scene.kind === 'coin' && 'approach' in s.scene && s.scene.approach === a.id) ?? -1;
+const positionLabel = d.spectrum.positions.find((p) => p.key === a.position)?.label ?? a.position;
+---
+<article class:list={['approach', { minor, replaced: !!next }]} id={`a-${a.id}`}>
+  <header class="chead">
+    {icon && <span class="ic" style={approachTint(a.id)}><Fragment set:html={icon} /></span>}
+    <div class="ct">
+      <h3 id={`a-${a.id}-h`}>{a.name}</h3>
+      <p class="meta">
+        <span title={handles(a.by)}>{a.by.length > 2 ? `${a.by[0]} and ${a.by.length - 1} others` : a.by.join(' and ')}</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span>{day(a.date)}</span>
+        {prev && <><span class="sep" aria-hidden="true">·</span><a class="lpill" href={`#a-${prev.id}`}>Revises {prev.name} →</a></>}
+        {next && <><span class="sep" aria-hidden="true">·</span><a class="lpill" href={`#a-${next.id}`}>Replaced by {next.name} →</a></>}
+      </p>
+    </div>
+  </header>
+
+  <p class="lede">{a.short ?? a.summary}</p>
+
+  {(lite || stages.length > 0) && (
+    <div class:list={['design', { one: !lite || !stages.length }]}>
+      {lite && (
+        <figure class="pic">
+          <Fragment set:html={miniSvg(lite, paths, `card-${a.id}`)} />
+          <figcaption>{TRIPWIRE_WORDS[pg!.tripwire]}</figcaption>
+        </figure>
+      )}
+      {stages.length > 0 && (
+        <div class="coin">
+          <p class="h">What happens to a coin</p>
+          {stages.map((s) => {
+            const st = a.path![s.key];
+            return (
+              <details class:list={['row', st.level]}>
+                <summary>
+                  <span class="dot" aria-hidden="true"></span>
+                  <span class="rt"><span class="lab">{s.label}</span><span class="tx">{st.short ?? st.text}</span></span>
+                  <span class="lv">{PATH_LEVEL[st.level]}</span>
+                  <svg class="chev" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+                </summary>
+                <div class="say">
+                  {st.short && <p>{st.text}</p>}
+                  {st.quote && <blockquote><p>“{st.quote.text}”</p><footer><a href={st.quote.url} rel="noopener">{st.quote.by} ↗</a></footer></blockquote>}
+                  {st.note && <p class="note">{st.note}</p>}
+                </div>
+              </details>
+            );
+          })}
+          <p class="hint">Tap a row for the proposal's own words.</p>
+        </div>
+      )}
+    </div>
+  )}
+
+  {facts.length > 0 && (
+    <dl class="facts">
+      {facts.map((f) => <div><dt>{f.k}</dt><dd>{f.v}</dd></div>)}
+    </dl>
+  )}
+
+  <section class="people" aria-label="Where people stand">
+    {t.people > 0 ? (
+      <>
+        <div class="ph"><p class="h">Where people stand</p><span class="n">{t.people} {t.people === 1 ? 'person' : 'people'}</span></div>
+        <SentimentBar stances={stances} bare />
+        <ul class="legend">
+          {t.groups.filter((g) => g.n > 0).map((g) => <li class={g.cls}><span class:list={['sw', { ring: g.key === 'against-part' }]}></span>{LEGEND[g.key]?.(g.n) ?? `${g.n} ${g.key}`}</li>)}
+        </ul>
+        {main && (
+          <details class="obj">
+            <summary>
+              <span>Main objection: <strong>{main.label}</strong></span>
+              <span class="of">{main.n} of {t.against.n}</span>
+              {objections.length > 1 && <span class="all">All {objections.length} objections →</span>}
+            </summary>
+            {objections.length > 1 && (
+              <ul class="objs">
+                {objections.map((o) => <li><span>{o.label}</span><span class="of">{o.n}</span></li>)}
+              </ul>
+            )}
+            {objections.length > 1 && <p class="hint">One person can object to more than one part.</p>}
+          </details>
+        )}
+      </>
+    ) : (
+      <p class="recv"><span class={`pill ${RECEPTION[a.reception].cls}`}>{RECEPTION[a.reception].label}</span> <span class="muted">{a.reception_note}</span></p>
+    )}
+  </section>
+
+  <details class="full">
+    <summary><svg class="chev" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 4l4 4-4 4" /></svg>Full description and history</summary>
+    <div class="fbody">
+      <p>{a.summary}</p>
+      <p class="muted">Proposed by {handles(a.by)} on {day(a.date)}{a.by_note && <>. {a.by_note.replace(/\.$/, '')}</>}. On the spectrum: {positionLabel}.</p>
+      {next && <p class="lineage"><strong>Replaced by <a href={`#a-${next.id}`}>{next.name}</a> on {day(a.superseded_by!.date)}.</strong> Its authors revised it; the positions here are on this earlier version.</p>}
+      {prev && carried && <p class="lineage">Revises the <a href={`#a-${prev.id}`}>{prev.name}</a> of {day(prev.date)}.{carried.both > 0 && <> Of the {carried.before} people with a position on that version, {carried.both} have taken one on this: {carried.nowFor} for it{carried.wasAgainst > 0 && <>, {carried.wasAgainstNowFor} of the {carried.wasAgainst} who had objected</>}.</>}</p>}
+      {t.people > 0 && <p class="muted">How the replies read: {a.reception_note}</p>}
+    </div>
+  </details>
+
+  <footer class="cfoot">
+    <a class="read" href={a.url} rel="noopener">Read the proposal ↗</a>
+    {d.walkthrough && stepAt >= 0 && <a class="go" href={`?step=${stepAt + 1}#walkthrough`}>See it step by step →</a>}
+  </footer>
+</article>
+
+<style>
+  .approach { scroll-margin-top: 24px; display: flex; flex-direction: column; gap: 24px; padding: 28px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 18px; }
+  .approach:target { border-color: var(--accent); }
+  .approach p { margin: 0; }
+
+  .chead { display: flex; align-items: center; gap: 16px; padding-right: 56px; }
+  .ic { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; background: var(--card); }
+  .ic :global(svg) { display: block; width: 32px; height: 32px; }
+  .ic :global([stroke-width]) { stroke-width: 1.6; }
+  .replaced .ic { opacity: .55; }
+  .ct { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  h3 { margin: 0; font-size: clamp(26px, 3.4vw, 34px); line-height: 1.05; letter-spacing: -.03em; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 14px; color: var(--muted); }
+  .sep { color: var(--faint); }
+  .lpill { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px; background: var(--card); color: var(--fg); font-size: 13.5px; text-decoration: none; }
+  .lpill:hover { background: var(--hover); }
+
+  .lede { font-size: clamp(17px, 1.9vw, 20px); line-height: 1.45; color: var(--fg); letter-spacing: -.01em; max-width: 760px; }
+
+  .design { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+  .design.one { grid-template-columns: minmax(0, 1fr); }
+  .pic { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 20px 16px 18px; background: #0A0A0B; border: 1px solid var(--line); border-radius: 16px; }
+  .pic :global(.mini-svg) { display: block; width: 100%; max-width: 380px; height: auto; }
+  .pic figcaption { font-size: 14px; color: var(--fg-2); text-align: center; }
+
+  .h { font: 12px var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+  .coin { display: flex; flex-direction: column; }
+  .coin .h { padding: 4px 0 12px; border-bottom: 1px solid var(--line); }
+  .row { border-bottom: 1px solid var(--line); }
+  .row > summary { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto 16px; align-items: start; gap: 4px 14px; padding: 14px 0; cursor: pointer; list-style: none; }
+  .row > summary::-webkit-details-marker { display: none; }
+  .ok { --c: #59C3F0; } .owner { --c: #F5B342; } .off { --c: #FF8A5B; }
+  .dot { width: 12px; height: 12px; margin-top: 4px; border-radius: 50%; background: var(--c); }
+  .rt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .lab { font-size: 13.5px; color: var(--muted); }
+  .tx { font-size: 15.5px; line-height: 1.35; color: var(--fg); letter-spacing: -.01em; }
+  .lv { align-self: start; height: 26px; padding: 0 10px; display: inline-flex; align-items: center; border-radius: 999px; font: 500 12px var(--mono); white-space: nowrap; letter-spacing: -.02em; color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent); }
+  .chev { align-self: center; fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform 160ms ease; }
+  .row[open] .chev { transform: rotate(180deg); }
+  .row > summary:hover .tx { color: var(--link); }
+  .say { display: flex; flex-direction: column; gap: 8px; padding: 0 30px 16px 26px; font-size: 14px; color: var(--fg-2); }
+  blockquote { margin: 0; padding-left: 12px; border-left: 2px solid var(--line-strong); display: flex; flex-direction: column; gap: 4px; }
+  blockquote footer { font-size: 13px; }
+  .note { color: var(--muted); }
+  .hint { padding-top: 12px; font-size: 13px; color: var(--faint); }
+
+  .facts { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); background: var(--card); border-radius: 14px; overflow: hidden; }
+  .facts div { padding: 14px 18px; display: flex; flex-direction: column; gap: 4px; }
+  .facts div + div { border-left: 1px solid var(--line); }
+  .facts dt { font: 11.5px var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+  .facts dd { margin: 0; font-size: 16px; font-weight: 500; color: var(--fg); letter-spacing: -.02em; }
+
+  .people { display: flex; flex-direction: column; gap: 12px; }
+  .ph { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .n { font-size: 14px; color: var(--fg-2); }
+  .legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; color: var(--fg-2); }
+  .legend li { display: inline-flex; align-items: center; gap: 8px; }
+  .sw { width: 10px; height: 10px; border-radius: 50%; background: var(--st); }
+  .sw.ring { background: transparent; box-shadow: inset 0 0 0 2px var(--st); }
+  .obj { background: var(--card); border-radius: 14px; }
+  .obj > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; padding: 16px 18px; cursor: pointer; list-style: none; font-size: 15px; color: var(--fg); }
+  .obj > summary::-webkit-details-marker { display: none; }
+  .obj strong { font-weight: 600; }
+  .of { font: 500 13px var(--mono); color: #FF9A9D; white-space: nowrap; }
+  .all { grid-column: 1 / -1; font-size: 14px; color: var(--muted); }
+  .obj > summary:hover .all { color: var(--fg); }
+  .obj[open] .all { display: none; }
+  .objs { list-style: none; margin: 0; padding: 0 18px 4px; display: flex; flex-direction: column; }
+  .objs li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--fg-2); }
+  .obj .hint { padding: 4px 18px 14px; }
+  .recv { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; font-size: 14.5px; }
+
+  .full { border-top: 1px solid var(--line); }
+  .full > summary { display: flex; align-items: center; gap: 10px; padding: 16px 0 0; cursor: pointer; list-style: none; font-size: 15px; color: var(--fg-2); }
+  .full > summary::-webkit-details-marker { display: none; }
+  .full > summary:hover { color: var(--fg); }
+  .full[open] > summary .chev { transform: rotate(90deg); }
+  .fbody { display: flex; flex-direction: column; gap: 12px; padding: 14px 0 0 26px; font-size: 14.5px; line-height: 1.55; color: var(--fg-2); max-width: 760px; }
+  .lineage { padding: 10px 12px; border-left: 2px solid var(--line-strong); background: var(--inset); border-radius: 0 8px 8px 0; }
+  .lineage a { color: var(--fg); }
+
+  .cfoot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 -28px -28px; padding: 18px 28px; border-top: 1px solid var(--line); }
+  .read { font-size: 15px; }
+  .go { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 12px; background: var(--accent); color: #111; font-size: 15px; font-weight: 600; text-decoration: none; margin-left: auto; }
+  .go:hover { filter: brightness(1.08); }
+
+  .approach.minor { background: transparent; border: 1px dashed var(--line-strong); }
+  @media (prefers-reduced-motion: reduce) { .chev { transition: none; } }
+  @media (max-width: 760px) {
+    .approach { padding: 20px; gap: 20px; }
+    .chead { gap: 12px; padding-right: 48px; }
+    .ic { width: 48px; height: 48px; }
+    .ic :global(svg) { width: 28px; height: 28px; }
+    .design { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .facts div + div { border-left: 0; }
+    .facts div:nth-child(even) { border-left: 1px solid var(--line); }
+    .facts div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+    .cfoot { margin: 0 -20px -20px; padding: 14px 20px; }
+    .go { min-height: 44px; padding: 0 16px; }
+  }
+</style>

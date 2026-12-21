@@ -341,6 +341,7 @@ approaches:
     superseded_by: {approach: waystone, date: 2026-12-17}
     date: 2026-12-07
     url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/1
+    short: "SHRINCS as the base, P-521 for small signatures. Elliptic-curve spending is expected to switch off, by a Tripwire or a later fork."
     summary: >-
       A tree of scripts with SHRINCS as the permanent foundation and a P-521
       curve for small signatures while elliptic curves hold. Elliptic-curve
@@ -436,6 +437,7 @@ approaches:
     by_note: Posted by sipa as the revision of the Core 10 design; the post says "we" and names no co-authors.
     date: 2026-12-17
     url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/1
+    short: "Coins lock to P-521, SHRINCS or both. secp256k1 can be added on top, never used alone. Nothing ever switches off."
     summary: >-
       The Core 10 group's revision of their design. It drops the Tripwire and
       any expected switch-off. The new output type has one kind of script leaf,
@@ -541,6 +543,7 @@ approaches:
     superseded_by: {approach: hashstone, date: 2026-12-19}
     date: 2026-12-10
     url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/1
+    short: "The smallest change: SHRINCS as an opt-in extra. secp256k1 keeps working as today. No new curve, and nothing switches off."
     summary: >-
       The smallest change: the new output type plus a SHRINCS signature check,
       with plain secp256k1 still fully usable. Nothing is switched off and no
@@ -625,6 +628,7 @@ approaches:
     by_note: Posted by jamesob as Hashcover with P-521 added; the post says "we" and names no co-authors.
     date: 2026-12-19
     url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/1
+    short: "Hashcover plus P-521. secp256k1 still works on its own, with P-521 or SHRINCS as fallbacks. Nothing switches off."
     summary: >-
       Hashcover's authors added the P-521 curve. The new output type gets a
       SHRINCS check with its own opcode, and P-521 signatures are checked by
@@ -724,6 +728,7 @@ approaches:
     by_note: erickcestari proposed it in the Core 10 design's thread; 0300dbdd1b made the case for it in its own thread, and nothingmuch proposed the variants.
     date: 2026-12-09
     url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/122
+    short: "A Tripwire each coin chooses. When it trips, coins that opted in lose their elliptic-curve paths; the rest keep them."
     summary: >-
       Keeps a Tripwire but lets each output choose it, instead of making it
       mandatory. Variants include requiring several broken keys before it
@@ -796,6 +801,7 @@ approaches:
     by: [pyth]
     date: 2026-12-09
     url: https://delvingbitcoin.org/t/a-two-phases-approach-to-the-potential-cryptography-upgrade/3495/1
+    short: "Commit to new kinds of key now, check them later. A second soft fork turns the checks on only if a real threat appears."
     summary: >-
       First, a new output type that commits to new kinds of public key without
       checking them yet, while secp256k1 keeps spending. Second, a later soft
@@ -867,6 +873,7 @@ approaches:
     by: [sjors, pinheadmz]
     date: 2026-12-11
     url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/24
+    short: "Do the minimum now: a bigger curve in the new output type. Hash-based signatures wait for a later fork."
     summary: >-
       If the threat is a near-term break of elliptic curves rather than a
       quantum computer, do the minimum now: the new output type with a bigger
@@ -934,6 +941,7 @@ approaches:
     by: [dr-orlovsky]
     date: 2026-12-08
     url: https://delvingbitcoin.org/t/golditree-a-modular-non-coercive-soft-fork-proposal-for-hardening-bitcoin-cryptography-6-draft-bips-bip-54/3663/1
+    short: "A toolbox of opt-in signatures: SHRINCS, and Schnorr on Decaf448. Wallets choose what to trust. Nothing switches off."
     summary: >-
       A toolbox of opt-in signature checks, SHRINCS and Schnorr signatures on
       the Decaf448 curve instead of P-521, with no switch-off. Wallets choose
@@ -1009,6 +1017,7 @@ approaches:
     by: [moonsettler]
     date: 2026-12-14
     url: https://delvingbitcoin.org/t/hiding-pqc-delegation-in-ec-private-keys/3665/1
+    short: "Every key hides a post-quantum key. After the Tripwire, curve spends also need it, so coins that made the commitment keep working."
     summary: >-
       Every new key commits, hidden like a Taproot tweak, to a post-quantum
       public key. When the Tripwire trips, elliptic-curve spending is not
@@ -1065,6 +1074,7 @@ approaches:
     by: [light]
     date: 2026-12-15
     url: https://delvingbitcoin.org/t/tripwire-vault-an-application-layer-opt-in-mechanism-for-disabling-ecc-spending-paths/3698/1
+    short: "No Tripwire in consensus. Wallets build their own: a vault a watchtower sweeps to SHRINCS once the curve is broken."
     summary: >-
       No Tripwire in consensus; users who want one build it themselves. A vault
       is an output with three ways to spend: SHRINCS only, elliptic-curve only,

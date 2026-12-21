@@ -9,26 +9,8 @@ import type { Debate, DebateStance } from '@bipwatch/data';
 import { day, handles, shortHandles, split, successor } from '../lib/debates.ts';
 import { VERDICT_LOOK, scorecard, type ApproachLite } from '../lib/walkthrough.ts';
 import type { PathDef } from '../lib/playground.ts';
+import { approachIcon, approachTint } from '../lib/approach-icons.ts';
 
-// One icon per proposal, by its id (site/src/assets/approach-icons/<id>.svg),
-// drawn in white; inline, its white becomes the proposal's colour. Golditree
-// keeps its own two colours.
-const ICONS: Record<string, string> = Object.fromEntries(
-  Object.entries(import.meta.glob<string>('../assets/approach-icons/*.svg', { eager: true, query: '?raw', import: 'default' }))
-    .map(([path, svg]) => [
-      path.split('/').pop()!.replace(/\.svg$/, ''),
-      svg.replace('<svg ', '<svg aria-hidden="true" focusable="false" ').replace(/(stroke|fill)="white"/g, '$1="currentColor"'),
-    ]),
-);
-// Each proposal's hue: the icon at full colour on a soft tint of it.
-const HUE: Record<string, number> = {
-  waystone: 216, hashstone: 285, 'opt-in-tripwire': 160, 'curve-first': 352, 'simply-modernized': 36,
-  'two-phases': 62, 'tripwire-vault': 118, 'pq-delegation': 320, joint: 188, hashcover: 250,
-};
-const tint = (id: string) => {
-  const h = HUE[id];
-  return h === undefined ? '' : `color: hsl(${h} 80% 72%); background: hsl(${h} 70% 60% / .14)`;
-};
 
 interface Props { debate: Debate; stances: DebateStance[]; order: Debate['approaches']; headingId: string }
 const { debate: d, stances, order, headingId } = Astro.props;
@@ -91,7 +73,7 @@ const id = `oc-${d.slug}`;
       <tbody>
         {rows.map((r) => [r, quiet(r)] as const).map(([{ a, next, out }, q]) => (
           <tr class:list={{ replaced: !!next, more: q }}>
-            <th scope="row"><div class="pname"><span class="ic" style={tint(a.id)}>{ICONS[a.id] && <Fragment set:html={ICONS[a.id]} />}</span><div><a class="nm" href={`#a-${a.id}`}>{a.name}</a><span class="by" title={handles(a.by)}>{shortHandles(a.by)} · {day(a.date)}{next && <> · replaced by {next.name}</>}</span></div></div></th>
+            <th scope="row"><div class="pname"><span class="ic" style={approachTint(a.id)}>{approachIcon(a.id) && <Fragment set:html={approachIcon(a.id)} />}</span><div><a class="nm" href={`#a-${a.id}`}>{a.name}</a><span class="by" title={handles(a.by)}>{shortHandles(a.by)} · {day(a.date)}{next && <> · replaced by {next.name}</>}</span></div></div></th>
             <td data-l="secp256k1 alone">{scale('secp256k1', a)}</td>
             <td data-l="Bigger curve">{curve(a)}</td>
             <td class="out">

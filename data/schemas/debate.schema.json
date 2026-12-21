@@ -674,6 +674,11 @@
             "type": "string",
             "maxLength": 600
           },
+          "short": {
+            "type": "string",
+            "maxLength": 160,
+            "description": "The proposal in one or two plain sentences, for the top of its card."
+          },
           "parts": {
             "description": "The parts of the approach people object to on their own (for example a mandatory Tripwire), so an objection to one part is not shown as an objection to the whole. A stance names the parts it is about.",
             "type": "array",
