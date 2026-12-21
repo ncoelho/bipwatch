@@ -1,0 +1,125 @@
+---
+// The debate at a glance, beside the title: a half circle with one sector
+// per current approach (busiest in the middle), the debate's people as
+// dots inside the dashed line by their latest position, and readers who
+// shared which one they lean to as avatars outside it, then a line on who
+// leads and the button to share where you stand. The full, tappable
+// version is "Where people stand" further down (DebatePositions).
+import type { Debate, DebateReader, DebateStance } from '@bipwatch/data';
+import ReaderAvatar from './ReaderAvatar.astro';
+import { GROUP, GROUP_CLS, GROUP_ORDER, current, isPartial, split } from '../lib/debates.ts';
+import { STANCE_LABEL } from '../lib/view.ts';
+import { GEO, VIEW, at, centreOut, layout, pct } from '../lib/glance.ts';
+
+interface Props { debate: Debate; stances: DebateStance[]; ranked: Debate['approaches']; readers: DebateReader[] }
+const { debate: d, stances, ranked, readers } = Astro.props;
+const live = new Set(current(d).map((a) => a.id));
+const rows = ranked
+  .filter((a) => live.has(a.id))
+  .map((a) => {
+    const latest = [...split(stances.filter((s) => s.approach === a.id)).latest.values()]
+      .sort((x, y) => GROUP_ORDER.indexOf(GROUP[x.stance]) - GROUP_ORDER.indexOf(GROUP[y.stance]) || Number(isPartial(y)) - Number(isPartial(x)));
+    return { a, latest, readers: readers.filter((r) => r.approach === a.id) };
+  })
+  .filter((r) => r.latest.length || r.readers.length);
+const ordered = centreOut(rows);
+const geo = rows.length ? layout(ordered.map((r) => ({ id: r.a.id, people: r.latest.length, readers: r.readers.length }))) : null;
+
+const most = <T,>(xs: T[], n: (x: T) => number) => xs.reduce<T | undefined>((m, x) => (n(x) > (m ? n(m) : 0) ? x : m), undefined);
+const topFor = most(rows, (r) => r.latest.filter((s) => GROUP[s.stance] === 'for').length);
+const topRead = most(rows, (r) => r.readers.length);
+
+const dot = geo?.dot ?? 12;
+const av = geo?.avatar ?? 20;
+const label = (a: number) => {
+  const c = Math.cos(a);
+  return { ...at(a, GEO.outer + 12), anchor: c > 0.3 ? 'start' : c < -0.3 ? 'end' : 'middle' };
+};
+---
+{geo && (
+<aside class="glance" aria-label="Where people stand">
+  <div class="plot" style={`--av:${(av / VIEW.w) * 100}cqw`}>
+    <svg viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`} role="img" aria-labelledby="glance-t">
+      <title id="glance-t">{ordered.map(({ a, latest, readers: rs }) => `${a.name}: ${latest.length} ${latest.length === 1 ? 'person' : 'people'}${rs.length ? `, ${rs.length} ${rs.length === 1 ? 'reader' : 'readers'}` : ''}`).join('. ')}.</title>
+      <path class="arc" d={`M${GEO.cx - GEO.outer} ${GEO.cy} A${GEO.outer} ${GEO.outer} 0 0 1 ${GEO.cx + GEO.outer} ${GEO.cy}`} />
+      {readers.length > 0 && <path class="arc dash" d={`M${GEO.cx - GEO.dashed} ${GEO.cy} A${GEO.dashed} ${GEO.dashed} 0 0 1 ${GEO.cx + GEO.dashed} ${GEO.cy}`} />}
+      {geo.sectors.slice(1).map((s) => {
+        const p = at(s.from, GEO.inner + 22), q = at(s.from, GEO.outer);
+        return <line class="spoke" x1={p.x} y1={p.y} x2={q.x} y2={q.y} />;
+      })}
+      <circle class="hub" cx={GEO.cx} cy={GEO.cy} r="5" />
+      {geo.sectors.flatMap((s, i) => ordered[i].latest.map((st, j) => {
+        const p = s.people[j];
+        return (
+          <circle class:list={['dot', GROUP_CLS[GROUP[st.stance]], { part: isPartial(st) }]} cx={p.x} cy={p.y} r={isPartial(st) ? dot / 2 - 1 : dot / 2}>
+            <title>{st.subject.name}: {STANCE_LABEL[st.stance]}{isPartial(st) ? ' (a part)' : ''}</title>
+          </circle>
+        );
+      }))}
+    </svg>
+    {geo.sectors.map((s, i) => {
+      const { a } = ordered[i];
+      const l = label(s.mid);
+      const at2 = pct(l);
+      return <a href={`#a-${a.id}`} class:list={['lab', l.anchor]} style={`left:${at2.left}%;top:${at2.top}%`}>{a.name}</a>;
+    })}
+    {geo.sectors.flatMap((s, i) => ordered[i].readers.map((r, j) => {
+      const at2 = pct(s.readers[j]);
+      return (
+        <span class="av" style={`left:${at2.left}%;top:${at2.top}%`} title={`${r.name} (@${r.handle}) leans to ${ordered[i].a.name}`}>
+          <ReaderAvatar handle={r.handle} name={r.name} size={24} />
+        </span>
+      );
+    }))}
+  </div>
+  {(topFor || topRead) && (
+    <p class="say">
+      {topFor && <>Most developer support: <b>{topFor.a.name}</b>.</>}
+      {topRead && <> Readers lean most to <b class="rd-name">{topRead.a.name}</b>.</>}
+    </p>
+  )}
+  <a href="#positions" class="cta" data-glance-share hidden={!d.public_sentiment?.open}>Where do you stand? <span aria-hidden="true">→</span></a>
+</aside>
+)}
+
+<script>
+  // The button opens the share form in "Where people stand" when it is on.
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-glance-share]')) {
+    a.addEventListener('click', (e) => {
+      const open = document.querySelector<HTMLButtonElement>('[data-share-open]');
+      if (open && !open.hidden) { e.preventDefault(); open.click(); }
+    });
+  }
+</script>
+
+<style>
+  .glance { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .plot { position: relative; container-type: inline-size; margin: 30px 66px 0; }
+  svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .arc { fill: none; stroke: var(--line-2, #2c2c30); stroke-width: 1.5; }
+  .arc.dash { stroke-dasharray: 5 6; }
+  .spoke { stroke: var(--line-2, #2c2c30); stroke-width: 1.5; }
+  .hub { fill: var(--fg-3, #6b6b70); }
+  .dot { fill: var(--st); stroke: var(--bg, #0e0e10); stroke-width: 1.2; }
+  .dot.part { fill: var(--bg, #0e0e10); stroke: var(--st); stroke-width: 2; }
+  .lab { position: absolute; color: var(--fg-2); font-size: 14px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.15; text-decoration: none; width: max-content; max-width: 76px; text-wrap: balance; }
+  .lab.middle { max-width: 140px; text-align: center; }
+  .lab.start { transform: translate(0, -50%); }
+  .lab.end { transform: translate(-100%, -50%); text-align: right; }
+  .lab.middle { transform: translate(-50%, -100%); }
+  @media (max-width: 560px) {
+    .plot { margin: 30px 52px 0; }
+    .lab { font-size: 11.5px; max-width: 56px; }
+    .lab.middle { max-width: 110px; }
+    .say { font-size: 15px; }
+  }
+  .lab:hover { color: var(--fg); text-decoration: underline; }
+  .av { position: absolute; width: var(--av); height: var(--av); transform: translate(-50%, -50%); border-radius: 50%; box-shadow: 0 0 0 1.5px var(--bg, #0e0e10); display: grid; }
+  .av :global(.rav) { --s: var(--av) !important; width: var(--av); height: var(--av); }
+  .say { margin: 0; text-align: center; color: var(--fg-2); font-size: 17px; line-height: 1.4; }
+  .say b { color: var(--fg); font-weight: 650; }
+  .say .rd-name { color: #F2D46B; }
+  .cta { align-self: center; display: inline-flex; gap: 8px; align-items: center; padding: 12px 24px; border-radius: 12px; background: #FF8F45; color: #0a0a0b; font-weight: 650; font-size: 16px; text-decoration: none; }
+  .cta:hover { background: #ffa264; }
+  .cta[hidden] { display: none; }
+</style>
