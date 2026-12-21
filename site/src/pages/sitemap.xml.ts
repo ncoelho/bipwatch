@@ -6,7 +6,7 @@ import { bipHref } from '../lib/view.ts';
 // (astro.config.mjs `site`). The 404 page and the JSON API are left out.
 export function GET({ site }: APIContext) {
   const paths = [
-    '/', '/proposals/', '/work/', '/ideas/',
+    '/', '/proposals/', '/work/', '/ideas/', '/about/',
     ...loadAll().map((b) => bipHref(b.bip.number)),
     ...loadDebates().map((d) => debateHref(d)),
     ...loadIdeas().map((i) => `/ideas/${i.slug}/`),

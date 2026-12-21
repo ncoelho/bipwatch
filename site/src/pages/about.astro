@@ -1,0 +1,35 @@
+---
+// About BipWatch: what it is, where its data comes from, where to follow it.
+// Linked from the footer. Keep it short.
+import Base from '../layouts/Base.astro';
+import OnlineNow from '../components/OnlineNow.astro';
+---
+<Base title="About · BipWatch" description="BipWatch makes Bitcoin Improvement Proposals easier to understand, evaluate and help with.">
+  <article class="shell about">
+    <span class="eyebrow">About</span>
+    <h1>BipWatch</h1>
+    <p class="lead">BipWatch makes Bitcoin Improvement Proposals easier to understand, evaluate and help with.</p>
+
+    <h2>What it shows</h2>
+    <p>The BIP repository holds the specs. BipWatch adds the context around each one: the problem it solves, who is building it, open questions and objections, who has taken a position, and what work would move it forward.</p>
+    <p>When several proposals compete to solve the same problem, a debate page sets them side by side and shows where people stand.</p>
+
+    <h2>Where it comes from</h2>
+    <p>Everything is read from public sources: the <a href="https://github.com/bitcoin/bips">bitcoin/bips</a> repository and its pull requests, <a href="https://delvingbitcoin.org">Delving Bitcoin</a> and the bitcoin-dev mailing list. Every item links to its source and quotes it word for word.</p>
+    <p>Software does the reading and drafts each item; a validator checks it, and every change goes through a public pull request. The data is free to reuse (CC0) as <a href="/api/bips.json">open data</a>, and the code is on <a href="https://github.com/ncoelho/bipwatch">GitHub</a>.</p>
+
+    <h2>Follow</h2>
+    <p>Follow BipWatch on X: <a href="https://x.com/bipwatch">@bipwatch</a>.</p>
+    <p><OnlineNow /></p>
+  </article>
+</Base>
+
+<style>
+  .about { padding-block: 56px 88px; max-width: 680px; }
+  .about h1 { margin: 8px 0 14px; }
+  .about .lead { font-size: 19px; line-height: 1.5; color: var(--fg); margin: 0 0 8px; }
+  .about h2 { font-size: 17px; margin: 32px 0 8px; }
+  .about p { color: var(--muted); line-height: 1.65; margin: 0 0 12px; }
+  .about a { color: var(--fg); }
+  .about a:hover { color: var(--accent); }
+</style>
