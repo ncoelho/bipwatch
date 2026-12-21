@@ -1,0 +1,17 @@
+# Public sentiment: a reader's self-reported lean, from their post on X.
+# Written by the share form; not counted in the debate's positions.
+id: x-cykros
+debate: ecc-break
+approach: hashstone
+handle: "cykros"
+name: "cykros🔻 #PardonSamourai 🤺"
+avatar: "https://pbs.twimg.com/profile_images/1864637695500201984/zicEBCYC_normal.jpg"
+post:
+  url: "https://x.com/cykros/status/2135031898367775003"
+  text: "I just shared where I stand in the debate \"If the curve breaks\". Where do you stand? https://bipwatch.com/the-break \n\nThat said, \"if the curve breaks\" is so not a black and white issue...\n\nBut Hashstone is a just in case, not something to wait til after to do."
+  date: 2026-12-21
+provenance:
+  method: x-post
+  submitted_at: "2026-12-21T15:18:01Z"
+  checked_at: "2026-12-21T15:18:01Z"
+  reviewed_by: null
