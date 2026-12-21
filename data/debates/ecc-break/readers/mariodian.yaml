@@ -1,0 +1,17 @@
+# Public sentiment: a reader's self-reported lean, from their post on X.
+# Written by the share form; not counted in the debate's positions.
+id: x-mariodian
+debate: ecc-break
+approach: hashstone
+handle: "mariodian"
+name: "Mario Dian"
+avatar: "https://pbs.twimg.com/profile_images/2029557398067912704/ER-fjR0Z_normal.jpg"
+post:
+  url: "https://x.com/mariodian/status/2135027979248193706"
+  text: "I just shared where I stand in the debate \"If the curve breaks\". Where do you stand? https://bipwatch.com/the-break"
+  date: 2026-12-21
+provenance:
+  method: x-post
+  submitted_at: "2026-12-21T15:02:16Z"
+  checked_at: "2026-12-21T15:02:16Z"
+  reviewed_by: null
