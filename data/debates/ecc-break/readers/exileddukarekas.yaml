@@ -5,6 +5,7 @@ debate: ecc-break
 approach: waystone
 handle: "ExiledDuKarekas"
 name: "Karekas"
+avatar: "https://pbs.twimg.com/profile_images/1837325539381506048/ThOy9YAj_normal.jpg"
 post:
   url: "https://x.com/ExiledDuKarekas/status/2134826629222535389"
   text: "I just shared where I stand in the debate \"If the curve breaks\". Where do you stand? https://bipwatch.com/the-break"
@@ -12,5 +13,5 @@ post:
 provenance:
   method: x-post
   submitted_at: "2026-12-21T01:42:34Z"
-  checked_at: "2026-12-21T01:42:34Z"
+  checked_at: "2026-12-21T09:44:28Z"
   reviewed_by: null

@@ -5,6 +5,7 @@ debate: ecc-break
 approach: hashstone
 handle: "reardencode"
 name: "Rearden 🛩️ 🛅 fork/acc"
+avatar: "https://pbs.twimg.com/profile_images/2052121592411701248/x7WK-E9p_normal.jpg"
 post:
   url: "https://x.com/reardencode/status/2134780818937831582"
   text: "🛅 https://bipwatch.com/the-break"
@@ -12,5 +13,5 @@ post:
 provenance:
   method: x-post
   submitted_at: "2026-12-20T23:15:25Z"
-  checked_at: "2026-12-20T23:15:25Z"
+  checked_at: "2026-12-21T09:44:28Z"
   reviewed_by: null

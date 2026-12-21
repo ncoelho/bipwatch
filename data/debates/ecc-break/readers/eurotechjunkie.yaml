@@ -5,6 +5,7 @@ debate: ecc-break
 approach: hashstone
 handle: "eurotechjunkie"
 name: "techjunkie"
+avatar: "https://pbs.twimg.com/profile_images/1286173915962847232/rKSfk3sF_normal.jpg"
 post:
   url: "https://x.com/eurotechjunkie/status/2134945901546533301"
   text: "I just shared where I stand in the debate \"If the curve breaks\". Where do you stand? https://bipwatch.com/the-break \nHashstone!"
@@ -12,5 +13,5 @@ post:
 provenance:
   method: x-post
   submitted_at: "2026-12-21T09:36:53Z"
-  checked_at: "2026-12-21T09:36:53Z"
+  checked_at: "2026-12-21T09:44:28Z"
   reviewed_by: null
