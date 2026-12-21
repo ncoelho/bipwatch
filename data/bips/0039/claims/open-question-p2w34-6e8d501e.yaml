@@ -1,0 +1,26 @@
+id: open-question-p2w34-6e8d501e
+bip: 39
+kind: open-question
+status: addressed
+area: coordination
+statement: BIP 39 maintainers needed to state clearly whether new non-English
+  wordlists would be accepted, so contributors would stop working on proposals
+  that may never be merged.
+subject:
+  name: p2w34
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/998#issuecomment-714967614
+  type: github
+  title: Add Portuguese wordlist to BIP39
+  date: 2020-10-23
+  retrieved: 2026-12-21
+  quote: If the new word lists are meant to be never accepted then I would expect
+    that the maintainers would clearly state the new word lists are not
+    accepted.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: task-luke-dashjr-7f1a5f54
+bip: 39
+kind: task
+status: open
+area: coordination
+part_of: localized mnemonic codes bip
+statement: Write a separate BIP for localized mnemonic wordlists, propose it on
+  the bitcoin-dev mailing list, and get wallets to support it.
+subject:
+  name: Luke Dashjr
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/941#issuecomment-670216876
+  type: github
+  title: "BIP0039: Introduce WLIPS (Word Lists Improvement Proposals) repository."
+  date: 2020-08-06
+  retrieved: 2026-12-21
+  quote: Sounds like you will need to make a new BIP for localized mnemonic codes.
+    First step is to email the bitcoin-dev mailing list with the proposal and
+    discuss it. Probably a good idea to get some wallets onboard.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: task-sebastianfloka-bc03bac2
+bip: 39
+kind: task
+status: open
+area: writing
+part_of: german wordlist
+statement: Add the German wordlist's special considerations (selection criteria
+  such as 4-character uniqueness, word length, Levenshtein distance, no overlap
+  with other lists, all-caps) to the BIP 39 wordlist documentation.
+subject:
+  name: SebastianFloKa
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/721#issuecomment-780779474
+  type: github
+  title: Add German word list for BIP0039
+  date: 2021-02-17
+  retrieved: 2026-12-21
+  quote: 'Here the adjusted "special considerations", which need to be added later
+    to the main BIP-0039:'
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null

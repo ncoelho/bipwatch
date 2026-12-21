@@ -1,0 +1,25 @@
+id: task-sebastianfloka-e38bf6f7
+bip: 39
+kind: task
+status: open
+area: review
+part_of: german wordlist
+statement: Have a competent German speaker proofread the proposed German BIP 39
+  wordlist for spelling before release, beyond the automated spell check.
+subject:
+  name: SebastianFloKa
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/721#issuecomment-780752589
+  type: github
+  title: Add German word list for BIP0039
+  date: 2021-02-17
+  retrieved: 2026-12-21
+  quote: A standard computer spell checker was used, so prior to release (if this
+    will ever happen) we should find somebody competent to double check.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: task-sebastianfloka-7e17b921
+bip: 39
+kind: task
+status: open
+area: review
+part_of: german wordlist
+statement: Go through the critical words in the proposed German wordlist, filter
+  out unacceptable ones and replace them with better candidates from the backup
+  word lists.
+subject:
+  name: SebastianFloKa
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1071#issuecomment-822797309
+  type: github
+  title: BIP39 Add German Wordlist
+  date: 2021-04-19
+  retrieved: 2026-12-21
+  quote: Could you and other imagine that we keep going through the critical words
+    step by step, filter the really inacceptable ones and try to replace them
+    with better ones from your list + my backup list?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null

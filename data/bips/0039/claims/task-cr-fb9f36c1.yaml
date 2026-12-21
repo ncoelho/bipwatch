@@ -1,0 +1,24 @@
+id: task-cr-fb9f36c1
+bip: 39
+kind: task
+status: open
+area: design
+part_of: german wordlist
+statement: Rework the proposed German BIP 39 wordlist so that it meets the
+  required mutual edit distance between words.
+subject:
+  name: cr
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/942#issuecomment-716650549
+  type: github
+  title: Adding BIP-39 wordlist in German (2nd try)
+  date: 2020-10-26
+  retrieved: 2026-12-21
+  quote: our proposal requires too much re-work to fit the edit distance requirement
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-21
+  reviewed_by: null
