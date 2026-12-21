@@ -9,6 +9,9 @@ import '../styles/global.css';
 import logoSvg from '../assets/bipwatch-logo.svg?raw';
 import OnlineNow from '../components/OnlineNow.astro';
 
+// The deploy's commit in CI, or the build time locally.
+const BUILD_VERSION = (process.env.GITHUB_SHA ?? Date.now().toString(36)).slice(0, 8);
+
 interface Props {
   title: string;
   description?: string;
@@ -24,6 +27,8 @@ interface Props {
 const { title, description = 'An open layer of data, metadata and evidence on top of the Bitcoin BIP repository.', current, noindex = false, image = '/og.png', imageAlt = 'BipWatch: Bitcoin proposals, tracked in the open.' } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
 const imageUrl = new URL(image, Astro.site);
+// X and others keep a copy of each image address, so a new address on every deploy makes them fetch the new image.
+imageUrl.searchParams.set('v', BUILD_VERSION);
 const logo = logoSvg.replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
 const NAV = [
   { key: 'proposals', label: 'BIPs', href: '/proposals/', flag: undefined },
