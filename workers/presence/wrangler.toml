@@ -1,4 +1,4 @@
-# The "reading now" counter on debate pages (src/index.ts). Deployed by
+# The "online now" counter (src/index.ts): everyone with the site open. Deployed by
 # .github/workflows/build.yml when the repository variable PRESENCE_ENABLED
 # is "true". The Pages project "bipwatch" binds to its class as PRESENCE
 # (Settings → Bindings → Durable Object, Worker "bipwatch-presence").

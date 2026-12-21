@@ -1,7 +1,7 @@
 /**
- * Who is reading a page right now. One Durable Object per room (a debate's
- * slug); each open page holds a WebSocket to it, and every time someone
- * arrives or leaves the object sends everyone the new count.
+ * Who has the site open right now. One Durable Object (the room "site");
+ * each open page holds a WebSocket to it, and every time someone arrives or
+ * leaves the object sends everyone the new count.
  *
  * People, not tabs: each socket is tagged with a hash of the visitor's IP,
  * and the count is the number of distinct tags. The tags live only in the
@@ -27,7 +27,7 @@ interface DurableObjectState {
 }
 declare const WebSocketPair: { new (): { 0: CfWebSocket; 1: CfWebSocket } };
 
-const MAX_PER_VISITOR = 8;
+const MAX_PER_VISITOR = 16;
 const OPEN = 1;
 
 /** Distinct visitors among the open sockets, leaving out one that is closing. */

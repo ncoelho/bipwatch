@@ -1,0 +1,15 @@
+---
+// "● 12 online now": people with any page of the site open, live. Place it
+// anywhere; the count itself comes from lib/presence.ts, which every page
+// runs (Base.astro). Hidden below two people and when the service is off.
+---
+<span class="online" data-online hidden aria-live="polite"><i aria-hidden="true"></i><b data-n></b> online now</span>
+
+<style>
+  .online { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-2); font-family: var(--mono, ui-monospace, monospace); }
+  .online[hidden] { display: none; }
+  .online b { font-weight: 500; color: var(--fg); }
+  .online i { width: 7px; height: 7px; border-radius: 50%; background: #3FD07F; animation: pulse 2s ease-out infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgb(63 208 127 / 0.55); } 70%, 100% { box-shadow: 0 0 0 7px rgb(63 208 127 / 0); } }
+  @media (prefers-reduced-motion: reduce) { .online i { animation: none; } }
+</style>
