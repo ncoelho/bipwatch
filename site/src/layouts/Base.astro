@@ -7,6 +7,7 @@ import '../styles/global.css';
 // The logo's owl and "watch" use currentColor, so they take the header's text
 // colour; "bip" is the accent orange. No hover change.
 import logoSvg from '../assets/bipwatch-logo.svg?raw';
+import OnlineNow from '../components/OnlineNow.astro';
 
 interface Props {
   title: string;
@@ -127,7 +128,7 @@ const NAV = [
     <main><slot /></main>
     <footer class="shell foot" data-pagefind-ignore="all">
       <span>Built from bitcoin/bips, its pull requests, Delving Bitcoin and the bitcoin-dev list. Every item links to its source. Data is CC0.</span>
-      <span class="links"><a href="/api/bips.json">Open data</a><a href="https://github.com/ncoelho/bipwatch">How we curate</a></span>
+      <span class="links"><OnlineNow /><a href="/about/">About</a><a href="/api/bips.json">Open data</a><a href="https://x.com/bipwatch">@bipwatch</a></span>
     </footer>
     <script>
       import { initSearch } from '../lib/search.ts';
@@ -200,7 +201,7 @@ const NAV = [
     border-top: 1px solid var(--line); padding-block: 20px calc(28px + env(safe-area-inset-bottom, 0px));
     color: var(--faint); font-size: 13px;
   }
-  .links { display: flex; gap: 16px; }
+  .links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 
   /* Phones: the bar keeps the logo and two buttons; the nav opens in a side
      drawer and search drops below the bar. Only with JS (html.js): without
