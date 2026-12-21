@@ -1,0 +1,17 @@
+# Public sentiment: a reader's self-reported lean, from their post on X.
+# Written by the share form; not counted in the debate's positions.
+id: x-btcnoodles
+debate: ecc-break
+approach: hashstone
+handle: "BTCNoodles"
+name: "₿itcoin Noodles"
+avatar: "https://pbs.twimg.com/profile_images/1771720990843662336/RuCRhV5Z_normal.jpg"
+post:
+  url: "https://x.com/BTCNoodles/status/2135023566336790876"
+  text: "I just shared where I stand in the debate \"If the curve breaks\". Where do you stand? https://bipwatch.com/the-break"
+  date: 2026-12-21
+provenance:
+  method: x-post
+  submitted_at: "2026-12-21T14:44:39Z"
+  checked_at: "2026-12-21T14:44:39Z"
+  reviewed_by: null
