@@ -1,0 +1,17 @@
+# Public sentiment: a reader's self-reported lean, from their post on X.
+# Written by the share form; not counted in the debate's positions.
+id: x-flix1
+debate: ecc-break
+approach: hashstone
+handle: "flix1"
+name: "flix1"
+avatar: "https://pbs.twimg.com/profile_images/2423360333/b6y2vhndw7gb3kiketm8_normal.jpeg"
+post:
+  url: "https://x.com/flix1/status/2134954486443749769"
+  text: "I just shared where I stand in the debate \"If the curve breaks\". Where do you stand? https://bipwatch.com/the-break"
+  date: 2026-12-21
+provenance:
+  method: x-post
+  submitted_at: "2026-12-21T10:10:08Z"
+  checked_at: "2026-12-21T10:10:08Z"
+  reviewed_by: null
