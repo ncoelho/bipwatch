@@ -1,0 +1,17 @@
+# Public sentiment: a reader's self-reported lean, from their post on X.
+# Written by the share form; not counted in the debate's positions.
+id: x-nathan_day
+debate: ecc-break
+approach: hashstone
+handle: "nathan_day"
+name: "Nathan Day"
+avatar: "https://pbs.twimg.com/profile_images/1896293228497813505/aDKHHMIJ_normal.jpg"
+post:
+  url: "https://x.com/nathan_day/status/2135067745892897030"
+  text: "I just shared where I stand in the debate \"If the curve breaks\". Where do you stand? https://bipwatch.com/the-break"
+  date: 2026-12-21
+provenance:
+  method: x-post
+  submitted_at: "2026-12-21T17:40:45Z"
+  checked_at: "2026-12-21T17:40:45Z"
+  reviewed_by: null
