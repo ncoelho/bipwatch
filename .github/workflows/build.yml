@@ -40,6 +40,7 @@ jobs:
             data/generated/week.json
             data/generated/ideas-activity.json
             data/generated/chain-period.json
+            data/generated/known-before.json
             data/generated/spec-history
       - name: Choose whether to read Neon
         env:
@@ -78,6 +79,7 @@ jobs:
             data/generated/week.json
             data/generated/ideas-activity.json
             data/generated/chain-period.json
+            data/generated/known-before.json
             data/generated/spec-history
       - uses: actions/upload-artifact@v7
         with:

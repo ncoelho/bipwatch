@@ -6,7 +6,7 @@ import type { Debate, DebateReader, DebateStance } from '@bipwatch/data';
 import { GROUP, GROUP_ORDER, current, isPartial, split } from './debates.ts';
 import { GEO, at, centreOut, layout } from './glance.ts';
 
-export function glanceModel(d: Debate, stances: DebateStance[], ranked: Debate['approaches'], readers: DebateReader[]) {
+export function glanceModel(d: Debate, stances: DebateStance[], ranked: Debate['approaches'], readers: DebateReader[], known: ((name: string) => boolean) | null = null) {
   const live = new Set(current(d).map((a) => a.id));
   const rows = ranked
     .filter((a) => live.has(a.id))
@@ -22,8 +22,12 @@ export function glanceModel(d: Debate, stances: DebateStance[], ranked: Debate['
   return {
     ordered,
     geo,
-    /** The approach with the most people for it, and the one most readers lean to. */
-    topFor: most(rows, (r) => r.latest.filter((s) => GROUP[s.stance] === 'for').length),
+    /**
+     * The approach with the most people for it, and the one most readers lean
+     * to. Only people who posted before the debate started count (`known`), so
+     * accounts made for the debate can't decide who leads.
+     */
+    topFor: most(rows, (r) => r.latest.filter((s) => GROUP[s.stance] === 'for' && (!known || known(s.subject.name))).length),
     topRead: most(rows, (r) => r.readers.length),
   };
 }

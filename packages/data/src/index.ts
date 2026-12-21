@@ -196,3 +196,20 @@ export function canonicalName(people: People): (name: string) => string {
   }
   return (name) => byAlias.get(name.trim().toLowerCase()) ?? name;
 }
+
+/**
+ * Tells whether a person had posted anywhere in the archive before a debate
+ * started (data/generated/known-before.json, from site-exports), under any
+ * name people.yaml lists for them. Null when the build has no export: then
+ * nobody can be told apart, and everyone counts.
+ */
+export function loadKnownBefore(slug: string, dataDir = findDataDir()): ((name: string) => boolean) | null {
+  const file = join(dataDir, 'generated', 'known-before.json');
+  if (!existsSync(file)) return null;
+  const authors = (JSON.parse(readFileSync(file, 'utf8')) as { debates: Record<string, string[]> }).debates[slug];
+  if (!authors) return null;
+  const canonical = canonicalName(loadPeople(dataDir));
+  const key = (name: string) => canonical(name).trim().toLowerCase();
+  const known = new Set(authors.map(key));
+  return (name) => known.has(key(name));
+}
