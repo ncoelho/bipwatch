@@ -125,8 +125,8 @@
       "properties": {
         "url": { "type": "string", "format": "uri", "pattern": "^https://" },
         "type": {
-          "description": "primary: the spec, the author, or the implementer. secondary: an aggregator or press.",
-          "enum": ["spec", "mailing-list", "forum", "github", "release-notes", "chain", "aggregator", "press"]
+          "description": "primary: the spec, the author, or the implementer. secondary: an aggregator or press. social: the person's own post on a social network such as X, which the archive does not hold, so its quote is matched by hand and verified stays false.",
+          "enum": ["spec", "mailing-list", "forum", "github", "release-notes", "chain", "aggregator", "press", "social"]
         },
         "title": { "type": "string" },
         "date": { "type": "string", "format": "date" },

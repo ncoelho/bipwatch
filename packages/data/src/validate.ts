@@ -478,6 +478,9 @@ if (existsSync(debateDir)) {
         if (born && st.source.date && st.source.date < born) report('error', rel(sfile), `dated ${st.source.date}, before "${st.approach}" was proposed (${born})`);
         if (st.stance === 'conditional' && !st.condition) report('error', rel(sfile), 'a conditional stance needs a condition');
         if (!st.source.quote) report('error', rel(sfile), 'no quote');
+        // A social post (an X post, say) is not in the archive, so nothing can
+        // have matched its quote byte for byte.
+        if (st.source.type === 'social' && st.source.verified) report('error', rel(sfile), 'verified: true on a social post, which the archive does not hold');
         if (st.parts) {
           const parts = new Set((d.approaches.find((a) => a.id === st.approach)?.parts ?? []).map((p) => p.id));
           if (!parts.size) report('error', rel(sfile), `names parts, but approach "${st.approach}" lists none`);

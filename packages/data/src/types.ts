@@ -106,7 +106,7 @@ export interface Claim {
   applies_to_version?: string;
   source: {
     url: string;
-    type: 'spec' | 'mailing-list' | 'forum' | 'github' | 'release-notes' | 'chain' | 'aggregator' | 'press';
+    type: 'spec' | 'mailing-list' | 'forum' | 'github' | 'release-notes' | 'chain' | 'aggregator' | 'press' | 'social';
     title?: string;
     date?: string;
     retrieved: string;
