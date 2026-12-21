@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { loadDebateStances, loadDebates } from '@bipwatch/data';
-import { OG, debateImage, debateRows, siteImage } from '../src/lib/og.ts';
+import { OG, debateImage, debateRows, sampleRow, siteImage } from '../src/lib/og.ts';
 
 const d = loadDebates()[0]!;
 const stances = loadDebateStances(d.slug);
@@ -21,5 +21,17 @@ describe('social preview images', () => {
       const view = new DataView(png.buffer, png.byteOffset);
       expect([view.getUint32(16), view.getUint32(20)]).toEqual([OG.width, OG.height]);
     }
+  });
+});
+
+describe('sampleRow', () => {
+  it('keeps each group\'s share when a row is cut', () => {
+    const row = [...Array(30).fill('for'), ...Array(10).fill('against')];
+    const kept = sampleRow(row, 20, (x) => x);
+    expect(kept).toHaveLength(20);
+    expect(kept.filter((x) => x === 'against')).toHaveLength(5);
+  });
+  it('leaves a short row alone', () => {
+    expect(sampleRow(['a', 'b'], 5, (x) => x)).toEqual(['a', 'b']);
   });
 });

@@ -52,8 +52,30 @@ const frame = (...children: Child[]) =>
 const top = (right?: string) =>
   h('div', { justifyContent: 'space-between', alignItems: 'center' }, img(logo, { width: LOGO_W, height: LOGO_H }), right && h('div', { fontFamily: 'Geist Mono', fontSize: 20, color: C.faint }, right));
 
-/** Most dots one approach shows before a "+N". */
-const MAX_DOTS = 30;
+/** Room for one row's dots, in pixels: the card's inner width less the name column. */
+const DOTS_W = 760;
+/** Dot pitch (dot plus gap): as large as fits the fullest row, never smaller than MIN_PITCH. */
+const MAX_PITCH = 25;
+const MIN_PITCH = 13;
+
+/**
+ * At most `cap` of a row's people, keeping each group's share (largest
+ * remainder), so cutting a long row never hides one side. `ps` is sorted by
+ * group, and so is the result.
+ */
+export function sampleRow<T>(ps: T[], cap: number, key: (p: T) => string): T[] {
+  if (ps.length <= cap) return ps;
+  const groups = new Map<string, T[]>();
+  for (const p of ps) groups.set(key(p), [...(groups.get(key(p)) ?? []), p]);
+  const share = [...groups.values()].map((g) => {
+    const exact = (g.length * cap) / ps.length;
+    return { g, exact, n: Math.floor(exact) };
+  });
+  let left = cap - share.reduce((sum, x) => sum + x.n, 0);
+  for (const x of [...share].sort((p, q) => (q.exact % 1) - (p.exact % 1))) if (left-- > 0) x.n++;
+  return share.flatMap((x) => x.g.slice(0, x.n));
+}
+
 /** Most approaches the picture lists. */
 const MAX_ROWS = 6;
 
@@ -80,12 +102,20 @@ export function debateRows(d: Debate, stances: DebateStance[]) {
 export function debateImage(d: Debate, stances: DebateStance[]): Promise<Uint8Array> {
   const rows = debateRows(d, stances);
   const people = new Set(stances.map((s) => s.subject.name)).size;
+  // One dot size for every row, as large as lets the fullest row fit.
+  const most = Math.max(1, ...rows.map((r) => r.people.length));
+  const pitch = Math.max(MIN_PITCH, Math.min(MAX_PITCH, DOTS_W / most));
+  const size = Math.round(pitch * 0.72);
+  const gap = Math.round(pitch - size);
+  // Only a row too long even at the smallest dot shows a sample and "+N".
+  const fit = Math.floor((DOTS_W + gap) / pitch);
+  const cut = (ps: DebateStance[]) => (ps.length <= fit ? ps : sampleRow(ps, fit - 2, (s) => `${GROUP[s.stance]}${isPartial(s) ? '-part' : ''}`));
   const dot = (s: DebateStance) => {
     const c = STANCE_COLOR[GROUP[s.stance]];
-    return h('div', { width: 18, height: 18, borderRadius: '50%', flexShrink: 0, ...(isPartial(s) ? { border: `3px solid ${c}` } : { background: c }) });
+    return h('div', { width: size, height: size, borderRadius: '50%', flexShrink: 0, ...(isPartial(s) ? { border: `${size > 14 ? 3 : 2}px solid ${c}` } : { background: c }) });
   };
   // The key lists only what the picture shows.
-  const shown = rows.flatMap((r) => r.people.slice(0, MAX_DOTS));
+  const shown = rows.flatMap((r) => cut(r.people));
   const rowH = rows.length > 5 ? 46 : 54;
   const table = h(
     'div',
@@ -96,7 +126,7 @@ export function debateImage(d: Debate, stances: DebateStance[]): Promise<Uint8Ar
         'div',
         { alignItems: 'center', height: rowH, borderTop: i ? `1px solid ${C.line}` : 'none' },
         h('div', { width: 250, flexDirection: 'column', paddingRight: 16 }, h('div', { fontSize: 22, fontWeight: 600 }, a.name), h('div', { fontSize: 16, color: C.faint, fontFamily: 'Geist Mono' }, `${ps.length} ${ps.length === 1 ? 'person' : 'people'}`)),
-        h('div', { flex: 1, flexWrap: 'wrap', gap: 7, alignItems: 'center' }, ...ps.slice(0, MAX_DOTS).map(dot), ps.length > MAX_DOTS && h('div', { fontSize: 17, color: C.muted, fontFamily: 'Geist Mono', marginLeft: 4 }, `+${ps.length - MAX_DOTS}`)),
+        h('div', { flex: 1, gap, alignItems: 'center' }, ...cut(ps).map(dot), ps.length > cut(ps).length && h('div', { fontSize: 17, color: C.muted, fontFamily: 'Geist Mono', marginLeft: 4 }, `+${ps.length - cut(ps).length}`)),
       ),
     ),
   );
