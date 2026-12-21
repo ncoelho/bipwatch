@@ -10,9 +10,10 @@
 // links there: no button, and the marks open nothing of their own.
 import type { Debate, DebateReader, DebateStance } from '@bipwatch/data';
 import ReaderAvatar from './ReaderAvatar.astro';
-import { GROUP, GROUP_CLS, GROUP_ORDER, current, isPartial, split } from '../lib/debates.ts';
+import { GROUP, GROUP_CLS, isPartial } from '../lib/debates.ts';
+import { glanceModel, labelAt } from '../lib/glance-model.ts';
 import { STANCE_LABEL } from '../lib/view.ts';
-import { GEO, VIEW, at, centreOut, layout, pct } from '../lib/glance.ts';
+import { GEO, VIEW, at, pct } from '../lib/glance.ts';
 
 interface Props {
   debate: Debate; stances: DebateStance[]; ranked: Debate['approaches']; readers: DebateReader[];
@@ -24,28 +25,11 @@ const tid = `glance-t-${d.slug}`;
 const Plot = link ? 'a' : 'div';
 const Tag = link ? 'div' : 'aside';
 const Av = link ? 'span' : 'button';
-const live = new Set(current(d).map((a) => a.id));
-const rows = ranked
-  .filter((a) => live.has(a.id))
-  .map((a) => {
-    const latest = [...split(stances.filter((s) => s.approach === a.id)).latest.values()]
-      .sort((x, y) => GROUP_ORDER.indexOf(GROUP[x.stance]) - GROUP_ORDER.indexOf(GROUP[y.stance]) || Number(isPartial(y)) - Number(isPartial(x)));
-    return { a, latest, readers: readers.filter((r) => r.approach === a.id) };
-  })
-  .filter((r) => r.latest.length || r.readers.length);
-const ordered = centreOut(rows);
-const geo = rows.length ? layout(ordered.map((r) => ({ id: r.a.id, people: r.latest.length, readers: r.readers.length }))) : null;
-
-const most = <T,>(xs: T[], n: (x: T) => number) => xs.reduce<T | undefined>((m, x) => (n(x) > (m ? n(m) : 0) ? x : m), undefined);
-const topFor = most(rows, (r) => r.latest.filter((s) => GROUP[s.stance] === 'for').length);
-const topRead = most(rows, (r) => r.readers.length);
+const { ordered, geo, topFor, topRead } = glanceModel(d, stances, ranked, readers);
 
 const dot = geo?.dot ?? 12;
 const av = geo?.avatar ?? 20;
-const label = (a: number) => {
-  const c = Math.cos(a);
-  return { ...at(a, GEO.outer + 12), anchor: c > 0.3 ? 'start' : c < -0.3 ? 'end' : 'middle' };
-};
+const label = labelAt;
 ---
 {geo && (
 <Tag class:list={['glance', { compact: !!link }]} aria-label={link ? undefined : 'Where people stand'}>

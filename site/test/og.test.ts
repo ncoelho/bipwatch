@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { loadDebateStances, loadDebates } from '@bipwatch/data';
-import { OG, debateImage, debateRows, sampleRow, siteImage } from '../src/lib/og.ts';
+import { loadDebateReaders, loadDebateStances, loadDebates } from '@bipwatch/data';
+import { OG, debateGlanceImage, debateImage, debateRows, sampleRow, siteImage } from '../src/lib/og.ts';
 
 const d = loadDebates()[0]!;
 const stances = loadDebateStances(d.slug);
@@ -16,7 +16,7 @@ describe('social preview images', () => {
     }
   });
   it('draws 1200×630 PNGs', async () => {
-    for (const png of [await debateImage(d, stances), await siteImage()]) {
+    for (const png of [await debateGlanceImage(d, stances, loadDebateReaders(d.slug)), await debateGlanceImage(d, [], []), await debateImage(d, stances), await siteImage()]) {
       expect([...png.slice(1, 4)].map((c) => String.fromCharCode(c)).join('')).toBe('PNG');
       const view = new DataView(png.buffer, png.byteOffset);
       expect([view.getUint32(16), view.getUint32(20)]).toEqual([OG.width, OG.height]);
