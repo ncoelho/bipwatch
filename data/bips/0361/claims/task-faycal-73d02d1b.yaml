@@ -1,7 +1,7 @@
 id: task-faycal-73d02d1b
 bip: 361
 kind: task
-status: open
+status: addressed
 area: research
 part_of: rescue protocol
 statement: Determine which older key derivations could be proved from a wallet
@@ -21,6 +21,15 @@ source:
   quote: Which of the older derivations could be proved from a backup, and what
     share of the exposed value is consistent with each?
   verified: true
+resolution:
+  url: https://delvingbitcoin.org/t/what-survives-an-elliptic-curve-break-ownership-recovery-and-migration-of-existing-coins/3637/8
+  quote: Of the exposed value older than BIP 32, 1,806,048 BTC, 94% is P2PK, and
+    almost all P2PK value (99.3% by origin) is block rewards. The client of that
+    period generated each key on its own and kept no second secret, so for most
+    of that value I would expect nothing beyond the key itself.
+  date: 2026-12-14
+  found_by: model:claude-opus-5-5
+  found: 2026-12-21
 provenance:
   extracted_by: model:claude-opus-5-5
   extracted: 2026-12-14

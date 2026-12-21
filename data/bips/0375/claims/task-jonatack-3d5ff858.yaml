@@ -1,7 +1,7 @@
 id: task-jonatack-3d5ff858
 bip: 375
 kind: task
-status: open
+status: addressed
 area: testing
 statement: Rebase the change requiring a DLEQ proof for every per-input ECDH
   share onto the current validator, then regenerate and re-validate its new
@@ -19,6 +19,14 @@ source:
   quote: Re-generate / re-validate the new invalid vector against today’s
     test-vector set (the labeled-vector changes altered several PSBTs)
   verified: true
+resolution:
+  url: https://github.com/bitcoin/bips/pull/2321#issuecomment-7484490424
+  quote: I rebased this onto bitcoin/bips:master at 8a959f1c and pushed it as a
+    single commit (8053c655). I bumped BIP-375 to 0.1.5, updated the changelog,
+    and reapplied the per-input DLEQ presence check in validate_ecdh_coverage.
+  date: 2026-12-07
+  found_by: model:claude-opus-5-5
+  found: 2026-12-21
 provenance:
   extracted_by: model:claude-opus-5-5
   extracted: 2026-12-07

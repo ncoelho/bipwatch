@@ -1,7 +1,7 @@
 id: open-question-vnprc-30dcbbfa
 bip: 360
 kind: open-question
-status: open
+status: addressed
 area: design
 part_of: pq signature bip
 statement: Specify how hybrid leaves are defined, in particular whether every
@@ -21,6 +21,13 @@ source:
 
     Must every component signature verify?
   verified: true
+resolution:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/224
+  quote: A wallet can use it alone, pair it with P-521, or pair it with P-521 and
+    secp256k1. When schemes are combined, every signature must be valid.
+  date: 2026-12-15
+  found_by: model:claude-opus-5-5
+  found: 2026-12-21
 provenance:
   extracted_by: model:claude-opus-5-5
   extracted: 2026-12-11

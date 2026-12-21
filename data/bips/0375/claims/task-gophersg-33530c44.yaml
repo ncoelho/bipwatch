@@ -1,7 +1,7 @@
 id: task-gophersg-33530c44
 bip: 375
 kind: task
-status: open
+status: addressed
 area: testing
 statement: Add an invalid test vector for an in-progress PSBT (no
   PSBT_OUT_SCRIPT) that has PSBT_IN_SP_ECDH_SHARE but no PSBT_IN_SP_DLEQ, since
@@ -18,6 +18,14 @@ source:
   retrieved: 2026-12-07
   quote: the existing one sets PSBT_OUT_SCRIPT, so it never exercised the skipped path
   verified: true
+resolution:
+  url: https://github.com/bitcoin/bips/pull/2321#issuecomment-6075045326
+  quote: The partial signature is gone, and the vector's PSBT is now the one I
+    suggested. The runner passes 44/44, and with master's validator it fails
+    only the new vector.
+  date: 2026-10-09
+  found_by: model:claude-opus-5-5
+  found: 2026-12-21
 provenance:
   extracted_by: model:claude-opus-5-5
   extracted: 2026-12-07
