@@ -51,7 +51,7 @@ const label = (a: number) => {
       {geo.sectors.flatMap((s, i) => ordered[i].latest.map((st, j) => {
         const p = s.people[j];
         return (
-          <circle class:list={['dot', GROUP_CLS[GROUP[st.stance]], { part: isPartial(st) }]} cx={p.x} cy={p.y} r={isPartial(st) ? dot / 2 - 1 : dot / 2}>
+          <circle class:list={['dot', GROUP_CLS[GROUP[st.stance]], { part: isPartial(st) }]} data-open={st.id} cx={p.x} cy={p.y} r={isPartial(st) ? dot / 2 - 1 : dot / 2}>
             <title>{st.subject.name}: {STANCE_LABEL[st.stance]}{isPartial(st) ? ' (a part)' : ''}</title>
           </circle>
         );
@@ -66,9 +66,9 @@ const label = (a: number) => {
     {geo.sectors.flatMap((s, i) => ordered[i].readers.map((r, j) => {
       const at2 = pct(s.readers[j]);
       return (
-        <span class="av" style={`left:${at2.left}%;top:${at2.top}%`} title={`${r.name} (@${r.handle}) leans to ${ordered[i].a.name}`}>
+        <button type="button" class="av" data-open={r.id} aria-label={`${r.name} (@${r.handle}), leans to ${ordered[i].a.name}`} style={`left:${at2.left}%;top:${at2.top}%`} title={`${r.name} (@${r.handle}) leans to ${ordered[i].a.name}`}>
           <ReaderAvatar handle={r.handle} name={r.name} size={24} />
-        </span>
+        </button>
       );
     }))}
   </div>
@@ -83,6 +83,28 @@ const label = (a: number) => {
 )}
 
 <script>
+  // A dot or avatar opens that person's words: the same modal as its mark in
+  // "Where people stand" below (DebatePositions), by clicking that mark.
+  for (const g of document.querySelectorAll<HTMLElement>('.glance')) {
+    g.addEventListener('click', (e) => {
+      const el = (e.target as Element).closest<HTMLElement | SVGElement>('[data-open]');
+      const id = el?.getAttribute('data-open');
+      const mark = id && document.querySelector<HTMLElement>(`#positions [data-item="${CSS.escape(id)}"]`);
+      if (!mark) return;
+      // Closing the modal focuses the mark in the table, far below: stay up here.
+      const y = scrollY;
+      mark.click();
+      document.querySelector('#positions dialog[open]')?.addEventListener('close', () => {
+        scrollTo(0, y);
+        if (el instanceof HTMLElement) el.focus({ preventScroll: true });
+      }, { once: true });
+    });
+    // A dot under others comes to the front when pointed at, so it can grow.
+    g.addEventListener('pointerover', (e) => {
+      const t = e.target as Element;
+      if (t.matches('circle[data-open]') && t.nextElementSibling) t.parentNode!.appendChild(t);
+    });
+  }
   // The button opens the share form in "Where people stand" when it is on.
   for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-glance-share]')) {
     a.addEventListener('click', (e) => {
@@ -102,6 +124,8 @@ const label = (a: number) => {
   .hub { fill: var(--fg-3, #6b6b70); }
   .dot { fill: var(--st); stroke: var(--bg, #0e0e10); stroke-width: 1.2; }
   .dot.part { fill: var(--bg, #0e0e10); stroke: var(--st); stroke-width: 2; }
+  .dot { cursor: pointer; transform-box: fill-box; transform-origin: center; transition: transform .14s ease; }
+  .dot:hover { transform: scale(1.7); }
   .lab { position: absolute; color: var(--fg-2); font-size: 14px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.15; text-decoration: none; width: max-content; max-width: 76px; text-wrap: balance; }
   .lab.middle { max-width: 140px; text-align: center; }
   .lab.start { transform: translate(0, -50%); }
@@ -114,7 +138,8 @@ const label = (a: number) => {
     .say { font-size: 15px; }
   }
   .lab:hover { color: var(--fg); text-decoration: underline; }
-  .av { position: absolute; width: var(--av); height: var(--av); transform: translate(-50%, -50%); border-radius: 50%; box-shadow: 0 0 0 1.5px var(--bg, #0e0e10); display: grid; }
+  .av { position: absolute; width: var(--av); height: var(--av); transform: translate(-50%, -50%); border-radius: 50%; box-shadow: 0 0 0 1.5px var(--bg, #0e0e10); display: grid; padding: 0; border: 0; background: none; cursor: pointer; transition: transform .14s ease; }
+  .av:hover, .av:focus-visible { transform: translate(-50%, -50%) scale(1.35); z-index: 1; }
   .av :global(.rav) { --s: var(--av) !important; width: var(--av); height: var(--av); }
   .say { margin: 0; text-align: center; color: var(--fg-2); font-size: 17px; line-height: 1.4; }
   .say b { color: var(--fg); font-weight: 650; }
