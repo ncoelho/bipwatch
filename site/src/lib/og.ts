@@ -31,6 +31,10 @@ const loadFonts = () =>
 const C = { bg: '#000000', panel: '#161619', line: '#26262B', fg: '#F2F2F3', muted: '#A1A1AA', faint: '#8A8A93', accent: '#FF8F45' };
 const STANCE_COLOR = { for: '#3FD07F', conditional: '#F5B342', research: '#B8A6FF', against: '#FF5A5F' } as const;
 
+/** `a` over `b`, both #rrggbb, with `a` at the given share. */
+const mix = (a: string, b: string, share: number) =>
+  `#${[1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * share + parseInt(b.slice(i, i + 2), 16) * (1 - share)).toString(16).padStart(2, '0')).join('')}`;
+
 type Node = { type: string; props: Record<string, unknown> };
 type Child = Node | string | null | false | undefined;
 /** A box for satori: like a React element, without React. */
@@ -164,8 +168,8 @@ const avatarData = (handle: string): string | null => {
  * fits: every current approach, its people and the readers who lean to it. Falls back to the table (debateImage) for
  * a debate nobody has taken a position in yet.
  */
-export function debateGlanceImage(d: Debate, stances: DebateStance[], readers: DebateReader[]): Promise<Uint8Array> {
-  const { ordered, geo, topFor, topRead } = glanceModel(d, stances, byActivity(d, stances), readers);
+export function debateGlanceImage(d: Debate, stances: DebateStance[], readers: DebateReader[], known: ((name: string) => boolean) | null = null): Promise<Uint8Array> {
+  const { ordered, geo } = glanceModel(d, stances, byActivity(d, stances), readers);
   if (!geo) return debateImage(d, stances);
   // As large as the room under the title allows: 630 less the frame's
   // padding, the title row and the names above the arc.
@@ -188,7 +192,9 @@ export function debateGlanceImage(d: Debate, stances: DebateStance[], readers: D
     ...geo.sectors.flatMap((s, i) =>
       ordered[i].latest.map((st, j) => {
         const p = s.people[j];
-        const c = STANCE_COLOR[GROUP[st.stance]];
+        const full = STANCE_COLOR[GROUP[st.stance]];
+        // Fainter for someone new to the archive, as on the page.
+        const c = known && !known(st.subject.name) ? mix(full, C.bg, 0.38) : full;
         return isPartial(st)
           ? `<circle cx="${p.x}" cy="${p.y}" r="${geo.dot / 2 - 1}" fill="${C.bg}" stroke="${c}" stroke-width="2"/>`
           : `<circle cx="${p.x}" cy="${p.y}" r="${geo.dot / 2}" fill="${c}" stroke="${C.bg}" stroke-width="1.2"/>`;

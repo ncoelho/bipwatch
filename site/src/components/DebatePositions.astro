@@ -10,7 +10,7 @@
 // dashed line: the debate's people on the left, and on the right readers
 // who said on X that they lean to that approach (debates/<slug>/readers).
 // Readers never count in the tallies; tap an avatar for their post.
-import type { Debate, DebateReader, DebateStance } from '@bipwatch/data';
+import { loadKnownBefore, type Debate, type DebateReader, type DebateStance } from '@bipwatch/data';
 import PositionDialog from './explorer/PositionDialog.astro';
 import ReaderAvatar from './ReaderAvatar.astro';
 import ShareOpinion from './ShareOpinion.astro';
@@ -34,16 +34,22 @@ const zone = (a: Debate['approaches'][number]) => {
 const name = new Map(d.approaches.map((a) => [a.id, a.name]));
 const partLabel = (approach: string, id: string) => d.approaches.find((a) => a.id === approach)?.parts?.find((p) => p.id === id)?.label ?? id;
 const partly = (s: DebateStance) => (isPartial(s) ? ` (objects to: ${s.parts!.map((p) => partLabel(s.approach, p)).join(', ')})` : '');
+// People with no post in the archive before the debate started: shown, but
+// not counted in "Most developer support" (lib/glance-model.ts).
+const known = loadKnownBefore(d.slug);
+const isNew = (s: DebateStance) => !!known && !known(s.subject.name);
+const newMark = (s: DebateStance) => (isNew(s) ? ', new to the archive' : '');
 const rows = order.map((a) => {
   const mine = stances.filter((s) => s.approach === a.id);
   const t = split(mine);
   const people = [...t.latest.values()]
     .sort((x, y) => GROUP_ORDER.indexOf(GROUP[x.stance]) - GROUP_ORDER.indexOf(GROUP[y.stance]) || Number(isPartial(y)) - Number(isPartial(x)) || x.subject.name.localeCompare(y.subject.name))
     .map((latest) => ({ latest, earlier: mine.filter((s) => s.subject.name === latest.subject.name && s.id !== latest.id) }));
-  return { a, t, people, readers: pub ? readers.filter((r) => r.approach === a.id) : [] };
+  return { a, t, people, fresh: people.filter((p) => isNew(p.latest)).length, readers: pub ? readers.filter((r) => r.approach === a.id) : [] };
 }).filter((r) => r.people.length || r.readers.length);
 const people = new Set(stances.map((s) => s.subject.name)).size;
 const present = new Set(stances.map((s) => GROUP[s.stance]));
+const anyNew = stances.some(isNew);
 const anyPartial = rows.some((r) => r.people.some((p) => isPartial(p.latest)));
 ---
 {(stances.length > 0 || (pub && readers.length > 0)) && (<>
@@ -59,12 +65,12 @@ const anyPartial = rows.some((r) => r.people.some((p) => isPartial(p.latest)));
         <span></span><span class="c2">In the debate · {people} people</span><span class="c3">Public sentiment <em>· {readers.length} {readers.length === 1 ? 'reader' : 'readers'}</em></span>
       </div>
     )}
-    {rows.map(({ a, t, people, readers: mine }) => (
+    {rows.map(({ a, t, people, fresh, readers: mine }) => (
       <div class:list={['row', { replaced: !!successor(d, a) }]}>
-        <div class="rname"><a href={`#a-${a.id}`}>{a.name}</a><span class="rmeta">{t.people} {t.people === 1 ? 'person' : 'people'}{successor(d, a) && <> · replaced by {successor(d, a)!.name}</>}</span></div>
+        <div class="rname"><a href={`#a-${a.id}`}>{a.name}</a><span class="rmeta">{t.people} {t.people === 1 ? 'person' : 'people'}{fresh > 0 && `, ${fresh} new`}{successor(d, a) && <> · replaced by {successor(d, a)!.name}</>}</span></div>
         <div class="dots">
           {people.map(({ latest }) => (
-            <button type="button" class:list={['pdot', groupClass(latest.stance), { part: isPartial(latest) }]} data-item={latest.id} aria-pressed="false" aria-label={`${latest.subject.name}, ${STANCE_LABEL[latest.stance]}${partly(latest)}`} title={`${latest.subject.name}: ${STANCE_LABEL[latest.stance]}${partly(latest)}`}></button>
+            <button type="button" class:list={['pdot', groupClass(latest.stance), { part: isPartial(latest), new: isNew(latest) }]} data-item={latest.id} aria-pressed="false" aria-label={`${latest.subject.name}, ${STANCE_LABEL[latest.stance]}${partly(latest)}${newMark(latest)}`} title={`${latest.subject.name}: ${STANCE_LABEL[latest.stance]}${partly(latest)}${newMark(latest)}`}></button>
           ))}
         </div>
         {pub && (
@@ -96,6 +102,7 @@ const anyPartial = rows.some((r) => r.people.some((p) => isPartial(p.latest)));
         <div class="dchips">
           <span class:list={['pill', 'sc', groupClass(s.stance)]}>{STANCE_LABEL[s.stance]}</span>
           {isPartial(s) && <span class="pill quiet">Objects to: {s.parts!.map((p) => partLabel(s.approach, p)).join(', ')}</span>}
+          {isNew(s) && <span class="pill quiet">new to the archive</span>}
           {!s.provenance.reviewed_by && <span class="pill warn">pending review</span>}
         </div>
         <div class="dt">{s.statement}</div>
@@ -134,9 +141,11 @@ const anyPartial = rows.some((r) => r.people.some((p) => isPartial(p.latest)));
         ...(g === 'against' && anyPartial ? [<li><span class:list={['sc-swatch', GROUP_CLS[g], 'part']}></span>Against a part</li>] : []),
         <li><span class:list={['sc-swatch', GROUP_CLS[g]]}></span>{g === 'against' && anyPartial ? 'Against the whole' : GROUP_LABEL[g]}</li>,
       ])}
+      {anyNew && <li><span class="sc-swatch sc-ack new"></span>Fainter: new to the archive</li>}
       {pub && <li><span class="avk"></span>Reader who leans to it (self-reported)</li>}
     </ul>
   </div>
+  {anyNew && <p class="rule">“New” means no post before this debate began on {day(d.started)}, in the mailing list, Delving and GitHub discussions we archive. Many are genuine newcomers. “Most developer support” counts only people who had posted before, so new accounts can’t change who leads.</p>}
   <PositionDialog />
   {sharing && <ShareOpinion debate={d} order={order.filter((a) => current(d).includes(a))} zone={Object.fromEntries(order.map((a) => [a.id, zone(a)]))} counts={Object.fromEntries(order.map((a) => [a.id, readers.filter((r) => r.approach === a.id).length]))} />}
 </section>
@@ -172,6 +181,8 @@ const anyPartial = rows.some((r) => r.people.some((p) => isPartial(p.latest)));
   .dots { display: flex; flex-wrap: wrap; gap: 5px; }
   .pdot { width: 16px; height: 16px; padding: 0; border-radius: 50%; border: 0; background: var(--st); cursor: pointer; position: relative; }
   .pdot.part, .stance-legend .part { background: transparent; box-shadow: inset 0 0 0 2.5px var(--st); }
+  .pdot.new, .stance-legend .new { background: color-mix(in srgb, var(--st) 38%, var(--panel)); }
+  .pdot.part.new { background: transparent; box-shadow: inset 0 0 0 2.5px color-mix(in srgb, var(--st) 38%, var(--panel)); }
   .pdot::after { content: ''; position: absolute; inset: -4px; }
   .pdot:hover, .pdot:focus-visible, .pdot.on { outline: 2px solid var(--fg); outline-offset: 2px; }
   .all summary { cursor: pointer; font-size: 13.5px; color: var(--muted); min-height: 44px; display: flex; align-items: center; }
@@ -210,6 +221,7 @@ const anyPartial = rows.some((r) => r.people.some((p) => isPartial(p.latest)));
   .more:hover { color: var(--fg); }
   .foot { display: flex; justify-content: space-between; align-items: center; gap: 12px 16px; flex-wrap: wrap; }
   .foot .stance-legend { margin: 0; }
+  .rule { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--faint); max-width: 720px; }
   .avk { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, #9cc2ff, #d4caff); vertical-align: -1px; margin-right: 6px; }
   .share { min-height: 40px; padding: 0 16px; border-radius: 10px; border: 0; background: var(--accent); color: #0a0a0b; font: 600 14px var(--sans, system-ui); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; letter-spacing: -.02em; }
   .share:hover { background: #ffa264; }

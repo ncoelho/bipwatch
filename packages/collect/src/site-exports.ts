@@ -198,6 +198,20 @@ async function main() {
       if (r?.posts) activity[g.kind][g.key] = { posts: r.posts, people: r.people, people_7d: r.people_7d, people_30d: r.people_30d, posts_30d: r.posts_30d, last: new Date(r.last).toISOString().slice(0, 10) };
     }
     writeFileSync(join(out, 'ideas-activity.json'), `${JSON.stringify(activity, null, 1)}\n`);
+
+    // Everyone with a post in the archive from before each debate started.
+    // The whole list, not only the people with a position, so a position
+    // added after this export is still judged right in a build that reuses it.
+    const known: Record<string, string[]> = {};
+    for (const d of loadDebates(dataDir)) {
+      const { rows } = await db.query<{ a: string }>(
+        'SELECT DISTINCT lower(trim(author)) AS a FROM documents WHERE author IS NOT NULL AND posted_at < $1::date ORDER BY 1',
+        [d.started],
+      );
+      known[d.slug] = rows.map((r) => r.a);
+      console.log(`site-exports: ${rows.length} authors before ${d.slug} started on ${d.started}.`);
+    }
+    writeFileSync(join(out, 'known-before.json'), `${JSON.stringify({ generated_at: new Date().toISOString(), debates: known })}\n`);
     console.log(`site-exports: activity for ${Object.keys(activity.ideas).length} ideas and ${Object.keys(activity.debates).length} debates.`);
 
     // The current difficulty period, for the consensus views (none until the chain workflow has run).
