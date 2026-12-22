@@ -50,6 +50,12 @@ threads:
     checked: 2026-12-21
     verdict: idea
     idea: bip-q-day-block-history-as-second-factor
+  - url: https://delvingbitcoin.org/t/bitcoin-quantum-upgrade/3867/1
+    title: Bitcoin quantum upgrade
+    reason: Proposes a concrete restricted set of allowed key types in P2MR leaves, a variant distinct from Waystone and Hashstone.
+    checked: 2026-12-22
+    verdict: idea
+    idea: stricter-key-type-restrictions-for-p2mr
   - url: https://delvingbitcoin.org/t/bitcoin-rs-an-independent-bitcoin-full-node-written-in-rust/2918/1
     title: "Bitcoin-rs: an independent Bitcoin full node written in Rust"
     reason: This is a software announcement of an independent Rust full node, with no proposed change or convention for Bitcoin.
@@ -105,6 +111,12 @@ threads:
     reason: Security research showing that Bitcoin Core wallet rebroadcast leaks address-to-node links, with simulations. It lists existing mitigations and a PR but proposes no new BIP-level design.
     checked: 2026-12-14
     verdict: not-idea
+  - url: https://delvingbitcoin.org/t/fixed-shrincs-key-with-hd-ecc-keys-good-combo-for-hd-and-pq/3881/1
+    title: "Fixed-SHRINCS-key with HD-ECC keys: good combo for HD and PQ?"
+    reason: Proposes a concrete wallet construction for P2MR outputs that pairs a fixed, salted SHRINCS leaf with an HD-derived secp521r1 leaf. No numbered BIP specifies it.
+    checked: 2026-12-22
+    verdict: idea
+    idea: fixed-shrincs-key-with-hd-ecc-keys
   - url: https://delvingbitcoin.org/t/gossip-observer-new-project-to-monitor-the-lightning-p2p-network/2105/1
     title: "Gossip Observer: New project to monitor the Lightning P2P network"
     reason: The thread announces a monitoring project and reports measurements of Lightning gossip propagation; it proposes no protocol change.
@@ -252,6 +264,12 @@ threads:
     checked: 2026-12-14
     verdict: idea
     idea: qcap-quantum-canary-address-generation
+  - url: https://delvingbitcoin.org/t/querying-for-balances-without-public-keys/3858/1
+    title: Querying For Balances Without Public Keys
+    reason: The thread presents an unnumbered draft BIP for exporting watch-only P2MR addresses and signing PSBTs by address index, without exposing public keys.
+    checked: 2026-12-22
+    verdict: idea
+    idea: hashstone-watch-only-address-export
   - url: https://delvingbitcoin.org/t/reducing-bitcoin-full-node-storage-without-consensus-changes/2790/1
     title: Reducing Bitcoin Full Node Storage Without Consensus Changes
     reason: This is an announcement of a node software fork (BitcoinRocks) with local storage changes, not a proposal for a cross-implementation standard or BIP.

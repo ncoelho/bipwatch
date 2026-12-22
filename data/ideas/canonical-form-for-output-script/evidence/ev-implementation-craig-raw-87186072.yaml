@@ -1,0 +1,14 @@
+id: ev-implementation-craig-raw-87186072
+idea: canonical-form-for-output-script
+kind: implementation
+note: Craig Raw thanks an unnamed contributor for an implementation and test
+  vectors of the canonical descriptor form.
+by: Craig Raw
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAPR5oBMOo5zg=5Wcup_g_b9pdV_RJr6YFHZicY5vZXzmvZaZmQ@mail.gmail.com/
+  date: 2026-12-21
+  quote: Thanks for the implementation and vectors.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null
