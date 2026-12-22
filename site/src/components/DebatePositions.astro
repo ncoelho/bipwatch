@@ -145,13 +145,10 @@ const anyPartial = rows.some((r) => r.people.some((p) => isPartial(p.latest)));
       {pub && <li><span class="avk"></span>Reader who leans to it (self-reported)</li>}
     </ul>
   </div>
-  {anyNew && <p class="rule">“New” means no post before this debate began on {day(d.started)}, in the mailing list, Delving and GitHub discussions we archive. Many are genuine newcomers. “Most developer support” counts only people who had posted before, so new accounts can’t change who leads.</p>}
+  <p class="rule">One dot per person, by latest position.{anyNew && ` Faint dots first posted since ${day(d.started)} and don’t count toward who leads.`}</p>
   <PositionDialog />
   {sharing && <ShareOpinion debate={d} order={order.filter((a) => current(d).includes(a))} zone={Object.fromEntries(order.map((a) => [a.id, zone(a)]))} counts={Object.fromEntries(order.map((a) => [a.id, readers.filter((r) => r.approach === a.id).length]))} />}
 </section>
-{pub
-  ? <p class="note">One circle per person in the debate, by their latest position on each approach. Support for an earlier proposal is left out once the same person backs a newer one. Past the dashed line, readers who said here which one they lean to, confirmed with a post on X. Tap any of them for their words.</p>
-  : <p class="note">One circle per person, by their latest position on each approach. Tap one for their words.</p>}
 </>)}
 
 <script>
@@ -170,7 +167,6 @@ const anyPartial = rows.some((r) => r.people.some((p) => isPartial(p.latest)));
   .head { display: flex; justify-content: space-between; align-items: center; gap: 8px 16px; flex-wrap: wrap; }
   h2 { font-size: 17px; }
   .sub { font-weight: 400; color: var(--faint); font-size: 14px; }
-  .note { font-size: 12.5px; line-height: 1.5; color: var(--faint, var(--muted)); max-width: 720px; margin: -24px 0 0; } /* the page puts 36px between sections; this sits 12px under its box */
   .rows { display: flex; flex-direction: column; }
   .row { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 6px 16px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
   .row:first-child { border-top: 0; }
