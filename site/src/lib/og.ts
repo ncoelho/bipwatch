@@ -158,9 +158,24 @@ export function debateImage(d: Debate, stances: DebateStance[]): Promise<Uint8Ar
 
 // Readers' pictures, copied into the site before the build (npm run reader-avatars).
 const avatars = [resolve('public/avatars/x'), resolve('site/public/avatars/x')].find((p) => existsSync(p));
-const avatarData = (handle: string): string | null => {
+/**
+ * A reader's picture as a PNG data URL, or null when it can't be read. X
+ * serves JPEGs and PNGs, all saved as .jpg, and satori crashes on a picture
+ * labelled as the wrong format, so sharp reads the real one from the bytes.
+ */
+export async function pictureData(bytes: Uint8Array, size: number): Promise<string | null> {
+  try {
+    return `data:image/png;base64,${(await sharp(bytes).resize(size, size, { fit: 'cover' }).png().toBuffer()).toString('base64')}`;
+  } catch {
+    return null;
+  }
+}
+const avatarData = async (handle: string, size: number): Promise<string | null> => {
   const f = avatars && join(avatars, `${handle.toLowerCase()}.jpg`);
-  return f && existsSync(f) ? `data:image/jpeg;base64,${readFileSync(f).toString('base64')}` : null;
+  if (!f || !existsSync(f)) return null;
+  const data = await pictureData(readFileSync(f), size);
+  if (!data) console.warn(`og: ${handle}'s picture can't be read; drawing initials`);
+  return data;
 };
 
 /**
@@ -168,7 +183,7 @@ const avatarData = (handle: string): string | null => {
  * fits: every current approach, its people and the readers who lean to it. Falls back to the table (debateImage) for
  * a debate nobody has taken a position in yet.
  */
-export function debateGlanceImage(d: Debate, stances: DebateStance[], readers: DebateReader[], known: ((name: string) => boolean) | null = null): Promise<Uint8Array> {
+export async function debateGlanceImage(d: Debate, stances: DebateStance[], readers: DebateReader[], known: ((name: string) => boolean) | null = null): Promise<Uint8Array> {
   const { ordered, geo } = glanceModel(d, stances, byActivity(d, stances), readers);
   if (!geo) return debateImage(d, stances);
   // As large as the room under the title allows: 630 less the frame's
@@ -211,11 +226,13 @@ export function debateGlanceImage(d: Debate, stances: DebateStance[], readers: D
     const w = 110;
     return h('div', { position: 'absolute', left: l.anchor === 'start' ? x : x - w, top: y - 36, width: w, height: 72, flexDirection: 'column', justifyContent: 'center', alignItems: l.anchor === 'start' ? 'flex-start' : 'flex-end', textAlign: l.anchor === 'start' ? 'left' : 'right', ...text }, ordered[i].a.name);
   });
+  // Twice the drawn size, so faces stay sharp.
+  const pictures = new Map(await Promise.all(readers.map(async (r) => [r.handle, await avatarData(r.handle, av * 2)] as const)));
   const faces = geo.sectors.flatMap((s, i) =>
     ordered[i].readers.map((r, j) => {
       const p = s.readers[j];
       const box = { position: 'absolute', left: px(p.x) + M - av / 2, top: py(p.y) + LT - av / 2, width: av, height: av, borderRadius: '50%' };
-      const src = avatarData(r.handle);
+      const src = pictures.get(r.handle);
       return src
         ? img(src, { ...box, objectFit: 'cover' })
         : h('div', { ...box, backgroundImage: avatarTint(r.handle), alignItems: 'center', justifyContent: 'center', fontSize: Math.round(av * 0.38), fontWeight: 700, color: '#0A0A0B' }, initials(r.name, r.handle));
