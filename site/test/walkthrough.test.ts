@@ -86,7 +86,7 @@ describe('walkthrough scenes (ecc-break)', () => {
     const row = (id: string) => view.score.find((r) => r.id === id)!;
     expect([row('waystone').tripwire.label, row('waystone').quiet.label]).toEqual(['Works', 'Safe']);
     expect([row('hashstone').tripwire.label, row('hashstone').quiet.label]).toEqual(['Works', 'At risk']);
-    expect(view.score.some((r) => r.id === 'hashcover')).toBe(false);
+    expect([row('hashcover').tripwire.label, row('hashcover').quiet.label]).toEqual(['Works', 'At risk']);
   });
 });
 
@@ -94,14 +94,13 @@ describe('a replaced approach', () => {
   it('goes last in the stance dots, named with what replaced it', () => {
     const joint = view.dots.find((r) => r.id === 'joint')!;
     expect(joint.name).toBe('Core 10 design, replaced by Waystone');
-    expect(view.dots.find((r) => r.id === 'hashcover')!.name).toBe('Hashcover, replaced by Hashstone');
-    expect(view.dots.slice(-2).map((r) => r.id).sort()).toEqual(['hashcover', 'joint']);
+    expect(view.dots.at(-1)!.id).toBe('joint');
   });
   it('is left out of the names and counts of its position', () => {
     const ctx = tokenContext(d, stances);
     expect(resolveTokens('{names:never}', ctx)).toContain('Waystone');
     expect(resolveTokens('{names:never}', ctx)).toContain('Hashstone');
-    expect(resolveTokens('{names:never}', ctx)).not.toContain('Hashcover');
+    expect(resolveTokens('{names:never}', ctx)).toContain('Hashcover');
     expect(resolveTokens('{count:mandatory}', ctx)).toBe('0');
   });
 });

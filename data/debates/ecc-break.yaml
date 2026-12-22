@@ -5,7 +5,7 @@
 slug: ecc-break
 path: the-break
 title: If the curve breaks
-question: What should protect bitcoin if its elliptic-curve signatures can be forged? Eight proposals take different paths to an upgrade.
+question: What should protect bitcoin if its elliptic-curve signatures can be forged? Nine proposals take different paths to an upgrade.
 summary: >-
   After a claimed cryptanalysis breakthrough against elliptic curves, developers
   are weighing how fast to give users signatures that do not rely on them. Every
@@ -15,11 +15,10 @@ summary: >-
   stays allowed in the new output type, and whether elliptic-curve spending in
   it should be switched off later. On 17 Dec the authors of the most discussed
   design replaced it with Waystone, which drops the switch-off but still never
-  allows secp256k1 on its own. On 19 Dec Hashcover's authors added P-521 as
-  Hashstone, which keeps secp256k1 allowed on its own: that is now the main
-  difference between the two.
+  allows secp256k1 on its own. Hashcover and, since 19 Dec, Hashstone, which
+  adds P-521 to it, keep it allowed: that is now the main difference.
 started: 2026-12-03
-updated: 2026-12-20
+updated: 2026-12-22
 related_bips: [340, 341, 360, 361]
 context:
   - label: Joint statement on post-quantum signature prioritization
@@ -273,7 +272,7 @@ walkthrough:
       title: Never switch it off
       approach: hashstone
       body:
-        - "{count:never} proposals never switch elliptic curves off in the protocol. Hashstone, Hashcover with P-521 added, keeps plain secp256k1 allowed on its own, next to P-521 and SHRINCS."
+        - "{count:never} proposals never switch elliptic curves off in the protocol. Hashcover is the smallest: a SHRINCS check, with plain secp256k1 still allowed on its own. Hashstone is Hashcover with P-521 added."
         - Wallets decide. A coin that keeps a secp256k1-only path stays exposed to a quiet break.
       quote:
         text: The right approach is the most minimal change that solves for a possible secp256k1 failure.
@@ -540,7 +539,6 @@ approaches:
   - id: hashcover
     name: Hashcover
     by: [jamesob, reardencode, jonatack, rijndael, portlandhodl]
-    superseded_by: {approach: hashstone, date: 2026-12-19}
     date: 2026-12-10
     url: https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/1
     short: "The smallest change: SHRINCS as an opt-in extra. secp256k1 keeps working as today. No new curve, and nothing switches off."
@@ -630,7 +628,7 @@ approaches:
     url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/1
     short: "Hashcover plus P-521. secp256k1 still works on its own, with P-521 or SHRINCS as fallbacks. Nothing switches off."
     summary: >-
-      Hashcover's authors added the P-521 curve. The new output type gets a
+      Hashcover with the P-521 curve added. The new output type gets a
       SHRINCS check with its own opcode, and P-521 signatures are checked by
       the existing CHECKSIG, told apart by size. Plain secp256k1 stays fully
       usable on its own, so a coin can keep a cheap secp256k1 path with P-521
