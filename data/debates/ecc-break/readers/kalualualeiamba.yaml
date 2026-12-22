@@ -1,0 +1,17 @@
+# Public sentiment: a reader's self-reported lean, from their post on X.
+# Written by the share form; not counted in the debate's positions.
+id: x-kalualualeiamba
+debate: ecc-break
+approach: simply-modernized
+handle: "kalualualeiamba"
+name: "kalualualeiamba"
+avatar: "https://pbs.twimg.com/profile_images/2063296676903669760/mR7ws87o_normal.jpg"
+post:
+  url: "https://x.com/kalualualeiamba/status/2135184845206638607"
+  text: "Seeing how stupid the world is: https://bipwatch.com/the-break"
+  date: 2026-12-22
+provenance:
+  method: x-post
+  submitted_at: "2026-12-22T01:25:25Z"
+  checked_at: "2026-12-22T01:25:25Z"
+  reviewed_by: null
