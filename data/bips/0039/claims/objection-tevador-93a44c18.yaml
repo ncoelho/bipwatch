@@ -1,0 +1,26 @@
+id: objection-tevador-93a44c18
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: czech wordlist
+statement: Resolve the Czech wordlist not being in proper sorted order ("svetr"
+  listed before "svazek"), which can break applications that look up words by
+  binary search.
+subject:
+  name: tevador
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/493#issuecomment-970511014
+  type: github
+  title: Czech wordlist for BIP0039
+  date: 2021-11-16
+  retrieved: 2026-12-22
+  quote: the order of words in the wordlist is not alphabetical. The word "svetr"
+    should come after "svazek".
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

@@ -1,0 +1,24 @@
+id: objection-peterhgruber-50477998
+bip: 39
+kind: objection
+status: open
+area: ux
+part_of: german wordlist
+statement: Switch the proposed German wordlist from uppercase to all-lowercase
+  words, since all-caps is harder to read and cumbersome to type on phones.
+subject:
+  name: peterhgruber
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1071#issuecomment-1008127204
+  type: github
+  title: BIP39 Add German Wordlist
+  date: 2022-01-08
+  retrieved: 2026-12-22
+  quote: I strongly advise **all lowercase**.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

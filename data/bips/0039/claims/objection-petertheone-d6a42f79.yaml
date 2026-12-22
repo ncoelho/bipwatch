@@ -1,0 +1,25 @@
+id: objection-petertheone-d6a42f79
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: german wordlist
+statement: Justify or drop the proposed German wordlist's exclusion of umlauts
+  and ß, for example by treating ä/ö/ü as a/o/u and ß as ss, as other language
+  wordlists do.
+subject:
+  name: PeterTheOne
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1071#issuecomment-1784960024
+  type: github
+  title: BIP39 Add German Wordlist
+  date: 2023-10-30
+  retrieved: 2026-12-22
+  quote: Why exclude Umlaut and ß, they are part of the Language?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

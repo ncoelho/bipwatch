@@ -1,0 +1,26 @@
+id: open-question-peterhgruber-33519d7b
+bip: 39
+kind: open-question
+status: open
+area: design
+part_of: german wordlist
+statement: Decide whether the German wordlist must exclude words found in other
+  languages' wordlists, and if so whether to exclude any word matching another
+  list's word on its first four letters.
+subject:
+  name: peterhgruber
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1071#issuecomment-1008127204
+  type: github
+  title: BIP39 Add German Wordlist
+  date: 2022-01-08
+  retrieved: 2026-12-22
+  quote: Is there really such a necessity for excluding words on wordlists in
+    other languages?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

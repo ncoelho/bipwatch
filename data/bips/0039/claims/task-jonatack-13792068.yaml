@@ -1,0 +1,23 @@
+id: task-jonatack-13792068
+bip: 39
+kind: task
+status: addressed
+area: writing
+statement: Add an explicit MIT license declaration to BIP 39 so the wordlists'
+  license is clear for downstream packagers.
+subject:
+  name: jonatack
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1395#issuecomment-2393955685
+  type: github
+  title: Add note for repository to add new wordlists
+  date: 2024-10-04
+  retrieved: 2026-12-22
+  quote: Would you like to open a pull to add the license to BIP39?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

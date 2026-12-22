@@ -1,0 +1,23 @@
+id: task-sts10-74b84685
+bip: 39
+kind: task
+status: addressed
+area: coordination
+statement: Get the BIP 39 authors to agree on a clear license for the document
+  and its wordlists.
+subject:
+  name: sts10
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1490#issuecomment-1709276013
+  type: github
+  title: Adds license to bip-0039.mediawiki
+  date: 2023-09-07
+  retrieved: 2026-12-22
+  quote: it'd be nice to have clear licensing on this BIP and its great word lists
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

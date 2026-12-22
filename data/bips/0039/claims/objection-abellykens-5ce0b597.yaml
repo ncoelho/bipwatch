@@ -1,0 +1,25 @@
+id: objection-abellykens-5ce0b597
+bip: 39
+kind: objection
+status: open
+area: research
+part_of: dutch wordlist
+statement: Rebuild the proposed Dutch wordlist from a word-frequency analysis so
+  that it contains only well-known, commonly used words instead of rare ones.
+subject:
+  name: AbelLykens
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1451#issuecomment-1674615110
+  type: github
+  title: BIP0039 Adding dutch wordlist
+  date: 2023-08-11
+  retrieved: 2026-12-22
+  quote: most of these are rarely used words. Would be better to do some freq
+    analysis and use only well-known/often used words.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

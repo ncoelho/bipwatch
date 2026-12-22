@@ -1,0 +1,25 @@
+id: objection-bentobox19-3b3634bb
+bip: 39
+kind: objection
+status: open
+area: ux
+part_of: spanish wordlist
+statement: Address the 80+ potentially offensive words found in the Spanish BIP
+  39 wordlist, possibly by submitting a replacement spanish-v2 list.
+subject:
+  name: bentobox19
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/100#issuecomment-1105637691
+  type: github
+  title: BIP0039 added Spanish wordlist
+  date: 2022-04-21
+  retrieved: 2026-12-22
+  quote: we found an alarming high number (80+) of potentially offensive words in
+    the spanish file, which makes the list simply unusable
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

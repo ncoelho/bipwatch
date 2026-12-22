@@ -1,0 +1,23 @@
+id: open-question-lecrisut-7a55a629
+bip: 39
+kind: open-question
+status: addressed
+area: writing
+statement: Clarify the license under which the BIP 39 wordlists are published
+  and add the missing License field to BIP 39.
+subject:
+  name: LecrisUT
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1395#issuecomment-2393915807
+  type: github
+  title: Add note for repository to add new wordlists
+  date: 2024-10-04
+  retrieved: 2026-12-22
+  quote: the original license of the BIP39 word list is not defined here
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

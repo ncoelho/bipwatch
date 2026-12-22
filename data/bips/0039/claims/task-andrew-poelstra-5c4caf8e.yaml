@@ -1,0 +1,24 @@
+id: task-andrew-poelstra-5c4caf8e
+bip: 39
+kind: task
+status: addressed
+area: writing
+statement: Add a section to the BIP 39 text describing the known problems with
+  the scheme, based on existing write-ups of its shortcomings.
+subject:
+  name: Andrew Poelstra
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1413#issuecomment-1416160292
+  type: github
+  title: Update BIP39 Comments-Summary
+  date: 2023-02-03
+  retrieved: 2026-12-22
+  quote: This should be linked somewhere in the BIP text itself, maybe under a new
+    "Controversy" heading.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null
