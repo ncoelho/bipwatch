@@ -1,0 +1,27 @@
+id: objection-michael18-b53acb0f
+bip: 360
+kind: objection
+status: open
+area: design
+part_of: waystone
+statement: Resolve the inconsistency that Waystone bans bare secp256k1 leaves
+  while still permitting bare P-521 leaves, which remain quantum-vulnerable and
+  may be favoured because they are cheaper than hybrids or SHRINCS; either
+  restrict both single-curve options or argue for allowing both.
+subject:
+  name: Michael18
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/bitcoin-quantum-upgrade/3867/5
+  type: forum
+  title: Bitcoin quantum upgrade
+  date: 2026-12-21
+  retrieved: 2026-12-22
+  quote: Waystone bans pure secp256k1 but still allows pure P-521. In my view,
+    pure P-521 is the more problematic singleton
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

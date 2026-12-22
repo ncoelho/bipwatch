@@ -1,0 +1,28 @@
+id: task-shesek-df236d96
+bip: 360
+kind: task
+status: open
+area: writing
+part_of: balance querying without public keys
+statement: State in the Motivation section of the
+  balance-querying-without-public-keys proposal that exporting a pre-generated
+  address list is the only watch-only option when the P2MR tree uses SHRINCS,
+  because SHRINCS has no unhardened derivation.
+subject:
+  name: shesek
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/querying-for-balances-without-public-keys/3858/4
+  type: forum
+  title: Querying For Balances Without Public Keys
+  date: 2026-12-22
+  retrieved: 2026-12-22
+  quote: I would also mention under *Motivation* that exporting a list of
+    pre-generated addresses is the *only* option with SHRINCS in the P2MR tree,
+    since it doesn't support unhardened derivation.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null
