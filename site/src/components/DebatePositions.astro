@@ -150,7 +150,7 @@ const anyPartial = rows.some((r) => r.people.some((p) => isPartial(p.latest)));
   {sharing && <ShareOpinion debate={d} order={order.filter((a) => current(d).includes(a))} zone={Object.fromEntries(order.map((a) => [a.id, zone(a)]))} counts={Object.fromEntries(order.map((a) => [a.id, readers.filter((r) => r.approach === a.id).length]))} />}
 </section>
 {pub
-  ? <p class="note">One circle per person in the debate, by their latest position on each approach. Past the dashed line, readers who said here which one they lean to, confirmed with a post on X. Tap any of them for their words.</p>
+  ? <p class="note">One circle per person in the debate, by their latest position on each approach. Support for an earlier proposal is left out once the same person backs a newer one. Past the dashed line, readers who said here which one they lean to, confirmed with a post on X. Tap any of them for their words.</p>
   : <p class="note">One circle per person, by their latest position on each approach. Tap one for their words.</p>}
 </>)}
 

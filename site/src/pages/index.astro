@@ -16,7 +16,7 @@ import Dots from '../components/Dots.astro';
 import Freshness from '../components/Freshness.astro';
 import ConsensusHome from '../components/consensus/ConsensusHome.astro';
 import DebateStory from '../components/DebateStory.astro';
-import { debateOfThread } from '../lib/debates.ts';
+import { debateOfThread, standing } from '../lib/debates.ts';
 import { AREA_LABEL, DIMENSION_LABEL, bipHref, isPending, storyTile, weekRange } from '../lib/view.ts';
 import { raisedLabel } from '../lib/topics.ts';
 import { withoutAge } from '../lib/triage.ts';
@@ -34,7 +34,7 @@ const tiles = story && sb ? story.tiles.map((k) => storyTile(k, sb, prs)).filter
 // question and summary instead of the story's text about one BIP, and where
 // people stand on its main approaches (DebateStory, also the /ideas cards).
 const debate = story ? debateOfThread(story.link.url, loadDebates()) : undefined;
-const debateStances = debate ? loadDebateStances(debate.slug) : [];
+const debateStances = debate ? standing(debate, loadDebateStances(debate.slug)) : [];
 const tracked = new Set(byNumber.keys());
 // The latest drafts whenever proposed; an older export only has this week's.
 const drafts = week?.latest_drafts ?? week?.drafts ?? [];

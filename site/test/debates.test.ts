@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { byActivity, debateOfThread, lastUpdated, mainApproaches, threadKey } from '../src/lib/debates.ts';
+import { byActivity, debateOfThread, lastUpdated, mainApproaches, standing, threadKey } from '../src/lib/debates.ts';
 
 describe('threadKey', () => {
   it('keys a Delving Bitcoin topic by its number, whichever post the URL names', () => {
@@ -59,5 +59,30 @@ describe('byActivity', () => {
   it('leaves replaced approaches out, and picks the main ones the same way', () => {
     expect(byActivity(d, stances).some((a) => a.id === 'gone')).toBe(false);
     expect(mainApproaches(d, stances, 2).map((a) => a.id)).toEqual(['b', 'c']);
+  });
+});
+
+describe('standing: support someone has moved on from', () => {
+  const d = {
+    approaches: [
+      { id: 'old', date: '2026-12-05' }, { id: 'other', date: '2026-12-05' }, { id: 'new', date: '2026-12-19' },
+      { id: 'gone', date: '2026-12-01', superseded_by: { approach: 'new', date: '2026-12-19' } },
+    ],
+  } as never;
+  const st = (approach: string, stance: string, date: string, name = 'Ann') => ({ id: `${name}-${approach}-${date}`, approach, stance, subject: { name }, source: { date }, provenance: { extracted: date } });
+  const kept = (...s: ReturnType<typeof st>[]) => standing(d, s as never).map((x) => x.id);
+
+  it('leaves out every post backing the older proposal once they back one proposed later', () => {
+    expect(kept(st('new', 'concept-ack', '2026-12-20'), st('old', 'concept-ack', '2026-12-12'), st('old', 'nack', '2026-12-10'))).toEqual(['Ann-new-2026-12-20']);
+  });
+  it('keeps support for two proposals that were both on the table', () => {
+    expect(kept(st('old', 'ack', '2026-12-12'), st('other', 'ack', '2026-12-10'))).toHaveLength(2);
+    expect(kept(st('old', 'ack', '2026-12-21'), st('new', 'ack', '2026-12-20'))).toHaveLength(2);
+  });
+  it('keeps objections, replaced approaches, other people, and support when the newer one is not backed', () => {
+    expect(kept(st('new', 'concept-ack', '2026-12-20'), st('old', 'nack', '2026-12-12'))).toHaveLength(2);
+    expect(kept(st('new', 'concept-ack', '2026-12-20'), st('gone', 'concept-ack', '2026-12-08'))).toHaveLength(2);
+    expect(kept(st('new', 'concept-ack', '2026-12-20', 'Bob'), st('old', 'concept-ack', '2026-12-12'))).toHaveLength(2);
+    expect(kept(st('new', 'nack', '2026-12-20'), st('old', 'concept-ack', '2026-12-12'))).toHaveLength(2);
   });
 });
