@@ -15,6 +15,8 @@
  * of their [data-lane-toggle] label or the empty part of their
  * [data-lane-track]: the lane gets .open (taller, marks spread out) and its
  * container .focus (the other lanes shrink). A second tap closes it.
+ *
+ * With a claim open, the left and right arrow keys open the previous and next.
  */
 
 export function initPositionMap(root: HTMLElement) {
@@ -87,6 +89,25 @@ export function initPositionMap(root: HTMLElement) {
       history.replaceState(null, '', `#positions?item=${encodeURIComponent(m.dataset.item!)}`);
       open(m.dataset.item!, m);
     });
+  // Left and right arrows step through the marks, round the ends: lane by lane
+  // from left to right (--x is a mark's place in its lane), else in page order.
+  const lane = (m: HTMLElement) => lanes.findIndex((l) => l.contains(m));
+  const x = (m: HTMLElement) => parseFloat(m.style.getPropertyValue('--x')) || 0;
+  const steps = marks.filter((m) => details.has(m.dataset.item!)).sort((a, b) => lane(a) - lane(b) || x(a) - x(b));
+  dialog.addEventListener('keydown', (e) => {
+    const by = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!by || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || !steps.length) return;
+    const at = steps.findIndex((m) => m.classList.contains('on'));
+    if (at < 0) return;
+    e.preventDefault();
+    const next = steps[(at + by + steps.length) % steps.length]!;
+    const item = next.dataset.item!;
+    // The focused link goes away with the old text: keep focus in the dialog.
+    if (body.contains(document.activeElement)) dialog.querySelector<HTMLElement>('button')?.focus();
+    history.replaceState(null, '', `#positions?item=${encodeURIComponent(item)}`);
+    open(item, next);
+    dialog.scrollTop = 0;
+  });
   dialog.addEventListener('close', () => {
     mark('');
     if (location.hash.startsWith('#positions?item=')) {
