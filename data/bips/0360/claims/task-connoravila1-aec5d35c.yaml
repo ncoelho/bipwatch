@@ -1,0 +1,28 @@
+id: task-connoravila1-aec5d35c
+bip: 360
+kind: task
+status: open
+area: design
+part_of: p2mr leaf gate
+statement: "Specify and build a 'gate' for P2MR: a secret salt placed next to
+  the secp256k1 leaf (about 8 vB, no consensus change), so that a leaked public
+  key does not expose coins at rest."
+subject:
+  name: Connoravila1
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/p2qop-closing-notes-and-unfinished-work/3884/1
+  type: forum
+  title: "P2QOP: Closing Notes and Unfinished Work"
+  date: 2026-12-21
+  retrieved: 2026-12-22
+  quote: The parts could go into P2MR instead. The gate can be a salt next to the
+    secp256k1 leaf, for about 8 vB and no extra consensus change, and W could
+    come in through an opcode. We worked out sizes for the gate and built
+    nothing.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

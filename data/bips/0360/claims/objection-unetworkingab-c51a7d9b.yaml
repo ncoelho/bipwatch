@@ -1,0 +1,27 @@
+id: objection-unetworkingab-c51a7d9b
+bip: 360
+kind: objection
+status: open
+area: design
+part_of: waystone
+statement: Avoid making adoption of the P2MR 'exit pod' leaves (P-521, SHRINCS)
+  carry mandatory higher fees, since that would give users an incentive to stay
+  on old output types until a quantum threat arrives.
+subject:
+  name: uNetworkingAB
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/140
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-22
+  retrieved: 2026-12-22
+  quote: If the adoption of the new "exit pods" comes with mandatory higher fees,
+    you actually have an incentive to stay on the old output type until shit
+    hits the fan - causing a postponed problem.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null
