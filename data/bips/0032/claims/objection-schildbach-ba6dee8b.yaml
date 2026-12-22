@@ -1,0 +1,25 @@
+id: objection-schildbach-ba6dee8b
+bip: 32
+kind: objection
+status: open
+area: writing
+statement: Remove or mark as deprecated BIP 32's default wallet structure
+  section, which went unused and is incompatible with BIP 43 and the BIPs built
+  on it.
+subject:
+  name: schildbach
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/61
+  type: github
+  title: Remove proposal for wallet structure from BIP32.
+  date: 2014-05-14
+  retrieved: 2026-12-22
+  quote: It remained unused and it is not compatible to BIP43 and the BIPs based
+    on it.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

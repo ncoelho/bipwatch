@@ -1,0 +1,25 @@
+id: open-question-junderw-4772bba5
+bip: 32
+kind: open-question
+status: open
+area: writing
+statement: Clarify in the serialization section whether extended keys with
+  version bytes other than xpub/xprv/tpub/tprv are valid BIP 32 keys, and align
+  the 'unknown extended key version' test vectors with that decision.
+subject:
+  name: junderw
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1512
+  type: github
+  title: Remove two BIP32 vectors
+  date: 2023-11-17
+  retrieved: 2026-12-22
+  quote: the BIP itself is unclear about whether anything besides the 4 versions
+    xpub, xprv, tpub, tprv is valid or not. Parenthesis is not sufficient.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null
