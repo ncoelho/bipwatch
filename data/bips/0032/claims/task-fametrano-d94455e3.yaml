@@ -1,0 +1,24 @@
+id: task-fametrano-d94455e3
+bip: 32
+kind: task
+status: addressed
+area: testing
+statement: Add test vectors for invalid extended keys that implementations must
+  reject when parsing.
+subject:
+  name: fametrano
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/921
+  type: github
+  title: "added test vector #5 for invalid extended keys"
+  date: 2020-05-16
+  retrieved: 2026-12-22
+  quote: The BIP32 specification lacks test vectors for invalid extended keys that
+    should not be parsed as valid.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null
