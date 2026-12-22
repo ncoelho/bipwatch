@@ -1,0 +1,23 @@
+slug: hashstone-watch-only-address-export
+name: Hashstone Watch-Only Address Export
+summary: Hardware wallets export batches of P2MR Merkle roots with profile and index instead of xpubs or descriptors. Wallets query balances per scripthash over Electrum, and new PSBT fields let the device rebuild the leaves from the index and sign.
+problem:
+  text: Watch-only wallets usually import xpubs or descriptors, which expose public keys that an ECC break, quantum or classical, could exploit.
+  quote:
+    text: I view the ability of wallets to ascertain user balances without the use of public keys as a necessity.
+    by: shinobi
+    url: https://delvingbitcoin.org/t/querying-for-balances-without-public-keys/3858/1
+layer: applications
+stage: drafting
+threads:
+  - https://delvingbitcoin.org/t/querying-for-balances-without-public-keys/3858/1
+by:
+  - shinobi
+date: 2026-12-20
+debate: ecc-break
+related_bips:
+  - 360
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

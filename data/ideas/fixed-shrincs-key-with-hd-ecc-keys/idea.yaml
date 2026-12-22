@@ -1,0 +1,23 @@
+slug: fixed-shrincs-key-with-hd-ecc-keys
+name: Fixed SHRINCS key with HD ECC keys in P2MR
+summary: "Each P2MR output has two leaves: a SHRINCS leaf with one fixed key S and a per-index salt such as HMAC(chaincode, i), and a secp521r1 leaf with a BIP-32-like derived key P_i. Anyone holding (S, xpub) can derive all addresses."
+problem:
+  text: No simple key setup gives unlinkable HD addresses, watch-only wallets, a PQ-safe spend path and small signatures all at once.
+  quote:
+    text: 'None of the three simple use cases offer HD features and "PQ-safety" at once:'
+    by: optout
+    url: https://delvingbitcoin.org/t/fixed-shrincs-key-with-hd-ecc-keys-good-combo-for-hd-and-pq/3881/1
+layer: applications
+stage: proposed
+threads:
+  - https://delvingbitcoin.org/t/fixed-shrincs-key-with-hd-ecc-keys-good-combo-for-hd-and-pq/3881/1
+by:
+  - optout
+date: 2026-12-21
+debate: ecc-break
+related_bips:
+  - 360
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null
