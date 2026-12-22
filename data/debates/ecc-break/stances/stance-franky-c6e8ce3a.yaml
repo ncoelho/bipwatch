@@ -1,0 +1,27 @@
+id: stance-franky-c6e8ce3a
+debate: ecc-break
+approach: waystone
+stance: conditional
+condition: A separate address type that allows standalone secp256k1, such as
+  Hashstone, is also activated alongside it.
+parts:
+  - no-secp
+statement: Franky has no objection to Waystone activating, as long as Hashstone
+  is also offered as a separate address type with standalone secp256k1. They see
+  two address types as a fine compromise, though they would find two separate
+  code bases to audit unfortunate.
+subject:
+  name: Franky
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/132
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-22
+  quote: As in, I take no issue with both Waystone and Hashstone activating.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

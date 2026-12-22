@@ -1,0 +1,27 @@
+id: stance-matt-corallo-257d6bd3
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: Matt Corallo, a co-author of the competing Waystone design, opposes
+  allowing a secp256k1-only spend path in the new output type. They say the
+  multiple-address-types alternative suffers from many of the same issues as a
+  secp256k1-only leaf, and that they will not accept protocol changes they think
+  are not in Bitcoin's best interest.
+subject:
+  name: Matt Corallo
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/146
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-22
+  quote: it suffers from many of the same issues as having a 256k1-only leaf on
+    its own
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

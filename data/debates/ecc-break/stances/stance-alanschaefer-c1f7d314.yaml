@@ -1,0 +1,22 @@
+id: stance-alanschaefer-c1f7d314
+debate: ecc-break
+approach: waystone
+stance: concept-ack
+statement: Alan Schaefer considers Waystone far from perfect but the best
+  proposal currently available.
+subject:
+  name: AlanSchaefer
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/143
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-22
+  quote: I believe that the Waystone proposal is far from perfect. But it's the
+    best available now, so far.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

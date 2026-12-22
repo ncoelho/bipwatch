@@ -1,0 +1,24 @@
+id: stance-gregory-maxwell-208ecef7
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: "Gregory Maxwell calls the Hashstone authors' proposal clearly
+  superior to the Waystone group's: more aligned with bitcoin and more publicly
+  acceptable. Gregory Maxwell wants a plain, simple security upgrade with no
+  other agendas tied to it."
+subject:
+  name: Gregory Maxwell
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/142
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-22
+  quote: you've ceded some influence on norms to authors with a (IMO) clearly
+    superior, more bitcoin-aligned, and more publicly acceptable proposal.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

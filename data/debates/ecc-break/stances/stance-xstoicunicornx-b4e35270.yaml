@@ -1,0 +1,24 @@
+id: stance-xstoicunicornx-b4e35270
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: xstoicunicornx objects to leaving out a standalone secp256k1 spend
+  path from the new output type. They argue that removing it prematurely injects
+  human judgement into how bitcoin should be used.
+subject:
+  name: xstoicunicornx
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/97
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-21
+  retrieved: 2026-12-22
+  quote: Why would we *REMOVE* such a convenient spending option prematurely?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

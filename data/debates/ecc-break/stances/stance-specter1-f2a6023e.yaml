@@ -1,0 +1,26 @@
+id: stance-specter1-f2a6023e
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: Specter1 objects to allowing standalone secp256k1 in the new output
+  type (P2MR), as Hashstone does. They argue that being wrong about it could be
+  existential, and that standalone secp256k1 could be revisited later if the
+  threat turns out to be a nothingburger.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/91
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-21
+  retrieved: 2026-12-22
+  quote: If those advocating continued reliance on standalone secp256k1 are wrong,
+    the worst-case scenario could be existential for Bitcoin.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

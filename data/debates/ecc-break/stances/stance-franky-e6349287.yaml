@@ -1,0 +1,24 @@
+id: stance-franky-e6349287
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: "Franky defends Hashstone's standalone secp256k1 path. They argue it
+  gives knowledgeable users cryptographic agility: users can choose a cheap
+  secp256k1 spend while no practical attack exists and switch to a more secure
+  leaf at signing time once one does."
+subject:
+  name: Franky
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/132
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-22
+  quote: A knowledgable user has more cryptographic agility with the option of a
+    standalone secp256k1 option.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

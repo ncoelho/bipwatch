@@ -1,0 +1,27 @@
+id: stance-specter1-85edaf92
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: Specter1 argues against leaving the weakened-secp256k1 risk to
+  individual user choice, as Hashstone does by allowing plain secp256k1. They
+  say a compromise of a large share of supply would have systemic consequences
+  beyond the users who accepted the risk, and that it should be handled once at
+  the protocol level rather than by relying on wallets to warn users.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/75
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-21
+  retrieved: 2026-12-22
+  quote: Are we going to spend the next decade policing wallet implementations
+    instead of addressing this particular risk once at the protocol level?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: stance-conicalflask-4dff71bc
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: conicalflask argues against leaving secp256k1-only spend paths out of
+  the new output type. Users who want lower fees would simply stay on or return
+  to P2TR and P2WPKH, where they have no SHRINCS or P-521 fallback, so this
+  would leave them less secure.
+subject:
+  name: conicalflask
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/61
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-21
+  retrieved: 2026-12-22
+  quote: Say we don't include the option of secp256k1-only spend paths in p2mr.
+    Why would those same users not just stay on/go back to p2tr and p2wpkh?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

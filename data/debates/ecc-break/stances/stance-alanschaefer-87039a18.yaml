@@ -1,0 +1,24 @@
+id: stance-alanschaefer-87039a18
+debate: ecc-break
+approach: waystone
+stance: concept-ack
+statement: Alan Schaefer supports Waystone's exclusion of standalone secp256k1
+  from the new output type, noting it preserves backward compatibility while
+  reducing exclusive reliance on k1.
+subject:
+  name: AlanSchaefer
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/125
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-22
+  quote: Waystone excludes standalone k1 from the upgraded output type precisely
+    because the purpose of that upgrade is to reduce exclusive reliance on k1,
+    not to perpetuate it.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

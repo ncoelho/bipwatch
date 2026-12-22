@@ -1,0 +1,22 @@
+id: stance-gregory-maxwell-a8186fff
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: Gregory Maxwell says the substance of the Hashstone proposal appears
+  to be the right step, adding that it is what they themselves would propose and
+  had proposed before its authors reached the same conclusion.
+subject:
+  name: Gregory Maxwell
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/134
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-22
+  quote: The substance of the hashstone proposal appears to be the right step
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

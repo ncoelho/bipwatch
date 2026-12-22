@@ -1,0 +1,30 @@
+id: stance-specter1-9abe166c
+debate: ecc-break
+approach: hashstone
+stance: conditional
+condition: Wallets must clearly explain the risks of a standalone secp256k1 leaf
+  (poor public key hygiene leaving little protection if secp256k1 breaks) so
+  that users choose it knowingly.
+parts:
+  - standalone-secp
+statement: Specter1 objects to allowing standalone secp256k1 leaves in the new
+  output type because ordinary users may not understand the risk. They would
+  reconsider if wallets clearly explained those risks before users made that
+  choice.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/81
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-21
+  retrieved: 2026-12-22
+  quote: If you could assure me that wallets would clearly explain those risks
+    before users made that choice, I’d be perfectly happy to reconsider my
+    position.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

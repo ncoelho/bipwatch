@@ -1,0 +1,27 @@
+id: stance-conicalflask-5724702b
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: conicalflask objects to Waystone not allowing plain secp256k1 on its
+  own. They call it manipulative to make the new output type and SHRINCS
+  fallbacks available only with a curve change, which they see as an attempt to
+  replace secp256k1 with P-521.
+subject:
+  name: conicalflask
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/128
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-22
+  quote: The 'cryptographic upgrade' Waystone achieves, in practice, is attempting
+    to replace secp256k1 with P521, by holding SHRINCS fallback and p2mr
+    hostage.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

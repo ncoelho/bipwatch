@@ -1,0 +1,24 @@
+id: stance-gregory-maxwell-791fcc28
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: Gregory Maxwell defends letting users keep a standalone secp256k1
+  spend path, as Hashstone does. They argue that restricting others' choices to
+  protect against thefts users opted into is unjustified, and that everyone
+  should mind their own business.
+subject:
+  name: Gregory Maxwell
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/74
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-21
+  retrieved: 2026-12-22
+  quote: ISTM that you care about flexibility you intend to use while disregarding
+    the choices of others.  I say better to for all to mind their own business.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

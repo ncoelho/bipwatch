@@ -1,0 +1,29 @@
+id: stance-specter1-0ffe4f4d
+debate: ecc-break
+approach: hashstone
+stance: conditional
+condition: Only if wallets across the ecosystem reliably implement safeguards
+  against address reuse and public key exposure, and clearly warn users of the
+  risks of using secp256k1 on its own.
+parts:
+  - standalone-secp
+statement: Specter1 would accept Hashstone's standalone secp256k1 path only if
+  wallets clearly communicated its risks so users made an informed choice. Given
+  wallets' track record, they doubt this will happen, and they worry about risk
+  to the whole ecosystem.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/123
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-22
+  quote: If I were confident that this would actually happen across the ecosystem,
+    I’d be perfectly happy to accept standalone k1.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

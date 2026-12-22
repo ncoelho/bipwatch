@@ -1,0 +1,24 @@
+id: stance-conicalflask-4fc98f6a
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: conicalflask favours the Hashcover/Hashstone line of design. They
+  like that it offers the cryptographic upgrade to those who want it while
+  giving the new output type and SHRINCS fallbacks without requiring a curve
+  change.
+subject:
+  name: conicalflask
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/128
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-22
+  quote: Hashcover simply provides the cryptographic upgrade for those who want
+    it, and the other features without condition.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

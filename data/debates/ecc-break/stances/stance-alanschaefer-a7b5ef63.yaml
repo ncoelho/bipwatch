@@ -1,0 +1,28 @@
+id: stance-alanschaefer-a7b5ef63
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: AlanSchaefer objects to Hashstone keeping plain secp256k1 usable on
+  its own. They argue that a future breakthrough against 256-bit curves is not
+  impossible, and that deliberately keeping systemic dependence on secp256k1
+  would then be an irresponsible architectural choice made for governance rather
+  than security reasons.
+subject:
+  name: AlanSchaefer
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/133
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-22
+  quote: If such a breakthrough were to occur, deliberately perpetuating systemic
+    dependence on k1 would prove to be a rather irresponsible architectural
+    choice.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

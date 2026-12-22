@@ -1,0 +1,23 @@
+id: stance-xstoicunicornx-68b535ff
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: xstoicunicornx supports Hashstone's choice of allowing a cheap plain
+  secp256k1 option in the new output type, especially when it comes with
+  quantum-secure fallback spending paths.
+subject:
+  name: xstoicunicornx
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/100
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-21
+  retrieved: 2026-12-22
+  quote: Why shouldn't users have a cheap option? Especially if it comes with
+    alternate spending paths that allow spending via quantum secure schemes?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

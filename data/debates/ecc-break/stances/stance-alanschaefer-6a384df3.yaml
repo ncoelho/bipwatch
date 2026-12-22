@@ -1,0 +1,26 @@
+id: stance-alanschaefer-6a384df3
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: Alan Schaefer objects to Hashstone allowing standalone secp256k1 in
+  the new output type, arguing it serves a governance agenda and perpetuates
+  reliance on k1 in an upgrade meant for cryptographic migration.
+subject:
+  name: AlanSchaefer
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/125
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-22
+  quote: The disagreement is not about preserving existing freedoms. It is about
+    deliberately carrying standalone secp256k1 into an environment designed to
+    facilitate cryptographic migration.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

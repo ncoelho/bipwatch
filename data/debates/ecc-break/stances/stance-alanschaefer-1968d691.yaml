@@ -1,0 +1,26 @@
+id: stance-alanschaefer-1968d691
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: Alan Schaefer objects to Hashstone allowing standalone secp256k1 in
+  the new output type, arguing it carries potentially vulnerable cryptography
+  and is meant to make future cryptographic agility harder.
+subject:
+  name: AlanSchaefer
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/141
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-22
+  retrieved: 2026-12-22
+  quote: Perhaps you should ask the Hashstone proponents why they insist on
+    incorporating standalone secp256k1 into a cryptographic upgrade in order to
+    pursue an explicitly stated philosophical and governance agenda.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

@@ -1,0 +1,28 @@
+id: stance-matt-corallo-a21538b1
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: Matt Corallo objects to Hashstone allowing plain secp256k1 on its own
+  in the new output type. Matt Corallo argues that many people who believe
+  secp256k1 cannot be cracked will use secp256k1-only outputs and be told they
+  are safe without the precautions needed to keep public keys private, which
+  could even strengthen the case for freezing coins.
+subject:
+  name: Matt Corallo
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/103
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-22
+  quote: lots of *irrational* actors will use 256k1-only outputs, which is quite
+    possibly worse as they're likely to give much less attention to carefully
+    avoiding pubkey exposure
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

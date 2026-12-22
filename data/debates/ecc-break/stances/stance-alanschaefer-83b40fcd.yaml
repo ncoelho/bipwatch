@@ -1,0 +1,21 @@
+id: stance-alanschaefer-83b40fcd
+debate: ecc-break
+approach: waystone
+stance: concept-ack
+statement: AlanSchaefer defends Waystone. They say it does not disable secp256k1
+  and preserves backward compatibility.
+subject:
+  name: AlanSchaefer
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/136
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-22
+  quote: Nobody is disabling secp256k1. Waystone preserves backward compatibility.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

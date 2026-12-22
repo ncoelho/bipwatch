@@ -1,0 +1,26 @@
+id: stance-conicalflask-1c24043e
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: conicalflask objects to Waystone's refusal to allow secp256k1 on its
+  own in the new output type. They say that pushing secp256k1-only spending onto
+  a separate address format would still hold the fallback signing algorithms
+  hostage.
+subject:
+  name: conicalflask
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/131
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-22
+  quote: Just secp256k1 on p2mr on another address format would still be holding
+    fallback signing algorithms hostage.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null
