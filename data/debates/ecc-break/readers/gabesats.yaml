@@ -1,0 +1,17 @@
+# Public sentiment: a reader's self-reported lean, from their post on X.
+# Written by the share form; not counted in the debate's positions.
+id: x-gabesats
+debate: ecc-break
+approach: opt-in-tripwire
+handle: "GabeSats"
+name: "Gabe"
+avatar: "https://pbs.twimg.com/profile_images/2077092406575480833/4gn7_Y--_normal.jpg"
+post:
+  url: "https://x.com/GabeSats/status/2135236740441129310"
+  text: "I just shared where I stand in the debate \"If the curve breaks\". Where do you stand? https://bipwatch.com/the-break"
+  date: 2026-12-22
+provenance:
+  method: x-post
+  submitted_at: "2026-12-22T04:51:50Z"
+  checked_at: "2026-12-22T04:51:50Z"
+  reviewed_by: null
