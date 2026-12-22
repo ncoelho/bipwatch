@@ -1,0 +1,17 @@
+# Public sentiment: a reader's self-reported lean, from their post on X.
+# Written by the share form; not counted in the debate's positions.
+id: x-fierillo
+debate: ecc-break
+approach: hashstone
+handle: "fierillo"
+name: "⚡️Fierillo"
+avatar: "https://pbs.twimg.com/profile_images/2019970948531638272/Df1gQGDG_normal.jpg"
+post:
+  url: "https://x.com/fierillo/status/2135522351601115610"
+  text: "Team hashtone papa https://bipwatch.com/the-break"
+  date: 2026-12-22
+provenance:
+  method: x-post
+  submitted_at: "2026-12-22T23:47:00Z"
+  checked_at: "2026-12-22T23:47:00Z"
+  reviewed_by: null
