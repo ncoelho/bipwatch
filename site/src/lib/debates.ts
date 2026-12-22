@@ -131,6 +131,30 @@ export function byActivity(d: Debate, stances: DebateStance[]): Debate['approach
 type Approach = Debate['approaches'][number];
 /** The approaches still on the table: not replaced by a revision. A replaced one keeps its positions, as history. */
 export const current = (d: Debate): Approach[] => d.approaches.filter((a) => !a.superseded_by);
+/**
+ * The positions that still stand (stances come newest first). Support for an
+ * approach is left out once the same person backs one that did not exist yet
+ * when they gave it: they have moved on to the newer proposal. Support for two
+ * proposals that were both on the table stays, as do objections, and so does
+ * everything on a replaced approach, which is history.
+ */
+export function standing(d: Debate, stances: DebateStance[]): DebateStance[] {
+  const live = new Map(current(d).map((a) => [a.id, a.date]));
+  const latest = new Map<string, Map<string, DebateStance>>();
+  for (const s of stances) {
+    const mine = latest.get(s.subject.name) ?? new Map<string, DebateStance>();
+    if (!mine.has(s.approach)) mine.set(s.approach, s);
+    latest.set(s.subject.name, mine);
+  }
+  const backs = (s?: DebateStance) => !!s && GROUP[s.stance] === 'for';
+  return stances.filter((s) => {
+    const mine = latest.get(s.subject.name)!;
+    const last = mine.get(s.approach)!;
+    if (!live.has(s.approach) || !backs(last)) return true;
+    const said = last.source.date ?? last.provenance.extracted;
+    return ![...mine].some(([id, other]) => id !== s.approach && backs(other) && (live.get(id) ?? '') > said);
+  });
+}
 /** The approach that replaced `a`, if any. */
 export const successor = (d: Debate, a: Approach): Approach | undefined => (a.superseded_by ? d.approaches.find((x) => x.id === a.superseded_by!.approach) : undefined);
 /** The approach `a` revises, if any. */

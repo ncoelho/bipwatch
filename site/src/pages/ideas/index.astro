@@ -3,7 +3,7 @@ import { ideaGates, loadAll, loadDebateStances, loadDebates, loadIdeaEvidence, l
 import DebateStory from '../../components/DebateStory.astro';
 import Base from '../../layouts/Base.astro';
 import { bipHref } from '../../lib/view.ts';
-import { day } from '../../lib/debates.ts';
+import { day, standing } from '../../lib/debates.ts';
 import { DORMANT_DAYS, LAYER, STAGE, isActive, isDormant, numberHref } from '../../lib/ideas.ts';
 
 // Ideas before they have a BIP number (docs/plans/ideas.md): the debates
@@ -14,7 +14,7 @@ import { DORMANT_DAYS, LAYER, STAGE, isActive, isDormant, numberHref } from '../
 // and in site search, with every idea marked pending review until a person
 // reviews it.
 const debates = loadDebates();
-const stances = new Map(debates.map((d) => [d.slug, loadDebateStances(d.slug)]));
+const stances = new Map(debates.map((d) => [d.slug, standing(d, loadDebateStances(d.slug))]));
 const everyIdea = loadIdeas();
 const activity = loadIdeasActivity();
 const act = (i: Idea) => activity?.ideas[i.slug];

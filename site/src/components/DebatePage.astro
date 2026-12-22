@@ -9,7 +9,7 @@ import ApproachCard from './ApproachCard.astro';
 import PositionDialog from './explorer/PositionDialog.astro';
 import Base from '../layouts/Base.astro';
 import { bipHref } from '../lib/view.ts';
-import { byActivity, day, isPending, lastUpdated, mainApproaches } from '../lib/debates.ts';
+import { byActivity, day, isPending, lastUpdated, mainApproaches, standing } from '../lib/debates.ts';
 
 // One debate: the problem, the approaches on one spectrum, side by side on
 // the points they differ on, then what
@@ -17,7 +17,7 @@ import { byActivity, day, isPending, lastUpdated, mainApproaches } from '../lib/
 // (npm run debate-quotes checks them against the archive).
 interface Props { debate: Debate }
 const { debate: d } = Astro.props;
-const stances = loadDebateStances(d.slug);
+const stances = standing(d, loadDebateStances(d.slug));
 // Busiest and newest first (byActivity): in the outcomes table, in the
 // people table and in the cards below. A replaced approach is history: last
 // in its column and in the table, and right after its revision in the cards.
