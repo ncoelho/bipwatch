@@ -1,0 +1,25 @@
+id: stance-plutoshine-874530fc
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: plutoshine questions why Hashstone allows plain secp256k1 on its own
+  in the new output type. They argue that anyone confident in secp256k1 can keep
+  using the existing output types, which Waystone would not deprecate.
+subject:
+  name: plutoshine
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/105
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-22
+  quote: if you have such high confidence in secp256k1 you can continue using all
+    the existing output descriptors based on it!
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

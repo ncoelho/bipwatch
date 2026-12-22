@@ -1,0 +1,25 @@
+id: stance-gregory-maxwell-2926560f
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: Gregory Maxwell supports keeping a standalone secp256k1 option
+  alongside stateful SHRINCS and P-521. They argue users should choose for their
+  own coins at spend time, and that this also guards against coin-freezing
+  forks.
+subject:
+  name: Gregory Maxwell
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/118
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-22
+  quote: "The reason it's okay for a K1 option to exist is the same reason that
+    it's okay for stateful shrincs to exist as an option, or for allowing r1 to
+    be used without k1: users can decide how they handle their own coins"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

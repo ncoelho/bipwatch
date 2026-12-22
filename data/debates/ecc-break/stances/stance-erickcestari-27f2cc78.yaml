@@ -1,0 +1,25 @@
+id: stance-erickcestari-27f2cc78
+debate: ecc-break
+approach: opt-in-tripwire
+stance: concept-ack
+statement: "erickcestari argues for an opt-in Tripwire: a key bit reserved now
+  with one fixed meaning, which a future soft fork could use only to invalidate
+  spends from opted-in keys. They say agreeing on the rule in advance makes
+  activation much easier if it is ever needed."
+subject:
+  name: erickcestari
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/136
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-21
+  retrieved: 2026-12-22
+  quote: Committing to that meaning now also makes activation much easier if the
+    tripwire is ever needed, since the rule was agreed in advance and only
+    affects keys that opted in.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

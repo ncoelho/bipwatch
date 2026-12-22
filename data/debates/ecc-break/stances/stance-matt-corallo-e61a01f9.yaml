@@ -1,0 +1,27 @@
+id: stance-matt-corallo-e61a01f9
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: Matt Corallo disputes Hashstone's case for keeping plain secp256k1
+  usable on its own on the strength of keeping public keys private. They argue
+  that non-technical institutional holders using secp256k1-only wallets would be
+  juicy targets, and that cutting the number of coins at risk matters.
+subject:
+  name: Matt Corallo
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/122
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-22
+  quote: I see no reason to make that assumption when the proposers here are
+    arguing very strongly that the security model of private public keys should
+    be seen as acceptable and even compelling.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

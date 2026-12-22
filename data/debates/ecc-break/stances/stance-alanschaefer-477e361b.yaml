@@ -1,0 +1,27 @@
+id: stance-alanschaefer-477e361b
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: Alan Schaefer objects to Hashstone allowing standalone secp256k1 in
+  the new output type, calling it a manipulative governance move to make future
+  retirement of secp256k1 harder at the cost of cryptographic agility; they
+  suggest standalone k1 go in a separate output type instead.
+subject:
+  name: AlanSchaefer
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/129
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-22
+  quote: The insistence on including standalone k1 within the same output type is
+    not merely about preserving user freedom. It also serves an explicitly
+    declared governance objective.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

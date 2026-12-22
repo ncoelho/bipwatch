@@ -1,0 +1,24 @@
+id: stance-erickcestari-9fc96920
+debate: ecc-break
+approach: opt-in-tripwire
+stance: concept-ack
+statement: erickcestari argues for an opt-in Tripwire added to Hashstone, as
+  opcodes per scheme that do nothing now and a later soft fork could make fail.
+  They say it is cheap to add now, only affects people who opted in, and would
+  help users whose keys are exposed.
+subject:
+  name: erickcestari
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/52
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-21
+  retrieved: 2026-12-22
+  quote: It's opt-in, cheap to add now, and anyone using it knows that spend may
+    become invalid one day. People who don't want it just don't use it.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

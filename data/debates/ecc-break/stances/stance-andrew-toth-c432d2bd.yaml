@@ -1,0 +1,23 @@
+id: stance-andrew-toth-c432d2bd
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: Andrew Toth supports Hashstone, arguing that under current
+  uncertainty the protocol should keep maximum optionality. Allowing a bare
+  secp256k1 leaf is opt-in for wallets, whereas excluding it at the protocol
+  level would be very hard to undo.
+subject:
+  name: Andrew Toth
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/110
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-22
+  quote: I support this proposal.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

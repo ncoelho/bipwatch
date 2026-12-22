@@ -1,0 +1,26 @@
+id: stance-alanschaefer-f7bf3609
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: Alan Schaefer objects to Hashstone allowing standalone secp256k1 in
+  the new output type, arguing that a stronger fallback leaf does not protect
+  funds when a weaker spending path can be exploited and that users cannot be
+  relied on to keep public keys hidden.
+subject:
+  name: AlanSchaefer
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/143
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-22
+  quote: A stronger fallback leaf does not protect funds if an attacker can
+    exploit a weaker alternative spending path.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

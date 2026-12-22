@@ -1,0 +1,23 @@
+id: stance-alanschaefer-646f29d1
+debate: ecc-break
+approach: waystone
+stance: concept-ack
+statement: AlanSchaefer supports Waystone, calling it a compromise but the best
+  proposal currently available from a security engineering perspective, while
+  not endorsing every argument its authors make.
+subject:
+  name: AlanSchaefer
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/127
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-22
+  quote: Waystone is itself a compromise. I simply consider it the best proposal
+    currently available from a security engineering perspective.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

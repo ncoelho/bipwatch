@@ -1,0 +1,27 @@
+id: stance-alanschaefer-a71e6a8c
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: AlanSchaefer objects to Hashstone's standalone secp256k1 spend path.
+  They argue that it wrongly assumes users will be warned in time to abandon
+  such paths. They also argue that the proposal uses a cryptographic upgrade to
+  push a separate governance agenda.
+subject:
+  name: AlanSchaefer
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/136
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-22
+  quote: Your argument also assumes that users will have sufficient warning to
+    abandon their standalone k1 spending paths before any critical scenario.
+    That assumption is precisely what prudent security engineering should avoid.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

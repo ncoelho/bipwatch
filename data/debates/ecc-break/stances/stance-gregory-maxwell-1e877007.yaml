@@ -1,0 +1,25 @@
+id: stance-gregory-maxwell-1e877007
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: Gregory Maxwell defends keeping plain secp256k1 usable in the new
+  output type. They call wanting k1 spends to save fees on lower-value outputs a
+  very legitimate desire, and say telling those users to stay on native segwit
+  is not enough.
+subject:
+  name: Gregory Maxwell
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/130
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-22
+  quote: it's a very legit desire and explains why it's not sufficient to say just
+    use native segwit to people who want to use k1 to minimize fees on lower
+    value outputs, based on spend time fee and security considerations.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

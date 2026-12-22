@@ -1,0 +1,27 @@
+id: stance-specter1-e6a41c2b
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: Specter1 objects to allowing plain secp256k1 on its own in
+  Hashstone's new output type. They argue that the funds of many ordinary users
+  would be put at risk, and that people would effectively have to guard their
+  public keys and xpubs almost as carefully as their private keys.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/124
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-22
+  quote: Either way, I think that’s far too much risk to take. Public keys and
+    xpubs could become a goldmine for attackers, and we’d effectively be asking
+    people to protect them almost as carefully as their private keys.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

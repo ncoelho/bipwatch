@@ -1,0 +1,22 @@
+id: stance-franky-3f8687b2
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: Franky says they support Hashstone and rejects the claim that its
+  authors are pushing a manipulative governance agenda any more than Waystone's
+  author is.
+subject:
+  name: Franky
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/126
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-22
+  quote: Conversely, I support Hashstone
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

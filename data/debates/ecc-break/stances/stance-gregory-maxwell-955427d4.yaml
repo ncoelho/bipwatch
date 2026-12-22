@@ -1,0 +1,27 @@
+id: stance-gregory-maxwell-955427d4
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: Gregory Maxwell objects to Waystone ruling out a secp256k1-only path,
+  which stops users from keeping keys hidden behind a hash. They argue this
+  leaves Waystone more exposed to freezer-fork pressure and wrongly forces
+  users' choices.
+subject:
+  name: Gregory Maxwell
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/118
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-22
+  quote: The commitment to not even attempting to keep scriptpubkeys private even
+    where they could easily be leaves waystone more vulnerable to the fevered
+    imaginations of quantum grifters and their tokenomics fellow travelers.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

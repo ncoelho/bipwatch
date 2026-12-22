@@ -1,0 +1,28 @@
+id: stance-unetworkingab-aeb2a4b6
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: uNetworkingAB objects to Waystone forbidding secp256k1 on its own in
+  the new output type. They argue that if adopting the new output type with its
+  P-521 and SHRINCS fallbacks means mandatory higher fees, people will stay on
+  the old output type until a break happens. They would rather every opcode be
+  offered and the industry left to choose.
+subject:
+  name: uNetworkingAB
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/140
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-22
+  retrieved: 2026-12-22
+  quote: If the adoption of the new "exit pods" comes with mandatory higher fees,
+    you actually have an incentive to stay on the old output type until shit
+    hits the fan - causing a postponed problem.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

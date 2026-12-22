@@ -1,0 +1,24 @@
+id: stance-conicalflask-0cc37ff3
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: conicalflask prefers Hashstone's design, which allows plain secp256k1
+  on its own. They argue that anyone who does not want a secp256k1-only path can
+  simply leave it out under Hashstone, so offering Waystone alongside it would
+  be pointless.
+subject:
+  name: conicalflask
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/131
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-22
+  quote: I can see no reason for anybody to use Waystone in that case; people who
+    don't want a secp256k1-only path can just not include one under Hashstone.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

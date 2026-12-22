@@ -1,0 +1,25 @@
+id: stance-andrew-toth-8507ed13
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: Andrew Toth objects to excluding a bare secp256k1 leaf at the
+  protocol level, as Waystone does. They argue it would be very difficult to add
+  back later, while allowing it leaves the choice to wallets.
+subject:
+  name: Andrew Toth
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/110
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-22
+  quote: On the other hand, it will be very difficult to add it back if it is
+    excluded at the protocol level.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

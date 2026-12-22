@@ -1,0 +1,24 @@
+id: stance-gregory-maxwell-5e517c99
+debate: ecc-break
+approach: hashstone
+stance: approach-ack
+statement: Gregory Maxwell defends allowing plain secp256k1 on its own in the
+  new output type. They argue that choosing a path at spend time is viable for
+  many users, especially for small, frequently moved amounts, and that forcibly
+  removing that choice looks like a red flag.
+subject:
+  name: Gregory Maxwell
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/145
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-22
+  quote: Because spend time selection is a viable strategy for many users
+    particularly for small frequently transacted amounts
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

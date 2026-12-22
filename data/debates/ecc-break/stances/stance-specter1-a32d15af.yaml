@@ -1,0 +1,27 @@
+id: stance-specter1-a32d15af
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: Specter1 objects to allowing plain secp256k1 on its own in
+  Hashstone's new output type. They argue that users would read a low-fee
+  secp256k1 option in the new recommended address type as safe and pick it when
+  fees are high. They consider P-521's modest extra fee a reasonable price for
+  the added security margin.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/62
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-21
+  retrieved: 2026-12-22
+  quote: By asking whether users will choose lower fees over security, aren’t you
+    already acknowledging that there’s a security tradeoff here?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

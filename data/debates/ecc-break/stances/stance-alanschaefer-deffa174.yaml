@@ -1,0 +1,26 @@
+id: stance-alanschaefer-deffa174
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: AlanSchaefer objects to Hashstone keeping plain secp256k1 usable on
+  its own in the new output type. They argue an upgrade should reduce exposure
+  to the vulnerable curve rather than carry it forward, while accepting
+  secp256k1 alongside other keys as in Waystone.
+subject:
+  name: AlanSchaefer
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/127
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-22
+  quote: It makes no sense to carry k1 in the proposal if the point is to upgrade.
+    Upgrade is upgrade.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

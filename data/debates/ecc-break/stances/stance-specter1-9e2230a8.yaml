@@ -1,0 +1,23 @@
+id: stance-specter1-9e2230a8
+debate: ecc-break
+approach: waystone
+stance: approach-ack
+statement: Specter1 backs never allowing secp256k1 alone in the new output type,
+  the defining choice of Waystone, accepting less flexibility to improve
+  Bitcoin's chances in a worst-case scenario.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/73
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-21
+  retrieved: 2026-12-22
+  quote: I’m willing to accept a little less flexibility today if it improves
+    Bitcoin’s chances of surviving a worst-case scenario tomorrow.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

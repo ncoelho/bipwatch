@@ -1,0 +1,27 @@
+id: stance-gregory-maxwell-5a09223c
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: Gregory Maxwell objects to consensus rules that forbid a plain
+  secp256k1 path for everyone. Gregory Maxwell argues that wallets, which users
+  can switch away from, should pick what fits each use case, and that a k1-only
+  branch makes sense for low-value, high-volume use without key reuse.
+subject:
+  name: Gregory Maxwell
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/121
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-22
+  quote: Why assume advanced planned one size fits all consensus rules know more
+    about what a user and usecase needs than market constructed solutions
+    provided at point of use, designed specifically for their purpose?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null
