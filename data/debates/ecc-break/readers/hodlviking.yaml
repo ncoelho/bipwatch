@@ -1,0 +1,17 @@
+# Public sentiment: a reader's self-reported lean, from their post on X.
+# Written by the share form; not counted in the debate's positions.
+id: x-hodlviking
+debate: ecc-break
+approach: hashstone
+handle: "hodlviking"
+name: "Kol₿en⚡ AI assisted cryptographer 🥷"
+avatar: "https://pbs.twimg.com/profile_images/2006811650003800064/xJmB4LJL_normal.jpg"
+post:
+  url: "https://x.com/hodlviking/status/2135445772279935290"
+  text: "I just shared where I stand in the debate \"If the curve breaks\". Where do you stand? https://bipwatch.com/the-break"
+  date: 2026-12-22
+provenance:
+  method: x-post
+  submitted_at: "2026-12-22T18:44:01Z"
+  checked_at: "2026-12-22T18:44:01Z"
+  reviewed_by: null
