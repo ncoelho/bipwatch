@@ -1,0 +1,27 @@
+id: objection-pretyflaco-8027b918
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: dutch wordlist
+statement: Justify adding a Dutch wordlist, given that each new Latin-alphabet
+  wordlist uses up unique four-letter prefixes and so limits room for later
+  wordlists in languages with more speakers.
+subject:
+  name: pretyflaco
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1451#issuecomment-1676108840
+  type: github
+  title: BIP0039 Adding dutch wordlist
+  date: 2023-08-12
+  retrieved: 2026-12-22
+  quote: Every additional wordlist added limits the space for subsequent wordlists
+    in other languages. If additional wordlists should be added, languages with
+    more speakers should have priority over those with few.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

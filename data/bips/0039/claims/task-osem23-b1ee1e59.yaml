@@ -1,0 +1,26 @@
+id: task-osem23-b1ee1e59
+bip: 39
+kind: task
+status: open
+area: review
+part_of: native-language display wordlists
+statement: Have native speakers review the 30 bootstrap display wordlists in the
+  external registry so they can be refined or superseded by community-vetted
+  versions.
+subject:
+  name: osem23
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2200#issuecomment-4795996442
+  type: github
+  title: "BIP Draft: Multilingual mnemonic display and input conventions"
+  date: 2026-06-25
+  retrieved: 2026-12-22
+  quote: The 30 lists live in a separate registry as a bootstrap corpus,
+    supersedable by native-speaker review.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null

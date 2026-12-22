@@ -1,0 +1,27 @@
+id: objection-eyaler-592d201a
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: hebrew wordlist
+statement: Revise the proposed Hebrew wordlist so its spellings follow the
+  Hebrew Language Academy's 2017 full-spelling rules (e.g. תוכנית rather than
+  תכנית).
+subject:
+  name: eyaler
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1138#issuecomment-877636177
+  type: github
+  title: "Add Hebrew wordlist to BIP39 "
+  date: 2021-07-10
+  retrieved: 2026-12-22
+  quote: your list does not seem to adhere to the latest spelling standard of the
+    hebrew language academy. According to the recent כללי הכתיב המלא from 2017,
+    e.g. תכנית is written תוכנית.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-22
+  reviewed_by: null
