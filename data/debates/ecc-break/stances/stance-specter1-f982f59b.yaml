@@ -1,0 +1,27 @@
+id: stance-specter1-f982f59b
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: Specter1 objects to Hashstone allowing plain secp256k1 on its own in
+  the new output type. They argue this would offer standalone secp256k1 to
+  ordinary users as a legitimate low-fee option and encourage its continued use
+  at scale.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/197
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: There’s a considerable difference between deliberately bypassing a
+    security requirement and offering standalone secp256k1 as a perfectly
+    legitimate low-fee option to ordinary users.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

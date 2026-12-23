@@ -1,0 +1,28 @@
+id: stance-janb84-42280462
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: janb84 supports Hashstone as the most flexible option given little
+  information about how ECC might break, arguing that keeping standalone
+  secp256k1 can be dropped later if needed while the reverse is harder.
+subject:
+  name: janb84
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/211
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: >-
+    I suggest we start working on the more adaptable version (this proposal) and
+    tighten it later if the evidence demands it. In a fast-moving environment,
+    that is the lower-risk path.
+
+
+    ACK on Hashstone.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

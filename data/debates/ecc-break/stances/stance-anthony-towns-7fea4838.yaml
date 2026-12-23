@@ -1,0 +1,25 @@
+id: stance-anthony-towns-7fea4838
+debate: ecc-break
+approach: hashstone
+stance: approach-ack
+statement: Anthony Towns prefers Hashstone. Anthony says it gives users a
+  superset of the options for securing their own funds, and that the protocol
+  should by default let people do what they want with their coins, especially
+  when the code is simpler and more flexible.
+subject:
+  name: Anthony Towns
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/146
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: I think the default course of action at the protocol level should be to
+    let people do whatever they want with their own funds, though, particularly
+    when the code to achieve that seems simpler and more flexible.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

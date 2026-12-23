@@ -1,0 +1,25 @@
+id: stance-alanschaefer-3f208048
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts: []
+statement: AlanSchaefer does not think Hashstone can be approved in its current
+  form, saying both the agenda-related concerns and the technical concerns
+  raised about it remain unaddressed.
+subject:
+  name: AlanSchaefer
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/188
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: in the current shape and forms I can't see Hashstone to be approved in
+    that way, especially when agenda-first concerns are unfortunately
+    unaddressed. Technical concerns are also unaddressed.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

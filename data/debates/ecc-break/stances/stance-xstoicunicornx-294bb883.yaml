@@ -1,0 +1,24 @@
+id: stance-xstoicunicornx-294bb883
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: xstoicunicornx defends Hashstone's standalone secp256k1 spend path.
+  They argue that offering it would not meaningfully grow the vulnerable supply,
+  because people who want only secp256k1 would use neither Waystone nor
+  Hashstone, and lost coins far outweigh them.
+subject:
+  name: xstoicunicornx
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/190
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: So offering k1 only spend path doesn't seem to meaningly impact the
+    volume of the vulnerable supply.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

@@ -1,0 +1,24 @@
+id: stance-adamisz-29986149
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: AdamISZ counts themselves among the supporters of Hashstone. They
+  argue that keeping options open, including plain secp256k1, should win over
+  steering users to one configuration, given how little is known about the
+  threat.
+subject:
+  name: AdamISZ
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/202
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: those of us supporting this proposal have no problem with 2 address types
+    (even if it's silly, arguably), whereas the other side reject it
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

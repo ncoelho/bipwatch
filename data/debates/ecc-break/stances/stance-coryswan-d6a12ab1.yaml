@@ -1,0 +1,25 @@
+id: stance-coryswan-d6a12ab1
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: CorySwan supports Hashstone because it lets a user move coins into
+  the new output type, keep using cheap standalone secp256k1, and set up a
+  hidden SHRINCS fallback from day one.
+subject:
+  name: CorySwan
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/227
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: Under Hashstone, he could move those coins into P2MR, conceal his new
+    public keys from the blockchain, and establish an independent SHRINCS
+    spending path on day one, while continuing to enjoy the considerable
+    benefits of k1.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

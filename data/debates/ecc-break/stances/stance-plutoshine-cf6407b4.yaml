@@ -1,0 +1,24 @@
+id: stance-plutoshine-cf6407b4
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: plutoshine would accept Hashstone if the community leans towards it,
+  though they would never use its standalone secp256k1 branch and expect the
+  community to discourage it. They call the Waystone-versus-Hashstone choice too
+  small a hill to die upon.
+subject:
+  name: plutoshine
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/208
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: However, I'm on board with Hashstone if the community leans towards it.
+    I'd never use the sec256k1 branch of Hashstone
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

@@ -1,0 +1,32 @@
+id: stance-specter1-fb02be05
+debate: ecc-break
+approach: hashstone
+stance: conditional
+condition: Standalone secp256k1 should only be included if wallet developers
+  broadly agree to default to other signature schemes and reserve standalone
+  secp256k1 for advanced users who explicitly opt in with clear warnings;
+  otherwise it should be left out.
+parts:
+  - standalone-secp
+statement: Specter1 worries that allowing standalone secp256k1 in Hashstone
+  would require ecosystem-wide coordination and constant policing of wallets.
+  They would not oppose it if wallets broadly agree to make it an explicit
+  opt-in for advanced users, but they would prefer leaving it out altogether.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/198
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: If we could get broad agreement among wallet developers to favour the
+    other signature schemes by default and reserve standalone secp256k1 for
+    advanced users who explicitly opt in, I wouldn’t be opposed to its
+    inclusion.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

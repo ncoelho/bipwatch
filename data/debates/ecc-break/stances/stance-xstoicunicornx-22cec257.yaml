@@ -1,0 +1,23 @@
+id: stance-xstoicunicornx-22cec257
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: xstoicunicornx argues that Hashstone is better than Waystone at
+  reducing systemic reliance on secp256k1, because keeping a secp256k1-only
+  spend path would draw in users who would otherwise resist migrating.
+subject:
+  name: xstoicunicornx
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/214
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: making hashstone superior to waystone in terms of reducing "systemic
+    reliance" on secp256k1
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

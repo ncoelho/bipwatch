@@ -1,0 +1,24 @@
+id: stance-coryswan-c89abd5c
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: CorySwan defends Hashstone's choice to allow standalone secp256k1 in
+  the new output type. They argue that users can still add an independent
+  SHRINCS path, and that if few users rely on k1 alone, the systemic-risk
+  argument against standalone k1 gets weaker.
+subject:
+  name: CorySwan
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/229
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: if this really is a “tiny, tiny minority,” that would considerably weaken
+    one of the principal arguments against including standalone k1 in P2MR
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

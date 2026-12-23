@@ -1,0 +1,26 @@
+id: stance-xstoicunicornx-ecef34b6
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: xstoicunicornx objects to the goals Gregory Maxwell gave for
+  Waystone's design. They call them usability nudges rather than security goals
+  and say such goals have no place in consensus.
+subject:
+  name: xstoicunicornx
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/235
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: Neither of the goals gmaxwell listed are goals that ensure security -
+    they are usability nudge goals. Those goals do not have a place in
+    concensus.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

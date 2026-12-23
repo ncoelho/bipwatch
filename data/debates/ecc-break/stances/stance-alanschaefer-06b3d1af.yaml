@@ -1,0 +1,29 @@
+id: stance-alanschaefer-06b3d1af
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+  - no-switch-off
+statement: In the Hashstone thread, Alan Schaefer argues that offering more
+  options, including a cheap standalone secp256k1 path, does not give real
+  cryptographic agility. Alan Schaefer says incentives would keep people on the
+  weakest option, and that real agility means retiring phased-out primitives on
+  a reasonable timeline.
+subject:
+  name: AlanSchaefer
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/165
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: If incentives keep people on the weakest option, it's not an engineering
+    best practices , and picking a stronger spending path doesn't stop attackers
+    from exploiting a weaker one.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

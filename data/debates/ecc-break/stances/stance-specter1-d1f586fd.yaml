@@ -1,0 +1,25 @@
+id: stance-specter1-d1f586fd
+debate: ecc-break
+approach: waystone
+stance: concept-ack
+statement: Specter1 defends Waystone's rule that secp256k1 is never allowed
+  alone, using P-521 as an inexpensive alternative to SHRINCS. They say the rule
+  is not meant to make secp256k1-only use impossible but to avoid encouraging it
+  at scale in the new output type.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/197
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: The goal isn’t to make it impossible for someone to rely solely on
+    secp256k1. It’s to avoid encouraging its continued use at scale in the new
+    output type.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

@@ -1,0 +1,23 @@
+id: stance-coryswan-156e547e
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: CorySwan supports Hashstone, arguing that allowing standalone
+  secp256k1 with a SHRINCS fallback would shrink the bitcoin exposed to a break
+  while giving many users an economic interest in keeping secp256k1 spending,
+  which makes a freeze less likely.
+subject:
+  name: CorySwan
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/209
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: Another argument for Hashstone imo.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

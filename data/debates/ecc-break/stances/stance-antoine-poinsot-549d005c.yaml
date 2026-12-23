@@ -1,0 +1,26 @@
+id: stance-antoine-poinsot-549d005c
+debate: ecc-break
+approach: waystone
+stance: approach-ack
+statement: Antoine Poinsot, a co-author of Waystone, defends its rule that
+  secp256k1 is never allowed alone in the new output type. They argue that users
+  may reasonably want a migration output without a spending path relying on the
+  cryptography they are moving away from, and that adopting such stricter
+  consensus rules is not imposing preferences.
+subject:
+  name: Antoine Poinsot
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/144
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: It is perfectly reasonable for Bitcoin users to prefer that the new
+    output type not include a spending path relying on the very cryptography
+    they seek to migrate away from.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

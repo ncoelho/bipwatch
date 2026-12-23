@@ -1,0 +1,25 @@
+id: stance-jamesob-4e674da3
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: jamesob supports allowing plain secp256k1 leaves alongside
+  non-secp256k1 leaves, as Hashstone does. They accept that this carries some
+  risk but consider it vanishingly small, since a gradual weakening would likely
+  give users time to switch to their other leaves, and call it a trade-off worth
+  offering users.
+subject:
+  name: jamesob
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/224
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: But in my opinion, this is a vanishingly small risk and consequently a
+    trade-off worth making possible to users.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

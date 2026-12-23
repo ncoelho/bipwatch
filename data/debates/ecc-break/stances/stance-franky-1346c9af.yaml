@@ -1,0 +1,28 @@
+id: stance-franky-1346c9af
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: Franky objects to leaving out a secp256k1-only leaf in the new output
+  type. Franky argues that if secp256k1 is not broken within a decade, users
+  pushed off the cheaper secp256k1 option to get bc1z's tail-risk protection
+  will resent it, especially when fees are high.
+subject:
+  name: Franky
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/149
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: people who felt coerced to migrate fully off of secp256k1 to gain the
+    tail risk protection provided by bc1z will not look kindly on those who they
+    feel coerced them off of the cheaper option that turned out to still be
+    perfectly fine a decade later
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

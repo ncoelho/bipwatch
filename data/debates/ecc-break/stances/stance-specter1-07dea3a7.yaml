@@ -1,0 +1,27 @@
+id: stance-specter1-07dea3a7
+debate: ecc-break
+approach: waystone
+stance: concept-ack
+statement: Specter1 defends Waystone's design of never allowing standalone
+  secp256k1 in the new output type. They argue its authors have already
+  compromised enough by allowing secp256k1 in hybrids and dropping the Tripwire,
+  and that further changes would defeat its purpose of reducing reliance on
+  256-bit elliptic curves.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/145
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: Everyone has their own expectations of this upgrade, but at some point,
+    how much can you change a proposal before it defeats its original purpose?
+    Reducing Bitcoin’s reliance on 256-bit elliptic curves was one of the main
+    reasons Waystone was proposed in the first place.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

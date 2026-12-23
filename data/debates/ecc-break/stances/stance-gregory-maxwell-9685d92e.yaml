@@ -1,0 +1,22 @@
+id: stance-gregory-maxwell-9685d92e
+debate: ecc-break
+approach: hashstone
+stance: approach-ack
+statement: Gregory Maxwell defends Hashstone as proposed, arguing it is already
+  a strict superset of Waystone and needs no further change.
+subject:
+  name: Gregory Maxwell
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/155
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: Hashstone as proposed is already a strict superset of waystone, so
+    nothing more is needed.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

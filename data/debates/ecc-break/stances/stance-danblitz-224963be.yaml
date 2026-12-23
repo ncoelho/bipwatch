@@ -1,0 +1,27 @@
+id: stance-danblitz-224963be
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: Danblitz objects to allowing plain secp256k1 on its own in the new
+  output type. They argue most users would assume anything the developers offer
+  is secure, and that Bitcoin should move off 256-bit curves as others are
+  doing.
+subject:
+  name: Danblitz
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/232
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: Not at all, if is there, uninformed people, the 95% of people will think
+    is secure, because why would the devs put something insecure forward, makes
+    no sense no?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

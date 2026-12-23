@@ -1,0 +1,21 @@
+id: stance-xstoicunicornx-bdb31b95
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: xstoicunicornx defends Hashstone, arguing it is in no way less secure
+  than Waystone.
+subject:
+  name: xstoicunicornx
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/235
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: Hashstone is in no way less secure than waystone.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

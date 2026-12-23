@@ -1,0 +1,24 @@
+id: stance-gregory-maxwell-ea8bed4b
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: Gregory Maxwell backs Hashstone allowing secp256k1 as an alternative
+  (OR) spend path alongside the bigger schemes. They say this is needed to keep
+  fees low, while combinations address worries about P-521 weaknesses.
+subject:
+  name: Gregory Maxwell
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/153
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: The combination answers concerns that r1 might have unknown or engineered
+    weaknesses that k1 lacks. But allowing it as an OR is necessary for fee
+    considerations.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

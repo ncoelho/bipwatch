@@ -1,0 +1,24 @@
+id: stance-danblitz-51fefc9e
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts: []
+statement: Danblitz calls the Hashstone proposal ridiculous and a compromise on
+  security. They say that expecting a gradual warning before elliptic curves are
+  broken is wishful, naive thinking.
+subject:
+  name: Danblitz
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/225
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: This is a ridiculous proposal from complacent btc devs, kind of mindset
+    why we got stuff like gold card, compromises on security.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

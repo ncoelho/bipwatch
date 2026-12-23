@@ -1,0 +1,26 @@
+id: stance-miguelmedeiros-4eb17b1c
+debate: ecc-break
+approach: opt-in-tripwire
+stance: concept-ack
+statement: MiguelMedeiros proposes adding an opt-in Tripwire on top of
+  Hashstone, set per leaf when the output is created. They argue it gives users
+  worried about either curve another tool without forcing it on anyone, while
+  asking whether it is worth the extra consensus complexity.
+subject:
+  name: MiguelMedeiros
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/215
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: "It would be Hashstone plus one option: a wallet could put a Tripwire on
+    a k1 or P-521 leaf when it creates the output. It doesn't settle the
+    standalone k1 debate, but it gives users who are worried about either curve
+    one more tool, without forcing it on anyone."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

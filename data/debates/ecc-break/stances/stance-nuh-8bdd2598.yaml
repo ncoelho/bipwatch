@@ -1,0 +1,24 @@
+id: stance-nuh-8bdd2598
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: Nuh backs Hashstone over Waystone. They argue that most people who
+  want a soft fork prefer Hashstone, and that if it fails to pass, that would
+  show a small group of Waystone supporters acting as gatekeepers against users'
+  freedom.
+subject:
+  name: Nuh
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/204
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: if Hashstone didn't pass, it will clearly be an evidence that we fail to
+    have GSR because the Waystone people are the true gatekeepers.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

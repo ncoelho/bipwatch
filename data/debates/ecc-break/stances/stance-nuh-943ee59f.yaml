@@ -1,0 +1,27 @@
+id: stance-nuh-943ee59f
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: Nuh objects to Waystone. In Nuh's view, the promise that a new
+  address is safe against a weakened secp256k1 requires a fixed, enumerable set
+  of pre-approved spending conditions, which would block future Script upgrades
+  such as GSR, Simplicity or OP_CAT.
+subject:
+  name: Nuh
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/212
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: anyone who supports Waystone will forever reject any soft fork fixing
+    Script, so no GSR, no Simplicity, no OP_CAT even, nothing ... people who
+    support Waystone want an enumerable set of pre-approved spending conditions
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

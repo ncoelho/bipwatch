@@ -1,0 +1,27 @@
+id: stance-alanschaefer-4d12017d
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts: []
+statement: Alan Schaefer opposes Hashstone because of what they see as its
+  explicitly declared governance agenda. They call it agenda-first and marketed
+  under the disguise of user freedom, and say this one objective makes it
+  unacceptable even if its other goals are legitimate.
+subject:
+  name: AlanSchaefer
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/179
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: A proposal can have several legitimate objectives and still be
+    unacceptable because of one objectionable design objective. I do not need to
+    invalidate every other goal of Hashstone to oppose its explicitly declared
+    governance agenda.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

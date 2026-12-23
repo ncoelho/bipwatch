@@ -1,0 +1,26 @@
+id: stance-gregory-maxwell-48a49813
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: Gregory Maxwell objects to Waystone's ban on a standalone secp256k1
+  leaf. Gregory Maxwell grants that its proponents' goals, such as stopping
+  wallets from setting users up to fail and moving coins off secp256k1, are
+  good, but says enforcing them is not the place of the consensus rules.
+subject:
+  name: Gregory Maxwell
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/230
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: I think both of these are great goals, but they're not the place of the
+    consensus rules.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null
