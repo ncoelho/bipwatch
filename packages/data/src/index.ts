@@ -7,6 +7,7 @@ export * from './types.ts';
 export { dataChecks, type DataCheck } from './checks.ts';
 export { noBacklink, noMentions } from './github-safe.ts';
 export * from './readers.ts';
+export * from './quiz.ts';
 export { DISCUSSED_PEOPLE, EVIDENCE_KINDS, GATES, GATE_TEXT, evidenceKinds, ideaGates, type EvidenceKind, type Gate, type GateId } from './idea-gates.ts';
 
 /**

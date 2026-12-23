@@ -4,13 +4,16 @@
 // 3. paste the post's link, check it, then submit. The endpoint
 // (functions/api/sentiment.ts) reads the post and opens the pull request
 // that adds the reader, so the reader never sees GitHub. Turnstile guards
-// the submit. Driven by lib/share-opinion.ts.
+// the submit. A reader with no opinion yet can take the debate's quiz from
+// step 1; it ends back in step 2 with a proposal picked. Driven by lib/share-opinion.ts.
 import type { Debate } from '@bipwatch/data';
 import { debateLink } from '@bipwatch/data';
+import DebateQuiz from './DebateQuiz.astro';
+import { approachIcon, approachTint } from '../lib/approach-icons.ts';
 import { SHARE_CODE } from '../lib/build-version.ts';
 
-interface Props { debate: Debate; order: Debate['approaches']; zone: Record<string, string>; counts: Record<string, number> }
-const { debate: d, order, zone, counts } = Astro.props;
+interface Props { debate: Debate; order: Debate['approaches']; }
+const { debate: d, order } = Astro.props;
 // X keeps one preview per address, so the link carries a short code that
 // changes on every deploy: a new post shows the current social image.
 const link = `${debateLink(d)}?${SHARE_CODE}`;
@@ -18,13 +21,13 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 ---
 <dialog class="share-dlg" data-share aria-labelledby="share-h" data-debate={d.slug} data-title={d.title} data-link={link} data-sitekey={siteKey}>
   <div class="mbar">
-    <span id="share-h">Share your opinion</span>
+    <span id="share-h" data-heading>Share your opinion</span>
     <button type="button" class="x" data-close aria-label="Close">
       <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
     </button>
   </div>
   <div class="mbody">
-    <div class="steps" aria-hidden="true"><i data-bar="1"></i><i data-bar="2"></i><i data-bar="3"></i></div>
+    <div class="steps" data-bars aria-hidden="true"><i data-bar="1"></i><i data-bar="2"></i><i data-bar="3"></i></div>
 
     <form class="step" data-step="1">
       <p class="q">Which proposal do you lean to?</p>
@@ -33,13 +36,20 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
         {order.map((a) => (
           <label class="opt">
             <input type="radio" name="approach" value={a.id} data-name={a.name} required />
-            <span class="zone" style={`background:${zone[a.id]}`}></span>{a.name}
-            {counts[a.id] > 0 && <small>{counts[a.id]}</small>}
+            <span class="ic" style={approachTint(a.id)}><Fragment set:html={approachIcon(a.id) ?? ''} /></span>{a.name}
           </label>
         ))}
       </fieldset>
+      {d.quiz && (
+        <button type="button" class="unsure" data-quiz>
+          <span><b>Not sure yet?</b> Answer a few short questions and see which fits you.</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      )}
       <div class="row2"><button type="submit" class="btn primary" data-next1 disabled>Next</button></div>
     </form>
+
+    {d.quiz && <DebateQuiz debate={d} order={order} />}
 
     <div class="step" data-step="2" hidden>
       <p class="q">Post it on X</p>
@@ -81,7 +91,6 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
       </div>
     </div>
 
-    <p class="fine">BipWatch keeps your handle, display name, picture and the post's text and link, shown on this page. It doesn't count in the debate's positions. To be removed, delete the post.</p>
   </div>
 </dialog>
 
@@ -105,14 +114,18 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
   .steps i.on { background: var(--layer); }
   .q { margin: 0; font-size: 17px; font-weight: 650; }
   .hint { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
-  .opts { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: min(430px, 55vh); overflow: auto; }
+  .opts { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
   .opt { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: 10px; background: var(--inset); border: 1px solid transparent; cursor: pointer; font-size: 14px; }
   .opt:hover { background: var(--card); }
-  .opt input { accent-color: #b8a6ff; margin: 0; }
+  .opt input { order: 1; accent-color: #b8a6ff; margin: 0 0 0 auto; }
   .opt:has(input:checked) { border-color: rgb(212 202 255 / 0.5); background: rgb(184 166 255 / 0.08); }
   .opt:has(input:focus-visible) { outline: 2px solid var(--layer); outline-offset: 1px; }
-  .opt small { margin-left: auto; color: var(--faint); font: 11px var(--mono); }
-  .zone { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 9px; }
+  .unsure { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; padding: 12px 14px; text-align: left; border: 1px dashed rgb(212 202 255 / 0.4); border-radius: 12px; background: rgb(184 166 255 / 0.07); color: var(--muted); font: 13.5px/1.5 var(--sans); cursor: pointer; }
+  .unsure:hover { background: rgb(184 166 255 / 0.14); }
+  .unsure b { display: block; font-size: 15px; font-weight: 600; color: var(--fg); }
+  .unsure span:last-child { font-size: 18px; color: var(--layer); }
+  .ic { width: 28px; height: 28px; flex: none; border-radius: 8px; display: grid; place-items: center; }
+  .ic :global(svg) { width: 18px; height: 18px; }
   .draft { padding: 12px 14px; border-radius: 10px; background: var(--inset); font-size: 14px; line-height: 1.5; border: 1px dashed var(--line-strong); overflow-wrap: anywhere; }
   .draft :global(b) { color: var(--link); font-weight: 400; }
   label.f { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
@@ -139,7 +152,6 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
   .done { text-align: center; padding: 6px 0 0; display: flex; flex-direction: column; gap: 10px; align-items: center; }
   .done p { margin: 0; color: var(--fg-2); font-size: 14px; line-height: 1.5; }
   .tick { width: 48px; height: 48px; border-radius: 50%; background: rgb(63 191 154 / 0.16); display: grid; place-items: center; color: var(--good); font-size: 24px; }
-  .fine { margin: 0; font-size: 12px; color: var(--faint); line-height: 1.5; border-top: 1px solid var(--line); padding-top: 12px; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   @media (max-width: 640px) {
     .share-dlg { width: 100vw; max-width: 100vw; margin: auto 0 0; border-radius: 18px 18px 0 0; max-height: 90dvh; }
