@@ -44,7 +44,6 @@ const hasPath = !!d.path_stages?.length && d.approaches.some((a) => a.path);
         </div>
         <h1>{d.title}</h1>
         <p class="q">{d.question}</p>
-        {d.path && stances.length > 0 && <a class="moved" href={`${debateHref(d)}metrics/`}>See what moved →</a>}
       </div>
       <DebateGlance debate={d} stances={stances} ranked={ranked} readers={readers} />
     </header>
@@ -149,7 +148,7 @@ const hasPath = !!d.path_stages?.length && d.approaches.some((a) => a.path);
       )}
     </section>
 
-    <p class="muted small foot">Written by a model from the threads on Delving Bitcoin and the bitcoin-dev list, {isPending(d) ? 'and not yet reviewed by a person' : `reviewed by ${d.provenance.reviewed_by}`}. Every quote is copied from the linked post. <a href={`https://github.com/ncoelho/bipwatch/blob/main/data/debates/${d.slug}.yaml`}>See or correct the data ↗</a></p>
+    <p class="muted small foot">Written by a model from the threads on Delving Bitcoin and the bitcoin-dev list, {isPending(d) ? 'and not yet reviewed by a person' : `reviewed by ${d.provenance.reviewed_by}`}. Every quote is copied from the linked post. <a href={`https://github.com/ncoelho/bipwatch/blob/main/data/debates/${d.slug}.yaml`}>See or correct the data ↗</a>{d.path && stances.length > 0 && <> · <a href={`${debateHref(d)}metrics/`}>See what moved</a></>}</p>
   </div>
 </Base>
 
@@ -227,8 +226,6 @@ const hasPath = !!d.path_stages?.length && d.approaches.some((a) => a.path);
   @media (max-width: 640px) { .intro { gap: 32px; padding-block: 28px 44px; } .itext { gap: 16px; } }
   .intro h1 { font-size: clamp(42px, 7vw, 80px); line-height: 1; letter-spacing: -0.035em; }
   .q { font-size: clamp(17px, 1.6vw, 19px); color: var(--fg-2); line-height: 1.5; max-width: 640px; }
-  .moved { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 10px; background: var(--card); color: var(--fg); font-size: 14.5px; font-weight: 500; text-decoration: none; }
-  .moved:hover { background: var(--hover); color: var(--fg); }
   .toprow { display: flex; align-items: center; gap: 6px 18px; flex-wrap: wrap; }
   /* Background and links, open at the foot of the page. */
   .bg { gap: 8px; font-size: 14.5px; color: var(--fg-2); line-height: 1.55; max-width: 780px; }
