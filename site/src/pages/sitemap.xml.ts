@@ -1,5 +1,5 @@
 import type { APIContext } from 'astro';
-import { debateHref, loadAll, loadDebates, loadIdeas } from '@bipwatch/data';
+import { debateHref, loadAll, loadDebates, loadDebateStances, loadIdeas } from '@bipwatch/data';
 import { bipHref } from '../lib/view.ts';
 
 // /sitemap.xml: every HTML page, on the configured site address
@@ -9,6 +9,7 @@ export function GET({ site }: APIContext) {
     '/', '/proposals/', '/work/', '/ideas/', '/about/',
     ...loadAll().map((b) => bipHref(b.bip.number)),
     ...loadDebates().map((d) => debateHref(d)),
+    ...loadDebates().filter((d) => d.path && loadDebateStances(d.slug).length).map((d) => `${debateHref(d)}metrics/`),
     ...loadIdeas().map((i) => `/ideas/${i.slug}/`),
   ];
   const urls = paths.map((p) => `  <url><loc>${new URL(p, site)}</loc></url>`).join('\n');

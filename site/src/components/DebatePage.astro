@@ -1,5 +1,5 @@
 ---
-import { loadDebateReaders, loadDebateStances, type Debate } from '@bipwatch/data';
+import { debateHref, loadDebateReaders, loadDebateStances, type Debate } from '@bipwatch/data';
 import DebatePositions from './DebatePositions.astro';
 import DebateWalkthrough from './DebateWalkthrough.astro';
 import DebateOutcomes from './DebateOutcomes.astro';
@@ -148,7 +148,7 @@ const hasPath = !!d.path_stages?.length && d.approaches.some((a) => a.path);
       )}
     </section>
 
-    <p class="muted small foot">Written by a model from the threads on Delving Bitcoin and the bitcoin-dev list, {isPending(d) ? 'and not yet reviewed by a person' : `reviewed by ${d.provenance.reviewed_by}`}. Every quote is copied from the linked post. <a href={`https://github.com/ncoelho/bipwatch/blob/main/data/debates/${d.slug}.yaml`}>See or correct the data ↗</a></p>
+    <p class="muted small foot">Written by a model from the threads on Delving Bitcoin and the bitcoin-dev list, {isPending(d) ? 'and not yet reviewed by a person' : `reviewed by ${d.provenance.reviewed_by}`}. Every quote is copied from the linked post. <a href={`https://github.com/ncoelho/bipwatch/blob/main/data/debates/${d.slug}.yaml`}>See or correct the data ↗</a>{d.path && stances.length > 0 && <> · <a href={`${debateHref(d)}metrics/`}>See what moved</a></>}</p>
   </div>
 </Base>
 
