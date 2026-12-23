@@ -135,7 +135,6 @@ quiz:
     - key: old-key
       about: "Today's bitcoin keys could one day be forged. Developers are planning a new, safer kind of address."
       ask: "In the new addresses, should today's kind of key still work on its own?"
-      short: "Today's key on its own"
       answers:
         - key: "no"
           text: "No, leave it out"
@@ -147,7 +146,6 @@ quiz:
           fits: {hashstone: 1, hashcover: 1, simply-modernized: 1, curve-first: 1, two-phases: 1, opt-in-tripwire: 1, pq-delegation: 1, tripwire-vault: 1}
     - key: switch
       ask: "If someone proves today's keys can be forged, should a safety switch kick in?"
-      short: "Safety switch"
       answers:
         - key: "no"
           text: "No switch"
@@ -160,7 +158,6 @@ quiz:
     - key: switch-kind
       if: {switch: ["yes"]}
       ask: "What should the switch do?"
-      short: "What the switch does"
       answers:
         - key: off
           text: "Turn the old keys off"
@@ -178,7 +175,6 @@ quiz:
       if: {switch: ["no", skip]}
       about: "Two protections are on the table: a stronger version of today's keys, which is small and cheap to use, and a backup built on different maths, which is safer but costs more in fees."
       ask: "What should the upgrade add?"
-      short: "What to add"
       answers:
         - key: both
           text: "Both together"
@@ -199,7 +195,6 @@ quiz:
     - key: which-key
       if: {add: [both, stronger]}
       ask: "Which stronger key would you trust?"
-      short: "Which stronger key"
       answers:
         - key: standard
           text: "The long-used standard"

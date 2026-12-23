@@ -17,8 +17,8 @@ The share form asks readers to pick one of nine proposals by name. This adds a w
 
 1. **Share your opinion, step 1.** Under the list of proposals: "Not sure yet? Answer 3 or 4 short questions and see which fits you."
 2. **Questions.** One per screen in the same dialog. Tapping an answer moves on. Back keeps earlier answers. "Not sure, skip" leaves a question out.
-3. **Where you stand.** The closest proposal in one plain line, each answer marked as fitting, partly fitting or not, with a Change link, and the next closest.
-4. **Share** goes to the existing step 2 (post on X) with that proposal picked. "Pick another" returns to the list. "Read more" opens the proposal's card.
+3. **Where you stand.** The closest proposal in one plain line, or the tied ones. Its box opens the proposal's card. Below it, only the share button and "Start over" (the owner cut the mock's list of answers, next closest and "Pick another").
+4. **Share** goes to the existing step 2 (post on X) with that proposal picked.
 
 If the reader skipped so much that more than three proposals tie, the result says it is too close to call and offers to go again.
 

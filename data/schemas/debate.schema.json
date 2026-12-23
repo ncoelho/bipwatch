@@ -342,7 +342,6 @@
             "required": [
               "key",
               "ask",
-              "short",
               "answers"
             ],
             "properties": {
@@ -371,11 +370,6 @@
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 120
-              },
-              "short": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 40
               },
               "answers": {
                 "type": "array",

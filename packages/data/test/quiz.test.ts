@@ -19,10 +19,9 @@ describe('the ECC break quiz', () => {
     expect(top({ 'old-key': 'yes', switch: 'no', add: 'backup' })).toEqual(['hashcover']);
     expect(top({ 'old-key': 'yes', switch: 'yes', 'switch-kind': 'off' })).toEqual(['opt-in-tripwire']);
   });
-  it('shows a tie as a tie, with nothing in second place', () => {
+  it('shows a tie as a tie', () => {
     const r = quizResult(quiz, ids, { 'old-key': 'no', switch: 'no', add: 'backup' });
     expect([...r.top].sort()).toEqual(['hashcover', 'waystone']);
-    expect(r.next).toEqual([]);
   });
   it('gives no result when nothing was answered or too many tie', () => {
     expect(top({ 'old-key': SKIP, switch: SKIP, add: SKIP })).toEqual([]);

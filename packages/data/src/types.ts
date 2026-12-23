@@ -474,8 +474,6 @@ export interface DebateQuiz {
     /** Context above the question. */
     about?: string;
     ask: string;
-    /** Names the question in the result. */
-    short: string;
     /** fits: approach id to 1, or 0.5 for partly. */
     answers: { key: string; text: string; tradeoff: string; fits: Record<string, number> }[];
   }[];

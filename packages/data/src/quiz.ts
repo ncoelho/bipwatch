@@ -44,21 +44,15 @@ export interface QuizResult {
   answered: QuizQuestion[];
   /** The approaches with the most points: one, or a tie. Empty when too many tie to say. */
   top: string[];
-  /** The next best, when one approach leads and at most MAX_TIE share second place. */
-  next: string[];
 }
 
 /** One point per answer that fits, half for a partial fit; skipped questions count for nothing. */
 export function quizResult(quiz: DebateQuiz, ids: string[], answers: QuizAnswers): QuizResult {
   const answered = askedQuestions(quiz, answers).filter((q) => q.answers.some((a) => a.key === answers[q.key]));
   const points = new Map(ids.map((id) => [id, answered.reduce((t, q) => t + quizFit(q, answers[q.key], id), 0)]));
-  const place = (from: string[]) => {
-    const most = Math.max(0, ...from.map((id) => points.get(id)!));
-    const at = most ? from.filter((id) => points.get(id) === most) : [];
-    return at.length <= MAX_TIE ? at : [];
-  };
-  const top = place(ids);
-  return { answered, top, next: top.length === 1 ? place(ids.filter((id) => id !== top[0])) : [] };
+  const most = Math.max(...points.values());
+  const top = most > 0 ? ids.filter((id) => points.get(id) === most) : [];
+  return { answered, top: top.length <= MAX_TIE ? top : [] };
 }
 
 /** What is wrong with a debate's quiz, in words for the validator. */

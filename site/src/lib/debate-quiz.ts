@@ -3,7 +3,7 @@
  * question at a time, then the result. The scoring is @bipwatch/data's
  * quiz.ts, the same code the validator runs. Answers stay in this page.
  */
-import { SKIP, askedQuestions, pruneAnswers, quizFit, quizLength, quizResult, type QuizAnswers, type QuizQuestion } from '@bipwatch/data/quiz';
+import { SKIP, askedQuestions, pruneAnswers, quizFit, quizLength, quizResult, type QuizAnswers } from '@bipwatch/data/quiz';
 import type { DebateQuiz } from '@bipwatch/data';
 
 type Kid = Node | string | null | false;
@@ -58,27 +58,10 @@ export function initQuiz(root: HTMLElement, leave: { toList: () => void; toShare
     );
   }
 
-  const card = (id: string) => el('div', { className: 'qwin' },
+  // The page opens #a-<id> links as the proposal's card, over this dialog.
+  const card = (id: string) => el('a', { className: 'qwin', href: `#a-${id}` },
     root.querySelector<HTMLTemplateElement>(`template[data-q-icon="${id}"]`)!.content.cloneNode(true),
-    // The page opens #a-<id> links as the proposal's card, over this dialog.
-    el('div', {}, el('h4', { textContent: name(id) }), el('p', { textContent: quiz.plain[id] }), el('a', { href: `#a-${id}`, textContent: `Read about ${name(id)}` })));
-
-  /** One answer in the result: whether it fits what won, and what those say instead when it doesn't. */
-  function why(q: QuizQuestion, top: string[]) {
-    const mine = q.answers.find((a) => a.key === answers[q.key])!;
-    const fit = top.map((id) => quizFit(q, mine.key, id));
-    const [cls, mark] = fit.every((x) => x === 1) ? ['fits', '✓'] : fit.every((x) => !x) ? ['misses', '✕'] : ['partly', '~'];
-    const note = cls === 'fits' ? 'Fits' : top.filter((_, k) => fit[k] < 1).map((id) => {
-      if (quizFit(q, mine.key, id)) return `Partly fits ${name(id)}`;
-      const says = q.answers.filter((a) => a.fits[id]).map((a) => `“${a.text}”`);
-      return says.length ? `${name(id)} is closer to ${says.join(' or ')}` : `${name(id)} doesn't cover this`;
-    }).join('. ');
-    const change = el('button', { type: 'button', textContent: 'Change', onclick: () => ask(askedQuestions(quiz, answers).findIndex((x) => x.key === q.key)) });
-    change.setAttribute('aria-label', `Change your answer: ${q.short}`);
-    const sign = el('i', { className: cls, textContent: mark });
-    sign.setAttribute('aria-hidden', 'true');
-    return el('li', {}, sign, el('div', {}, `${q.short}: ${mine.text}`, el('small', { textContent: note })), change);
-  }
+    el('span', {}, el('b', { textContent: name(id) }), quiz.plain[id]));
 
   function result() {
     const r = quizResult(quiz, ids, answers);
@@ -97,10 +80,8 @@ export function initQuiz(root: HTMLElement, leave: { toList: () => void; toShare
     show(
       title(r.top.length > 1 ? `You are between ${and(r.top.map(name))}` : full ? `Your answers match ${name(one)}` : `${name(one)} is the closest to your answers`),
       ...r.top.map(card),
-      el('ul', { className: 'qwhy' }, ...r.answered.map((q) => why(q, r.top))),
-      r.next.length ? el('p', { className: 'qnear' }, 'Next closest: ', el('b', { textContent: and(r.next.map(name)) })) : null,
       row(...r.top.map((id) => button('primary', r.top.length > 1 ? `Share as ${name(id)}` : `Share that I lean to ${name(id)}`, () => leave.toShare(id)))),
-      row(button('plain', 'Pick another', leave.toList), button('plain end', 'Start over', start)),
+      row(button('plain mid', 'Start over', start)),
       el('p', { className: 'qfine', textContent: "This compares your answers with what each proposal says. It isn't advice, and your answers stay in your browser." }),
     );
   }
