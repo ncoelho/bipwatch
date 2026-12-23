@@ -1,0 +1,27 @@
+id: objection-thomasklemm-0a715155
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: german wordlist
+statement: Replace the word "Foetus" in the proposed German wordlist, because
+  users may expect the umlaut spelling "Fötus" and fail to find it when typing
+  "fo".
+subject:
+  name: thomasklemm
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1071#discussion_r580211398
+  type: github
+  title: BIP39 Add German Wordlist
+  date: 2021-02-22
+  retrieved: 2026-12-23
+  quote: might be hard for a user though if he selectes "o" as a second character
+    expecting to put in "foetus" and doesn't get a matching word. Replace with
+    another word?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

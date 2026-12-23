@@ -1,0 +1,25 @@
+id: objection-thomasklemm-b4b8e77c
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: german wordlist
+statement: Replace or reconsider the word "Kodex" in the proposed German
+  wordlist, because it can also be spelled "Codex" and users could write it down
+  incorrectly.
+subject:
+  name: thomasklemm
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1071#discussion_r580551618
+  type: github
+  title: BIP39 Add German Wordlist
+  date: 2021-02-22
+  retrieved: 2026-12-23
+  quote: '"Kodex" could also be written "Codex"'
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

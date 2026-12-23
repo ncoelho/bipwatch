@@ -1,0 +1,25 @@
+id: objection-thomasklemm-062b1658
+bip: 39
+kind: objection
+status: open
+area: ux
+part_of: german wordlist
+statement: Reconsider including "Altwagen" in the proposed German wordlist,
+  since it is an uncommon word compared with alternatives like "Neuwagen".
+subject:
+  name: thomasklemm
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1071#discussion_r580199895
+  type: github
+  title: BIP39 Add German Wordlist
+  date: 2021-02-22
+  retrieved: 2026-12-23
+  quote: Not too commonly used, 300k Google results vs 10m+ for "Neuwagen" (which
+    Altwagen would be the opposite of)
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

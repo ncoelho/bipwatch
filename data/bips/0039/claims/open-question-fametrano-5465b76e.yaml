@@ -1,0 +1,25 @@
+id: open-question-fametrano-5465b76e
+bip: 39
+kind: open-question
+status: open
+area: design
+statement: Decide how BIP 39 implementations should handle whitespace other than
+  the single separator, such as leading or trailing spaces, for English and
+  other wordlists.
+subject:
+  name: fametrano
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2237#issuecomment-5219091792
+  type: github
+  title: "BIP-39: say what separates two words"
+  date: 2026-08-07
+  retrieved: 2026-12-23
+  quote: what to do with whitespace that is not the separator, a leading or
+    trailing space and so on — concerns English too, not just Japanese.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

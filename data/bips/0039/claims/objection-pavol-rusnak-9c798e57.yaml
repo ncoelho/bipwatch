@@ -1,0 +1,23 @@
+id: objection-pavol-rusnak-9c798e57
+bip: 39
+kind: objection
+status: addressed
+area: writing
+statement: Keep a reference to SLIP-39 as a successor scheme in BIP 39 instead
+  of removing it in the shortcomings update.
+subject:
+  name: Pavol Rusnak
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2184#issuecomment-4940669493
+  type: github
+  title: "BIP-39: Add shortcomings section, drop comments headers."
+  date: 2026-07-11
+  retrieved: 2026-12-23
+  quote: I prefer to keep the suggestion to use SLIP39.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

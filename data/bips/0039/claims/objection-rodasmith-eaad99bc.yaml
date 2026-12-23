@@ -1,0 +1,25 @@
+id: objection-rodasmith-eaad99bc
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: german wordlist
+statement: Check whether a word in the proposed German wordlist sounds the same
+  as "Flug" in northern German pronunciation, and replace one of the pair if
+  they are homophones.
+subject:
+  name: rodasmith
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/721#discussion_r579798067
+  type: github
+  title: Add German word list for BIP0039
+  date: 2021-02-21
+  retrieved: 2026-12-23
+  quote: In northern Germany, is this pronounced the same as "Flug"?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

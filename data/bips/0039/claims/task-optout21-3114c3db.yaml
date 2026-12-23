@@ -1,0 +1,26 @@
+id: task-optout21-3114c3db
+bip: 39
+kind: task
+status: open
+area: writing
+statement: Add a clarification to BIP 39 that it does not specify how leading or
+  trailing whitespace, duplicate separators or non-space whitespace in a
+  mnemonic are handled, without changing the mandated rules.
+subject:
+  name: optout21
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2237#issuecomment-5660416239
+  type: github
+  title: "BIP-39: say what separates two words"
+  date: 2026-09-14
+  retrieved: 2026-12-23
+  quote: add a clarification that the current form of the BIP does not specify the
+    handling of the mentioned white space issues. A clarification only, not a
+    change to the mandated rules.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

@@ -1,0 +1,24 @@
+id: objection-udjinm6-a8b868d1
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: russian wordlist
+statement: Replace one of the near-identical words "решать" and "решить" in the
+  proposed Russian wordlist, since BIP 39 says similar words should be avoided.
+subject:
+  name: UdjinM6
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/432#discussion_r74624129
+  type: github
+  title: "BIP39: Adds Russian word list"
+  date: 2016-08-12
+  retrieved: 2026-12-23
+  quote: '"решать" and "решить" are too close imo'
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

@@ -1,0 +1,24 @@
+id: objection-udjinm6-03c53e16
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: russian wordlist
+statement: Remove "книжка" from the proposed Russian wordlist because it is too
+  similar to "книга".
+subject:
+  name: UdjinM6
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/432#discussion_r74619646
+  type: github
+  title: "BIP39: Adds Russian word list"
+  date: 2016-08-12
+  retrieved: 2026-12-23
+  quote: '"книга" and "книжка" are too close imo, I would remove "книжка"'
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null
