@@ -1,0 +1,17 @@
+# Public sentiment: a reader's self-reported lean, from their post on X.
+# Written by the share form; not counted in the debate's positions.
+id: x-brunneis
+debate: ecc-break
+approach: hashcover
+handle: "brunneis"
+name: "brunneis ∞/21M"
+avatar: "https://pbs.twimg.com/profile_images/2077803721505882113/acK4dHM4_normal.jpg"
+post:
+  url: "https://x.com/brunneis/status/2135708448771727842"
+  text: "https://bipwatch.com/the-break?81959"
+  date: 2026-12-23
+provenance:
+  method: x-post
+  submitted_at: "2026-12-23T12:06:14Z"
+  checked_at: "2026-12-23T12:06:14Z"
+  reviewed_by: null
