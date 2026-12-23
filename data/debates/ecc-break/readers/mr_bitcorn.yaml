@@ -1,0 +1,17 @@
+# Public sentiment: a reader's self-reported lean, from their post on X.
+# Written by the share form; not counted in the debate's positions.
+id: x-mr_bitcorn
+debate: ecc-break
+approach: waystone
+handle: "Mr_Bitcorn"
+name: "𝕏 Agartha Asgard ₿aaL"
+avatar: "https://pbs.twimg.com/profile_images/1998867951324205056/Ll9gHHcB_normal.jpg"
+post:
+  url: "https://x.com/Mr_Bitcorn/status/2135845830770790729"
+  text: "I just shared where I stand in the debate \"If the curve breaks\". Where do you stand? https://bipwatch.com/the-break?7c3ac @bipwatch"
+  date: 2026-12-23
+provenance:
+  method: x-post
+  submitted_at: "2026-12-23T21:12:23Z"
+  checked_at: "2026-12-23T21:12:23Z"
+  reviewed_by: null
