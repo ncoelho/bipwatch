@@ -1,0 +1,17 @@
+# Public sentiment: a reader's self-reported lean, from their post on X.
+# Written by the share form; not counted in the debate's positions.
+id: x-agustin_kassis
+debate: ecc-break
+approach: hashstone
+handle: "agustin_kassis"
+name: "Agustin Kassis"
+avatar: "https://pbs.twimg.com/profile_images/2132837176601628672/RQ1L4aJl_normal.jpg"
+post:
+  url: "https://x.com/agustin_kassis/status/2135811795411722300"
+  text: "vote por Hashstone señora https://bipwatch.com/the-break?7607d @bipwatch"
+  date: 2026-12-23
+provenance:
+  method: x-post
+  submitted_at: "2026-12-23T19:55:10Z"
+  checked_at: "2026-12-23T19:55:10Z"
+  reviewed_by: null
