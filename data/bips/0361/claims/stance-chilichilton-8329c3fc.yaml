@@ -1,0 +1,27 @@
+id: stance-chilichilton-8329c3fc
+bip: 361
+kind: stance
+stance: needs-research
+scope: proposal
+statement: ChiliChilton would rather ship the new output type and SHRINCS first
+  and settle legacy-coin policy separately. They want rescue rules written down
+  before any BIP 361 cutoff is scheduled, noting that Phase B depends on rescue
+  protocols that are not yet specified.
+subject:
+  name: ChiliChilton
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/152
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: My preference is still to ship the new output type and SHRINCS first, and
+    to decide legacy-coin policy separately, with the rescue rules written down
+    before any cutoff is scheduled.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null
