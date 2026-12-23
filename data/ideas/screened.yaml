@@ -264,6 +264,11 @@ threads:
     checked: 2026-12-14
     verdict: idea
     idea: qcap-quantum-canary-address-generation
+  - url: https://delvingbitcoin.org/t/quality-assurance-in-bitcoins-post-quantum-efforts/3709/1
+    title: Quality Assurance in Bitcoin's Post-Quantum Efforts
+    reason: The post outlines testing and quality-assurance directions for the post-quantum upgrade and invites discussion. It proposes no protocol change or convention.
+    checked: 2026-12-23
+    verdict: not-idea
   - url: https://delvingbitcoin.org/t/querying-for-balances-without-public-keys/3858/1
     title: Querying For Balances Without Public Keys
     reason: The thread presents an unnumbered draft BIP for exporting watch-only P2MR addresses and signing PSBTs by address index, without exposing public keys.
@@ -362,6 +367,11 @@ threads:
     title: Softfork before GTA VI?
     reason: An opinion piece asking about softfork momentum and planning for covenants and BIP 54, with no concrete proposal of its own.
     checked: 2026-12-14
+    verdict: not-idea
+  - url: https://delvingbitcoin.org/t/sok-waystone-hashcover-and-hsm-support/3833/1
+    title: "SoK: Waystone, Hashcover, and HSM support"
+    reason: A survey of HSM support for BIP340, SLH-DSA, SHRINCS and P-521 signing, with questions to practitioners; it proposes no new design.
+    checked: 2026-12-23
     verdict: not-idea
   - url: https://delvingbitcoin.org/t/some-thoughts-on-tripwire/3527/1
     title: Some thoughts on Tripwire
@@ -555,6 +565,11 @@ threads:
     checked: 2026-12-14
     verdict: idea
     idea: hash-preimage-zk-recovery-for-minikey
+  - url: https://gnusha.org/pi/bitcoindev/b4bb636b-819b-4039-a7ee-c45886181477n@googlegroups.com/
+    title: Stateful signatures are the wrong tradeoff for Bitcoin
+    reason: An opinion piece arguing against stateful signatures in consensus, with no concrete proposal of its own.
+    checked: 2026-12-23
+    verdict: not-idea
   - url: https://gnusha.org/pi/bitcoindev/c95c51cb-3826-40c8-9945-f6487ccfaeaf@murch.one/
     title: Joint statement on post-quantum signature prioritization
     reason: A statement of priorities announcing future proposals, with no concrete design to adopt or reject yet.
@@ -584,6 +599,12 @@ threads:
     checked: 2026-12-14
     verdict: idea
     idea: secp384k1
+  - url: https://gnusha.org/pi/bitcoindev/CAOuFX60=c1Uq_zQ3f6CByXUk8DCmvayO_GSELBh112Ui9fOiQg@mail.gmail.com/
+    title: "Draft BIPs: P2QOP, a gated Schnorr leaf and a hash-based one-time key in one output"
+    reason: The thread proposes a new output type, P2QOP, with draft BIPs that have no number. It pairs a gated Schnorr key with hash-based one-time keys and is part of the ECC-break debate.
+    checked: 2026-12-23
+    verdict: idea
+    idea: qop-quantum-occluded-pair-p2qop
   - url: https://gnusha.org/pi/bitcoindev/CAPR5oBOVkQAy5aOVM-dCtJvEcw_PSqV_De3z234Yph+n7PFGWQ@mail.gmail.com/
     title: "[BIP Proposal] Canonical Form for Output Script Descriptors"
     reason: Proposes a new descriptor convention, a canonical textual form, that no numbered BIP specifies yet.
@@ -602,6 +623,12 @@ threads:
     checked: 2026-12-14
     verdict: idea
     idea: stale-tip-relay-staletip
+  - url: https://gnusha.org/pi/bitcoindev/fce255da-6738-49b0-9a83-b1890bd7dbafn@googlegroups.com/
+    title: Flag, Don't Freeze A Market-Priced Taint for Quantum-Vulnerable Bitcoin
+    reason: The thread proposes a concrete soft-fork rule that flags, rather than freezes, quantum-vulnerable UTXOs after a migration deadline. No listed idea or numbered BIP covers it.
+    checked: 2026-12-23
+    verdict: idea
+    idea: flag-don-t-freeze
   - url: https://gnusha.org/pi/bitcoindev/fdc76ccc-e3fc-4c94-8601-602c5f95c74bn@googlegroups.com/
     title: "[RFC] Miner-Triggered Post-Quantum Activation with a Minimum Migration Period"
     reason: "Proposes a concrete activation mechanism: legacy-signature restrictions are deployed dormant and miners can trigger them after a minimum migration period."

@@ -1,0 +1,16 @@
+id: ev-implementation-jamesob-7bfe3871
+idea: hashstone
+kind: implementation
+note: jamesob says the Hashstone code lives in a repo and a `bitcoin` fork, to
+  be reorganized as PRs.
+by: jamesob
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/206
+  date: 2026-12-22
+  quote: I'm going to at the very least try to reorganize the repo by EOD to have
+    BIPs presented obviously as PRs within that repo, and likewise for the
+    `bitcoin` fork.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

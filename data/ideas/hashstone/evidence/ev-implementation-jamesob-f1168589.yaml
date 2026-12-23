@@ -1,0 +1,14 @@
+id: ev-implementation-jamesob-f1168589
+idea: hashstone
+kind: implementation
+note: jamesob links Core-compatible pull requests implementing Hashstone, plus a
+  sister implementation in rbitcoin.
+by: jamesob
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/240
+  date: 2026-12-22
+  quote: "On the implementation side, we have Core-compatible PRs here:"
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

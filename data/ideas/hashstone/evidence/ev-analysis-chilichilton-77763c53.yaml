@@ -1,0 +1,15 @@
+id: ev-analysis-chilichilton-77763c53
+idea: hashstone
+kind: analysis
+note: ChiliChilton argues a fast secp256k1 forger can attack a standalone k1
+  leaf spend while it sits in the mempool.
+by: ChiliChilton
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/222
+  date: 2026-12-22
+  quote: Once the tx hits the mempool, an attacker who can forge `k1` faster than
+    confirmation time attacks *that* leaf directly
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

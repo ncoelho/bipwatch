@@ -1,0 +1,16 @@
+id: ev-analysis-erickcestari-6cc5e357
+idea: hashstone
+kind: analysis
+note: erickcestari points out that Hashstone's script-composed hybrids allow
+  third-party wtxid malleability once the weaker scheme is broken.
+by: erickcestari
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/241
+  date: 2026-12-23
+  quote: With script-composed hybrids the stronger sig doesn't cover the weaker
+    one, so after a break of the weaker scheme anyone can swap its sig and
+    change the wtxid.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

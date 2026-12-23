@@ -1,0 +1,16 @@
+id: ev-analysis-xstoicunicornx-0f83c1de
+idea: hashstone
+kind: analysis
+note: xstoicunicornx explains when a secp256k1 key in a Hashstone address is
+  exposed and which long- or short-range attacks follow.
+by: xstoicunicornx
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/238
+  date: 2026-12-22
+  quote: If you reuse pubkeys, and continue to use 256k1 spend path even after
+    256k1 has been broken, you are vulnerable to long range attack, but they
+    won't know to attack you until you attempt to spend.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

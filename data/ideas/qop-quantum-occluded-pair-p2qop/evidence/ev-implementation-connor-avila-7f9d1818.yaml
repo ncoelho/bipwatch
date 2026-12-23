@@ -1,0 +1,17 @@
+id: ev-implementation-connor-avila-7f9d1818
+idea: qop-quantum-occluded-pair-p2qop
+kind: implementation
+note: Connor Avila reports a Bitcoin Core branch of QOP on v32.1 with functional
+  tests, plus a Python reference and a separately written Rust verifier.
+by: Connor Avila
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAOuFX60=c1Uq_zQ3f6CByXUk8DCmvayO_GSELBh112Ui9fOiQg@mail.gmail.com/
+  date: 2026-12-14
+  quote: |-
+    a Python reference, a Rust verifier written separately from the
+    spec text, a Bitcoin Core branch of two commits on v32.1 with
+    functional tests, test vectors
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null
