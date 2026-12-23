@@ -1,0 +1,27 @@
+id: task-faycal-24ea2c3c
+bip: 360
+kind: task
+status: open
+area: research
+part_of: waystone
+statement: Produce a cross-tabulation of the UTXO set by amount and by number of
+  outputs per script. This shows how much of the small-output tail could share
+  SHRINCS spend costs with other inputs on the same script.
+subject:
+  name: Faycal
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/how-much-of-the-utxo-set-could-pay-for-its-own-shrincs-spend/3977/1
+  type: forum
+  title: How much of the UTXO set could pay for its own SHRINCS spend?
+  date: 2026-12-23
+  retrieved: 2026-12-23
+  quote: I would be interested in a cross-tabulation by amount and number of
+    outputs per script. How much of the small-output tail has another input on
+    the same script with which it might share a cost?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

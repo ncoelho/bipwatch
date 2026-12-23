@@ -1,0 +1,24 @@
+id: open-question-miguelmedeiros-abb62261
+bip: 360
+kind: open-question
+status: open
+area: design
+part_of: ec disabling tripwire
+statement: Decide whether a per-leaf Tripwire opt-in should be signalled by a
+  leaf version, a key flag or an opcode.
+subject:
+  name: MiguelMedeiros
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/freestone-opt-in-tripwire-per-leaf-on-top-of-hashstone/3953/1
+  type: forum
+  title: "Freestone: opt-in Tripwire per leaf on top of Hashstone?"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: Would a leaf version, a key flag or an opcode be the right place for it?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

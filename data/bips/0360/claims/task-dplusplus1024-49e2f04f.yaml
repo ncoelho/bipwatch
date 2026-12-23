@@ -1,0 +1,26 @@
+id: task-dplusplus1024-49e2f04f
+bip: 360
+kind: task
+status: open
+area: ux
+part_of: wallet policy bips
+statement: Define a set of numbered wallet-policy BIPs stating which P2MR leaf
+  signature types a wallet uses (for example PQ-only, no bare secp256k1, or
+  treating public keys as secrets), so users can tell what to do if a signature
+  scheme breaks.
+subject:
+  name: dplusplus1024
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/157
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: we could use BIP numbers to denote what policies a wallet supports.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

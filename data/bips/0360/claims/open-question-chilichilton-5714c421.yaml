@@ -1,0 +1,26 @@
+id: open-question-chilichilton-5714c421
+bip: 360
+kind: open-question
+status: open
+area: ux
+part_of: wallet support
+statement: Decide how wallets should describe the protection P2MR gives
+  standalone secp256k1 leaves, given keys are only hidden until spent or reused
+  and secp256k1 could be classically weakened.
+subject:
+  name: ChiliChilton
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2407#issuecomment-7963658238
+  type: github
+  title: "BIP 363: SHRINCS: a hash-based semi-stateful signature scheme"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: how should wallets describe the protection of standalone-secp256k1 leaves
+    if secp256k1 turns out to be classically weakened?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

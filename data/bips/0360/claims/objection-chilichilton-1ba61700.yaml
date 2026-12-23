@@ -1,0 +1,26 @@
+id: objection-chilichilton-1ba61700
+bip: 360
+kind: objection
+status: open
+area: writing
+statement: State explicitly in BIP 360 that the smaller P2MR witness reduces the
+  BIP 342 sigops budget, so some multi-signature-check tapscripts valid in P2TR
+  fail in P2MR, rather than claiming tapscript works without modification.
+subject:
+  name: ChiliChilton
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2407#issuecomment-7963658238
+  type: github
+  title: "BIP 363: SHRINCS: a hash-based semi-stateful signature scheme"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: "PR #2431 shows the smaller P2MR witness shrinks the BIP 342 sigops
+    budget, so some multi-check scripts valid in P2TR fail in P2MR. Should the
+    BIP say this explicitly before wallets port scripts?"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null
