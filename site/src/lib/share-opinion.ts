@@ -7,6 +7,8 @@
  * sends back goes in with textContent.
  */
 
+import { initQuiz } from './debate-quiz.ts';
+
 type Turnstile = { render: (el: HTMLElement, o: Record<string, unknown>) => string; reset: (id?: string) => void; getResponse: (id?: string) => string | undefined };
 declare global {
   interface Window { turnstile?: Turnstile }
@@ -69,11 +71,16 @@ export function initShareOpinion() {
   const go = $<HTMLButtonElement>('[data-go]');
   let choice: { id: string; name: string } | null = null;
   let checked = '';
+  let viaQuiz = false;
   let widget: string | null = null;
 
-  const step = (n: number) => {
+  const heading = (text: string) => { $('[data-heading]').textContent = text; };
+  const step = (n: number | 'quiz') => {
+    // The quiz has its own progress bars, and nothing in it is kept.
+    for (const el of [$('[data-bars]'), $('[data-fine]')]) el.hidden = n === 'quiz';
+    if (n !== 'quiz') heading('Share your opinion');
     for (const el of dlg.querySelectorAll<HTMLElement>('[data-step]')) el.hidden = el.dataset.step !== String(n);
-    for (const b of dlg.querySelectorAll<HTMLElement>('[data-bar]')) b.classList.toggle('on', Number(b.dataset.bar) <= n);
+    for (const b of dlg.querySelectorAll<HTMLElement>('[data-bar]')) b.classList.toggle('on', Number(b.dataset.bar) <= Number(n));
   };
   const showErr = (m: string) => {
     err.textContent = m;
@@ -89,14 +96,18 @@ export function initShareOpinion() {
   // Opened from the head of the table, or from a row's "+" with that
   // approach already picked.
   let from: HTMLElement = opener;
-  const open = (by: HTMLElement, approach?: string) => {
-    from = by;
+  const pick = (approach?: string) => {
     choice = null;
     for (const i of dlg.querySelectorAll<HTMLInputElement>('input[name=approach]')) {
       i.checked = i.value === approach;
       if (i.checked) choice = { id: i.value, name: i.dataset.name ?? i.value };
     }
     $<HTMLButtonElement>('[data-next1]').disabled = !choice;
+  };
+  const open = (by: HTMLElement, approach?: string) => {
+    from = by;
+    viaQuiz = false;
+    pick(approach);
     url.value = '';
     resetCheck();
     step(1);
@@ -118,9 +129,7 @@ export function initShareOpinion() {
     choice = { id: i.value, name: i.dataset.name ?? i.value };
     $<HTMLButtonElement>('[data-next1]').disabled = false;
   });
-  $('[data-step="1"]').addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (!choice) return;
+  const toPost = () => {
     // The suggested post doesn't say which approach the reader chose: the
     // choice goes in the form, and the post only shows the account is theirs.
     const lead = `I just shared where I stand in the debate "${title}". Where do you stand? `;
@@ -132,8 +141,30 @@ export function initShareOpinion() {
     draft.append(b, ' @bipwatch');
     $<HTMLAnchorElement>('[data-intent]').href = `https://x.com/intent/post?text=${encodeURIComponent(text)}`;
     step(2);
+  };
+  $('[data-step="1"]').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (choice) toPost();
   });
-  for (const b of dlg.querySelectorAll<HTMLElement>('[data-back]')) b.addEventListener('click', () => step(Number(b.dataset.back)));
+
+  const quizRoot = dlg.querySelector<HTMLElement>('[data-step="quiz"]');
+  const quiz = quizRoot && initQuiz(quizRoot, {
+    heading,
+    toList: () => { viaQuiz = false; step(1); },
+    toShare: (id) => { viaQuiz = true; pick(id); toPost(); },
+  });
+  dlg.querySelector('[data-quiz]')?.addEventListener('click', () => {
+    step('quiz');
+    quiz?.start();
+  });
+
+  // Back from the post goes to where the proposal was picked: the list, or the quiz's result.
+  for (const b of dlg.querySelectorAll<HTMLElement>('[data-back]')) b.addEventListener('click', () => {
+    const n = Number(b.dataset.back);
+    if (n !== 1 || !viaQuiz) return step(n);
+    step('quiz');
+    quiz?.result();
+  });
   $('[data-next2]').addEventListener('click', async () => {
     step(3);
     url.focus();

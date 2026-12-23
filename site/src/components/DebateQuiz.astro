@@ -1,0 +1,64 @@
+---
+// The quiz inside the share dialog (ShareOpinion.astro): a few plain
+// questions, then the proposal closest to the answers. The questions come
+// from the debate's `quiz`; lib/debate-quiz.ts draws each screen in the
+// browser and nothing the reader answers is sent anywhere.
+import type { Debate } from '@bipwatch/data';
+import { approachIcon, approachTint } from '../lib/approach-icons.ts';
+
+interface Props { debate: Debate; order: Debate['approaches'] }
+const { debate: d, order } = Astro.props;
+const quiz = d.quiz!;
+const json = JSON.stringify({ quiz, approaches: order.map((a) => ({ id: a.id, name: a.name })) }).replace(/</g, '\\u003c');
+---
+<div class="step quiz" data-step="quiz" hidden>
+  <div class="qtop"><div class="steps" data-q-bars aria-hidden="true"></div><span data-q-count></span></div>
+  <div class="step" data-q-screen></div>
+  {order.map((a) => <template data-q-icon={a.id}><span class="qic" style={approachTint(a.id)}><Fragment set:html={approachIcon(a.id) ?? ''} /></span></template>)}
+  <script is:inline type="application/json" data-q-data set:html={json} />
+</div>
+
+<style is:global>
+  /* The screens are drawn in the browser, so these rules can't be scoped. */
+  .quiz:not([hidden]), .quiz [data-q-screen] { display: flex; flex-direction: column; gap: 14px; }
+  .quiz .qtop { display: flex; align-items: center; gap: 14px; }
+  .quiz .qtop .steps { flex: 1; display: flex; gap: 6px; }
+  .quiz .qtop .steps i { flex: 1; height: 3px; border-radius: 2px; background: var(--line-strong); }
+  .quiz .qtop .steps i.on { background: var(--layer); }
+  .quiz .qtop span { font-size: 12.5px; color: var(--faint); }
+  .quiz h3 { margin: 0; font-size: 20px; line-height: 1.3; font-weight: 650; letter-spacing: -0.02em; }
+  .quiz h3:focus { outline: none; }
+  .quiz p { margin: 0; }
+  .quiz .qabout { font-size: 14px; line-height: 1.5; color: var(--muted); }
+  .quiz .qanswers { display: flex; flex-direction: column; gap: 8px; }
+  .quiz .qanswer { display: block; width: 100%; padding: 13px 16px; text-align: left; border: 1px solid var(--panel-border); border-radius: 12px; background: var(--card); color: var(--fg); font: 15px/1.45 var(--sans); cursor: pointer; }
+  .quiz .qanswer:hover { background: var(--hover); }
+  .quiz .qanswer[aria-pressed='true'] { border-color: rgb(212 202 255 / 0.6); background: rgb(184 166 255 / 0.1); }
+  .quiz .qanswer b { display: block; font-weight: 600; }
+  .quiz .qanswer span { font-size: 14px; color: var(--muted); }
+  .quiz .qrow { display: flex; flex-wrap: wrap; gap: 8px; }
+  .quiz .qrow .end { margin-left: auto; }
+  .quiz .qbtn { min-height: 44px; padding: 8px 16px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--panel); color: var(--fg); font: 500 14px/1.3 var(--sans); letter-spacing: -0.02em; text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+  .quiz .qbtn:hover { background: var(--card); color: var(--fg); }
+  .quiz .qbtn.primary { flex: 1; border: 0; background: #d4caff; color: #14102a; }
+  .quiz .qbtn.primary:hover { background: #e2dbff; color: #14102a; }
+  .quiz .qbtn.plain { border: 0; background: none; color: var(--muted); }
+  .quiz .qbtn.plain:hover { color: var(--fg); }
+  .quiz .qwin { display: flex; align-items: flex-start; gap: 14px; padding: 16px; border-radius: 14px; background: var(--card); }
+  .quiz .qwin h4 { margin: 0; font-size: 18px; letter-spacing: -0.02em; }
+  .quiz .qwin p { margin-top: 3px; font-size: 14px; line-height: 1.5; color: var(--fg-2); }
+  .quiz .qwin a { display: inline-flex; align-items: center; min-height: 36px; font-size: 13.5px; }
+  .quiz .qic { width: 44px; height: 44px; flex: none; border-radius: 12px; display: grid; place-items: center; }
+  .quiz .qic svg { width: 28px; height: 28px; }
+  .quiz .qwhy { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  .quiz .qwhy li { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 9px 0; border-top: 1px solid var(--line); line-height: 1.45; }
+  .quiz .qwhy small { display: block; font-size: 13px; color: var(--muted); }
+  .quiz .qwhy i { font-style: normal; font-weight: 600; }
+  .quiz .qwhy .fits { color: var(--good-ink); }
+  .quiz .qwhy .partly { color: var(--warn); }
+  .quiz .qwhy .misses { color: var(--accent-ink); }
+  .quiz .qwhy button { min-height: 36px; padding: 0 4px; border: 0; background: none; color: var(--link); font: 13px var(--sans); cursor: pointer; }
+  .quiz .qnear { font-size: 14px; color: var(--fg-2); }
+  .quiz .qnear b { font-weight: 600; color: var(--fg); }
+  .quiz .qfine { font-size: 12.5px; line-height: 1.5; color: var(--faint); }
+</style>

@@ -127,6 +127,98 @@ playground:
 # from the positions above and never counted in them.
 public_sentiment:
   open: true
+# The quiz on the share form, for readers with no opinion yet: plain words, no
+# proposal names, a gain and a cost per answer. fits: 1, or 0.5 for partly.
+# Written by a model from the approaches below.
+quiz:
+  questions:
+    - key: old-key
+      about: "Today's bitcoin keys could one day be forged. Developers are planning a new, safer kind of address."
+      ask: "In the new addresses, should today's kind of key still work on its own?"
+      short: "Today's key on its own"
+      answers:
+        - key: "no"
+          text: "No, leave it out"
+          tradeoff: "Every new address is protected. You give up the cheapest way to spend."
+          fits: {waystone: 1}
+        - key: "yes"
+          text: "Yes, let people choose"
+          tradeoff: "Spending stays cheap. Coins that rely on it alone are exposed if it breaks."
+          fits: {hashstone: 1, hashcover: 1, simply-modernized: 1, curve-first: 1, two-phases: 1, opt-in-tripwire: 1, pq-delegation: 1, tripwire-vault: 1}
+    - key: switch
+      ask: "If someone proves today's keys can be forged, should a safety switch kick in?"
+      short: "Safety switch"
+      answers:
+        - key: "no"
+          text: "No switch"
+          tradeoff: "No way to spend is ever turned off. Owners have to protect their coins in time."
+          fits: {waystone: 1, hashstone: 1, hashcover: 1, simply-modernized: 1, curve-first: 1, two-phases: 1}
+        - key: "yes"
+          text: "Yes, for coins that chose it"
+          tradeoff: "Extra protection if you opted in. It only helps if the break becomes public."
+          fits: {opt-in-tripwire: 1, pq-delegation: 1, tripwire-vault: 1}
+    - key: switch-kind
+      if: {switch: ["yes"]}
+      ask: "What should the switch do?"
+      short: "What the switch does"
+      answers:
+        - key: off
+          text: "Turn the old keys off"
+          tradeoff: "The coin can then only move with its backup key."
+          fits: {opt-in-tripwire: 1}
+        - key: second
+          text: "Ask for a second key too"
+          tradeoff: "Old keys keep working, but a hidden backup key has to sign as well."
+          fits: {pq-delegation: 1}
+        - key: rescue
+          text: "Let my wallet rescue the coins"
+          tradeoff: "A service you picked moves them to your safe address. Bitcoin itself has no switch."
+          fits: {tripwire-vault: 1}
+    - key: add
+      if: {switch: ["no", skip]}
+      about: "Two protections are on the table: a stronger version of today's keys, which is small and cheap to use, and a backup built on different maths, which is safer but costs more in fees."
+      ask: "What should the upgrade add?"
+      short: "What to add"
+      answers:
+        - key: both
+          text: "Both together"
+          tradeoff: "The most complete. Also the most to review at once."
+          fits: {waystone: 1, hashstone: 1, opt-in-tripwire: 1, simply-modernized: 0.5, tripwire-vault: 0.5}
+        - key: backup
+          text: "Only the backup"
+          tradeoff: "The smallest change. If today's keys break, spending gets expensive."
+          fits: {hashcover: 1, pq-delegation: 1}
+        - key: stronger
+          text: "The stronger key first"
+          tradeoff: "Cheap to use. Quantum computers could still break it until the backup arrives."
+          fits: {curve-first: 1, simply-modernized: 0.5}
+        - key: later
+          text: "Get ready now, switch on later"
+          tradeoff: "New keys are recorded but not checked until there is a real threat. That needs a second upgrade in time."
+          fits: {two-phases: 1}
+    - key: which-key
+      if: {add: [both, stronger]}
+      ask: "Which stronger key would you trust?"
+      short: "Which stronger key"
+      answers:
+        - key: standard
+          text: "The long-used standard"
+          tradeoff: "Widely supported for decades. Picked by a US government agency, which some people distrust."
+          fits: {waystone: 1, hashstone: 1, curve-first: 1, opt-in-tripwire: 1, tripwire-vault: 1}
+        - key: independent
+          text: "A newer, independent design"
+          tradeoff: "Designed outside government. Fewer devices and tools support it."
+          fits: {simply-modernized: 1}
+  plain:
+    waystone: "New addresses rely on a stronger key, a backup, or both. Today's key can be added on top but never works alone."
+    hashstone: "Adds a stronger key and a backup, and lets today's key keep working on its own."
+    hashcover: "The smallest change: adds the backup and leaves today's keys as they are."
+    opt-in-tripwire: "Each coin can choose a switch that turns its old keys off once they are proven broken."
+    two-phases: "New kinds of key are recorded now, and only checked if a real threat appears."
+    curve-first: "Adds a stronger key now. The backup comes in a later upgrade."
+    simply-modernized: "A set of optional protections, with a newer, independent key design. Wallets choose which to trust."
+    pq-delegation: "Every key hides a backup key, which must also sign once the old keys are proven broken."
+    tripwire-vault: "Your wallet sets up a rescue that moves your coins to a safe address if today's keys break."
 # The walkthrough on the debate page. {tokens} in its text are filled in at
 # build time from the approaches and stances, so no count is written here; a
 # step quote must equal one found elsewhere in this file.

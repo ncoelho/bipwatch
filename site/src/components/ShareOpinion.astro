@@ -4,9 +4,11 @@
 // 3. paste the post's link, check it, then submit. The endpoint
 // (functions/api/sentiment.ts) reads the post and opens the pull request
 // that adds the reader, so the reader never sees GitHub. Turnstile guards
-// the submit. Driven by lib/share-opinion.ts.
+// the submit. A reader with no opinion yet can take the debate's quiz from
+// step 1; it ends back in step 2 with a proposal picked. Driven by lib/share-opinion.ts.
 import type { Debate } from '@bipwatch/data';
 import { debateLink } from '@bipwatch/data';
+import DebateQuiz from './DebateQuiz.astro';
 import { SHARE_CODE } from '../lib/build-version.ts';
 
 interface Props { debate: Debate; order: Debate['approaches']; zone: Record<string, string>; counts: Record<string, number> }
@@ -18,13 +20,13 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 ---
 <dialog class="share-dlg" data-share aria-labelledby="share-h" data-debate={d.slug} data-title={d.title} data-link={link} data-sitekey={siteKey}>
   <div class="mbar">
-    <span id="share-h">Share your opinion</span>
+    <span id="share-h" data-heading>Share your opinion</span>
     <button type="button" class="x" data-close aria-label="Close">
       <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
     </button>
   </div>
   <div class="mbody">
-    <div class="steps" aria-hidden="true"><i data-bar="1"></i><i data-bar="2"></i><i data-bar="3"></i></div>
+    <div class="steps" data-bars aria-hidden="true"><i data-bar="1"></i><i data-bar="2"></i><i data-bar="3"></i></div>
 
     <form class="step" data-step="1">
       <p class="q">Which proposal do you lean to?</p>
@@ -38,8 +40,16 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
           </label>
         ))}
       </fieldset>
+      {d.quiz && (
+        <button type="button" class="unsure" data-quiz>
+          <span><b>Not sure yet?</b> Answer a few short questions and see which fits you.</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      )}
       <div class="row2"><button type="submit" class="btn primary" data-next1 disabled>Next</button></div>
     </form>
+
+    {d.quiz && <DebateQuiz debate={d} order={order} />}
 
     <div class="step" data-step="2" hidden>
       <p class="q">Post it on X</p>
@@ -81,7 +91,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
       </div>
     </div>
 
-    <p class="fine">BipWatch keeps your handle, display name, picture and the post's text and link, shown on this page. It doesn't count in the debate's positions. To be removed, delete the post.</p>
+    <p class="fine" data-fine>BipWatch keeps your handle, display name, picture and the post's text and link, shown on this page. It doesn't count in the debate's positions. To be removed, delete the post.</p>
   </div>
 </dialog>
 
@@ -112,6 +122,10 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
   .opt:has(input:checked) { border-color: rgb(212 202 255 / 0.5); background: rgb(184 166 255 / 0.08); }
   .opt:has(input:focus-visible) { outline: 2px solid var(--layer); outline-offset: 1px; }
   .opt small { margin-left: auto; color: var(--faint); font: 11px var(--mono); }
+  .unsure { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; padding: 12px 14px; text-align: left; border: 1px dashed rgb(212 202 255 / 0.4); border-radius: 12px; background: rgb(184 166 255 / 0.07); color: var(--muted); font: 13.5px/1.5 var(--sans); cursor: pointer; }
+  .unsure:hover { background: rgb(184 166 255 / 0.14); }
+  .unsure b { display: block; font-size: 15px; font-weight: 600; color: var(--fg); }
+  .unsure span:last-child { font-size: 18px; color: var(--layer); }
   .zone { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 9px; }
   .draft { padding: 12px 14px; border-radius: 10px; background: var(--inset); font-size: 14px; line-height: 1.5; border: 1px dashed var(--line-strong); overflow-wrap: anywhere; }
   .draft :global(b) { color: var(--link); font-weight: 400; }

@@ -428,6 +428,8 @@ export interface Debate {
   };
   /** Readers may say which approach they lean to on X (debates/<slug>/readers). open: the share form shows; blocked: lower-case handles refused. */
   public_sentiment?: { open: boolean; blocked?: string[] };
+  /** Questions that match a reader with an approach, on the share form. */
+  quiz?: DebateQuiz;
   /** A guided walkthrough, shown on the debate page in place of a playground. Text may hold {tokens}, filled in at build time. */
   walkthrough?: DebateWalkthrough;
   approaches: {
@@ -461,6 +463,24 @@ export interface Debate {
   settled: { text: string; quote?: DebateQuote }[];
   open: { text: string; quote?: DebateQuote }[];
   provenance: Provenance;
+}
+
+/** A debate's quiz (scoring in quiz.ts). */
+export interface DebateQuiz {
+  questions: {
+    key: string;
+    /** Ask only after one of these answers ("skip" for a skipped one) to each earlier question named. */
+    if?: Record<string, string[]>;
+    /** Context above the question. */
+    about?: string;
+    ask: string;
+    /** Names the question in the result. */
+    short: string;
+    /** fits: approach id to 1, or 0.5 for partly. */
+    answers: { key: string; text: string; tradeoff: string; fits: Record<string, number> }[];
+  }[];
+  /** Each current approach in one line, without technical terms. */
+  plain: Record<string, string>;
 }
 
 /** data/debates/<slug>/stances/<id>.yaml: one person's position on one approach, from one post. */

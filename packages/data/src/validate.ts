@@ -14,7 +14,7 @@ import { basename, join, resolve } from 'node:path';
 import { parse } from 'yaml';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
-import { READER_PROBLEM_TEXT, WALKTHROUGH_TOKENS, canonicalName, evidenceKinds, findDataDir, folderFor, loadPeople, readerProblems, walkthroughTokenRe } from './index.ts';
+import { READER_PROBLEM_TEXT, WALKTHROUGH_TOKENS, canonicalName, evidenceKinds, findDataDir, folderFor, loadPeople, quizProblems, readerProblems, walkthroughTokenRe } from './index.ts';
 import type { BipRecord, Claim, Fixes, NeedsAssessment, Road, Topics, LeadStory, Debate, DebateReader, DebateStance, Idea, IdeaEvidence, IdeaScreen } from './types.ts';
 
 type Level = 'error' | 'warn';
@@ -462,6 +462,7 @@ if (existsSync(debateDir)) {
       const pk = d.playground.paths.map((x) => x.key);
       if (new Set(pk).size !== pk.length) report('error', rel(file), 'playground path keys repeat');
     }
+    if (d.quiz) for (const p of quizProblems(d)) report('error', rel(file), `quiz: ${p}`);
     if (d.walkthrough) checkWalkthrough(d, rel(file));
     for (const b of d.related_bips ?? []) if (!existsSync(join(dataDir, 'bips', String(b).padStart(4, '0')))) report('error', rel(file), `related BIP ${b} has no folder`);
     const stanceDir = join(debateDir, d.slug, 'stances');
