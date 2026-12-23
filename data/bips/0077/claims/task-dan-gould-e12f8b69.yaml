@@ -1,0 +1,23 @@
+id: task-dan-gould-e12f8b69
+bip: 77
+kind: task
+status: open
+area: testing
+statement: Add test vectors for the classical (non-post-quantum) BIP 77
+  encryption path, alongside the post-quantum vectors.
+subject:
+  name: Dan Gould
+  type: person
+applies_to_version: 0.2.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2437
+  type: github
+  title: "BIP 77: add optional post-quantum encryption"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: Classical vectors to follow as previously requested.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null
