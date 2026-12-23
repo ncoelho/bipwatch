@@ -1,0 +1,17 @@
+id: ev-analysis-hunterinvariants-5024ee77
+idea: qop-quantum-occluded-pair-p2qop
+kind: analysis
+note: hunterinvariants finds the two drafts disagree on when an address is
+  E-exposed, so a released control block could reveal the gate secret without
+  retiring the address.
+by: hunterinvariants
+source:
+  url: https://gnusha.org/pi/bitcoindev/CADdN2+SpjCbVs8Jf_DCTXpy4_ZevuZ-yLoiEDkLeWuXz1BRfLQ@mail.gmail.com/
+  date: 2026-12-16
+  quote: |-
+    I'd lean towards using the control block disclosure as the retirement
+    trigger in both documents, given that it contains the gate secret.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

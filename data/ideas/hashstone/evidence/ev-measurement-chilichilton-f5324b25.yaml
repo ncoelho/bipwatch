@@ -1,0 +1,14 @@
+id: ev-measurement-chilichilton-f5324b25
+idea: hashstone
+kind: measurement
+note: ChiliChilton cites a measurement that depth-255 stateful SHRINCS checks
+  cost about 2.1x a BIP340 check.
+by: ChiliChilton
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/221
+  date: 2026-12-22
+  quote: The same comment measured depth-255 checks at about 2.1x BIP340.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

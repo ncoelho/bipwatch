@@ -1,0 +1,16 @@
+id: ev-implementation-q-day-4dabd439
+idea: bip-q-day-block-history-as-second-factor
+kind: implementation
+note: Q-Day reports a working reference implementation of BIP Q-Day built on
+  Bitcoin Core v32.1 and tested on regtest, with a public repository containing
+  the patch.
+by: Q-Day
+source:
+  url: https://delvingbitcoin.org/t/bip-q-day-discussion-draft-can-bitcoin-s-block-history-serve-as-a-second-factor/3758/7
+  date: 2026-12-22
+  quote: A working reference implementation based on Bitcoin Core v32.1 has now
+    been developed and successfully tested in a controlled regtest environment.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null
