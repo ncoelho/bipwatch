@@ -1,0 +1,23 @@
+id: task-murch-e0bdb8f9
+bip: 32
+kind: task
+status: open
+area: testing
+part_of: BIP 328
+statement: Add at least initial test vectors to the MuSig2 BIP 32 derivation BIP.
+subject:
+  name: Murch
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1540#pullrequestreview-2066700645
+  type: github
+  title: "328, 390, 373: BIPs for MuSig2 derivation, descriptors, and PSBT fields"
+  date: 2024-05-20
+  retrieved: 2026-12-23
+  quote: It would be great if at least a first test vectors could be added.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null
