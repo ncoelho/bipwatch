@@ -1,7 +1,7 @@
 id: task-guggero-0a7e65d0
 bip: 322
 kind: task
-status: open
+status: addressed
 area: testing
 statement: Add or update the BIP 322 test vectors to cover the taproot upgrade
   mechanisms (unknown leaf version, annex, OP_SUCCESSx, unknown public key type)
@@ -21,6 +21,13 @@ source:
     implementation](https://github.com/btcsuite/btcd/pull/2521) is
     finalized/merged.
   verified: true
+resolution:
+  url: https://github.com/bitcoin/bips/blob/f5db45faec316b8d9feac7b0e6553da314c1dbfc/bip-0322.mediawiki
+  quote: Generated test vectors for signatures that must be rejected, covering the
+    consensus rules, the required rules, the upgradeable rules and the structure
+    of <code>to_sign</code> for all three variants, can be found in
+  found_by: model:claude-opus-5-5
+  found: 2026-12-23
 provenance:
   extracted_by: model:claude-opus-5-5
   extracted: 2026-12-07
