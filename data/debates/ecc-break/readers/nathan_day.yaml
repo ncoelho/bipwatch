@@ -4,7 +4,7 @@ id: x-nathan_day
 debate: ecc-break
 approach: hashstone
 handle: "nathan_day"
-name: "Nathan Day"
+name: "Nathan Day #🪨"
 avatar: "https://pbs.twimg.com/profile_images/1896293228497813505/aDKHHMIJ_normal.jpg"
 post:
   url: "https://x.com/nathan_day/status/2135067745892897030"
@@ -13,5 +13,5 @@ post:
 provenance:
   method: x-post
   submitted_at: "2026-12-21T17:40:45Z"
-  checked_at: "2026-12-21T17:40:45Z"
+  checked_at: "2026-12-23T04:43:08Z"
   reviewed_by: null
