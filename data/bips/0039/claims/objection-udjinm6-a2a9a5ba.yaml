@@ -1,0 +1,24 @@
+id: objection-udjinm6-a2a9a5ba
+bip: 39
+kind: objection
+status: addressed
+area: design
+part_of: russian wordlist
+statement: Remove one of the near-duplicate words "целое" and "целый" from the
+  proposed Russian wordlist, since they are too similar.
+subject:
+  name: UdjinM6
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/432#discussion_r74626443
+  type: github
+  title: "BIP39: Adds Russian word list"
+  date: 2016-08-12
+  retrieved: 2026-12-23
+  quote: '"целое" and "целый" are probably too close'
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

@@ -1,0 +1,24 @@
+id: objection-vallez-6d1913aa
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: russian wordlist
+statement: Reconsider including the rare word "адажио" in the proposed Russian
+  wordlist, or justify keeping it.
+subject:
+  name: ValleZ
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/432#discussion_r160058719
+  type: github
+  title: "BIP39: Adds Russian word list"
+  date: 2018-01-07
+  retrieved: 2026-12-23
+  quote: адажио is a quite rare word, is it okay to use it here?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: objection-ok3141-b810960f
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: russian wordlist
+statement: Replace one of the overly similar words 'мышца' and 'мышь' in the
+  proposed Russian wordlist, for example with 'мыло'.
+subject:
+  name: ok3141
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/789#discussion_r319039283
+  type: github
+  title: "BIP39: Russian wordlist added"
+  date: 2019-08-29
+  retrieved: 2026-12-23
+  quote: Words `мышца` and `мышь` are too similar. Maybe it's better to use `мыло`
+    instead of one of them?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

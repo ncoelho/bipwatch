@@ -1,0 +1,24 @@
+id: objection-udjinm6-37271a16
+bip: 39
+kind: objection
+status: addressed
+area: design
+part_of: russian wordlist
+statement: Remove the country name "япония" (Japan) from the proposed Russian
+  wordlist, since proper nouns are poor candidates.
+subject:
+  name: UdjinM6
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/432#discussion_r74627233
+  type: github
+  title: "BIP39: Adds Russian word list"
+  date: 2016-08-12
+  retrieved: 2026-12-23
+  quote: '"япония" is the name of the country - Japan, probably not a good candidate'
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

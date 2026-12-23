@@ -1,0 +1,23 @@
+id: objection-udjinm6-38a8d7aa
+bip: 39
+kind: objection
+status: addressed
+area: design
+part_of: russian wordlist
+statement: Replace the word "ум" in the proposed Russian wordlist because it is too short.
+subject:
+  name: UdjinM6
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/432#discussion_r74625959
+  type: github
+  title: "BIP39: Adds Russian word list"
+  date: 2016-08-12
+  retrieved: 2026-12-23
+  quote: '"ум" is too short'
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

@@ -1,0 +1,24 @@
+id: objection-heri16-3838e4b6
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: indonesian wordlist
+statement: Remove or replace conjugated word forms in the proposed Indonesian
+  BIP 39 wordlist.
+subject:
+  name: heri16
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/621#discussion_r299769622
+  type: github
+  title: Add bip39 Indonesian wordlist
+  date: 2019-07-03
+  retrieved: 2026-12-23
+  quote: Conjugation
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

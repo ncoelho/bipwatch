@@ -1,0 +1,26 @@
+id: objection-udjinm6-f0d29fb9
+bip: 39
+kind: objection
+status: open
+area: ux
+part_of: russian wordlist
+statement: Replace the word "москвич" in the proposed Russian wordlist, since it
+  is a car brand name or a demonym and makes a poor mnemonic word.
+subject:
+  name: UdjinM6
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/432#discussion_r74621324
+  type: github
+  title: "BIP39: Adds Russian word list"
+  date: 2016-08-12
+  retrieved: 2026-12-23
+  quote: "\"москвич\" is either the name of Russian automobile brand or it means
+    \"the one who is living in Moscow\". In either way it's not a good candidate
+    imo."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

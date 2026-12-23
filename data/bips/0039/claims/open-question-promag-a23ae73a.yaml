@@ -1,0 +1,25 @@
+id: open-question-promag-a23ae73a
+bip: 39
+kind: open-question
+status: open
+area: design
+part_of: portuguese wordlist
+statement: Decide whether Brazilian-specific words such as "jeca" should be
+  replaced in the Portuguese wordlist so it suits speakers in both Brazil and
+  Portugal.
+subject:
+  name: promag
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/720#discussion_r326406704
+  type: github
+  title: Add Portuguese wordlist
+  date: 2019-09-19
+  retrieved: 2026-12-23
+  quote: The Brazilian words should be replaced?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: objection-thomasklemm-27efda6b
+bip: 39
+kind: objection
+status: open
+area: ux
+part_of: german wordlist
+statement: Consider removing "Bhutan" from the proposed German wordlist because
+  users may misspell it (for example as "Buthan").
+subject:
+  name: thomasklemm
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1071#discussion_r580204918
+  type: github
+  title: BIP39 Add German Wordlist
+  date: 2021-02-22
+  retrieved: 2026-12-23
+  quote: "[Bhutan](https://de.wikipedia.org/wiki/Bhutan) would be pronounced the
+    same, right? If so, maybe we should remove the word."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

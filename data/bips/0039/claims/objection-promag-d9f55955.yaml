@@ -1,0 +1,24 @@
+id: objection-promag-d9f55955
+bip: 39
+kind: objection
+status: open
+area: ux
+part_of: portuguese wordlist
+statement: Replace the word 'aspecto' in the proposed Portuguese wordlist,
+  because it can also be spelled 'aspeto', which makes the mnemonic ambiguous.
+subject:
+  name: promag
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/720#discussion_r326647053
+  type: github
+  title: Add Portuguese wordlist
+  date: 2019-09-20
+  retrieved: 2026-12-23
+  quote: Can also be written as `aspeto`. Maybe replace?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

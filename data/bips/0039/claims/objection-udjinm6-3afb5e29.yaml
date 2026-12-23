@@ -1,0 +1,24 @@
+id: objection-udjinm6-3afb5e29
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: russian wordlist
+statement: Replace the rare, little-used word "дошлый" in the proposed Russian
+  wordlist with a more common word.
+subject:
+  name: UdjinM6
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/432#discussion_r74617653
+  type: github
+  title: "BIP39: Adds Russian word list"
+  date: 2016-08-12
+  retrieved: 2026-12-23
+  quote: '"дошлый" is rare/little-used word, probably not a good candidate'
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

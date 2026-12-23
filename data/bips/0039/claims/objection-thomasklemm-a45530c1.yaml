@@ -1,0 +1,24 @@
+id: objection-thomasklemm-a45530c1
+bip: 39
+kind: objection
+status: open
+area: ux
+part_of: german wordlist
+statement: Reconsider including "Drall" in the proposed German wordlist, since
+  it is more commonly used as an adjective than as a noun.
+subject:
+  name: thomasklemm
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1071#discussion_r580207177
+  type: github
+  title: BIP39 Add German Wordlist
+  date: 2021-02-22
+  retrieved: 2026-12-23
+  quote: More commonly used as an adjective
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null
