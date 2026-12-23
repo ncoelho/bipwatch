@@ -147,7 +147,7 @@ const anyPartial = rows.some((r) => r.people.some((p) => isPartial(p.latest)));
   </div>
   <p class="rule">One dot per person, by latest position.{anyNew && ` Faint dots first posted since ${day(d.started)} and don’t count toward who leads.`}</p>
   <PositionDialog />
-  {sharing && <ShareOpinion debate={d} order={order.filter((a) => current(d).includes(a))} zone={Object.fromEntries(order.map((a) => [a.id, zone(a)]))} counts={Object.fromEntries(order.map((a) => [a.id, readers.filter((r) => r.approach === a.id).length]))} />}
+  {sharing && <ShareOpinion debate={d} order={order.filter((a) => current(d).includes(a))} counts={Object.fromEntries(order.map((a) => [a.id, readers.filter((r) => r.approach === a.id).length]))} />}
 </section>
 </>)}
 

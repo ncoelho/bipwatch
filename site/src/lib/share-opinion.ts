@@ -76,8 +76,7 @@ export function initShareOpinion() {
 
   const heading = (text: string) => { $('[data-heading]').textContent = text; };
   const step = (n: number | 'quiz') => {
-    // The quiz has its own progress bars, and nothing in it is kept.
-    for (const el of [$('[data-bars]'), $('[data-fine]')]) el.hidden = n === 'quiz';
+    $('[data-bars]').hidden = n === 'quiz'; // the quiz has its own
     if (n !== 'quiz') heading('Share your opinion');
     for (const el of dlg.querySelectorAll<HTMLElement>('[data-step]')) el.hidden = el.dataset.step !== String(n);
     for (const b of dlg.querySelectorAll<HTMLElement>('[data-bar]')) b.classList.toggle('on', Number(b.dataset.bar) <= Number(n));
