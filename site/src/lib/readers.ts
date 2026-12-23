@@ -15,7 +15,7 @@ export const avatarSrc = (handle: string): string | null => {
 
 /** Up to two letters from the display name, else the handle. */
 export function initials(name: string, handle: string): string {
-  const words = name.replace(/[^\p{L}\p{N}\s]/gu, ' ').trim().split(/\s+/).filter(Boolean);
+  const words = name.normalize('NFKC').replace(/[^\p{L}\p{N}\s]/gu, ' ').trim().split(/\s+/).filter(Boolean);
   const pick = words.length >= 2 ? words[0][0] + words[1][0] : (words[0] ?? handle).slice(0, 2);
   return pick.toUpperCase();
 }

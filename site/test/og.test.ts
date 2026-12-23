@@ -2,6 +2,7 @@ import satori from 'satori';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
 import { loadDebateReaders, loadDebateStances, loadDebates } from '@bipwatch/data';
+import { initials } from '../src/lib/readers.ts';
 import { OG, debateGlanceImage, debateImage, debateRows, pictureData, sampleRow, siteImage } from '../src/lib/og.ts';
 
 const d = loadDebates()[0]!;
@@ -50,5 +51,12 @@ describe('sampleRow', () => {
   });
   it('leaves a short row alone', () => {
     expect(sampleRow(['a', 'b'], 5, (x) => x)).toEqual(['a', 'b']);
+  });
+});
+
+describe('initials', () => {
+  it('reads stylised letters as plain ones, never half a character', () => {
+    expect(initials('D++ 🔑 𝙬𝙖𝙠𝙚', 'd_plus')).toBe('DW');
+    expect(initials('Hodl Node', 'HodlNode')).toBe('HN');
   });
 });

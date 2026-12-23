@@ -251,7 +251,7 @@ export async function debateGlanceImage(d: Debate, stances: DebateStance[], read
         'div',
         { justifyContent: 'space-between', alignItems: 'flex-start' },
         h('div', { fontSize: 56, fontWeight: 700, letterSpacing: '-0.035em', lineHeight: 1, maxWidth: 700 }, d.title),
-        h('div', { flexDirection: 'column', alignItems: 'flex-end', gap: 10 }, img(logo, { width: LOGO_W, height: LOGO_H }), h('div', { fontFamily: 'Geist Mono', fontSize: 17, color: C.faint }, debateLink(d))),
+        h('div', { flexDirection: 'column', alignItems: 'flex-end', gap: 10 }, img(logo, { width: Math.round((291 / 61) * 48), height: 48 }), h('div', { fontFamily: 'Geist Mono', fontSize: 17, color: C.faint }, debateLink(d))),
       ),
       h('div', { flex: 1, alignItems: 'flex-end', justifyContent: 'center' }, chart),
     ),
