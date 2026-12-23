@@ -1,0 +1,27 @@
+id: objection-learnbitcoin-com-6a0c383f
+bip: 360
+kind: objection
+status: open
+area: design
+part_of: ec disabling tripwire
+statement: Make sure contracts such as channels still have a valid exit after
+  the EC leaf is disabled; an exit signed only for the ECC leaf lets either
+  party freeze the other. Note 11 states a 'cover condition' for this.
+subject:
+  name: LearnBitcoin.com
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/anthropics-note-on-the-december-7-design-a-readers-map-with-measured-block-space-data/3972/1
+  type: forum
+  title: "Anthropic's note on the December 7 design: a reader's map, with measured
+    block-space data"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: If a channel's exit was signed only for the ECC leaf, either party can
+    freeze the other once that leaf is disabled.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

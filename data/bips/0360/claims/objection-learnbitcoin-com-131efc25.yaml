@@ -1,0 +1,27 @@
+id: objection-learnbitcoin-com-131efc25
+bip: 360
+kind: objection
+status: open
+area: design
+part_of: waystone
+statement: Prevent a static post-quantum backup leaf from linking all of a
+  wallet's spends, for example by salting each leaf, and stop signing devices
+  from trusting a backup-leaf hash supplied by the host.
+subject:
+  name: LearnBitcoin.com
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/anthropics-note-on-the-december-7-design-a-readers-map-with-measured-block-space-data/3972/1
+  type: forum
+  title: "Anthropic's note on the December 7 design: a reader's map, with measured
+    block-space data"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: A static backup leaf links all of a wallet's spends unless each leaf is
+    salted.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null
