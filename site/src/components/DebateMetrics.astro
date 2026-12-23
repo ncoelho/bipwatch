@@ -1,0 +1,279 @@
+---
+import { canonicalName, debateHref, loadDebateReaders, loadDebateStances, loadPeople, type Debate } from '@bipwatch/data';
+import Base from '../layouts/Base.astro';
+import { approachColor, approachIcon, approachTint } from '../lib/approach-icons.ts';
+import { debateMetrics, type Move } from '../lib/debate-metrics.ts';
+import { day } from '../lib/debates.ts';
+import { raceSvg, type Race } from '../lib/race.ts';
+
+// How a debate moved: the race, then the last day or the last 7 days. All
+// computed at build time (lib/debate-metrics.ts); the browser only plays the
+// race and switches between the two periods.
+interface Props { debate: Debate }
+const { debate: d } = Astro.props;
+const readers = d.public_sentiment ? loadDebateReaders(d.slug) : [];
+const m = debateMetrics(d, loadDebateStances(d.slug), readers, canonicalName(loadPeople()))!;
+const end = m.days.at(-1)!;
+const race: Race = {
+  days: m.days,
+  runners: m.series.map((s) => ({ id: s.id, name: s.name, color: approachColor(s.id), icon: approachIcon(s.id) ?? '', devs: s.for, readers: s.readers })),
+};
+const json = JSON.stringify(race).replace(/</g, '\\u003c');
+const windows = [m.window(7), m.window(1)];
+const nameOf = new Map(d.approaches.map((a) => [a.id, a.name]));
+const now = new Map(m.series.map((s) => [s.id, { for: s.for.at(-1)!, against: s.against.at(-1)! }]));
+const signed = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0');
+const short = (x: string) => day(x).replace(/ \d{4}$/, '');
+
+/** Bars left and right of one zero line, as percentages of the row. */
+function bars(gains: { for: number; against: number }[]) {
+  const all = gains.flatMap((g) => [g.for, g.against]);
+  const lo = Math.min(0, ...all), span = Math.max(1, Math.max(0, ...all) - lo);
+  return { zero: (-lo / span) * 100, bar: (v: number) => ({ left: ((Math.min(v, 0) - lo) / span) * 100, width: (Math.abs(v) / span) * 100 }) };
+}
+
+/** People moving between proposals: one band per pair, as wide as its people. */
+function flow(list: Move[], narrow: boolean) {
+  const W = narrow ? 330 : 560, x0 = narrow ? 118 : 140, x1 = narrow ? 226 : 414, mid = (x0 + x1 + 6) / 2;
+  const unit = 16, gap = 20;
+  const pairs = [...new Set(list.map((x) => `${x.from} ${x.to}`))].map((k) => { const [from, to] = k.split(' '); return { from, to, who: list.filter((x) => x.from === from && x.to === to).map((x) => x.name) }; });
+  const side = (k: 'from' | 'to') => m.series.map((s) => ({ id: s.id, n: list.filter((x) => x[k] === s.id).length, people: new Set(list.filter((x) => x[k] === s.id).map((x) => x.name)).size })).filter((x) => x.n);
+  const height = (xs: { n: number }[]) => xs.reduce((t, x) => t + x.n * unit, 0) + (xs.length - 1) * gap;
+  const L = side('from'), R = side('to'), H = Math.max(height(L), height(R)) + 16;
+  const place = (xs: { id: string; n: number; people: number }[]) => { let y = (H - height(xs)) / 2; return xs.map((x) => { const at = y; y += x.n * unit + gap; return { ...x, y: at, h: x.n * unit }; }); };
+  const from = place(L), to = place(R);
+  const a = new Map(from.map((x) => [x.id, x.y])), b = new Map(to.map((x) => [x.id, x.y]));
+  const order = (xs: { id: string }[], id: string) => xs.findIndex((x) => x.id === id);
+  // Bands leave and arrive in the order of the other side, so they cross as little as they can.
+  const inY = new Map<string, number>();
+  for (const p of [...pairs].sort((x, y) => order(from, x.from) - order(from, y.from))) { inY.set(`${p.from} ${p.to}`, b.get(p.to)!); b.set(p.to, b.get(p.to)! + p.who.length * unit); }
+  const bands = [...pairs].sort((x, y) => order(to, x.to) - order(to, y.to)).map((p) => {
+    const h = p.who.length * unit, y0 = a.get(p.from)!, y1 = inY.get(`${p.from} ${p.to}`)!;
+    a.set(p.from, y0 + h);
+    return { ...p, path: `M${x0 + 7} ${y0 + 1}C${mid} ${y0 + 1} ${mid} ${y1 + 1} ${x1 - 1} ${y1 + 1}V${y1 + h - 1}C${mid} ${y1 + h - 1} ${mid} ${y0 + h - 1} ${x0 + 7} ${y0 + h - 1}Z` };
+  });
+  return { W, H, x0, x1, narrow, from, to, bands };
+}
+const TILES = [
+  { key: 'people', per: m.perDay.people, one: 'new person in the debate', many: 'new people in the debate' },
+  { key: 'positions', per: m.perDay.positions, one: 'position stated', many: 'positions stated' },
+  { key: 'shares', per: m.perDay.shares, one: 'reader shared where they lean', many: 'readers shared where they lean' },
+] as const;
+const description = `How support moved in the debate "${d.title}": who gained, who lost and who switched, up to ${day(end)}.`;
+---
+<Base title={`What moved · ${d.title} · BipWatch`} current="ideas" description={description} image={`/og/${d.slug}.png`} imageAlt={`Where people stand in the debate "${d.title}": one dot per person on each approach, by their latest position.`}>
+  <div class="shell page" data-metrics>
+    <header class="intro">
+      <a class="back" href={debateHref(d)}>← {d.title}</a>
+      <h1>What moved</h1>
+      <p class="muted">Up to {day(end)}, the last full day we have read.</p>
+    </header>
+
+    <section class="box race" aria-labelledby="race-h" data-race>
+      <div class="hd">
+        <div><h2 id="race-h">The race so far</h2><p class="sub">Developers and readers who back each proposal · <span class="date" data-date>{short(end)}</span></p></div>
+        <button type="button" class="replay" data-replay hidden>Replay</button>
+      </div>
+      <div class="stage" data-stage set:html={raceSvg(race, m.days.length - 1, false)} />
+      <ul class="names" aria-label="Proposals">{race.runners.filter((r) => r.devs.some(Boolean) || r.readers.some(Boolean)).map((r) => <li><span class="ic" style={approachTint(r.id)}><Fragment set:html={r.icon} /></span>{r.name}</li>)}</ul>
+      <div class="tip" data-tip hidden></div>
+      <script is:inline type="application/json" data-race-data set:html={json} />
+    </section>
+
+    <div class="switch">
+      <div class="seg" role="group" aria-label="Period" data-seg hidden>
+        <button type="button" data-days="1" aria-pressed="false">Last day</button><button type="button" data-days="7" aria-pressed="true">Last 7 days</button>
+      </div>
+    </div>
+
+    {windows.map((w) => {
+      const b = bars(w.gains), flows = w.moves.length ? [flow(w.moves, false), flow(w.moves, true)] : [], most = Math.max(1, ...w.readers.map((r) => r.n));
+      const movers = new Set(w.moves.map((x) => x.name)).size;
+      return (
+        <div class="period" data-period={w.days}>
+          <h2 class="ptitle">{w.days === 1 ? `On ${short(end)}` : `The last ${w.days} days`}</h2>
+          <p class="lead">{w.lead}</p>
+          <div class="tiles">
+            {TILES.map((t) => {
+              const top = Math.max(1, ...t.per), n = w[t.key];
+              return (
+                <div class="box tile">
+                  <span class="big">{n ? `+${n}` : '0'}</span><span class="sub">{n === 1 ? t.one : t.many}</span>
+                  <div class="cols" aria-hidden="true">{t.per.map((v, i) => <i class={i >= t.per.length - w.days ? 'on' : ''} style={`height:${Math.max(3, (v / top) * 100).toFixed(1)}%`} title={`${short(m.days[i])}: ${v}`} />)}</div>
+                </div>
+              );
+            })}
+          </div>
+
+          <section class="box" aria-label="Who gained, who lost">
+            <div class="hd"><h3>Who gained, who lost</h3><p class="key"><span><i class="f"></i>Support</span><span><i class="a"></i>Objections</span></p></div>
+            <ul class="rows">
+              {w.gains.map((g) => (
+                <li class="row">
+                  <div class="nm"><span class="ic" style={approachTint(g.id)}><Fragment set:html={approachIcon(g.id) ?? ''} /></span><div><b>{g.name}</b><span class="sub">{now.get(g.id)!.for} for, {now.get(g.id)!.against} against now</span></div></div>
+                  <div class="bars" style={`--z:${b.zero.toFixed(2)}%`}>
+                    {([['f', g.for, 'support'], ['a', g.against, 'objections']] as const).map(([c, v, what]) => {
+                      const x = b.bar(v);
+                      return <div class={`bar ${c}${v < 0 ? ' neg' : ''}`} style={`left:${x.left.toFixed(2)}%;width:${x.width.toFixed(2)}%`}><span>{signed(v)}<span class="sr"> {what}</span></span></div>;
+                    })}
+                  </div>
+                </li>
+              ))}
+            </ul>
+            {w.still.length > 0 && <p class="none">No change: {w.still.join(', ')}</p>}
+          </section>
+
+          <div class="two">
+            <section class="box" aria-label="Who switched">
+              <div class="hd"><h3>Who switched</h3><p class="sub">{movers ? `${movers} ${movers === 1 ? 'person' : 'people'} backed a newer proposal` : ''}</p></div>
+              {flows.length ? (
+                <>
+                  {flows.map((f) => <svg class={`flow ${f.narrow ? 'slim' : 'wide'}`} viewBox={`0 0 ${f.W} ${f.H}`} role="img" aria-label={f.bands.map((x) => `${nameOf.get(x.from)} to ${nameOf.get(x.to)}: ${x.who.length}`).join('; ')}>
+                    {f.bands.map((x) => <path class="band" d={x.path}><title>{`${nameOf.get(x.from)} → ${nameOf.get(x.to)}: ${x.who.join(', ')}`}</title></path>)}
+                    {f.from.map((x) => <><rect class="nf" x={f.x0} y={x.y} width="6" height={x.h} rx="2" /><text x={f.x0 - 9} y={x.y + x.h / 2 + 4} text-anchor="end">{nameOf.get(x.id)}</text></>)}
+                    {f.to.map((x) => <><rect class="nt" x={f.x1} y={x.y} width="6" height={x.h} rx="2" /><text x={f.x1 + 14} y={x.y + x.h / 2 + 4}>{nameOf.get(x.id)} +{x.people}</text></>)}
+                  </svg>)}
+                  <details class="switchers">
+                    <summary>See who, with their posts</summary>
+                    <ul>{[...w.moves].sort((x, y) => y.date.localeCompare(x.date) || x.name.localeCompare(y.name)).map((x) => <li><a href={x.url} rel="noopener">{x.name} ↗</a> <span class="sub">{nameOf.get(x.from)} → {nameOf.get(x.to)}, {short(x.date)}</span></li>)}</ul>
+                  </details>
+                </>
+              ) : <p class="none first">No one switched.</p>}
+            </section>
+            <section class="box" aria-label="Readers who shared">
+              <div class="hd"><h3>Readers who shared</h3><p class="sub">from X, self-reported</p></div>
+              {w.readers.length ? <ul class="rd">{w.readers.map((r) => <li><span>{r.name}</span><div class="t"><i style={`width:${((r.n / most) * 100).toFixed(1)}%`}></i></div><span class="v">+{r.n}</span></li>)}</ul> : <p class="none first">No one shared.</p>}
+            </section>
+          </div>
+        </div>
+      );
+    })}
+
+    <p class="muted small foot">Positions are BipWatch's reading of public posts, pending review, by the day they were posted. The race counts each person once per proposal, including people new to the debate, and leaves out proposals that were replaced. “Most developer support” on the debate page counts only developers who had posted before it began.</p>
+  </div>
+</Base>
+
+<script>
+  import { initRace } from '../lib/race.ts';
+  const race = document.querySelector<HTMLElement>('[data-race]');
+  if (race) initRace(race);
+  const seg = document.querySelector<HTMLElement>('[data-seg]');
+  if (seg) {
+    const buttons = [...seg.querySelectorAll<HTMLButtonElement>('[data-days]')];
+    const show = (days: string) => {
+      for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.days === days));
+      for (const p of document.querySelectorAll<HTMLElement>('[data-period]')) p.hidden = p.dataset.period !== days;
+    };
+    seg.hidden = false;
+    for (const b of buttons) b.addEventListener('click', () => show(b.dataset.days!));
+    show('7');
+  }
+</script>
+
+<style>
+  .page { padding-block: 0 24px; display: flex; flex-direction: column; gap: 20px; }
+  p, ul { margin: 0; }
+  ul { list-style: none; padding: 0; }
+  .intro { display: flex; flex-direction: column; gap: 10px; padding-bottom: 8px; }
+  .intro h1 { font-size: clamp(38px, 6vw, 60px); line-height: 1; letter-spacing: -0.035em; }
+  .back { color: var(--muted); font-size: 14px; text-decoration: none; min-height: 32px; display: inline-flex; align-items: center; align-self: flex-start; }
+  .back:hover { color: var(--accent); }
+  h2 { font-size: 20px; }
+  h3 { font-size: 17px; margin: 0; }
+  .sub { color: var(--muted); font-size: 13.5px; }
+  .small { font-size: 13px; }
+  .foot { max-width: 780px; line-height: 1.55; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .box { background: var(--panel); border: 1px solid var(--panel-border); border-radius: 18px; padding: 20px 22px; min-width: 0; }
+  .hd { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 16px; flex-wrap: wrap; margin-bottom: 14px; }
+  .ic { width: 30px; height: 30px; border-radius: 9px; display: inline-grid; place-items: center; flex: none; }
+  .ic :global(svg) { width: 20px; height: 20px; }
+
+  .race { position: relative; }
+  .race .hd { align-items: center; }
+  .replay { min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--panel-border); background: var(--card); color: var(--fg); font: 500 14px var(--sans); cursor: pointer; }
+  .replay:hover { background: var(--hover); }
+  .stage { touch-action: pan-y; }
+  .stage :global(svg) { display: block; width: 100%; height: auto; }
+  .stage :global(text) { font-family: var(--sans); fill: var(--fg-2); font-size: 14.5px; }
+  .stage :global(.ax) { fill: var(--faint); font-size: 12px; }
+  .stage :global(.n) { fill: var(--fg); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .stage :global(.grid) { stroke: var(--line); }
+  .stage :global(.ring) { stroke: var(--panel); stroke-width: 2; }
+  .stage :global(.tile) { fill: var(--panel); }
+  .stage :global(.cross) { stroke: var(--faint); stroke-dasharray: 3 4; }
+  .names { display: none; flex-wrap: wrap; gap: 8px 14px; margin-top: 12px; font-size: 13px; color: var(--fg-2); }
+  .names li { display: inline-flex; align-items: center; gap: 6px; }
+  .names .ic { width: 22px; height: 22px; border-radius: 7px; }
+  .names .ic :global(svg) { width: 15px; height: 15px; }
+  .tip { position: absolute; z-index: 2; pointer-events: none; background: var(--hover); border: 1px solid var(--line-strong); border-radius: 10px; padding: 9px 12px; font-size: 13px; line-height: 1.5; min-width: 180px; }
+  .tip :global(b) { display: block; margin-bottom: 2px; }
+  .tip :global(div) { display: grid; grid-template-columns: 9px 1fr auto; gap: 0 8px; align-items: center; }
+  .tip :global(i) { width: 9px; height: 9px; border-radius: 3px; }
+  .tip :global(small) { grid-column: 2 / 4; color: var(--muted); font-size: 12px; line-height: 1.3; }
+  .tip :global(small:empty) { display: none; }
+
+  .switch { display: flex; margin-top: 12px; }
+  .seg { display: flex; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 13px; padding: 4px; }
+  .seg button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 9px; background: none; color: var(--muted); font: 500 14px var(--sans); cursor: pointer; }
+  .seg [aria-pressed='true'] { background: var(--line-strong); color: var(--fg); }
+  .period { display: flex; flex-direction: column; gap: 16px; }
+  .ptitle { margin: 0; }
+  .lead { color: var(--fg-2); font-size: 17px; line-height: 1.5; max-width: 700px; margin-top: -8px; }
+  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .tile { display: flex; flex-direction: column; }
+  .big { font-size: 36px; font-weight: 600; letter-spacing: -0.04em; line-height: 1.15; }
+  .cols { display: flex; align-items: flex-end; gap: 2px; height: 40px; margin-top: auto; padding-top: 0; }
+  .tile .sub { margin-bottom: 14px; }
+  .cols i { flex: 1; background: #3b3b42; border-radius: 2px 2px 0 0; }
+  .cols i.on { background: var(--accent); }
+
+  .key { display: flex; gap: 14px; color: var(--muted); font-size: 13px; }
+  .key i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
+  i.f, .bar.f { background: #3FD07F; }
+  i.a, .bar.a { background: #FF5A5F; }
+  .row { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px; align-items: center; padding: 11px 0; border-top: 1px solid var(--line); }
+  .nm { display: flex; gap: 11px; align-items: center; }
+  .nm b { font-weight: 500; display: block; }
+  .bars { position: relative; margin-inline: 34px 38px; display: grid; gap: 4px; }
+  .bars::before { content: ''; position: absolute; left: var(--z); top: -5px; bottom: -5px; width: 1px; background: #4a4a52; }
+  .bar { position: relative; height: 14px; border-radius: 0 4px 4px 0; }
+  .bar.neg { border-radius: 4px 0 0 4px; }
+  .bar > span { position: absolute; left: calc(100% + 7px); top: -3px; font-size: 13px; line-height: 20px; white-space: nowrap; color: var(--fg-2); font-variant-numeric: tabular-nums; }
+  .bar.neg > span { left: auto; right: calc(100% + 7px); }
+  .none { border-top: 1px solid var(--line); padding-top: 12px; color: var(--faint); font-size: 13.5px; }
+
+  .two { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; }
+  .flow { display: block; width: 100%; height: auto; }
+  .flow.slim { display: none; }
+  .flow text { font: 13px var(--sans); fill: var(--fg-2); }
+  .band { fill: var(--layer); fill-opacity: 0.26; }
+  .band:hover { fill-opacity: 0.45; }
+  .nf { fill: var(--faint); }
+  .nt { fill: var(--layer); }
+  .switchers { margin-top: 12px; font-size: 14px; }
+  .switchers summary { cursor: pointer; color: var(--muted); min-height: 36px; display: flex; align-items: center; }
+  .switchers summary:hover { color: var(--fg); }
+  .switchers li { padding: 5px 0; }
+  .rd li { display: grid; grid-template-columns: 124px minmax(0, 1fr) 36px; gap: 12px; align-items: center; padding: 8px 0; font-size: 14px; }
+  .rd i { display: block; height: 14px; border-radius: 0 4px 4px 0; background: var(--info); }
+  .rd .v { text-align: right; color: var(--fg-2); font-variant-numeric: tabular-nums; }
+
+  @media (max-width: 760px) {
+    .box { padding: 16px; }
+    .names { display: flex; }
+    .stage :global(.ax) { font-size: 12.5px; }
+    .seg { width: 100%; }
+    .seg button { flex: 1; }
+    .tiles { gap: 8px; }
+    .tile { padding: 14px 12px; }
+    .big { font-size: 26px; }
+    .tile .sub { font-size: 12.5px; line-height: 1.35; }
+    .cols { height: 28px; gap: 1px; }
+    .row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .two { grid-template-columns: minmax(0, 1fr); }
+    .flow.wide { display: none; }
+    .flow.slim { display: block; }
+    .race .hd { flex-wrap: nowrap; }
+  }
+</style>

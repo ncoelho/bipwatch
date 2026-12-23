@@ -1,0 +1,14 @@
+---
+import { loadDebates, loadDebateStances, type Debate } from '@bipwatch/data';
+import DebateMetrics from '../../components/DebateMetrics.astro';
+
+// How a debate moved, at /<path>/metrics/, for debates with a short address
+// and at least one position.
+export function getStaticPaths() {
+  return loadDebates()
+    .filter((d) => d.path && loadDebateStances(d.slug).length)
+    .map((debate) => ({ params: { debatePath: debate.path }, props: { debate } }));
+}
+const { debate } = Astro.props as { debate: Debate };
+---
+<DebateMetrics debate={debate} />

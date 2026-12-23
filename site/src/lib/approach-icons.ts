@@ -23,3 +23,6 @@ export const approachTint = (id: string): string => {
   const h = HUE[id];
   return h === undefined ? '' : `color: hsl(${h} 80% 72%); background: hsl(${h} 70% 60% / .14)`;
 };
+
+/** The proposal's colour on its own, for a line or a mark. */
+export const approachColor = (id: string): string => (HUE[id] === undefined ? '#A1A1AA' : `hsl(${HUE[id]} 80% 72%)`);
