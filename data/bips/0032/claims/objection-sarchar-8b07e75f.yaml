@@ -1,0 +1,23 @@
+id: objection-sarchar-8b07e75f
+bip: 32
+kind: objection
+status: addressed
+area: ux
+statement: Provide a typeable notation for hardened derivation steps, since a
+  subscripted "h" cannot easily be entered in custom derivation path inputs.
+subject:
+  name: sarchar
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/12#issuecomment-33679969
+  type: github
+  title: "Update BIP32: 'hardened' terminology + explicit conversions"
+  date: 2014-01-30
+  retrieved: 2026-12-23
+  quote: the subscripted "h" can't (easily?) be typed into the custom derivation path
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

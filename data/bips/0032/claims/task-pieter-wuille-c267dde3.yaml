@@ -1,0 +1,24 @@
+id: task-pieter-wuille-c267dde3
+bip: 32
+kind: task
+status: addressed
+area: review
+statement: Review the rewrite of BIP 32 introducing 'hardened' terminology and
+  explicit conversion functions.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/12#issuecomment-33304409
+  type: github
+  title: "Update BIP32: 'hardened' terminology + explicit conversions"
+  date: 2014-01-25
+  retrieved: 2026-12-23
+  quote: This is a significant rewrite; it's probably better to look at the
+    formatted result
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null
