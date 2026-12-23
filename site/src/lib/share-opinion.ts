@@ -36,7 +36,7 @@ const tint = (handle: string) => {
   return `linear-gradient(135deg, hsl(${a} 70% 72%), hsl(${(a + 50) % 360} 70% 62%))`;
 };
 const initials = (name: string, handle: string) => {
-  const w = name.replace(/[^\p{L}\p{N}\s]/gu, ' ').trim().split(/\s+/).filter(Boolean);
+  const w = name.normalize('NFKC').replace(/[^\p{L}\p{N}\s]/gu, ' ').trim().split(/\s+/).filter(Boolean);
   return (w.length >= 2 ? w[0][0] + w[1][0] : (w[0] ?? handle).slice(0, 2)).toUpperCase();
 };
 
