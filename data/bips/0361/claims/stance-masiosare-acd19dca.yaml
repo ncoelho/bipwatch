@@ -1,0 +1,28 @@
+id: stance-masiosare-acd19dca
+bip: 361
+kind: stance
+stance: conditional
+condition: BIP 361 only offers a post-quantum alternative and imposes no
+  restriction on the use of ECDSA.
+scope: proposal
+statement: Masiosare opposes BIP 361's restrictions on legacy ECDSA signatures,
+  arguing they set a dangerous precedent for blacklisting and remove users'
+  freedom to choose their cryptography. Masiosare would accept the BIP only if
+  it limited itself to offering a post-quantum alternative.
+subject:
+  name: Masiosare
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/4e8bfe87-829b-4317-85e6-7cb07173b2dfn@googlegroups.com/
+  type: mailing-list
+  title: Joint statement on post-quantum signature prioritization
+  date: 2026-12-20
+  retrieved: 2026-12-23
+  quote: BIP 361 should be limited to offering a PQ *alternative*. Any restriction
+    on the use of ECDSA creates a dangerous precedent
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null
