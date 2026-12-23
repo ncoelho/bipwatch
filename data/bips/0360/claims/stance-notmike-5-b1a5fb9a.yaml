@@ -1,0 +1,29 @@
+id: stance-notmike-5-b1a5fb9a
+bip: 360
+kind: stance
+stance: ack
+scope: change
+change:
+  url: https://github.com/bitcoin/bips/pull/2408
+  title: "bip360: Allow empty leaf scripts, bound sibling depth of leaves, and
+    make depth a required parameter"
+statement: notmike-5 considers the BIP 360 change that allows empty leaf
+  scripts, bounds the sibling depth of leaves and makes depth a required
+  parameter ready to merge.
+subject:
+  name: notmike-5
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2408#issuecomment-7963963207
+  type: github
+  title: "bip360: Allow empty leaf scripts, bound sibling depth of leaves, and
+    make depth a required parameter"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: think this one should be g2g
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null
