@@ -117,7 +117,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
   .opts { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
   .opt { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: 10px; background: var(--inset); border: 1px solid transparent; cursor: pointer; font-size: 14px; }
   .opt:hover { background: var(--card); }
-  .opt input { accent-color: #b8a6ff; margin: 0; }
+  .opt input { order: 1; accent-color: #b8a6ff; margin: 0 0 0 auto; }
   .opt:has(input:checked) { border-color: rgb(212 202 255 / 0.5); background: rgb(184 166 255 / 0.08); }
   .opt:has(input:focus-visible) { outline: 2px solid var(--layer); outline-offset: 1px; }
   .unsure { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; padding: 12px 14px; text-align: left; border: 1px dashed rgb(212 202 255 / 0.4); border-radius: 12px; background: rgb(184 166 255 / 0.07); color: var(--muted); font: 13.5px/1.5 var(--sans); cursor: pointer; }
