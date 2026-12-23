@@ -1,0 +1,17 @@
+# Public sentiment: a reader's self-reported lean, from their post on X.
+# Written by the share form; not counted in the debate's positions.
+id: x-xbtii
+debate: ecc-break
+approach: hashstone
+handle: "xbtii"
+name: "xbtii 🇺🇦"
+avatar: "https://pbs.twimg.com/profile_images/1412983235567575040/T9sr-6Uy_normal.jpg"
+post:
+  url: "https://x.com/xbtii/status/2135598929349877803"
+  text: "Salen como 2 propuestas por semana. A saber cual persistirá https://bipwatch.com/the-break"
+  date: 2026-12-23
+provenance:
+  method: x-post
+  submitted_at: "2026-12-23T04:51:29Z"
+  checked_at: "2026-12-23T04:51:29Z"
+  reviewed_by: null
