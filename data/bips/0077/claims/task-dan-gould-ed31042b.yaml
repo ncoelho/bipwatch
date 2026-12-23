@@ -1,0 +1,24 @@
+id: task-dan-gould-ed31042b
+bip: 77
+kind: task
+status: open
+area: writing
+statement: Revise the AI-assisted draft text for the optional ML-KEM-768
+  post-quantum encryption layer before it leaves draft status.
+subject:
+  name: Dan Gould
+  type: person
+applies_to_version: 0.2.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2437
+  type: github
+  title: "BIP 77: add optional post-quantum encryption"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: I reviewed and revised it but expect significant human revision may still
+    remain before graduating from draft status.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null
