@@ -1,0 +1,17 @@
+# Public sentiment: a reader's self-reported lean, from their post on X.
+# Written by the share form; not counted in the debate's positions.
+id: x-d_plus__plus
+debate: ecc-break
+approach: waystone
+handle: "D_plus__plus"
+name: "D++ 🔮 𝙒𝙖𝙮𝙨𝙩𝙤𝙣𝙚"
+avatar: "https://pbs.twimg.com/profile_images/2131561218473349120/QCmHLmtb_normal.jpg"
+post:
+  url: "https://x.com/D_plus__plus/status/2135491348430254326"
+  text: "Waystone. https://bipwatch.com/the-break"
+  date: 2026-12-22
+provenance:
+  method: x-post
+  submitted_at: "2026-12-23T00:03:36Z"
+  checked_at: "2026-12-23T00:03:36Z"
+  reviewed_by: null
