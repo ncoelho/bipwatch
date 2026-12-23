@@ -1,0 +1,26 @@
+id: stance-chilichilton-9cfc9a97
+bip: 360
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: ChiliChilton supports preparing P2MR now, alongside other
+  post-quantum options, as a hedge against the years of lead time needed for
+  soft-fork activation, wallet hardening and migrating exposed coins. They argue
+  this does not depend on secp256k1 breaking soon.
+subject:
+  name: ChiliChilton
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588/86
+  type: forum
+  title: Why Bitcoin needs to move off secp256k1 quickly
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: Preparing P2MR + P-521 + stateless PQ options now is a hedge against long
+    migration latency, not a bet that `k1` breaks next quarter.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null
