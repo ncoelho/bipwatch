@@ -7,12 +7,16 @@
 // the submit. Driven by lib/share-opinion.ts.
 import type { Debate } from '@bipwatch/data';
 import { debateLink } from '@bipwatch/data';
+import { SHARE_CODE } from '../lib/build-version.ts';
 
 interface Props { debate: Debate; order: Debate['approaches']; zone: Record<string, string>; counts: Record<string, number> }
 const { debate: d, order, zone, counts } = Astro.props;
+// X keeps one preview per address, so the link carries a short code that
+// changes on every deploy: a new post shows the current social image.
+const link = `${debateLink(d)}?${SHARE_CODE}`;
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 ---
-<dialog class="share-dlg" data-share aria-labelledby="share-h" data-debate={d.slug} data-title={d.title} data-link={debateLink(d)} data-sitekey={siteKey}>
+<dialog class="share-dlg" data-share aria-labelledby="share-h" data-debate={d.slug} data-title={d.title} data-link={link} data-sitekey={siteKey}>
   <div class="mbar">
     <span id="share-h">Share your opinion</span>
     <button type="button" class="x" data-close aria-label="Close">
