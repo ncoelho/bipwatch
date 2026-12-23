@@ -1,0 +1,27 @@
+id: stance-coryswan-be3b3ef8
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: CorySwan objects to Waystone's ban on standalone secp256k1 in the new
+  output type. They worry that requiring users to give up plain secp256k1 will
+  lead many to postpone their preparations.
+subject:
+  name: CorySwan
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/227
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: My concern is that making the abandonment of standalone secp256k1 a
+    prerequisite for adopting P2MR could result in a considerable number of
+    Bitcoiners postponing the very preparations we’d all like to see them make
+    as early as possible.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

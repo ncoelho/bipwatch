@@ -1,0 +1,27 @@
+id: stance-hugomofn-866b2fbd
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: "hugomofn objects that Waystone bans standalone secp256k1 while
+  allowing standalone P-521. They call this inconsistent: it bakes into
+  consensus an unproven ranking of which curve breaks first, and P-521 also
+  carries implementation risk because its code is far less battle-tested than
+  libsecp256k1."
+subject:
+  name: hugomofn
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/213
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: If you expect both curves to fail, banning one while blessing the other
+    is inconsistent.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

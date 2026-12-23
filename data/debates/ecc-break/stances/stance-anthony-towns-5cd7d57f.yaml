@@ -1,0 +1,27 @@
+id: stance-anthony-towns-5cd7d57f
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: Anthony Towns objects to Waystone's remaining restriction on
+  secp256k1 spend paths, such as ruling out k-of-n secp256k1 with a SHRINCS
+  backup. Anthony calls choosing a path that lacks those options the dominant
+  group imposing its will on those who disagree.
+subject:
+  name: Anthony Towns
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/146
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: Choosing a path that lacks those options for the users that want them is
+    the dominant group imposing their will over the objections of the other
+    group
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

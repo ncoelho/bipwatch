@@ -1,0 +1,26 @@
+id: stance-alanschaefer-d741befa
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: Alan Schaefer objects to Hashstone allowing plain secp256k1 on its
+  own in the new output type. They argue that keeping users tied to secp256k1
+  enlarges the vulnerable supply, and that backward compatibility does not
+  require carrying legacy primitives into every new output type.
+subject:
+  name: AlanSchaefer
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/184
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: Backward compatibility doesn’t mean dragging every legacy primitive into
+    every new output type.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

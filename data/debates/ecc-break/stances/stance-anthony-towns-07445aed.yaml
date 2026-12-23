@@ -1,0 +1,28 @@
+id: stance-anthony-towns-07445aed
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+  - hybrids
+statement: Anthony Towns opposes Waystone's consensus rule that secp256k1 may
+  only appear in hybrids. They argue this belongs in wallet best practices and
+  descriptors, and that hybrids built from several checksig operations rather
+  than hybrid key types would keep consensus simpler and more flexible, for
+  example allowing k-of-n secp256k1 plus SHRINCS.
+subject:
+  name: Anthony Towns
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/143
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: Having "secp256k1 must be hybrid" be a wallet best practice rather than
+    trying to enforce it consensus
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

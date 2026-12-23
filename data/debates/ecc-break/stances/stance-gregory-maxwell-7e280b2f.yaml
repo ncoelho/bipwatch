@@ -1,0 +1,25 @@
+id: stance-gregory-maxwell-7e280b2f
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: Gregory Maxwell objects to Waystone's refusal to allow a
+  secp256k1-only branch, saying its authors expressly reject user choice and so
+  cause the split with Hashstone.
+subject:
+  name: Gregory Maxwell
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/155
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: there is nothing hashstone's authors can do to heal that schism since the
+    waystone authors that expressly reject user choice.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

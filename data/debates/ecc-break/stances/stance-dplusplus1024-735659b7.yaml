@@ -1,0 +1,25 @@
+id: stance-dplusplus1024-735659b7
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: dplusplus1024 restates their support for disallowing bare secp256k1
+  leaves in the new output type. They offer wallet-policy BIP numbers only as a
+  compromise in case such leaves are allowed.
+subject:
+  name: dplusplus1024
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/157
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: I've already made my support for disallowing bare secp256k1 leaves in
+    P2MR known
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

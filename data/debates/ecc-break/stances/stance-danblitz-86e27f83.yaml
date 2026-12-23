@@ -1,0 +1,21 @@
+id: stance-danblitz-86e27f83
+debate: ecc-break
+approach: joint
+stance: concept-ack
+statement: Danblitz says the Tripwire in the earlier Core 10 design was a good
+  idea, and regrets that a vocal minority opposed it.
+subject:
+  name: Danblitz
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/228
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: they opposed the tripwire which was a good idea as well
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

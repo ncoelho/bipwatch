@@ -1,0 +1,27 @@
+id: stance-alanschaefer-86bf0b52
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: AlanSchaefer criticizes Hashstone as an agenda-first proposal. In
+  their view, allowing standalone secp256k1 in the same output type serves to
+  discourage future freezing forks rather than user choice. They say offering
+  Hashstone's functionality under a distinct address format would largely answer
+  this criticism.
+subject:
+  name: AlanSchaefer
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/154
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: The rationale for retaining standalone k1 within the same output type is
+    explicitly linked to discouraging hypothetical future freezing forks.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: stance-franky-5ea38b6b
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: Franky disputes the case for forbidding secp256k1-only leaves in
+  Waystone's new output type. Franky argues that signature types are a set of
+  valid options rather than a single scalar parameter like block size, so
+  allowing a secp256k1-only option removes nothing, and forbidding it is a
+  choice rather than a system constraint.
+subject:
+  name: Franky
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/156
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: Forbidding P2MR outputs with a secp256k1-only leaf is not. Forbidding is
+    a choice, not a system constraint.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

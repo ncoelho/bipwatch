@@ -1,0 +1,24 @@
+id: stance-nuh-ffc9bc4b
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: Nuh defends Hashstone. They argue that the main objection to it, that
+  most people will take the cheap secp256k1-only route, actually shows the
+  market would use Hashstone if anyone migrates at all.
+subject:
+  name: Nuh
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/203
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: Literally the main argument against Hashstone is that most people will
+    use the cheap route (secp256k1 only), so they already know that the market
+    is going to use Hashstone if anyone is going to migrate at all.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

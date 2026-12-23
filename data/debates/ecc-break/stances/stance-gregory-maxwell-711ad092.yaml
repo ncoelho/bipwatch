@@ -1,0 +1,25 @@
+id: stance-gregory-maxwell-711ad092
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: Gregory Maxwell objects to restricting secp256k1-only spending at the
+  consensus level. They argue that any concerns about users choosing a secp256k1
+  branch should be met with education, not consensus restrictions.
+subject:
+  name: Gregory Maxwell
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/175
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: even if they were this should be addressed with education (or darwinism
+    :( ) and not restrictions at the consensus protocol level.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

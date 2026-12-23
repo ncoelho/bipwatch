@@ -1,0 +1,23 @@
+id: stance-antoine-poinsot-611fea90
+debate: ecc-break
+approach: waystone
+stance: concept-ack
+statement: Antoine Poinsot defends Waystone against the charge that it is
+  imposed top down. They argue it is Bitcoin users choosing to restrict
+  themselves, as with any other consensus rule.
+subject:
+  name: Antoine Poinsot
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/151
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: This proposal is for Bitcoin users to impose restrictions on themselves,
+    like they do with any other consensus rule. Nothing top down in that.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

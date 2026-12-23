@@ -1,0 +1,22 @@
+id: stance-plutoshine-2c9dd852
+debate: ecc-break
+approach: waystone
+stance: concept-ack
+statement: plutoshine prefers Waystone over Hashstone, expecting secp256k1 to be
+  weakened and planning not to use it once stronger cryptography is available.
+subject:
+  name: plutoshine
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/155
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: With the above in mind, I would pick Waystone over Hashstone if the
+    decision was only mine.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: stance-alanschaefer-4b89ea7d
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: AlanSchaefer opposes Hashstone, calling it manipulative and
+  unacceptable because allowing standalone secp256k1 in the new output type
+  serves a governance agenda under the guise of user freedom, rather than
+  prioritising security engineering.
+subject:
+  name: AlanSchaefer
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/159
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: Hashstone is  a manipulative and unacceptable proposal because it
+    prioritizes an explicitly declared governance agenda under the guise of user
+    freedom.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

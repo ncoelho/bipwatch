@@ -1,0 +1,23 @@
+id: stance-chilichilton-d852d6c4
+debate: ecc-break
+approach: waystone
+stance: concept-ack
+statement: ChiliChilton welcomes Waystone for dropping the mandatory Tripwire,
+  saying this removes a major consensus blocker. They still list open issues
+  around wallet standards and SHRINCS stateless signature size.
+subject:
+  name: ChiliChilton
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/152
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: Thanks for spinning out Waystone and dropping mandatory Tripwire — that
+    removes a major consensus blocker.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

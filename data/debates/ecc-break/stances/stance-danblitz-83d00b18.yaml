@@ -1,0 +1,26 @@
+id: stance-danblitz-83d00b18
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: Danblitz objects to keeping plain secp256k1 usable on its own in the
+  new output type. They see it as pandering to a small minority at the cost of
+  security, and say that minority can keep using ordinary segwit addresses.
+subject:
+  name: Danblitz
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/228
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: That's a tiny, tiny minority, we should compromise on the security for
+    this minority "comfortability", if they want to quantum proof the can use
+    ecc-256, and a segwit native address.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

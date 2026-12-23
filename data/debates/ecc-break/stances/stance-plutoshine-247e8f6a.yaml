@@ -1,0 +1,24 @@
+id: stance-plutoshine-247e8f6a
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: plutoshine would support Hashstone if most of the community leans
+  towards it, because it still allows migrating away from secp256k1, even though
+  plutoshine prefers Waystone and does not see standalone secp256k1 as an
+  existential issue.
+subject:
+  name: plutoshine
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/155
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: I'll be supportive of Hashstone if most of the community ends up leaning
+    towards it.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

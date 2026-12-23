@@ -1,0 +1,25 @@
+id: stance-alanschaefer-b31713ce
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: AlanSchaefer objects to Hashstone allowing plain secp256k1 on its own
+  in the new output type. They see no technical reason to include it and want to
+  reduce dependence on secp256k1, while existing secp256k1 outputs stay usable.
+subject:
+  name: AlanSchaefer
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/150
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: The main point is that there's no technical reason to include k1 on this
+    upgrade. Let's reduce the dependancy on k1
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null

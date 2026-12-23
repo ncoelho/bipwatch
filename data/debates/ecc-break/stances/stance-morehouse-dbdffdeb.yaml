@@ -1,0 +1,25 @@
+id: stance-morehouse-dbdffdeb
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - hybrids
+statement: morehouse prefers combining independent signature checks in script
+  over defining special hybrid key types in consensus, which is Waystone's
+  prefix-byte design.
+subject:
+  name: morehouse
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/219
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: Independent signature checks can be combined in script however users need
+    without defining special hybrid key types in consensus.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null
