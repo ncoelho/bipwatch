@@ -1,0 +1,26 @@
+id: open-question-chilichilton-fb84da80
+bip: 361
+kind: open-question
+status: open
+area: design
+statement: Decide whether Phase B would invalidate ECDSA checks inside
+  hash-based Script constructions (QSB, PQB, PQSB) and pre-signed heir or
+  recovery transactions.
+subject:
+  name: ChiliChilton
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/152
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-22
+  retrieved: 2026-12-23
+  quote: Would Phase B invalidate ECDSA checks inside hash-based Script
+    constructions such as QSB, PQB and PQSB, and pre-signed heir or recovery
+    transactions?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-23
+  reviewed_by: null
