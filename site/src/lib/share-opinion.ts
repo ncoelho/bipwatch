@@ -124,12 +124,12 @@ export function initShareOpinion() {
     // The suggested post doesn't say which approach the reader chose: the
     // choice goes in the form, and the post only shows the account is theirs.
     const lead = `I just shared where I stand in the debate "${title}". Where do you stand? `;
-    const text = `${lead}https://${link}`;
+    const text = `${lead}https://${link} @bipwatch`;
     const draft = $('[data-draft]');
     draft.textContent = lead;
     const b = document.createElement('b');
     b.textContent = link;
-    draft.append(b);
+    draft.append(b, ' @bipwatch');
     $<HTMLAnchorElement>('[data-intent]').href = `https://x.com/intent/post?text=${encodeURIComponent(text)}`;
     step(2);
   });

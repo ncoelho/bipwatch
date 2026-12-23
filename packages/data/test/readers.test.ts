@@ -84,6 +84,8 @@ describe('reader entries', () => {
     expect(debateLink(d)).toBe('bipwatch.com/the-break');
     expect(debateHref(d)).toBe('/the-break/');
     expect(hasDebateLink('Where do you stand? https://bipwatch.com/the-break', d)).toBe(true);
+    // As the share form writes it: a code that changes per deploy, then the account.
+    expect(hasDebateLink('Where do you stand? https://bipwatch.com/the-break?674d9 @bipwatch', d)).toBe(true);
     expect(hasDebateLink('earlier post: bipwatch.com/ideas/ecc-break', d)).toBe(true);
     expect(hasDebateLink('bipwatch.com/the-breakdown', d)).toBe(false);
   });

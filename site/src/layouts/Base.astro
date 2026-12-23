@@ -8,9 +8,7 @@ import '../styles/global.css';
 // colour; "bip" is the accent orange. No hover change.
 import logoSvg from '../assets/bipwatch-logo.svg?raw';
 import OnlineNow from '../components/OnlineNow.astro';
-
-// The deploy's commit in CI, or the build time locally.
-const BUILD_VERSION = (process.env.GITHUB_SHA ?? Date.now().toString(36)).slice(0, 8);
+import { BUILD_VERSION } from '../lib/build-version.ts';
 
 interface Props {
   title: string;
