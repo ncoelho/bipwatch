@@ -1,0 +1,26 @@
+id: task-edilmedeiros-16031e4f
+bip: 39
+kind: task
+status: open
+area: writing
+part_of: bip39() descriptor key expression
+statement: Reword the bip39() descriptor draft to say the expression is valid in
+  every key expression context where an xprv is valid, rather than implying it
+  can stand in for an xprv outside key expressions.
+subject:
+  name: edilmedeiros
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2361#discussion_r4770707509
+  type: github
+  title: "BIP draft: BIP39 Descriptor Key Expression"
+  date: 2026-12-02
+  retrieved: 2026-12-24
+  quote: So, `bip39()` is probably better described as valid in all key
+    expressions where `xprv` is valid.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null

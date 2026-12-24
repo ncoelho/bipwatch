@@ -1,0 +1,27 @@
+id: task-edilmedeiros-bf1f7f3c
+bip: 39
+kind: task
+status: open
+area: writing
+part_of: bip39() descriptor key expression
+statement: Formally define a MNEMONIC sub-expression in the bip39() descriptor
+  key expression draft (as BIP 386 does with TREE) and describe the argument
+  list explicitly instead of calling the expression self-contained.
+subject:
+  name: edilmedeiros
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2361#discussion_r4770818449
+  type: github
+  title: "BIP draft: BIP39 Descriptor Key Expression"
+  date: 2026-12-02
+  retrieved: 2026-12-24
+  quote: Since you talk about a sub-grammar in the text that follows, I think
+    formally introducing (maybe) a MNEMONIC expression would be healthy. Then,
+    your expression would be `bip39(MNEMONIC)`.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null

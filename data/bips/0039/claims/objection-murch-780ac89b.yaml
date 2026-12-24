@@ -1,0 +1,27 @@
+id: objection-murch-780ac89b
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: turkish wordlist
+statement: Revise the proposed Turkish wordlist so that no word is a prefix of
+  another and words differ in at least two of their first four letters (e.g.
+  aya/ayak/ayar/ayaz).
+subject:
+  name: Murch
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1613#discussion_r1633630722
+  type: github
+  title: Add Turkish wordlist to BIP39
+  date: 2024-06-10
+  retrieved: 2026-12-24
+  quote: I would recommend that you aim for a difference of at least two letters
+    among the first four letters, and that words should never be prefixes of
+    other words on the list.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null

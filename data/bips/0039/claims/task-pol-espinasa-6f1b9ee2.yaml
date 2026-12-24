@@ -1,0 +1,26 @@
+id: task-pol-espinasa-6f1b9ee2
+bip: 39
+kind: task
+status: open
+area: review
+part_of: bip39() descriptor key expression
+statement: Test and review the first-draft Bitcoin Core implementation of the
+  bip39() descriptor key expression.
+subject:
+  name: Pol Espinasa
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/JiUeNigF_rzI9YOrqHZrjBrjYeoxPWHsbVSHAaSoA2vimubD0Z-t8eAxL5DfWGTeWuLGxx3xpg-u6MOjYIS17a_MxFA-GiCM5hmaASrAixU=@protonmail.com/
+  type: mailing-list
+  title: "[BIP Draft] bip39() Descriptor Key Expression"
+  date: 2026-11-16
+  retrieved: 2026-12-24
+  quote: There is also a first-draft implementation on top of Bitcoin Core here
+    https://github.com/polespinasa/bitcoin/pull/8 in case anyone wants to test
+    it and leave feedback.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null

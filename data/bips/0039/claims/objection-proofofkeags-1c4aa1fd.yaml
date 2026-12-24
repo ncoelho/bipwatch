@@ -1,0 +1,26 @@
+id: objection-proofofkeags-1c4aa1fd
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: turkish wordlist
+statement: Revise the proposed Turkish wordlist so every word is uniquely
+  identifiable by its first four letters, as tools like Cryptosteel rely on.
+subject:
+  name: ProofOfKeags
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1613#discussion_r1633670517
+  type: github
+  title: Add Turkish wordlist to BIP39
+  date: 2024-06-10
+  retrieved: 2026-12-24
+  quote: one of the key properties of the word lists is that the words are
+    uniquely identifiable by their first four letters. Projects like crypto
+    steel rely on this behavior.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: task-thomasklemm-561aae38
+bip: 39
+kind: task
+status: open
+area: ux
+part_of: german wordlist
+statement: Consider replacing the less common word "Mirakel" with "Wunder" in
+  the proposed German BIP 39 wordlist, checking it does not clash phonetically
+  with other words.
+subject:
+  name: thomasklemm
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1071#discussion_r580563146
+  type: github
+  title: BIP39 Add German Wordlist
+  date: 2021-02-22
+  retrieved: 2026-12-24
+  quote: Maybe we can use "Wunder"? The other words with "under" (Flunder/hundert)
+    don't clash phonetically.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null

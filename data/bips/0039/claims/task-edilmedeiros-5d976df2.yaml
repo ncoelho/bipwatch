@@ -1,0 +1,27 @@
+id: task-edilmedeiros-5d976df2
+bip: 39
+kind: task
+status: open
+area: writing
+part_of: bip39() descriptor key expression
+statement: Add a rationale section to the bip39() descriptor draft explaining
+  why it introduces a function inside key expressions, which no earlier
+  descriptor BIP has done.
+subject:
+  name: edilmedeiros
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2361#discussion_r4770313606
+  type: github
+  title: "BIP draft: BIP39 Descriptor Key Expression"
+  date: 2026-12-02
+  retrieved: 2026-12-24
+  quote: you are introducing a function in the context of key expressions and I
+    think that's something new (which I think is good, but probably will deserve
+    some explanation on the rationale section)
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null

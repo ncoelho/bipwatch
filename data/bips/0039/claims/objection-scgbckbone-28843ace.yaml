@@ -1,0 +1,24 @@
+id: objection-scgbckbone-28843ace
+bip: 39
+kind: objection
+status: addressed
+area: writing
+statement: Remove the subjective recommendation to use SLIP-39 instead of BIP 39
+  from the proposed shortcomings section, since it ignores SLIP-39's thin
+  ecosystem support and would require discussing alternatives such as codex32.
+subject:
+  name: scgbckbone
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2184#discussion_r3551494346
+  type: github
+  title: "BIP-39: Add shortcomings section, drop comments headers."
+  date: 2026-07-09
+  retrieved: 2026-12-24
+  quote: I'd drop the SLIP-39 recommendation. It's out of scope
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null
