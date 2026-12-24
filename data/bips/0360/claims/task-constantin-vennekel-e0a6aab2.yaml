@@ -1,0 +1,29 @@
+id: task-constantin-vennekel-e0a6aab2
+bip: 360
+kind: task
+status: open
+area: engineering
+part_of: p2mr + pq opcode prototype
+statement: Fix the prototype's build script for arm64 and macOS by turning off
+  the liboqs ARM backends that pqsig.cpp rejects and removing the dpkg/apt-get
+  dependency, for example by merging Constantin Vennekel's offered patch.
+subject:
+  name: Constantin Vennekel
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/39110083-FFC2-46FB-A715-BA5CA65A5BE2@gmail.com/
+  type: mailing-list
+  title: "Unaudited regtest prototype: P2MR + post-quantum signature opcodes
+    (ML-DSA-44, SLH-DSA-SHA2-128s, Falcon-512)"
+  date: 2026-12-10
+  retrieved: 2026-12-24
+  quote: |-
+    scripts/build.sh does not build on arm64 as written. It switches
+    off the x86 liboqs backends only, so liboqs enables its aarch64 ML-DSA
+    and Falcon backends and your guard in pqsig.cpp rejects them.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null
