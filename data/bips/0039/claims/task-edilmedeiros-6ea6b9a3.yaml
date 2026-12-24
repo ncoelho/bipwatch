@@ -1,0 +1,28 @@
+id: task-edilmedeiros-6ea6b9a3
+bip: 39
+kind: task
+status: open
+area: writing
+part_of: bip39() descriptor key expression
+statement: Reword the bip39() descriptor draft to describe the expression as
+  functionally equivalent to an xprv key fragment that introduces no new script
+  expression, using BIP 380 terminology for fragments, functions, script
+  expressions and key expressions.
+subject:
+  name: edilmedeiros
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2361#discussion_r4770502806
+  type: github
+  title: "BIP draft: BIP39 Descriptor Key Expression"
+  date: 2026-12-02
+  retrieved: 2026-12-24
+  quote: Probably better prose would be something in the lines of "is functionally
+    equivalent to an `xprv` key fragment and does not introduce any new script
+    expression".
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null

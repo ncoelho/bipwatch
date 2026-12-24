@@ -1,0 +1,25 @@
+id: objection-thomasklemm-69017844
+bip: 39
+kind: objection
+status: open
+area: ux
+part_of: german wordlist
+statement: Reconsider the word "Zuseher" in the German wordlist, since it is
+  mainly Austrian and can be misread as "zu sehr", and either replace it or
+  justify keeping it.
+subject:
+  name: thomasklemm
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1071#discussion_r580579090
+  type: github
+  title: BIP39 Add German Wordlist
+  date: 2021-02-22
+  retrieved: 2026-12-24
+  quote: I also read "zu sehr" when reading it, anyone else?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null

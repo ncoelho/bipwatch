@@ -1,0 +1,24 @@
+id: objection-thomasklemm-ba85cdc2
+bip: 39
+kind: objection
+status: open
+area: ux
+part_of: german wordlist
+statement: Reconsider including "Wesir" in the proposed German wordlist, since
+  it sounds like the more common word "Visier" and has alternative spellings.
+subject:
+  name: thomasklemm
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1071#discussion_r580575298
+  type: github
+  title: BIP39 Add German Wordlist
+  date: 2021-02-22
+  retrieved: 2026-12-24
+  quote: Phonetically similar to "Visier", which should be more commonly used.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null

@@ -1,0 +1,29 @@
+id: task-jean-pablo-0f4c4761
+bip: 39
+kind: task
+status: addressed
+area: testing
+part_of: bip39() descriptor key expression
+statement: Add a test vector with a fullwidth Unicode passphrase so
+  implementations that apply NFD instead of NFKD normalization fail.
+subject:
+  name: Jean Pablo
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2361#discussion_r4680697206
+  type: github
+  title: "BIP draft: BIP39 Descriptor Key Expression"
+  date: 2026-11-24
+  retrieved: 2026-12-24
+  quote: >-
+    An implementation that applies NFD instead of NFKD passes every vector here,
+    this one included.
+
+
+    Could the vector below be added?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null

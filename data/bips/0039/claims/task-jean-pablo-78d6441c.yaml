@@ -1,0 +1,26 @@
+id: task-jean-pablo-78d6441c
+bip: 39
+kind: task
+status: addressed
+area: writing
+part_of: bip39() descriptor key expression
+statement: Clarify in the checksum note that only a '#' outside the quoted
+  passphrase starts the descriptor checksum, since splitting at the final '#'
+  wrongly rejects passphrases containing '#'.
+subject:
+  name: Jean Pablo
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2361#discussion_r4680697184
+  type: github
+  title: "BIP draft: BIP39 Descriptor Key Expression"
+  date: 2026-11-24
+  retrieved: 2026-12-24
+  quote: Could the note say only a `#` outside the quoted passphrase starts the
+    checksum
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null

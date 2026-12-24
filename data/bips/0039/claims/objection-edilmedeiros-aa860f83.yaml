@@ -1,0 +1,27 @@
+id: objection-edilmedeiros-aa860f83
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: bip39() descriptor key expression
+statement: Replace the optional default passphrase argument with two explicitly
+  defined forms, bip39(MNEMONIC) and bip39(MNEMONIC, PASS), following the BIP
+  386 tr() pattern, to reduce implementation errors.
+subject:
+  name: edilmedeiros
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2361#discussion_r4770850845
+  type: github
+  title: "BIP draft: BIP39 Descriptor Key Expression"
+  date: 2026-12-02
+  retrieved: 2026-12-24
+  quote: I think that's better pattern than having a default argument, it forces
+    one to define exactly what to do in each case (as patter matching) and I
+    think is way less prone to implementation errors.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null

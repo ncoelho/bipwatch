@@ -1,0 +1,24 @@
+id: objection-tete-github-0723a74d
+bip: 39
+kind: objection
+status: open
+area: design
+part_of: russian wordlist
+statement: Replace one of the Russian wordlist words "камень" and "камин", since
+  they differ mostly in stress and may be confused.
+subject:
+  name: tete-github
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/789#discussion_r653270497
+  type: github
+  title: "BIP39: Russian wordlist added"
+  date: 2021-06-17
+  retrieved: 2026-12-24
+  quote: '"камень" and "камин" differ mostly in stress, may cause confusion.'
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null

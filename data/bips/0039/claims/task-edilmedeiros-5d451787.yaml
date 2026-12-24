@@ -1,0 +1,27 @@
+id: task-edilmedeiros-5d451787
+bip: 39
+kind: task
+status: open
+area: writing
+part_of: bip39() descriptor key expression
+statement: Rewrite the motivation of the bip39() descriptor key expression draft
+  so it describes a general problem for descriptor wallets rather than relying
+  mainly on Bitcoin Core wallet discussions.
+subject:
+  name: edilmedeiros
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2361#discussion_r4770261143
+  type: github
+  title: "BIP draft: BIP39 Descriptor Key Expression"
+  date: 2026-12-02
+  retrieved: 2026-12-24
+  quote: just thinking how the motivation that started as a problem in the Bitcoin
+    Core Wallet (and probably others) could be better generalized in the text to
+    a general problem the proposal addresses.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null
