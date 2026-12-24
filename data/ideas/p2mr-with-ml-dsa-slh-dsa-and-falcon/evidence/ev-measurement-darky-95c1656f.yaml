@@ -1,0 +1,18 @@
+id: ev-measurement-darky-95c1656f
+idea: p2mr-with-ml-dsa-slh-dsa-and-falcon
+kind: measurement
+note: Darky reports measured spend sizes for each scheme, for example 1039 vB
+  for ML-DSA-44, 2077 vB for SLH-DSA and 497 vB for Falcon-512, against 111 vB
+  for P2TR.
+by: Darky .
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAMaSzvrT6NT4Fh8dg+0BxJ_M-MTPgqkEkyHcog5S7aRmYJR7qA@mail.gmail.com/
+  date: 2026-12-04
+  quote: |-
+    ML-DSA-44 1312 B 2420 B 1039 vB 4156 WU 9.36x
+    SLH-DSA-SHA2-128s 32 B 7856 B 2077 vB 8307 WU 18.71x
+    Falcon-512 897 B 666 B 497 vB 1986 WU 4.48x
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null

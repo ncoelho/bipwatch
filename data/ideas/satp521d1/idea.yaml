@@ -1,0 +1,22 @@
+slug: satp521d1
+name: satp521d1
+summary: Replaces P-521 in Hashstone and Waystone with satp521d1, a curve over the same field whose b is the smallest value giving prime curve and twist orders. It keeps Schnorr, MuSig2 and tweaks, with 132-byte signatures and a proposed validation weight of 277.
+problem:
+  text: P-521's parameter b comes from an unexplained SHA-1 seed and its twist has small factors, weakening trust and twist security.
+  quote:
+    text: P-521's *b* is derived with SHA-1 from an unexplained seed. satp521d1's *b* is the smallest positive integer for which both the curve and its quadratic twist have prime order.
+    by: bkeroack
+    url: https://delvingbitcoin.org/t/satp521d1-a-transparently-generated-replacement-for-p-521-in-hashstone-and-waystone/3997/1
+layer: consensus
+stage: proposed
+threads:
+  - https://delvingbitcoin.org/t/satp521d1-a-transparently-generated-replacement-for-p-521-in-hashstone-and-waystone/3997/1
+by:
+  - bkeroack
+date: 2026-12-23
+debate: ecc-break
+related_bips: []
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null

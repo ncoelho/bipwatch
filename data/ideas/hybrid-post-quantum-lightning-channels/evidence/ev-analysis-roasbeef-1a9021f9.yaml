@@ -1,0 +1,16 @@
+id: ev-analysis-roasbeef-1a9021f9
+idea: hybrid-post-quantum-lightning-channels
+kind: analysis
+note: "roasbeef identifies a flaw in their HTLC key derivation: during a pending
+  splice, two commitments get the same key and a leaf signs twice."
+by: roasbeef
+source:
+  url: https://delvingbitcoin.org/t/hybrid-post-quantum-lightning-channels/3575/4
+  date: 2026-12-23
+  quote: Ours doesn't hash the funding outpoint though, so during a pending splice
+    the two commitments (same number, same contents) get the same key, and a
+    leaf signs twice.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null

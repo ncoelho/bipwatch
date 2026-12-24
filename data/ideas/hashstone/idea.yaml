@@ -11,6 +11,7 @@ layer: consensus
 stage: proposed
 threads:
   - https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/1
+  - https://gnusha.org/pi/bitcoindev/aysXmUJMDON9k32q@console/
 by:
   - jamesob
 date: 2026-12-19

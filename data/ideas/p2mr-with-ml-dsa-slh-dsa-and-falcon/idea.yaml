@@ -1,0 +1,23 @@
+slug: p2mr-with-ml-dsa-slh-dsa-and-falcon
+name: P2MR with ML-DSA, SLH-DSA and Falcon signature opcodes
+summary: Redefines OP_SUCCESSx 0xd0-0xd8 inside BIP 360 P2MR leaves as CHECKSIG, VERIFY and ADD opcodes for ML-DSA-44, SLH-DSA-SHA2-128s and Falcon-512, verified via liboqs. It sets per-scheme validation weights and bars duplicating or hashing stack elements over 520 bytes.
+problem:
+  text: P2MR outputs still rely on secp256k1 signatures, which a quantum computer could forge, and BIP 360 leaves post-quantum signatures out of scope.
+  quote:
+    text: The BIP text explicitly leaves post-quantum signatures out of scope.
+    by: Darky .
+    url: https://gnusha.org/pi/bitcoindev/CAMaSzvrT6NT4Fh8dg+0BxJ_M-MTPgqkEkyHcog5S7aRmYJR7qA@mail.gmail.com/
+layer: consensus
+stage: proposed
+threads:
+  - https://gnusha.org/pi/bitcoindev/CAMaSzvrT6NT4Fh8dg+0BxJ_M-MTPgqkEkyHcog5S7aRmYJR7qA@mail.gmail.com/
+by:
+  - Darky .
+date: 2026-12-04
+debate: ecc-break
+related_bips:
+  - 360
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null

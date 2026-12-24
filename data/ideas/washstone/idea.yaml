@@ -1,0 +1,22 @@
+slug: washstone
+name: Washstone
+summary: Adds secp160k1 and secp192k1 Schnorr verification to tapscript CHECKSIG opcodes via 21- and 25-byte key types, at 5x validation weight, so people can lock coins as personal canaries or fund a public discrete-log bounty.
+problem:
+  text: Today the first public sign of an elliptic-curve break would likely be stolen coins, with no earlier, explicit warning.
+  quote:
+    text: Today that bounty is implicit, and the first public sign of a break would be someone's stolen coins.
+    by: polus-arcticus
+    url: https://delvingbitcoin.org/t/washstone-secp160k1-192k1-canary-wallets-for-pre-quantum-alignment/3942/1
+layer: consensus
+stage: proposed
+threads:
+  - https://delvingbitcoin.org/t/washstone-secp160k1-192k1-canary-wallets-for-pre-quantum-alignment/3942/1
+by:
+  - polus-arcticus
+date: 2026-12-22
+debate: ecc-break
+related_bips: []
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null

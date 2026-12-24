@@ -32,6 +32,11 @@ threads:
     reason: A wallet support worker asks how to word user-facing advice on quantum exposure; the thread poses questions and proposes no new convention or change.
     checked: 2026-12-14
     verdict: not-idea
+  - url: https://delvingbitcoin.org/t/anthropics-note-on-the-december-7-design-a-readers-map-with-measured-block-space-data/3972/1
+    title: "Anthropic's note on the December 7 design: a reader's map, with measured block-space data"
+    reason: A reader's summary of an external review of the December 7 design, plus measured block-space data. It proposes no new change of its own.
+    checked: 2026-12-24
+    verdict: not-idea
   - url: https://delvingbitcoin.org/t/bip-draft-co-signer-spending-policies/2955/1
     title: "[BIP Draft] Co-signer Spending Policies"
     reason: Proposes a draft standard format for co-signer spending policies, with no BIP number, so wallets and co-signers can interoperate.
@@ -60,6 +65,11 @@ threads:
     title: "Bitcoin-rs: an independent Bitcoin full node written in Rust"
     reason: This is a software announcement of an independent Rust full node, with no proposed change or convention for Bitcoin.
     checked: 2026-12-14
+    verdict: not-idea
+  - url: https://delvingbitcoin.org/t/bitcoins-cryptographic-future-preserving-cypherpunk-principles-in-an-age-of-uncertainty-preparing-for-threats-without-sacrificing-privacy-sovereignty-or-independent-verification/3994/1
+    title: "Bitcoin's Cryptographic Future: Preserving Cypherpunk Principles in an Age of Uncertainty Preparing for threats without sacrificing privacy, sovereignty or independent verification"
+    reason: An opinion essay comparing Waystone and Hashstone that argues for Hashstone, with no new proposal of its own.
+    checked: 2026-12-24
     verdict: not-idea
   - url: https://delvingbitcoin.org/t/block-wide-signature-aggregation-via-snarks/2875/1
     title: Block-wide Signature Aggregation via SNARKs
@@ -151,6 +161,12 @@ threads:
     reason: The thread reports measurements of how much BTC sits behind already-exposed keys or scripts, as data for the BIP 362 review, and proposes no new change.
     checked: 2026-12-14
     verdict: not-idea
+  - url: https://delvingbitcoin.org/t/hybrid-post-quantum-lightning-channels/3575/1
+    title: Hybrid Post Quantum Lightning Channels
+    reason: Proposes a concrete Lightning channel construction with ECC and hybrid SHRINCS leaves in P2MR outputs and a turn-based commitment protocol; no BIP specifies it.
+    checked: 2026-12-24
+    verdict: idea
+    idea: hybrid-post-quantum-lightning-channels
   - url: https://delvingbitcoin.org/t/implicit-deletions-and-improvements-in-utreexo-ibd/2881/1
     title: Implicit Deletions and Improvements in Utreexo IBD
     reason: Proposes a new Utreexo IBD method that uses SwiftSync hints to place leaves without explicit deletions. It builds on BIP 181/183 but is not specified by them.
@@ -286,6 +302,12 @@ threads:
     checked: 2026-12-14
     verdict: idea
     idea: smaller-stateless-shrincs-mixed-layers
+  - url: https://delvingbitcoin.org/t/satp521d1-a-transparently-generated-replacement-for-p-521-in-hashstone-and-waystone/3997/1
+    title: "Satp521d1: a transparently generated replacement for P-521 in Hashstone and Waystone"
+    reason: Proposes a concrete replacement curve, satp521d1, for the P-521 slot in Hashstone and Waystone, with a draft BIP and libraries.
+    checked: 2026-12-24
+    verdict: idea
+    idea: satp521d1
   - url: https://delvingbitcoin.org/t/scaling-noncustodial-mining-payouts-with-ctv/1753/1
     title: Scaling Noncustodial Mining Payouts with CTV
     reason: Proposes a concrete payout design where pool coinbases commit via CTV to fanout transactions; BIP 119 defines CTV but does not specify this convention.
@@ -462,12 +484,23 @@ threads:
     checked: 2026-12-14
     verdict: idea
     idea: unspendable-keys-in-descriptors
+  - url: https://delvingbitcoin.org/t/washstone-secp160k1-192k1-canary-wallets-for-pre-quantum-alignment/3942/1
+    title: "Washstone: secp160k1/192k1 canary wallets for pre-quantum alignment"
+    reason: Proposes a soft fork adding deliberately weak secp160k1/secp192k1 Schnorr keys to tapscript as opt-in canaries and a public bounty, with draft BIPs but no number.
+    checked: 2026-12-24
+    verdict: idea
+    idea: washstone
   - url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/1
     title: "Waystone: Bitcoin cryptography upgrade proposal"
     reason: Proposes Waystone, a revised soft fork that adds a P2MR output with prefixed key types for P-521, SHRINCS and hybrids, and drops Tripwire. It has no BIP number yet.
     checked: 2026-12-18
     verdict: idea
     idea: waystone
+  - url: https://delvingbitcoin.org/t/waystone-in-the-fog-of-war/3980/1
+    title: Waystone in the Fog of War
+    reason: An opinion piece that sets out the premises behind Waystone versus Hashstone, with no new proposal of its own.
+    checked: 2026-12-24
+    verdict: not-idea
   - url: https://delvingbitcoin.org/t/we-made-the-bitcoin-dev-mailing-list-readable-15-years-24-699-messages/2985/1
     title: "We made the bitcoin-dev mailing list readable: 15 years, 24,699 messages"
     reason: Announces a readable mirror of the bitcoin-dev archive, a tool for reading the list rather than a proposal for Bitcoin.
@@ -559,6 +592,12 @@ threads:
     checked: 2026-12-14
     verdict: idea
     idea: lichen-l2s-in-channels-enforced
+  - url: https://gnusha.org/pi/bitcoindev/aysXmUJMDON9k32q@console/
+    title: Hashstone - SHRINCS + P521 signatures in P2MR and P2TR
+    reason: The thread presents the Hashstone soft fork (P2MR, SHRINCS, P-521 Schnorr, tapscript 0xc2), which is already listed as an idea.
+    checked: 2026-12-24
+    verdict: idea
+    idea: hashstone
   - url: https://gnusha.org/pi/bitcoindev/B36DCBE7-BF53-485D-B53F-2B42E9FF1B1A@gmail.com/
     title: Post-quantum spend paths for physical bitcoins (Casascius minikeys)
     reason: "Proposes a consensus spend path for legacy outputs: a hash-based ZK proof of the SHA-256 preimage (minikey) behind the private key, distinct from BIP 361's BIP 39 seed recovery."
@@ -587,6 +626,12 @@ threads:
     checked: 2026-12-19
     verdict: idea
     idea: mse-1-migration-safety-envelope
+  - url: https://gnusha.org/pi/bitcoindev/CAMaSzvrT6NT4Fh8dg+0BxJ_M-MTPgqkEkyHcog5S7aRmYJR7qA@mail.gmail.com/
+    title: "Unaudited regtest prototype: P2MR + post-quantum signature opcodes (ML-DSA-44, SLH-DSA-SHA2-128s, Falcon-512)"
+    reason: Proposes new consensus opcodes for ML-DSA-44, SLH-DSA and Falcon-512 inside BIP 360 P2MR leaves. This is a companion design that no numbered BIP specifies.
+    checked: 2026-12-24
+    verdict: idea
+    idea: p2mr-with-ml-dsa-slh-dsa-and-falcon
   - url: https://gnusha.org/pi/bitcoindev/CAMFE_MqQz2A0Y8WXmPqoP17s_pt-nH8rygz13uRggsjc=niFvA@mail.gmail.com/
     title: Calendar-slotted stateful signing and role-encoded seed phrases for SHRINCS
     reason: Proposes a new pseudo-stateful SHRINCS signing mode using block-height calendar slots and a role-encoded seed phrase format, which no numbered BIP specifies.

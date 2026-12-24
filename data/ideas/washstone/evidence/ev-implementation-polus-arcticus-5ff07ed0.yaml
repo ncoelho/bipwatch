@@ -1,0 +1,16 @@
+id: ev-implementation-polus-arcticus-5ff07ed0
+idea: washstone
+kind: implementation
+note: polus-arcticus reports an independent Python reference implementation with
+  140 test vectors, cross-checked against OpenSSL and the C++ verifier.
+by: polus-arcticus
+source:
+  url: https://delvingbitcoin.org/t/washstone-secp160k1-192k1-canary-wallets-for-pre-quantum-alignment/3942/1
+  date: 2026-12-22
+  quote: Independent Python reference, cross-checked against OpenSSL (keys and
+    ECDSA on both curves), 140 test vectors, and 3,000 randomized differential
+    cases with 0 mismatches against the C++ verifier.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null

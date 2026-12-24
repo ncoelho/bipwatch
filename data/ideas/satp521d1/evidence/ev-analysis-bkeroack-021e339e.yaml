@@ -1,0 +1,15 @@
+id: ev-analysis-bkeroack-021e339e
+idea: satp521d1
+kind: analysis
+note: bkeroack argues that satp521d1's prime twist order gives a twist rho of
+  about 2^260, against roughly 2^230 for P-521, whose twist order has the small
+  factors 5 and 7.
+by: bkeroack
+source:
+  url: https://delvingbitcoin.org/t/satp521d1-a-transparently-generated-replacement-for-p-521-in-hashstone-and-waystone/3997/1
+  date: 2026-12-23
+  quote: satp521d1's twist order is prime, so its twist rho is also about 2²⁶⁰.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null

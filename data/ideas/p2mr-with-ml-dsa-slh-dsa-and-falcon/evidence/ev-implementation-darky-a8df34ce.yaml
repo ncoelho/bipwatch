@@ -1,0 +1,18 @@
+id: ev-implementation-darky-a8df34ce
+idea: p2mr-with-ml-dsa-slh-dsa-and-falcon
+kind: implementation
+note: Darky shares an unaudited regtest prototype of BIP-360 P2MR plus the
+  ML-DSA-44, SLH-DSA-SHA2-128s and Falcon-512 opcodes, written as patches
+  against Bitcoin Core v32.1.
+by: Darky .
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAMaSzvrT6NT4Fh8dg+0BxJ_M-MTPgqkEkyHcog5S7aRmYJR7qA@mail.gmail.com/
+  date: 2026-12-04
+  quote: |-
+    I would like to share an unaudited regtest prototype of BIP-360
+    Pay-to-Merkle-Root (P2MR) together with a companion set of post-quantum
+    signature opcodes, implemented as patches against Bitcoin Core v32.1.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null
