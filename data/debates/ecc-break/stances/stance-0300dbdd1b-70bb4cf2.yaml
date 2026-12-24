@@ -1,0 +1,26 @@
+id: stance-0300dbdd1b-70bb4cf2
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: 0300dbdd1b gives a concept ACK to the Hashstone design. They would
+  still prefer prefix bytes over telling key types apart by length, but say this
+  is not a dealbreaker.
+subject:
+  name: 0300dbdd1b
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/242
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-23
+  retrieved: 2026-12-24
+  quote: >-
+    I still prefer prefixes over key-length differentiation but it's not a
+    dealbreaker for me. <br>
+
+    Concept ACK on this latest design.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null

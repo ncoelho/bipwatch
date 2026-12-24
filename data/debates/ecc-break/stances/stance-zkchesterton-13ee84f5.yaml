@@ -1,0 +1,22 @@
+id: stance-zkchesterton-13ee84f5
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: zkchesterton says they are in the Hashstone camp and would be
+  perfectly happy if Hashstone is what gets adopted.
+subject:
+  name: zkchesterton
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/164
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-23
+  retrieved: 2026-12-24
+  quote: I’m currently in the Hashstone camp and I would be perfectly happy if
+    this is what we get
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null
