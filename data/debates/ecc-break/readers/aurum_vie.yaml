@@ -1,0 +1,17 @@
+# Public sentiment: a reader's self-reported lean, from their post on X.
+# Written by the share form; not counted in the debate's positions.
+id: x-aurum_vie
+debate: ecc-break
+approach: two-phases
+handle: "aurum_vie"
+name: "Aurum & Iron"
+avatar: "https://pbs.twimg.com/profile_images/2108373653217837056/bXv7wPYv_normal.jpg"
+post:
+  url: "https://x.com/aurum_vie/status/2135895441526911235"
+  text: "I just shared where I stand in the debate \"If the curve breaks\". Where do you stand? https://bipwatch.com/the-break?45011 @bipwatch"
+  date: 2026-12-24
+provenance:
+  method: x-post
+  submitted_at: "2026-12-24T00:29:11Z"
+  checked_at: "2026-12-24T00:29:11Z"
+  reviewed_by: null
