@@ -1,0 +1,27 @@
+id: stance-hugomofn-85f21dd3
+bip: 138
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: hugomofn supports encrypted descriptor backups as part of better
+  multisig security practice and says Nunchuk has shipped BIP-138 encrypted
+  descriptor backups to help push such practices forward.
+subject:
+  name: hugomofn
+  type: person
+applies_to_version: 0.1.2
+source:
+  url: https://delvingbitcoin.org/t/waystone-in-the-fog-of-war/3980/32
+  type: forum
+  title: Waystone in the Fog of War
+  date: 2026-12-24
+  retrieved: 2026-12-24
+  quote: On our end at Nunchuk, we just shipped local [reused-address warnings,
+    migration tooling, and BIP-138 encrypted descriptor
+    backups](https://nunchuk.io/blog/reused-address-warning) to help push these
+    practices forward
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null
