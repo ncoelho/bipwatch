@@ -1,0 +1,24 @@
+id: task-jonatack-17aec903
+bip: 77
+kind: task
+status: open
+area: design
+statement: Make normative how a directory handles a second POST to the same
+  mailbox, e.g. first write wins and later POSTs succeed without effect.
+subject:
+  name: jonatack
+  type: person
+applies_to_version: 0.2.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2437#pullrequestreview-6484266997
+  type: github
+  title: "BIP 77: add optional post-quantum encryption"
+  date: 2026-12-23
+  retrieved: 2026-12-24
+  quote: Make that behaviour normative ("first write wins, later POSTs succeed
+    without effect").
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null
