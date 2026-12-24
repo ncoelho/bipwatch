@@ -1,0 +1,27 @@
+id: objection-schildbach-cb653e2b
+bip: 32
+kind: objection
+status: open
+area: design
+part_of: BIP 44
+statement: Split the proposed BIP-0064 wallet hierarchy into separate BIPs, one
+  for the generic purpose field and one for the account/coin_type structure, so
+  other structure BIPs can reference the purpose part on its own.
+subject:
+  name: schildbach
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/52#issuecomment-41258381
+  type: github
+  title: "introduce BIP-0064: Hierarchy for Deterministic Wallets"
+  date: 2014-04-24
+  retrieved: 2026-12-24
+  quote: Even if both parts of the BIP will be merged at the same time, I still
+    think it should be different BIPs. Otherwise, other structure BIPs need to
+    reference to "BIP64 part 1" or something like that.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null

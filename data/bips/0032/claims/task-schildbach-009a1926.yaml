@@ -1,0 +1,25 @@
+id: task-schildbach-009a1926
+bip: 32
+kind: task
+status: addressed
+area: design
+part_of: BIP 43
+statement: Reserve purpose 0 in BIP 43 so that no BIP 43 hierarchy collides with
+  the BIP 32 default account (m/0').
+subject:
+  name: schildbach
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/94#issuecomment-52402684
+  type: github
+  title: "BIP43: Block usage 0 because it's already used in BIP32."
+  date: 2014-08-16
+  retrieved: 2026-12-24
+  quote: To prevent that from happening, I'm proposing this PR. All I want to say
+    is "please don't use purpose 0".
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null

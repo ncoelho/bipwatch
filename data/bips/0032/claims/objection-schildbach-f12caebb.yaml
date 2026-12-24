@@ -1,0 +1,25 @@
+id: objection-schildbach-f12caebb
+bip: 32
+kind: objection
+status: open
+area: writing
+statement: Resolve the confusion caused by BIP 32 keeping its wallet structure
+  section, which BIP 43 makes obsolete, for example by removing that section or
+  marking it deprecated.
+subject:
+  name: schildbach
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/61#issuecomment-44775958
+  type: github
+  title: Remove proposal for wallet structure from BIP32.
+  date: 2014-06-01
+  retrieved: 2026-12-24
+  quote: If we leave BIP32 as is, we will always have to say "BIP32 first part"
+    (accepted) and "BIP32 second part" (not accepted and obsoleted by BIP43).
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: task-bip39jp-9a9aacc2
+bip: 32
+kind: task
+status: open
+area: writing
+statement: Add a prominent link from BIP 32 to BIP 44 and recast the m/0'/0/k
+  default wallet layout as a historical side-note on what was used before BIP
+  44.
+subject:
+  name: bip39JP
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/93#issuecomment-52381481
+  type: github
+  title: Reserve coin type 2 for Litecoin (implemented in Electrum-ltc)
+  date: 2014-08-16
+  retrieved: 2026-12-24
+  quote: BIP32 should add a prominent link pointing to BIP44, and the `m/0'/0/k`
+    stuff on BIP32 should be moved to BIP44 as a "This is what people used
+    before BIP44" side-note instead
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null

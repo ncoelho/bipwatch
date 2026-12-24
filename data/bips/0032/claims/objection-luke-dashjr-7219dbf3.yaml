@@ -1,0 +1,26 @@
+id: objection-luke-dashjr-7219dbf3
+bip: 32
+kind: objection
+status: open
+area: design
+part_of: pay-to-contract bip43 application
+statement: Justify why the pay-to-contract scheme should use HD derivation at
+  all, since the final key depends on non-deterministic contract metadata, or
+  drop the dependence on BIP 32/BIP 43.
+subject:
+  name: Luke Dashjr
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/586#issuecomment-329992362
+  type: github
+  title: "BIP 175: Pay to Contract Protocol"
+  date: 2017-09-16
+  retrieved: 2026-12-24
+  quote: What is the benefit of even doing anything HD-based, since the end key
+    requires non-deterministic metadata (contracts) to find?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null

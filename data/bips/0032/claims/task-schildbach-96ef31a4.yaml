@@ -1,0 +1,26 @@
+id: task-schildbach-96ef31a4
+bip: 32
+kind: task
+status: addressed
+area: design
+statement: Decide whether to remove the wallet structure definitions from BIP 32
+  and move the "m / purpose' / *" convention into it. The thread instead put the
+  purpose level in a separate BIP 43, and BIP 32 keeps its advisory default
+  layout.
+subject:
+  name: schildbach
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/52#issuecomment-41262438
+  type: github
+  title: "introduce BIP-0064: Hierarchy for Deterministic Wallets"
+  date: 2014-04-24
+  retrieved: 2026-12-24
+  quote: we could change BIP32 in a way so that we rip out all the structural
+    definitions from it
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null
