@@ -1,0 +1,27 @@
+id: task-ashishpatelcs-bb1b28e0
+bip: 77
+kind: task
+status: open
+area: engineering
+statement: Change the rust-payjoin receiver so that it disables output
+  substitution for plaintext BIP 78 payloads rather than whenever the `v`
+  parameter is missing. Currently a v2 sender that omits `v`, as the spec
+  recommends, wrongly stops the receiver from substituting its output, including
+  on the post-quantum path.
+subject:
+  name: ashishpatelcs
+  type: person
+applies_to_version: 0.2.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2437#issuecomment-8011267504
+  type: github
+  title: "BIP 77: add optional post-quantum encryption"
+  date: 2026-12-23
+  retrieved: 2026-12-24
+  quote: the receiver reads a missing `v` as version 1 and [disables output
+    substitution for version 1]
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null

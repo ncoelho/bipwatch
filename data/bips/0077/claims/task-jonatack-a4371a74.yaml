@@ -1,0 +1,23 @@
+id: task-jonatack-a4371a74
+bip: 77
+kind: task
+status: open
+area: writing
+statement: State that key-mailbox requests MUST go through OHTTP, that an empty
+  key mailbox returns 202, and how statuses outside 2xx/4xx/5xx are handled.
+subject:
+  name: jonatack
+  type: person
+applies_to_version: 0.2.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2437#pullrequestreview-6484266997
+  type: github
+  title: "BIP 77: add optional post-quantum encryption"
+  date: 2026-12-23
+  retrieved: 2026-12-24
+  quote: State that key-mailbox requests MUST go through OHTTP.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null

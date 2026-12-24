@@ -1,0 +1,23 @@
+id: task-jonatack-0ebd95e0
+bip: 77
+kind: task
+status: open
+area: writing
+statement: Add a normative rule that implementations SHOULD still accept
+  7168-byte classic messages during the transition to 7680 bytes.
+subject:
+  name: jonatack
+  type: person
+applies_to_version: 0.2.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2437#pullrequestreview-6484266997
+  type: github
+  title: "BIP 77: add optional post-quantum encryption"
+  date: 2026-12-23
+  retrieved: 2026-12-24
+  quote: Make the 7168→7680 transition normative.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null

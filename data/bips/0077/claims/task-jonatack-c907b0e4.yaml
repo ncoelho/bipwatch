@@ -1,0 +1,24 @@
+id: task-jonatack-c907b0e4
+bip: 77
+kind: task
+status: open
+area: design
+statement: Specify what a post-quantum receiver does with a BIP 78 request,
+  preferably ignoring it and continuing to poll instead of ending the session.
+subject:
+  name: jonatack
+  type: person
+applies_to_version: 0.2.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2437#pullrequestreview-6484266997
+  type: github
+  title: "BIP 77: add optional post-quantum encryption"
+  date: 2026-12-23
+  retrieved: 2026-12-24
+  quote: The spec says such a receiver "SHOULD NOT accept" BIP 78 requests, but
+    not what happens to one.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null
