@@ -1,0 +1,16 @@
+id: ev-analysis-gmaxwell-0133ae4f
+idea: satp521d1
+kind: analysis
+note: Gregory Maxwell argues that twist security is close to irrelevant in
+  Bitcoin, and that requiring both orders to be prime could itself be a
+  potential attack vector.
+by: gmaxwell
+source:
+  url: https://delvingbitcoin.org/t/satp521d1-a-transparently-generated-replacement-for-p-521-in-hashstone-and-waystone/3997/6
+  date: 2026-12-24
+  quote: Twist security is close to irrelevant in bitcoin  as an x-only ladder is
+    only useful for ECDH
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null

@@ -1,0 +1,15 @@
+id: ev-implementation-bkeroack-2ad37d73
+idea: satp521d1
+kind: implementation
+note: bkeroack published libsatp521d1, a C library implementing satp521d1 with
+  Schnorr, MuSig2, ECDH and tweaks.
+by: bkeroack
+source:
+  url: https://delvingbitcoin.org/t/satp521d1-a-transparently-generated-replacement-for-p-521-in-hashstone-and-waystone/3997/1
+  date: 2026-12-23
+  quote: "C library with Schnorr, MuSig2, ECDH and tweaks:
+    https://github.com/epochbtc/libsatp521d1"
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null

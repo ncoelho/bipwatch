@@ -1,0 +1,15 @@
+id: ev-measurement-bkeroack-6e38f50a
+idea: satp521d1
+kind: measurement
+note: bkeroack reports that satp521d1 key parsing plus verification measures
+  4.65–5.54× a BIP340 check across four CPUs.
+by: bkeroack
+source:
+  url: https://delvingbitcoin.org/t/satp521d1-a-transparently-generated-replacement-for-p-521-in-hashstone-and-waystone/3997/1
+  date: 2026-12-23
+  quote: key parsing plus verification measures 4.65–5.54× a BIP340 check across
+    four CPUs on GitHub's runners
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null

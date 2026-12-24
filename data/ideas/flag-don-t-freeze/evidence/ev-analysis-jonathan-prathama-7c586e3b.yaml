@@ -1,0 +1,15 @@
+id: ev-analysis-jonathan-prathama-7c586e3b
+idea: flag-don-t-freeze
+kind: analysis
+note: Jonathan Prathama identifies a flaw where per-transaction flag rules make
+  a carrier input invalidate the transaction or flag its change.
+by: Jonathan Prathama
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAK7bRG-CyjFn9m6AdX3UtANQJDQsLZ7h9MPv3RP5aMnmqSa1HQ@mail.gmail.com/
+  date: 2026-12-23
+  quote: As written, rules 1 and 2 work per transaction, so a carrier input would
+    either make the transaction invalid or flag its change.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null

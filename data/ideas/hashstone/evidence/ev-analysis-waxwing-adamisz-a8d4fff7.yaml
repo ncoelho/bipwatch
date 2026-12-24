@@ -1,0 +1,15 @@
+id: ev-analysis-waxwing-adamisz-a8d4fff7
+idea: hashstone
+kind: analysis
+note: waxwing (AdamISZ) argues the draft's Joux collision-resistance rationale
+  for SHAKE256 does not apply to the Schnorr challenge hash.
+by: waxwing/ AdamISZ
+source:
+  url: https://gnusha.org/pi/bitcoindev/1b9da366-f562-4fed-b007-6ffcaaadabecn@googlegroups.com/
+  date: 2026-12-23
+  quote: With Schnorr, from the signing oracle, you always get the R, P fixed. So
+    the Joux result does not apply, I believe.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null

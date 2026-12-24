@@ -1,0 +1,20 @@
+id: ev-measurement-matt-james-8770c37a
+idea: p2mr-with-ml-dsa-slh-dsa-and-falcon
+kind: measurement
+note: Matt James independently built and tested the prototype with GCC and clang
+  and reports single-core worst-case block times for each PQ scheme against a
+  Taproot baseline.
+by: Matt James
+source:
+  url: https://gnusha.org/pi/bitcoindev/0d82ec34-face-41a0-8edc-4faf725f48fen@googlegroups.com/
+  date: 2026-12-05
+  quote: |-
+    Worst-case block bench, one core (GCC / clang):
+    - ML-DSA-44:          0.066 s / 0.060 s
+    - SLH-DSA-SHA2-128s:  0.215 s / 0.185 s
+    - Falcon-512:         0.078 s / 0.093 s
+    - Taproot baseline:   2.26 s  / 2.45 s
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null
