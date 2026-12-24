@@ -1,0 +1,22 @@
+id: stance-conicalflask-d236307f
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: conicalflask says they prefer Hashstone. They would rather have
+  advisory BIPs that encourage wallets to default to the spend paths Waystone
+  favours, plus a compliance label for wallets.
+subject:
+  name: conicalflask
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/166
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-23
+  retrieved: 2026-12-24
+  quote: As another person who prefers Hashstone
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null
