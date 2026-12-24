@@ -1,0 +1,26 @@
+id: open-question-jeremy-rubin-afae4b5b
+bip: 360
+kind: open-question
+status: open
+area: design
+part_of: ec disabling tripwire
+statement: Set the per-use validation cost of OP_UTXOEXISTS so that UTXO lookups
+  packed into the witness cannot exceed the normal worst-case lookups per block.
+  Charging 164 WU and charging 142 WU have both been suggested.
+subject:
+  name: Jeremy Rubin
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/implementing-opt-in-tripwire-via-utxo-existence-op-utxoexists-canary-outpoints/3995/1
+  type: forum
+  title: Implementing Opt-In Tripwire via UTXO Existence (`OP_UTXOEXISTS` / Canary
+    Outpoints)
+  date: 2026-12-23
+  retrieved: 2026-12-24
+  quote: Packing 36-byte outpoints in the witness allows
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-24
+  reviewed_by: null
