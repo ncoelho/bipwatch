@@ -1,0 +1,26 @@
+id: task-21fruits-e12d904f
+bip: 39
+kind: task
+status: open
+area: engineering
+part_of: shrincs key derivation
+statement: Implement and validate the HKDF-based expansion of the 48 bytes of
+  SHRINCS key material below a hardened BIP32 node derived from a BIP39 seed.
+subject:
+  name: 21Fruits
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/deriving-shrincs-keys-from-a-bip39-seed-phrase/3583/1
+  type: forum
+  title: Deriving SHRINCS keys from a BIP39 seed phrase
+  date: 2026-12-12
+  retrieved: 2026-12-25
+  quote: Expanding the 48 bytes SHRINCS needs in the same way would be an obvious
+    next step in our view. However, we have neither implemented nor validated
+    this so far.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null

@@ -1,0 +1,26 @@
+id: open-question-karmaedv-41454b73
+bip: 39
+kind: open-question
+status: open
+area: design
+part_of: 36- and 48-word mnemonic bip
+statement: Decide whether the proposed 48-word extension should offer a second
+  migration format that keeps the original 24-word checksum (variant 1), or use
+  a single format with the 16-bit checksum at the end (variant 2).
+subject:
+  name: karmaedv
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/4927d6bd-fedd-4b1c-9f74-bd087d4dbc77n@googlegroups.com/
+  type: mailing-list
+  title: "[RFC] 36- and 48-word Bitcoin wallet backups and ambiguous restores"
+  date: 2026-12-18
+  retrieved: 2026-12-25
+  quote: Would the extra eight fresh bits justify a second 48-word format, or
+    would you favour a single format with the checksum at the end?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null

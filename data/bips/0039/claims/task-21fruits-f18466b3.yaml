@@ -1,0 +1,26 @@
+id: task-21fruits-f18466b3
+bip: 39
+kind: task
+status: open
+area: design
+part_of: shrincs key derivation
+statement: Specify a standard way to deterministically derive SHRINCS key
+  material (sk_seed, sk_prf, pk_seed) from a BIP39 seed phrase, since the
+  SHRINCS spec currently leaves this to implementations.
+subject:
+  name: 21Fruits
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/deriving-shrincs-keys-from-a-bip39-seed-phrase/3583/1
+  type: forum
+  title: Deriving SHRINCS keys from a BIP39 seed phrase
+  date: 2026-12-12
+  retrieved: 2026-12-25
+  quote: As far as we understand the current SHRINCS specification, no
+    deterministic key derivation is defined so far.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null

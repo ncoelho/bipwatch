@@ -1,0 +1,27 @@
+id: open-question-brian-goss-99d9d329
+bip: 39
+kind: open-question
+status: open
+area: design
+part_of: role-encoded seed phrase format
+statement: Decide whether the role-encoded seed format should accept 236 random
+  bits, which falls short of a 128-bit post-quantum target, or keep 256 random
+  bits by storing the metadata separately or by using a 26-word phrase that
+  needs a dedicated importer.
+subject:
+  name: Brian Goss
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/CAMFE_MqQz2A0Y8WXmPqoP17s_pt-nH8rygz13uRggsjc=niFvA@mail.gmail.com/
+  type: mailing-list
+  title: Calendar-slotted stateful signing and role-encoded seed phrases for SHRINCS
+  date: 2026-12-17
+  retrieved: 2026-12-25
+  quote: "Two ways keep 256 random bits: store the metadata separately, or use a
+    26-word phrase."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null
