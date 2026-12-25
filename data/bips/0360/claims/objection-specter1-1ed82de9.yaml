@@ -1,0 +1,26 @@
+id: objection-specter1-1ed82de9
+bip: 360
+kind: objection
+status: open
+area: design
+statement: Address the concern that allowing standalone secp256k1 leaves in the
+  new P2MR output type will be seen by users as a protocol endorsement of their
+  security, so wallet developers could blame the protocol if users lose funds.
+subject:
+  name: Specter1
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/202
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-24
+  retrieved: 2026-12-25
+  quote: Wouldn't their first line of defence be that the Bitcoin protocol and
+    community explicitly chose to include it in a brand-new output type despite
+    being fully aware of the concerns surrounding its security?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null
