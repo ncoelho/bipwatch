@@ -1,0 +1,26 @@
+id: objection-junderw-d8d6ce0c
+bip: 32
+kind: objection
+status: open
+area: design
+part_of: BIP 85
+statement: Specify how BIP 85 wallets handle recovery and metadata, such as
+  which derived apps, indices and phrases were used, so that wallets
+  interoperate instead of each choosing its own approach.
+subject:
+  name: junderw
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/910#issuecomment-616112398
+  type: github
+  title: "BIP 85: Deterministic Entropy From BIP32 Keychains"
+  date: 2020-04-19
+  retrieved: 2026-12-25
+  quote: The fine details of how this protocol works and how it deals with
+    recovery need to be clear.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null

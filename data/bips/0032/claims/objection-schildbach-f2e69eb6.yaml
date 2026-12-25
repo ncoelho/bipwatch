@@ -1,0 +1,24 @@
+id: objection-schildbach-f2e69eb6
+bip: 32
+kind: objection
+status: addressed
+area: testing
+statement: Keep the existing leading-zero test vectors as regression tests
+  instead of replacing them when adding the new hardened-derivation vectors.
+subject:
+  name: schildbach
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1030#issuecomment-721621123
+  type: github
+  title: "BIP32: Modified test vectors for hardened derivation with leading zeros"
+  date: 2020-11-04
+  retrieved: 2026-12-25
+  quote: I think old test vectors should not be deleted. They are needed as
+    regression tests.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null

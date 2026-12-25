@@ -1,0 +1,27 @@
+id: objection-junderw-59390360
+bip: 32
+kind: objection
+status: open
+area: design
+part_of: BIP 85
+statement: Provide a way for wallets to tell whether an extended private key is
+  meant for BIP 85 and which of its features it uses, for example through a
+  dedicated encoding format, so that an ordinary BIP 32 key is not mistakenly
+  used.
+subject:
+  name: junderw
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/910#issuecomment-622171908
+  type: github
+  title: "BIP 85: Deterministic Entropy From BIP32 Keychains"
+  date: 2020-04-30
+  retrieved: 2026-12-25
+  quote: If someone mistakenly inserts an xprv meant for use in BIP32, there's no
+    way to tell, so continue as if it was meant for our BIP anyways.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null
