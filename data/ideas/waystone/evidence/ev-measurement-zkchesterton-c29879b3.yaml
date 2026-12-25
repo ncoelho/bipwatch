@@ -1,0 +1,15 @@
+id: ev-measurement-zkchesterton-c29879b3
+idea: waystone
+kind: measurement
+note: zkchesterton reports their own estimate that full migration under Waystone
+  would take 60% to 120% longer than under Hashstone.
+by: zkchesterton
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/201
+  date: 2026-12-24
+  quote: I have in fact, it depends heavily on assumptions for estimating behavior
+    but it comes to between 60% - 120% longer based on the numbers I came up.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null
