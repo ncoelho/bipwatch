@@ -1,0 +1,24 @@
+id: stance-xstoicunicornx-fcd37377
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: xstoicunicornx prefers having plain secp256k1 available on its own in
+  the new output type, as Hashstone allows. They say they have seen no credible
+  argument that including it makes the post-quantum future significantly less
+  secure, though they add that leaving it out would not be a dealbreaker for
+  them.
+subject:
+  name: xstoicunicornx
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/213
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-24
+  retrieved: 2026-12-25
+  quote: Or I could use it standalone, which seems like the better option.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: stance-danblitz-42d5fd67
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: Danblitz objects to allowing plain secp256k1 on its own in the new
+  output type. They argue that most users won't understand the option, will
+  choose the cheapest path, and will assume developers would not offer an
+  insecure one.
+subject:
+  name: Danblitz
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/228
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-25
+  retrieved: 2026-12-25
+  quote: most people won't even knew what standalone secp256k1 is, they will pick
+    the cheapest option, assume the devs are not insane an put an insure broken
+    option
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null

@@ -1,0 +1,29 @@
+id: stance-specter1-325b8ded
+debate: ecc-break
+approach: waystone
+stance: concept-ack
+statement: Specter1 argues that a break of secp256k1, which could cost millions
+  of careful users their funds and undermine confidence in Bitcoin, is a
+  systemic risk. They defend Waystone as the design aimed at minimising that
+  risk.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/188
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-24
+  retrieved: 2026-12-25
+  quote: >-
+    A widespread and potentially irreversible loss of confidence in Bitcoin
+    ability to secure people savings is a systemic risk in my view, regardless
+    of whether the network continues to produce valid blocks.
+
+
+    That's precisely the risk Waystone is trying to minimise.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null

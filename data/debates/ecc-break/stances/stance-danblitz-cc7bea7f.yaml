@@ -1,0 +1,26 @@
+id: stance-danblitz-cc7bea7f
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: Danblitz rejects the Hashstone camp's case. They argue that anyone
+  who distrusts the 512-bit curve should pair it with secp256k1 in a hybrid
+  where both must be broken, rather than keep secp256k1 on its own, and they
+  call ignoring that a disregard for basic security.
+subject:
+  name: Danblitz
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/219
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-24
+  retrieved: 2026-12-25
+  quote: why is so hard to put some sense in the head of hashstone crowd, is like
+    their are deaf to reason
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null

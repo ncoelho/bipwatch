@@ -1,0 +1,27 @@
+id: stance-zkchesterton-bd174fbc
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: zkchesterton argues that what Waystone prescribes, in the paternalism
+  debate over not allowing secp256k1 on its own, is far riskier. They say it
+  raises the chance of users losing coins through error and of people failing to
+  migrate in time if things go wrong.
+subject:
+  name: zkchesterton
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/192
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-24
+  retrieved: 2026-12-25
+  quote: what Waystone is prescribing is concretely far riskier both in terms of
+    people actually losing coins due to user error and in terms of people not
+    making it onto the ark in time if SHTF
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null

@@ -1,0 +1,23 @@
+id: stance-xstoicunicornx-d9a0b90b
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: xstoicunicornx defends Hashstone. They argue it handles the worst
+  case as well as Waystone, takes the threat just as seriously, and also leaves
+  room for the best case by keeping a standalone secp256k1 path.
+subject:
+  name: xstoicunicornx
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/221
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-24
+  retrieved: 2026-12-25
+  quote: Hashstone is not any less equipped to handle the worst than waystone, it
+    just leaves avenue open for the best as well.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null

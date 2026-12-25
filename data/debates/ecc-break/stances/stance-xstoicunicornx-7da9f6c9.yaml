@@ -1,0 +1,24 @@
+id: stance-xstoicunicornx-7da9f6c9
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: xstoicunicornx defends Hashstone's allowance of standalone secp256k1.
+  They argue it would not cause more standalone secp256k1 usage than Waystone,
+  and list reasons it is useful, such as securing small-value funds, speeding
+  migration and saving blockspace.
+subject:
+  name: xstoicunicornx
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/210
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-24
+  retrieved: 2026-12-25
+  quote: Its not logical to say that hashstone will cause more standalone
+    secp256k1 usage than waystone.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null

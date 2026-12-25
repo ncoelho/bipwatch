@@ -1,0 +1,23 @@
+id: stance-zkchesterton-684a4867
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: zkchesterton supports Hashstone, arguing that including standalone
+  secp256k1 (and P-521) branches makes sense with current information while
+  advising users against key reuse.
+subject:
+  name: zkchesterton
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/175
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-24
+  retrieved: 2026-12-25
+  quote: '**"Including 521r (and 256k) standalone branches makes sense with the
+    information we have today."**'
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null
