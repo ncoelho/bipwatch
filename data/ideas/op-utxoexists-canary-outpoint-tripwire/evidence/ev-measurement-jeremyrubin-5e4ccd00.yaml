@@ -1,0 +1,15 @@
+id: ev-measurement-jeremyrubin-5e4ccd00
+idea: op-utxoexists-canary-outpoint-tripwire
+kind: measurement
+note: Jeremy Rubin works out per-input witness budgets for P2MR spends and
+  proposes an OP_UTXOEXISTS charge that keeps worst-case UTXO lookups at 1x.
+by: JeremyRubin
+source:
+  url: https://delvingbitcoin.org/t/implementing-opt-in-tripwire-via-utxo-existence-op-utxoexists-canary-outpoints/3995/1
+  date: 2026-12-23
+  quote: a 1-in, 1-out P2MR spend provides **`192 WU`** at depth \(m=0\) (`142`
+    witness bytes) and **`224 WU`** at depth \(m=1\) (`174` witness bytes).
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null

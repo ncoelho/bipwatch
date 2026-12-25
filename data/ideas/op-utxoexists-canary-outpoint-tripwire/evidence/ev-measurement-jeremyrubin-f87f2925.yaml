@@ -1,0 +1,15 @@
+id: ev-measurement-jeremyrubin-f87f2925
+idea: op-utxoexists-canary-outpoint-tripwire
+kind: measurement
+note: Jeremy Rubin computes marginal weight costs, finding the annex-based
+  OP_EXISTS variant costs 42 WU per input against SCRAM's 216 + 37n WU, with
+  break-even at 44 inputs.
+by: JeremyRubin
+source:
+  url: https://delvingbitcoin.org/t/implementing-opt-in-tripwire-via-utxo-existence-op-utxoexists-canary-outpoints/3995/4
+  date: 2026-12-24
+  quote: So even in the best case for sharing, you'd need 44 inputs to break even.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null
