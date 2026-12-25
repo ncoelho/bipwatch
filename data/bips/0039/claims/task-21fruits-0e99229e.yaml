@@ -1,0 +1,24 @@
+id: task-21fruits-0e99229e
+bip: 39
+kind: task
+status: open
+area: coordination
+part_of: shrincs key derivation
+statement: Register or agree on the purpose number used for post-quantum key
+  derivation paths, since the experimental 20561' is unregistered.
+subject:
+  name: 21Fruits
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/deriving-shrincs-keys-from-a-bip39-seed-phrase/3583/1
+  type: forum
+  title: Deriving SHRINCS keys from a BIP39 seed phrase
+  date: 2026-12-12
+  retrieved: 2026-12-25
+  quote: The purpose number `20561'` we use experimentally is not registered either.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null

@@ -1,0 +1,29 @@
+id: open-question-bg002h-9726b5e2
+bip: 39
+kind: open-question
+status: open
+area: design
+part_of: role-encoded seed phrase format
+statement: Decide whether the proposed role-encoded 24-word phrase should reduce
+  random entropy to 236 bits, or keep 256 bits by storing the metadata
+  separately or by using a 26-word phrase that needs a dedicated importer beyond
+  BIP 39's 24-word limit.
+subject:
+  name: bg002h
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/shrincs-324-byte-stateful-post-quantum-signatures-with-static-backups/2158/33
+  type: forum
+  title: "SHRINCS: 324-byte stateful post-quantum signatures with static backups"
+  date: 2026-12-17
+  retrieved: 2026-12-25
+  quote: "Two ways keep 256 random bits: store the metadata separately, or use a
+    26-word phrase. Its 286 bits fit the 20 metadata bits, 256 random bits and a
+    10-bit checksum, but BIP 39 stops at 24 words, so it needs a dedicated
+    importer."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null

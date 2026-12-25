@@ -1,0 +1,25 @@
+id: task-21fruits-d2a61866
+bip: 39
+kind: task
+status: open
+area: design
+part_of: shrincs key derivation
+statement: Make the SHRINCS derivation standard state that keys restored from a
+  seed phrase restore no counter state and must sign only statelessly.
+subject:
+  name: 21Fruits
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/deriving-shrincs-keys-from-a-bip39-seed-phrase/3583/1
+  type: forum
+  title: Deriving SHRINCS keys from a BIP39 seed phrase
+  date: 2026-12-12
+  retrieved: 2026-12-25
+  quote: "A derivation standard has to reflect this: a key restored from the seed
+    phrase signs only statelessly."
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null
