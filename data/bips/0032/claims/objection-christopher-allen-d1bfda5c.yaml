@@ -1,0 +1,28 @@
+id: objection-christopher-allen-d1bfda5c
+bip: 32
+kind: objection
+status: open
+area: design
+part_of: BIP 85
+statement: Replace the approach of deriving a separate key for each BIP39 word
+  with deriving one key, turning it into new master seed entropy, and then
+  encoding that as BIP39, SLIP39, Lightning recovery or future formats.
+subject:
+  name: Christopher Allen
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/910#issuecomment-615037832
+  type: github
+  title: "BIP 85: Deterministic Entropy From BIP32 Keychains"
+  date: 2020-04-17
+  retrieved: 2026-12-25
+  quote: I'm not sure I'm comfortable with your approach of using multiple keys to
+    create each word of BIP39. Just used the derived key to create new master
+    seed that is converted to BIP39, SLIP39, Lightning recovery, future
+    encodings, etc..
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null

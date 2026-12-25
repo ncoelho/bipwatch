@@ -1,0 +1,27 @@
+id: task-sjors-provoost-95b6e2a8
+bip: 32
+kind: task
+status: addressed
+area: writing
+part_of: BIP 87
+statement: Document in BIP 87 the trade-off that, unlike the BIP48 convention,
+  it gives up the ability to recover a multisig wallet using only the mnemonics
+  and the threshold.
+subject:
+  name: Sjors Provoost
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1089#issuecomment-818081686
+  type: github
+  title: "BIP 87: Hierarchy for Deterministic Multisig Wallets"
+  date: 2021-04-12
+  retrieved: 2026-12-25
+  quote: the current "BIP48" approach has the benefit of being able to recover
+    using _only_ the mnemonics and the threshold. This BIP would drop that
+    ability. That's OK, but it's useful to point out the trade-off.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null

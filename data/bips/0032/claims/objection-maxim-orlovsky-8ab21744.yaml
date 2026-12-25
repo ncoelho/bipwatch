@@ -1,0 +1,27 @@
+id: objection-maxim-orlovsky-8ab21744
+bip: 32
+kind: objection
+status: open
+area: design
+part_of: bip32 path templates
+statement: Decide whether path template annotations should be standardized
+  fingerprint/xpub identifiers using BIP 32 encoding rather than arbitrary
+  strings.
+subject:
+  name: Maxim Orlovsky
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1025#issuecomment-782024047
+  type: github
+  title: "BIP 88: Templates for Hierarchical Deterministic derivation paths"
+  date: 2021-02-19
+  retrieved: 2026-12-25
+  quote: As for the annotations, I doubt that we need arbitrary strings. We need
+    to standardize already present `[fingerprint]` and `[xpubid]` in bitcoin
+    core
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null
