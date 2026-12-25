@@ -1,0 +1,27 @@
+id: stance-franky-af310ecd
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: Franky objects to Waystone forbidding a standalone secp256k1 leaf.
+  They suggest it could be allowed and only marked deprecated in the spec,
+  arguing bitcoin would not reasonably be blamed if some users kept using a
+  deprecated path.
+subject:
+  name: Franky
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/220
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-24
+  retrieved: 2026-12-25
+  quote: the possibility for a standalone secp256k1 leaf could exist, but it could
+    be marked deprecated in the Waystone spec. The deprecation in this case is
+    social and documentary, not consensus-enforced.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null

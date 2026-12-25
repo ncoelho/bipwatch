@@ -1,0 +1,26 @@
+id: stance-danblitz-ca05b733
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: Danblitz opposes Hashstone, arguing secp256k1 is already effectively
+  broken and that allowing it on its own offers little benefit beyond faster
+  migration for a complacent minority; users wanting secp256k1 can use it in a
+  Waystone hybrid.
+subject:
+  name: Danblitz
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/212
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-24
+  retrieved: 2026-12-25
+  quote: Hashstone makes so little sense, that I think there's so nefarious thing
+    going on behind the scenes.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null

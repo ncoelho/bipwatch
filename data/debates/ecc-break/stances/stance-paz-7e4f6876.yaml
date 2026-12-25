@@ -1,0 +1,26 @@
+id: stance-paz-7e4f6876
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: paz objects to Waystone's ban on standalone secp256k1 in the new
+  output type. They say it makes upgrading harder and more expensive before
+  P-521 and SHRINCS wallet support is ready, so many users will wait and leave
+  their public keys exposed longer.
+subject:
+  name: paz
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/245
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-24
+  retrieved: 2026-12-25
+  quote: If we ban standalone k1 in P2MR, upgrading becomes harder and more
+    expensive, especially before P-521 and SHRINCS wallet support is ready.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null

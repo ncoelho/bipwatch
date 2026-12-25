@@ -1,0 +1,25 @@
+id: stance-specter1-605bdb75
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: Specter1 disagrees with the Hashstone side. They see its unrestricted
+  individual choice, which allows plain secp256k1 on its own, as accepting more
+  systemic risk.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/178
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-24
+  retrieved: 2026-12-25
+  quote: Hashstone proponents seem willing to accept a greater degree of systemic
+    risk in exchange for unrestricted individual freedom of choice
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null

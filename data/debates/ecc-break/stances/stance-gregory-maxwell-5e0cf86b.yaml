@@ -1,0 +1,27 @@
+id: stance-gregory-maxwell-5e0cf86b
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: Gregory Maxwell objects to Waystone's rule that secp256k1 can never
+  be used alone in the new output type. They argue that leaving it out does not
+  prevent losses elsewhere and may even increase them, and that clear
+  communication, not consensus rules, is the right protection. They would use a
+  secp256k1 leaf for low-value outputs to save on fees.
+subject:
+  name: Gregory Maxwell
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/229
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-25
+  retrieved: 2026-12-25
+  quote: not having k1 here doesn't prevent people from massive losses for k1
+    elsewhere (and may even increase it in total terms)
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null

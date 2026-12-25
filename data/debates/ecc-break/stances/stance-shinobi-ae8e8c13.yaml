@@ -1,0 +1,25 @@
+id: stance-shinobi-ae8e8c13
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: shinobi counts themselves among Hashstone's proponents. They argue
+  that with a SHRINCS backup, coins at rest stay safe and users can change
+  wallet policies without forcing ecosystem-wide migrations. They also say
+  wallet makers will be pressured not to push users into secp256k1-only
+  defaults.
+subject:
+  name: shinobi
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/193
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-24
+  retrieved: 2026-12-25
+  quote: The entire rational of this model, is with a SHRINCS back up, there is no
+    need to migrate like we have now.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null

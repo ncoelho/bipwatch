@@ -1,0 +1,27 @@
+id: stance-specter1-338ca760
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: Specter1 objects to allowing plain secp256k1 on its own in the new
+  output type. They argue that ordinary users, offered a cheaper standalone
+  secp256k1 option in a security-upgrade address type, will wrongly assume it is
+  safe, and that a resulting large theft would damage confidence in Bitcoin.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/218
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-24
+  retrieved: 2026-12-25
+  quote: How many users will reasonably assume that if both the Bitcoin protocol
+    and their wallet explicitly support that option as part of a security
+    upgrade, it's sufficiently safe for them to use?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null

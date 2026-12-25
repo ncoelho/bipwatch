@@ -1,0 +1,26 @@
+id: stance-danblitz-35896646
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: Danblitz objects to Hashstone's approach of keeping plain secp256k1
+  usable on its own. They argue that with so much at stake one should assume the
+  worst, and they call the secp256k1 option the risky, unsafe one, given
+  warnings that it may have been weakened.
+subject:
+  name: Danblitz
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/214
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-24
+  retrieved: 2026-12-25
+  quote: Yeah, we are in speculation land, and the rule of thumb, with so much at
+    stake, assume the worst, not the best how hashstone people do.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null

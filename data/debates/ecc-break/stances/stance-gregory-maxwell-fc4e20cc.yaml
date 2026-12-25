@@ -1,0 +1,28 @@
+id: stance-gregory-maxwell-fc4e20cc
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: Gregory Maxwell opposes Waystone because it ties the protection of
+  the new output type to the rule that secp256k1 is never allowed on its own.
+  Maxwell argues this makes a must-use fix carry a restriction on how people may
+  spend, and says the complaint would go away if users could choose an output
+  type that does not tie the restriction to the protection.
+subject:
+  name: Gregory Maxwell
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/216
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-24
+  retrieved: 2026-12-25
+  quote: I think packing what is effectively a must-use fix (to avoid losing funds
+    in forks  if nothing else!) with it significantly undermines the position
+    that it's optional or only something new.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null

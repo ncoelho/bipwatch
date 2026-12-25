@@ -1,0 +1,27 @@
+id: stance-specter1-baa4d340
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: Specter1 objects to allowing standalone secp256k1 in the new output
+  type. Their concern is that if users later lose funds, wallets could blame the
+  protocol for including it despite known security concerns, and ordinary users
+  would read its inclusion as an endorsement.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/202
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-24
+  retrieved: 2026-12-25
+  quote: Wouldn't their first line of defence be that the Bitcoin protocol and
+    community explicitly chose to include it in a brand-new output type despite
+    being fully aware of the concerns surrounding its security?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: stance-xstoicunicornx-9cbce893
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: xstoicunicornx objects to Waystone forbidding standalone secp256k1 in
+  the new output type. They acknowledge Waystone's concerns are credible but
+  argue that policing this at the consensus level is strictly worse, and that
+  wallets can easily be audited instead.
+subject:
+  name: xstoicunicornx
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/210
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-24
+  retrieved: 2026-12-25
+  quote: attempting to police at the consensus level is still strictly a worse option.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null

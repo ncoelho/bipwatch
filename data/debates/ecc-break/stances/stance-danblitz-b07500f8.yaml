@@ -1,0 +1,24 @@
+id: stance-danblitz-b07500f8
+debate: ecc-break
+approach: waystone
+stance: concept-ack
+statement: Danblitz backs Waystone's approach of adding secp256k1 only as a
+  hybrid with P-521, so that both curves would have to be broken. They say low
+  fees make the cost no argument against it, and that this is what they will
+  use.
+subject:
+  name: Danblitz
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/219
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-24
+  retrieved: 2026-12-25
+  quote: Fine you don't trust 512, use it in a hybrid with 256 where both have to
+    be broken
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null

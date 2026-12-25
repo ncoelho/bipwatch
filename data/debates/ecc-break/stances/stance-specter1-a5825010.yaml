@@ -1,0 +1,27 @@
+id: stance-specter1-a5825010
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: Specter1 objects to allowing standalone secp256k1 in the new output
+  type. They argue it would rely on millions of users and every wallet handling
+  address reuse and xpub privacy correctly, with possibly only a year to get
+  this right.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/196
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-24
+  retrieved: 2026-12-25
+  quote: What I struggle to understand is why we would go out of our way to
+    include standalone secp256k1 in a new output type, only to then spend years
+    policing how wallets offer it to their users?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: stance-danblitz-5f4bbcfb
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: Danblitz argues against allowing standalone secp256k1 in the new
+  output type now. They say that if their caution proves right and it was
+  allowed, the result could be catastrophic, with people losing savings. If it
+  proves unnecessary, standalone secp256k1 can be added later with a soft fork.
+subject:
+  name: Danblitz
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/223
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-24
+  retrieved: 2026-12-25
+  quote: I think I'm just right, because if I'm proven right, the risk are
+    catrostrofal, many people might lose their savings, while if you are proven
+    right, it can be fixed with a soft fork to add standalone lib256.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null

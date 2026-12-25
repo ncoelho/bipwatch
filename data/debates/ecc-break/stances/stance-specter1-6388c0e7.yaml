@@ -1,0 +1,23 @@
+id: stance-specter1-6388c0e7
+debate: ecc-break
+approach: waystone
+stance: concept-ack
+statement: Specter1 counts themself among Waystone's supporters. They describe
+  it as keeping as much individual freedom as possible without compromising the
+  security of the ecosystem as a whole.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/178
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-24
+  retrieved: 2026-12-25
+  quote: Waystone proponents want to preserve as much individual freedom as
+    possible without compromising the security of the ecosystem as a whole.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null

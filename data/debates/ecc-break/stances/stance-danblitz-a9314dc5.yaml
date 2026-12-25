@@ -1,0 +1,27 @@
+id: stance-danblitz-a9314dc5
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: Danblitz objects to allowing plain secp256k1 on its own in the new
+  output type. They argue that users will assume the new Merkle-based address
+  type is the secure, quantum-safe one, so offering an insecure primitive in it
+  would be gross negligence and would make the protocol itself at fault.
+subject:
+  name: Danblitz
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/217
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-24
+  retrieved: 2026-12-25
+  quote: They will know the Merkle one is the secure/quantum one, because the devs
+    are not fucking insane to put forward an insecure option, except that their
+    are, some of them at least.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null

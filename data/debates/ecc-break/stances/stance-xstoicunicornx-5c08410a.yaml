@@ -1,0 +1,24 @@
+id: stance-xstoicunicornx-5c08410a
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: xstoicunicornx defends Hashstone allowing plain secp256k1 on its own.
+  They argue that users who would rely only on secp256k1 would not have migrated
+  under Waystone anyway, and that Hashstone at least lets them hide behind a
+  hash, which improves the security of the system.
+subject:
+  name: xstoicunicornx
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/226
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-24
+  retrieved: 2026-12-25
+  quote: If anything, hashstone gives these reckless users at least one more way
+    to hide behind a hash which increases the security of the bitcoin system.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null

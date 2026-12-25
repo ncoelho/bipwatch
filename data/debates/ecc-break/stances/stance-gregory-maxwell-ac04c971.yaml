@@ -1,0 +1,27 @@
+id: stance-gregory-maxwell-ac04c971
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: Gregory Maxwell argues against forbidding plain secp256k1 on its own
+  in the new output type. If the claimed attack stays infeasible in concrete
+  terms, restricting it in fee-sensitive uses would be a serious mistake, like
+  cutting the block size while adding node costs and ecosystem disruption.
+subject:
+  name: Gregory Maxwell
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/249
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-24
+  retrieved: 2026-12-25
+  quote: If it turns out that the concrete costs of the attack make it unfeasible
+    and these costs remain durable to further analysis it would be a serious
+    mistake to restrict the cryptosystem use in fee sensitive applications
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null
