@@ -1,0 +1,28 @@
+id: task-minikwave-dbabdeb6
+bip: 360
+kind: task
+status: open
+area: testing
+part_of: scoped authorization delegation
+statement: Add regression tests to test_delegation.py that replay the BIP 360
+  structural spending vectors (valid groups and invalid control-block, witness
+  and annex cases) so the delegation model's 'every depth, including depth zero'
+  rule is covered.
+subject:
+  name: minikwave
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2435#issuecomment-8026308018
+  type: github
+  title: "BIP Draft: Scoped Authorization Delegation for P2MR"
+  date: 2026-12-24
+  retrieved: 2026-12-25
+  quote: I would be happy to send a small PR to `test_delegation.py` that replays
+    these structural cases alongside the one-item, 2-element-annex, depth-129
+    and cleared-low-bit cases
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null
