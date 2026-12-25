@@ -1,0 +1,26 @@
+id: stance-hunter-beast-f371824a
+bip: 360
+kind: stance
+stance: ack
+scope: implementation
+change:
+  url: https://github.com/bitcoin/bips/pull/2430
+  title: "bip360: harden p2mr.py structure checks and empty expectations"
+statement: Hunter Beast approved the pull request that hardens the structure
+  checks and empty-expectation handling in the BIP 360 p2mr.py reference script.
+subject:
+  name: Hunter Beast
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2430#issuecomment-8049885467
+  type: github
+  title: "bip360: harden p2mr.py structure checks and empty expectations"
+  date: 2026-12-24
+  retrieved: 2026-12-25
+  quote: ACK 09ad1277e0b249920182925cfd5d3cf91d4c381c
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-25
+  reviewed_by: null
