@@ -4,7 +4,7 @@ id: x-btcmcboatface
 debate: ecc-break
 approach: hashstone
 handle: "BTCMcBoatface"
-name: "Boatface ⚡️🥖"
+name: "Boatface #️⃣🪨"
 avatar: "https://pbs.twimg.com/profile_images/1962712199564247040/2dhJ2FO6_normal.jpg"
 post:
   url: "https://x.com/BTCMcBoatface/status/2135109348569555070"
@@ -13,5 +13,5 @@ post:
 provenance:
   method: x-post
   submitted_at: "2026-12-21T20:26:13Z"
-  checked_at: "2026-12-21T20:26:13Z"
+  checked_at: "2026-12-25T04:42:56Z"
   reviewed_by: null
