@@ -1,0 +1,25 @@
+id: stance-hugomofn-365dfd77
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: hugomofn objects to Waystone's rule that secp256k1 can never be used
+  alone in the new output type. They argue that fee-sensitive users would stay
+  on SegWit or Taproot with no fallback at all, and that protocol developers
+  have no right to impose a blanket ban.
+subject:
+  name: hugomofn
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/249
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-26
+  retrieved: 2026-12-26
+  quote: Banning the k1 branch in P2MR actually backfires on this group.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-26
+  reviewed_by: null

@@ -1,0 +1,25 @@
+id: stance-hugomofn-c9686a03
+debate: ecc-break
+approach: waystone
+stance: needs-research
+statement: hugomofn thinks that moving to the NIST P-521 curve in Waystone gives
+  up the isolation secp256k1 has from mainstream systems, which are attractive
+  targets for states. They doubt this trade-off has been weighed enough and
+  suggest offering one NIST and one non-NIST curve as a middle ground.
+subject:
+  name: hugomofn
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/248
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-26
+  retrieved: 2026-12-26
+  quote: Moving to a NIST curve means giving up the isolation secp256k1 currently
+    provides from mainstream systems, and I'm not sure enough people have
+    weighed that trade-off.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-26
+  reviewed_by: null

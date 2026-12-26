@@ -1,0 +1,26 @@
+id: stance-franky-790457ed
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: Franky argues against Waystone's ban on standalone secp256k1 in the
+  new output type. In Franky's view, users can understand that cheaper
+  signatures buy less security, and the ban would not stop wallets from offering
+  an insecure cheap option anyway, since P2TR stays available.
+subject:
+  name: Franky
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/231
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-25
+  retrieved: 2026-12-26
+  quote: disallowing users to use a standalone secp256k1 branch in combination
+    with other branches in P2MR will not prevent the scneario
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-26
+  reviewed_by: null

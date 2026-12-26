@@ -1,0 +1,28 @@
+id: stance-specter1-e17cd996
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: Specter1 objects to allowing plain secp256k1 on its own in the new
+  output type. They argue that the uncertainty about secp256k1 is the reason for
+  the upgrade, that wallet defaults could lead millions of small holders to
+  choose it, and that the new output type should have a collective minimum
+  security standard instead.
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/247
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-26
+  retrieved: 2026-12-26
+  quote: The very reason we're discussing this upgrade with such urgency is the
+    uncertainty surrounding secp256k1. Yet we're considering carrying it over
+    into the new output type as the cheapest standalone signing option.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-26
+  reviewed_by: null

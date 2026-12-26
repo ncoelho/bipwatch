@@ -1,0 +1,26 @@
+id: stance-hugomofn-0d371772
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: hugomofn objects to Waystone banning a secp256k1-only spend path at
+  the consensus layer. They argue that users mostly follow wallet defaults, that
+  wallets can warn about trade-offs, and that consensus should not pre-make
+  choices for users.
+subject:
+  name: hugomofn
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/243
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-25
+  retrieved: 2026-12-26
+  quote: Why not let the market discipline bad choices, by users and wallets
+    alike, instead of pre-emptively banning options at the consensus layer?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-26
+  reviewed_by: null
