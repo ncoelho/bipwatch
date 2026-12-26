@@ -1,0 +1,24 @@
+id: task-aneesh-karve-0fd66894
+bip: 32
+kind: task
+status: addressed
+area: design
+part_of: BIP 85
+statement: Choose an application number above 1024 for the BIP 85 Nostr
+  application instead of 86'.
+subject:
+  name: Aneesh Karve
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2126#issuecomment-4416025288
+  type: github
+  title: "BIP85: add Nostr application"
+  date: 2026-05-10
+  retrieved: 2026-12-26
+  quote: I would prefer numbers larger than 1024, as we are already up to BIP-446
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-26
+  reviewed_by: null

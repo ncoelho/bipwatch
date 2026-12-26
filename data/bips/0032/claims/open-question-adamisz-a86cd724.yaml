@@ -1,0 +1,29 @@
+id: open-question-adamisz-a86cd724
+bip: 32
+kind: open-question
+status: open
+area: design
+part_of: BIP 46
+statement: Decide whether BIP 46 should depend on wallet descriptors being able
+  to express the timelocked fidelity-bond scriptPubKey, or keep a rigidly
+  defined set of timelocks and BIP32 derivations tied to JoinMarket's
+  implementation.
+subject:
+  name: AdamISZ
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1599#issuecomment-2152968427
+  type: github
+  title: "bip-0046: Address Scheme for Timelocked Fidelity Bonds"
+  date: 2024-06-06
+  retrieved: 2026-12-26
+  quote: why can't there be the facility within a wallet descriptor to just
+    specify the custom scriptPubKey? If it *will* be possible, then maybe we
+    need to wait for that, if it *won't* be possible, then, I guess ignore this
+    whole line of thinking
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-26
+  reviewed_by: null

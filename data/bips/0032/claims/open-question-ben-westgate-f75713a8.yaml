@@ -1,0 +1,26 @@
+id: open-question-ben-westgate-f75713a8
+bip: 32
+kind: open-question
+status: open
+area: design
+part_of: bech32 key encoding format
+statement: Decide whether the codex32 extended key encoding should include a
+  65th byte (zero for private keys) so that private and public key strings have
+  the same byte length.
+subject:
+  name: Ben Westgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040#issuecomment-3586804792
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2025-11-27
+  retrieved: 2026-12-26
+  quote: Does your format need a 65th byte for the public key that is zero when
+    encoding private keys?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-26
+  reviewed_by: null

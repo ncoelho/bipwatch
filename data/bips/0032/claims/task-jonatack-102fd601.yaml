@@ -1,0 +1,24 @@
+id: task-jonatack-102fd601
+bip: 32
+kind: task
+status: addressed
+area: review
+statement: Have Pieter Wuille review the amendment stating that
+  Base58Check-encoded extended keys are always 111 characters, since BIP 32 is
+  Final.
+subject:
+  name: jonatack
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1584#issuecomment-2087493084
+  type: github
+  title: "BIP32 amendment: base58chk-encoded extended keys are always 111 chars"
+  date: 2024-04-30
+  retrieved: 2026-12-26
+  quote: Pinging @sipa for feedback.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-26
+  reviewed_by: null
