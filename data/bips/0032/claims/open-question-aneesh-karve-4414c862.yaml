@@ -1,0 +1,26 @@
+id: open-question-aneesh-karve-4414c862
+bip: 32
+kind: open-question
+status: addressed
+area: design
+part_of: BIP 85
+statement: Explain what a dedicated BIP 85 Nostr application provides beyond
+  assigning an index under the existing BIP32 or BIP39 BIP 85 applications to
+  derive Nostr keys.
+subject:
+  name: Aneesh Karve
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2126#issuecomment-4101619412
+  type: github
+  title: "BIP85: add Nostr application"
+  date: 2026-03-21
+  retrieved: 2026-12-26
+  quote: What is missing if one just assigns an integer key index for either app
+    as their nostr index and then derives the nsec and npub?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-26
+  reviewed_by: null

@@ -1,0 +1,28 @@
+id: open-question-ben-westgate-7777cbc7
+bip: 32
+kind: open-question
+status: open
+area: design
+part_of: BIP 85
+statement: "Decide how the BIP 85 codex32 application sets the 4-character
+  identifier: from the 20 most significant bits of the master pubkey fingerprint
+  (perhaps only for ms10 secrets), or encoded into the child index derivation
+  level."
+subject:
+  name: Ben Westgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1958#issuecomment-3572480464
+  type: github
+  title: "BIP85: Add codex32 as application 93'"
+  date: 2025-11-24
+  retrieved: 2026-12-26
+  quote: Since only `hrp = "ms"` secrets represent a BIP-0032 master seed with an
+    associated master key pair and master pubkey fingerprint perhaps we drop the
+    fingerprint default?  Or (my preference) use it only in the `ms10` case?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-26
+  reviewed_by: null

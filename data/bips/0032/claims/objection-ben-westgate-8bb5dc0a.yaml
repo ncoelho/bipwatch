@@ -1,0 +1,26 @@
+id: objection-ben-westgate-8bb5dc0a
+bip: 32
+kind: objection
+status: open
+area: design
+part_of: bech32 key encoding format
+statement: Add testnet/mainnet separation to the codex32 extended key encoding
+  so users can tell whether a key controls real funds.
+subject:
+  name: Ben Westgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2040#issuecomment-3586804792
+  type: github
+  title: "BIP93: Generalize codex32 format for any hrp and fix typos"
+  date: 2025-11-27
+  retrieved: 2026-12-26
+  quote: Yes, this is a huge regression from the current bip32 extended key format
+    we want to upgrade. Mostly that I can't tell by looking at the descriptor if
+    it's for real funds or not.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-26
+  reviewed_by: null

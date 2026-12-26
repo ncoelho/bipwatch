@@ -1,0 +1,26 @@
+id: task-aneesh-karve-539e7c67
+bip: 32
+kind: task
+status: open
+area: design
+part_of: BIP 85
+statement: Choose a higher application number for the BIP 85 Nostr application
+  (e.g. one derived from the letters of 'nostr') to avoid collisions and leave
+  room for BIPs.
+subject:
+  name: Aneesh Karve
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2126#issuecomment-4101619412
+  type: github
+  title: "BIP85: add Nostr application"
+  date: 2026-03-21
+  retrieved: 2026-12-26
+  quote: Higher app numbers are better (less collisions, higher = later, saves
+    room for BIPs) so I'd recommend one number per letter of nostr
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-26
+  reviewed_by: null

@@ -1,0 +1,30 @@
+id: task-ben-westgate-4258a5cd
+bip: 32
+kind: task
+status: open
+area: writing
+part_of: BIP 93
+statement: Restructure the BIP 93 specification to first define the general
+  codex32 checksummed format, including checksums for non-"ms" human-readable
+  parts, and then define the codex32 encoding of BIP 32 master seeds on top of
+  it.
+subject:
+  name: Ben Westgate
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2023#issuecomment-3560984664
+  type: github
+  title: "BIP93: correct threshold range"
+  date: 2025-11-21
+  retrieved: 2026-12-26
+  quote: Other applications
+    ([CLN](https://docs.corelightning.org/reference/exposesecret),
+    [SLIP-0173](https://github.com/satoshilabs/slips/blob/master/slip-0173.md#uses-of-codex32))
+    are citing BIP-93 even though it does not explain how to calculate checksums
+    for non-"MS" codex32 strings.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-26
+  reviewed_by: null
