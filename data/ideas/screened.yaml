@@ -367,6 +367,11 @@ threads:
     checked: 2026-12-15
     verdict: idea
     idea: shrincs-subaccounts-after-a-seed-restore
+  - url: https://delvingbitcoin.org/t/shrinics-signing-performance-on-hardware-wallets/3809/1
+    title: SHRINICS Signing Performance on Hardware Wallets
+    reason: FoundationKen reports benchmark results for SLH-DSA/SHRINCS signing on a hardware wallet; it is a measurement, not a proposal.
+    checked: 2026-12-26
+    verdict: not-idea
   - url: https://delvingbitcoin.org/t/silent-payments-coinbase/2833/1
     title: Silent Payments coinbase
     reason: Proposes a new convention adapting BIP 352 Silent Payments to coinbase payouts, which no numbered BIP specifies.
