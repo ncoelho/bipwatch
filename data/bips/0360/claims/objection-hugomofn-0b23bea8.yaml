@@ -1,0 +1,27 @@
+id: objection-hugomofn-0b23bea8
+bip: 360
+kind: objection
+status: open
+area: design
+part_of: waystone
+statement: Address the objection that Waystone gives fee-sensitive and cautious
+  users no standalone secp256k1 path in P2MR with a SHRINCS fallback. It forces
+  them onto P-521 alone or a secp256k1+P-521 hybrid (about 15-40% higher fees)
+  or leaves them on legacy outputs, slowing migration to P2MR.
+subject:
+  name: hugomofn
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/263
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-26
+  retrieved: 2026-12-27
+  quote: Under Waystone, those users are left stuck on legacy addresses without a
+    SHRINCS fallback as a last resort, slowing down migration to P2MR overall.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-27
+  reviewed_by: null
