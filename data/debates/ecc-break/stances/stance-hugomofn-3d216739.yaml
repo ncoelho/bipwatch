@@ -1,0 +1,26 @@
+id: stance-hugomofn-3d216739
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: hugomofn rejects the rationale behind Waystone's ban on standalone
+  secp256k1. They argue that few high-value coins would be at risk, that Bitcoin
+  can recover from a loss of confidence as gold has, and that users should be
+  given options and left to the market.
+subject:
+  name: hugomofn
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/271
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-27
+  retrieved: 2026-12-27
+  quote: The narrative that Bitcoin is inherently insecure because it allowed
+    standalone secp256k1 doesn't hold up.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-27
+  reviewed_by: null

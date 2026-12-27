@@ -1,0 +1,25 @@
+id: stance-rgrant-6e13fd8e
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: rgrant defends Hashstone's lone secp256k1 spend path. They argue that
+  the signing branch is chosen, reversibly, at spending time rather than when
+  the address is created, so the option only looks like permanent risk if one
+  wrongly assumes the choice is fixed up front.
+subject:
+  name: rgrant
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/250
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-26
+  retrieved: 2026-12-27
+  quote: If you believed that you had to pick your signature method ahead of time,
+    then the Hashstone option that allows lone secp256k1 signatures would look
+    like it was adding permenent risk to Bitcoin's ecosystem.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-27
+  reviewed_by: null

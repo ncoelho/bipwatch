@@ -1,0 +1,27 @@
+id: stance-ekzyis-e2aad02b
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: ekzyis previously supported Hashstone but now thinks a standalone
+  secp256k1 leaf should be left out for now. Their reasoning is that it can be
+  added later but not removed, and that secp256k1 should be treated as
+  unsuitable on its own until more is known.
+subject:
+  name: ekzyis
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/251
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-26
+  retrieved: 2026-12-27
+  quote: until we know more, it is reasonable to not include it *for now*. It is
+    possible to include it later, but we won't be able to remove it when we know
+    more.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-27
+  reviewed_by: null

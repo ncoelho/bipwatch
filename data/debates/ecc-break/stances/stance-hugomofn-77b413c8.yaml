@@ -1,0 +1,24 @@
+id: stance-hugomofn-77b413c8
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: hugomofn favors Hashstone because it lets users keep a cheap
+  standalone secp256k1 path in P2MR with an optional post-quantum fallback. They
+  say this avoids extra signature cost and the day-one risk of new P-521 code.
+subject:
+  name: hugomofn
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/263
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-26
+  retrieved: 2026-12-27
+  quote: With Hashstone, these users can move to standalone secp256k1 in P2MR with
+    an optional PQ fallback, avoiding that extra signature overhead in the
+    normal case.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-27
+  reviewed_by: null

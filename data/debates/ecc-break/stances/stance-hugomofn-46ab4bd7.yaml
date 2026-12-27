@@ -1,0 +1,26 @@
+id: stance-hugomofn-46ab4bd7
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: hugomofn objects to Waystone's ban on standalone secp256k1 in the new
+  output type. They argue that fee-sensitive users, and users wary of new P-521
+  code, would be pushed to pay for P-521 or stay on legacy addresses with no
+  SHRINCS fallback, slowing migration.
+subject:
+  name: hugomofn
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/263
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-26
+  retrieved: 2026-12-27
+  quote: Under Waystone, those users are left stuck on legacy addresses without a
+    SHRINCS fallback as a last resort, slowing down migration to P2MR overall.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-27
+  reviewed_by: null

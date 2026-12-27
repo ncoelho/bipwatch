@@ -1,0 +1,23 @@
+id: stance-danblitz-be7d29a4
+debate: ecc-break
+approach: waystone
+stance: concept-ack
+statement: Danblitz argues for Waystone, putting safety first and noting that
+  fees are too low for network health anyway. Danblitz also says activating a
+  fork in January matters most.
+subject:
+  name: Danblitz
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/252
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-26
+  retrieved: 2026-12-27
+  quote: While I argue for Waystone because safety first and fees are to low
+    anyway for the network health
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-27
+  reviewed_by: null

@@ -1,0 +1,24 @@
+id: stance-ekzyis-74280da6
+debate: ecc-break
+approach: waystone
+stance: concept-ack
+statement: ekzyis backs Waystone so the migration is not blocked over a detail,
+  and finds a P-521 + secp256k1 spend path good enough. They suggest discussing
+  a standalone secp256k1 leaf only afterwards.
+subject:
+  name: ekzyis
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/251
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-26
+  retrieved: 2026-12-27
+  quote: Can we get it behind Waystone and then discuss whether we should add a
+    standalone secp256k1 leaf, so that we don't block an important migration
+    over a detail? I think a spend path with P-521 + secp256k1 is good enough.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-27
+  reviewed_by: null

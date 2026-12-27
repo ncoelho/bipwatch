@@ -1,0 +1,23 @@
+id: stance-unetworkingab-e7eb609d
+debate: ecc-break
+approach: waystone
+stance: concept-ack
+statement: uNetworkingAB proposes activating Waystone as the first upgrade,
+  calling this a reasonable compromise while information about a suspected
+  weakening of secp256k1 is awaited.
+subject:
+  name: uNetworkingAB
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/255
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-27
+  retrieved: 2026-12-27
+  quote: Don't you think a reasonable compromise could be to allow Waystone as
+    first upgrade
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-27
+  reviewed_by: null

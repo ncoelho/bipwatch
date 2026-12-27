@@ -1,0 +1,26 @@
+id: stance-dbcpcbla-64734201
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: dbcpcbla argues against Hashstone's case for a plain secp256k1 path
+  in the new output type. Fee-sensitive, frequently spent coins already absorb
+  fee swings, can stay in P2TR and migrate last, and Hashstone's P2MR adds fee
+  overhead over P2TR anyway.
+subject:
+  name: dbcpcbla
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/265
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-26
+  retrieved: 2026-12-27
+  quote: Hashstone itself adds a fee overhead for the P2MR vs P2TR. If you're a
+    fee-sensitive UTXO, why pay that?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-27
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: stance-unetworkingab-1291b077
+debate: ecc-break
+approach: hashstone
+stance: conditional
+condition: Only as a later add-on to Waystone, once information about the
+  suspected weakening of secp256k1 shows it is not detrimental.
+parts:
+  - standalone-secp
+statement: uNetworkingAB would add standalone secp256k1 to the new output type
+  later, making Hashstone an add-on to Waystone, but only if information about
+  the suspected weakening of secp256k1 turns out not to be detrimental.
+subject:
+  name: uNetworkingAB
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/255
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-27
+  retrieved: 2026-12-27
+  quote: if that information is not detrimental, aim to add back standalone
+    secp256k1 to bc1z wallets
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-27
+  reviewed_by: null

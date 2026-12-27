@@ -1,0 +1,27 @@
+id: stance-hugomofn-f63c826d
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: hugomofn objects to Waystone not allowing a plain secp256k1 path.
+  They argue that fee-sensitive users want a cheap spend with only a SHRINCS
+  fallback, rather than being forced onto standalone P-521 or a secp256k1 +
+  P-521 hybrid, whose extra signature weight hurts more during fee spikes.
+subject:
+  name: hugomofn
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/267
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-27
+  retrieved: 2026-12-27
+  quote: Paying a modest overhead to get P2MR + a SHRINCS fallback is a very
+    different trade-off than being forced onto standalone P-521 or a secp256k1 +
+    P-521 hybrid.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-27
+  reviewed_by: null

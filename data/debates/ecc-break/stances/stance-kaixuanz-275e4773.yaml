@@ -1,0 +1,24 @@
+id: stance-kaixuanz-275e4773
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: KaixuanZ prefers leaving out a standalone secp256k1 spending path for
+  now, as Hashstone allows, and discussing it later once more is known about
+  weaknesses in 256-bit elliptic curves.
+subject:
+  name: KaixuanZ
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/253
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-26
+  retrieved: 2026-12-27
+  quote: discuss adding an ECC256 only spending path when we have more information
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-27
+  reviewed_by: null

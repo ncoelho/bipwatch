@@ -1,0 +1,24 @@
+id: stance-sohibit-3d3a6603
+debate: ecc-break
+approach: waystone
+stance: concept-ack
+statement: sohibit backs the ideas behind Waystone, arguing that keeping
+  secp256k1 usable on its own looks unserious to outsiders and would damage
+  bitcoin's reputation.
+subject:
+  name: sohibit
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/253
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-26
+  retrieved: 2026-12-27
+  quote: I buy into the ideas of Waystone myself, as I find the optics of keeping
+    256k1 deeply unserious through the lens of everyone but bitcoins little
+    group.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-27
+  reviewed_by: null
