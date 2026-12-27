@@ -1,0 +1,26 @@
+id: stance-reardencode-1f93270b
+bip: 448
+kind: stance
+stance: concept-ack
+scope: proposal
+statement: reardencode advocates pursuing BIP 448 together with BIP 443, arguing
+  it is time to resume solving real problems in consensus so that people can
+  protect themselves in a variety of possible futures.
+subject:
+  name: reardencode
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/case-for-vault-in-the-post-quantum-migration-era/4041/2
+  type: forum
+  title: Case for VAULT in the Post-Quantum migration era
+  date: 2026-12-26
+  retrieved: 2026-12-27
+  quote: BIP448+443. the time has come to actually resume solving real problems in
+    consensus so that people can protect themselves in a variety of possible
+    futures.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-27
+  reviewed_by: null
