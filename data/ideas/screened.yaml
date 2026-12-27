@@ -77,6 +77,12 @@ threads:
     checked: 2026-12-14
     verdict: idea
     idea: block-wide-pq-signature-aggregation
+  - url: https://delvingbitcoin.org/t/case-for-vault-in-the-post-quantum-migration-era/4041/1
+    title: Case for VAULT in the Post-Quantum migration era
+    reason: The thread argues for reconsidering BIP 345 (OP_VAULT) as a covenant to deploy alongside a post-quantum signature scheme, in place of Tripwire designs.
+    checked: 2026-12-27
+    verdict: numbered
+    bip: 345
   - url: https://delvingbitcoin.org/t/comparing-bitcoin-covenant-proposals-for-vaults/2877/1
     title: Comparing Bitcoin Covenant Proposals for Vaults
     reason: A comparative research report on covenant-based vault constructions, with no new proposal of its own.
@@ -286,6 +292,12 @@ threads:
     checked: 2026-12-14
     verdict: idea
     idea: qcap-quantum-canary-address-generation
+  - url: https://delvingbitcoin.org/t/qsecp512k1-a-512-bit-alternative-to-p-521-for-bitcoin/4040/1
+    title: "Qsecp512k1: A 512-bit alternative to P-521 for Bitcoin"
+    reason: Proposes a specific new 512-bit curve with Schnorr512 as the larger-curve option in place of P-521, which no numbered BIP specifies.
+    checked: 2026-12-27
+    verdict: idea
+    idea: qsecp512k1
   - url: https://delvingbitcoin.org/t/quality-assurance-in-bitcoins-post-quantum-efforts/3709/1
     title: Quality Assurance in Bitcoin's Post-Quantum Efforts
     reason: The post outlines testing and quality-assurance directions for the post-quantum upgrade and invites discussion. It proposes no protocol change or convention.

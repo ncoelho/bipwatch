@@ -1,0 +1,16 @@
+id: ev-analysis-kryptomacht-cfa16d62
+idea: qsecp512k1
+kind: analysis
+note: kryptomacht says the release includes formal Lean 4 proofs and
+  mathematical certificates, though no independent implementation audit has been
+  done.
+by: kryptomacht
+source:
+  url: https://delvingbitcoin.org/t/qsecp512k1-a-512-bit-alternative-to-p-521-for-bitcoin/4040/1
+  date: 2026-12-26
+  quote: The mathematical proofs are publicly verifiable, although an independent
+    implementation security audit remains outstanding.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-27
+  reviewed_by: null

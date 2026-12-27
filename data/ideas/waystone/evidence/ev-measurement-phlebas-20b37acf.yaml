@@ -1,0 +1,15 @@
+id: ev-measurement-phlebas-20b37acf
+idea: waystone
+kind: measurement
+note: Phlebas works out that a P2MR spend using P-521 under Waystone costs about
+  19% more than the same spend using secp256k1 at the same fee rate.
+by: Phlebas
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/251
+  date: 2026-12-26
+  quote: If a P2MR spend costs $100 using secp256k1, the same spend at the same
+    fee rate costs about $119 using P521.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-27
+  reviewed_by: null
