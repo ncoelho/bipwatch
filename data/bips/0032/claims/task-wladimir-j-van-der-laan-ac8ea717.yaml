@@ -1,0 +1,27 @@
+id: task-wladimir-j-van-der-laan-ac8ea717
+bip: 32
+kind: task
+status: open
+area: writing
+statement: Explain in the default wallet layout section why accounts use
+  separate internal and external chains, for example their different look-ahead
+  needs.
+subject:
+  name: Wladimir J. van der Laan
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/12#discussion_r9190813
+  type: github
+  title: "Update BIP32: 'hardened' terminology + explicit conversions"
+  date: 2014-01-27
+  retrieved: 2026-12-27
+  quote: No motivation is given for having separate internal/external chains. I
+    suppose this is because they have different look-ahead properties (as
+    mentioned later under wallet sharing) but it may be useful to mention this
+    here.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-27
+  reviewed_by: null

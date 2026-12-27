@@ -1,0 +1,25 @@
+id: objection-adamisz-60dbdb49
+bip: 32
+kind: objection
+status: addressed
+area: writing
+part_of: BIP 46
+statement: Correct the BIP 46 wording that implies indexes increase forever in
+  BIP 32 and its derived standards, since BIP 32 indexes are bounded (0 to
+  2^31-1 unhardened, 2^31 to 2^32-1 hardened).
+subject:
+  name: AdamISZ
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/1599#discussion_r1649193789
+  type: github
+  title: "bip-0046: Address Scheme for Timelocked Fidelity Bonds"
+  date: 2024-06-21
+  retrieved: 2026-12-27
+  quote: the index does not go up forever in BIP32 and standards derived from it.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-27
+  reviewed_by: null

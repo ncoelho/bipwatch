@@ -1,0 +1,26 @@
+id: objection-wladimir-j-van-der-laan-c3a9e52b
+bip: 32
+kind: objection
+status: open
+area: writing
+statement: Clarify in the full wallet sharing use case that the two systems must
+  coordinate, for example by using different accounts, so they do not hand out
+  the same keys from overlapping indices.
+subject:
+  name: Wladimir J. van der Laan
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/12#discussion_r9190492
+  type: github
+  title: "Update BIP32: 'hardened' terminology + explicit conversions"
+  date: 2014-01-27
+  retrieved: 2026-12-27
+  quote: This doesn't mention that coordination is needed to prevent the two
+    systems from stepping on each other's toes (dealing out the same keys by
+    generating overlapping indices).
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-27
+  reviewed_by: null

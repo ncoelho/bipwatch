@@ -1,0 +1,29 @@
+id: task-junderw-3d5a32d4
+bip: 32
+kind: task
+status: addressed
+area: writing
+part_of: BIP 85
+statement: Specify in BIP 85 which bytes of the derived entropy are kept when
+  truncating it to the length needed for a mnemonic (leading or trailing bytes).
+subject:
+  name: junderw
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/910#discussion_r434986719
+  type: github
+  title: "BIP 85: Deterministic Entropy From BIP32 Keychains"
+  date: 2020-06-04
+  retrieved: 2026-12-27
+  quote: >-
+    specify which bytes.
+
+
+    If I use 16, should I just the first 16 bytes or last 16 bytes? Or something
+    else.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-27
+  reviewed_by: null
