@@ -1,0 +1,16 @@
+id: ev-analysis-gmaxwell-7121837a
+idea: qsecp512k1
+kind: analysis
+note: Gregory Maxwell argues that recently disclosed subexponential attacks
+  benefit greatly from the endomorphism that GLV curves like qsecp512k1 have,
+  and that plain rho loses a bit over 1 bit of security.
+by: gmaxwell
+source:
+  url: https://delvingbitcoin.org/t/qsecp512k1-a-512-bit-alternative-to-p-521-for-bitcoin/4040/6
+  date: 2026-12-27
+  quote: It's a bit over 1 bit of security loss used in the simplest way with a
+    plain rho attack
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-28
+  reviewed_by: null

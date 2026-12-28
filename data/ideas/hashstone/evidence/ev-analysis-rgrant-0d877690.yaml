@@ -1,0 +1,17 @@
+id: ev-analysis-rgrant-0d877690
+idea: hashstone
+kind: analysis
+note: rgrant argues that adding a secp256k1 branch to a Hashstone P2MR tree does
+  not put the whole address at theft risk, because wallets pick the branch at
+  spend time and unusable paths need not be used.
+by: rgrant
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/258
+  date: 2026-12-27
+  quote: Users (through their wallets) do pick the branch at spend time.  As a
+    result, adding a secp256k1 branch does not make the whole Merkle tree (ie.
+    the address) a theft risk.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-28
+  reviewed_by: null

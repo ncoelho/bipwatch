@@ -133,6 +133,12 @@ threads:
     checked: 2026-12-22
     verdict: idea
     idea: fixed-shrincs-key-with-hd-ecc-keys
+  - url: https://delvingbitcoin.org/t/freestone-opt-in-tripwire-per-leaf-on-top-of-hashstone/3953/1
+    title: "Freestone: opt-in Tripwire per leaf on top of Hashstone?"
+    reason: Proposes Freestone, a P2MR output type extending Hashstone with an opt-in Tripwire per secp256k1 or P-521 leaf, chosen when the output is created.
+    checked: 2026-12-28
+    verdict: idea
+    idea: freestone
   - url: https://delvingbitcoin.org/t/gossip-observer-new-project-to-monitor-the-lightning-p2p-network/2105/1
     title: "Gossip Observer: New project to monitor the Lightning P2P network"
     reason: The thread announces a monitoring project and reports measurements of Lightning gossip propagation; it proposes no protocol change.

@@ -1,0 +1,16 @@
+id: ev-analysis-chilichilton-9a9fedd5
+idea: freestone
+kind: analysis
+note: ChiliChilton finds that consensus cannot check for a SHRINCS fallback
+  leaf, so a fully tripwired ECC-only tree would be frozen if triggered.
+by: ChiliChilton
+source:
+  url: https://delvingbitcoin.org/t/freestone-opt-in-tripwire-per-leaf-on-top-of-hashstone/3953/2
+  date: 2026-12-22
+  quote: None of the variants can make consensus check that a SHRINCS leaf exists,
+    because only the leaf being spent is visible. If a tripwired ECC-only tree
+    fires, the coins are frozen.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-28
+  reviewed_by: null
