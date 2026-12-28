@@ -1,0 +1,17 @@
+# Public sentiment: a reader's self-reported lean, from their post on X.
+# Written by the share form; not counted in the debate's positions.
+id: x-jeremyrubin
+debate: ecc-break
+approach: regscript
+handle: "JeremyRubin"
+name: "my"
+avatar: "https://pbs.twimg.com/profile_images/1916892557079969794/6MQGY78M_normal.jpg"
+post:
+  url: "https://x.com/JeremyRubin/status/2137685533568475641"
+  text: "RegScript!\n\nI just shared where I stand in the debate \"If the curve breaks\". Where do you stand? https://bipwatch.com/the-break?v=regscript&c=b5b26 @bipwatch"
+  date: 2026-12-28
+provenance:
+  method: x-post
+  submitted_at: "2026-12-28T23:02:22Z"
+  checked_at: "2026-12-28T23:02:22Z"
+  reviewed_by: null
