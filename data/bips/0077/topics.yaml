@@ -1,35 +1,40 @@
 # Open work items that ask for the same thing, grouped by `npm run topics`;
 # pending review. Items not listed here stand alone.
 bip: 77
-grouped: 2026-12-14
+grouped: 2026-12-28
 provenance:
   extracted_by: model:claude-opus-5-5
-  extracted: 2026-12-14
+  extracted: 2026-12-28
   reviewed_by: null
 topics:
-  - id: mitigate-ohttp-relay-timing-attacks-that-let-a-shared-relay
-    title: Mitigate OHTTP relay timing attacks that let a shared relay link sender and receiver
+  - id: mitigate-ohttp-relay-correlation-of-sender-and-receiver-thro
+    title: Mitigate OHTTP relay correlation of sender and receiver through timing attacks
     items:
       - objection-bitgould-292e16fd
       - task-bitgould-07db9a16
-  - id: add-test-vectors-to-bip-77
-    title: Add test vectors to BIP 77
-    items:
-      - task-dan-gould-2f7c4781
-      - task-murch-24f04972
-  - id: copy-the-bip-78-checklists-into-bip-77-instead-of-referencin
-    title: Copy the BIP 78 checklists into BIP 77 instead of referencing them
+  - id: copy-the-bip-78-checklists-into-bip-77-instead-of-only-refer
+    title: Copy the BIP 78 checklists into BIP 77 instead of only referencing them
     items:
       - open-question-murch-322769c8
       - open-question-murch-bb65d5c0
       - task-murch-7c2690eb
+  - id: add-the-missing-test-vectors-to-bip-77-before-advancing-its
+    title: Add the missing test vectors to BIP 77 before advancing its status
+    items:
+      - task-dan-gould-2f7c4781
+      - task-murch-24f04972
+  - id: add-a-normative-rule-that-senders-must-ignore-unknown-fragme
+    title: Add a normative rule that senders must ignore unknown fragment parameters
+    items:
+      - task-dan-gould-3ab1a729
+      - task-jonatack-c2a92e11
   - id: document-the-receiver-side-utxo-probing-attack-and-its-mitig
     title: Document the receiver-side UTXO probing attack and its mitigations explicitly in BIP 77
     items:
       - task-yuval-kogman-3ad66470
       - task-yuval-kogman-93383276
-  - id: implement-native-bip-77-async-payjoin-sending-and-receiving
-    title: Implement native BIP 77 Async Payjoin sending and receiving in Sparrow Wallet
+  - id: implement-bip-77-async-payjoin-support-in-sparrow-wallet
+    title: Implement BIP 77 Async Payjoin support in Sparrow Wallet
     items:
       - task-craig-raw-0c49cf28
       - task-matheybtc-48f8b590

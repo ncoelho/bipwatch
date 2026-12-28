@@ -1,10 +1,10 @@
 # Open work items that ask for the same thing, grouped by `npm run topics`;
 # pending review. Items not listed here stand alone.
 bip: 32
-grouped: 2026-12-21
+grouped: 2026-12-28
 provenance:
   extracted_by: model:claude-opus-5-5
-  extracted: 2026-12-21
+  extracted: 2026-12-28
   reviewed_by: null
 topics:
   - id: decide-whether-the-xpub-export-creation-date-uses-epoch-seco
@@ -12,99 +12,134 @@ topics:
     items:
       - objection-andreas-schildbach-099649c9
       - objection-pavol-rusnak-ede7f62c
-  - id: reduce-the-resolution-of-the-key-birthday-field-in-the-exten
-    title: Reduce the resolution of the key birthday field in the extended serialization format for
-      privacy
+  - id: reduce-the-resolution-of-the-extended-key-birthday-field-for
+    title: Reduce the resolution of the extended key birthday field for privacy and size
     items:
       - objection-peter-todd-3950a290
       - open-question-jonas-schnelli-b7b6a71f
       - open-question-pavol-rusnak-da401674
-  - id: signal-script-type-through-distinct-version-bytes-rather-tha
-    title: Signal script type through distinct version bytes rather than a separate extra byte field
-    items:
-      - objection-thomas-voegtlin-45c39051
-      - objection-shiva-sitamraju-405c8740
   - id: define-new-extended-key-version-bytes-ypub-zpub-that-signal
-    title: Define new extended key version bytes (ypub/zpub) that signal the output script type
+    title: Define new extended key version bytes (ypub/zpub) that signal segwit script types
     items:
       - open-question-thomas-voegtlin-802110b5
-      - task-shiva-sitamraju-dc3d5f53
       - objection-thomas-voegtlin-de65cc70
-  - id: add-test-vectors-for-the-extended-bip-32-serialization-forma
-    title: Add test vectors for the extended BIP 32 serialization format
+      - task-shiva-sitamraju-dc3d5f53
+      - task-shivaenigma-72efe6e4
+  - id: signal-script-type-through-visible-version-bytes-instead-of
+    title: Signal script type through visible version bytes instead of a separate extra byte field
     items:
-      - task-kabuto-samourai-a62e9436
-      - task-pavol-rusnak-82a61725
+      - objection-shiva-sitamraju-405c8740
+      - objection-thomas-voegtlin-45c39051
   - id: write-the-xpub-export-format-up-as-a-separate-new-bip
     title: Write the xpub export format up as a separate new BIP
     items:
       - task-levin-keller-04651a89
       - task-wladimir-j-van-der-laan-26948bd1
-  - id: reconsider-bip-44-s-default-gap-limit-of-20-as-too-low
-    title: Reconsider BIP 44's default gap limit of 20 as too low
+  - id: add-test-vectors-for-the-extended-bip-32-serialization-forma
+    title: Add test vectors for the extended BIP 32 serialization format
+    items:
+      - task-kabuto-samourai-a62e9436
+      - task-pavol-rusnak-82a61725
+  - id: reconsider-raising-bip-44-s-default-gap-limit-of-20
+    title: Reconsider raising BIP 44's default gap limit of 20
     items:
       - objection-jameson-lopp-20d52e2c
       - objection-tier-nolan-26da6b7c
-  - id: decide-how-cointype-values-are-assigned-magic-numbers-name-h
-    title: "Decide how cointype values are assigned: magic numbers, name hashes or a registry"
+  - id: decide-how-cointype-values-are-assigned-registry-network-mag
+    title: "Decide how cointype values are assigned: registry, network magic, or hash of coin name"
     items:
       - open-question-allen-piscitello-a2ee3dbf
-      - objection-tamas-blummer-cc37af0d
       - open-question-troy-benjegerdes-0d42c703
+      - objection-tamas-blummer-cc37af0d
       - open-question-tamas-blummer-707d451b
       - objection-pavol-rusnak-0838c591
       - open-question-pieter-wuille-d563490d
-  - id: stop-requiring-every-compatible-wallet-to-support-multiple-a
-    title: Stop requiring every compatible wallet to support multiple accounts
+  - id: stop-requiring-every-wallet-to-support-multiple-accounts-e-g
+    title: Stop requiring every wallet to support multiple accounts, e.g. by adding a structure without
+      accounts
     items:
       - objection-luke-dashjr-40d5ea64
       - objection-mike-hearn-c0fae6ef
       - objection-thomas-voegtlin-f0cf3e23
-  - id: allow-wallets-to-spend-funds-mixed-across-accounts-instead-o
-    title: Allow wallets to spend funds mixed across accounts instead of forbidding it outright
+      - task-pieter-wuille-e78cc636
+  - id: relax-the-rule-forbidding-spending-funds-across-multiple-acc
+    title: Relax the rule forbidding spending funds across multiple accounts
     items:
       - objection-gregory-maxwell-6f27b0ae
       - objection-luke-dashjr-72ed3e31
-  - id: replace-skipping-invalid-derived-keys-with-a-deterministic-r
-    title: Replace skipping invalid derived keys with a deterministic retry in derivation
+  - id: define-the-gap-limit-as-a-constant-count-of-unused-addresses
+    title: Define the gap limit as a constant count of unused addresses per account
+    items:
+      - open-question-thomas-voegtlin-650c31c9
+      - task-thomas-voegtlin-53beddb2
+  - id: replace-skipping-invalid-derived-keys-with-deterministic-ret
+    title: Replace skipping invalid derived keys with deterministic retry of derivation
     items:
       - objection-jochen-hoenicke-ac1ed86c
       - objection-pavol-rusnak-702d25fa
+  - id: deprecate-or-remove-bip-32-s-default-wallet-structure-sectio
+    title: Deprecate or remove BIP 32's default wallet structure section in favour of BIP 43/44
+    items:
+      - objection-andreas-schildbach-b8abca11
+      - objection-schildbach-ba6dee8b
+      - objection-schildbach-f12caebb
+      - task-dabura667-003ee9d4
+      - task-bip39jp-9a9aacc2
   - id: agree-on-a-common-discovery-algorithm-for-finding-used-addre
     title: Agree on a common discovery algorithm for finding used addresses when importing a BIP 32 seed
     items:
       - task-slush-af6398d2
       - task-slush-f7a8f830
       - task-tier-nolan-99c9b8a8
+  - id: clarify-whether-version-bytes-other-than-xpub-xprv-tpub-tprv
+    title: Clarify whether version bytes other than xpub/xprv/tpub/tprv are valid BIP 32 keys
+    items:
+      - open-question-junderw-4772bba5
+      - task-pieter-wuille-7ad0b50f
+  - id: decide-whether-to-split-the-bip-85-applications-section-into
+    title: Decide whether to split the BIP 85 Applications section into a separate BIP
+    items:
+      - open-question-ethan-kosakovsky-5e7764e7
+      - open-question-ethan-kosakovsky-c93c988d
+  - id: provide-a-way-to-tell-that-a-root-key-is-used-with-bip-85-an
+    title: Provide a way to tell that a root key is used with BIP 85 and which version applies
+    items:
+      - objection-junderw-59390360
+      - open-question-junderw-03dbab89
+  - id: specify-how-bip-85-derivation-parameters-and-used-apps-are-r
+    title: Specify how BIP 85 derivation parameters and used apps are recorded for recovery
+    items:
+      - objection-junderw-d8d6ce0c
+      - open-question-junderw-19c750ac
   - id: build-a-custom-proof-circuit-for-the-bip-32-seed-knowledge-p
     title: Build a custom proof circuit for the BIP-32 seed-knowledge proof instead of a general zkVM
     items:
       - task-conduition-da32dd03
       - task-olaoluwa-osuntokun-2f2cae88
-  - id: extend-the-shamir-scheme-to-split-secrets-of-sizes-other-tha
-    title: Extend the Shamir scheme to split secrets of sizes other than 256 bits, such as 512-bit seeds
+  - id: make-the-shamir-scheme-handle-bip-32-master-seeds-of-sizes-o
+    title: Make the Shamir scheme handle BIP 32 master seeds of sizes other than 256 bits
     items:
       - open-question-matt-whitlock-0e9cf8a1
       - task-matt-whitlock-5ffbc4d1
-  - id: make-the-shamir-secret-sharing-scheme-compatible-with-thresh
-    title: Make the Shamir secret sharing scheme compatible with threshold signatures
+  - id: make-the-shamir-scheme-compatible-with-threshold-signatures
+    title: Make the Shamir scheme compatible with threshold signatures arithmetic
     items:
       - objection-gregory-maxwell-40f764f8
       - task-gregory-maxwell-c4b4af80
-  - id: address-and-warn-against-reusing-the-same-m-45-xpub-across-m
-    title: Address and warn against reusing the same m/45' xpub across multiple multisig wallets
+  - id: warn-against-reusing-the-same-m-45-xpub-across-multiple-mult
+    title: Warn against reusing the same m/45' xpub across multiple multisig accounts
     items:
       - objection-jean-pierre-rupp-1c040a9f
       - objection-jean-pierre-rupp-afb071e3
       - task-jean-pierre-rupp-57f61c52
       - task-matias-alejo-garcia-d1214cde
-  - id: specify-that-multisig-public-keys-are-sorted-lexicographical
-    title: Specify that multisig public keys are sorted lexicographically per address
+  - id: specify-sorting-public-keys-lexicographically-per-address-in
+    title: Specify sorting public keys lexicographically per address in BIP 45 multisig
     items:
       - open-question-manuel-araoz-16ad5036
       - task-alan-reiner-0d676b38
-  - id: decide-whether-wallet-linkable-addresses-bind-payment-keys-t
-    title: Decide whether wallet-linkable addresses bind payment keys to the parent key via HMAC
+  - id: decide-whether-wallet-linkable-addresses-bind-the-payment-ke
+    title: Decide whether wallet-linkable addresses bind the payment key to the parent key via HMAC
       multiplier
     items:
       - objection-jeremy-spilman-6b4702e2
@@ -115,39 +150,44 @@ topics:
     items:
       - task-alan-reiner-52b57515
       - task-alan-reiner-5626a619
-  - id: reconsider-bip-39-s-checksum-depending-on-a-fixed-wordlist
-    title: Reconsider BIP 39's checksum depending on a fixed wordlist
+  - id: reconsider-the-bip-39-checksum-s-dependence-on-a-fixed-wordl
+    title: Reconsider the BIP 39 checksum's dependence on a fixed wordlist
     items:
       - objection-thomas-voegtlin-332bc64a
       - objection-thomas-voegtlin-6fd25d8c
-  - id: add-version-metadata-to-bip-39-seeds-so-restoring-wallets-kn
-    title: Add version metadata to BIP 39 seeds so restoring wallets know which derivation to use
+  - id: add-version-metadata-to-bip-39-seeds-indicating-which-deriva
+    title: Add version metadata to BIP 39 seeds indicating which derivation to use
     items:
       - objection-thomas-voegtlin-1b37ba13
       - objection-thomas-voegtlin-6a1453b1
-  - id: decide-whether-to-split-bip-85-s-applications-section-into-a
-    title: Decide whether to split BIP 85's Applications section into a separate BIP
-    items:
-      - open-question-ethan-kosakovsky-5e7764e7
-      - open-question-ethan-kosakovsky-c93c988d
-  - id: define-a-dedicated-bip43-purpose-for-bip340-schnorr-keys
-    title: Define a dedicated BIP43 purpose for BIP340 Schnorr keys
-    items:
-      - open-question-dr-maxim-orlovsky-2827cffc
-      - task-dr-maxim-orlovsky-59a3b257
-      - task-dr-maxim-orlovsky-86786a87
   - id: address-bip-43-forcing-wallets-to-scan-tree-branches-to-dete
     title: Address BIP 43 forcing wallets to scan tree branches to detect wallet type
     items:
       - objection-thomas-voegtlin-3d587a2f
       - objection-thomas-voegtlin-cd20b6f2
-  - id: use-slip-0032-serialization-so-exported-multisig-xpubs-ident
-    title: Use SLIP-0032 serialization so exported multisig xpubs identify their path and format
+  - id: define-bip-43-purpose-0-as-the-bip-32-default-single-account
+    title: Define BIP 43 purpose 0' as the BIP 32 default single-account layout
+    items:
+      - open-question-voisine-fd1c5de9
+      - task-aaron-voisine-c89af70e
+  - id: define-a-dedicated-bip-43-purpose-for-bip340-schnorr-taproot
+    title: Define a dedicated BIP 43 purpose for BIP340 Schnorr/Taproot keys
+    items:
+      - open-question-dr-maxim-orlovsky-2827cffc
+      - task-dr-maxim-orlovsky-59a3b257
+      - task-dr-maxim-orlovsky-86786a87
+  - id: decide-whether-bip-46-fidelity-bond-addresses-use-a-dedicate
+    title: Decide whether BIP 46 fidelity bond addresses use a dedicated account instead of a third chain
+    items:
+      - objection-adamisz-59732024
+      - objection-theborakompanioni-814536b0
+  - id: adopt-slip-0032-serialization-so-multisig-xpubs-identify-the
+    title: Adopt SLIP-0032 serialization so multisig xpubs identify their path and format
     items:
       - objection-paul-brown-d67c49c2
       - task-paul-brown-a66ff855
-  - id: write-a-reference-implementation-of-the-encrypted-base58-mas
-    title: Write a reference implementation of the encrypted Base58 master seed format
+  - id: write-a-reference-implementation-for-the-encrypted-base58-ma
+    title: Write a reference implementation for the encrypted Base58 master seed format
     items:
       - task-jean-paul-kogelman-801ca7a7
       - task-jean-paul-kogelman-e782cfa8

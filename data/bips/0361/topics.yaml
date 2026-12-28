@@ -1,40 +1,45 @@
 # Open work items that ask for the same thing, grouped by `npm run topics`;
 # pending review. Items not listed here stand alone.
 bip: 361
-grouped: 2026-12-21
+grouped: 2026-12-28
 provenance:
   extracted_by: model:claude-opus-5-5
-  extracted: 2026-12-21
+  extracted: 2026-12-28
   reviewed_by: null
 topics:
-  - id: replace-phase-a-s-consensus-ban-on-sending-to-quantum-vulner
-    title: Replace Phase A's consensus ban on sending to quantum-vulnerable outputs with a mempool
-      standardness policy, or justify it
+  - id: make-phase-a-s-ban-on-sending-to-quantum-vulnerable-outputs
+    title: Make Phase A's ban on sending to quantum-vulnerable outputs a mempool policy rule instead of
+      consensus, or justify it
     items:
       - objection-conduition-793d1b1c
       - objection-conduition-a50b70c1
       - objection-conduition-ef49703b
   - id: remove-or-justify-the-rationale-s-claim-that-quantum-recover
-    title: Remove or justify the rationale's claim that quantum-recovered coins are 'a theft from
-      everyone'
+    title: Remove or justify the rationale's claim that quantum-recovered coins are "a theft from
+      everyone"
     items:
       - objection-deficruncher-78081ace
       - objection-deficruncher-ffeb7d75
-  - id: find-rescue-protocol-ownership-proofs-that-cannot-be-attacke
-    title: Find rescue-protocol ownership proofs that cannot be attacked through shared xpubs, unlike
-      hash-preimage ZKPs for unused addresses
+  - id: find-ownership-proofs-for-the-rescue-protocol-that-are-not-a
+    title: Find ownership proofs for the rescue protocol that are not attackable through shared xpubs
     items:
       - objection-hayashi-f1b015e7
       - open-question-hayashi-cd2feb67
-  - id: define-how-phase-a-classifies-destinations-as-post-quantum-w
-    title: Define how Phase A classifies destinations as post-quantum when outputs like bc1z commit to
-      hidden scripts
+  - id: define-how-phase-a-classifies-destination-outputs-like-bc1z
+    title: Define how Phase A classifies destination outputs like bc1z that may hide quantum-vulnerable
+      leaves
     items:
       - objection-mtnk2005-66d73a8e
       - open-question-mtnk2005-ea88d475
-  - id: define-what-relying-on-ecdsa-schnorr-means-and-how-hybrid-pq
-    title: Define what 'relying on' ECDSA/Schnorr means and how hybrid PQ plus elliptic-curve scripts
-      are treated
+  - id: decide-whether-phase-b-invalidates-ecdsa-checks-inside-hash
+    title: Decide whether Phase B invalidates ECDSA checks inside hash-based script constructions such
+      as QSB, PQB and PQSB
+    items:
+      - open-question-chilichilton-fb84da80
+      - open-question-lu-bish-18fb5fad
+  - id: define-when-a-spend-relies-on-ecdsa-schnorr-and-how-hybrid-p
+    title: Define when a spend relies on ECDSA/Schnorr and how hybrid PQ plus elliptic-curve scripts are
+      treated
     items:
       - open-question-conduition-bea8cc95
       - open-question-ethan-heilman-bb1e7809
@@ -44,24 +49,45 @@ topics:
     items:
       - objection-conduition-695b7c11
       - task-conduition-e55f9a04
-  - id: specify-a-concrete-rescue-protocol-for-coins-restricted-in-p
-    title: Specify a concrete rescue protocol for coins restricted in Phase B
-    items:
-      - objection-conduition-f51e8cc1
-      - task-conduition-bcaa86b6
-  - id: decide-whether-phase-b-should-timelock-elliptic-curve-spends
-    title: Decide whether Phase B should timelock elliptic-curve spends until a future height instead of
-      disabling them permanently
+  - id: decide-whether-phase-b-should-be-a-temporary-timelock-on-leg
+    title: Decide whether Phase B should be a temporary timelock on legacy-signature funds rather than a
+      permanent freeze
     items:
       - objection-stwenhao-ce1b97d8
       - open-question-jlopp-28547622
-  - id: review-the-draft-exposure-classification-spec-and-its-per-ou
-    title: Review the draft exposure classification spec and its per-output-type assignments
+  - id: replace-fixed-activation-heights-for-the-phases-with-a-trigg
+    title: Replace fixed activation heights for the phases with a trigger tied to evidence of quantum
+      computing progress
+    items:
+      - objection-conduition-38570e09
+      - objection-hayashi1225-cd507a22
+      - open-question-chilichilton-82e3d351
+  - id: specify-a-concrete-rescue-protocol-for-coins-restricted-in-p
+    title: Specify a concrete rescue protocol for coins restricted in Phase B as part of this soft fork
+    items:
+      - objection-conduition-f51e8cc1
+      - task-conduition-bcaa86b6
+  - id: define-a-soft-fork-compatible-place-to-carry-recovery-proofs
+    title: Define a soft-fork-compatible place to carry recovery proofs for legacy P2PK, P2PKH, P2SH and
+      P2WPKH inputs
+    items:
+      - objection-das-fda-a8616723
+      - open-question-besiktaspokemon-b0a3c436
+  - id: research-and-design-a-feasible-quantum-resistant-zero-knowle
+    title: Research and design a feasible quantum-resistant zero-knowledge rescue scheme for unmigrated
+      legacy outputs
+    items:
+      - task-conduition-bd453f0e
+      - task-jlopp-352b8daa
+  - id: review-the-draft-four-level-exposure-classification-spec-its
+    title: Review the draft four-level exposure classification spec, its assignment table,
+      implementation and test vectors
     items:
       - task-duncan0k-41db053d
       - task-duncan0k-cdf850a3
   - id: benchmark-ml-dsa-65-signature-verification-cost-in-bitcoin-c
-    title: Benchmark ML-DSA-65 signature verification cost in Bitcoin Core
+    title: Benchmark ML-DSA-65 signature verification cost in Bitcoin Core, including worst-case block
+      validation
     items:
       - task-echelonresearch-77b703b6
       - task-hans-stringuer-f9dc5d64
