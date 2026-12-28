@@ -72,7 +72,7 @@ const reviewer = d.provenance.reviewed_by;
 
           <div class="wt-score wt-pop" data-wt-score hidden>
             <div class="wt-scorehead wt-cap"><span>Proposal, with every path it allows</span><span>Tripwire trips</span><span>Quiet break</span></div>
-            <ul>
+            <ul tabindex="0" aria-label="Scorecard, scrolls">
               {w.score.map((r) => (
                 <li>
                   <span class="wt-scorename"><i style={`background: ${r.zone}`}></i>{r.name}</span>
@@ -249,7 +249,12 @@ const reviewer = d.provenance.reviewed_by;
   .wt-dotsub { font: 400 11px var(--mono); color: var(--faint); }
   .wt-dotset { flex: 1 1 300px; display: flex; flex-wrap: wrap; gap: 4px; padding-top: 3px; }
   .wt-score { padding: 20px 20px 22px; gap: 6px; }
-  .wt-score ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  /* The list scrolls rather than growing with each new proposal (the tallest
+     step sets the whole walkthrough's height). The cap ends mid-row, so it
+     shows there is more below. */
+  .wt-score ul { position: relative; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 416px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; border-radius: 10px; }
+  .wt-score ul:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  .wt-score li { flex: none; }
   .wt-scorehead, .wt-score li { display: flex; gap: 12px; align-items: center; }
   .wt-scorehead { padding: 0 12px; }
   .wt-score li { background: var(--panel); border-radius: 10px; padding: 9px 12px; }
@@ -355,6 +360,7 @@ const reviewer = d.provenance.reviewed_by;
     .wt-callout { width: auto; max-width: none; margin-left: 0; }
     .wt-scene.wt-wide .wt-bottom { align-items: stretch; }
     .wt-dots, .wt-score { padding: 16px 12px; min-height: 0; }
+    .wt-score ul { max-height: 450px; }
     .wt-dotname { flex-basis: 100%; }
     .wt-scorehead > :not(:first-child), .wt-score li > :not(:first-child) { flex: 0 0 auto; }
     .wt-score li, .wt-scorehead { flex-wrap: wrap; }
