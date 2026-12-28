@@ -7,19 +7,20 @@
 // the submit. A reader with no opinion yet can take the debate's quiz from
 // step 1; it ends back in step 2 with a proposal picked. Driven by lib/share-opinion.ts.
 import type { Debate } from '@bipwatch/data';
-import { debateLink } from '@bipwatch/data';
+import { choiceLink } from '@bipwatch/data';
 import DebateQuiz from './DebateQuiz.astro';
 import { approachIcon, approachTint } from '../lib/approach-icons.ts';
 import { SHARE_CODE } from '../lib/build-version.ts';
 
 interface Props { debate: Debate; order: Debate['approaches']; }
 const { debate: d, order } = Astro.props;
-// X keeps one preview per address, so the link carries a short code that
-// changes on every deploy: a new post shows the current social image.
-const link = `${debateLink(d)}?${SHARE_CODE}`;
+// One link per proposal, naming the choice, with a short code that changes on
+// every deploy: X keeps one preview per address, so a new post shows the
+// current social image.
+const links = JSON.stringify(Object.fromEntries(d.approaches.map((a) => [a.id, choiceLink(d, a.id, SHARE_CODE)])));
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 ---
-<dialog class="share-dlg" data-share aria-labelledby="share-h" data-debate={d.slug} data-title={d.title} data-link={link} data-sitekey={siteKey}>
+<dialog class="share-dlg" data-share aria-labelledby="share-h" data-debate={d.slug} data-title={d.title} data-links={links} data-sitekey={siteKey}>
   <div class="mbar">
     <span id="share-h" data-heading>Share your opinion</span>
     <button type="button" class="x" data-close aria-label="Close">
@@ -53,7 +54,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 
     <div class="step" data-step="2" hidden>
       <p class="q">Post it on X</p>
-      <p class="hint">Your post shows the account is yours; it doesn't need to say which you chose. Change the words as you like, but keep the link to this debate.</p>
+      <p class="hint">The link in your post says you lean to <b data-choice></b>, so nobody else can change your choice. Change the words as you like, but keep the whole link.</p>
       <div class="draft" data-draft></div>
       <div class="row2">
         <button type="button" class="btn" data-back="1">Back</button>
@@ -86,7 +87,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
         <span class="tick" aria-hidden="true">✓</span>
         <p class="q" data-d-thanks>Thanks</p>
         <p>You'll appear under Public sentiment, next to <b data-d-ap></b>, after the next update, usually within the hour.</p>
-        <p class="hint">Changed your mind? Post again and share the new link: it replaces this one. Delete the post and you're removed at the next daily check.</p>
+        <p class="hint">Changed your mind? Pick again here and make a new post: it replaces this one. Delete the post and you're removed at the next daily check.</p>
         <button type="button" class="btn" data-close>Close</button>
       </div>
     </div>

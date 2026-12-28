@@ -63,8 +63,17 @@ export function initShareOpinion() {
   const opener = document.querySelector<HTMLButtonElement>('[data-share-open]');
   if (!dlg || !opener || typeof dlg.showModal !== 'function') return;
   opener.hidden = false;
+  // Someone who follows a reader's link and copies the address must not post
+  // that reader's choice as their own.
+  const here = new URL(location.href);
+  if (here.searchParams.has('v')) {
+    here.searchParams.delete('v');
+    here.searchParams.delete('c');
+    history.replaceState(history.state, '', here);
+  }
   const $ = <T extends HTMLElement>(sel: string) => dlg.querySelector<T>(sel)!;
-  const { debate, title, link, sitekey } = dlg.dataset as Record<string, string>;
+  const { debate, title, sitekey } = dlg.dataset as Record<string, string>;
+  const links = JSON.parse(dlg.dataset.links!) as Record<string, string>;
   const url = $<HTMLInputElement>('[data-url]');
   const err = $('[data-err]');
   const preview = $('[data-preview]');
@@ -129,8 +138,11 @@ export function initShareOpinion() {
     $<HTMLButtonElement>('[data-next1]').disabled = false;
   });
   const toPost = () => {
-    // The suggested post doesn't say which approach the reader chose: the
-    // choice goes in the form, and the post only shows the account is theirs.
+    if (!choice) return;
+    // The link names the choice (?v=), and the endpoint believes only that:
+    // posts are public, so anyone could send this one in with another pick.
+    const link = links[choice.id];
+    $('[data-choice]').textContent = choice.name;
     const lead = `I just shared where I stand in the debate "${title}". Where do you stand? `;
     const text = `${lead}https://${link} @bipwatch`;
     const draft = $('[data-draft]');

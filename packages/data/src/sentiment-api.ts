@@ -5,10 +5,14 @@
  *   check   reads the post and says whether it can be added, with a preview;
  *   submit  does the same, then opens the pull request that adds it.
  *
+ * The post's own link names the choice, and only a newer post replaces an
+ * entry: posts are public, so anyone can send in anyone's.
+ *
  * Submit needs a Turnstile token; both are rate limited by the caller.
  */
 import type { DebateReader } from './types.ts';
-import { type ReaderDebate, type ReaderProblem, parsePostUrl, postUrl, readerBranch, readerId, readerPath, readerPrText, readerProblems, readerYaml } from './readers.ts';
+import { type ReaderDebate, type ReaderProblem, entryPostId, newerPost, parsePostUrl, postChoices, postUrl, readerBranch, readerId, readerPath, readerPrText, readerProblems, readerYaml } from './readers.ts';
+import { StaleEntryError } from './github-app.ts';
 import type { XPostResult } from './x-post.ts';
 
 export interface SentimentRequest {
@@ -20,7 +24,7 @@ export interface SentimentRequest {
 }
 
 /** What the debate page publishes at /api/debates/<slug>/sentiment.json. */
-export type SentimentDebate = ReaderDebate & { readers: string[] };
+export type SentimentDebate = ReaderDebate & { readers: string[]; entries: { handle: string; post: { url: string } }[] };
 
 export interface SentimentDeps {
   debate: (slug: string) => Promise<SentimentDebate | null>;
@@ -33,8 +37,8 @@ export interface SentimentDeps {
   avatar?: (handle: string) => Promise<string | null>;
   /** False when the Turnstile token doesn't verify. */
   human: (token: string) => Promise<boolean>;
-  /** Opens or updates the pull request; null when the endpoint runs without GitHub (a dry run). */
-  open: ((pr: { path: string; content: string; branch: string; title: string; body: string; message: string }) => Promise<{ number: number; url: string }>) | null;
+  /** Opens or updates the pull request, or throws StaleEntryError when `stale` says the repository already holds this post or a newer one; null when the endpoint runs without GitHub (a dry run). */
+  open: ((pr: { path: string; content: string; branch: string; title: string; body: string; message: string; stale: (current: string, merged: boolean) => boolean }) => Promise<{ number: number; url: string }>) | null;
   now?: () => Date;
   /** Told why opening the pull request failed; the reader only hears that it did. */
   log?: (e: unknown) => void;
@@ -48,6 +52,8 @@ export type SentimentError =
   | 'unavailable'
   | 'not-human'
   | 'failed'
+  | 'no-choice'
+  | 'old-post'
   | ReaderProblem;
 
 export type SentimentResponse =
@@ -69,6 +75,9 @@ export const SENTIMENT_MESSAGE: Record<SentimentError, string> = {
   unavailable: "X didn't answer just now. Try again in a minute.",
   'not-human': "The check that you're a person didn't pass. Try it again.",
   failed: 'Something went wrong on our side, and nothing was saved. Try again later.',
+  'no-choice': "Your post's link doesn't say which proposal you chose. Post again from step 2, and keep the whole link.",
+  'wrong-choice': "Your post's link names a different proposal from the one you picked here. Go back and pick that one, or post again for this one.",
+  'old-post': 'We already have this post, or a newer one, from this account. To change your choice, post again from step 2.',
   closed: "This debate doesn't take new opinions at the moment.",
   blocked: "This account can't add an opinion to this debate.",
   'wrong-debate': "That post is for another debate.",
@@ -126,6 +135,12 @@ export async function handleSentiment(req: SentimentRequest, deps: SentimentDeps
   const problems = readerProblems(reader, d);
   if (problems.length) return fail(problems[0]);
 
+  // The form's pick alone proves nothing: the post has to say it.
+  if (!postChoices(p.text, d).length) return fail('no-choice');
+  const earlier = d.entries.find((e) => e.handle.toLowerCase() === p.handle.toLowerCase());
+  const earlierId = earlier && parsePostUrl(earlier.post.url)?.id;
+  if (earlierId && !newerPost(p.id, earlierId)) return fail('old-post');
+
   const replaces = d.readers.includes(p.handle.toLowerCase());
   if (req.mode === 'submit' && !reader.avatar && deps.avatar) {
     const a = await deps.avatar(p.handle).catch(() => null);
@@ -137,8 +152,17 @@ export async function handleSentiment(req: SentimentRequest, deps: SentimentDeps
   let pr: { number: number; url: string } | null = null;
   if (deps.open) {
     try {
-      pr = await deps.open({ path: readerPath(d.slug, p.handle), content: readerYaml(reader), branch: readerBranch(d.slug, p.handle), ...readerPrText(reader, d, replaces) });
+      pr = await deps.open({
+        path: readerPath(d.slug, p.handle), content: readerYaml(reader), branch: readerBranch(d.slug, p.handle), ...readerPrText(reader, d, replaces),
+        // The site's copy lags behind the repository, so ask again there. The
+        // same post on a pull request still open is a retry.
+        stale: (current, merged) => {
+          const id = entryPostId(current);
+          return id !== null && (merged ? !newerPost(p.id, id) : newerPost(id, p.id));
+        },
+      });
     } catch (e) {
+      if (e instanceof StaleEntryError) return fail('old-post');
       deps.log?.(e);
       return fail('failed');
     }

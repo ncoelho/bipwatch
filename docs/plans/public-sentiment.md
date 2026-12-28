@@ -36,7 +36,7 @@ It holds:
 The form has three steps in one dialog:
 
 1. **Pick a proposal.** One radio button per approach, with its spectrum colour dot.
-2. **Post it on X.** The form shows a suggested post that doesn't say which approach the reader chose, for example "I just shared where I stand in the debate "If the curve breaks". Where do you stand? bipwatch.com/ideas/ecc-break". The choice is made in the form; the post shows the account is the reader's. The **Open X to post** button opens `x.com/intent/post` with that text filled in, so no X API is involved. The reader can edit the post, but it must keep the debate link.
+2. **Post it on X.** The form shows a suggested post whose link names the approach the reader chose (since 28 Dec 2026, section 6), for example "I just shared where I stand in the debate "If the curve breaks". Where do you stand? bipwatch.com/the-break?v=hashcover&c=6af05". The post shows both the account and the choice. The **Open X to post** button opens `x.com/intent/post` with that text filled in, so no X API is involved. The reader can edit the post, but it must keep the debate link.
 3. **Paste your post's link.** This step has:
    - the link field and a Turnstile check;
    - a **Check post** button, after which the form shows a preview card (avatar, name, handle, text);
@@ -67,6 +67,8 @@ daily job: recheck every reader post; deleted or edited-away posts → a PR that
   - Turnstile on the form;
   - a per-IP rate limit (Cloudflare's built-in rule, or a KV counter);
   - one entry per handle per debate;
+  - the post's link must name the proposal picked in the form;
+  - only a newer post replaces an entry, checked against `main` and the open pull request;
   - the post must contain the debate link and be newer than the debate's `started` date;
   - the post must be at most 300 characters after trimming;
   - the debate's YAML can block a handle.
@@ -111,4 +113,4 @@ That's about 4 days of work, plus the owner's setup.
 1. **Hosting:** yes to a Cloudflare Pages Function and a GitHub App on the current host.
 2. **Merging:** reader PRs merge automatically once `validate` passes; no person reviews them first.
 3. **Lean only:** readers say which proposal they lean to. There is no "against".
-4. **The post:** the debate link is enough. The post doesn't have to name the proposal; the proposal comes from the form.
+4. **The post:** the debate link is enough. The post doesn't have to name the proposal; the proposal comes from the form. *Replaced on 28 Dec 2026:* a reader pointed out that anyone could send in someone else's public post with another proposal. The link now names the proposal (`?v=<approach id>&c=<deploy code>`), the endpoint refuses a post whose link names none or another one, and only a newer post replaces an entry. Older entries stay until their author posts again.

@@ -5,8 +5,8 @@ import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import { parse } from 'yaml';
 import { describe, expect, it } from 'vitest';
-import { debateHref, debateLink, hasDebateLink, parsePostUrl, readerPrText, readerProblems, readerYaml, type DebateReader, type ReaderDebate } from '../src/index.ts';
-import { appJwt } from '../src/github-app.ts';
+import { debateHref, choiceLink, debateLink, entryPostId, hasDebateLink, parsePostUrl, postChoices, readerPrText, readerProblems, readerYaml, type DebateReader, type ReaderDebate } from '../src/index.ts';
+import { StaleEntryError, appJwt, openEntryPr } from '../src/github-app.ts';
 import { fetchXPost, syndicationToken } from '../src/x-post.ts';
 import { handleSentiment, parseSentimentRequest, type SentimentDebate, type SentimentDeps } from '../src/sentiment-api.ts';
 
@@ -20,6 +20,7 @@ const debate: SentimentDebate = {
   public_sentiment: { open: true, blocked: ['spammer'] },
   approaches: [{ id: 'joint', name: 'Core 10 design' }, { id: 'hashcover', name: 'Hashcover' }],
   readers: ['hodlnode'],
+  entries: [{ handle: 'HodlNode', post: { url: 'https://x.com/HodlNode/status/1869999999999999000' } }],
 };
 
 const schemas = join(import.meta.dirname, '..', '..', '..', 'data', 'schemas');
@@ -88,6 +89,24 @@ describe('reader entries', () => {
     expect(hasDebateLink('Where do you stand? https://bipwatch.com/the-break?674d9 @bipwatch', d)).toBe(true);
     expect(hasDebateLink('earlier post: bipwatch.com/ideas/ecc-break', d)).toBe(true);
     expect(hasDebateLink('bipwatch.com/the-breakdown', d)).toBe(false);
+  });
+
+  it('reads the choice from the link the form writes, and only from there', () => {
+    const d = { slug: 'ecc-break', path: 'the-break' };
+    expect(postChoices(`Where do you stand? https://${choiceLink(d, 'two-phases', '6af05')} @bipwatch`, d)).toEqual(['two-phases']);
+    expect(postChoices('https://bipwatch.com/the-break/?c=1&v=joint.', d)).toEqual(['joint']);
+    expect(postChoices('https://bipwatch.com/the-break?6af05 v=joint', d)).toEqual([]);
+    expect(postChoices('https://evil.com/?v=joint https://bipwatch.com/the-breakdown?v=joint', d)).toEqual([]);
+    expect(postChoices('bipwatch.com/the-break?v=joint bipwatch.com/ideas/ecc-break?v=hashcover', d)).toEqual(['joint', 'hashcover']);
+  });
+
+  it('an entry whose link names another approach is an error; one with no choice stays', () => {
+    const at = (text: string) => readerProblems({ ...hodl, approach: 'hashcover', post: { ...hodl.post, text } }, debate);
+    expect(at('bipwatch.com/ideas/ecc-break?v=hashcover&c=1')).toEqual([]);
+    expect(at('bipwatch.com/ideas/ecc-break?6af05')).toEqual([]);
+    expect(at('bipwatch.com/ideas/ecc-break?v=joint&c=1')).toEqual(['wrong-choice']);
+    expect(at('bipwatch.com/ideas/ecc-break?v=hashcover bipwatch.com/ideas/ecc-break?v=joint')).toEqual(['wrong-choice']);
+    expect(entryPostId(readerYaml(hodl))).toBe(hodl.post.url.split('/').at(-1));
   });
 
   it('pull request text pings no one', () => {
@@ -161,7 +180,7 @@ describe('fetchXPost', () => {
 
 // ---- the endpoint ------------------------------------------------------------
 describe('handleSentiment', () => {
-  const post = { id: '1869999999999999999', handle: 'HodlNode', name: 'Hodl Node', text: 'I lean to Hashcover. https://bipwatch.com/ideas/ecc-break', date: '2026-12-17' };
+  const post = { id: '1869999999999999999', handle: 'HodlNode', name: 'Hodl Node', text: 'Where do you stand? https://bipwatch.com/ideas/ecc-break?v=hashcover&c=6af05 @bipwatch', date: '2026-12-17' };
   const opened: Parameters<NonNullable<SentimentDeps['open']>>[0][] = [];
   const deps = (over: Partial<SentimentDeps> = {}): SentimentDeps => ({
     debate: async (s) => (s === 'ecc-break' ? debate : null),
@@ -224,5 +243,64 @@ describe('handleSentiment', () => {
     expect(await err(req({ mode: 'submit', turnstile: 'good' }), deps({ open: async () => { throw new Error('x'); } }))).toBe('failed');
     expect(parseSentimentRequest({ mode: 'check', debate: '../x', approach: 'a', url: 'u' })).toBeNull();
     expect(parseSentimentRequest('nope')).toBeNull();
+  });
+
+  it("can't change someone's choice with their own post", async () => {
+    const err = async (over: object, d = deps()) => {
+      const res = await handleSentiment(req(over), d);
+      return res.ok ? 'ok' : res.error;
+    };
+    const says = (text: string, id = post.id) => deps({ post: async () => ({ ok: true, post: { ...post, text, id } }) });
+    // Another pick than the post's link names.
+    expect(await err({ approach: 'joint' })).toBe('wrong-choice');
+    // A post from before links named the choice.
+    expect(await err({}, says('https://bipwatch.com/ideas/ecc-break?6af05'))).toBe('no-choice');
+    // The post on file, and an older one that named another choice.
+    expect(await err({}, says(post.text, '1869999999999999000'))).toBe('old-post');
+    expect(await err({}, says(post.text, '999999999999999999'))).toBe('old-post');
+    // Newer in the repository than on the deployed site.
+    expect(await err({ mode: 'submit', turnstile: 'good' }, deps({ open: async () => { throw new StaleEntryError('x'); } }))).toBe('old-post');
+  });
+
+  it('tells the repository which entries make this one stale', async () => {
+    opened.length = 0;
+    await handleSentiment(req({ mode: 'submit', turnstile: 'good' }), deps());
+    const { stale } = opened[0];
+    const on = (id: string) => readerYaml({ ...hodl, post: { ...hodl.post, url: `https://x.com/HodlNode/status/${id}` } });
+    expect([stale(on('1870000000000000000'), true), stale(on(post.id), true), stale(on('1869999999999999000'), true)]).toEqual([true, true, false]);
+    expect([stale(on('1870000000000000000'), false), stale(on(post.id), false)]).toEqual([true, false]);
+  });
+});
+
+describe('openEntryPr', () => {
+  const run = async (files: Record<string, string>, open: boolean) => {
+    const writes: string[] = [];
+    const f = async (url: string, init?: RequestInit) => {
+      const p = url.replace('https://api.github.com', '');
+      const method = init?.method ?? 'GET';
+      if (method !== 'GET') writes.push(`${method} ${p}`);
+      if (p.endsWith('/git/ref/heads/main')) return Response.json({ object: { sha: 'abc' } });
+      if (method === 'GET' && p.includes('/pulls?')) return Response.json(open ? [{ number: 3, html_url: 'u', node_id: 'n' }] : []);
+      if (method === 'GET' && p.includes('/contents/')) {
+        const c = files[decodeURIComponent(p.split('ref=')[1])];
+        return c === undefined ? new Response('', { status: 404 }) : Response.json({ sha: 's', content: Buffer.from(c).toString('base64').replace(/(.{8})/g, '$1\n') });
+      }
+      if (method === 'GET') return new Response('', { status: 404 });
+      return Response.json({ number: 4, html_url: 'u4', node_id: 'n4' });
+    };
+    const seen: [string, boolean][] = [];
+    const go = openEntryPr('t', 'o/r', { path: 'a.yaml', content: 'new', branch: 'b', title: 't', body: 'b', message: 'm', stale: (c, merged) => (seen.push([c, merged]), c.startsWith('newer')) }, f);
+    return { res: await go.catch((e: unknown) => e), writes, seen };
+  };
+  it('writes nothing when main or the open pull request is newer', async () => {
+    for (const r of [await run({ abc: 'newer é' }, false), await run({ abc: 'old', b: 'newer' }, true)]) {
+      expect(r.res).toBeInstanceOf(StaleEntryError);
+      expect(r.writes).toEqual([]);
+    }
+  });
+  it('opens the pull request otherwise, ignoring a branch nobody has open', async () => {
+    const r = await run({ abc: 'old é', b: 'newer' }, false);
+    expect(r.res).toEqual({ number: 4, url: 'u4' });
+    expect(r.seen).toEqual([['old é', true]]);
   });
 });

@@ -55,6 +55,34 @@ export function hasDebateLink(text: string, d: Pick<Debate, 'slug' | 'path'>): b
   });
 }
 
+/** The link the share form puts in a post: it names the choice, so the post itself says what its author leans to. `code` keeps X's preview fresh. */
+export const choiceLink = (d: Pick<Debate, 'slug' | 'path'>, approach: string, code: string) => `${debateLink(d)}?v=${approach}&c=${code}`;
+
+/**
+ * The approaches named by the debate links in a post (?v=<approach id>),
+ * without repeats. Empty for posts from before 28 Dec 2026, whose links held
+ * no choice: anyone could send those in again with another proposal.
+ */
+export function postChoices(text: string, d: Pick<Debate, 'slug' | 'path'>): string[] {
+  const out = new Set<string>();
+  for (const link of debateLinks(d)) {
+    const esc = link.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
+    for (const m of text.matchAll(new RegExp(`(?:^|[^\\w.-])(?:https?://)?(?:www\\.)?${esc}/?\\?([^\\s#]*)`, 'gi'))) {
+      for (const v of new URLSearchParams(m[1]).getAll('v')) {
+        const id = v.toLowerCase().match(/^[a-z0-9]+(?:-[a-z0-9]+)*/)?.[0];
+        if (id) out.add(id);
+      }
+    }
+  }
+  return [...out];
+}
+
+/** Whether post `a` is newer than post `b`: X's ids grow with time. */
+export const newerPost = (a: string, b: string) => BigInt(a) > BigInt(b);
+
+/** The post id in an entry's file, or null if it has none. */
+export const entryPostId = (yaml: string): string | null => yaml.match(/^ {2}url: "?https:\/\/x\.com\/\w+\/status\/(\d+)"?\s*$/m)?.[1] ?? null;
+
 /** What went wrong with an entry, as codes; the endpoint words them for the reader. */
 export type ReaderProblem =
   | 'closed'
@@ -65,6 +93,7 @@ export type ReaderProblem =
   | 'handle-mismatch'
   | 'bad-id'
   | 'no-link'
+  | 'wrong-choice'
   | 'too-long'
   | 'too-early';
 
@@ -77,6 +106,7 @@ export const READER_PROBLEM_TEXT: Record<ReaderProblem, string> = {
   'handle-mismatch': 'the handle is not the one in the post\'s link',
   'bad-id': 'the id is not x-<lower-case handle>',
   'no-link': 'the post does not hold the debate\'s link',
+  'wrong-choice': 'the post\'s link names another approach',
   'too-long': `the post is longer than ${READER_TEXT_MAX} characters`,
   'too-early': 'the post is older than the debate',
 };
@@ -97,6 +127,8 @@ export function readerProblems(r: DebateReader, d: ReaderDebate): ReaderProblem[
   else if (u.handle.toLowerCase() !== r.handle.toLowerCase()) out.push('handle-mismatch');
   if (r.id !== readerId(r.handle)) out.push('bad-id');
   if (!hasDebateLink(r.post.text, d)) out.push('no-link');
+  // Entries from before links named the choice have none, and stay.
+  if (postChoices(r.post.text, d).some((c) => c !== r.approach)) out.push('wrong-choice');
   if (r.post.text.trim().length > READER_TEXT_MAX) out.push('too-long');
   if (r.post.date < d.started) out.push('too-early');
   return out;
@@ -148,7 +180,7 @@ export function readerPrText(r: DebateReader, d: ReaderDebate, replaces: boolean
       '',
       '> ' + r.post.text.replace(/\n/g, '\n> '),
       '',
-      'Checked by the endpoint: the post is public, is by this account, holds the debate link and is at most ' + READER_TEXT_MAX + ' characters. It merges itself once `validate` passes and is not counted in the debate\'s positions.',
+      'Checked by the endpoint: the post is public, is by this account, holds the debate link with this choice in it, is newer than any earlier entry\'s post and is at most ' + READER_TEXT_MAX + ' characters. It merges itself once `validate` passes and is not counted in the debate\'s positions.',
       '',
       '🤖 Opened by the BipWatch share form',
     ].join('\n'),

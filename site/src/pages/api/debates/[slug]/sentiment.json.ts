@@ -24,6 +24,7 @@ export function GET({ params }: { params: { slug: string } }) {
     approaches: d.approaches.map((a) => ({ id: a.id, name: a.name })),
     // Lower-case handles, so the endpoint can say "this replaces your earlier one".
     readers: readers.map((r) => r.handle.toLowerCase()),
+    // The endpoint also reads each post's link here: only a newer post replaces an entry.
     entries: readers.map((r) => ({ handle: r.handle, name: r.name, approach: r.approach, post: r.post })),
   };
   return new Response(JSON.stringify(body, null, 2), { headers: { 'Content-Type': 'application/json' } });

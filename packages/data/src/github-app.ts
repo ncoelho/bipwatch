@@ -56,6 +56,9 @@ export class GitHubError extends Error {
   }
 }
 
+/** The repository already holds this entry, or a newer one. */
+export class StaleEntryError extends Error {}
+
 function client(token: string, f: Fetch) {
   return async <T>(method: string, path: string, body?: unknown, ok404 = false): Promise<T | null> => {
     const res = await f(`https://api.github.com${path}`, {
@@ -84,6 +87,8 @@ const b64 = (s: string) => {
   return btoa(bin);
 };
 
+const unb64 = (s: string) => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s+/g, '')), (c) => c.charCodeAt(0)));
+
 export interface EntryPr {
   path: string;
   content: string;
@@ -92,26 +97,35 @@ export interface EntryPr {
   body: string;
   message: string;
   labels?: string[];
+  /** Whether the file as it is on main (`merged`) or on the open pull request makes this entry out of date. */
+  stale?: (current: string, merged: boolean) => boolean;
 }
 
 /**
  * Writes one file on its own branch, cut fresh from main, and opens (or
  * updates) the pull request for it with auto-merge on, so it merges once
  * the required checks pass. A second entry from the same reader resets the
- * branch, so the pull request always holds one file.
+ * branch, so the pull request always holds one file. Throws StaleEntryError,
+ * before changing anything, when `stale` says so.
  */
 export async function openEntryPr(token: string, repo: string, e: EntryPr, f: Fetch = fetch): Promise<{ number: number; url: string }> {
   const gh = client(token, f);
   const main = await gh<{ object: { sha: string } }>('GET', `/repos/${repo}/git/ref/heads/main`);
   const sha = main!.object.sha;
+  const owner = repo.split('/')[0];
+  const open = await gh<{ number: number; html_url: string; node_id: string }[]>('GET', `/repos/${repo}/pulls?state=open&head=${encodeURIComponent(`${owner}:${e.branch}`)}`);
+  let pr = open?.[0];
+  if (e.stale) {
+    for (const [at, merged] of [[sha, true], ...(pr ? [[e.branch, false] as const] : [])] as [string, boolean][]) {
+      const now = await gh<{ content: string }>('GET', `/repos/${repo}/contents/${e.path}?ref=${encodeURIComponent(at)}`, undefined, true);
+      if (now && e.stale(unb64(now.content), merged)) throw new StaleEntryError(`${e.path} is newer on ${merged ? 'main' : e.branch}`);
+    }
+  }
   const ref = await gh<unknown>('GET', `/repos/${repo}/git/ref/heads/${e.branch}`, undefined, true);
   if (ref) await gh('PATCH', `/repos/${repo}/git/refs/heads/${e.branch}`, { sha, force: true });
   else await gh('POST', `/repos/${repo}/git/refs`, { ref: `refs/heads/${e.branch}`, sha });
   const file = await gh<{ sha: string }>('GET', `/repos/${repo}/contents/${e.path}?ref=${encodeURIComponent(e.branch)}`, undefined, true);
   await gh('PUT', `/repos/${repo}/contents/${e.path}`, { message: e.message, content: b64(e.content), branch: e.branch, ...(file ? { sha: file.sha } : {}) });
-  const owner = repo.split('/')[0];
-  const open = await gh<{ number: number; html_url: string; node_id: string }[]>('GET', `/repos/${repo}/pulls?state=open&head=${encodeURIComponent(`${owner}:${e.branch}`)}`);
-  let pr = open?.[0];
   if (pr) await gh('PATCH', `/repos/${repo}/pulls/${pr.number}`, { title: e.title, body: e.body });
   else pr = (await gh<{ number: number; html_url: string; node_id: string }>('POST', `/repos/${repo}/pulls`, { title: e.title, body: e.body, head: e.branch, base: 'main' }))!;
   if (e.labels?.length) await gh('POST', `/repos/${repo}/issues/${pr.number}/labels`, { labels: e.labels });
