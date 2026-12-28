@@ -1,0 +1,26 @@
+id: stance-adamisz-a652395b
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: AdamISZ objects to Waystone's ban on standalone secp256k1 leaves,
+  calling it irrational to block a safety upgrade just to prevent some people
+  from using bare secp256k1 in the new output type.
+subject:
+  name: AdamISZ
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/257
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-27
+  retrieved: 2026-12-28
+  quote: It is deeply irrational imo to block this safety improving update in
+    order to *prevent* some subset of people from using bare secp256k1 leaves in
+    an upgraded-security output.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-28
+  reviewed_by: null

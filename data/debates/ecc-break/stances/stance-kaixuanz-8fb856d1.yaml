@@ -1,0 +1,27 @@
+id: stance-kaixuanz-8fb856d1
+debate: ecc-break
+approach: hashstone
+stance: conditional
+condition: Hashstone must define a criterion for disabling the secp256k1-only
+  spending path in the future, for example a Tripwire on that path.
+parts:
+  - no-switch-off
+statement: KaixuanZ would support Hashstone only if it gave a criterion for
+  switching off the secp256k1-only spend path later, such as a Tripwire on that
+  path (and possibly on P-521 paths too).
+subject:
+  name: KaixuanZ
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/261
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-27
+  retrieved: 2026-12-28
+  quote: What if hashstone can give a criteria of disabling k1 only spending path
+    in future? I would support hashstone if a criteria can be given.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-28
+  reviewed_by: null

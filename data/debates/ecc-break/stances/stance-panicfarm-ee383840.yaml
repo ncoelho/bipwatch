@@ -1,0 +1,23 @@
+id: stance-panicfarm-ee383840
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts: []
+statement: panicfarm argues that Hashstone undermines the goal that moving coins
+  to the new storage makes them safe, because the new storage then 'may or may
+  not rust'.
+subject:
+  name: panicfarm
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/277
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-27
+  retrieved: 2026-12-28
+  quote: Hashstone and removal of tripwire don't help this narrative.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-28
+  reviewed_by: null

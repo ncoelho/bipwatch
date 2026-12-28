@@ -1,0 +1,28 @@
+id: stance-kaixuanz-e9a6860b
+debate: ecc-break
+approach: hashstone
+stance: conditional
+condition: A Tripwire is added for the plain secp256k1-only spending path (and
+  possibly for P-521 too).
+parts:
+  - no-switch-off
+statement: KaixuanZ would support Hashstone if a Tripwire were added to its
+  secp256k1-only spending path. They see this as a middle ground that answers
+  concerns about that path and gives an incentive to migrate to post-quantum
+  signatures.
+subject:
+  name: KaixuanZ
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/279
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-27
+  retrieved: 2026-12-28
+  quote: I would support hashstone with tripwire because it addresses your
+    concerns and also provides incentives for PQC migration.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-28
+  reviewed_by: null

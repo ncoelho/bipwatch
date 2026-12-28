@@ -1,0 +1,23 @@
+id: stance-adamisz-44020d9e
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: AdamISZ backs Hashstone, arguing it is a superset of Waystone and
+  that allowing bare secp256k1 leaves should not block the update, since later
+  consensus changes to add leaf types are implausible.
+subject:
+  name: AdamISZ
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/257
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-27
+  retrieved: 2026-12-28
+  quote: Hashstone is a superset of Waystone. Anyone who wants the latter, has it,
+    in this proposal.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-28
+  reviewed_by: null

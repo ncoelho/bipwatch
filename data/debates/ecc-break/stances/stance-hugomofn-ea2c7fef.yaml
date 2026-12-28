@@ -1,0 +1,28 @@
+id: stance-hugomofn-ea2c7fef
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: hugomofn opposes Waystone's ban on standalone secp256k1 in the new
+  output type. They argue it adds no security over Hashstone, cannot force
+  migration or protect unmoved coins, and would set a bad precedent of changing
+  consensus to manage market sentiment.
+subject:
+  name: hugomofn
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/283
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-28
+  retrieved: 2026-12-28
+  quote: What activating something like Waystone WILL signal is that (a) Bitcoin
+    consensus can change based on rumors, fear and unverified timelines, and (b)
+    protocol devs will bend consensus rules to manage market sentiment and
+    short-term "loss of confidence"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-28
+  reviewed_by: null

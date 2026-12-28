@@ -1,0 +1,25 @@
+id: stance-adamisz-37b4d41a
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: AdamISZ supports Hashstone because they want the upgrade to be a
+  hedge rather than a fix. They see it as less of a precedent for moving away
+  from an algorithm on unpublished outside advice, and as better able to bring
+  as many people as possible on board.
+subject:
+  name: AdamISZ
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/276
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-27
+  retrieved: 2026-12-28
+  quote: My reason for supporting the latter is I want this to be a hedge, not a
+    fix, even if 'fix' seems more likely correct, partly because of the above
+    and partly to make sure as many people as possible are onboard.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-28
+  reviewed_by: null
