@@ -1,0 +1,26 @@
+id: stance-conicalflask-9bd06e0f
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: conicalflask objects to Waystone's ban on secp256k1-only spend paths
+  in the new output type. They argue the ban will not push people towards a
+  SHRINCS fallback, and that what security tradeoffs owners take with their own
+  coins is up to them.
+subject:
+  name: conicalflask
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/289
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-28
+  retrieved: 2026-12-28
+  quote: preventing their use of secp256k1 on p2mr isn't going to get them to use
+    p2mr with a SHRINCS fallback.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-28
+  reviewed_by: null

@@ -1,0 +1,27 @@
+id: stance-panicfarm-9ea2ed39
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: "panicfarm objects to allowing plain secp256k1 on its own in the new
+  output type. They argue that this rests on best-case assumptions: that
+  secp256k1 only falls to slow, visible quantum progress rather than a fast
+  covert classical break, and that such outputs will all have a SHRINCS fallback
+  or be small value. They call that not a risk model fit for digital gold."
+subject:
+  name: panicfarm
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/288
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-28
+  retrieved: 2026-12-28
+  quote: that standalone-`secp256k1` P2MR outputs will all ship with a working
+    SHRINCS fallback,
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-28
+  reviewed_by: null

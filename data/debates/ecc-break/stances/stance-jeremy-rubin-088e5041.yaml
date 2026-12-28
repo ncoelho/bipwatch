@@ -1,0 +1,26 @@
+id: stance-jeremy-rubin-088e5041
+debate: ecc-break
+approach: regscript
+stance: concept-ack
+statement: Jeremy Rubin, the author of RegScript, presents it as a
+  register-based scripting upgrade that gives cryptographic agility, so new
+  signature schemes need no further soft fork. They argue it is easier to review
+  than Simplicity or GSR and supports SHRINCS efficiently, and they ask the
+  community to consider it seriously.
+subject:
+  name: Jeremy Rubin
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/regscript-a-formally-verified-register-based-bitcoin-script-upgrade-for-post-quantum-signatures/4052/1
+  type: forum
+  title: "RegScript: A formally verified, register-based Bitcoin Script upgrade
+    for post-quantum signatures"
+  date: 2026-12-28
+  retrieved: 2026-12-28
+  quote: I'm releasing RegScript now because I think it's time to seriously
+    consider whether this is the direction we want to take Bitcoin.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-28
+  reviewed_by: null

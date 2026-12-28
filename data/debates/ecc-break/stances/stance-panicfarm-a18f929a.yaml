@@ -1,0 +1,26 @@
+id: stance-panicfarm-a18f929a
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+  - no-switch-off
+statement: panicfarm objects to Hashstone allowing bare secp256k1 and having no
+  Tripwire. They argue that any new standalone secp256k1 output stays vulnerable
+  indefinitely, so bc1z would no longer indicate safety after an ECC break.
+subject:
+  name: panicfarm
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/284
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-28
+  retrieved: 2026-12-28
+  quote: Without it (especially with Hashstone adding bare `secp256k1`) `bc1z`
+    stops being post ECC safe indicator
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-28
+  reviewed_by: null

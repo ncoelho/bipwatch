@@ -1,0 +1,26 @@
+id: stance-adamisz-55de1476
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: AdamISZ disputes the reasoning for forbidding plain secp256k1 in the
+  new output type. They argue that users who ignore clear warnings and use bare
+  secp256k1 do not create systemic risk, and that existing p2pk coins make a
+  mass theft unavoidable anyway if the curve breaks.
+subject:
+  name: AdamISZ
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/287
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-28
+  retrieved: 2026-12-28
+  quote: The main reason I doubt this logic is because by far the biggest chunk
+    and most controversial "freeze debate" is the old bare p2pk coins.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-28
+  reviewed_by: null
