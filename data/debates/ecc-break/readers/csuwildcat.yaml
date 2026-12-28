@@ -1,0 +1,17 @@
+# Public sentiment: a reader's self-reported lean, from their post on X.
+# Written by the share form; not counted in the debate's positions.
+id: x-csuwildcat
+debate: ecc-break
+approach: regscript
+handle: "csuwildcat"
+name: "Daniel Ƀrrr"
+avatar: "https://pbs.twimg.com/profile_images/2002970627473588224/JSzUhX1R_normal.jpg"
+post:
+  url: "https://x.com/csuwildcat/status/2137608607273550144"
+  text: "I shared where I stand in the debate \"If the curve breaks\": a more generative script engine to enable the new sig types (and things like covenants) would be preferable, but Hashstone is fine if that's where we end up (or efficiency dictates it) https://bipwatch.com/the-break?27c0a @bipwatch"
+  date: 2026-12-28
+provenance:
+  method: x-post
+  submitted_at: "2026-12-28T17:56:50Z"
+  checked_at: "2026-12-28T17:56:50Z"
+  reviewed_by: null
