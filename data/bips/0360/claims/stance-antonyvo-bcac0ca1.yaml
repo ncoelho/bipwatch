@@ -1,0 +1,31 @@
+id: stance-antonyvo-bcac0ca1
+bip: 360
+kind: stance
+stance: conditional
+condition: OP_TEMPLATEHASH (BIP-446) is bundled into the initial P2MR deployment
+  rather than deferred to a later soft fork.
+scope: proposal
+statement: antonyvo argues that shipping P2MR with SHRINCS signatures alone
+  would break multi-party custody and emergency seed-restore fee-bumping,
+  because hash-based signatures cannot aggregate. He calls for bundling
+  OP_TEMPLATEHASH into P2MR on day one so migrated coins do not pay large
+  post-quantum witnesses twice.
+subject:
+  name: antonyvo
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/completing-waystone-p2mr-post-quantum-non-aggregation-two-truc-policy-cliffs-and-a-pure-hash-fix-for-op-ccv/4061/1
+  type: forum
+  title: "Completing Waystone (P2MR): Post-Quantum Non-Aggregation, Two TRUC
+    Policy Cliffs, and a Pure-Hash Fix for OP_CCV"
+  date: 2026-12-28
+  retrieved: 2026-12-29
+  quote: Shipping `P2MR + SHRINCS` without replacing `secp256k1`'s
+    covenant-emulation crutch breaks emergency seed-restore fee-bumping and
+    punishes distributed custody relative to single-key custodians.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-29
+  reviewed_by: null
