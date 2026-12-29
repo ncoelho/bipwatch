@@ -1,0 +1,24 @@
+id: stance-moonsettler-7e3e9a46
+debate: ecc-break
+approach: waystone
+stance: nack
+parts: []
+statement: moonsettler opposes Waystone, saying the smart move would be to
+  resist it with a user-resisted soft fork (URSF), and calls it an obvious bait
+  and switch.
+subject:
+  name: moonsettler
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/267
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-28
+  retrieved: 2026-12-29
+  quote: Well the smart move would be to URSF Waystone at that point. Because this
+    sounds like the most obvious bait and switch I have seen in a long time.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-29
+  reviewed_by: null
