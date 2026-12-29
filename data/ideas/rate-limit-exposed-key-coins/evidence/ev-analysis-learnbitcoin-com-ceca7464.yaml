@@ -1,0 +1,17 @@
+id: ev-analysis-learnbitcoin-com-ceca7464
+idea: rate-limit-exposed-key-coins
+kind: analysis
+note: LearnBitcoin.com argues that a per-address limit slows large honest
+  holders far more than an attacker holding many keys, so the global cap does
+  the real work and brings back a prioritisation judgment.
+by: LearnBitcoin.com
+source:
+  url: https://delvingbitcoin.org/t/rate-limit-exposed-key-coins-after-the-sunset-instead-of-freezing-them/4062/3
+  date: 2026-12-28
+  quote: So the per-address limit slows a large honest holder far more than it
+    slows someone holding many keys, which makes the global cap in your
+    parenthesis the part that does the work.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-29
+  reviewed_by: null

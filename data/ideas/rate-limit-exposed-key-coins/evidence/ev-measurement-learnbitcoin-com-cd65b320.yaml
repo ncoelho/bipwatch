@@ -1,0 +1,16 @@
+id: ev-measurement-learnbitcoin-com-cd65b320
+idea: rate-limit-exposed-key-coins
+kind: measurement
+note: LearnBitcoin.com models the flat 0.1 BTC per 100-block limit against
+  ChainQuery's exposed-coin data and reports drain times per balance and how
+  much a key-holding thief could move per window.
+by: LearnBitcoin.com
+source:
+  url: https://delvingbitcoin.org/t/rate-limit-exposed-key-coins-after-the-sunset-instead-of-freezing-them/4062/3
+  date: 2026-12-28
+  quote: About 525,000 exposed addresses hold 0.1 BTC or more, so roughly 52,000
+    BTC could leave them in each 100-block window
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-29
+  reviewed_by: null

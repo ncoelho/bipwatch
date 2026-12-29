@@ -315,6 +315,12 @@ threads:
     checked: 2026-12-22
     verdict: idea
     idea: hashstone-watch-only-address-export
+  - url: https://delvingbitcoin.org/t/rate-limit-exposed-key-coins-after-the-sunset-instead-of-freezing-them/4062/1
+    title: Rate-limit exposed-key coins after the sunset instead of freezing them
+    reason: Proposes a consensus rule to rate-limit spends from exposed-key addresses after the legacy-signature sunset, as an alternative to freezing them.
+    checked: 2026-12-29
+    verdict: idea
+    idea: rate-limit-exposed-key-coins
   - url: https://delvingbitcoin.org/t/reducing-bitcoin-full-node-storage-without-consensus-changes/2790/1
     title: Reducing Bitcoin Full Node Storage Without Consensus Changes
     reason: This is an announcement of a node software fork (BitcoinRocks) with local storage changes, not a proposal for a cross-implementation standard or BIP.

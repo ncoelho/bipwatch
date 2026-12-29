@@ -1,0 +1,15 @@
+id: ev-measurement-learnbitcoin-com-17755231
+idea: rate-limit-exposed-key-coins
+kind: measurement
+note: LearnBitcoin.com computes the maximum outflow and drain times under the
+  proportional 1% version of the limit.
+by: LearnBitcoin.com
+source:
+  url: https://delvingbitcoin.org/t/rate-limit-exposed-key-coins-after-the-sunset-instead-of-freezing-them/4062/10
+  date: 2026-12-28
+  quote: 1% of today's exposed supply is about 54,500 BTC per 100-block window, or
+    about 78,500 BTC a day.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-29
+  reviewed_by: null

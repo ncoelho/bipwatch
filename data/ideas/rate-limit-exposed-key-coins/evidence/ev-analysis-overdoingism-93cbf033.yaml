@@ -1,0 +1,16 @@
+id: ev-analysis-overdoingism-93cbf033
+idea: rate-limit-exposed-key-coins
+kind: analysis
+note: overdoingism finds that a 0.1 BTC floor would let roughly 600,000 BTC
+  leave per window across about 6 million old outputs, and revises the floor
+  down.
+by: overdoingism
+source:
+  url: https://delvingbitcoin.org/t/rate-limit-exposed-key-coins-after-the-sunset-instead-of-freezing-them/4062/11
+  date: 2026-12-28
+  quote: That is up to roughly 600,000 BTC per window, far above the 20,000 BTC
+    the percentage alone would allow.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-29
+  reviewed_by: null

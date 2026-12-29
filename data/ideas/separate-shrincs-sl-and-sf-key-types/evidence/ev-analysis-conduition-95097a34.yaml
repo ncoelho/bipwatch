@@ -1,0 +1,18 @@
+id: ev-analysis-conduition-95097a34
+idea: separate-shrincs-sl-and-sf-key-types
+kind: analysis
+note: conduition argues that the proposed 32-byte short-form key would make
+  every stateless signature valid under two distinct pubkeys, which breaks
+  exclusive ownership.
+by: conduition
+source:
+  url: https://delvingbitcoin.org/t/shrincs-sf-sl-key-review/3808/9
+  date: 2026-12-28
+  quote: "This would mean every stateless signature is valid under two distinct
+    pubkeys: The regular SHRINCS key with `sf_root = zeros(16)`, and the 32-byte
+    short form you propose. This breaks exclusive ownership (albeit, in a very
+    trivial way)."
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-29
+  reviewed_by: null
