@@ -1,0 +1,27 @@
+id: open-question-roasbeef-60747245
+bip: 32
+kind: open-question
+status: open
+area: design
+part_of: p-521 bip 32 port
+statement: Decide how BIP 32 derivation should be adapted for P-521, where
+  HMAC-SHA512 no longer gives enough output for the key and chain code (for
+  example by using SHAKE256 with reduction), without biasing the derived keys.
+subject:
+  name: roasbeef
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/7
+  type: forum
+  title: Design for a Bitcoin cryptography upgrade
+  date: 2026-12-08
+  retrieved: 2026-12-29
+  quote: Similarly, BIP-32 uses HMAC-SHA512 to split a secret value into a 256-bit
+    key and chaincode. BIP-32 ported to P-521 would then demand a larger hash
+    function output to maintain similar levels of security.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-29
+  reviewed_by: null

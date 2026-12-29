@@ -1,0 +1,27 @@
+id: open-question-florn-81383855
+bip: 32
+kind: open-question
+status: open
+area: design
+part_of: post-quantum bip-86 recovery
+statement: Decide whether an annex-carried recovery proof should bind to the
+  spending txid or to a BIP-341-style digest that excludes the annex but commits
+  to spent amounts and scripts, which matters for multi-input spends.
+subject:
+  name: FLORN
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/65fe4ac2-e9fa-4048-bfc3-68917a3e6fbdn@googlegroups.com/
+  type: mailing-list
+  title: Post-Quantum BIP-86 Recovery via zk-STARK Proof of BIP-32 Seed Knowledge
+  date: 2026-12-07
+  retrieved: 2026-12-29
+  quote: would you keep the txid as the binding target, or move to a BIP-341-style
+    digest that excludes the annex but commits to the spent amounts and scripts,
+    which matters once a spend has several inputs?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-29
+  reviewed_by: null

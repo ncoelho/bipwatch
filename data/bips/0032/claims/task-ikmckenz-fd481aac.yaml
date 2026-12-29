@@ -1,0 +1,26 @@
+id: task-ikmckenz-fd481aac
+bip: 32
+kind: task
+status: open
+area: engineering
+part_of: BIP 93
+statement: Extend Cake Wallet's codex32 (BIP 93) support to recover the seed
+  from k-of-n shares and to create shares for a newly generated seed.
+subject:
+  name: ikmckenz
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/cake-tech/cake_wallet/issues/2658
+  type: github
+  title: "[BTC] Feature request: Support BIP93 (codex32)"
+  date: 2025-11-18
+  retrieved: 2026-12-29
+  quote: More complete support would include the ability to import and derive the
+    secret from k-of-n shares, and to compute shares from a newly generated
+    seed.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-29
+  reviewed_by: null

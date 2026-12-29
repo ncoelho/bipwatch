@@ -1,0 +1,28 @@
+id: task-adiabat-fc97d060
+bip: 32
+kind: task
+status: open
+area: research
+part_of: post-quantum bip-86 recovery
+statement: Estimate what share of coins and users would be destroyed by
+  requiring an essential secret (a BIP32 seed and derivation path) versus
+  exposed to theft by relying on accidental secrets (hidden pubkeys or scripts),
+  to weigh the recovery tradeoff.
+subject:
+  name: adiabat
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/post-quantum-recovery-framework/3099/1
+  type: forum
+  title: Post Quantum Recovery Framework
+  date: 2026-11-20
+  retrieved: 2026-12-29
+  quote: "Trying to get better estimates of what portion of coins / users would be
+    in which category: \\[no essential secret / destroyed\\] vs \\[no accidental
+    secret / stolen\\] could help to evaluate the tradeoffs"
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-29
+  reviewed_by: null
