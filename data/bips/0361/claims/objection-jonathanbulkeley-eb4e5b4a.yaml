@@ -1,0 +1,27 @@
+id: objection-jonathanbulkeley-eb4e5b4a
+bip: 361
+kind: objection
+status: addressed
+area: design
+part_of: rescue protocol
+statement: Specify that, among several live commit–reveal commitments, the
+  earliest one actually followed by a valid reveal wins, so junk commitments
+  cannot block an outpoint.
+subject:
+  name: jonathanbulkeley
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/rate-limit-exposed-key-coins-after-the-sunset-instead-of-freezing-them/4062/7
+  type: forum
+  title: Rate-limit exposed-key coins after the sunset instead of freezing them
+  date: 2026-12-28
+  retrieved: 2026-12-29
+  quote: If a spend must match the earliest commitment, anyone can block any
+    outpoint without a key by posting a junk commitment, letting it expire and
+    posting another, at one fee per outpoint every 100 blocks.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-29
+  reviewed_by: null

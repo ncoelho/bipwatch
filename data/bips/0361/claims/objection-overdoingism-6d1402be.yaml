@@ -1,0 +1,26 @@
+id: objection-overdoingism-6d1402be
+bip: 361
+kind: objection
+status: open
+area: design
+statement: Consider replacing the post-sunset freeze of exposed-key coins with a
+  neutral rate limit (per-output and possibly a global cap), and decide how it
+  would fit with BIP 361's phases and what its parameters should be.
+subject:
+  name: overdoingism
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/rate-limit-exposed-key-coins-after-the-sunset-instead-of-freezing-them/4062/1
+  type: forum
+  title: Rate-limit exposed-key coins after the sunset instead of freezing them
+  date: 2026-12-28
+  retrieved: 2026-12-29
+  quote: Once the legacy-signature deadline passes, any address that has ever
+    revealed its public key could be limited to moving 0.1 BTC per 100 blocks,
+    or some similar rate limit.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-29
+  reviewed_by: null
