@@ -19,8 +19,8 @@ discussion:
 spec:
   repo: bitcoin/bips
   path: bip-0077.md
-  revision: 9997e005765d516b40a6646317ff78b5175f630b
-  synced: 2026-11-14
+  revision: cb9d431d8b01bce36d5bf541e8119cc73a5de791
+  synced: 2026-12-29
 
 bipwatch:
   tracked: true
