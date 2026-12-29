@@ -1,0 +1,26 @@
+id: objection-panicfarm-f6ec6e0b
+bip: 360
+kind: objection
+status: open
+area: design
+part_of: ec disabling tripwire
+statement: Address the concern that dropping the EC-disabling Tripwire in
+  Waystone and Hashstone means bc1z outputs with ECC leaves can be stolen after
+  an ECC break, and wallets have no pressure to ship a working SHRINCS backup
+  leaf, so bc1z no longer signals post-ECC safety.
+subject:
+  name: panicfarm
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/284
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-28
+  retrieved: 2026-12-29
+  quote: The Tripwire still enforced two things Waystone and Hashstone throw away
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-29
+  reviewed_by: null

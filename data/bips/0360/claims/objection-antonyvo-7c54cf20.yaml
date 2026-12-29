@@ -1,0 +1,28 @@
+id: objection-antonyvo-7c54cf20
+bip: 360
+kind: objection
+status: open
+area: design
+part_of: waystone
+statement: Address the TRUC child weight limit of 4,000 WU, which rejects
+  stateless SHRINCS P2A CPFP children; consider raising TRUC_CHILD_MAX_WEIGHT to
+  12,000 or 16,000 WU so post-quantum fee-bumping rescues keep working.
+subject:
+  name: antonyvo
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/completing-waystone-p2mr-post-quantum-non-aggregation-two-truc-policy-cliffs-and-a-pure-hash-fix-for-op-ccv/4061/2
+  type: forum
+  title: "Completing Waystone (P2MR): Post-Quantum Non-Aggregation, Two TRUC
+    Policy Cliffs, and a Pure-Hash Fix for OP_CCV"
+  date: 2026-12-28
+  retrieved: 2026-12-29
+  quote: raising `TRUC_CHILD_MAX_WEIGHT` to **`12,000 WU`** (1-fee-input floor) or
+    **`16,000 WU`** (`4,000 vB`, covering 2-input stateless `SHRINCS`
+    consolidation)
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-29
+  reviewed_by: null
