@@ -1,0 +1,26 @@
+id: stance-dan-gould-efd4233b
+bip: 77
+kind: stance
+stance: concept-ack
+scope: change
+statement: Dan Gould proposes amending BIP 77 to nest ML-KEM-768 inside the
+  existing secp256k1 HPKE, signalled by a new PQ URI parameter. He argues
+  Payjoin messages are exposed to harvest-now-decrypt-later attacks, because the
+  Original and Payjoin proposal transactions reveal coin ownership.
+subject:
+  name: Dan Gould
+  type: person
+applies_to_version: 0.2.0
+source:
+  url: https://delvingbitcoin.org/t/post-quantum-payjoin-message-encryption/4090/1
+  type: forum
+  title: Post-Quantum Payjoin Message Encryption
+  date: 2026-12-29
+  retrieved: 2026-12-30
+  quote: we propose nesting ML-KEM-768 inside of the existing secp256k1 HPKE so
+    that the contents remain confidential if either holds
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-30
+  reviewed_by: null
