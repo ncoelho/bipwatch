@@ -1,0 +1,25 @@
+id: stance-moonsettler-603cf2a8
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts: []
+statement: moonsettler says they are not in the Hashstone camp, arguing that
+  code-minimalist forks like it are not the right response to such large
+  uncertainty.
+subject:
+  name: moonsettler
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/273
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-30
+  retrieved: 2026-12-30
+  quote: I'm not even in camp Hashstone strictly speaking. I think these
+    reactionary code-minimalist forks are not the correct response to such
+    massive uncertainty.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-30
+  reviewed_by: null

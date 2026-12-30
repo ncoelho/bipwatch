@@ -1,0 +1,27 @@
+id: stance-gregory-maxwell-c28749d9
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: Gregory Maxwell objects to leaving standalone secp256k1 out of the
+  new output type. They argue it would barely reduce overall secp256k1 exposure
+  even in a surprise attack, and that such restrictions erode Bitcoin's purpose
+  as money where others don't tell you how to use it.
+subject:
+  name: Gregory Maxwell
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/271
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-29
+  retrieved: 2026-12-30
+  quote: I don't think anyone is even arguing that bc1z lacking k1 would be more
+    than a rounding error in aggregate k1 exposure even against a totally
+    surprise attack.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-30
+  reviewed_by: null

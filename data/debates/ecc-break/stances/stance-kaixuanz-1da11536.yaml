@@ -1,0 +1,30 @@
+id: stance-kaixuanz-1da11536
+debate: ecc-break
+approach: hashstone
+stance: conditional
+condition: The secp256k1-only spending leaf stays forbidden for the first year
+  after activation, and is turned on after that only if no new consensus says
+  secp256k1 is broken.
+parts:
+  - standalone-secp
+statement: KaixuanZ proposes activating Hashstone with its standalone secp256k1
+  leaf delayed by one year, to allow time to estimate the risk. They argue this
+  still gives post-quantum addresses soon and lets users who prefer secp256k1
+  migrate a little later.
+subject:
+  name: KaixuanZ
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/268
+  type: forum
+  title: "Hashstone: Hashcover + P-521"
+  date: 2026-12-29
+  retrieved: 2026-12-30
+  quote: say we activate hashstone, but k1-only spending leaf is forbidden for one
+    year. After one year the k1-only leaf is activated, unless we reach another
+    consensus that it is broken and should not be used.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-30
+  reviewed_by: null
