@@ -24,16 +24,11 @@ If the reader skipped so much that more than three proposals tie, the result say
 
 ## 3. Questions
 
-### In the new addresses, should today's kind of key still work on its own?
-
-Context shown above it: "Today's bitcoin keys could one day be forged. Developers are planning a new, safer kind of address."
-
-| Answer | Trade-off shown | Fits |
-|---|---|---|
-| **No, leave it out** | Every new address is protected. You give up the cheapest way to spend. | Waystone |
-| **Yes, let people choose** | Spending stays cheap. Coins that rely on it alone are exposed if it breaks. | Hashstone, Hashcover, Golditree, Bigger curve first, Two phases, Opt-in Tripwire, Hidden PQ delegation, Tripwire Vault |
+Changed 2026-12-30: the first question asked whether today's kind of key should still work on its own. Waystone was the only proposal that said no, and it dropped that rule on 30 Dec, so every current proposal gave the same answer. The question is gone, and "who should join them?" now tells Waystone and Hashstone apart.
 
 ### If someone proves today's keys can be forged, should a safety switch kick in?
+
+Context shown above it: "Today's bitcoin keys could one day be forged. Developers are planning a new, safer kind of address."
 
 | Answer | Trade-off shown | Fits |
 |---|---|---|
@@ -66,11 +61,18 @@ Context shown above it: "Two protections are on the table: a stronger version of
 | **The long-used standard** | Widely supported for decades. Picked by a US government agency, which some people distrust. | Waystone, Hashstone, Bigger curve first, Opt-in Tripwire, Tripwire Vault |
 | **A newer, independent design** | Designed outside government. Fewer devices and tools support it. | Golditree |
 
+### If a coin needs two kinds of key at once, who should join them? (only after "Both together", unless they want the independent key)
+
+| Answer | Trade-off shown | Fits |
+|---|---|---|
+| **Bitcoin, with ready-made pairs** | One reviewed way to join them for every wallet. More rules to build into bitcoin. | Waystone |
+| **Wallets, in their own rules** | Less to build into bitcoin. Each wallet has to join them correctly. | Hashstone |
+
 ## 4. Scoring
 
 Each answer gives a proposal 1 point if it fits, or half if it fits partly. The most points wins. Skipped questions count for nothing. There are no hidden weights, and popularity plays no part.
 
-All 18 complete paths were run: every one of the nine proposals comes out first on its own on at least one path, 15 paths have a single winner, and 3 end in a two-way tie (Waystone with Hashcover, Bigger curve first or Two phases, when someone wants today's key left out but also wants something Waystone doesn't do).
+At launch all 18 complete paths were run: every one of the nine proposals comes out first on its own on at least one path, 15 paths have a single winner, and 3 end in a two-way tie (Waystone with Hashcover, Bigger curve first or Two phases, when someone wanted today's key left out but also wanted something Waystone didn't do). The validator still checks that every current proposal can come out first.
 
 ## 5. Building it
 

@@ -1,6 +1,6 @@
 # A debate: one problem and the competing ideas that answer it, for /ideas/.
 # Model-written from the archive (Delving Bitcoin and bitcoin-dev, 3 to 18 Dec
-# 2026); every quote was checked against the archive by `npm run debate-quotes`.
+# 2026, revised since); every quote was checked against the archive by `npm run debate-quotes`.
 # Pending review until provenance.reviewed_by is set.
 slug: ecc-break
 path: the-break
@@ -12,13 +12,14 @@ summary: >-
   approach is a soft fork that adds an output type committing to a tree of
   scripts (as in BIP 360). Nearly all build in a hash-based signature, SHRINCS;
   RegScript lets wallets write the check instead. They disagree on whether to
-  add a bigger elliptic curve, whether plain secp256k1 stays allowed, and
-  whether elliptic-curve spending should be switched off later. On 17 Dec the
-  authors of the most discussed design replaced it with Waystone, which drops
-  the switch-off but never allows secp256k1 on its own. Hashcover and Hashstone,
-  which adds P-521 to it, keep it allowed: that is now the main difference.
+  add a bigger elliptic curve, and whether elliptic-curve spending should be
+  switched off later. On 17 Dec the authors of the most discussed design
+  replaced it with Waystone, which dropped the switch-off, and on 30 Dec they
+  dropped its ban on secp256k1 on its own. Every current proposal now allows it.
+  Waystone and Hashstone differ mostly in how scripts tell keys apart and
+  combine them.
 started: 2026-12-03
-updated: 2026-12-28
+updated: 2026-12-30
 related_bips: [340, 341, 360, 361]
 context:
   - label: Joint statement on post-quantum signature prioritization
@@ -44,6 +45,7 @@ threads:
   - https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/1
   - https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/1
   - https://delvingbitcoin.org/t/regscript-a-formally-verified-register-based-bitcoin-script-upgrade-for-post-quantum-signatures/4052/1
+  - https://delvingbitcoin.org/t/waystone-updates/4108/1
 spectrum:
   label: What happens to elliptic-curve spending in the new output type
   from: Wallets decide
@@ -133,25 +135,14 @@ public_sentiment:
 # Written by a model from the approaches below.
 quiz:
   questions:
-    - key: old-key
-      about: "Today's bitcoin keys could one day be forged. Developers are planning a new, safer kind of address."
-      ask: "In the new addresses, should today's kind of key still work on its own?"
-      answers:
-        - key: "no"
-          text: "No, leave it out"
-          tradeoff: "Every new address is protected. You give up the cheapest way to spend."
-          fits: {waystone: 1}
-        - key: "yes"
-          text: "Yes, let people choose"
-          tradeoff: "Spending stays cheap. Coins that rely on it alone are exposed if it breaks."
-          fits: {hashstone: 1, hashcover: 1, simply-modernized: 1, curve-first: 1, two-phases: 1, opt-in-tripwire: 1, pq-delegation: 1, tripwire-vault: 1, regscript: 1}
     - key: switch
+      about: "Today's bitcoin keys could one day be forged. Developers are planning a new, safer kind of address."
       ask: "If someone proves today's keys can be forged, should a safety switch kick in?"
       answers:
         - key: "no"
           text: "No switch"
           tradeoff: "No way to spend is ever turned off. Owners have to protect their coins in time."
-          fits: {waystone: 1, hashstone: 1, hashcover: 1, simply-modernized: 1, curve-first: 1, two-phases: 1, regscript: 1}
+          fits: {waystone-bips: 1, hashstone: 1, hashcover: 1, simply-modernized: 1, curve-first: 1, two-phases: 1, regscript: 1}
         - key: "yes"
           text: "Yes, for coins that chose it"
           tradeoff: "Extra protection if you opted in. It only helps if the break becomes public."
@@ -180,7 +171,7 @@ quiz:
         - key: both
           text: "Both together"
           tradeoff: "The most complete. Also the most to review at once."
-          fits: {waystone: 1, hashstone: 1, opt-in-tripwire: 1, simply-modernized: 0.5, tripwire-vault: 0.5}
+          fits: {waystone-bips: 1, hashstone: 1, opt-in-tripwire: 1, simply-modernized: 0.5, tripwire-vault: 0.5}
         - key: backup
           text: "Only the backup"
           tradeoff: "The smallest change. If today's keys break, spending gets expensive."
@@ -212,13 +203,25 @@ quiz:
         - key: standard
           text: "The long-used standard"
           tradeoff: "Widely supported for decades. Picked by a US government agency, which some people distrust."
-          fits: {waystone: 1, hashstone: 1, curve-first: 1, opt-in-tripwire: 1, tripwire-vault: 1}
+          fits: {waystone-bips: 1, hashstone: 1, curve-first: 1, opt-in-tripwire: 1, tripwire-vault: 1}
         - key: independent
           text: "A newer, independent design"
           tradeoff: "Designed outside government. Fewer devices and tools support it."
           fits: {simply-modernized: 1}
+    - key: combine
+      if: {add: [both], which-key: [standard, skip]}
+      ask: "If a coin needs two kinds of key at once, who should join them?"
+      answers:
+        - key: built-in
+          text: "Bitcoin, with ready-made pairs"
+          tradeoff: "One reviewed way to join them for every wallet. More rules to build into bitcoin."
+          fits: {waystone-bips: 1}
+        - key: wallets
+          text: "Wallets, in their own rules"
+          tradeoff: "Less to build into bitcoin. Each wallet has to join them correctly."
+          fits: {hashstone: 1}
   plain:
-    waystone: "New addresses rely on a stronger key, a backup, or both. Today's key can be added on top but never works alone."
+    waystone-bips: "Adds a stronger key, a backup and ready-made pairs. Today's key still works alone, but wallets are told not to rely on it."
     hashstone: "Adds a stronger key and a backup, and lets today's key keep working on its own."
     hashcover: "The smallest change: adds the backup and leaves today's keys as they are."
     opt-in-tripwire: "Each coin can choose a switch that turns its old keys off once they are proven broken."
@@ -346,27 +349,27 @@ walkthrough:
         lines:
           - { text: switched off for everyone, mark: key }
           - { text: no plain secp256k1 path }
-          - { text: "replaced by {name:waystone} on 17 Dec" }
+          - { text: "replaced by the first Waystone on 17 Dec" }
       scene: { kind: coin, approach: joint }
 
-    - key: pair-not-switch
+    - key: recommend-stronger
       tag: option
-      title: secp256k1 only in pairs
-      approach: waystone
+      title: Recommend stronger keys
+      approach: waystone-bips
       body:
-        - "Waystone is the same group's revision. It keeps P-521 and SHRINCS but drops the Tripwire, so nothing switches off. secp256k1 can only be added on top of another key, never used on its own, so a quiet break of secp256k1 alone cannot take the coin."
-        - "{people:waystone} people have a position on it so far: {for:waystone} for, {against:waystone} against."
+        - "Waystone is the same group's revision. It keeps P-521 and SHRINCS but drops the Tripwire, so nothing switches off. Its first version never allowed secp256k1 on its own: {for:waystone} people were for it and {against:waystone} against, {against_part:waystone} of them against a part, mostly that rule. On 30 Dec the authors dropped it."
+        - They still urge wallets to need a stronger key in every path. A coin that keeps a secp256k1-only path stays exposed to a quiet break.
       quote:
-        text: The most important change is the removal of Tripwire and expected disabling.
-        by: sipa
-        url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/1
+        text: A consensus change needs broad agreement, and an output type that requires a stronger scheme in every leaf would not have it.
+        by: MattCorallo
+        url: https://delvingbitcoin.org/t/waystone-updates/4108/1
       callout:
-        title: "{name:waystone}"
+        title: "{name:waystone-bips}"
         lines:
           - { text: never switched off, mark: key }
-          - { text: secp256k1 only on top of another key }
-          - { text: "{people:waystone} people: {for:waystone} for, {against:waystone} against" }
-      scene: { kind: coin, approach: waystone }
+          - { text: "secp256k1 alone: allowed since 30 Dec" }
+          - { text: "a stronger key in every path: recommended" }
+      scene: { kind: coin, approach: waystone-bips }
 
     - key: never-switch-off
       tag: option
@@ -429,8 +432,8 @@ walkthrough:
       tag: recap
       title: The scorecard
       body:
-        - "When a Tripwire trips, every proposal keeps the coin spendable. In a quiet break, only the proposals with no plain secp256k1 path protect a coin with every path they allow; the others leave it to wallets to drop that path."
-        - "Still open: whether to switch off at all, whether plain secp256k1 is allowed, which bigger curve, and how many soft forks."
+        - "When a Tripwire trips, every proposal keeps the coin spendable. In a quiet break, none of them protects a coin that keeps a plain secp256k1 path: every proposal allows one and leaves it to wallets to drop it."
+        - "Still open: whether to switch off at all, how to steer wallets to stronger keys, which bigger curve, and how many soft forks."
       callout: null
       scene: { kind: scorecard }
 approaches:
@@ -531,10 +534,102 @@ approaches:
       blocked:
         secp: Plain secp256k1 is only allowed paired with P-521 here.
       tripwire: all
-  - id: waystone
+  - id: waystone-bips
     name: Waystone
+    by: [MattCorallo]
+    by_note: Posted by MattCorallo for the group. The draft BIP names Murch, Antoine Poinsot, Greg Sanders, Jonas Nick, Pieter Wuille, Matt Corallo and Cory Fields.
+    date: 2026-12-30
+    url: https://delvingbitcoin.org/t/waystone-updates/4108/1
+    short: "secp256k1, P-521, SHRINCS or fixed combinations. secp256k1 works on its own, but wallets are urged to use a stronger key."
+    summary: >-
+      The Waystone group's revision, with three draft BIPs. secp256k1 may now
+      be used on its own, because the authors saw no broad agreement for
+      leaving it out; they still strongly recommend a stronger key in every
+      spend path. Each public key starts with a type byte that picks secp256k1,
+      P-521, SHRINCS or any combination, and a combined key needs a valid
+      signature from each of its parts. Scripts otherwise follow Tapscript.
+      Nothing is switched off.
+    parts:
+      - id: standalone-secp
+        label: secp256k1 on its own
+        text: >-
+          That secp256k1 is allowed on its own in the new output type, with
+          stronger keys only recommended. Objections that want it left out, or
+          the rule of the 17 Dec version back, are about this part.
+      - id: p521
+        label: P-521 curve
+        text: >-
+          The choice of the NIST P-521 curve, or adding a second curve at all.
+      - id: shrincs
+        label: SHRINCS
+        text: >-
+          SHRINCS as the post-quantum signature: its age, the size of its
+          stateless signatures, or its stateful part.
+      - id: hybrids
+        label: Key types and fixed hybrids
+        text: >-
+          Choosing the signature scheme by a type byte on each key, with
+          combined keys fixed in consensus, instead of telling keys apart by
+          length and combining them in scripts.
+      - id: no-switch-off
+        label: No switch-off
+        text: >-
+          That nothing in the new output type is ever switched off. Objections
+          that want a Tripwire or a way to retire elliptic curves later are
+          about this part.
+    position: never
+    values:
+      disabling: Never
+      secp256k1: Allowed, but not recommended
+      curve: P-521
+      forks: One
+    levels: {disabling: 0, secp256k1: 2, curve: 2}
+    path:
+      today:
+        text: secp256k1, P-521, SHRINCS or any fixed combination of them
+        short: "secp256k1, P-521, SHRINCS or a fixed mix"
+        level: ok
+        quote:
+          text: We are adding the option to use standalone secp256k1 in Waystone
+          url: https://delvingbitcoin.org/t/waystone-updates/4108/1
+          by: MattCorallo
+      tripwire:
+        text: No Tripwire; nothing is switched off
+        level: ok
+        quote:
+          text: Not by freezing coins or disallowing transactions
+          url: https://delvingbitcoin.org/t/waystone-updates/4108/1
+          by: MattCorallo
+      broken:
+        text: Paths needing P-521 or SHRINCS stay safe; secp256k1-only paths are exposed
+        short: "Safe with P-521 or SHRINCS; secp256k1-only exposed"
+        level: owner
+        quote:
+          text: we continue to strongly recommend wallets adopt cryptography with a larger safety margin.
+          url: https://delvingbitcoin.org/t/waystone-updates/4108/1
+          by: MattCorallo
+    reception: little
+    reception_note: >-
+      Posted on 30 Dec, so there are almost no replies yet. It drops the rule
+      most objections to the 17 Dec version were about; positions on that
+      version stay with it.
+    quotes:
+      - text: We are adding the option to use standalone secp256k1 in Waystone and publishing BIPs which describe the full set of consensus changes required for it.
+        by: MattCorallo
+        url: https://delvingbitcoin.org/t/waystone-updates/4108/1
+        stance: describes
+      - text: A consensus change needs broad agreement, and an output type that requires a stronger scheme in every leaf would not have it.
+        by: MattCorallo
+        url: https://delvingbitcoin.org/t/waystone-updates/4108/1
+        stance: describes
+    playground:
+      paths: [secp, p521, p521-secp, secp-shrincs, p521-shrincs, shrincs]
+      tripwire: none
+  - id: waystone
+    name: Waystone (17 Dec)
     by: [sipa]
     by_note: Posted by sipa as the revision of the Core 10 design; the post says "we" and names no co-authors.
+    superseded_by: {approach: waystone-bips, date: 2026-12-30}
     date: 2026-12-17
     url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/1
     short: "Coins lock to P-521, SHRINCS or both. secp256k1 can be added on top, never used alone. Nothing ever switches off."
@@ -729,13 +824,12 @@ approaches:
     url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/1
     short: "Hashcover plus P-521. secp256k1 still works on its own, with P-521 or SHRINCS as fallbacks. Nothing switches off."
     summary: >-
-      Hashcover with the P-521 curve added. The new output type gets a
-      SHRINCS check with its own opcode, and P-521 signatures are checked by
-      the existing CHECKSIG, told apart by size. Plain secp256k1 stays fully
-      usable on its own, so a coin can keep a cheap secp256k1 path with P-521
-      or SHRINCS paths as fallbacks. Nothing is switched off, and hybrids are
-      built in scripts rather than fixed in consensus. The only real
-      difference from Waystone is secp256k1 on its own.
+      Hashcover with the P-521 curve added. In the draft BIP the existing
+      CHECKSIG opcodes check all three kinds of key, told apart by length, in a
+      new script version that also works in Taproot. Plain secp256k1 stays fully
+      usable on its own, so a coin can keep a cheap secp256k1 path with P-521 or
+      SHRINCS paths as fallbacks. Nothing is switched off. Unlike Waystone, it
+      adds no combined key types: scripts combine keys themselves.
     parts:
       - id: standalone-secp
         label: secp256k1 on its own
@@ -751,13 +845,13 @@ approaches:
       - id: shrincs
         label: SHRINCS
         text: >-
-          SHRINCS as the hash-based signature, checked by a dedicated opcode:
-          its age, its size or how carefully it is specified.
+          SHRINCS as the hash-based signature: its age, its size or how
+          carefully it is specified.
       - id: checksig
-        label: P-521 through CHECKSIG
+        label: New keys through CHECKSIG
         text: >-
-          Checking P-521 signatures with the existing CHECKSIG, told apart by
-          size, and building hybrids in scripts instead of fixed key types.
+          Checking the new signatures with the existing CHECKSIG, told apart by
+          key length, and building hybrids in scripts instead of fixed key types.
       - id: no-switch-off
         label: No switch-off
         text: >-
@@ -1309,11 +1403,12 @@ open:
       text: It isn't a security mechanism in itself, as no adversary is going to trip it.
       by: sipa
       url: https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/1
-  - text: Whether plain secp256k1 is allowed on its own in the new output type. It is now the main difference between Waystone, which leaves it out, and Hashstone, which allows it.
+  - text: How to steer wallets away from plain secp256k1. Since 30 Dec Waystone allows it on its own too, but strongly recommends a stronger key in every spend path; Hashstone leaves the choice to users.
     quote:
-      text: Waystone and Hashstone seem to be converging, with the most contentious issue remaining whether standalone secp256k1 should be allowed in P2MR.
-      by: Specter1
-      url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/2
+      text: we continue to strongly recommend wallets adopt cryptography with a larger safety margin.
+      by: MattCorallo
+      url: https://delvingbitcoin.org/t/waystone-updates/4108/1
+  - text: How scripts tell the new keys apart and combine them. Waystone puts a type byte on each key and builds combined keys into consensus; Hashstone goes by key length and leaves combining to scripts.
   - text: Which bigger curve, if any. Waystone and Hashstone both pick P-521; others propose bk383/bk511 or Decaf448.
   - text: One soft fork or several, and how fast.
   - text: Whether signature schemes are built into consensus one by one, or wallets write their own in a new scripting language.

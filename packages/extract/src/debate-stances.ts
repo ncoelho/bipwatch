@@ -70,7 +70,7 @@ export function userMessage(d: Debate, p: Post): string {
     '',
     'Approaches (id: name, what it is):',
     ...d.approaches.flatMap((a) => [
-      `- ${a.id}: ${a.name}. ${a.summary.replace(/\s+/g, ' ').trim()}${a.superseded_by ? ` Replaced by ${a.superseded_by.approach} on ${a.superseded_by.date}: a position on the authors' current design from then on is about ${a.superseded_by.approach}; use ${a.id} only for a post about this earlier version.` : ''}`,
+      `- ${a.id}: ${a.name}. ${a.summary.replace(/\s+/g, ' ').trim()}${a.superseded_by ? ` Replaced by ${a.superseded_by.approach} on ${a.superseded_by.date}: a position on the authors' design from then on is about ${a.superseded_by.approach}, or whatever replaced that by the post's date; use ${a.id} only for a post about this earlier version.` : ''}`,
       ...(a.parts ?? []).map((p) => `  - part ${p.id}: ${p.text.replace(/\s+/g, ' ').trim()}`),
     ]),
     '',
