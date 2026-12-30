@@ -1,0 +1,26 @@
+id: stance-moonsettler-de92b763
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: moonsettler accepts that people may choose to migrate off secp256k1,
+  but calls any consensus restriction on how scripts and trees are composed,
+  beyond what script needs to work, a red line. This objects to Waystone
+  forbidding secp256k1 on its own in the new output type.
+subject:
+  name: moonsettler
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-in-the-fog-of-war/3980/7
+  type: forum
+  title: Waystone in the Fog of War
+  date: 2026-12-23
+  retrieved: 2026-12-30
+  quote: any consensus restriction on script and tree composition beyond what
+    script needs to operate in general is a red line for me.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-30
+  reviewed_by: null

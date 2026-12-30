@@ -1,0 +1,23 @@
+id: stance-tim-ruffing-251328c5
+debate: ecc-break
+approach: waystone
+stance: approach-ack
+statement: Tim Ruffing prefers the 17 Dec Waystone design, arguing that if a
+  sudden weakening of secp256k1 is plausible, allowing bare secp256k1 is not a
+  secure design and the cryptography itself should put attacks out of reach.
+subject:
+  name: Tim Ruffing
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-in-the-fog-of-war/3980/2
+  type: forum
+  title: Waystone in the Fog of War
+  date: 2026-12-23
+  retrieved: 2026-12-30
+  quote: This is exactly why I prefer Waystone (though I'd say "securely" instead
+    of "correctly").
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-30
+  reviewed_by: null

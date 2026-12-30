@@ -1,0 +1,25 @@
+id: stance-xstoicunicornx-2786c447
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: xstoicunicornx backs Hashstone because it lets each user judge for
+  themselves what counts as a break, and does not see a standalone secp256k1
+  path as a systemic risk.
+subject:
+  name: xstoicunicornx
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-in-the-fog-of-war/3980/33
+  type: forum
+  title: Waystone in the Fog of War
+  date: 2026-12-24
+  retrieved: 2026-12-30
+  quote: I think one of the reasons I align with hashstone is specifically because
+    it recognizes that establishing rough consensus on what would constitute a
+    break is nearly impossible and instead opts to allow each user to judge that
+    for themselves.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-30
+  reviewed_by: null

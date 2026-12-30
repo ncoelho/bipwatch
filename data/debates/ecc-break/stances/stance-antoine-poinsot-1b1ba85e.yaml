@@ -1,0 +1,24 @@
+id: stance-antoine-poinsot-1b1ba85e
+debate: ecc-break
+approach: joint
+stance: concept-ack
+statement: Antoine Poinsot, a co-author of the earlier design, defends its
+  Tripwire-based narrow disabling of the P-521 leaf version. Antoine calls it
+  the best known way to address a systemic P-521 risk without confiscation,
+  while admitting it is far from infallible.
+subject:
+  name: Antoine Poinsot
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-in-the-fog-of-war/3980/37
+  type: forum
+  title: Waystone in the Fog of War
+  date: 2026-12-24
+  retrieved: 2026-12-30
+  quote: That mechanism is far from infallible, but it's the best one we know to
+    address this risk without getting into confiscation territory
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-30
+  reviewed_by: null

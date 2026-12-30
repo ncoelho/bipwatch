@@ -1,0 +1,24 @@
+id: stance-matt-corallo-34f288f0
+debate: ecc-break
+approach: waystone-bips
+stance: approach-ack
+statement: Matt Corallo, a Waystone author, announces the revised design with
+  standalone secp256k1 allowed and three draft BIPs. They argue broad agreement
+  exists for making stronger cryptography available, while still strongly
+  recommending a stronger scheme in every leaf.
+subject:
+  name: Matt Corallo
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-updates/4108/1
+  type: forum
+  title: Waystone Updates
+  date: 2026-12-30
+  retrieved: 2026-12-30
+  quote: We would rather build on the existing agreement to make stronger
+    cryptography available, strongly recommending its use in every leaf.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-30
+  reviewed_by: null

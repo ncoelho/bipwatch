@@ -1,0 +1,29 @@
+id: stance-shinobi-4f6123e2
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: shinobi argues for keeping secp256k1 usable in the new output type,
+  against Waystone's rule that never allows it on its own. They say current
+  indications are that secp256k1 will stay secure enough for retail transactions
+  and existing Layer 2 systems for a reasonable time. They add that they would
+  drop this argument only if there were definitive proof of a break below 80
+  bits.
+subject:
+  name: shinobi
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-in-the-fog-of-war/3980/18
+  type: forum
+  title: Waystone in the Fog of War
+  date: 2026-12-23
+  retrieved: 2026-12-30
+  quote: If there was definitive proof that the security degradation plunged
+    significantly below 80 bits, I can say definitively I would not be arguing
+    for retaining 256k1.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-30
+  reviewed_by: null

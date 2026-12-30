@@ -1,0 +1,30 @@
+id: stance-zkchesterton-93310150
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+  - p521
+statement: zkchesterton objects to Waystone treating bare P-521 keys as safe
+  while barring secp256k1 on its own. They argue that secp256k1 and P-521 key
+  reuse carry the same kind of risk, and that conceding SHRINCS may be needed
+  while recommending naked P-521 keys is contradictory and massively
+  irresponsible.
+subject:
+  name: zkchesterton
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-in-the-fog-of-war/3980/36
+  type: forum
+  title: Waystone in the Fog of War
+  date: 2026-12-24
+  retrieved: 2026-12-30
+  quote: Conceding the possibility that SHRINCS will be necessary but recommending
+    that 521r naked pubs are safe is not just an obvious logical contradiction
+    that signals incompetence in clear thinking, it is one that is **massively
+    irresponsible**
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-30
+  reviewed_by: null

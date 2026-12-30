@@ -1,0 +1,22 @@
+id: stance-zkchesterton-9a581c42
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: zkchesterton describes themselves as currently in the Hashstone camp
+  and argues alongside its proponents against drawing a hard line between
+  secp256k1 and P-521 in the new address type.
+subject:
+  name: zkchesterton
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-in-the-fog-of-war/3980/3
+  type: forum
+  title: Waystone in the Fog of War
+  date: 2026-12-23
+  retrieved: 2026-12-30
+  quote: as someone currently in the Hashstone camp
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-30
+  reviewed_by: null
