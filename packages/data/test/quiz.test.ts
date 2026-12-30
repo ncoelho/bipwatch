@@ -10,30 +10,30 @@ const top = (a: Record<string, string>) => quizResult(quiz, ids, a).top;
 describe('the ECC break quiz', () => {
   it('has no problems: every current approach comes out first on some path', () => expect(quizProblems(d)).toEqual([]));
   it('never asks more than four questions', () => {
-    expect(quizLength(quiz)).toEqual({ min: 3, max: 4 });
-    expect(quizLength(quiz, { 'old-key': 'yes', switch: 'yes' })).toEqual({ min: 3, max: 3 });
+    expect(quizLength(quiz)).toEqual({ min: 2, max: 4 });
+    expect(quizLength(quiz, { switch: 'yes' })).toEqual({ min: 2, max: 2 });
   });
   it('matches the answers that describe a proposal with that proposal', () => {
-    expect(top({ 'old-key': 'no', switch: 'no', add: 'both', 'which-key': 'standard' })).toEqual(['waystone']);
-    expect(top({ 'old-key': 'yes', switch: 'no', add: 'both', 'which-key': 'standard' })).toEqual(['hashstone']);
-    expect(top({ 'old-key': 'yes', switch: 'no', add: 'backup' })).toEqual(['hashcover']);
-    expect(top({ 'old-key': 'yes', switch: 'yes', 'switch-kind': 'off' })).toEqual(['opt-in-tripwire']);
+    expect(top({ switch: 'no', add: 'both', 'which-key': 'standard', combine: 'built-in' })).toEqual(['waystone-bips']);
+    expect(top({ switch: 'no', add: 'both', 'which-key': 'standard', combine: 'wallets' })).toEqual(['hashstone']);
+    expect(top({ switch: 'no', add: 'backup' })).toEqual(['hashcover']);
+    expect(top({ switch: 'yes', 'switch-kind': 'off' })).toEqual(['opt-in-tripwire']);
   });
   it('shows a tie as a tie', () => {
-    const r = quizResult(quiz, ids, { 'old-key': 'no', switch: 'no', add: 'backup' });
-    expect([...r.top].sort()).toEqual(['hashcover', 'waystone']);
+    const r = quizResult(quiz, ids, { switch: 'no', add: 'both', 'which-key': 'standard', combine: SKIP });
+    expect([...r.top].sort()).toEqual(['hashstone', 'waystone-bips']);
   });
   it('gives no result when nothing was answered or too many tie', () => {
-    expect(top({ 'old-key': SKIP, switch: SKIP, add: SKIP })).toEqual([]);
-    expect(top({ 'old-key': SKIP, switch: 'no', add: SKIP })).toEqual([]);
+    expect(top({ switch: SKIP, add: SKIP })).toEqual([]);
+    expect(top({ switch: 'no', add: SKIP })).toEqual([]);
   });
   it('never gives more than three on any path, skips included', () => {
     for (const p of quizPaths(quiz, {}, true)) expect(top(p).length).toBeLessThanOrEqual(3);
   });
   it('forgets answers to questions a changed answer no longer leads to', () => {
-    const a = pruneAnswers(quiz, { 'old-key': 'yes', switch: 'yes', add: 'both', 'which-key': 'standard' });
-    expect(a).toEqual({ 'old-key': 'yes', switch: 'yes' });
-    expect(askedQuestions(quiz, a).map((q) => q.key)).toEqual(['old-key', 'switch', 'switch-kind']);
+    const a = pruneAnswers(quiz, { switch: 'yes', add: 'both', 'which-key': 'standard' });
+    expect(a).toEqual({ switch: 'yes' });
+    expect(askedQuestions(quiz, a).map((q) => q.key)).toEqual(['switch', 'switch-kind']);
   });
 });
 

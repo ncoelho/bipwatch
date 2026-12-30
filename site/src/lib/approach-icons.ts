@@ -11,7 +11,7 @@ const ICONS: Record<string, string> = Object.fromEntries(
 
 // Each proposal's hue: the icon at full colour on a soft tint of it.
 const HUE: Record<string, number> = {
-  waystone: 216, hashstone: 285, 'opt-in-tripwire': 160, 'curve-first': 352, 'simply-modernized': 36,
+  waystone: 216, 'waystone-bips': 216, hashstone: 285, 'opt-in-tripwire': 160, 'curve-first': 352, 'simply-modernized': 36,
   'two-phases': 62, 'tripwire-vault': 118, 'pq-delegation': 320, joint: 188, hashcover: 250, regscript: 90,
 };
 

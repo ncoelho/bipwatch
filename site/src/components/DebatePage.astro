@@ -9,7 +9,7 @@ import ApproachCard from './ApproachCard.astro';
 import PositionDialog from './explorer/PositionDialog.astro';
 import Base from '../layouts/Base.astro';
 import { bipHref } from '../lib/view.ts';
-import { byActivity, day, isPending, lastUpdated, mainApproaches, standing } from '../lib/debates.ts';
+import { byActivity, day, isPending, lastUpdated, mainApproaches, standing, withEarlier } from '../lib/debates.ts';
 
 // One debate: the problem, the approaches on one spectrum, side by side on
 // the points they differ on, then what
@@ -20,10 +20,11 @@ const { debate: d } = Astro.props;
 const stances = standing(d, loadDebateStances(d.slug));
 // Busiest and newest first (byActivity): in the outcomes table, in the
 // people table and in the cards below. A replaced approach is history: last
-// in its column and in the table, and right after its revision in the cards.
+// in its column and in the table, and right after its revision in the cards,
+// followed by the version it replaced in turn.
 const ranked = byActivity(d, stances);
 const replaced = d.approaches.filter((a) => a.superseded_by);
-const ordered = ranked.flatMap((a) => [a, ...replaced.filter((x) => x.superseded_by!.approach === a.id)]);
+const ordered = ranked.flatMap((a) => withEarlier(d, a));
 // Public sentiment: readers' self-reported leans, shown apart and never counted.
 const readers = d.public_sentiment ? loadDebateReaders(d.slug) : [];
 const stancesOf = (id: string) => stances.filter((s) => s.approach === id);

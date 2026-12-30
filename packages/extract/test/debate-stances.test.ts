@@ -95,6 +95,7 @@ describe('userMessage', () => {
   it('tells the model which approach replaced a superseded one', () => {
     const msg = userMessage(debate, post);
     expect(msg).toMatch(/- joint: Core 10 design\..*Replaced by waystone on 2026-12-17/);
-    expect(msg).toMatch(/- waystone: Waystone\./);
+    expect(msg).toMatch(/- waystone: Waystone \(17 Dec\)\..*Replaced by waystone-bips on 2026-12-30/);
+    expect(msg).toMatch(/- waystone-bips: Waystone\./);
   });
 });

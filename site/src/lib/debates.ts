@@ -157,6 +157,9 @@ export function standing(d: Debate, stances: DebateStance[]): DebateStance[] {
 }
 /** The approach that replaced `a`, if any. */
 export const successor = (d: Debate, a: Approach): Approach | undefined => (a.superseded_by ? d.approaches.find((x) => x.id === a.superseded_by!.approach) : undefined);
+/** `a`, then the versions it replaced, newest first, however many times it was revised. */
+export const withEarlier = (d: Debate, a: Approach): Approach[] =>
+  [a, ...d.approaches.filter((x) => x.superseded_by?.approach === a.id).flatMap((x) => withEarlier(d, x))];
 /** The approach `a` revises, if any. */
 export const predecessor = (d: Debate, a: Approach): Approach | undefined => d.approaches.find((x) => x.superseded_by?.approach === a.id);
 

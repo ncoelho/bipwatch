@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { loadDebateStances, loadDebates, type Debate } from '@bipwatch/data';
 import { buildWalkthrough, resolveTokens, tokenContext, type CoinScene } from '../src/lib/walkthrough.ts';
-import { split } from '../src/lib/debates.ts';
+import { split, withEarlier } from '../src/lib/debates.ts';
 import { pathStatus, verdict, type PathDef } from '../src/lib/playground.ts';
 
 const d = loadDebates().find((x) => x.slug === 'ecc-break') as Debate;
@@ -59,11 +59,11 @@ describe('walkthrough scenes (ecc-break)', () => {
     expect(coin(7, 'broken').attacks).toEqual([]);
   });
 
-  it('step 8: Waystone switches nothing off and keeps the coin safe in a quiet break', () => {
+  it('step 8: Waystone switches nothing off, and a plain secp256k1 path is exposed in a quiet break', () => {
     expect(coin(8).wire).toBe('none');
-    expect(coin(8).tiles.map((t) => t.look.label)).toEqual(['WORKS', 'WORKS', 'WORKS', 'WORKS']);
-    expect(coin(8, 'broken').coin.look.label).toBe('Safe');
-    expect(coin(8, 'broken').attacks).toEqual([]);
+    expect(coin(8).tiles.map((t) => t.look.label)).toEqual(Array(6).fill('WORKS'));
+    expect(coin(8, 'broken').coin.look.label).toBe('At risk');
+    expect(coin(8, 'broken').attacks).toHaveLength(1);
   });
 
   it('step 10: Opt-in Tripwire has four tiles', () => {
@@ -84,7 +84,8 @@ describe('walkthrough scenes (ecc-break)', () => {
       expect([row.tripwire.verdict, row.quiet.verdict]).toEqual([at('tripwire'), at('broken')]);
     }
     const row = (id: string) => view.score.find((r) => r.id === id)!;
-    expect([row('waystone').tripwire.label, row('waystone').quiet.label]).toEqual(['Works', 'Safe']);
+    expect(view.score.some((r) => r.id === 'waystone')).toBe(false);
+    expect([row('waystone-bips').tripwire.label, row('waystone-bips').quiet.label]).toEqual(['Works', 'At risk']);
     expect([row('hashstone').tripwire.label, row('hashstone').quiet.label]).toEqual(['Works', 'At risk']);
     expect([row('hashcover').tripwire.label, row('hashcover').quiet.label]).toEqual(['Works', 'At risk']);
   });
@@ -93,8 +94,13 @@ describe('walkthrough scenes (ecc-break)', () => {
 describe('a replaced approach', () => {
   it('goes last in the stance dots, named with what replaced it', () => {
     const joint = view.dots.find((r) => r.id === 'joint')!;
-    expect(joint.name).toBe('Core 10 design, replaced by Waystone');
-    expect(view.dots.at(-1)!.id).toBe('joint');
+    expect(joint.name).toBe('Core 10 design, replaced by Waystone (17 Dec)');
+    expect(view.dots.find((r) => r.id === 'waystone')!.name).toBe('Waystone (17 Dec), replaced by Waystone');
+    expect(view.dots.slice(-2).map((r) => r.id).sort()).toEqual(['joint', 'waystone']);
+  });
+  it('is listed after its revision, through every revision in turn', () => {
+    const now = d.approaches.find((a) => a.id === 'waystone-bips')!;
+    expect(withEarlier(d, now).map((a) => a.id)).toEqual(['waystone-bips', 'waystone', 'joint']);
   });
   it('is left out of the names and counts of its position', () => {
     const ctx = tokenContext(d, stances);
