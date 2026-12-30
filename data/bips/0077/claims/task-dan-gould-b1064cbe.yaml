@@ -1,7 +1,7 @@
 id: task-dan-gould-b1064cbe
 bip: 77
 kind: task
-status: open
+status: addressed
 area: writing
 statement: Correct the OH fragment parameter description to say the OHTTP Key
   Identifier is 1 byte (34 bytes total with the 33-byte key), matching RFC 9458,
@@ -18,6 +18,12 @@ source:
   retrieved: 2026-12-07
   quote: The OH parameter's Key Identifier is 1 byte.
   verified: true
+resolution:
+  url: https://github.com/bitcoin/bips/blob/cb9d431d8b01bce36d5bf541e8119cc73a5de791/bip-0077.md
+  quote: It consists of a 33-byte compressed public key of the directory's OHTTP
+    Gateway, prefixed by the 1-byte Key Identifier.
+  found_by: model:claude-opus-5-5
+  found: 2026-12-30
 provenance:
   extracted_by: model:claude-opus-5-5
   extracted: 2026-12-07

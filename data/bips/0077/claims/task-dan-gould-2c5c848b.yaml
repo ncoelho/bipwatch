@@ -1,7 +1,7 @@
 id: task-dan-gould-2c5c848b
 bip: 77
 kind: task
-status: open
+status: addressed
 area: writing
 statement: Fix the Parameter Ordering rationale so it requires lexicographical
   (ascending) order of fragment parameters, consistent with the specification
@@ -20,6 +20,13 @@ source:
     ([L563-L565](https://github.com/bitcoin/bips/blob/8a959f1c18583398b56f5e727c26ce2d2619020e/bip-0077.md?plain=1#L563-L565))
     says fragment parameters go in "reverse lexicographical" order.
   verified: true
+resolution:
+  url: https://github.com/bitcoin/bips/blob/cb9d431d8b01bce36d5bf541e8119cc73a5de791/bip-0077.md
+  quote: Since variations might create a fingerprint for particular wallet
+    software, this document requires that fragment parameters MUST appear in
+    lexicographical order.
+  found_by: model:claude-opus-5-5
+  found: 2026-12-30
 provenance:
   extracted_by: model:claude-opus-5-5
   extracted: 2026-12-07
