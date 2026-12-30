@@ -1,0 +1,25 @@
+id: open-question-everestan-c39e4d51
+bip: 360
+kind: open-question
+status: open
+area: design
+part_of: pq signature bip
+statement: Decide whether post-quantum signature verification in P2MR should be
+  introduced as an opcode, a new leaf version, or a new output type.
+subject:
+  name: EverestAn
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/179855488246.56732.12357580757092309548@gmail.com/
+  type: mailing-list
+  title: "Revised draft + test vectors: OP_CHECKSIGPQ for P2MR (ML-DSA-44) - scope
+    feedback vs P2QOP / ML-DSA-65"
+  date: 2026-12-29
+  retrieved: 2026-12-30
+  quote: opcode vs leaf version vs new output type
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-30
+  reviewed_by: null

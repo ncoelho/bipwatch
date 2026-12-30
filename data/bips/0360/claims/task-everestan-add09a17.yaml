@@ -1,0 +1,25 @@
+id: task-everestan-add09a17
+bip: 360
+kind: task
+status: open
+area: research
+part_of: pq signature bip
+statement: Establish DoS bounds for ML-DSA-44 verification costing roughly 21 µs
+  per input in P2MR spends.
+subject:
+  name: EverestAn
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/179855488246.56732.12357580757092309548@gmail.com/
+  type: mailing-list
+  title: "Revised draft + test vectors: OP_CHECKSIGPQ for P2MR (ML-DSA-44) - scope
+    feedback vs P2QOP / ML-DSA-65"
+  date: 2026-12-29
+  retrieved: 2026-12-30
+  quote: DoS bounds for ~21 us verification per input
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-30
+  reviewed_by: null
