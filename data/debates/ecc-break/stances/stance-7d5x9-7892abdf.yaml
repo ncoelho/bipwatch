@@ -1,0 +1,24 @@
+id: stance-7d5x9-7892abdf
+debate: ecc-break
+approach: joint
+stance: approach-ack
+statement: 7d5x9 considers the updated pre-Waystone design, with secp256k1
+  allowed only as a hybrid and paired with a Tripwire, the most structurally
+  sound and logically consistent of the designs.
+subject:
+  name: 7d5x9
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-in-the-fog-of-war/3980/1
+  type: forum
+  title: Waystone in the Fog of War
+  date: 2026-12-23
+  retrieved: 2026-12-30
+  quote: I still think pre-Waystone v2 is the most structurally sound and
+    logically consistent (i.e., secp256k1 supported only as a hybrid, paired
+    with a tripwire).
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-30
+  reviewed_by: null

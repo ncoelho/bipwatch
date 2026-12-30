@@ -1,0 +1,26 @@
+id: stance-cykros-cdfa732f
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: cykros argues that Waystone answers a hypothetical weakening of
+  secp256k1 that has not been demonstrated. They hold that a secp256k1 leaf
+  behind a private hash is still plenty secure, so Waystone is not an
+  appropriate upgrade for now.
+subject:
+  name: cykros
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-in-the-fog-of-war/3980/63
+  type: forum
+  title: Waystone in the Fog of War
+  date: 2026-12-26
+  retrieved: 2026-12-30
+  quote: Waystone may be a fine hypothetical response to a situation we imagine,
+    but it is not an appropriate upgrade in the situation we find ourselves in.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-30
+  reviewed_by: null

@@ -1,0 +1,29 @@
+id: stance-zkchesterton-13e7d8ee
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: zkchesterton objects to Waystone's rule that secp256k1 may only be
+  added on top of a stronger key. They argue that forcing bigger signatures
+  before secp256k1 is actually shown to be unsafe would greatly slow migration
+  to the new output type. They also see the paired-only secp256k1 option as
+  effectively useless.
+subject:
+  name: zkchesterton
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-in-the-fog-of-war/3980/40
+  type: forum
+  title: Waystone in the Fog of War
+  date: 2026-12-24
+  retrieved: 2026-12-30
+  quote: removing the possibility for 256k sigs (enforcing bigger sigs) in the
+    interim (of unknown duration) between activation and when 256k
+    hypothetically becomes concretely unsafe SIGNIFICANTLY INCREASES THE MIN
+    TIME IT WILL TAKE TO MIGRATE TO THE NEW ADDRESS TYPE
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-30
+  reviewed_by: null

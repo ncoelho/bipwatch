@@ -1,0 +1,24 @@
+id: stance-shinobi-627cbf51
+debate: ecc-break
+approach: hashstone
+stance: approach-ack
+statement: shinobi defends the Hashstone model. Because spending paths stay
+  hidden until spend time, users can stop using a broken scheme and move their
+  coins at their own pace, with no network-wide on-chain migration.
+subject:
+  name: shinobi
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-in-the-fog-of-war/3980/49
+  type: forum
+  title: Waystone in the Fog of War
+  date: 2026-12-24
+  retrieved: 2026-12-30
+  quote: This is literally ***the entire point*** of the Hashstone model. Doing
+    away with the dynamic of schemes breaking necessitating a mass network wide
+    on-chain migration to new output types.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-30
+  reviewed_by: null

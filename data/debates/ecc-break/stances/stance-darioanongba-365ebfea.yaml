@@ -1,0 +1,22 @@
+id: stance-darioanongba-365ebfea
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: Dario Anongba argues from migration incentives and capital costs that
+  Hashstone is the better design, adding P-521 and SHRINCS while keeping
+  standalone secp256k1 in the new output type as a fallback.
+subject:
+  name: darioAnongba
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-in-the-fog-of-war/3980/39
+  type: forum
+  title: Waystone in the Fog of War
+  date: 2026-12-24
+  retrieved: 2026-12-30
+  quote: it gives real strength to Hashstone over Waystone.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-30
+  reviewed_by: null

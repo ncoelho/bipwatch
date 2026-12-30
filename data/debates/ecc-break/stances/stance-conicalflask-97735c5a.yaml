@@ -1,0 +1,26 @@
+id: stance-conicalflask-97735c5a
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: conicalflask objects to Waystone's rule that secp256k1 can never be
+  used alone. In their view it denies people who want to keep using secp256k1 a
+  fallback SHRINCS spend path, forcing them onto a newly introduced curve to
+  prepare for an elliptic-curve break.
+subject:
+  name: conicalflask
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-in-the-fog-of-war/3980/60
+  type: forum
+  title: Waystone in the Fog of War
+  date: 2026-12-26
+  retrieved: 2026-12-30
+  quote: Waystone denies them that ability, unless they switch to a newly
+    introduced EC path.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-30
+  reviewed_by: null

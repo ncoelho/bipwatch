@@ -1,0 +1,28 @@
+id: stance-zkchesterton-a921f3fc
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: zkchesterton disputes that Waystone is the more conservative
+  proposal. They argue that refusing a standalone secp256k1 path adds blockspace
+  pressure while secp256k1 is not demonstrably unsafe, and that P-521 should not
+  be treated as safe for reuse, which weakens the case for a hard line between
+  the two curves.
+subject:
+  name: zkchesterton
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-in-the-fog-of-war/3980/3
+  type: forum
+  title: Waystone in the Fog of War
+  date: 2026-12-23
+  retrieved: 2026-12-30
+  quote: for as long as we remain in the fog of war where 256k is not demonstrably
+    unsafe, Waystone places increased pressure on blockspace in a world in which
+    we are all rooting for blocks to fill up with migration txs.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-30
+  reviewed_by: null

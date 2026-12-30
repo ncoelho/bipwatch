@@ -1,0 +1,25 @@
+id: stance-zkchesterton-bd110fcc
+debate: ecc-break
+approach: hashstone
+stance: concept-ack
+statement: zkchesterton counts themselves in the Hashstone camp. They argue that
+  P-521 is reasonable as a branch, and that secp256k1 should be treated the same
+  way and kept as a branch too.
+subject:
+  name: zkchesterton
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-in-the-fog-of-war/3980/22
+  type: forum
+  title: Waystone in the Fog of War
+  date: 2026-12-23
+  retrieved: 2026-12-30
+  quote: The Hashstone camp en masse hold that it is true both that a sudden and
+    significant reduction in 521r’s security is sufficiently plausible AND it
+    makes sense to have it as a branch, and we also apply the exact same
+    assumptions to 256k as of this moment.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-30
+  reviewed_by: null

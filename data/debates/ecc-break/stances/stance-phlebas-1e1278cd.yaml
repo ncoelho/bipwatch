@@ -1,0 +1,31 @@
+id: stance-phlebas-1e1278cd
+debate: ecc-break
+approach: hashstone
+stance: nack
+parts:
+  - standalone-secp
+statement: Phlebas objects to Hashstone's acceptance that some coins on plain
+  secp256k1 spending paths might be stolen. Phlebas finds this unacceptable even
+  for small coins and even if the price would not be affected, because Bitcoin
+  would lose their trust.
+subject:
+  name: Phlebas
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-in-the-fog-of-war/3980/51
+  type: forum
+  title: Waystone in the Fog of War
+  date: 2026-12-25
+  retrieved: 2026-12-30
+  quote: >-
+    Hashstone proponents seem to be OK with 
+
+    **“some small coins might get stolen, and I’m OK with that.”** 
+
+    I am not, even if they are your coins and even if it would not affect the
+    price.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-30
+  reviewed_by: null

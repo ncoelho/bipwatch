@@ -1,0 +1,28 @@
+id: stance-antoine-poinsot-ecd0d2b0
+debate: ecc-break
+approach: curve-first
+stance: nack
+parts:
+  - two-forks
+statement: Antoine Poinsot argues for including SHRINCS now rather than in a
+  later fork, so users can move to a SHRINCS-only policy without waiting on
+  another consensus change. Since the attack's specifics are unknown, Antoine
+  Poinsot notes it may threaten all elliptic curves, P-521 included.
+subject:
+  name: Antoine Poinsot
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-in-the-fog-of-war/3980/58
+  type: forum
+  title: Waystone in the Fog of War
+  date: 2026-12-26
+  retrieved: 2026-12-30
+  quote: The motivation for including a SHRINCS signature scheme is to let users
+    migrate to a SHRINCS-only spending policy without being blocked on yet
+    another consensus change. I believe it is the right choice considering we
+    still don't know about the specifics of the attack.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-30
+  reviewed_by: null
