@@ -46,6 +46,7 @@ threads:
   - https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/1
   - https://delvingbitcoin.org/t/regscript-a-formally-verified-register-based-bitcoin-script-upgrade-for-post-quantum-signatures/4052/1
   - https://delvingbitcoin.org/t/waystone-updates/4108/1
+  - https://delvingbitcoin.org/t/waystone-in-the-fog-of-war/3980/1
 spectrum:
   label: What happens to elliptic-curve spending in the new output type
   from: Wallets decide
