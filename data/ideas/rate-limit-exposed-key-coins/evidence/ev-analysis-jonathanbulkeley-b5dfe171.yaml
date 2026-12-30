@@ -1,0 +1,15 @@
+id: ev-analysis-jonathanbulkeley-b5dfe171
+idea: rate-limit-exposed-key-coins
+kind: analysis
+note: jonathanbulkeley argues the 10× weight multiplier fails because thief and
+  late owner pay the same, and an attacking miner recovers the fees.
+by: jonathanbulkeley
+source:
+  url: https://delvingbitcoin.org/t/rate-limit-exposed-key-coins-after-the-sunset-instead-of-freezing-them/4062/15
+  date: 2026-12-29
+  quote: On the multiplier, a thief and a late owner both pay the same 10×, so it
+    doesn't change who wins, and a miner who is the attacker gets his fees back.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-30
+  reviewed_by: null

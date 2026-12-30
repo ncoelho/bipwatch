@@ -1,0 +1,15 @@
+id: ev-analysis-jonathanbulkeley-9f4f1844
+idea: evidence-graded-settlement
+kind: analysis
+note: jonathanbulkeley finds that a patient attacker who waits out the
+  time-graded share's ramp takes unresponded coins in full.
+by: jonathanbulkeley
+source:
+  url: https://delvingbitcoin.org/t/evidence-graded-settlement-handling-quantum-vulnerable-coins-without-a-freeze-spec-prototype-second-implementation/3615/13
+  date: 2026-12-29
+  quote: A lone attacker who waits for the end of the ramp takes coins with no
+    owner response in full. Only a permanent ceiling limits what he takes.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-30
+  reviewed_by: null

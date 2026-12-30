@@ -1,0 +1,16 @@
+id: ev-analysis-jonathanbulkeley-a0e28965
+idea: rate-limit-exposed-key-coins
+kind: analysis
+note: jonathanbulkeley shows unanchored pre-trigger signed evidence can be
+  backdated by a later key-breaker, since signatures carry no timestamp.
+by: jonathanbulkeley
+source:
+  url: https://delvingbitcoin.org/t/rate-limit-exposed-key-coins-after-the-sunset-instead-of-freezing-them/4062/15
+  date: 2026-12-29
+  quote: Since a signature carries no timestamp, pre-trigger evidence has to be
+    anchored on chain before the trigger, as ES8's E1 class requires, or a later
+    key-breaker can backdate a "pre-signed" rescue.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-30
+  reviewed_by: null

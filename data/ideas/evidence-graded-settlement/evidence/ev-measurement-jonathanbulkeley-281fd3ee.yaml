@@ -1,0 +1,16 @@
+id: ev-measurement-jonathanbulkeley-281fd3ee
+idea: evidence-graded-settlement
+kind: measurement
+note: jonathanbulkeley reports scenario-model results in which a time-graded
+  share helps owners over plain ES8 in only 14 of 45 wallet-level settings.
+by: jonathanbulkeley
+source:
+  url: https://delvingbitcoin.org/t/evidence-graded-settlement-handling-quantum-vulnerable-coins-without-a-freeze-spec-prototype-second-implementation/3615/13
+  date: 2026-12-29
+  quote: "The share recovers more for owners than ES8 without one only in between,
+    with partial awareness and fast attackers: 14 of 45 settings in the
+    wallet-level model."
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-30
+  reviewed_by: null
