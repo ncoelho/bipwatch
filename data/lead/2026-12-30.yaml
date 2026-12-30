@@ -1,0 +1,28 @@
+# Lead story written 2026-12-30, for 2026-12-23 to 2026-12-30, by npm run lead-story: new because the busiest thread is now "Waystone in the Fog of War".
+# Model-written; pending review until provenance.reviewed_by is set.
+date: 2026-12-30
+from: 2026-12-23
+to: 2026-12-30
+bip: 360
+kind: discussion
+headline: A Delving Bitcoin thread on BIP 360 (Pay-to-Merkle-Root) was the
+  week's busiest BIP discussion
+lead: BIP 360 proposes a new soft-fork output type that works like taproot
+  without the key path spend, so coins can only be spent through a script tree.
+  The goal is resistance to long-exposure attacks by future quantum computers
+  and to future breaks of Bitcoin's elliptic curve cryptography; the proposal
+  has been a Draft since 2026-02-11.
+link:
+  label: Read the thread
+  url: https://delvingbitcoin.org/t/waystone-in-the-fog-of-war/3980/1
+tiles:
+  - status_age
+  - open_work
+sources: []
+basis:
+  status: Draft
+  merged: false
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-30
+  reviewed_by: null
