@@ -1,0 +1,26 @@
+id: objection-yuval-kogman-d7231cb9
+bip: 32
+kind: objection
+status: open
+area: design
+part_of: p-521 bip 32 port
+statement: Decide whether the P-521 BIP 32 port should use rejection sampling
+  instead of modular reduction mod n, so that hardened derivation can run inside
+  secure elements whose SDKs cannot reduce mod n.
+subject:
+  name: Yuval Kogman
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/exploring-p-521-for-bitcoin-bip-32-schnorr-and-musig2/3723/3
+  type: forum
+  title: "Exploring P-521 for Bitcoin: BIP 32, Schnorr, and MuSig2"
+  date: 2026-12-16
+  retrieved: 2026-12-30
+  quote: I'd advocate not only for rejection sampling but removing the entire
+    modular reduction assumption from the KDF parts of this
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-30
+  reviewed_by: null

@@ -1,0 +1,28 @@
+id: objection-aphanley-537a9b56
+bip: 32
+kind: objection
+status: addressed
+area: design
+part_of: p-521 bip 32 port
+statement: Consider whether the P-521 port of BIP 32 could use a
+  threshold-compatible PRF for hardened derivation, so that MuSig2 and FROST
+  groups can derive hardened keys without reconstructing the group secret key on
+  one device.
+subject:
+  name: aphanley
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/exploring-p-521-for-bitcoin-bip-32-schnorr-and-musig2/3723/13
+  type: forum
+  title: "Exploring P-521 for Bitcoin: BIP 32, Schnorr, and MuSig2"
+  date: 2026-12-17
+  retrieved: 2026-12-30
+  quote: perhaps this is a good opportunity to consider using a
+    threshold-compatible PRF for hardened derivation, such that the same
+    derivation standard can be used across single-sig, FROST and MuSig2 wallets.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-30
+  reviewed_by: null

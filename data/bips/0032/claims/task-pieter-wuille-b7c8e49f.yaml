@@ -1,0 +1,27 @@
+id: task-pieter-wuille-b7c8e49f
+bip: 32
+kind: task
+status: open
+area: engineering
+part_of: p-521 bip 32 port
+statement: Add BIP 32-style hierarchical key derivation for secp521r1 keys on
+  top of existing P-521 libraries, so wallets can use the proposed P2MR output
+  type.
+subject:
+  name: Pieter Wuille
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/1
+  type: forum
+  title: "Waystone: Bitcoin cryptography upgrade proposal"
+  date: 2026-12-17
+  retrieved: 2026-12-30
+  quote: Implementations can still benefit greatly from existing libraries (often
+    ones they already use for secp256k1) supporting secp521r1 already, even if
+    that requires adding Schnorr and key derivation on top.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-30
+  reviewed_by: null

@@ -1,0 +1,24 @@
+id: open-question-roasbeef-794414b3
+bip: 32
+kind: open-question
+status: open
+area: design
+part_of: p-521 bip 32 port
+statement: Decide whether the P-521 BIP 32 port should derive scalars by
+  reducing 66 bytes or 98 bytes of XOF output modulo n.
+subject:
+  name: roasbeef
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/exploring-p-521-for-bitcoin-bip-32-schnorr-and-musig2/3723/1
+  type: forum
+  title: "Exploring P-521 for Bitcoin: BIP 32, Schnorr, and MuSig2"
+  date: 2026-12-16
+  retrieved: 2026-12-30
+  quote: Do we want to go with the 66 byte or 98 byte reductions?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-30
+  reviewed_by: null

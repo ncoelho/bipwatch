@@ -1,0 +1,29 @@
+id: open-question-arminsdev-f132a8dc
+bip: 32
+kind: open-question
+status: open
+area: design
+part_of: p-521 bip 32 port
+statement: Decide which key expansion function (SHAKE, or HKDF-expand built on
+  the HMAC wallets already use) the generalized multi-algorithm BIP 32
+  derivation should use for larger curves like P-521, balancing compatibility
+  against a more idiomatic design.
+subject:
+  name: arminsdev
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://delvingbitcoin.org/t/exploring-p-521-for-bitcoin-bip-32-schnorr-and-musig2/3723/2
+  type: forum
+  title: "Exploring P-521 for Bitcoin: BIP 32, Schnorr, and MuSig2"
+  date: 2026-12-16
+  retrieved: 2026-12-30
+  quote: SHAKE is probably the most pragmatic choice, but hardware support seems
+    minimal. So we're looking at HKDF expand instead, since wallets already use
+    HMAC as their PRF. Balancing compatibility with a more idiomatic design
+    appears to be the tough part.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-30
+  reviewed_by: null
