@@ -5,26 +5,32 @@
 slug: ecc-break
 path: the-break
 title: If the curve breaks
-question: What should protect bitcoin if its elliptic-curve signatures can be forged? Ten proposals take different paths to an upgrade.
+question: What should protect bitcoin if its elliptic-curve signatures can be forged? Eleven proposals take different paths to an upgrade.
 summary: >-
   After a claimed cryptanalysis breakthrough against elliptic curves, developers
-  are weighing how fast to give users signatures that do not rely on them. Every
-  approach is a soft fork that adds an output type committing to a tree of
-  scripts (as in BIP 360). Nearly all build in a hash-based signature, SHRINCS;
-  RegScript lets wallets write the check instead. They disagree on whether to
+  are weighing how fast to give users signatures that do not rely on them. Nearly
+  all want an output type committing to a tree of scripts (as in BIP 360) with a
+  hash-based signature, SHRINCS, built in; RegScript and the Great Script
+  Restoration let wallets write the check instead. They disagree on whether to
   add a bigger elliptic curve, whether plain secp256k1 stays allowed, and
   whether elliptic-curve spending should be switched off later. On 17 Dec the
   authors of the most discussed design replaced it with Waystone, which drops
   the switch-off but never allows secp256k1 on its own. Hashcover and Hashstone,
   which adds P-521 to it, keep it allowed: that is now the main difference.
 started: 2026-12-03
-updated: 2026-12-28
-related_bips: [340, 341, 360, 361]
+updated: 2026-12-30
+related_bips: [340, 341, 360, 361, 440, 441]
 context:
   - label: Joint statement on post-quantum signature prioritization
     url: https://gnusha.org/pi/bitcoindev/c95c51cb-3826-40c8-9945-f6487ccfaeaf@murch.one/
   - label: "BIP 363: SHRINCS (draft)"
     url: https://github.com/bitcoin/bips/pull/2407
+  - label: "SHRINCS as a GSR script, measured"
+    url: https://github.com/bitcoin-gsr/shrincs-gsr
+  - label: "Falcon-512 as a GSR script, measured"
+    url: https://github.com/bitcoin-gsr/falcon-gsr
+  - label: "Tripwire Vault as GSR scripts, by light"
+    url: https://x.com/_julian256_/status/2133476780379894002
 threads:
   - https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/1
   - https://delvingbitcoin.org/t/the-need-for-an-expectation-of-ecc-disabling-in-new-output-types/3485/1
@@ -44,6 +50,7 @@ threads:
   - https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/1
   - https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/1
   - https://delvingbitcoin.org/t/regscript-a-formally-verified-register-based-bitcoin-script-upgrade-for-post-quantum-signatures/4052/1
+  - https://gnusha.org/pi/bitcoindev/34b14b4f-7dce-466e-9d80-1af3b465c40fn@googlegroups.com/
 spectrum:
   label: What happens to elliptic-curve spending in the new output type
   from: Wallets decide
@@ -144,14 +151,14 @@ quiz:
         - key: "yes"
           text: "Yes, let people choose"
           tradeoff: "Spending stays cheap. Coins that rely on it alone are exposed if it breaks."
-          fits: {hashstone: 1, hashcover: 1, simply-modernized: 1, curve-first: 1, two-phases: 1, opt-in-tripwire: 1, pq-delegation: 1, tripwire-vault: 1, regscript: 1}
+          fits: {hashstone: 1, hashcover: 1, simply-modernized: 1, curve-first: 1, two-phases: 1, opt-in-tripwire: 1, pq-delegation: 1, tripwire-vault: 1, regscript: 1, gsr: 1}
     - key: switch
       ask: "If someone proves today's keys can be forged, should a safety switch kick in?"
       answers:
         - key: "no"
           text: "No switch"
           tradeoff: "No way to spend is ever turned off. Owners have to protect their coins in time."
-          fits: {waystone: 1, hashstone: 1, hashcover: 1, simply-modernized: 1, curve-first: 1, two-phases: 1, regscript: 1}
+          fits: {waystone: 1, hashstone: 1, hashcover: 1, simply-modernized: 1, curve-first: 1, two-phases: 1, regscript: 1, gsr: 1}
         - key: "yes"
           text: "Yes, for coins that chose it"
           tradeoff: "Extra protection if you opted in. It only helps if the break becomes public."
@@ -184,7 +191,7 @@ quiz:
         - key: backup
           text: "Only the backup"
           tradeoff: "The smallest change. If today's keys break, spending gets expensive."
-          fits: {hashcover: 1, pq-delegation: 1, regscript: 0.5}
+          fits: {hashcover: 1, pq-delegation: 1, regscript: 0.5, gsr: 0.5}
         - key: stronger
           text: "The stronger key first"
           tradeoff: "Cheap to use. Quantum computers could still break it until the backup arrives."
@@ -202,9 +209,13 @@ quiz:
           tradeoff: "One well-reviewed backup for everyone. A better one later needs another upgrade."
           fits: {hashcover: 1, pq-delegation: 1}
         - key: wallets
-          text: "Let wallets write their own"
+          text: "Let wallets write it, in a new language"
           tradeoff: "New kinds of signature need no further upgrade. It is a whole new language to review, and wallets can get it wrong."
-          fits: {regscript: 1}
+          fits: {regscript: 1, gsr: 0.5}
+        - key: wallets-script
+          text: "Let wallets write it, in today's language"
+          tradeoff: "No further upgrade either. Today's language has to grow, which is a lot to review, and wallets can get it wrong."
+          fits: {gsr: 1, regscript: 0.5}
     - key: which-key
       if: {add: [both, stronger]}
       ask: "Which stronger key would you trust?"
@@ -228,6 +239,7 @@ quiz:
     pq-delegation: "Every key hides a backup key, which must also sign once the old keys are proven broken."
     tripwire-vault: "Your wallet sets up a rescue that moves your coins to a safe address if today's keys break."
     regscript: "A new scripting language, so wallets can write their own signature checks instead of waiting for an upgrade."
+    gsr: "More tools in today's scripting language, so wallets can write their own signature checks. It needs a new kind of address too."
 # The walkthrough on the debate page. {tokens} in its text are filled in at
 # build time from the approaches and stances, so no count is written here; a
 # step quote must equal one found elsewhere in this file.
@@ -272,8 +284,8 @@ walkthrough:
       tag: settled
       title: A new kind of output
       body:
-        - "Every proposal starts from one shape: an output that commits to a tree of scripts with no key path, as in BIP 360. Each script is one way to spend the coin."
-        - SHRINCS, a hash-based signature that does not rely on curves, is the fallback nearly every proposal builds in. RegScript would let wallets write the check themselves.
+        - "Nearly every proposal starts from one shape: an output that commits to a tree of scripts with no key path, as in BIP 360. Each script is one way to spend the coin."
+        - SHRINCS, a hash-based signature that does not rely on curves, is the fallback nearly every proposal builds in. RegScript and the Great Script Restoration would let wallets write the check themselves; the latter is not an output type, so it needs one like this.
       quote:
         text: The largest set of changes that nobody seems to object to is P2MR with stateless SHRINCS, optionally hybrid with secp256k1.
         by: joostjager
@@ -1297,8 +1309,109 @@ approaches:
     playground:
       paths: [secp, p521, p521-secp, secp-shrincs, p521-shrincs, shrincs]
       tripwire: none
+  - id: gsr
+    name: Great Script Restoration
+    by: [Julian Moik, Rusty Russell]
+    by_note: Posted as "Julian", signed "Julian & Rusty". Other facts come from BIP 440, BIP 441, github.com/bitcoin-gsr (shrincs-gsr, falcon-gsr, gsr-net), delvingbitcoin.org/t/3128/4 and /t/3974/2.
+    date: 2026-11-06
+    url: https://gnusha.org/pi/bitcoindev/34b14b4f-7dce-466e-9d80-1af3b465c40fn@googlegroups.com/
+    short: "A larger Script in a new leaf version. Wallets write their own signature checks, SHRINCS included. Not an output type; nothing switches off."
+    summary: >-
+      A new leaf version of Script: opcodes disabled in Bitcoin 0.3.1, larger
+      numbers, introspection and macros, under a compute budget. Wallets write
+      signature checks as scripts (SHRINCS: 362 vB a spend, 282 with an
+      opcode), so a new one needs no soft fork. It allows general covenants,
+      even recursive ones; MEV is an open question. It protects coins only
+      without an elliptic-curve key path, as in BIP 360, and switches nothing
+      off. It is a lot to review; a smaller option is built-in post-quantum
+      signatures with only its budget, BIP 440. Status: drafts, a Bitcoin Core
+      fork with tests, a public signet.
+    parts:
+      - id: programmable
+        label: Wallets write signature checks
+        text: >-
+          That signature schemes are scripts wallets write, instead of being
+          built into consensus. Objections about competing schemes, wallets
+          rolling their own cryptography, or spends larger than with a
+          built-in check, are about this part.
+      - id: scope
+        label: General scripting now
+        text: >-
+          Extending Script in general, covenants and transaction introspection
+          included, when the need is new signatures. Objections that this is
+          out of scope for now, or about what covenants would enable, are about
+          this part.
+      - id: interpreter
+        label: A larger Script interpreter
+        text: >-
+          Adding many opcodes, large numbers and macros to the existing
+          interpreter in consensus: its complexity, and the review and testing
+          it needs.
+      - id: limits
+        label: Compute and memory limits
+        text: >-
+          The varops compute budget and the larger stack limits: how prices are
+          set, how slow the slowest block may get, or how much more memory
+          validation may use.
+    position: never
+    values:
+      disabling: Never
+      secp256k1: Allowed
+      curve: None built in
+      forks: Needs BIP 360 or similar too; its five documents as one fork
+    levels: {disabling: 0, secp256k1: 2, curve: 0}
+    path:
+      today:
+        text: secp256k1 as in Tapscript, or a post-quantum check written as a script
+        short: "secp256k1, or a post-quantum check as a script"
+        level: ok
+        quote:
+          text: This is now a set of five proposals that together define Tapleaf 0xc2, the second Taproot leaf version.
+          url: https://gnusha.org/pi/bitcoindev/34b14b4f-7dce-466e-9d80-1af3b465c40fn@googlegroups.com/
+          by: Julian
+        note: >-
+          The project's figures. Experimental scripts, 1 input, 1 output:
+          SHRINCS 362 vB stateful, 1,686 stateless (282 and 1,562 with an
+          opcode); Falcon-512 3,793. On 14 machines the slowest block is no slower
+          than today's. The worst for memory needs more: at 16 threads 0.68 GB
+          against 0.32 on Linux, 1.53 against 0.95 on macOS.
+      tripwire:
+        text: Nothing is switched off; wallets can script their own opt-in Tripwire
+        short: Nothing switched off; a Tripwire can be scripted
+        level: ok
+        note: >-
+          The five documents include none. light's Tripwire Vault as GSR scripts
+          (see Background and links) needs no presigned rescue: once a signature
+          by a NUMS key is published, anyone can move the vault to its SHRINCS-only
+          address. It does not help against a break kept secret, or while the
+          Taproot key path remains.
+      broken:
+        text: Safe if there is no key path and every script needs a post-quantum check; else exposed
+        short: "Safe with a post-quantum check, no key path; else exposed"
+        level: owner
+        quote:
+          text: The last makes a post-quantum fallback expressible without a new opcode, though Taproot key-path spends would still need to be disabled.
+          url: https://gnusha.org/pi/bitcoindev/34b14b4f-7dce-466e-9d80-1af3b465c40fn@googlegroups.com/
+          by: Julian
+        note: >-
+          "The last" is verifying proofs and hash-based signatures in script. In a
+          Taproot output, whoever breaks the curve can spend through the key path
+          whatever the scripts say. The comparison here assumes an output without
+          one, as in BIP 360.
+    reception: little
+    reception_note: Posted on 6 Nov, with no replies on the list. On Delving Bitcoin it comes up in passing.
+    quotes:
+      - text: This is now a set of five proposals that together define Tapleaf 0xc2, the second Taproot leaf version.
+        by: Julian
+        url: https://gnusha.org/pi/bitcoindev/34b14b4f-7dce-466e-9d80-1af3b465c40fn@googlegroups.com/
+        stance: describes
+    playground:
+      paths: [secp, secp-shrincs, shrincs]
+      blocked:
+        p521: No P-521 check is built in, and the sources do not show one written as a script.
+      tripwire: none
 settled:
-  - text: The new output type commits to a tree of scripts with no key path, as in BIP 360, and SHRINCS is the hash-based fallback. RegScript runs SHRINCS as a program instead of building it in.
+  - text: The new output type commits to a tree of scripts with no key path, as in BIP 360, and SHRINCS is the hash-based fallback. RegScript and the Great Script Restoration run it as a program or script instead, and the latter needs such an output from another proposal.
     quote:
       text: The largest set of changes that nobody seems to object to is P2MR with stateless SHRINCS, optionally hybrid with secp256k1.
       by: joostjager
@@ -1316,7 +1429,7 @@ open:
       url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/2
   - text: Which bigger curve, if any. Waystone and Hashstone both pick P-521; others propose bk383/bk511 or Decaf448.
   - text: One soft fork or several, and how fast.
-  - text: Whether signature schemes are built into consensus one by one, or wallets write their own in a new scripting language.
+  - text: Whether signature schemes are built into consensus one by one, or wallets write their own, in a new scripting language or an extended Script.
     quote:
       text: Can we agree on a set of primitives that would allow wallet engineers to implement and standardize new signature schemes without requiring a consensus upgrade for each one?
       by: JeremyRubin
