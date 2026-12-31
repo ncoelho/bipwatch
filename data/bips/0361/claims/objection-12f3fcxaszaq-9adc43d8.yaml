@@ -1,0 +1,29 @@
+id: objection-12f3fcxaszaq-9adc43d8
+bip: 361
+kind: objection
+status: open
+area: design
+part_of: rescue protocol
+statement: Specify how rescue proof data is carried for each legacy input type
+  (P2PK, P2PKH, bare multisig, P2SH, P2WPKH, P2WSH) and confirm that the
+  approach is soft-fork compatible, since extra witness data would be rejected
+  by current nodes.
+subject:
+  name: 12f3fCXaszaQ
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2402#issuecomment-8226089386
+  type: github
+  title: "bip361: fix NIST standards count, Satoshi link anchor and exposure
+    terminology"
+  date: 2026-12-30
+  retrieved: 2026-12-31
+  quote: Could the BIP say how rescue data is carried for each legacy input type
+    (for example a committed extra output, or commit/reveal), and confirm that
+    approach is soft-fork compatible?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-31
+  reviewed_by: null

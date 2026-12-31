@@ -1,0 +1,25 @@
+id: objection-12f3fcxaszaq-826832ae
+bip: 361
+kind: objection
+status: open
+area: writing
+statement: Reword the Phase A table row, which read literally forbids PQ-to-PQ
+  sends, so that it says outputs may only be created with PQ scripts.
+subject:
+  name: 12f3fCXaszaQ
+  type: person
+applies_to_version: 0.0.0
+source:
+  url: https://github.com/bitcoin/bips/pull/2402#issuecomment-8226089386
+  type: github
+  title: "bip361: fix NIST standards count, Satoshi link anchor and exposure
+    terminology"
+  date: 2026-12-30
+  retrieved: 2026-12-31
+  quote: '"Permitted sends are from legacy scripts to PQ scripts." Read literally,
+    only legacy-to-PQ sends are allowed.'
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-31
+  reviewed_by: null
