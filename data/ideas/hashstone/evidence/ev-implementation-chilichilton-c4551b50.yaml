@@ -1,0 +1,17 @@
+id: ev-implementation-chilichilton-c4551b50
+idea: hashstone
+kind: implementation
+note: ChiliChilton links and tests existing Hashstone implementations in a
+  Bitcoin Core fork, rbitcoin, libbitcoin-system and a SHRINCSnet test network
+  binary.
+by: ChiliChilton
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/275
+  date: 2026-12-30
+  quote: "Versions tested: bips `8d59a4c3`, bitcoin-hashstone/bitcoin `05f4d622`
+    (#7), rbitcoin #2769 (`bc7f1740d`), libbitcoin-system #2284 (`4bfaf4b`),
+    SHRINCSnet binary `8067cc7` (checksum verified)."
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-31
+  reviewed_by: null
