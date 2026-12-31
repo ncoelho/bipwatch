@@ -1,0 +1,23 @@
+id: stance-adamisz-9b0172ea
+debate: ecc-break
+approach: waystone-bips
+stance: concept-ack
+statement: AdamISZ gives a concept ACK to the updated Waystone design discussed
+  in the thread. They argue that institutions needing stronger-than-secp256k1
+  security can prove it to auditors, so the new address type does not have to
+  guarantee it by excluding plain secp256k1.
+subject:
+  name: AdamISZ
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-updates/4108/8
+  type: forum
+  title: Waystone Updates
+  date: 2026-12-30
+  retrieved: 2026-12-31
+  quote: Obviously that's a cACK from me, too.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-31
+  reviewed_by: null

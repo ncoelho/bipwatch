@@ -1,0 +1,24 @@
+id: stance-franky-5e4ad860
+debate: ecc-break
+approach: waystone-bips
+stance: concept-ack
+statement: Franky welcomes the Waystone revision, especially that access to its
+  algorithm-agility mechanisms no longer depends on moving off secp256k1, and
+  supports the authors recommending stronger keys.
+subject:
+  name: Franky
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-updates/4108/9
+  type: forum
+  title: Waystone Updates
+  date: 2026-12-30
+  retrieved: 2026-12-31
+  quote: I'm glad to hear the proposal is being revised so that access to these
+    agility mechanisms for outputs will not be gated contingent on the output
+    moving off of secp256k1.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-31
+  reviewed_by: null

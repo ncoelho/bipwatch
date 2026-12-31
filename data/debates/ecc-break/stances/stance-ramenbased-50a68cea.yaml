@@ -1,0 +1,27 @@
+id: stance-ramenbased-50a68cea
+debate: ecc-break
+approach: waystone-bips
+stance: nack
+parts:
+  - standalone-secp
+statement: ramenbased calls the revised Waystone's changes two regrettable
+  concessions. They argue that relying on social pressure against certain
+  software implementations, rather than a protocol rule, is not an adequate
+  security guarantee, and hope the revision is only a first step.
+subject:
+  name: ramenbased
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-updates/4108/13
+  type: forum
+  title: Waystone Updates
+  date: 2026-12-30
+  retrieved: 2026-12-31
+  quote: After what i think are two regrettable concessions, i hope the talent
+    behind the original Waystone proposal is even more serious that this is but
+    a first step in a new direction for bitcoin.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-31
+  reviewed_by: null
