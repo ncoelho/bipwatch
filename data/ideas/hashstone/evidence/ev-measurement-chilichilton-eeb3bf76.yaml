@@ -1,0 +1,14 @@
+id: ev-measurement-chilichilton-eeb3bf76
+idea: hashstone
+kind: measurement
+note: ChiliChilton reports benchmarks of SHRINCS and P-521 checks relative to
+  BIP 340, with P-521 at about 4.92–5.03× the cost of a BIP 340 check.
+by: ChiliChilton
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/275
+  date: 2026-12-30
+  quote: P-521 (valid, invalid, R=P, R=-P) | 4.92–5.03× | \~246–251 | 201 / 201
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-31
+  reviewed_by: null

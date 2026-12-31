@@ -1,0 +1,15 @@
+id: ev-analysis-chilichilton-6268bc9a
+idea: hashstone
+kind: analysis
+note: ChiliChilton analyses the large-item OP_EQUAL DoS case and finds Core is
+  safe only because of implementation details, not a consensus rule.
+by: ChiliChilton
+source:
+  url: https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/275
+  date: 2026-12-30
+  quote: So it isn't a DoS on Core today, but the protection depends on how each
+    implementation is written, not on a consensus rule.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-31
+  reviewed_by: null

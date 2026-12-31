@@ -11,6 +11,7 @@ layer: consensus
 stage: drafting
 threads:
   - https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/1
+  - https://delvingbitcoin.org/t/waystone-updates/4108/1
 by:
   - sipa
 date: 2026-12-17

@@ -536,6 +536,12 @@ threads:
     reason: An opinion piece that sets out the premises behind Waystone versus Hashstone, with no new proposal of its own.
     checked: 2026-12-24
     verdict: not-idea
+  - url: https://delvingbitcoin.org/t/waystone-updates/4108/1
+    title: Waystone Updates
+    reason: "Matt Corallo's update to the listed Waystone proposal: it adds an optional standalone secp256k1 leaf and publishes draft BIPs that have no number yet."
+    checked: 2026-12-31
+    verdict: idea
+    idea: waystone
   - url: https://delvingbitcoin.org/t/we-made-the-bitcoin-dev-mailing-list-readable-15-years-24-699-messages/2985/1
     title: "We made the bitcoin-dev mailing list readable: 15 years, 24,699 messages"
     reason: Announces a readable mirror of the bitcoin-dev archive, a tool for reading the list rather than a proposal for Bitcoin.
