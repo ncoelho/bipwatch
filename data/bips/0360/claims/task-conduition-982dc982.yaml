@@ -1,0 +1,26 @@
+id: task-conduition-982dc982
+bip: 360
+kind: task
+status: open
+area: coordination
+part_of: waystone
+statement: Reconcile the Wayscript BIP with the CHECKSIGMUX BIP, merging the
+  best features of each (such as committing to MAST auth paths in the signature
+  message) instead of keeping two competing proposals.
+subject:
+  name: conduition
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://gnusha.org/pi/bitcoindev/c8b83577-c6e4-449b-aa9c-049d2f795592n@googlegroups.com/
+  type: mailing-list
+  title: "[BIP Proposal] Waystone: P2MR with secp521r1 and SHRINCs signatures"
+  date: 2026-12-30
+  retrieved: 2026-12-31
+  quote: there was no time to reconcile or merge the best features of the two
+    proposals
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-31
+  reviewed_by: null
