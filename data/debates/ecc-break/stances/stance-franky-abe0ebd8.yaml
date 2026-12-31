@@ -1,0 +1,26 @@
+id: stance-franky-abe0ebd8
+debate: ecc-break
+approach: waystone
+stance: nack
+parts:
+  - no-secp
+statement: Franky opposes the 17 Dec Waystone rule that outputs in the new type
+  cannot be signed with secp256k1 alone, saying not even a raised government
+  threat assessment or a practical attack would change that view.
+subject:
+  name: Franky
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-updates/4108/12
+  type: forum
+  title: Waystone Updates
+  date: 2026-12-30
+  retrieved: 2026-12-31
+  quote: I do not support gating access to per-output cryptography agility
+    mechanisms on the prerequisite that the output cannot be signed with
+    secp256k1-only.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-31
+  reviewed_by: null

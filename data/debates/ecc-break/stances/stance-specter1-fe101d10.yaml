@@ -1,0 +1,28 @@
+id: stance-specter1-fe101d10
+debate: ecc-break
+approach: waystone-bips
+stance: nack
+parts:
+  - standalone-secp
+statement: "Specter1 is concerned about allowing standalone secp256k1 in the new
+  output type. They argue that the risk is asymmetric: the advocates of the
+  choice would likely migrate early, while ordinary users would bear the
+  consequences. Specter1 hopes wallets will offer standalone secp256k1 only as
+  an explicit, advanced opt-in."
+subject:
+  name: Specter1
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-updates/4108/15
+  type: forum
+  title: Waystone Updates
+  date: 2026-12-31
+  retrieved: 2026-12-31
+  quote: If things go wrong, those who advocated for retaining standalone
+    secp256k1 won't necessarily be the ones dealing with the consequences or
+    helping affected users recover their funds.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-31
+  reviewed_by: null

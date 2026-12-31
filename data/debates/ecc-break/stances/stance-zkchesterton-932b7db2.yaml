@@ -1,0 +1,24 @@
+id: stance-zkchesterton-932b7db2
+debate: ecc-break
+approach: waystone-bips
+stance: concept-ack
+statement: zkchesterton thanks the Waystone team for revising the design to
+  follow what people wanted. They view the outcome as a positive change in
+  philosophy for future capability-adding upgrades.
+subject:
+  name: zkchesterton
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-updates/4108/3
+  type: forum
+  title: Waystone Updates
+  date: 2026-12-30
+  retrieved: 2026-12-31
+  quote: Sincere thanks to the Waystone team for holding your nose and listening
+    to what people wanted. I think looking back this debate and the side we
+    landed on will mark a positive change
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2026-12-31
+  reviewed_by: null
