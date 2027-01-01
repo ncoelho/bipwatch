@@ -1,0 +1,26 @@
+id: open-question-vazertuche-0266d4a1
+bip: 352
+kind: open-question
+status: open
+area: coordination
+part_of: silent payments v1
+statement: Find out whether the P-521 library Bitcoin adopts could include
+  silent payments and DLEQ proofs as optional modules, so hardware wallets need
+  only one library.
+subject:
+  name: vazertuche
+  type: person
+applies_to_version: 1.1.3
+source:
+  url: https://delvingbitcoin.org/t/silent-payments-v1-surviving-a-secp256k1-break/4171/1
+  type: forum
+  title: "Silent Payments v1: surviving a secp256k1 break"
+  date: 2027-01-01
+  retrieved: 2027-01-01
+  quote: Could the P-521 library that Bitcoin adopts include silent payments and
+    DLEQ proofs as optional modules, so hardware wallets need only one library?
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2027-01-01
+  reviewed_by: null
