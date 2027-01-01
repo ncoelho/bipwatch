@@ -1,0 +1,16 @@
+id: ev-analysis-antoinep-9cf1ef76
+idea: waystone
+kind: analysis
+note: Antoine Poinsot argues that without Tripwire a SHRINCS leaf gives no
+  protection against an EC break while a standalone secp521r1 path remains.
+by: AntoineP
+source:
+  url: https://delvingbitcoin.org/t/waystone-updates/4108/43
+  date: 2026-12-31
+  quote: Since we dropped the narrow-disabling expectation / Tripwire, having a
+    SHRINCS leaf does not make your coins PQ as long as you still have a
+    standalone 521 spending path in there.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2027-01-01
+  reviewed_by: null

@@ -27,6 +27,12 @@ threads:
     checked: 2026-12-14
     verdict: idea
     idea: two-phase-cryptography-upgrade-securing
+  - url: https://delvingbitcoin.org/t/a-two-stage-spending-mechanism-for-quantum-vulnerable-bitcoin-utxos/4141/1
+    title: A Two-Stage Spending Mechanism for Quantum-Vulnerable Bitcoin UTXOs
+    reason: Proposes a consensus rule that rate-limits the second spend of coins from quantum-vulnerable UTXOs. No numbered BIP or listed idea specifies this design.
+    checked: 2027-01-01
+    verdict: idea
+    idea: two-stage-rate-limited-spending
   - url: https://delvingbitcoin.org/t/after-the-joint-statement-what-wallets-should-tell-everyday-users-about-quantum-exposure-right-now/3197/1
     title: "After the joint statement: what wallets should tell everyday users about quantum exposure right now"
     reason: A wallet support worker asks how to word user-facing advice on quantum exposure; the thread poses questions and proposes no new convention or change.
@@ -271,6 +277,12 @@ threads:
     checked: 2026-12-14
     verdict: idea
     idea: pqsb-practical-quantum-safe-bitcoin
+  - url: https://delvingbitcoin.org/t/predicated-shrincs/4111/1
+    title: Predicated SHRINCS
+    reason: Proposes a new predicated SHRINCS check that passes on OP_TRUE until a later soft fork requires a full SHRINCS signature, as an alternative to tripwire.
+    checked: 2027-01-01
+    verdict: idea
+    idea: predicated-shrincs
   - url: https://delvingbitcoin.org/t/proof-of-work-based-signet-faucet/937/1
     title: Proof-of-work based signet faucet
     reason: Anthony Towns demonstrates an OP_CAT script and tool for a signet faucet. It is a project showcase, not a proposed protocol change or convention for a BIP.
