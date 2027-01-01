@@ -1,0 +1,26 @@
+id: stance-jkk-4b7c52cf
+debate: ecc-break
+approach: waystone-bips
+stance: nack
+parts:
+  - standalone-secp
+statement: Jkk doubts that merely recommending stronger keys, while allowing
+  secp256k1 on its own, will work. They argue that fee differences will steer
+  wallets toward the cheaper option, and that a recommendation carries no real
+  weight for wallets.
+subject:
+  name: Jkk
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-updates/4108/45
+  type: forum
+  title: Waystone Updates
+  date: 2026-12-31
+  retrieved: 2027-01-01
+  quote: Wallets can't always point at the protocol. Devs can say, recommendation,
+    but then a recommendation is just a recommendation
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2027-01-01
+  reviewed_by: null

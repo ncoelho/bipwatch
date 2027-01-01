@@ -1,0 +1,24 @@
+id: stance-optout-76ed88cc
+debate: ecc-break
+approach: waystone-bips
+stance: approach-ack
+statement: optout agrees with the revised Waystone's choice to allow secp256k1
+  on its own for more choice, even though this gives up an address that signals
+  safety against a broken secp256k1. They suggest an optional address-level
+  commitment bit as a way to regain that signal.
+subject:
+  name: optout
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-updates/4108/20
+  type: forum
+  title: Waystone Updates
+  date: 2026-12-31
+  retrieved: 2027-01-01
+  quote: The original proposal had this, but it got sacrificed for more choice (to
+    which I agree).
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2027-01-01
+  reviewed_by: null

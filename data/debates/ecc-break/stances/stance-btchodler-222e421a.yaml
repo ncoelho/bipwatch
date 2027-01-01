@@ -1,0 +1,24 @@
+id: stance-btchodler-222e421a
+debate: ecc-break
+approach: waystone-bips
+stance: approach-ack
+statement: btchodler prefers Waystone's hybrid signatures, chosen by a bitmap or
+  type byte on each key, over Hashstone's overloading of CHECKSIG(ADD). They add
+  that hybrid keys would make a useful pubkey-hash option simpler and more
+  efficient.
+subject:
+  name: btchodler
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-updates/4108/28
+  type: forum
+  title: Waystone Updates
+  date: 2026-12-31
+  retrieved: 2027-01-01
+  quote: I prefer the hybrid signatures with the bitmap over the simple
+    CHECKSIG(ADD) overload from hashstone.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2027-01-01
+  reviewed_by: null
