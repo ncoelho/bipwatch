@@ -1,0 +1,26 @@
+id: stance-jkk-4a07b3bc
+debate: ecc-break
+approach: waystone-bips
+stance: nack
+parts:
+  - standalone-secp
+statement: Jkk objects to allowing secp256k1 on its own in the new output type
+  with stronger keys only recommended. Jkk argues that wallets will pick the
+  cheaper option instead of educating users, and that the blame lies with
+  developers for including unsafe primitives in the protocol.
+subject:
+  name: Jkk
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-updates/4108/40
+  type: forum
+  title: Waystone Updates
+  date: 2026-12-31
+  retrieved: 2027-01-01
+  quote: Wallets can always point to the bitcoin devs, as long as it is in the
+    protocol is fair game. Is their fault for including unsafe primitives.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2027-01-01
+  reviewed_by: null

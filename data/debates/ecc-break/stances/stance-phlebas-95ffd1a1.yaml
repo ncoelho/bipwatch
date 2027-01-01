@@ -1,0 +1,23 @@
+id: stance-phlebas-95ffd1a1
+debate: ecc-break
+approach: waystone-bips
+stance: concept-ack
+statement: Phlebas regrets that the revised Waystone was watered down so much,
+  but still supports it because its essence and timetable remain intact. They
+  see it as likely an interim step anyway.
+subject:
+  name: Phlebas
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-updates/4108/25
+  type: forum
+  title: Waystone Updates
+  date: 2026-12-31
+  retrieved: 2027-01-01
+  quote: A bit sad you had to water it down so much, but the essence and timetable
+    are of course more important and those remain intact.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2027-01-01
+  reviewed_by: null

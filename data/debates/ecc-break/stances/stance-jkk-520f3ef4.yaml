@@ -1,0 +1,27 @@
+id: stance-jkk-520f3ef4
+debate: ecc-break
+approach: waystone-bips
+stance: nack
+parts:
+  - standalone-secp
+statement: Jkk objects to the revision allowing secp256k1 on its own with
+  stronger keys only recommended. Jkk sees no technical case for it beyond some
+  people wanting it, and argues that protecting uninformed users through
+  recommendations to wallet developers won't work.
+subject:
+  name: Jkk
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-updates/4108/29
+  type: forum
+  title: Waystone Updates
+  date: 2026-12-31
+  retrieved: 2027-01-01
+  quote: I didn't understood the technical arguments for secp256k1, except that
+    some people really want it. Their solution of protecting uninformed users
+    with strongly worded tweets to wallet devs won't work.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2027-01-01
+  reviewed_by: null

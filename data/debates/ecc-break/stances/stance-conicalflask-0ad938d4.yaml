@@ -1,0 +1,23 @@
+id: stance-conicalflask-0ad938d4
+debate: ecc-break
+approach: waystone-bips
+stance: concept-ack
+statement: conicalflask gives a concept ACK to the Waystone update with its
+  draft BIPs, suggesting only a minor wording tweak so the BIP presents quantum
+  computers as one example of an elliptic-curve break and encourages including a
+  SHRINCS path.
+subject:
+  name: conicalflask
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-updates/4108/23
+  type: forum
+  title: Waystone Updates
+  date: 2026-12-31
+  retrieved: 2027-01-01
+  quote: cAck, appreciate all involved on both sides of the discussion.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2027-01-01
+  reviewed_by: null

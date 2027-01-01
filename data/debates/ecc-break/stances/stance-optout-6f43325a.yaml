@@ -1,0 +1,27 @@
+id: stance-optout-6f43325a
+debate: ecc-break
+approach: waystone-bips
+stance: concept-ack
+statement: optout welcomes the revision allowing any combination of secp256k1,
+  P-521 and SHRINCS, saying it has the best chance of wide community consensus.
+  They note that they would personally favour incentives to move away from
+  secp256k1, and that addresses no longer show whether a coin is safe against a
+  broken secp256k1, which they think could be addressed.
+subject:
+  name: optout
+  type: person
+source:
+  url: https://delvingbitcoin.org/t/waystone-updates/4108/19
+  type: forum
+  title: Waystone Updates
+  date: 2026-12-31
+  retrieved: 2027-01-01
+  quote: This update widens the choice for the cryptography used (any combination
+    of the three primitives are possible); I'm glad to see this because this has
+    the highest chance for a wide community consensus, and that's crucial at
+    this point
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2027-01-01
+  reviewed_by: null
