@@ -1,0 +1,18 @@
+id: ev-analysis-jonathanbulkeley-b8b3111b
+idea: two-stage-rate-limited-spending
+kind: analysis
+note: "jonathanbulkeley points out a flaw: an attacker who derives a key also
+  gets the unrestricted first spend, so the rate limit falls on honest owners'
+  migrated coins as much as on stolen ones."
+by: jonathanbulkeley
+source:
+  url: https://delvingbitcoin.org/t/a-two-stage-spending-mechanism-for-quantum-vulnerable-bitcoin-utxos/4141/2
+  date: 2026-12-31
+  quote: an attacker who derives a key also gets the unrestricted first spend,
+    since at that moment the owner and the thief look the same. So the rate
+    limit ends up applying to everyone's migrated coins, honest owners included,
+    rather than to the theft itself.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2027-01-01
+  reviewed_by: null
