@@ -1,0 +1,27 @@
+id: task-duncan0k-6fa6da77
+bip: 360
+kind: task
+status: open
+area: writing
+part_of: mr() descriptors
+statement: Add a note to the mr() descriptor draft that the same P2MR output
+  follows different leaf rules under Waystone, for example an mr(pk(KEY)) leaf
+  with version 0xc0 can be spent there without KEY's signature.
+subject:
+  name: duncan0k
+  type: person
+applies_to_version: 0.13.0
+source:
+  url: https://delvingbitcoin.org/t/bip-draft-p2mr-fields-for-psbt/4051/5
+  type: forum
+  title: "[BIP Draft] P2MR fields for PSBT"
+  date: 2027-01-01
+  retrieved: 2027-01-02
+  quote: Both drafts already say they follow BIP 360, so a short note that the
+    same output has other leaf rules under Waystone should be enough to avoid
+    confusion.
+  verified: true
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2027-01-02
+  reviewed_by: null
