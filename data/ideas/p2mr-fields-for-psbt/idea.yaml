@@ -1,0 +1,25 @@
+slug: p2mr-fields-for-psbt
+name: P2MR fields for PSBT
+summary: Adds two PSBT input fields, PSBT_IN_P2MR_LEAF_SCRIPT and PSBT_IN_P2MR_SCRIPT_SIG, for P2MR spends. It reuses the BIP 371 fields for X-only key derivations and the output tree, and covers only 32-byte X-only keys.
+problem:
+  text: PSBTs have no defined way to carry P2MR inputs, and reusing the Taproot fields breaks existing parsers and Bitcoin Core's sighash check.
+  quote:
+    text: BIP 360 doesn't say how a PSBT carries a P2MR input or output, so I started a draft BIP for that
+    by: jeanpablojp
+    url: https://delvingbitcoin.org/t/bip-draft-p2mr-fields-for-psbt/4051/1
+layer: applications
+stage: drafting
+threads:
+  - https://delvingbitcoin.org/t/bip-draft-p2mr-fields-for-psbt/4051/1
+by:
+  - jeanpablojp
+date: 2026-12-28
+related_bips:
+  - 360
+  - 371
+  - 174
+  - 341
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2027-01-02
+  reviewed_by: null
