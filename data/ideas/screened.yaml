@@ -49,6 +49,12 @@ threads:
     checked: 2026-12-14
     verdict: idea
     idea: co-signer-spending-policies
+  - url: https://delvingbitcoin.org/t/bip-draft-p2mr-fields-for-psbt/4051/1
+    title: "[BIP Draft] P2MR fields for PSBT"
+    reason: A draft BIP defining new PSBT fields for BIP 360 P2MR inputs, which no numbered BIP specifies yet.
+    checked: 2027-01-02
+    verdict: idea
+    idea: p2mr-fields-for-psbt
   - url: https://delvingbitcoin.org/t/bip-proposal-stateless-psbt-coordination-blind-relay/2369/1
     title: "BIP Proposal: Stateless PSBT Coordination (Blind Relay)"
     reason: A draft BIP proposing a convention for coordinating multisig PSBT signing through an end-to-end encrypted, stateless relay, with no BIP number yet.
@@ -145,6 +151,12 @@ threads:
     checked: 2026-12-28
     verdict: idea
     idea: freestone
+  - url: https://delvingbitcoin.org/t/freeze-pre-2011-untouched-coins-before-quantum-does-it-for-us/4181/1
+    title: Freeze pre-2011 untouched coins before quantum does it for us
+    reason: "Proposes a concrete consensus rule: coins unmoved since before 1 January 2011 become unspendable after a quantum fork."
+    checked: 2027-01-02
+    verdict: idea
+    idea: freeze-pre-2011-unmoved-coins
   - url: https://delvingbitcoin.org/t/gossip-observer-new-project-to-monitor-the-lightning-p2p-network/2105/1
     title: "Gossip Observer: New project to monitor the Lightning P2P network"
     reason: The thread announces a monitoring project and reports measurements of Lightning gossip propagation; it proposes no protocol change.

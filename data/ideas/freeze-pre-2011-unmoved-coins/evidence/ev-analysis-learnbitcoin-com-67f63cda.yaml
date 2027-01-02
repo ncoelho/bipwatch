@@ -1,0 +1,18 @@
+id: ev-analysis-learnbitcoin-com-67f63cda
+idea: freeze-pre-2011-unmoved-coins
+kind: analysis
+note: LearnBitcoin.com argues from ChainQuery counts that a date cutoff would
+  also freeze about 1.6 million BTC of old coins whose public keys were never
+  revealed.
+by: LearnBitcoin.com
+source:
+  url: https://delvingbitcoin.org/t/freeze-pre-2011-untouched-coins-before-quantum-does-it-for-us/4181/3
+  date: 2027-01-01
+  quote: Coins over ten years old add up to 3,626,770 BTC, so about 1.6 million of
+    them sit behind a hash that has never been opened. Until they are spent
+    there is no public key for a quantum computer to work on, and a rule by date
+    would freeze them all the same.
+provenance:
+  extracted_by: model:claude-opus-5-5
+  extracted: 2027-01-02
+  reviewed_by: null
